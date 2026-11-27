@@ -350,7 +350,10 @@ describe('la Luna cosignificatrice, p. 124', () => {
 
   it('non proibisce, ma resta a contare quando è lei un significatore', () => {
     // Un anno di figure di settima e decima casa: la Luna cosignificatrice
-    // non compare mai fra i proibitori.
+    // non compare mai fra i proibitori. Venti figure intere stanno sui tre
+    // secondi in locale e hanno passato i cinque predefiniti sulla CI: il
+    // tetto è largo apposta, perché il test misura la dottrina e non la
+    // velocità.
     for (let giorno = 0; giorno < 60; giorno += 6) {
       const date = new Date(Date.UTC(2026, 0, 1 + giorno)).toISOString().slice(0, 10);
       for (const house of [7, 10]) {
@@ -361,7 +364,7 @@ describe('la Luna cosignificatrice, p. 124', () => {
         }
       }
     }
-  });
+  }, 20_000);
 
   it('lo dice fra le letture', () => {
     const h = computeHoraryLilly({ date: '2026-01-21', time: '15:00', timezone: 'Europe/Rome' }, ROMA, { question: { house: 7 } });
