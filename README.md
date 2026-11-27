@@ -2,7 +2,8 @@
   <img src="graphics/marchio.svg" alt="dodicisegni" width="246">
 </p>
 
-Generazione di temi natali: motore di calcolo astronomico, API REST e server MCP.
+Astrologia oraria, tema natale, transiti e astrologia vedica: motore di calcolo
+astronomico, API REST e server MCP. In rete su https://dodicisegni.it.
 
 Il progetto è diviso in un **motore puro** e in **adattatori** che lo espongono
 su superfici diverse: un'interfaccia web per le persone, una riga di comando,
@@ -29,7 +30,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | il disegno: la ruota e il quadro vedico, geometria, glifi, colori, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico |
-| `packages/mcp` | server MCP: tredici tool e due prompt di lettura, trasporto stdio |
+| `packages/mcp` | server MCP: tredici tool, due prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -56,9 +57,11 @@ npx dodicisegni --date 1968-03-12 --time 14:30 \
 npx dodicisegni --help        # tutte le opzioni
 ```
 
-**Applicazione web.** Sei sezioni e due pagine di testo: `/metodo` dice come si
-calcola, `/privacy` che cosa resta sul dispositivo. Gli endpoint sono
-quattordici, tutti in GET perché un tema è una funzione pura dei suoi parametri.
+**Applicazione web.** Sei sezioni (l'ingresso `/` è l'astrologia oraria, il
+tema natale sta su `/natale`) e tre pagine di testo: `/metodo` dice come si
+calcola, `/glossario` i termini, `/privacy` che cosa resta sul dispositivo.
+Gli endpoint sono quattordici, tutti in GET perché un tema è una funzione pura
+dei suoi parametri.
 Le dieci rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
 tabella di testo che il server MCP dà ai suoi agenti; il testo ha un tetto di
 mille righe, il JSON no. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione

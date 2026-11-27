@@ -29,7 +29,7 @@ I file senza cartella stanno in `packages/core/src/`.
 
 1. **Le tavole e le regole di dottrina.** Revisione di fonte, non di
    codice: ogni costante contro l'immagine della pagina in `texts/`
-   (`docs/lavorare.md`, *Come si legge una fonte* e *Rileggere una tavola*;
+   (`docs/fonti.md`, *Come si legge una fonte* e *Rileggere una tavola*;
    quali pagine, per ogni file, lo dice `texts/INDICE.md`), e nel conto
    vanno le costanti senza una pagina accanto. Le scuole fatte sono nello
    *Stato*; il racconto di ciascuna, con quello che è stato lasciato, è in

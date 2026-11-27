@@ -275,7 +275,7 @@ si è arrivati. Le tavole delle voci chiuse e delle versioni sono in
   riprendere: la voce ha le nove righe numerate con lo stato, e ciò che le
   voci 45, 46, 50 e 51 non hanno provato a mano sta nella riga dove lo si
   proverà (5 e 9). Verificato che ogni file e ogni nome citato esista nel
-  codice. In `docs/lavorare.md`, *Rileggere una tavola*, gli strumenti con
+  codice. In `docs/fonti.md` (allora in `docs/lavorare.md`), *Rileggere una tavola*, gli strumenti con
   cui si è riletto Lilly.
 - **15 novembre 2026.** Voce 49, prima riga, scuola di Tolomeo. Le tavole
   erano state lette il 29 ottobre sull'HTML di LacusCurtius, salvo i
@@ -362,3 +362,20 @@ si è arrivati. Le tavole delle voci chiuse e delle versioni sono in
   Jyotisha e le loro fonti nella riga dopo. Verificato che ogni file e nome
   citato da `TODO.md` e dalle voci 33 e 49 esista; fuori dal repo restano
   solo i nomi del server (voce 33).
+- **27 novembre 2026.** Nessuna voce: lavoro chiesto dal proprietario.
+  0.29.0: l'oraria diventa l'ingresso (`/`) e il tema natale passa su
+  `/natale`, coi rinvii 301 dei vecchi indirizzi in `lib/rinvii.ts`
+  (`docs/decisioni.md`); slogan e descrizione aprono con l'oraria. La prima
+  CI è caduta per un tetto: la prova della Luna cosignificatrice a 5069 ms
+  su 5000, rilanciata e passata, poi con un tetto suo di 20 secondi
+  (`cc7f8f7`). 0.29.1: «Astrologia oraria» come titolo e voce del menù; i
+  tag dell'anteprima in `AnteprimaSociale.svelte` con `twitter:image` e
+  `og:image:type`, anche sulla pagina d'errore. Provato il menù nel browser:
+  con la voce più lunga, fra 34 e 38rem i pulsanti scendevano sotto il
+  menù, e la soglia è passata a 38rem; corretti due difetti che c'erano già
+  (sul telefono la sottolineatura della prima riga copriva la voce sotto, e
+  nella seconda era larga quanto la colonna). Pubblicate tutte e due.
+  Poi riordinati i documenti per leggere meno a ogni ripresa: le ragioni dei
+  vincoli e della versione passano da `CLAUDE.md` a `docs/vincoli.md`, e le
+  fonti da `CLAUDE.md` e `docs/lavorare.md` a `docs/fonti.md`; `CLAUDE.md`
+  tiene le regole e l'elenco dei documenti.

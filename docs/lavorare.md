@@ -1,39 +1,10 @@
 # Come si lavora qui
 
 Le cose da sapere prima di toccare il codice, che `CLAUDE.md` non dice:
-gli inciampi noti, il metodo con cui si sono lette le fonti e come si
-chiude e si apre una voce del `TODO.md`.
-
-## Le fonti
-
-Le regole stanno in `CLAUDE.md`, *Le fonti testuali*; qui la forma delle
-cartelle.
-
-- **Una cartella per edizione**, in
-  `texts/<ambito>/<autore>-<opera>-<curatore>-<anno>/`, con l'ambito fra
-  `jyotisha`, `occidentale` e `tecnica` (effemeridi, algoritmi, software).
-  Nomi in minuscolo, col trattino, senza accenti. Una ricerca che non è
-  un'edizione (più pagine web per una domanda) prende il nome della domanda
-  e l'anno, come `occidentale/modalita-nomi-italiani-2026`.
-- **Dentro, nomi fissi**: `FONTE.md` (titolo, edizione, URL e identificativo,
-  stato dei diritti, la mappa fra pagine stampate e immagini, che cosa è
-  stato letto e per quale file o voce), `scansione.pdf`, `ocr.txt`,
-  `numeri-pagina.json`, `pagine/pNNN.jpg` col numero **stampato** sulla
-  pagina, `trascrizioni.md` per i passi letti a vista, `html/` e `testo/`
-  per le pagine web.
-- **Una scansione porta sempre il suo testo**: l'OCR quando c'è, convertito
-  in `.txt` quando la fonte è HTML, perché si possa cercare con `grep`.
-
-Le fonti citate stanno in copia locale in `texts/`, fuori dal repo: la
-cartella, le schede `FONTE.md` e l'elenco `texts/INDICE.md` si mantengono come
-dice `CLAUDE.md` (*Le fonti testuali*). In una sessione nuova `texts/` può non
-esserci, se il clone è un altro: le schede dicono da dove riscaricare ogni
-fonte. Alcune non si riscaricano: le pagine dell'ed. Pingree di Valente
-(`texts/occidentale/valente-anthologiae-pingree-1986`) le ha fotografate il
-proprietario, e su archive.org quel libro non si presta.
+gli inciampi noti, le superfici di una dottrina e come si chiude e si apre
+una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Le cose che fanno perdere tempo
-
 
 - se il typecheck di `apps/web` cade su `config.kit.paths.origin`,
   `node_modules` è indietro rispetto al lockfile e serve un `npm install`;
@@ -101,58 +72,26 @@ proprietario, e su archive.org quel libro non si presta.
   `server.test.ts` di `mcp` e `rotte-compatte.test.ts`, e in quest'ultimo
   il worker del pool interrotto a metà di una `calc_ut` muore con `FATAL
   ERROR … napi_throw` e SIGABRT. Non è un guasto del pool: si rilancia la
-  suite da sola, e passa (15 novembre 2026);
+  suite da sola, e passa (15 novembre 2026). Sulla CI di GitHub è successo
+  il 27 novembre alla prova della Luna cosignificatrice (5069 ms), che ora
+  ha un tetto suo di 20 secondi: una prova lenta che cade sulla CI si
+  rilancia (`gh run rerun <id> --failed`) e, se è un tetto, le si dà il suo;
+- il menù dell'interfaccia va su due righe da tre sotto i 38rem
+  (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
+  voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
+  a 360, 560 e 610 punti, con la voce attiva nella prima riga;
 - il server compilato si prova su una porta sua (`PORT=3187 npm start -w
   @dodicisegni/web`), così non si scontra con un server di sviluppo aperto.
 
 Per spegnere il server di sviluppo lanciato in sottofondo si usa la porta
-(`fuser -k 5173/tcp`), non `pkill -f` col numero della porta: il comando
-contiene lo stesso numero e chiude anche la shell che lo lancia. E prima di
+(`fuser -k 5173/tcp`, o `kill $(lsof -ti tcp:5173)`), **mai** `pkill -f`
+con qualcosa del comando: il comando che lo lancia contiene la stessa
+stringa e chiude anche la shell (è successo ancora il 27 novembre). E prima di
 provare il server compilato (`npm start -w @dodicisegni/web`) va rifatto
 `npm run build`: `apps/web/build` non è nel repo e resta com'era all'ultima
 build, che può essere di settimane prima.
 
-## Come si legge una fonte
-
-**Come si è lavorato su una dottrina, e conviene continuare.** Ogni regola
-si legge sull'immagine della pagina (`pdftoppm`, vedi le schede `FONTE.md`;
-l'OCR serve solo a orientarsi, e sul gotico e sul greco non basta nemmeno a
-quello: `tesseract -l ita` a 150-250 dpi trova almeno le parole), si
-trascrive in `trascrizioni.md` e si prova contro una tavola o un esempio
-svolto della fonte, ricopiati nel test. Dove il testo lascia due strade si
-cerca chi le percorre, con un nome e un testo; se l'alternativa non ha un
-autore resta fuori e lo si scrive; se ce l'ha, la scelta si fa fare al
-proprietario prima del codice, e finisce in `docs/decisioni.md`. Ogni risultato porta
-la sua fonte in un campo `source` o `rule`.
-
-### Rileggere una tavola
-
-Come si è fatta la revisione di Lilly (voce 49), e funziona per le altre:
-
-- le immagini le legge lo strumento che apre i file, non la shell; una
-  tavola fitta va ritagliata e ingrandita prima (`magick pagina.jpg -crop
-  LxA+X+Y +repage -resize 180% ritaglio.jpg`), o i glifi non si distinguono;
-- per trovare una frase in una pagina senza aprirla intera: `tesseract
-  pagina.jpg - -l eng tsv`, la colonna 8 è l'altezza della parola, e si
-  ritaglia una fascia attorno; più fasce si impilano con `magick … -append`
-  e si leggono in un'immagine sola;
-- per trovare in un libro i luoghi di una parola si cerca nell'`ocr.txt`
-  (in Lilly la s lunga è una `f`: `Afpeft`, `abfciffion`), poi si rende la
-  pagina dal PDF (`pdftoppm -f N -l N -r 200 -jpeg -singlefile`) e la si
-  legge; la mappa fra pagina stampata e pagina del PDF è nella `FONTE.md`;
-- una figura di Lilly si ricalcola col motore compilato
-  (`packages/core/dist/index.js`, `computeHoraryLilly` e `findSignCourse`)
-  in uno script sotto `/tmp`: le conversioni di data e ora sono in
-  `docs/esaminato.md`, *Le figure del libro II*; un'ora «19.26 P.M.» è
-  astronomica, contata dal mezzogiorno;
-- le pagine lette si salvano in `pagine/`, i passi in `trascrizioni.md`, e
-  `FONTE.md` e `texts/INDICE.md` si aggiornano nella stessa sessione;
-- una trascrizione che dice «coincide con…» o una lettura fatta sull'HTML
-  (LacusCurtius) non è una lettura dell'immagine: nelle revisioni di
-  Tolomeo e di Valente erano proprio quelle le parti da rifare;
-- le foto di Pingree (Valente) sono doppie pagine a bassa risoluzione:
-  `magick foto.png -crop 50%x100% +repage -resize 170% metà-%d.png`, o ϛ̄
-  (6) e ζ (7) non si distinguono.
+## Le superfici di una dottrina
 
 Nel Jyotisha le superfici sono cinque: la tabella compatta (`format.ts`), la
 pagina `/vedica` (un componente per sezione), la descrizione di

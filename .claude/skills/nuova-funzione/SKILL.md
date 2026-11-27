@@ -29,7 +29,8 @@ apps/web/
   ├── src/lib/api.ts                    chiamata lato client
   ├── src/lib/components/<Xxx>Table.svelte
   ├── src/routes/<sezione>/+page.svelte
-  └── src/lib/navigation.ts             se è una sezione nuova
+  └── src/lib/navigation.ts             se è una sezione nuova (e la soglia
+                                        del menù in routes/+layout.svelte)
 
 packages/mcp/
   ├── src/tools.ts                  registerXxx(server, context)

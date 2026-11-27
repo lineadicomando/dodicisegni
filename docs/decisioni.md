@@ -164,6 +164,27 @@ codice rimandano qui con «`docs/decisioni.md`».
   breve sotto l'icona, dove sette caratteri sono il tetto. Nella prosa il nome
   è uno solo.
 
+- **L'ingresso del sito è l'astrologia oraria.** Scelto dal proprietario il
+  27 novembre 2026 (0.29.0). `/` è l'oraria, prima voce del menù col nome
+  «Astrologia oraria» (minuscola come «Tema natale»); il tema natale è su
+  `/natale`. I collegamenti vecchi non si rompono: `lib/rinvii.ts`, chiamato
+  da `hooks.server.ts`, manda con un 301 `/?date=…` senza `house` (un tema
+  natale condiviso col «Copia link») a `/natale`, e `/oraria` a `/`. Le due
+  pagine si distinguono da `house`, che un'oraria completa porta sempre e un
+  tema natale mai. Slogan e descrizione del sito (`lib/project.ts`) aprono
+  con l'oraria; nello slogan «vedica» e non «Jyotisha», perché lo capisce
+  chi non è del mestiere. Ogni sezione, ingresso compreso, si intitola col
+  suo nome: `SITE_TAGLINE` non è più un titolo, solo lo `slogan` dei dati
+  strutturati.
+
+- **L'anteprima sociale è il sigillo, uguale per tutte le pagine.** Scelto dal
+  proprietario il 27 novembre 2026 (0.29.1), fra il sigillo senza scritte di
+  oggi (`static/og.png`) e il marchio intero con ☉ ☽ e il nome, che avrebbe
+  chiesto glifi e testo convertiti in tracciati (la build Docker non ha
+  font, `scripts/build-icons.mjs`). I tag stanno in
+  `components/AnteprimaSociale.svelte`, usato da `Meta` e dalla pagina
+  d'errore; quest'ultima senza `og:url` né canonico.
+
 - **I transiti attivi non hanno un'interfaccia web, né un punteggio.**
   `find_active_transits`, `/api/transits/active` e `--attivi` servono agli
   agenti e alla riga di comando: la pagina e la tabella Svelte no. E nessun
