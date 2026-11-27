@@ -77,6 +77,31 @@ describe('le descrizioni', () => {
   });
 });
 
+// L'anteprima di un collegamento condiviso: la stessa immagine su ogni pagina,
+// compresa quella d'errore, che `Meta` non lo usa. Si legge dal sorgente come
+// le descrizioni: una pagina che perde il componente perde l'immagine in
+// silenzio, e se ne accorge solo chi incolla il collegamento in una chat.
+describe("l'anteprima sociale", () => {
+  const sorgente = (percorso: string): string => readFileSync(new URL(percorso, import.meta.url), 'utf8');
+
+  it("dichiara l'immagine per Open Graph e per Twitter", () => {
+    const componente = sorgente('./components/AnteprimaSociale.svelte');
+    for (const tag of ['og:image', 'og:image:type', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:card', 'twitter:image', 'twitter:image:alt']) {
+      expect(componente, tag).toContain(`"${tag}"`);
+    }
+  });
+
+  it('sta su ogni pagina, attraverso Meta, e sulla pagina d\'errore', () => {
+    expect(sorgente('./components/Meta.svelte')).toContain('<AnteprimaSociale />');
+    const errore = sorgente('../routes/+error.svelte');
+    expect(errore).toContain('<AnteprimaSociale />');
+    expect(errore).toContain('"og:title"');
+    // Un indirizzo che non esiste non si dichiara come pagina.
+    expect(errore).not.toContain('property="og:url"');
+    expect(errore).not.toContain('rel="canonical"');
+  });
+});
+
 describe('PAGINE_PUBBLICHE', () => {
   it('contiene tutte le sezioni del menù', () => {
     for (const section of SECTIONS) {

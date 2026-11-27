@@ -154,7 +154,7 @@
 </script>
 
 <Meta
-  titolo="Oraria"
+  titolo="Astrologia oraria"
   descrizione="Il tema di una domanda, secondo William Lilly: significatori, modi della perfezione e degli impedimenti con la pagina del libro."
 />
 

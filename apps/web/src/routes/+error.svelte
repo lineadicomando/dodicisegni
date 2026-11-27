@@ -8,20 +8,32 @@
 
   Niente `Meta`: la descrizione e il canonico servono a una pagina che si può
   indicizzare, e un canonico qui dichiarerebbe pagina un indirizzo che non
-  esiste. Niente `noindex` nemmeno: lo stato 404, che SvelteKit manda comunque,
-  basta già a tenerla fuori dagli indici.
+  esiste — per la stessa ragione manca `og:url`. Niente `noindex` nemmeno: lo
+  stato 404, che SvelteKit manda comunque, basta già a tenerla fuori dagli
+  indici. L'anteprima invece sì: un collegamento sbagliato incollato in una
+  chat deve mostrare il sito e un titolo, non un riquadro vuoto.
 -->
 <script lang="ts">
   import { page } from '$app/state';
+  import AnteprimaSociale from '#lib/components/AnteprimaSociale.svelte';
   import { SECTIONS } from '#lib/navigation.js';
+  import { SITE_NAME } from '#lib/project.js';
   import { titoloCompleto } from '#lib/seo.js';
 
   const nonTrovata = $derived(page.status === 404);
   const titolo = $derived(nonTrovata ? 'Pagina non trovata' : 'Errore');
+  const completo = $derived(titoloCompleto(titolo));
 </script>
 
+<AnteprimaSociale />
+
 <svelte:head>
-  <title>{titoloCompleto(titolo)}</title>
+  <title>{completo}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content={completo} />
+  <meta name="twitter:title" content={completo} />
 </svelte:head>
 
 <div class="errore">

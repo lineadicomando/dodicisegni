@@ -306,12 +306,19 @@
   }
 
   /* Su un telefono le sei voci non stanno in una riga, e andando a capo da
-     sole lasciavano l'ultima voce da sola sotto e i due pulsanti su una terza riga.
-     Qui i pulsanti salgono nell'angolo, accanto al marchio dove lo spazio
-     c'è, e le voci si dispongono in due righe uguali da tre. Uno scorrimento
-     orizzontale le terrebbe in una riga, ma ne nasconderebbe una fuori dallo
-     schermo, e una sezione che non si vede è una sezione che non c'è. */
-  @media (max-width: 34rem) {
+     sole lasciavano l'ultima voce da sola sotto e i due pulsanti su una
+     terza riga. Qui i pulsanti salgono nell'angolo, accanto al marchio dove
+     lo spazio c'è, e le voci si dispongono in due righe uguali da tre. Uno
+     scorrimento orizzontale le terrebbe in una riga, ma ne nasconderebbe una
+     fuori dallo schermo, e una sezione che non si vede è una sezione che non
+     c'è.
+
+     La soglia è la larghezza a cui voci e pulsanti smettono di stare in una
+     riga: misurata, sei voci e pulsanti chiedono circa 551 punti di testata,
+     cioè una finestra di 606. Era 34rem finché la prima voce era «Oraria»;
+     con «Astrologia oraria» fra 34 e 38 i pulsanti scendevano da soli sotto
+     il menù. Una voce che si allunga va rimisurata qui. */
+  @media (max-width: 38rem) {
     header {
       position: relative;
     }
@@ -331,6 +338,22 @@
       grid-template-columns: repeat(3, auto);
       justify-content: space-between;
       gap: 0.4rem 1rem;
+    }
+
+    /* La voce larga quanto la sua parola e non quanto la colonna, che prende
+       la misura dalla voce più lunga: la sottolineatura di «Cielo» era lunga
+       come «Tema natale». */
+    nav li {
+      justify-self: start;
+    }
+
+    /* La sottolineatura scende sul filo della testata solo dall'ultima riga.
+       Dalla prima, col margine negativo, cadeva sulla voce di sotto e la
+       tagliava a metà: qui sta subito sotto la parola, dentro lo spazio fra le
+       due righe. */
+    nav li:nth-child(-n + 3) a {
+      padding-bottom: 0.2rem;
+      margin-bottom: 0;
     }
   }
 
