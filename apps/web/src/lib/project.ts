@@ -28,25 +28,21 @@ export const SITE_NAME = 'dodicisegni';
 export const SITE_SHORT_NAME = '12segni';
 
 /**
- * Che cosa il sito calcola, in tre parole.
+ * Che cosa il sito calcola, in poche parole.
  *
- * Non è un motto: è l'elenco delle cose che ci sono, nell'ordine in cui uno
- * le cerca. Un payoff vero — una promessa, un tono — qui non avrebbe niente da
- * promettere, perché il motore non interpreta e chi arrivasse cercando un
- * significato tornerebbe indietro subito.
+ * Non è un motto: è l'elenco delle cose che ci sono, nell'ordine del menù,
+ * che apre con l'oraria perché l'oraria è l'ingresso. Le ore planetarie e il
+ * cielo del giorno restano fuori: stanno nella descrizione, qui sarebbero
+ * un elenco e non più una riga. Un payoff vero — una promessa, un tono — qui
+ * non avrebbe niente da promettere, perché il motore non interpreta e chi
+ * arrivasse cercando un significato tornerebbe indietro subito.
  *
- * Serve in due posti, e in tutt'e due perché è **corta**: è il titolo della
- * pagina d'ingresso, dove «Tema natale» da solo sprecava la pagina più forte
- * del sito e dove oltre una sessantina di caratteri un motore di ricerca
- * tronca; ed è lo `slogan` dei dati strutturati, che è il campo dove una cosa
- * del genere va dichiarata. Chi la allunga rompe il primo dei due usi, e
- * `lib/seo.test.ts` lo dice.
- *
- * Sulle altre sezioni non compare: un titolo uguale su ogni pagina è la cosa
- * che i motori riscrivono per prima, e toglierebbe peso alla parola che
- * distingue la sezione.
+ * È lo `slogan` dei dati strutturati, che è il campo dove una cosa del
+ * genere va dichiarata. Fino alla 0.28 era anche il titolo della pagina
+ * d'ingresso, quando l'ingresso era il tema natale; ora l'ingresso è l'oraria
+ * e si intitola col suo nome, come ogni altra sezione.
  */
-export const SITE_TAGLINE = 'Tema natale, transiti e ore planetarie';
+export const SITE_TAGLINE = 'Astrologia oraria, tema natale, transiti e vedica';
 
 /**
  * Che cos'è il sito, in una riga.
@@ -58,7 +54,7 @@ export const SITE_TAGLINE = 'Tema natale, transiti e ore planetarie';
  * stretta apposta.
  */
 export const SITE_DESCRIPTION =
-  'Temi natali, transiti e ore planetarie calcolati con le effemeridi Swiss Ephemeris.';
+  'Astrologia oraria secondo Lilly, temi natali, transiti, Jyotisha, cielo e ore planetarie, calcolati con le effemeridi Swiss Ephemeris.';
 
 /**
  * La licenza, nella forma che i dati strutturati vogliono: un indirizzo, non

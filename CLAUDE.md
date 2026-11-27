@@ -119,7 +119,7 @@ il motore usa Moshier invece delle effemeridi Swiss.
   senza query. Le due regole stanno in `apps/web/src/lib/cache-policy.ts` e non
   nel worker apposta per poterle provare. La ragione è una sola e vale per
   entrambe: gli indirizzi di questa applicazione portano data, ora e luogo di
-  nascita (`/?date=…&locationId=…` è una URL vera), e una cache che
+  nascita (`/natale?date=…&locationId=…` è una URL vera), e una cache che
   l'applicazione governa, con un nome suo e senza scadenza, sarebbe un elenco
   dei temi guardati che resta sul dispositivo. Senza rete si apre
   l'interfaccia; il calcolo no, e `lib/api.ts` lo dice già.

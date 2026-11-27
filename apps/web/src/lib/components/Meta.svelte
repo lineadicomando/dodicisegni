@@ -27,8 +27,7 @@
   interface Props {
     /**
      * Il titolo della sezione, senza il nome del sito: lo aggiunge
-     * `titoloCompleto`. La pagina d'ingresso è l'eccezione e passa
-     * `SITE_TAGLINE`, perché lì la sezione e il sito sono la stessa cosa.
+     * `titoloCompleto`.
      */
     titolo: string;
     /** Una riga sola, la stessa che sta sotto il titolo nella pagina. */

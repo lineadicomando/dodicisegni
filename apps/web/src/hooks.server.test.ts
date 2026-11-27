@@ -31,7 +31,7 @@ describe("l'intestazione della versione", () => {
 });
 
 describe('le intestazioni di sicurezza', () => {
-  it.each(['/metodo', '/api/chart', '/?date=1968-03-12&time=14:30&locationId=3172394'])(
+  it.each(['/metodo', '/api/chart', '/natale?date=1968-03-12&time=14:30&locationId=3172394'])(
     'stanno su %s',
     async (percorso) => {
       const uscita = await attraverso(percorso, new Response('ok'));
@@ -41,4 +41,14 @@ describe('le intestazioni di sicurezza', () => {
       expect(uscita.headers.get('x-content-type-options')).toBe('nosniff');
     },
   );
+});
+
+describe('i rinvii', () => {
+  it('portano un tema natale vecchio su /natale, con le intestazioni di sicurezza', async () => {
+    const uscita = await attraverso('/?date=1968-03-12&locationId=3172394', new Response('ok'));
+
+    expect(uscita.status).toBe(301);
+    expect(uscita.headers.get('location')).toBe('/natale?date=1968-03-12&locationId=3172394');
+    expect(uscita.headers.get('referrer-policy')).toBe('same-origin');
+  });
 });

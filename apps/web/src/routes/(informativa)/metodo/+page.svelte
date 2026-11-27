@@ -605,7 +605,7 @@
   restano non calcolati con i dati accanto. Le considerazioni prima del
   giudizio di pp. 121-123 sono riportate come fatti, mai come un
   rifiuto di calcolare. Il sì o il no, e quando, restano a chi legge. La
-  pagina <a href="/oraria">Oraria</a> fa scegliere la casa da un elenco delle
+  pagina <a href="/">Oraria</a> fa scegliere la casa da un elenco delle
   dodici con le significazioni che Lilly dà a ciascuna (libro I, cap. VII, pp.
   50-56), nelle sue voci e nel suo ordine: la quinta ha le taverne e gli
   ambasciatori, la terza le lettere e i vicini, e chi ha una domanda di oggi

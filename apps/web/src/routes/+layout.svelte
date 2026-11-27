@@ -306,7 +306,7 @@
   }
 
   /* Su un telefono le sei voci non stanno in una riga, e andando a capo da
-     sole lasciavano «Oraria» da sola sotto e i due pulsanti su una terza riga.
+     sole lasciavano l'ultima voce da sola sotto e i due pulsanti su una terza riga.
      Qui i pulsanti salgono nell'angolo, accanto al marchio dove lo spazio
      c'è, e le voci si dispongono in due righe uguali da tre. Uno scorrimento
      orizzontale le terrebbe in una riga, ma ne nasconderebbe una fuori dallo

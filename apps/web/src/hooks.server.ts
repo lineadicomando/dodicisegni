@@ -1,4 +1,5 @@
 import type { Handle } from '@sveltejs/kit/hooks';
+import { rinvio } from '#lib/rinvii.js';
 import { VERSION } from '#lib/version.js';
 
 /**
@@ -21,9 +22,16 @@ export const VERSION_HEADER = 'X-Dodicisegni-Version';
  *
  * Le pagine non la portano. La versione di ciò che si guarda sta nel footer;
  * questa dice la versione di un calcolo.
+ *
+ * Prima di tutto, i rinvii degli indirizzi spostati (`lib/rinvii.ts`): un
+ * collegamento vecchio arriva sempre come richiesta al server, mai da una
+ * navigazione dentro l'applicazione, ed è qui che lo si intercetta.
  */
 export const handle: Handle = async ({ event, resolve }) => {
-  const response = await resolve(event);
+  const altrove = rinvio(event.url);
+  const response = altrove
+    ? new Response(null, { status: 301, headers: { location: altrove } })
+    : await resolve(event);
   if (event.url.pathname.startsWith('/api/')) response.headers.set(VERSION_HEADER, VERSION);
   for (const [nome, valore] of Object.entries(SICUREZZA)) response.headers.set(nome, valore);
   return response;

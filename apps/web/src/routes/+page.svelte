@@ -1,287 +1,257 @@
 <script lang="ts">
-  import { orologioLetto } from '#lib/orologi.js';
-  import type { AyanamsaId, HouseSystem, NatalChart, NatalOrbConvention, Zodiac } from '@dodicisegni/core';
+  import type { HoraryLilly } from '@dodicisegni/core';
+  import type { Location } from '@dodicisegni/geo';
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import {
-    chartParameters,
-    fetchChart,
-    fetchChartCompact,
+    fetchHorary,
+    fetchHoraryCompact,
     fetchLocation,
+    horaryParameters,
     RequestError,
   } from '#lib/api.js';
-  import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
-  import { Evidenza } from '#lib/evidenza.svelte.js';
-  import { houseSystemOrDefault } from '#lib/house-systems.js';
-  import { orbConventionOrDefault } from '#lib/orbite.js';
-  import { dignitySchoolOrNone, type DignitySchoolChoice } from '#lib/scuole-dignita.js';
-  import { ayanamsaOrDefault, zodiacOrDefault } from '#lib/zodiacs.js';
-  import { birthStore } from '#lib/birth-store.svelte.js';
-  import { SITE_TAGLINE } from '#lib/project.js';
   import AngleTable from '#lib/components/AngleTable.svelte';
   import AspectTable from '#lib/components/AspectTable.svelte';
-  import BirthForm from '#lib/components/BirthForm.svelte';
   import BodyTable from '#lib/components/BodyTable.svelte';
-  import ChartSettings from '#lib/components/ChartSettings.svelte';
-  import ChartWheel from '#lib/components/ChartWheel.svelte';
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
-  import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
+  import ChartWheel from '#lib/components/ChartWheel.svelte';
   import DignityTable from '#lib/components/DignityTable.svelte';
-  import DistributionTable from '#lib/components/DistributionTable.svelte';
+  import HoraryConsiderationList from '#lib/components/HoraryConsiderationList.svelte';
+  import HoraryFindingTable from '#lib/components/HoraryFindingTable.svelte';
+  import HorarySignificatorTable from '#lib/components/HorarySignificatorTable.svelte';
   import LegendaElementi from '#lib/components/LegendaElementi.svelte';
+  import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
+  import LocationSearch from '#lib/components/LocationSearch.svelte';
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
+  import MomentFields from '#lib/components/MomentFields.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
-  import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
+  import SignCourseTable from '#lib/components/SignCourseTable.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
-
-  // La nascita non è di questa pagina: chi la scrive qui la ritrova nei
-  // transiti e nell'elezione, e viceversa.
-  const birth = $derived(birthStore.value);
-  let houseSystem = $state<HouseSystem>('placidus');
-  let minorAspects = $state(false);
-  let zodiac = $state<Zodiac>('tropicale');
-  let ayanamsa = $state<AyanamsaId>('lahiri');
-  let dignitySchool = $state<DignitySchoolChoice>('');
-  let orbConvention = $state<NatalOrbConvention>('greene');
+  import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
+  import { CASE_LILLY } from '#lib/case-lilly.js';
+  import { Evidenza } from '#lib/evidenza.svelte.js';
+  import { nowMoment } from '#lib/moment.js';
 
   /**
-   * Le condizioni con cui questa pagina chiede il tema.
-   *
-   * Servono in tre posti — il calcolo, il collegamento da copiare, il prompt
-   * di lettura — e devono essere le stesse in tutti e tre: un indirizzo
-   * condiviso che ricalcolasse un tema diverso da quello a schermo sarebbe il
-   * peggiore dei difetti, perché non si vede.
+   * L'istante della domanda: adesso, come nell'oraria si fa. Una domanda
+   * posta ieri si giudica sull'istante di ieri, e il modulo lo lascia
+   * scrivere.
    */
-  const opzioniTema = $derived({
-    houseSystem,
-    minorAspects,
-    zodiac,
-    ayanamsa,
-    orbConvention,
-    // Solo nel tropicale: nel siderale la rotta rifiuterebbe la scuola, e il
-    // menù lì non compare.
-    ...(dignitySchool && zodiac === 'tropicale' ? { dignitySchool } : {}),
-  });
+  let moment = $state(nowMoment());
+  let location = $state<Location | null>(null);
+  /** La casa del quesito. Nessuna all'inizio: la sceglie chi chiede, e un default sceglierebbe al suo posto. */
+  let house = $state<number | null>(null);
+  /** Per le case derivate: la casa da cui contare. */
+  let derivata = $state(false);
+  let derivedFrom = $state<number>(3);
+  /**
+   * La domanda come l'ha scritta chi chiede. Resta nel browser: serve solo al
+   * prompt, non va al server e non entra nell'indirizzo.
+   */
+  let domanda = $state('');
 
-  let chart = $state<NatalChart | null>(null);
+  let horary = $state<HoraryLilly | null>(null);
+  /**
+   * I parametri della figura a schermo, non quelli del modulo: chi cambia la
+   * casa dopo aver calcolato non deve ritrovarsi nel prompt una figura che
+   * non sta guardando.
+   */
+  let mostrati = $state<URLSearchParams | null>(null);
   let placeLabel = $state<string | null>(null);
   let loading = $state(false);
   let errorMessage = $state<string | null>(null);
   const evidenza = new Evidenza();
-  /** Il nodo della ruota, che gli strumenti devono avere in mano per salvarla. */
   let disegno = $state<SVGSVGElement | null>(null);
-
-  /**
-   * Se il modulo mostri anche il resto di sé.
-   *
-   * Aperto all'inizio: senza una nascita non c'è niente da calcolare, e la
-   * nascita sta fra i dettagli.
-   */
   let aperto = $state(true);
 
-  const canSubmit = $derived(isComplete(birth));
-  const mancanti = $derived(missingBirthFields(birth));
+  const parametri = $derived(
+    location && house !== null && moment.date !== ''
+      ? horaryParameters(moment, location, house, derivata ? derivedFrom : null)
+      : null,
+  );
+
+  /* L'ora è obbligatoria, a differenza del cielo: senza non ci sono case, e
+     senza case non c'è la casa del quesito. */
+  const mancanti = $derived([
+    ...(moment.date === '' ? ['il giorno'] : []),
+    ...(moment.time === '' ? ["l'ora"] : []),
+    ...(location === null ? ['il luogo'] : []),
+    ...(house === null ? ['la casa del quesito'] : []),
+  ]);
 
   /**
-   * Il numero dell'ultima richiesta partita.
-   *
-   * Il sistema di case si cambia dalla striscia guardando il tema, e due
-   * scelte ravvicinate non tornano nell'ordine in cui sono state chieste:
-   * senza confrontare il numero, quella già superata arriverebbe dopo e si
-   * prenderebbe lo schermo.
+   * Istante, luogo e casa possono arrivare nell'indirizzo; la domanda no.
+   * Con un indirizzo completo la figura si calcola da sola: è un segnalibro.
    */
+  async function dallIndirizzo(p: Pick<URLSearchParams, 'get'>): Promise<boolean> {
+    const date = p.get('date');
+    if (!date) return false;
+    moment = { date, time: p.get('time') ?? '', timezone: p.get('timezone') || nowMoment().timezone };
+    const casa = Number(p.get('house'));
+    house = Number.isInteger(casa) && casa >= 1 && casa <= 12 ? casa : null;
+    const da = Number(p.get('derivedFrom'));
+    derivata = Number.isInteger(da) && da >= 1 && da <= 12;
+    if (derivata) derivedFrom = da;
+    const id = Number(p.get('locationId'));
+    if (Number.isInteger(id) && id > 0) location = await fetchLocation(id);
+    return true;
+  }
+
+  onMount(() => {
+    void (async () => {
+      if ((await dallIndirizzo(page.url.searchParams)) && mancanti.length === 0) {
+        if (await load()) aperto = false;
+      }
+    })();
+  });
+
   let ultima = 0;
-  /**
-   * I parametri di ciò che è a schermo. Link e lettura si compongono da questi
-   * e non dal modulo: chi cambia una data senza ricalcolare copierebbe
-   * l'indirizzo, o il prompt, di un'altra nascita sotto il tema vecchio.
-   */
-  let mostrati = $state<URLSearchParams | null>(null);
 
-  /** `true` se il tema a schermo è quello che questa chiamata ha chiesto. */
-  async function calcola(): Promise<boolean> {
-    if (!canSubmit) return false;
-
+  async function load(): Promise<boolean> {
+    if (!parametri || mancanti.length > 0) return false;
     const richiesta = ++ultima;
     loading = true;
     errorMessage = null;
-
     try {
-      const parametri = chartParameters(birth, opzioniTema);
-      const body = await fetchChart(parametri);
+      const body = await fetchHorary(parametri);
       if (richiesta !== ultima) return false;
+      horary = body.horary;
       mostrati = parametri;
-      chart = body.chart;
       placeLabel = body.place?.label ?? null;
+      void goto(`?${parametri}`, { shallow: true, replace: true });
       return true;
     } catch (cause) {
       if (richiesta !== ultima) return false;
-      errorMessage = cause instanceof RequestError ? cause.message : 'Calcolo non riuscito.';
-      chart = null;
+      errorMessage = cause instanceof RequestError ? cause.message : 'Calcolo della figura non riuscito.';
+      horary = null;
       return false;
     } finally {
       if (richiesta === ultima) loading = false;
     }
   }
 
-  /**
-   * A quali condizioni è stato calcolato quello che si sta guardando.
-   *
-   * Sta qui e non nel markup perché è una riga sola composta di sette pezzi,
-   * metà dei quali condizionati: nel template diventava un intreccio di
-   * interpolazioni in cui non si vedeva più dove finiva un dato e cominciava
-   * la punteggiatura.
-   */
-  function condizioni(carta: NatalChart): string {
-    const ora = carta.time.timeKnown ? ` · ${carta.input.time}` : ' · ora ignota';
-    const ut = carta.time.utc.replace('T', ' ').replace('Z', '');
-    const settore = carta.sect ? ` · carta ${carta.sect}` : '';
-    // Lo zodiaco solo quando non è quello atteso. Qui, a differenza della
-    // tabella compatta, la riga sta sotto gli occhi di chi guarda i gradi e
-    // non di chi la incolla altrove: scrivere «tropicale» su ogni tema
-    // sarebbe una parola in più su nove temi su dieci.
-    const zodiaco = carta.ayanamsa
-      ? ` · siderale ${carta.ayanamsa.name}`
-      : '';
+  async function submit(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    if (await load()) aperto = false;
+  }
+
+  function condizioni(h: HoraryLilly): string {
+    const ut = h.chart.time.utc.replace('T', ' ').replace('Z', '');
+    const casa = h.question.derivedFrom
+      ? `casa ${h.question.house} dalla ${h.question.derivedFrom}, cioè la ${h.question.effectiveHouse}`
+      : `casa ${h.question.effectiveHouse}`;
     return (
-      `${carta.input.date}${ora} · ${orologioLetto(carta.time, carta.input.timezone)} · UT ${ut}` +
-      ` · TSL ${carta.siderealTime.formatted}${settore}${zodiaco}` +
-      ` · effemeridi ${carta.ephemerisMode}`
+      `${casa} · ${h.chart.input.date} ${h.chart.input.time ?? ''} · ${h.chart.input.timezone} · UT ${ut}` +
+      ` · Regiomontano · effemeridi ${h.chart.ephemerisMode}`
     );
   }
 
-  async function submit(event: SubmitEvent): Promise<void> {
-    event.preventDefault();
-    // Premere «Calcola» vuol dire «ho finito di impostare»: il modulo si
-    // ritira e lascia lo schermo al tema. Se il calcolo fallisce resta aperto,
-    // perché la cosa da correggere sta dentro i dettagli.
-    if (await calcola()) aperto = false;
+  function selectLocation(chosen: Location | null): void {
+    location = chosen;
   }
-
-  /**
-   * Questa pagina **legge** il proprio indirizzo ma non lo scrive mai.
-   *
-   * Dentro c'è una data di nascita, che finisce nella cronologia di chi apre il
-   * collegamento e nei registri dei server che attraversa: è un dato che si
-   * manda in giro solo di proposito, ed è per questo che l'indirizzo si compone
-   * dal pulsante «copia link» e non a ogni calcolo. Chi quel collegamento lo
-   * riceve, però, deve trovarci un tema — e per questo la lettura c'è.
-   */
-  onMount(() => {
-    void (async () => {
-      const parametri = page.url.searchParams;
-      if (!parametri.get('date')) return;
-
-      const id = Number(parametri.get('locationId'));
-      const luogo = Number.isInteger(id) && id > 0 ? await fetchLocation(id) : null;
-      if (!luogo) return;
-
-      birthStore.value = birthFromParameters(parametri, luogo);
-      houseSystem = houseSystemOrDefault(parametri.get('houseSystem'));
-      minorAspects = parametri.get('minorAspects') === 'true';
-      zodiac = zodiacOrDefault(parametri.get('zodiac'));
-      ayanamsa = ayanamsaOrDefault(parametri.get('ayanamsa'));
-      dignitySchool = dignitySchoolOrNone(parametri.get('dignitySchool'));
-      orbConvention = orbConventionOrDefault(parametri.get('orbConvention'));
-
-      if (await calcola()) aperto = false;
-    })();
-  });
 </script>
 
-<!-- L'unica sezione che non si intitola col proprio nome. «Tema natale» è
-     quello che questa pagina fa, ma è anche l'ingresso del sito: chi lo cerca
-     per nome, o senza sapere come si chiama, arriva qui, e un titolo che
-     nomini una cosa sola delle tre nasconde le altre due. `SITE_TAGLINE` le
-     dice tutte e sta nel troncamento — vedi `lib/project.ts`. L'`h1` qui
-     sotto resta «Tema natale»: quello è il titolo della sezione, e sotto ci
-     sta il modulo di una sola. -->
 <Meta
-  titolo={SITE_TAGLINE}
-  descrizione="Posizioni planetarie, case e aspetti di un tema di nascita, calcolati con le effemeridi Swiss Ephemeris."
+  titolo="Oraria"
+  descrizione="Il tema di una domanda, secondo William Lilly: significatori, modi della perfezione e degli impedimenti con la pagina del libro."
 />
 
-<!-- Il titolo lo dice già il menù, che segna la sezione in cui ci si trova.
-     Resta però scritto: chi naviga per intestazioni deve poter partire da una. -->
-<h1 class="nascosto">Tema natale</h1>
+<h1 class="nascosto">Astrologia oraria</h1>
 
-<!-- Che cosa questa sezione fa, per chi ci arriva senza saperlo — da una
-     ricerca, da un collegamento condiviso. Due righe e non un paragrafo: sotto
-     c'è il modulo, che è quello che la gente è venuta a compilare.
-
-     Il collegamento al metodo non è di cortesia: è l'unica cosa in questa
-     pagina che spieghi perché la stessa nascita dia carte diverse altrove, ed
-     è la domanda che chi confronta due programmi si fa per prima. -->
 <div class="cappello">
   <p>
-    Il tema natale è la mappa del cielo di un istante e di un luogo precisi:
-    dove stavano il Sole, la Luna e i pianeti alla nascita, in quali case
-    cadono e che aspetti formano fra loro. Servono data, ora e luogo.
+    Il tema dell'istante in cui una domanda viene posta, eretto e analizzato col metodo di
+    William Lilly, <em>Christian Astrology</em> (1647): i significatori; i modi in cui la
+    cosa chiesta si compirebbe e quelli che la impediscono, ciascuno con la pagina del
+    libro; le considerazioni prima del giudizio.
   </p>
   <p>
-    Senza l'ora di nascita si calcola lo stesso: restano i segni e gli aspetti,
-    cadono le case e gli assi, Ascendente e Medio Cielo compresi. Il sistema con
-    cui dividerle si sceglie fra nove:
-    <a href="/metodo#case">come si dividono le case</a>.
+    La figura non dice se la cosa avverrà: il giudizio è di chi legge.
+    <a href="/metodo#lilly">Come è calcolato</a>.
   </p>
 </div>
 
-<!-- Un tema di nascita non si sfoglia nel tempo: la data è quella, e la striscia
-     non ha nessun istante da offrire. Ha però l'asse lungo cui questa pagina si
-     rilegge davvero — la domificazione — e quello sì che si cambia guardando le
-     cuspidi, non prima di averle viste. Aperto invece non serve a niente, ed è
-     per questo che la striscia arriva al modulo solo quando è chiuso: le stesse
-     opzioni stanno già fra i campi, e mostrarle due volte sarebbe chiedere due
-     volte la stessa cosa. -->
-{#snippet opzioni()}
-  <ChartSettings
-    id="case-striscia"
-    bind:houseSystem
-    bind:minorAspects
-    bind:zodiac
-    bind:ayanamsa
-    bind:dignitySchool
-    bind:orbConvention
-    housesDisabled={birth.timeUnknown}
-    onchange={calcola}
-    compact
-  />
-{/snippet}
-
 <ModuloPieghevole
   bind:aperto
-  etichetta="Nascita"
-  chiudibile={chart !== null}
+  etichetta="Domanda, luogo e casa"
+  chiudibile={horary !== null}
   onsubmit={submit}
-  striscia={aperto ? undefined : opzioni}
 >
+  {#snippet striscia()}
+    <MomentFields bind:value={moment} id="oraria" what="Quando è posta la domanda" compact={!aperto} />
+  {/snippet}
+
   {#snippet dettagli()}
-    <!-- Le convenzioni in una fascia sotto la nascita, non nella sua griglia:
-         lì facevano una colonna lunga accanto a tre campi corti. -->
-    <BirthForm bind:value={birthStore.value} />
+    <div class="campi">
+      <div class="domanda">
+        <label for="oraria-domanda">La domanda (facoltativa)</label>
+        <textarea
+          id="oraria-domanda"
+          bind:value={domanda}
+          rows="2"
+          placeholder="Per esempio: otterrò il lavoro per cui ho fatto il colloquio?"
+        ></textarea>
+        <p class="suggerimento">
+          Resta in questa pagina: serve solo al prompt per un'AI, e non va al server.
+        </p>
+      </div>
+
+      <LocationSearch
+        selected={location}
+        onselect={selectLocation}
+        label="Dove si trova chi chiede"
+        id="oraria-luogo"
+      />
+    </div>
 
     <div class="fascia">
-      <ChartSettings
-        bind:houseSystem
-        bind:minorAspects
-        bind:zodiac
-        bind:ayanamsa
-        bind:dignitySchool
-        bind:orbConvention
-        housesDisabled={birth.timeUnknown}
-      />
+      <fieldset class="senza-cornice case">
+        <legend class="titolo-fascia">La casa del quesito</legend>
+        <p class="suggerimento">
+          La sceglie chi chiede, dalla domanda, come faceva Lilly; il motore non la
+          indovina. Che cosa significa ciascuna secondo Lilly (libro I, cap. VII, pp. 50-56):
+        </p>
+        <ul>
+          {#each CASE_LILLY as casa (casa.numero)}
+            <li>
+              <label class="interruttore">
+                <input type="radio" name="casa" value={casa.numero} bind:group={house} />
+                <strong>{casa.numero}</strong>
+                <span>{casa.temi}</span>
+                <span class="tenue">p. {casa.pagina}</span>
+              </label>
+            </li>
+          {/each}
+        </ul>
+        <label class="interruttore">
+          <input type="checkbox" bind:checked={derivata} />
+          <span>Contata da un'altra casa, per le persone della persona</span>
+        </label>
+        {#if derivata}
+          <div class="derivata">
+            <label class="interruttore" for="oraria-derivata">contata dalla casa</label>
+            <select id="oraria-derivata" bind:value={derivedFrom}>
+              {#each CASE_LILLY as casa (casa.numero)}
+                <option value={casa.numero}>{casa.numero}</option>
+              {/each}
+            </select>
+            <p class="suggerimento">Il partner di un fratello è la 7 contata dalla 3, cioè la 9.</p>
+          </div>
+        {/if}
+      </fieldset>
     </div>
 
     <button
       type="submit"
       class="invia"
-      disabled={!canSubmit || loading}
-      aria-describedby={mancanti.length > 0 ? 'mancanti-tema' : undefined}
+      disabled={mancanti.length > 0 || loading}
+      aria-describedby={mancanti.length > 0 ? 'mancanti-oraria' : undefined}
     >
-      {loading ? 'Calcolo…' : 'Calcola il tema'}
+      {loading ? 'Calcolo…' : 'Erigi la figura'}
     </button>
-    <CampiMancanti campi={mancanti} id="mancanti-tema" />
+    <CampiMancanti campi={mancanti} id="mancanti-oraria" />
   {/snippet}
 </ModuloPieghevole>
 
@@ -289,70 +259,148 @@
   <p class="errore" role="alert">{errorMessage}</p>
 {/if}
 
-{#if chart}
+{#if horary}
   <Risultato
-    titolo={placeLabel ?? 'Tema natale'}
-    meta={condizioni(chart)}
-    avvertenze={chart.warnings}
+    titolo={placeLabel ?? 'Tema orario'}
+    meta={condizioni(horary)}
+    avvertenze={[...horary.warnings, ...horary.chart.warnings]}
   >
     <div class="griglia">
       <div class="ruota">
-        <ChartWheel {chart} {evidenza} bind:elemento={disegno} />
-        <LegendaElementi />
-        <StrumentiDisegno
-          svg={disegno}
+        <ChartWheel
+          chart={horary.chart}
           {evidenza}
-          nome={['tema', placeLabel, chart.input.date]}
-          link={() => mostrati ?? chartParameters(birth, opzioniTema)}
+          label="Ruota del tema orario con le posizioni planetarie e i loro aspetti"
+          bind:elemento={disegno}
         />
-        {#if chart.aspects.length > 0}
-          <p class="suggerimento istruzione">
-            Scegli un corpo, qui o nelle tabelle, per isolarne gli aspetti. Resta
-            scelto finché non lo scegli di nuovo.
-          </p>
-        {/if}
+        <LegendaElementi />
+        <StrumentiDisegno svg={disegno} {evidenza} nome={['oraria', placeLabel, horary.chart.input.date]} />
+        <p class="suggerimento istruzione">
+          Scegli un corpo, qui o nelle tabelle, per isolarne gli aspetti.
+        </p>
       </div>
 
       <div class="tabelle">
-        <!-- In cima alla colonna dei dati, non in fondo alla pagina: dopo gli
-             aspetti lo troverebbe solo chi ha scorso tutto. Qui e non sotto la
-             ruota perché quella è appesa, e un elemento appeso non viene spinto
-             da ciò che lo segue — se lo porta sotto, sovrapponendocisi. -->
-        <StrumentiLettura
-          tavola={() => fetchChartCompact(mostrati ?? chartParameters(birth, opzioniTema))}
+        {#if mostrati}
+          {@const p = mostrati}
+          <StrumentiLettura tavola={() => fetchHoraryCompact(p)} {domanda} />
+        {/if}
+
+        <HorarySignificatorTable
+          significators={horary.significators}
+          sameSignificator={horary.sameSignificator}
+          {evidenza}
         />
 
-        <BodyTable bodies={chart.bodies} partOfFortune={chart.partOfFortune} {evidenza} />
+        <HoraryFindingTable
+          titolo="Perfezione"
+          findings={horary.perfections}
+          vuoto={horary.sameSignificator
+            ? 'Un significatore solo: i modi della perfezione fra due pianeti non si cercano.'
+            : 'Nessuno dei modi di pp. 125-126 prima che i significatori cambino segno.'}
+        />
 
-        {#if chart.angles}
-          <AngleTable angles={chart.angles} houses={chart.houses} />
+        <HoraryFindingTable
+          titolo="Impedimenti"
+          findings={horary.impediments}
+          vuoto="Nessuno prima che i significatori cambino segno."
+        />
+
+        <HoraryConsiderationList considerations={horary.considerations} />
+
+        <BodyTable bodies={horary.chart.bodies} {evidenza} />
+
+        {#if horary.chart.angles}
+          <AngleTable angles={horary.chart.angles} houses={horary.chart.houses} />
         {/if}
 
-        <!-- La guardia non è pedanteria: `/api/chart` si fa memorizzare per un
-             giorno, e una risposta in cache può venire da una versione
-             dell'applicazione precedente a questo campo. Senza, chi ha usato il
-             sito ieri troverebbe oggi una pagina bianca invece di un tema — che
-             è il contrario del fallimento parziale che il progetto si è dato. -->
-        {#if chart.distribution}
-          <DistributionTable distribution={chart.distribution} />
-        {/if}
+        <AspectTable aspects={horary.chart.aspects} {evidenza} orbite={horary.chart.orbConvention} />
 
-        <AspectTable aspects={chart.aspects} {evidenza} orbite={chart.orbConvention} />
-
-        <!-- Con la stessa guardia della distribuzione, e una ragione in più:
-             nel tema siderale le dignità occidentali non ci sono. -->
-        {#if chart.dignities}
+        {#if horary.chart.dignities}
           <DignityTable
-            dignities={chart.dignities}
-            houses={chart.houses}
-            sect={chart.sect}
+            dignities={horary.chart.dignities}
+            houses={horary.chart.houses}
+            sect={horary.chart.sect}
             {evidenza}
           />
         {/if}
-        {#if chart.dignities?.lilly}
-          <LillyConditionsTable conditions={chart.dignities.lilly.conditions} {evidenza} />
+        {#if horary.chart.dignities?.lilly}
+          <LillyConditionsTable conditions={horary.chart.dignities.lilly.conditions} {evidenza} />
         {/if}
+
+        {#each horary.courses as course (course.body)}
+          <SignCourseTable {course} />
+        {/each}
+
+        <section>
+          <h3 class="titolo-sezione">Fonte e letture</h3>
+          <p class="fonti">{horary.source}</p>
+          {#each horary.readings as reading, i (i)}
+            <p class="fonti">{reading}</p>
+          {/each}
+        </section>
       </div>
     </div>
   </Risultato>
 {/if}
+
+<style>
+  .fonti {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: var(--testo-tenue);
+  }
+
+  .domanda {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .domanda textarea {
+    resize: vertical;
+  }
+
+  .domanda p {
+    margin: 0;
+  }
+
+  .case ul {
+    list-style: none;
+    margin: 0.5rem 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  /* Le voci sono l'opzione stessa, e si leggono: `interruttore` toglie il
+     maiuscolo delle etichette di campo, e la griglia allinea numero, temi e
+     pagina in colonna. */
+  .case li label {
+    display: grid;
+    grid-template-columns: auto 1.75rem 1fr auto;
+    align-items: baseline;
+    margin-top: 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .derivata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin-top: 0.4rem;
+  }
+
+  .derivata label {
+    margin-top: 0;
+  }
+
+  .derivata select {
+    width: auto;
+  }
+
+  .derivata p {
+    margin: 0;
+  }
+</style>

@@ -27,8 +27,8 @@ describe('isApiRequest', () => {
 
 describe('cacheKey', () => {
   it('conserva la pagina, non i dati di nascita che ha nell\'indirizzo', () => {
-    const indirizzo = new URL('/?date=1980-05-03&time=14:30&locationId=3169070', SITO);
-    expect(cacheKey(indirizzo)).toBe(`${SITO}/`);
+    const indirizzo = new URL('/natale?date=1980-05-03&time=14:30&locationId=3169070', SITO);
+    expect(cacheKey(indirizzo)).toBe(`${SITO}/natale`);
     expect(cacheKey(indirizzo)).not.toContain('1980');
   });
 
