@@ -8,16 +8,16 @@
    * a ogni ricostruzione, e un'informativa che si dice aggiornata senza
    * esserlo dice il falso proprio sul punto in cui deve essere credibile.
    */
-  const AGGIORNAMENTO = '25 agosto 2026';
+  const AGGIORNAMENTO = '28 novembre 2026';
 
   /**
-   * Giorni di conservazione dei log del server.
+   * Giorni di conservazione dei log del server, accessi ed errori.
    *
-   * È una dichiarazione, non una configurazione: va resa vera con la rotazione
-   * dei log sul server che sta davanti all'applicazione. Vedi «Prima di mettere
-   * in rete» nel README.
+   * È una dichiarazione, non una configurazione: va resa vera sul server che
+   * sta davanti all'applicazione, con la rotazione, l'IP abbreviato e
+   * l'indirizzo senza parametri. Vedi «Prima di mettere in rete» nel README.
    */
-  const RITENZIONE_LOG = 7;
+  const RITENZIONE_LOG = 14;
 </script>
 
 <Meta
@@ -100,6 +100,14 @@
 
 <ul>
   <li>
+    Sull'<strong>Astrologia oraria</strong> l'indirizzo si aggiorna dopo il
+    calcolo con l'istante, il luogo e la casa del quesito, così che la figura
+    si possa ritrovare. La domanda che hai scritto <em>non</em> ci finisce, ma
+    la casa ne dice l'argomento (la settima, per esempio, riguarda il partner
+    o un avversario): tienine conto prima di mandare quell'indirizzo a
+    qualcuno.
+  </li>
+  <li>
     Su <strong>Cielo</strong> ed <strong>Elezione</strong> l'indirizzo si
     aggiorna da sé con quello che stai guardando (giorno, ora, fuso, luogo,
     opzioni), così che la pagina si possa ricaricare, mettere fra i segnalibri
@@ -107,7 +115,8 @@
     Sull'Elezione il tema di nascita facoltativo <em>non</em> ci finisce.
   </li>
   <li>
-    Su <strong>Tema natale</strong> e <strong>Transiti</strong> l'indirizzo
+    Su <strong>Tema natale</strong>, <strong>Transiti</strong> e
+    <strong>Vedica</strong> l'indirizzo
     resta pulito, perché lì i dati sono una data e un luogo di nascita. Se vuoi
     condividere un tema c'è il pulsante <em>Copia link</em>, che compone
     l'indirizzo solo in quel momento: da lì in poi quel collegamento porta con
@@ -125,16 +134,29 @@
 </p>
 
 <ul>
-  <li>l'indirizzo IP da cui arriva la richiesta;</li>
+  <li>
+    l'indirizzo IP da cui arriva la richiesta, <strong>abbreviato</strong>:
+    l'ultimo dei quattro numeri di un indirizzo IPv4 e gli ultimi cinque gruppi
+    di un IPv6 non vengono scritti;
+  </li>
   <li>data e ora;</li>
   <li>il percorso richiesto, senza i parametri;</li>
   <li>il codice di risposta e la quantità di dati inviati;</li>
-  <li>il tipo di browser dichiarato (<em>user agent</em>).</li>
+  <li>
+    il tipo di browser dichiarato (<em>user agent</em>), e nessun'altra
+    intestazione della richiesta.
+  </li>
 </ul>
 
 <p>
-  <strong>Finalità:</strong> far funzionare il servizio, diagnosticare i guasti
-  e difenderlo dagli abusi.
+  Un secondo registro tiene le sole richieste finite in errore, con gli stessi
+  dati.
+</p>
+
+<p>
+  <strong>Finalità:</strong> far funzionare il servizio, diagnosticare i guasti,
+  difenderlo dagli abusi, e sapere quanto viene usata ciascuna sezione del sito
+  per decidere come svilupparlo.
   <strong>Base giuridica:</strong> il legittimo interesse del titolare
   (art. 6, par. 1, lett. f del Regolamento UE 2016/679).
   <strong>Conservazione:</strong> {RITENZIONE_LOG} giorni, dopo i quali i
@@ -142,8 +164,12 @@
 </p>
 
 <p>
-  Questi registri non vengono incrociati con altro, non alimentano statistiche
-  di audience e non vengono comunicati a nessuno.
+  Per l'ultima finalità, prima della cancellazione, dai registri si ricava un
+  conteggio: quante richieste ha ricevuto ogni percorso in ogni giorno, e
+  nient'altro. Nel conteggio non c'è nessun indirizzo IP, nessun browser e
+  nessun orario, e non c'è niente che riguardi una persona: per questo, a
+  differenza dei registri, si conserva. I registri non vengono incrociati con
+  altro e non vengono comunicati a nessuno.
 </p>
 
 <h2 id="cookie">Cookie</h2>
@@ -218,7 +244,8 @@
   esiste nessun processo decisionale automatizzato che ti riguardi, e i dati
   non vengono usati per finalità commerciali, pubblicitarie o promozionali,
   né ceduti o venduti a terzi per quelle finalità. Del resto
-  mancherebbe la materia: di te restano un indirizzo IP e un percorso, per
+  mancherebbe la materia: di te restano un indirizzo IP abbreviato e un
+  percorso, per
   {RITENZIONE_LOG} giorni.
 </p>
 
@@ -246,8 +273,8 @@
 <h2>Interfaccia programmatica e server MCP</h2>
 
 <p>
-  Le stesse regole valgono per gli endpoint <code>/api/locations</code> e
-  <code>/api/chart</code>, utilizzabili direttamente, e per il server MCP con
+  Le stesse regole valgono per gli endpoint sotto <code>/api</code>,
+  utilizzabili direttamente, e per il server MCP con
   cui il calcolo viene esposto agli agenti conversazionali: nessuna
   autenticazione, nessuna conservazione delle richieste, gli stessi log
   tecnici. Il server MCP, quando gira sul tuo computer, non produce
@@ -268,7 +295,10 @@
   ripulire. Restano esercitabili sui log tecnici, per il tempo in cui esistono,
   scrivendo al recapito indicato sopra e specificando l'indirizzo IP e il periodo
   di riferimento: sono i soli elementi che permettono di ritrovare le righe
-  che ti riguardano.
+  che ti riguardano. Poiché l'indirizzo è registrato abbreviato, quelle righe
+  si confondono con quelle degli indirizzi vicini al tuo: si possono ritrovare
+  solo insieme a loro. Il conteggio per percorso non contiene niente che ti
+  riguardi, e su quello non c'è nulla da esercitare.
 </p>
 
 <p>

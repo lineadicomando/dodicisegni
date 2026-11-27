@@ -154,10 +154,15 @@ chi usa il programma attraverso la rete, e l'obbligo riguarda il codice che sta
 girando: puntare al repository di qualcun altro non lo assolve. Lo stesso
 indirizzo è il recapito che l'informativa privacy indica.
 
-**La rotazione dei log.** L'informativa dichiara che i log tecnici del server si
-conservano sette giorni. È una dichiarazione, non una configurazione: la rende
-vera il server che sta davanti all'applicazione, e finché non lo si configura
-l'informativa dice il falso.
+**I log.** L'informativa dichiara un registro degli accessi e uno degli
+errori, con l'IP abbreviato (l'ultimo ottetto in IPv4, gli ultimi 80 bit in
+IPv6), il percorso senza parametri, delle intestazioni il solo user agent,
+conservati quattordici giorni; e un conteggio delle richieste per percorso e per
+giorno, ricavato dai registri prima che si cancellino. È una dichiarazione,
+non una configurazione: la rende vera il server che sta davanti
+all'applicazione, e finché non lo si configura l'informativa dice il falso.
+Gli indirizzi delle pagine portano dati di nascita (`/natale?date=…`): un log
+che tenesse i parametri li conserverebbe.
 
 ## Sviluppo
 
