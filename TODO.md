@@ -21,6 +21,10 @@ Fuori dalle voci, il 27 novembre: l'ingresso del sito è diventato l'oraria
 (`/`), il tema natale è su `/natale`, e l'anteprima sociale (Open Graph) è
 su ogni pagina, errore compreso (0.29.0 e 0.29.1, `docs/sessioni.md`).
 
+Il 29 novembre, chiusa la voce 33: il servizio `motore` di `compose.yaml`
+gira sul server come istanza interna per dodicicase, senza porte né vhost
+(`docs/sessioni.md`).
+
 **Da dove si riprende**: voce 49, riga 1f, il Jyotisha, l'ultima scuola
 della prima riga: i sei file sono nello *Stato* della voce.
 
@@ -32,4 +36,3 @@ versione*).
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
 | 49. La revisione di ciò che il 13 novembre non è stato guardato | `49-revisione-resto.md` | media | grande | — | in corso: della riga 1 resta il Jyotisha, poi le righe 2-9 |
-| 33. Un servizio `motore` senza porte in `compose.yaml`, per la rete interna | `33-istanza-interna.md` | alta | piccola | — | riaperta il 29 novembre: servizio in `compose.yaml` fatto e provato in locale, manca il server |

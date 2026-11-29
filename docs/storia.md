@@ -57,6 +57,7 @@ porta il nome del file.
 | 51, `51-oraria-aspetto-malevolo.md` | `a5e8139` |
 | 45, `45-interfaccia-corse.md` | `f43c550` |
 | 46, `46-ricerca-localita.md` | `cf47502` |
+| 33, `33-istanza-interna.md` | `77c3678` |
 
 ## Le versioni
 

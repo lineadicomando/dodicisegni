@@ -379,3 +379,21 @@ si è arrivati. Le tavole delle voci chiuse e delle versioni sono in
   vincoli e della versione passano da `CLAUDE.md` a `docs/vincoli.md`, e le
   fonti da `CLAUDE.md` e `docs/lavorare.md` a `docs/fonti.md`; `CLAUDE.md`
   tiene le regole e l'elenco dei documenti.
+- **29 novembre 2026, voce 33.** Riaperta dal proprietario con la ripresa
+  di dodicicase, e chiusa. In `compose.yaml` il servizio `motore`: stessa
+  immagine, volume delle località in sola lettura, nessuna porta, profilo
+  `motore` perché `docker compose up` in locale non lo avvii. Sul server
+  l'override gli toglie il profilo (`profiles: !reset []`), perché il
+  deploy lancia `up` senza profili, e gli dà IP fisso e alias
+  `dodicisegni-motore.local` sulla rete interna; nessun vhost. Avviato con
+  `docker compose up -d motore`, senza ricostruire né fermare `web`:
+  l'immagine non cambia, perché `compose.yaml` e i `.md` sono in
+  `.dockerignore`. Controllato che l'applicazione non registri le
+  richieste: nel log va solo lo stack di un errore imprevisto
+  (`lib/server/errors.ts`), senza l'indirizzo. Verificato in locale (200
+  dalla rete compose, porta chiusa dall'host) e sul server (200 con
+  `X-Dodicisegni-Version` da un container della rete interna, nessuna
+  data nel log; la prova di contratto di dodicicase passa contro questa
+  istanza). Un inciampo, in `docs/lavorare.md`: da questa cartella
+  l'immagine non si costruisce, perché le icone generate sono collegamenti
+  verso `~/Progetti-dati`. Nessuna versione.
