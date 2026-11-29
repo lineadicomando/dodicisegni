@@ -1,41 +1,12 @@
 # Decisioni prese, da non riaprire
 
 Le scelte di dottrina e di progetto fatte dal proprietario, con la data, la
-voce del `TODO.md` che le ha chieste e la ragione. Prima di proporre una
-strada diversa su uno di questi punti, leggere qui: se una decisione va
-cambiata, la cambia il proprietario, e la voce si aggiorna. I commenti del
-codice rimandano qui con «`docs/decisioni.md`».
+voce che le ha chieste e la ragione. Se una va cambiata, la cambia il
+proprietario. Si legge solo la sezione di ciò che si tocca: `grep -n '^## '
+docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
+«`docs/decisioni.md`».
 
-
-- **La prosa del sito si rivede con la skill di scrittura italiana anti
-  pattern AI, senza «anima» decorativa.** Chiesto dal proprietario il 30
-  ottobre 2026, senza calibrare una voce d'autore: perimetro le pagine
-  informative, il README e i testi visibili delle pagine di calcolo; fuori i
-  documenti di lettura e le descrizioni MCP, che leggono le AI. Si tolgono le
-  negazioni che smentiscono un equivoco che il lettore non ha, le chiuse a
-  effetto che ripetono il paragrafo, le ripetizioni; restano le negazioni
-  che correggono un equivoco reale («due zodiaci non sono due astronomie»)
-  e le frasi che enunciano i principi del sito. Niente prima persona, niente
-  aneddoti: la voce è sobria e impersonale («il sito», «il motore»). Fatti,
-  fonti, link, ancore, tavole e `<Meta>` non si toccano in una revisione di
-  forma. Il lavoro è in `750708f`.
-
-- **Dasha è femminile, con tutti i suoi periodi.** Scelto dal proprietario
-  il 30 ottobre 2026: la dasha, la mahadasha, le antardasha, le
-  pratyantardasha, come il sanscrito *daśā*. Vale per pagine, CLI,
-  documenti, commenti e test; la regola è anche in `CLAUDE.md`, *Stile*.
-
-- **La terza modalità è «mutevole», e «mobile» non nomina nessuna
-  modalità.** Scelto dal proprietario il 30 ottobre 2026, voce 30. Per il
-  greco, il latino, Lilly (p. 88), il sanscrito (*cara*) e la scuola di
-  Bezza i «mobili» sono i cardinali, mentre la divulgazione italiana di oggi
-  chiama così Gemelli, Vergine, Sagittario e Pesci: la parola diceva le due
-  cose anche nel repo. `Modality` è `cardinale | fisso | mutevole`, e il
-  Jyotisha usa le stesse parole (*cara* cardinale, *sthira* fisso,
-  *dvisvabhāva* mutevole; la nota è in testa a `varga.ts`). «Mutevole» e non
-  «comune» perché è la parola che la divulgazione mette accanto a «mobile»;
-  il glossario dice i nomi antichi. Le fonti sono in
-  `texts/occidentale/modalita-nomi-italiani-2026`.
+## L'oraria
 
 - **L'oraria: scuole a pacchetti, e Lilly per prima.** Deciso il 18 e il
   27 ottobre 2026 con la voce 17, chiusa il 30. Un substrato neutro, il
@@ -45,10 +16,8 @@ codice rimandano qui con «`docs/decisioni.md`».
   considerazioni prima del giudizio sono predicati, mai un rifiuto. Non
   entrano il sì o il no né la conversione dei gradi in giorni: li fa chi
   legge, e `ORARIA` dice come li faceva Lilly. Il documento ha un registro
-  attribuito e non è un valore di `SISTEMI`. Dal 29 novembre 2026 non rifiuta
-  più salute, morte, cause e denaro: le giudica con l'avviso del footer (non
-  sostituisce il parere di professionisti), per scelta del proprietario. Il pool dei worker non serve: una domanda costa
-  due decimi di secondo.
+  attribuito e non è un valore di `SISTEMI`. Il pool dei worker non serve:
+  una domanda costa due decimi di secondo.
 
 - **Nel corso, chi applica lo dice il moto reale.** Scelto dal proprietario
   il 30 ottobre 2026, con la voce 17. Ogni incontro del corso porta
@@ -82,6 +51,25 @@ codice rimandano qui con «`docs/decisioni.md`».
   si compie; «have dignity» del quadrato è «non peregrino», mentre
   «essentially well dignified» e «Essentially or Accidentally strong» non si
   calcolano e portano i dati. Le letture stanno in `HORARY_LILLY_READINGS`.
+
+- **Il «malevolent Aspect» di p. 125 è il quadrato o l'opposizione di un
+  terzo, e la Luna cosignificatrice non lo porta.** Scelta del proprietario,
+  14 novembre 2026 (voce 51), dopo la lettura dei luoghi del libro. Per
+  sestile e trigono l'oraria di Lilly dà la condizione per valida quando
+  nessun pianeta, tolti i due significatori e la Luna cosignificatrice,
+  perfeziona un quadrato o un'opposizione con uno dei due prima del loro
+  aspetto. L'aspetto malevolo è un tipo di aspetto (pp. 102, 106, 260), non
+  l'aspetto di un malefico; la Luna è esclusa perché nelle figure di pp. 220
+  e 385-387 Lilly non conta i suoi quadrati e le sue opposizioni, o li conta
+  a favore. Fuori, e dichiarato nei `readings`: la congiunzione con Saturno
+  o Marte e l'aspetto solo in orbita. La proibizione resta quella di
+  pp. 110-111. Il capitolo sul pianeta che impedisce (pp. 184-186) è
+  un'altra dottrina, non entrata. La farebbe riaprire una figura del libro
+  II in cui Lilly nomini un terzo che interviene così e la giudichi
+  diversamente: quelle oltre p. 296 non sono state cercate, tranne il
+  cap. LIX.
+
+## Le scuole occidentali
 
 - **Le dignità occidentali: due colonne di default, le scuole a richiesta,
   e la riga moderna non è una scuola.** Il default, scelto il 18 ottobre
@@ -133,72 +121,6 @@ codice rimandano qui con «`docs/decisioni.md`».
   e punteggio. Le ricezioni restano quelle comuni: la definizione è di
   Lilly, e contarla sulle tavole di Tolomeo mescolerebbe le scuole.
 
-- **Il glossario è una pagina per famiglia, e le parti indiane di `/metodo`
-  sono pagine proprie.** Scelto dal proprietario il 28 ottobre 2026, con la
-  voce 8: `/glossario` più `tema`, `tempo` e `jyotisha`; `/metodo/nakshatra`,
-  `dasha`, `varga`, `drishti` e `panchanga`. Il glossario dice che cos'è un
-  termine e rimanda, `/metodo` dichiara con quale convenzione lo si calcola: il
-  taglio è scritto in testa a
-  `apps/web/src/routes/(informativa)/glossario/jyotisha/+page.svelte`. Niente
-  marcature FAQ, per la ragione scritta sopra `strutturati` in `Meta.svelte`;
-  i cappelli delle sezioni restano come sono.
-
-- **Il dominio non entra nel codice.** `Meta.svelte` compone gli indirizzi da
-  `page.url.origin`, e in produzione è `ORIGIN` a dirlo: il cambio di dominio è
-  configurazione. Da SvelteKit 3 è configurazione della build e non
-  dell'avvio, perché `paths.origin` finisce nel server compilato: cambiare
-  dominio vuol dire rifare la build, o l'immagine. Scelto il 18 ottobre 2026
-  contro l'alternativa degli header del proxy (`PROTOCOL_HEADER`,
-  `HOST_HEADER`), che avrebbe lasciato l'immagine indipendente dal dominio ma
-  appesa alla configurazione del proxy.
-
-- **Il dominio principale è `https://dodicisegni.it`, senza `www`.** Scelto
-  dal proprietario il 30 ottobre 2026, con la voce 28. Coincide col nome del
-  sito (`SITE_NAME`), quello che Google mostra accanto all'indirizzo; una parola
-  chiave nel dominio non pesa sul posizionamento, e `12segni` resta il nome
-  breve e il dominio di servizio (la riga qui sotto). Senza `www` perché è
-  più corto e il sito non ha cookie da separare. `www.dodicisegni.it`,
-  `12segni.it` e `www.12segni.it` reindirizzano lì, con percorso e query,
-  così chi sente «dodici segni» e scrive `12segni` arriva lo stesso.
-
-- **`12segni` non è un secondo marchio.** È il dominio di servizio e il nome
-  breve sotto l'icona, dove sette caratteri sono il tetto. Nella prosa il nome
-  è uno solo.
-
-- **L'ingresso del sito è l'astrologia oraria.** Scelto dal proprietario il
-  27 novembre 2026 (0.29.0). `/` è l'oraria, prima voce del menù col nome
-  «Astrologia oraria» (minuscola come «Tema natale»); il tema natale è su
-  `/natale`. I collegamenti vecchi non si rompono: `lib/rinvii.ts`, chiamato
-  da `hooks.server.ts`, manda con un 301 `/?date=…` senza `house` (un tema
-  natale condiviso col «Copia link») a `/natale`, e `/oraria` a `/`. Le due
-  pagine si distinguono da `house`, che un'oraria completa porta sempre e un
-  tema natale mai. Slogan e descrizione del sito (`lib/project.ts`) aprono
-  con l'oraria; nello slogan «vedica» e non «Jyotisha», perché lo capisce
-  chi non è del mestiere. Ogni sezione, ingresso compreso, si intitola col
-  suo nome: `SITE_TAGLINE` non è più un titolo, solo lo `slogan` dei dati
-  strutturati.
-
-- **L'anteprima sociale è il sigillo, uguale per tutte le pagine.** Scelto dal
-  proprietario il 27 novembre 2026 (0.29.1), fra il sigillo senza scritte di
-  oggi (`static/og.png`) e il marchio intero con ☉ ☽ e il nome, che avrebbe
-  chiesto glifi e testo convertiti in tracciati (la build Docker non ha
-  font, `scripts/build-icons.mjs`). I tag stanno in
-  `components/AnteprimaSociale.svelte`, usato da `Meta` e dalla pagina
-  d'errore; quest'ultima senza `og:url` né canonico.
-
-- **I transiti attivi non hanno un'interfaccia web, né un punteggio.**
-  `find_active_transits`, `/api/transits/active` e `--attivi` servono agli
-  agenti e alla riga di comando: la pagina e la tabella Svelte no. E nessun
-  indice di intensità del periodo, che sarebbe un peso senza autore: si
-  espongono i componenti (bordi, orbita ai bordi, perfezioni, avvicinamento
-  massimo). Deciso con la voce 7.
-
-- **Il linter ha regole e nessun formattatore.** ESLint con typescript-eslint
-  e eslint-plugin-svelte, regole scelte una per una e nessun preset acceso in
-  blocco (`eslint.config.js` dice perché ciascuna). Un formattatore
-  rifluirebbe la prosa dei commenti, che è mandata a capo a mano. Deciso il
-  27 ottobre 2026, con la voce 9.
-
 - **Le orbite degli aspetti sono convenzioni nominate.** Greene (la
   predefinita di Astrodienst) per il tema e il cielo, con Leo (1928) e Lilly
   (1647, le *moieties*, dalla voce 17) in alternativa; Hand, 1°, per
@@ -207,6 +129,8 @@ codice rimandano qui con «`docs/decisioni.md`».
   18, scegliendo come predefinita la più diffusa. Le orbite senza autore che
   c'erano prima (8/7/5 con +2° ai luminari; 2/1,5/1 nei transiti) sono
   uscite: erano un ibrido di Leo e Astrolog.
+
+## Il Jyotisha
 
 - **Il D-2 si fa con più convenzioni nominate, Parashara predefinita.** Hora
   del Sole e della Luna come nei testi, e Leone-Cancro accanto, dichiarata
@@ -317,6 +241,35 @@ codice rimandano qui con «`docs/decisioni.md`».
   4200 carte, 26 arudha su 37800; dove l'arudha c'è, coincide con quello
   del grado «del varga» (`arudha-graha.test.ts`).
 
+## Il motore e le risposte
+
+- **I transiti attivi non hanno un'interfaccia web, né un punteggio.**
+  `find_active_transits`, `/api/transits/active` e `--attivi` servono agli
+  agenti e alla riga di comando: la pagina e la tabella Svelte no. E nessun
+  indice di intensità del periodo, che sarebbe un peso senza autore: si
+  espongono i componenti (bordi, orbita ai bordi, perfezioni, avvicinamento
+  massimo). Deciso con la voce 7.
+
+- **Prima dell'ora unica l'ora non si corregge col meridiano del luogo: si
+  dichiara.** Scelta del proprietario, 14 novembre 2026 (voce 42). Lo stesso
+  scarto del database dei fusi è il tempo locale della città di riferimento
+  oppure l'ora legale di un paese che ha adottato il tempo della capitale, e
+  il runtime non dice quale; e un atto non dice quale orologio guardasse chi
+  l'ha scritto. Il motore avverte e lascia l'ora com'è; chi vuole il tempo
+  del luogo lo chiede per nome, con `clock` (voce 50, chiusa lo stesso
+  giorno): tempo medio o tempo vero, accanto al fuso e non al suo posto.
+
+- **Un elenco troppo lungo si rifiuta, non si tronca, e solo dove lo legge un
+  agente.** Scelta del proprietario, 14 novembre 2026 (voce 43). Oltre
+  `MAX_READABLE_ROWS` righe i tool MCP e il testo compatto delle rotte
+  rispondono `RISPOSTA_TROPPO_LUNGA` con il modo di restringere: un elenco
+  tagliato si legge come intero. Il JSON delle rotte non ha tetto, perché lo
+  legge un programma (l'interfaccia, chi chiama in rete) e toglierglielo
+  cambierebbe una risposta che oggi usa senza danno. Il numero, mille, è
+  nostro: tiene la risposta sotto i centomila caratteri.
+
+## Il pool e il server MCP
+
 - **Il server MCP non ha un pool, e non gli serve**: è un processo per client,
   sul trasporto stdio, e non c'è nessun'altra richiesta da tenere in attesa.
 
@@ -329,6 +282,7 @@ codice rimandano qui con «`docs/decisioni.md`».
   motore e delle effemeridi. Va
   riguardato solo se la concorrenza sul sito pubblico diventa seria, e non da
   dentro il motore.
+
 - **Un thread del pool non si termina mai a metà di un calcolo.**
   `worker.terminate()` mentre il thread è dentro `calc_ut` fa cadere l'intero
   processo con `FATAL ERROR: Error::ThrowAsJavaScriptException napi_throw`,
@@ -338,46 +292,118 @@ codice rimandano qui con «`docs/decisioni.md`».
   butta. Per questo dopo una raffica di richieste abbandonate chi arriva
   aspetta ancora i lavori già in volo, al più uno per thread: misurato il 13
   novembre 2026, cinque secondi invece di ventiquattro.
+
 - **La coda del pool tiene al più quattro incarichi per thread**
   (`CODA_MASSIMA`), e oltre si risponde 503 `SERVER_OCCUPATO` subito. Il
   numero è nostro e non viene da una misura del traffico: con i due secondi
   scarsi del lavoro più lungo, l'ultimo della coda aspetta una decina di
   secondi. Si riguarda con la concorrenza vera del sito.
-- **Prima dell'ora unica l'ora non si corregge col meridiano del luogo: si
-  dichiara.** Scelta del proprietario, 14 novembre 2026 (voce 42). Lo stesso
-  scarto del database dei fusi è il tempo locale della città di riferimento
-  oppure l'ora legale di un paese che ha adottato il tempo della capitale, e
-  il runtime non dice quale; e un atto non dice quale orologio guardasse chi
-  l'ha scritto. Il motore avverte e lascia l'ora com'è; chi vuole il tempo
-  del luogo lo chiede per nome, con `clock` (voce 50, chiusa lo stesso
-  giorno): tempo medio o tempo vero, accanto al fuso e non al suo posto.
-- **Un elenco troppo lungo si rifiuta, non si tronca, e solo dove lo legge un
-  agente.** Scelta del proprietario, 14 novembre 2026 (voce 43). Oltre
-  `MAX_READABLE_ROWS` righe i tool MCP e il testo compatto delle rotte
-  rispondono `RISPOSTA_TROPPO_LUNGA` con il modo di restringere: un elenco
-  tagliato si legge come intero. Il JSON delle rotte non ha tetto, perché lo
-  legge un programma (l'interfaccia, chi chiama in rete) e toglierglielo
-  cambierebbe una risposta che oggi usa senza danno. Il numero, mille, è
-  nostro: tiene la risposta sotto i centomila caratteri.
+
+## Il sito, la lingua e il progetto
+
+- **La prosa del sito si rivede con la skill di scrittura italiana anti
+  pattern AI, senza «anima» decorativa.** Chiesto dal proprietario il 30
+  ottobre 2026, senza calibrare una voce d'autore: perimetro le pagine
+  informative, il README e i testi visibili delle pagine di calcolo; fuori i
+  documenti di lettura e le descrizioni MCP, che leggono le AI. Si tolgono le
+  negazioni che smentiscono un equivoco che il lettore non ha, le chiuse a
+  effetto che ripetono il paragrafo, le ripetizioni; restano le negazioni
+  che correggono un equivoco reale («due zodiaci non sono due astronomie»)
+  e le frasi che enunciano i principi del sito. Niente prima persona, niente
+  aneddoti: la voce è sobria e impersonale («il sito», «il motore»). Fatti,
+  fonti, link, ancore, tavole e `<Meta>` non si toccano in una revisione di
+  forma. Il lavoro è in `750708f`.
+
+- **Dasha è femminile, con tutti i suoi periodi.** Scelto dal proprietario
+  il 30 ottobre 2026: la dasha, la mahadasha, le antardasha, le
+  pratyantardasha, come il sanscrito *daśā*. Vale per pagine, CLI,
+  documenti, commenti e test; la regola è anche in `CLAUDE.md`, *Stile*.
+
+- **La terza modalità è «mutevole», e «mobile» non nomina nessuna
+  modalità.** Scelto dal proprietario il 30 ottobre 2026, voce 30. Per il
+  greco, il latino, Lilly (p. 88), il sanscrito (*cara*) e la scuola di
+  Bezza i «mobili» sono i cardinali, mentre la divulgazione italiana di oggi
+  chiama così Gemelli, Vergine, Sagittario e Pesci: la parola diceva le due
+  cose anche nel repo. `Modality` è `cardinale | fisso | mutevole`, e il
+  Jyotisha usa le stesse parole (*cara* cardinale, *sthira* fisso,
+  *dvisvabhāva* mutevole; la nota è in testa a `varga.ts`). «Mutevole» e non
+  «comune» perché è la parola che la divulgazione mette accanto a «mobile»;
+  il glossario dice i nomi antichi. Le fonti sono in
+  `texts/occidentale/modalita-nomi-italiani-2026`.
+
+- **Il glossario è una pagina per famiglia, e le parti indiane di `/metodo`
+  sono pagine proprie.** Scelto dal proprietario il 28 ottobre 2026, con la
+  voce 8: `/glossario` più `tema`, `tempo` e `jyotisha`; `/metodo/nakshatra`,
+  `dasha`, `varga`, `drishti` e `panchanga`. Il glossario dice che cos'è un
+  termine e rimanda, `/metodo` dichiara con quale convenzione lo si calcola: il
+  taglio è scritto in testa a
+  `apps/web/src/routes/(informativa)/glossario/jyotisha/+page.svelte`. Niente
+  marcature FAQ, per la ragione scritta sopra `strutturati` in `Meta.svelte`;
+  i cappelli delle sezioni restano come sono.
+
+- **Il dominio non entra nel codice.** `Meta.svelte` compone gli indirizzi da
+  `page.url.origin`, e in produzione è `ORIGIN` a dirlo: il cambio di dominio è
+  configurazione. Da SvelteKit 3 è configurazione della build e non
+  dell'avvio, perché `paths.origin` finisce nel server compilato: cambiare
+  dominio vuol dire rifare la build, o l'immagine. Scelto il 18 ottobre 2026
+  contro l'alternativa degli header del proxy (`PROTOCOL_HEADER`,
+  `HOST_HEADER`), che avrebbe lasciato l'immagine indipendente dal dominio ma
+  appesa alla configurazione del proxy.
+
+- **Il dominio principale è `https://dodicisegni.it`, senza `www`.** Scelto
+  dal proprietario il 30 ottobre 2026, con la voce 28. Coincide col nome del
+  sito (`SITE_NAME`), quello che Google mostra accanto all'indirizzo; una parola
+  chiave nel dominio non pesa sul posizionamento, e `12segni` resta il nome
+  breve e il dominio di servizio (la riga qui sotto). Senza `www` perché è
+  più corto e il sito non ha cookie da separare. `www.dodicisegni.it`,
+  `12segni.it` e `www.12segni.it` reindirizzano lì, con percorso e query,
+  così chi sente «dodici segni» e scrive `12segni` arriva lo stesso.
+
+- **`12segni` non è un secondo marchio.** È il dominio di servizio e il nome
+  breve sotto l'icona, dove sette caratteri sono il tetto. Nella prosa il nome
+  è uno solo.
+
+- **L'ingresso del sito è l'astrologia oraria.** Scelto dal proprietario il
+  27 novembre 2026 (0.29.0). `/` è l'oraria, prima voce del menù col nome
+  «Astrologia oraria» (minuscola come «Tema natale»); il tema natale è su
+  `/natale`. I collegamenti vecchi non si rompono: `lib/rinvii.ts`, chiamato
+  da `hooks.server.ts`, manda con un 301 `/?date=…` senza `house` (un tema
+  natale condiviso col «Copia link») a `/natale`, e `/oraria` a `/`. Le due
+  pagine si distinguono da `house`, che un'oraria completa porta sempre e un
+  tema natale mai. Slogan e descrizione del sito (`lib/project.ts`) aprono
+  con l'oraria; nello slogan «vedica» e non «Jyotisha», perché lo capisce
+  chi non è del mestiere. Ogni sezione, ingresso compreso, si intitola col
+  suo nome: `SITE_TAGLINE` non è più un titolo, solo lo `slogan` dei dati
+  strutturati.
+
+- **L'anteprima sociale è il sigillo, uguale per tutte le pagine.** Scelto dal
+  proprietario il 27 novembre 2026 (0.29.1), fra il sigillo senza scritte di
+  oggi (`static/og.png`) e il marchio intero con ☉ ☽ e il nome, che avrebbe
+  chiesto glifi e testo convertiti in tracciati (la build Docker non ha
+  font, `scripts/build-icons.mjs`). I tag stanno in
+  `components/AnteprimaSociale.svelte`, usato da `Meta` e dalla pagina
+  d'errore; quest'ultima senza `og:url` né canonico.
+
+- **Il linter ha regole e nessun formattatore.** ESLint con typescript-eslint
+  e eslint-plugin-svelte, regole scelte una per una e nessun preset acceso in
+  blocco (`eslint.config.js` dice perché ciascuna). Un formattatore
+  rifluirebbe la prosa dei commenti, che è mandata a capo a mano. Deciso il
+  27 ottobre 2026, con la voce 9.
+
 - **`ruota` e `lettura` restano AGPL, come tutto il repo.** Scelta del
   proprietario, 14 novembre 2026 (voce 34). La doppia licenza serviva a
   dodicicase, che è fermo. Se si riapre, la condizione che la rendeva
   possibile va ricontrollata: un solo autore su quei pacchetti
   (`git shortlog -sne HEAD -- packages/ruota packages/lettura`).
-- **Il «malevolent Aspect» di p. 125 è il quadrato o l'opposizione di un
-  terzo, e la Luna cosignificatrice non lo porta.** Scelta del proprietario,
-  14 novembre 2026 (voce 51), dopo la lettura dei luoghi del libro. Per
-  sestile e trigono l'oraria di Lilly dà la condizione per valida quando
-  nessun pianeta, tolti i due significatori e la Luna cosignificatrice,
-  perfeziona un quadrato o un'opposizione con uno dei due prima del loro
-  aspetto. L'aspetto malevolo è un tipo di aspetto (pp. 102, 106, 260), non
-  l'aspetto di un malefico; la Luna è esclusa perché nelle figure di pp. 220
-  e 385-387 Lilly non conta i suoi quadrati e le sue opposizioni, o li conta
-  a favore. Fuori, e dichiarato nei `readings`: la congiunzione con Saturno
-  o Marte e l'aspetto solo in orbita. La proibizione resta quella di
-  pp. 110-111. Il capitolo sul pianeta che impedisce (pp. 184-186) è
-  un'altra dottrina, non entrata. La farebbe riaprire una figura del libro
-  II in cui Lilly nomini un terzo che interviene così e la giudichi
-  diversamente: quelle oltre p. 296 non sono state cercate, tranne il
-  cap. LIX.
 
+- **I documenti di lettura non rifiutano temi: portano l'avviso del
+  footer.** Scelto dal proprietario il 29 novembre 2026 (0.30.0). L'oraria
+  rifiutava salute, morte, cause e denaro, e il tema natale e vedico
+  vietavano le consulenze mediche, psichiatriche, legali e finanziarie:
+  troppo restrittivo. Ora i tre documenti (`packages/lettura/src/`) ripetono
+  la frase del footer, che il sito non sostituisce il parere di
+  professionisti per questioni mediche, legali, finanziarie o altro, e
+  chiedono di ricordarla in una riga quando la domanda o la lettura toccano
+  quei temi; l'oraria le giudica come le altre. Lo dicono anche le
+  descrizioni di `compute_horary` e `lettura_oraria`. Restano i divieti di
+  diagnosi, di previsioni datate e di numeri fortunati.

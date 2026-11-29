@@ -3,7 +3,8 @@
 Due tavole da consultare, non da leggere: in quale commit si rilegge una voce
 chiusa, e che cosa ha portato ogni versione. Il racconto delle sessioni (che
 cosa si è scelto strada facendo, che cosa si è misurato) sta in
-`docs/sessioni.md`, e si cerca per parola o per numero di voce.
+`docs/sessioni.md` (le più vecchie in `docs/archivio/`), e si cerca per
+parola o per numero di voce.
 
 ## Le voci chiuse
 

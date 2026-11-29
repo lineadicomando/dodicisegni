@@ -75,8 +75,8 @@ I file senza cartella stanno in `packages/core/src/`.
    dei quattro difetti del 13 novembre avevano accanto una prova che
    guardava altro. Da cercare: prove che controllano solo che un avviso
    esista, e casi di bordo che il nome promette e il corpo non tocca.
-9. **La produzione**: i log (la promessa di `/privacy` sulle query string,
-   che serve anche alla voce 33) e il comportamento dietro Cloudflare. Le
+9. **La produzione**: i log (la promessa di `/privacy` sulle query string;
+   la voce 33, chiusa, l'ha controllata per l'istanza interna) e il comportamento dietro Cloudflare. Le
    intestazioni sono fatte (`hooks.server.ts`); una Content-Security-Policy
    non c'è, per scelta. Con questa riga: il controllo dei `.txt` di
    GeoNames (`looksLikeTable` in `packages/geo/scripts/import-geonames.mjs`,

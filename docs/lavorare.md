@@ -48,11 +48,9 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `--lon`, `--tz`. La tabella compatta del Jyotisha si vede con `--zodiaco
   siderale --lettura --sistema jyotisha` (i varga, con `--varga`, si
   stampano senza `--lettura`), le dignità di una scuola con `--dignita
-  <scuola>` e una nascita con l'ora, perché ci sia la setta.
-
+  <scuola>` e una nascita con l'ora, perché ci sia la setta;
 - **il lint si guarda intero, e prima di ogni commit**: `npm run lint | tail
-  -1` è una riga vuota anche quando ci sono errori. Tre tag (0.20.0–0.22.0)
-  sono usciti senza passarlo. I più frequenti: un controllo che i tipi danno
+  -1` è una riga vuota anche quando ci sono errori. I più frequenti: un controllo che i tipi danno
   per inutile (`no-unnecessary-condition`) su un valore che a runtime può
   arrivare sbagliato, e lì si allarga il tipo della variabile invece di
   togliere il controllo; le asserzioni di tipo superflue nelle prove, che
@@ -70,7 +68,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - per provare una corsa fra due richieste in un browser si sostituisce
   `window.fetch` dalla console con una versione che ritarda la prima
   chiamata e registra se il suo `signal` risulta annullato: è come sono
-  state chiuse le corse della voce 45 (`docs/sessioni.md`). I campi legati
+  state chiuse le corse della voce 45
+  (`docs/archivio/sessioni-fino-al-14-novembre-2026.md`). I campi legati
   con `bind:value` si cambiano assegnando `.value` e lanciando un evento
   `input` con `bubbles: true`;
 - `npm test` con la macchina carica (un `pdftoppm`, una build) fa scadere
@@ -124,7 +123,8 @@ Chiudere: togliere la riga dal `TODO.md`, `git rm` del suo file in
   aperta e chiusa nella stessa sessione vuole quindi due commit) e, se la
   versione si muove, la riga nella tavola delle versioni;
 - in `docs/sessioni.md` che cosa si è scelto e misurato;
-- in `docs/decisioni.md` le scelte che restano valide;
+- in `docs/decisioni.md`, nella sezione del suo ambito, le scelte che
+  restano valide;
 - nel `TODO.md`, *Dove siamo*.
 
 Aprire: il contrario, col numero dopo l'ultimo (il `TODO.md` dice quale), e

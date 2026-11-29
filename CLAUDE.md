@@ -13,12 +13,12 @@ voci aperte). Il resto si legge quando serve, cercando per parola:
 |---|---|
 | `docs/voci/<n>-<nome>.md` | una voce aperta per intero; si legge solo quella su cui si lavora |
 | `docs/vincoli.md` | il perché di ogni vincolo e delle regole della versione |
-| `docs/decisioni.md` | le scelte già prese, da non ridiscutere |
+| `docs/decisioni.md` | le scelte già prese, da non ridiscutere, divise per ambito |
 | `docs/esaminato.md` | cose cercate o controllate e lasciate stare |
 | `docs/lavorare.md` | gli inciampi noti, come si prova, come si chiude e si apre una voce |
 | `docs/fonti.md` | come si salvano e si leggono le fonti testuali |
 | `docs/storia.md` | in quale commit si rilegge una voce chiusa; che cosa ha portato ogni versione |
-| `docs/sessioni.md` | il racconto delle sessioni, da cercare per numero di voce |
+| `docs/sessioni.md` | il racconto delle sessioni, da cercare per numero di voce; le più vecchie in `docs/archivio/` |
 
 ## Mappa
 
