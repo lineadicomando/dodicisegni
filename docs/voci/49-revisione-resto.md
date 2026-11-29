@@ -19,7 +19,7 @@ niente. Chiusa una riga, la si segna qui sotto e la si toglie dall'elenco.
 
 | Riga | Stato |
 |---|---|
-| 1a-1e. Lilly, Tolomeo, Valente, Bonatti, il filo comune (`dignita-tema.ts`, `constants.ts`) | fatte il 14 e 15 novembre 2026: due difetti (voce 51 → 0.27.0; una citazione di Bonatti → 0.28.0), le letture dichiarate nei commenti. Il racconto in `docs/sessioni.md`, «Voce 49, prima riga» |
+| 1a-1e. Lilly, Tolomeo, Valente, Bonatti, il filo comune (`dignita-tema.ts`, `constants.ts`) | fatte il 14 e 15 novembre 2026: due difetti (voce 51 → 0.27.0; una citazione di Bonatti → 0.28.0), le letture dichiarate nei commenti. Il racconto in `docs/archivio/sessioni-voce-49-riga-1.md` |
 | 1f. Il Jyotisha: `dignita-parashara.ts`, `maitri.ts`, `vimshopaka.ts`, `varga-buoni.ts`, `arudha.ts`, `arudha-graha.ts` | **la prossima**. Le fonti: il BPHS di Santhanam (`texts/jyotisha/bphs-santhanam-1992-vol1` e `-vol2`) per i primi cinque; Narasimha Rao, *Integrated Approach* (`narasimha-rao-vedic-astrology-integrated-approach-2000`), per `arudha-graha.ts` e in parte `varga-buoni.ts`. Quali śloka e paragrafi per ogni file lo dice `texts/INDICE.md` |
 | 2–9 | da fare |
 
@@ -33,7 +33,7 @@ I file senza cartella stanno in `packages/core/src/`.
    quali pagine, per ogni file, lo dice `texts/INDICE.md`), e nel conto
    vanno le costanti senza una pagina accanto. Le scuole fatte sono nello
    *Stato*; il racconto di ciascuna, con quello che è stato lasciato, è in
-   `docs/sessioni.md` (cercare «Voce 49, prima riga»). Una lettura che il
+   `docs/archivio/sessioni-voce-49-riga-1.md`. Una lettura che il
    codice segue senza dirlo si dichiara nel commento, con il luogo che la
    regge; se il testo non la regge, è un difetto.
 2. **Il Jyotisha, letto senza i commenti o solo per l'aritmetica**:

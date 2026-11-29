@@ -2,34 +2,9 @@
 
 Cose cercate, lette o misurate e lasciate fuori, con il perché: servono a
 non rifare la stessa indagine. Ciascuna dice che cosa la farebbe riaprire.
+Si legge solo la sezione di ciò che si tocca (`grep -n '^## '`).
 
-
-**Esilio e ricezione in Valente.** Cercati il 30 ottobre 2026 (voce 26)
-nell'indice II di Kroll, lettere δ, ε e υ, e riletti i luoghi. ὑποδοχεύς
-(«ricevitore», pp. 103 e 105) è in II.31 il signore del segno in cui sta un
-luminare, sinonimo di οἰκοδεσπότης, come annota Kroll a p. 102: il
-dispositore, non una ricezione fra due pianeti. ἐναντίαι μοῖραι (p. 70, 16)
-sono gradi «contrari», non il segno opposto al domicilio. Nessun lemma per
-l'esilio. Le ricezioni di `valente` restano quelle comuni, come dice
-`VALENS_RECEPTION_SOURCE`, e la scuola non ha esilio, come dice la sua riga
-`source`. Le trascrizioni in `texts/occidentale/valente-anthologiae-kroll-1908`.
-
-**Due verifiche sulla hora, senza esito.** Dalla voce 5, chiusa il 30
-ottobre 2026. *La Kashinatha su Leone e Cancro*: il motore segue Rao
-(2003), «Leo and Cancer form a pair», e manda la hora del Sole al Leone e
-quella della Luna al Cancro anche lì; PyJHora manda tutto il Leone al Leone
-e tutto il Cancro al Cancro (`planet_hora_dict_for_odd_even_signs`). La
-carta 1 di Rao (p. 4 del PDF, trascritta) non distingue le due letture, e
-che cosa faccia Jagannatha Hora non si trova in rete (cercato il 30 ottobre
-2026); servirebbe il programma, che gira su Windows. Se Rao stesso, in un
-testo successivo, la desse come PyJHora, cambiano la riga `source` della
-Kashinatha in `hora.ts` e il test della coppia in `varga.test.ts`. *La
-parivritti alternata*, che PyJHora chiama «Somanatha» (dispari dall'Ariete in
-avanti, pari dai Pesci all'indietro): cercata lo stesso giorno, compare come
-voce di menù anche in Deva Guru («D2 Somanath», accanto a un «D2
-Samasaptaka»; `texts/tecnica/deva-guru-varga-2026`), dove «Somanath» è il
-nome di una famiglia di varga (D-2, D-3, D-9), ma nessuno ne scrive la regola
-con un nome. Entra solo con un autore.
+## L'oraria di Lilly e le altre
 
 **Le scuole d'oraria che verranno, non pianificate.** Note dalla voce 17.
 Ciascuna sarebbe un classificatore sul corso di `corso.ts` e un pacchetto di
@@ -63,6 +38,44 @@ con miniature delle pagine, perché l'OCR non le legge. Sono state cercate e
 lette tutte le figure fra le pagine PDF 200 e 330 (stampate 166-296); il
 libro II continua oltre, e lì non sono state cercate.
 
+**Le tavole di Lilly, rilette il 14 novembre 2026 (voce 49).** Le tavole di
+pp. 104, 115 e 145, i moti medi di pp. 57-80 e le soglie di pp. 113 e 122
+sono state confrontate una per una con l'immagine della pagina e combaciano
+con `dignita-lilly.ts`, `condizioni-lilly.ts` e `oraria-lilly.ts`; il
+dettaglio è in
+`docs/archivio/sessioni-voce-49-riga-1.md`. Non vanno ricontrollate finché quei file
+non cambiano. La frustrazione estesa a ogni aspetto e la ricezione mutua
+mista che non conta sono letture dichiarate, non sviste: le farebbe riaprire
+un luogo del libro II in cui Lilly le applica diversamente.
+
+**Le rappresentazioni grafiche in *Christian Astrology*.** Cercate il 30
+novembre 2026 su tutte le 894 pagine del PDF, a miniatura, guardando poi da
+vicino quelle che le voci 52-55 citano. Entrano in quelle voci la figura
+quadrata col cartiglio, il corso della Luna, gli antiscia e lo speculum.
+Lasciate: le cornici tonde, stellate e ornate (pp. 177, 196, 385, 399, 437,
+439: stesso contenuto della quadrata); la conta delle testimonianze pro e
+contro (p. 241: pesarle è già giudicare); la tavola per i giorni critici
+della malattia (p. 294); le due colonne di fortezze e debolezze
+(pp. 178-180: il dato c'è già in `LillyConditionsTable.svelte`). Lilly non
+traccia linee d'aspetto in nessuna delle figure guardate da vicino. Figure
+viste a miniatura oltre quelle già lette, in pagine del PDF (la stampata è
+N − 34 dove si è controllato): 419, 423, 424, 426, 429, 431, 433, 435, 449,
+451, 453, 455, 470, 471, 473, 476, 486, 489, 501, 502, 504, 505, 507 (libro
+II); 534, 770, 776 (libro III). Se una dottrina nuova le chiede, si parte da
+qui.
+
+## Le scuole occidentali
+
+**Esilio e ricezione in Valente.** Cercati il 30 ottobre 2026 (voce 26)
+nell'indice II di Kroll, lettere δ, ε e υ, e riletti i luoghi. ὑποδοχεύς
+(«ricevitore», pp. 103 e 105) è in II.31 il signore del segno in cui sta un
+luminare, sinonimo di οἰκοδεσπότης, come annota Kroll a p. 102: il
+dispositore, non una ricezione fra due pianeti. ἐναντίαι μοῖραι (p. 70, 16)
+sono gradi «contrari», non il segno opposto al domicilio. Nessun lemma per
+l'esilio. Le ricezioni di `valente` restano quelle comuni, come dice
+`VALENS_RECEPTION_SOURCE`, e la scuola non ha esilio, come dice la sua riga
+`source`. Le trascrizioni in `texts/occidentale/valente-anthologiae-kroll-1908`.
+
 **Alan Leo come scuola delle dignità.** Letto il 30 ottobre 2026 (voce 19),
 in `texts/occidentale/leo-how-to-judge-a-nativity-1928/trascrizioni.md`.
 Nella 4ª ed. di *How to Judge a Nativity* (p. 27, testo del 1903) i domicili
@@ -75,22 +88,43 @@ per leggere l'Ascendente, coi signori tradizionali e aggiunte moderne non
 sistematiche («Saturn or Uranus»), non una dignità. Una scuola «leo»
 dovrebbe scegliere fra le sue edizioni: è una dottrina nostra.
 
-**Le relazioni dei nodi e la debolezza del 6.53, nel Jyotisha.** Ferme
-senza fonte (voce 19). Santhanam (vol. I, p. 41) dà le relazioni di Rahu e
-Ketu secondo altri testi, non secondo 3.55; *durbalāḥ* di 6.53 non ha una
-soglia nel verso. Entrano se una fonte con un nome le dà.
-
 **I punti 5-4-3-2-1 «medievali».** I siti li attribuiscono alla tradizione
 medievale senza un testo. In Bonatti non ci sono: i capitoli delle dignità
 non danno punti, e il solo conto (trattato delle rivoluzioni, PDF p. 484) è
 domicilio 5, esaltazione 4, termine 5, triplicità 3, per scegliere il
 signore dell'anno. Da cercare in al-Qabīṣī o Ibn Ezra, se mai servisse.
 
+## Il Jyotisha
+
+**Due verifiche sulla hora, senza esito.** Dalla voce 5, chiusa il 30
+ottobre 2026. *La Kashinatha su Leone e Cancro*: il motore segue Rao
+(2003), «Leo and Cancer form a pair», e manda la hora del Sole al Leone e
+quella della Luna al Cancro anche lì; PyJHora manda tutto il Leone al Leone
+e tutto il Cancro al Cancro (`planet_hora_dict_for_odd_even_signs`). La
+carta 1 di Rao (p. 4 del PDF, trascritta) non distingue le due letture, e
+che cosa faccia Jagannatha Hora non si trova in rete (cercato il 30 ottobre
+2026); servirebbe il programma, che gira su Windows. Se Rao stesso, in un
+testo successivo, la desse come PyJHora, cambiano la riga `source` della
+Kashinatha in `hora.ts` e il test della coppia in `varga.test.ts`. *La
+parivritti alternata*, che PyJHora chiama «Somanatha» (dispari dall'Ariete in
+avanti, pari dai Pesci all'indietro): cercata lo stesso giorno, compare come
+voce di menù anche in Deva Guru («D2 Somanath», accanto a un «D2
+Samasaptaka»; `texts/tecnica/deva-guru-varga-2026`), dove «Somanath» è il
+nome di una famiglia di varga (D-2, D-3, D-9), ma nessuno ne scrive la regola
+con un nome. Entra solo con un autore.
+
+**Le relazioni dei nodi e la debolezza del 6.53, nel Jyotisha.** Ferme
+senza fonte (voce 19). Santhanam (vol. I, p. 41) dà le relazioni di Rahu e
+Ketu secondo altri testi, non secondo 3.55; *durbalāḥ* di 6.53 non ha una
+soglia nel verso. Entrano se una fonte con un nome le dà.
+
 **Una seconda fonte per l'esaltazione dei nodi nel Jyotisha.** Chiusa col
 BPHS stesso, 47.34-36. Santhanam in nota a 3.50 rimanda alla sua traduzione
 dello *Horasara*, p. 20, non trovata su archive.org; l'altra, Subrahmanya
 Sastri (1949), è in `texts/jyotisha/horasara-subrahmanya-sastri-1949`,
 protetta, e per i nodi non è stata letta.
+
+## Il motore e le case
 
 **Le fonti per le cuspidi che sembrano indipendenti e non lo sono.** Da non
 ricontrollare: **astro.com** e le sue tavole delle case in PDF, **AstroSeek**,
@@ -106,6 +140,8 @@ che incorpora le Raphael's Tables of Houses)**, su archive.org come
 le latitudini da 22 a 60. L'OCR delle tabelle è illeggibile ma le pagine si
 leggono a vista. Le tavole di Koch (le sue *Häusertabellen* del 1971 e il *Koch
 Book of Tables* di Michelsen) ci sono, ma in prestito, non scaricabili.
+
+## Le dipendenze e l'interfaccia
 
 **`sprintf-js` sotto `electron-builder`.** Fino a ottobre 2026 `npm audit`
 lo dava moderato in tutte le versioni, con `roarr`, `global-agent`,
@@ -143,6 +179,8 @@ cosa proporre, e il progetto in parte la spegne già (`autocomplete="off"` in
 aggiungere `name` per zittire l'avviso va ricordato che un browser che ricorda
 date e luoghi di nascita costruisce lo stesso archivio che il service worker si
 rifiuta di costruire (`lib/cache-policy.ts`).
+
+## La revisione del 13 novembre 2026
 
 **La revisione del 13 novembre 2026: letto e trovato a posto.** Tre letture
 dell'intero progetto (motore, `apps/web`, i pacchetti minori col desktop),
@@ -185,12 +223,3 @@ niente, e non va ricontrollato finché il codice lì non cambia:
 
 Lo farebbe riaprire una modifica alla catena di calcolo, al pool, al service
 worker o a `main.ts` del desktop.
-
-**Le tavole di Lilly, rilette il 14 novembre 2026 (voce 49).** Le tavole di
-pp. 104, 115 e 145, i moti medi di pp. 57-80 e le soglie di pp. 113 e 122
-sono state confrontate una per una con l'immagine della pagina e combaciano
-con `dignita-lilly.ts`, `condizioni-lilly.ts` e `oraria-lilly.ts`; il
-dettaglio è in `docs/sessioni.md`. Non vanno ricontrollate finché quei file
-non cambiano. La frustrazione estesa a ogni aspetto e la ricezione mutua
-mista che non conta sono letture dichiarate, non sviste: le farebbe riaprire
-un luogo del libro II in cui Lilly le applica diversamente.
