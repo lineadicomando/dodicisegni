@@ -32,4 +32,4 @@ versione*).
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
 | 49. La revisione di ciò che il 13 novembre non è stato guardato | `49-revisione-resto.md` | media | grande | — | in corso: della riga 1 resta il Jyotisha, poi le righe 2-9 |
-| 33. Un servizio `motore` senza porte in `compose.yaml`, per la rete interna | `33-istanza-interna.md` | bassa | piccola | — | ferma: serve a dodicicase, che il proprietario ha messo in pausa |
+| 33. Un servizio `motore` senza porte in `compose.yaml`, per la rete interna | `33-istanza-interna.md` | alta | piccola | — | riaperta il 29 novembre: servizio in `compose.yaml` fatto e provato in locale, manca il server |

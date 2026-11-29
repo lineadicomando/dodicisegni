@@ -13,6 +13,12 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   @dodicisegni/core`, dopo una modifica a un documento di lettura `npm run
   build -w @dodicisegni/lettura`, e il server di sviluppo di Vite va
   riavviato, o risponde 500 dicendo che l'export non c'è;
+- l'immagine Docker non si costruisce da questa cartella: le icone generate
+  in `apps/web/static/` sono collegamenti verso `~/Progetti-dati`
+  (`progetti-dati`), che nel contesto di build non portano da nessuna parte,
+  e `build-icons.mjs` cade con `ENOENT`. Si costruisce da un'esportazione
+  pulita (`git archive HEAD | tar -x -C <cartella vuota>`), come fa il
+  server dal suo clone;
 - il fascicolo canonico (`packages/core/test/canonico.test.ts`) cade quando
   una risposta del motore cambia, ed è il suo mestiere: se il cambiamento è
   voluto si guarda il diff, si riscrivono i file con `npx vitest run

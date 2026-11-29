@@ -40,6 +40,28 @@ services:
       retries: 3
     restart: unless-stopped
 
+  # La stessa applicazione per chi la chiama dalla rete interna, senza porte:
+  # nessuno ci arriva da Internet né dall'host. Ha il suo pool di thread, così
+  # un lotto di calcoli di un altro servizio non fa aspettare il sito, e le
+  # sue richieste non passano dal proxy né dai suoi registri. L'applicazione
+  # non registra le richieste: nel log va solo lo stack di un errore
+  # imprevisto, senza l'indirizzo. Il profilo lo tiene fuori da `up` in
+  # locale; dove serve sempre, l'override lo toglie (`profiles: !reset []`)
+  # e gli dà l'indirizzo sulla rete. In locale:
+  #   docker compose --profile motore up -d motore
+  motore:
+    <<: *runtime
+    profiles: [motore]
+    volumes:
+      - "${GEONAMES_DATA:-geonames}:/data:ro,z"
+    healthcheck:
+      test: node -e 'fetch("http://127.0.0.1:3000/").then((r)=>process.exit(r.ok?0:1),()=>process.exit(1))'
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped
+
   # Costruisce il database delle località: scarica i dump GeoNames e li importa
   # in SQLite. Non è un servizio ma un'operazione una tantum, da lanciare prima
   # del primo avvio. Il profilo lo tiene fuori da `docker compose up`, e va
