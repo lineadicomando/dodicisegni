@@ -204,8 +204,8 @@ export function registerLetturaOraria(server: McpServer, context: ToolContext = 
       description:
         "Erige il tema orario di una domanda col metodo di Lilly e lo consegna insieme alle " +
         'istruzioni per giudicarlo, nel registro attribuito («secondo il metodo di Lilly la figura ' +
-        'indica…»). Le istruzioni sono vincolanti e dicono anche che cosa non si giudica: salute, ' +
-        'morte, cause e denaro. Ometti date e time per l\'istante presente.',
+        'indica…»). Le istruzioni sono vincolanti e chiedono di ricordare, sulle questioni mediche, ' +
+        'legali e finanziarie, che la lettura non sostituisce il parere di professionisti. Ometti date e time per l\'istante presente.',
       argsSchema: {
         domanda: z.string().min(1).describe('La domanda, come l\'ha posta chi chiede.'),
         casa: z.string().describe('La casa del quesito, 1-12, scelta dalla domanda.'),

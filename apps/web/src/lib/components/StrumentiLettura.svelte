@@ -103,8 +103,9 @@
     <p>
       Copia un <strong>prompt già pronto</strong> (la tua domanda, questa figura e
       le istruzioni per giudicarla col metodo di Lilly) da incollare in ChatGPT,
-      Claude o un altro assistente. Le istruzioni non giudicano domande su salute,
-      morte, cause legali e denaro, e lo dicono. Questa pagina non parla con
+      Claude o un altro assistente. Sulle questioni mediche, legali e finanziarie le
+      istruzioni chiedono di ricordare che la lettura non sostituisce il parere di
+      professionisti. Questa pagina non parla con
       nessuna AI: il prompt finisce negli appunti, e dove vada poi lo decidi tu.
     </p>
   {:else}

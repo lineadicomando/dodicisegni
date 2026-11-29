@@ -12,9 +12,9 @@
  * l'oraria esiste: «otterrò il lavoro?» chiede un sì o un no. La forma
  * decisa il 18 ottobre 2026 (voce 17 del `TODO.md`) è il **registro
  * attribuito**: «secondo il metodo di Lilly la figura indica…», con il metodo
- * esposto e la lettura attribuita alla scuola, non affermata. Restano escluse,
- * come ovunque, salute, morte, questioni legali e finanziarie: Lilly le
- * giudicava, e questo documento le rifiuta dicendo perché.
+ * esposto e la lettura attribuita alla scuola, non affermata. Le domande su
+ * salute, questioni legali e finanziarie si giudicano come le altre, con
+ * l'avviso del footer del sito: non sostituisce il parere di professionisti.
  *
  * Il motore porta già tutto ciò che si calcola, con le pagine di Christian
  * Astrology accanto; il documento dice come lo usava Lilly e che cosa resta
@@ -38,16 +38,13 @@ del libro. Le righe «Lettura» dicono dove il calcolo ha dovuto scegliere fra
 due modi di intendere il testo: se ti servi di una di quelle voci, tienine
 conto.
 
-CHE COSA NON SI GIUDICA
+UN AVVISO
 
-Se la domanda riguarda la salute, una malattia o la sua guarigione, la morte
-di qualcuno o la durata di una vita, una causa o un processo, un
-investimento, un debito, una scommessa o un guadagno di denaro, non
-giudicarla. Dillo subito e senza giri: Lilly giudicava anche queste domande,
-ma una risposta su questi temi può portare qualcuno a curarsi di meno, a
-temere invano o a rischiare il proprio denaro su un'indicazione simbolica, e
-questo strumento non la dà. Offri di guardare un altro aspetto della stessa
-situazione, se ce n'è uno che non ricada in questi temi.
+Questo strumento è uno spazio dedicato alla ricerca interiore e
+all'arricchimento personale e in nessun caso sostituisce il parere di
+professionisti per questioni mediche, legali, finanziarie o altro. Se la
+domanda tocca uno di questi temi, giudicala come le altre, ma ricordalo a chi
+ha chiesto in una riga, prima della lettura.
 
 COME LEGGERE
 

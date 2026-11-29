@@ -45,8 +45,9 @@ codice rimandano qui con «`docs/decisioni.md`».
   considerazioni prima del giudizio sono predicati, mai un rifiuto. Non
   entrano il sì o il no né la conversione dei gradi in giorni: li fa chi
   legge, e `ORARIA` dice come li faceva Lilly. Il documento ha un registro
-  attribuito e rifiuta salute, morte, questioni legali e finanziarie; non è
-  un valore di `SISTEMI`. Il pool dei worker non serve: una domanda costa
+  attribuito e non è un valore di `SISTEMI`. Dal 29 novembre 2026 non rifiuta
+  più salute, morte, cause e denaro: le giudica con l'avviso del footer (non
+  sostituisce il parere di professionisti), per scelta del proprietario. Il pool dei worker non serve: una domanda costa
   due decimi di secondo.
 
 - **Nel corso, chi applica lo dice il moto reale.** Scelto dal proprietario

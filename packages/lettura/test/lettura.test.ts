@@ -138,6 +138,12 @@ describe('ogni documento di lettura', () => {
     expect(testo).toContain('nessuna sostituzione di chi quel mestiere lo fa');
   });
 
+  it.each([...SISTEMI])("%s porta l'avviso del footer", (sistema) => {
+    expect(scorrevole(sistema)).toContain(
+      'in nessun caso sostituisce il parere di professionisti per questioni mediche, legali, finanziarie o altro',
+    );
+  });
+
   it.each([...SISTEMI])('%s vieta il linguaggio deterministico', (sistema) => {
     const testo = scorrevole(sistema);
     expect(testo).toContain('mai deterministico');
@@ -275,7 +281,7 @@ describe('il documento vedico', () => {
 
 /**
  * Il documento dell'oraria: l'unico che risponde, e per questo quello che
- * deve dire più chiaramente che cosa non giudica.
+ * deve dire più chiaramente che non sostituisce il parere di professionisti.
  */
 describe("il documento dell'oraria", () => {
   const testo = ORARIA.replace(/\s+/g, ' ');
@@ -299,13 +305,11 @@ describe("il documento dell'oraria", () => {
     expect(testo).toContain('non tu e non il programma');
   });
 
-  it('rifiuta salute, morte, cause e denaro dicendo perché', () => {
-    expect(testo).toMatch(/salute/);
-    expect(testo).toMatch(/morte/);
-    expect(testo).toMatch(/processo/);
-    expect(testo).toMatch(/denaro/);
-    expect(testo).toContain('non giudicarla');
-    expect(testo).toContain('Lilly giudicava anche queste domande');
+  it("porta l'avviso del footer invece di un rifiuto", () => {
+    expect(testo).toContain('in nessun caso sostituisce il parere di');
+    expect(testo).toContain('professionisti per questioni mediche, legali, finanziarie o altro');
+    expect(testo).toContain('giudicala come le altre');
+    expect(testo).not.toContain('non giudicarla');
   });
 
   it('lascia al lettore il tempo, come stima e col metodo di Lilly', () => {

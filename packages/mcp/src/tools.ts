@@ -1013,8 +1013,8 @@ export function registerComputeHorary(server: McpServer, context: ToolContext = 
         '3 per fratelli e brevi viaggi, la 5 per i figli, la 11 per gli amici e le speranze; per ' +
         'le persone della persona usa le case derivate (il partner del fratello è house 7 con ' +
         'derived_from 3). Se la domanda non indica con chiarezza una casa, chiedilo prima di ' +
-        'chiamare il tool. Salute, morte, cause legali e denaro non si giudicano: non chiamare ' +
-        'il tool per queste domande, e dillo. ' +
+        'chiamare il tool. Sulle questioni mediche, legali e finanziarie ricorda a chi chiede che ' +
+        'la lettura non sostituisce il parere di professionisti. ' +
         "OMETTI date e time per l'istante presente: la figura si erige quando la domanda è " +
         "posta, e l'ora corrente la mette il server, tu non la sai. Il LUOGO È OBBLIGATORIO, " +
         'perché senza non ci sono case: è dove si trova chi chiede; non inventarlo, chiedilo o ' +

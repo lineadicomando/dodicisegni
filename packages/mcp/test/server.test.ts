@@ -408,7 +408,7 @@ describe('superficie MCP', () => {
     expect(horary?.inputSchema.required).toEqual(['question_house']);
     expect(horary?.description).toMatch(/OMETTI date e time/);
     expect(horary?.description).toMatch(/LUOGO È OBBLIGATORIO/);
-    expect(horary?.description).toMatch(/Salute, morte, cause legali e denaro/);
+    expect(horary?.description).toMatch(/non sostituisce il parere di professionisti/);
     // compute_sky deve rimandare qui, o un modello sceglie il cielo per una domanda.
     expect(tools.find((tool) => tool.name === 'compute_sky')?.description).toMatch(/compute_horary/);
 
