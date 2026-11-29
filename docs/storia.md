@@ -104,3 +104,4 @@ cambia muove la seconda cifra.
 | 0.29.0 | l'oraria è la pagina d'ingresso e il tema natale passa su `/natale`; `/?date=…` senza `house` e `/oraria` rinviano (301) agli indirizzi nuovi. Slogan e descrizione del sito aprono con l'oraria | — |
 | 0.29.1 | la pagina d'ingresso e la sua voce nel menù si chiamano «Astrologia oraria»; `twitter:image` e `og:image:type` su ogni pagina, e l'anteprima sociale anche sulla pagina d'errore; il menù va su due righe sotto i 38rem invece dei 34 | — |
 | 0.29.2 | l'informativa (`/privacy`) dichiara l'IP abbreviato, il solo user agent fra le intestazioni, il log degli errori, il conteggio delle richieste per percorso e per giorno e quattordici giorni di conservazione invece di sette; l'oraria e la vedica fra le pagine che scrivono o no i dati nell'indirizzo | — |
+| 0.29.3 | il menù mette Elezione dopo Transiti, poi Cielo e Vedica; lo stesso ordine nella pagina d'errore, nelle scorciatoie del manifesto e nella sitemap | — |

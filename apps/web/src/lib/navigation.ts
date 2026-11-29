@@ -14,9 +14,9 @@ export const SECTIONS: readonly Section[] = [
   { href: '/', label: 'Astrologia oraria' },
   { href: '/natale', label: 'Tema natale' },
   { href: '/transiti', label: 'Transiti' },
-  { href: '/vedica', label: 'Vedica' },
-  { href: '/cielo', label: 'Cielo' },
   { href: '/elezione', label: 'Elezione' },
+  { href: '/cielo', label: 'Cielo' },
+  { href: '/vedica', label: 'Vedica' },
 ];
 
 /**
