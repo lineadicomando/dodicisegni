@@ -2,7 +2,7 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in
 `docs/voci/`, e **si legge solo quella su cui si lavora**. I numeri sono
-stabili e non si riusano: il prossimo è il **58**. Come si chiude e si apre
+stabili e non si riusano: il prossimo è il **59**. Come si chiude e si apre
 una voce: `docs/lavorare.md`.
 
 Prima di cominciare: `npm test`, `npm run typecheck` e `npm run lint` verdi
