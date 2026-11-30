@@ -38,7 +38,7 @@ export function isApiRequest(url: URL): boolean {
  * finestra, e per giunta senza che serva a niente.
  *
  * Buttare la query non perde nulla, perché non c'è nulla da perdere: nessuna
- * di queste pagine ha un `load`, quindi il server rende lo stesso HTML per
+ * di queste pagine ha un `load` che li legga, quindi il server rende lo stesso HTML per
  * `/transiti` e per `/transiti?date=…` — i parametri li legge il browser, dopo.
  * È la stessa ragione per cui `Meta.svelte` toglie i parametri dal canonico.
  */

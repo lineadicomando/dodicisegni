@@ -1,5 +1,5 @@
 <!--
-  L'indice del glossario: le tre famiglie e i termini di ciascuna.
+  L'indice del glossario: le famiglie e i termini di ciascuna.
 
   Una pagina per famiglia e non una per termine: trenta indirizzi da tre righe
   l'uno sarebbero pagine magre, e una sola pagina con le ancore perderebbe le
@@ -8,12 +8,13 @@
   `lib/seo.ts`, e `lib/seo.test.ts` cade se manca.
 -->
 <script lang="ts">
+  import { VEDICA } from '#lib/congelata.js';
   import Meta from '#lib/components/Meta.svelte';
 </script>
 
 <Meta
-  titolo="Glossario: tema, moti e Jyotisha"
-  descrizione="Il glossario di dodicisegni: i termini del tema natale, del tempo e dell'astrologia indiana, in breve e col rimando a come il sito li calcola."
+  titolo="Glossario: il tema, i moti e il tempo"
+  descrizione="Il glossario di dodicisegni: i termini del tema natale, dei moti e del tempo, in breve e col rimando a come il sito li calcola."
 />
 
 <h1>Glossario</h1>
@@ -47,9 +48,11 @@
   proibizione, frustrazione e refranazione.
 </p>
 
-<h2 id="jyotisha"><a href="/glossario/jyotisha">Il Jyotisha</a></h2>
-<p>
-  Jyotisha, graha, Rahu e Ketu, rashi, lagna, ayanamsa; nakshatra, pada,
-  varga, hora, navamsa; dasha, panchanga, tithi, vara, yoga, karana; drishti, uccha
-  e neecha, moolatrikona, swakshetra.
-</p>
+{#if VEDICA}
+  <h2 id="jyotisha"><a href="/glossario/jyotisha">Il Jyotisha</a></h2>
+  <p>
+    Jyotisha, graha, Rahu e Ketu, rashi, lagna, ayanamsa; nakshatra, pada,
+    varga, hora, navamsa; dasha, panchanga, tithi, vara, yoga, karana; drishti, uccha
+    e neecha, moolatrikona, swakshetra.
+  </p>
+{/if}

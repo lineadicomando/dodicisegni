@@ -7,12 +7,14 @@
  * diagnostica va su stderr, altrimenti corrompe i messaggi JSON-RPC.
  */
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { vedicaAccesa } from '@dodicisegni/core';
 import { createServer, SERVER_NAME } from './server.js';
 import type { ToolContext } from './tools.js';
 
 const context: ToolContext = {};
 if (process.env['GEONAMES_DB_PATH']) context.databasePath = process.env['GEONAMES_DB_PATH'];
 if (process.env['SE_EPHE_PATH']) context.ephemerisPath = process.env['SE_EPHE_PATH'];
+if (vedicaAccesa()) context.vedica = true;
 
 const server = createServer(context);
 const transport = new StdioServerTransport();

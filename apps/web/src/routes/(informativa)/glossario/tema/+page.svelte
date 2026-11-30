@@ -34,7 +34,7 @@
   Due convenzioni su dove cominci l'Ariete. Il tropicale, dell'astrologia
   occidentale, lo fa cominciare all'equinozio di primavera; il siderale,
   dell'astrologia indiana, lo àncora alle stelle fisse. Lo scarto fra i due è
-  l'<a href="/glossario/jyotisha#ayanamsa">ayanamsa</a>, oggi quasi un segno.
+  l'<em>ayanamsa</em>, oggi quasi un segno.
   → <a href="/metodo#zodiaco">Lo zodiaco</a>
 </p>
 

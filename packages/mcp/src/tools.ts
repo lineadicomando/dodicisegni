@@ -240,6 +240,11 @@ export interface ToolContext {
   databasePath?: string;
   /** Percorso dei file di effemeridi. Default: quello del pacchetto core. */
   ephemerisPath?: string;
+  /**
+   * Registra anche i tool e la lettura dell'astrologia vedica, congelata:
+   * senza, il server non li nomina. Vedi `vedicaAccesa` in `core`.
+   */
+  vedica?: boolean;
 }
 
 export function registerSearchLocation(server: McpServer, context: ToolContext = {}): void {

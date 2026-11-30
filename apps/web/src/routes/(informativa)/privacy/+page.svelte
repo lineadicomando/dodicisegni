@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { VEDICA } from '#lib/congelata.js';
   import Meta from '#lib/components/Meta.svelte';
   import { REPOSITORY_URL } from '#lib/project.js';
 
@@ -8,7 +9,7 @@
    * a ogni ricostruzione, e un'informativa che si dice aggiornata senza
    * esserlo dice il falso proprio sul punto in cui deve essere credibile.
    */
-  const AGGIORNAMENTO = '28 novembre 2026';
+  const AGGIORNAMENTO = '30 novembre 2026';
 
   /**
    * Giorni di conservazione dei log del server, accessi ed errori.
@@ -115,8 +116,8 @@
     Sull'Elezione il tema di nascita facoltativo <em>non</em> ci finisce.
   </li>
   <li>
-    Su <strong>Tema natale</strong>, <strong>Transiti</strong> e
-    <strong>Vedica</strong> l'indirizzo
+    Su <strong>Tema natale</strong>{#if VEDICA}, <strong>Transiti</strong> e
+    <strong>Vedica</strong>{:else} e <strong>Transiti</strong>{/if} l'indirizzo
     resta pulito, perché lì i dati sono una data e un luogo di nascita. Se vuoi
     condividere un tema c'è il pulsante <em>Copia link</em>, che compone
     l'indirizzo solo in quel momento: da lì in poi quel collegamento porta con

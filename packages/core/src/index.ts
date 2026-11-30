@@ -23,6 +23,7 @@ export {
   type LillyClassifierInput,
 } from './oraria-lilly.js';
 export { riseOrSet, type RiseOptions } from './rise.js';
+export { OPZIONI_VEDICHE, vedicaAccesa } from './congelata.js';
 export { computePanchanga, karanaOf, tithiOf, yogaOf } from './panchanga.js';
 export {
   computeVimshottari,

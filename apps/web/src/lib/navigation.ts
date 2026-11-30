@@ -1,3 +1,5 @@
+import { VEDICA } from '#lib/congelata.js';
+
 /**
  * Le sezioni dell'applicazione, in ordine di comparsa nella navigazione.
  *
@@ -10,14 +12,17 @@ export interface Section {
   label: string;
 }
 
-export const SECTIONS: readonly Section[] = [
+/** L'elenco, con la vedica in coda solo se è accesa (`lib/congelata.ts`). */
+export const sezioni = (vedica: boolean): readonly Section[] => [
   { href: '/', label: 'Astrologia oraria' },
   { href: '/natale', label: 'Tema natale' },
   { href: '/transiti', label: 'Transiti' },
   { href: '/elezione', label: 'Elezione' },
   { href: '/cielo', label: 'Cielo' },
-  { href: '/vedica', label: 'Vedica' },
+  ...(vedica ? [{ href: '/vedica', label: 'Vedica' }] : []),
 ];
+
+export const SECTIONS: readonly Section[] = sezioni(VEDICA);
 
 /**
  * `/` combacia solo con sé stessa: con un confronto per prefisso resterebbe

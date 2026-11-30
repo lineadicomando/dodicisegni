@@ -7,6 +7,7 @@
  * accorge un test che confronta l'elenco con `lib/navigation.ts`.
  */
 
+import { PAGINE_CONGELATE, VEDICA } from '#lib/congelata.js';
 import { SECTIONS } from '#lib/navigation.js';
 import { SITE_NAME } from '#lib/project.js';
 
@@ -66,7 +67,7 @@ export function titoloCompleto(titolo: string): string {
  * anche uno solo vorrebbe dire mettere una data di nascita in un file fatto
  * apposta perché i motori di ricerca lo leggano.
  */
-export const PAGINE_PUBBLICHE: readonly string[] = [
+const PAGINE: readonly string[] = [
   ...SECTIONS.map((section) => section.href),
   '/metodo',
   '/metodo/nakshatra',
@@ -80,6 +81,11 @@ export const PAGINE_PUBBLICHE: readonly string[] = [
   '/glossario/jyotisha',
   '/privacy',
 ];
+
+/** Da spenta, la vedica non sta nella sitemap: i suoi indirizzi danno 404. */
+export const PAGINE_PUBBLICHE: readonly string[] = PAGINE.filter(
+  (pagina) => VEDICA || !PAGINE_CONGELATE.includes(pagina),
+);
 
 /** I cinque caratteri che in XML non si possono scrivere così come sono. */
 function xml(testo: string): string {
@@ -126,7 +132,7 @@ export function sitemapXml(origin: string): string {
 /**
  * `robots.txt`: una sola porta chiusa, e l'indirizzo della sitemap.
  *
- * **`/api` fuori.** Sono diciassette endpoint, dati e disegni: non hanno niente
+ * **`/api` fuori.** Sono quindici endpoint, diciassette con la vedica accesa, dati e disegni: non hanno niente
  * da fare in un indice, e un crawler che li segue spende su di essi i passaggi
  * che avrebbe dato alle pagine. Non è una misura di riservatezza — quelle
  * chiamate portano data, ora e luogo di nascita, ma `robots.txt` è un file

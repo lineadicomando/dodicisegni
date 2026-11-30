@@ -2,8 +2,8 @@
   <img src="graphics/marchio.svg" alt="dodicisegni" width="246">
 </p>
 
-Astrologia oraria, tema natale, transiti e astrologia vedica: motore di calcolo
-astronomico, API REST e server MCP. In rete su https://dodicisegni.it.
+Astrologia oraria, tema natale e transiti: motore di calcolo astronomico,
+API REST e server MCP. In rete su https://dodicisegni.it.
 
 Il progetto è diviso in un **motore puro** e in **adattatori** che lo espongono
 su superfici diverse: un'interfaccia web per le persone, una riga di comando,
@@ -30,7 +30,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico |
-| `packages/mcp` | server MCP: quindici tool, due prompt di lettura e due risorse, trasporto stdio |
+| `packages/mcp` | server MCP: tredici tool, due prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -57,14 +57,14 @@ npx dodicisegni --date 1968-03-12 --time 14:30 \
 npx dodicisegni --help        # tutte le opzioni
 ```
 
-**Applicazione web.** Sei sezioni (l'ingresso `/` è l'astrologia oraria, il
+**Applicazione web.** Cinque sezioni (l'ingresso `/` è l'astrologia oraria, il
 tema natale sta su `/natale`) e tre pagine di testo: `/metodo` dice come si
 calcola, `/glossario` i termini, `/privacy` che cosa resta sul dispositivo.
-Gli endpoint sono diciassette, tutti in GET perché un tema è una funzione pura
+Gli endpoint sono quindici, tutti in GET perché un tema è una funzione pura
 dei suoi parametri.
-Le dieci rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
+Le nove rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
 tabella di testo che il server MCP dà ai suoi agenti; il testo ha un tetto di
-mille righe, il JSON no. Sei rotte disegnano, in SVG o in PNG. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
+mille righe, il JSON no. Cinque rotte disegnano, in SVG o in PNG. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
 `X-Dodicisegni-Version` con la versione del motore che l'ha prodotta: chi
 conserva un risultato sa da lì se è ancora quello che il motore darebbe.
 
@@ -80,7 +80,7 @@ invece di far finta. Nessuna notifica, né la richiesta di poterne mandare. Il
 service worker si registra solo sulla build, e non dentro Electron: il perché è
 in `apps/web/src/routes/+layout.svelte`.
 
-**Server MCP.** Quindici tool su stdio: non è un servizio da avviare, è un processo
+**Server MCP.** Tredici tool su stdio: non è un servizio da avviare, è un processo
 che il client lancia. Accanto ai tool c'è il prompt `lettura_del_tema`, che
 consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt
@@ -109,6 +109,24 @@ npm start -w @dodicisegni/desktop        # sviluppo
 npm run dist -w @dodicisegni/desktop     # AppImage in apps/desktop/release/
 npm run dist:win -w @dodicisegni/desktop # installer Windows
 ```
+
+## L'astrologia vedica, congelata
+
+Fino alla 0.31.0 il progetto pubblicava anche l'astrologia indiana (Jyotisha).
+Il codice resta nel repository, compilato e provato, ma **non è mantenuto**:
+niente funzioni nuove, niente revisione delle fonti, e la revisione fatta è
+incompleta. Nessuna superficie la mostra, a meno di accenderla:
+
+```sh
+DODICISEGNI_VEDICA=1 npm run build     # il sito la legge alla build
+DODICISEGNI_VEDICA=1 npx dodicisegni --help
+```
+
+Spenta, `/vedica` e le sue pagine rispondono 404 con una spiegazione,
+`/api/jyotish` un 404 con codice `SISTEMA_CONGELATO`; la CLI ne rifiuta le
+opzioni e il server MCP non ne registra i tool. Accesa, il sito ha una sezione
+e due rotte in più, il server MCP due tool. Lo zodiaco siderale di tema, cielo
+e transiti non c'entra, e resta.
 
 ## Docker
 

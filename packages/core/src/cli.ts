@@ -42,6 +42,7 @@ import {
   formatVargaCompact,
 } from './format.js';
 import { findElectionHours } from './election.js';
+import { OPZIONI_VEDICHE, vedicaAccesa } from './congelata.js';
 import { computePanchanga } from './panchanga.js';
 import { computeVimshottari } from './dasha.js';
 import { HORA_CONVENTIONS } from './hora.js';
@@ -90,39 +91,10 @@ import type {
   ZodiacOptions,
 } from './types.js';
 
-const USAGE = `
-dodicisegni: calcolo del tema natale da riga di comando
+/** La vedica è congelata: spenta, le sue opzioni non ci sono nemmeno nell'aiuto. */
+const VEDICA = vedicaAccesa();
 
-  dodicisegni --date 1968-03-12 --time 14:30 --lat 40.8518 --lon 14.2681 --tz Europe/Rome
-  dodicisegni --date 1968-03-12 --time 14:30 --lat 40.8518 --lon 14.2681 --tz Europe/Rome \\
-              --transits --on 2026-08-15
-  dodicisegni --sky
-
-Opzioni
-  --date <YYYY-MM-DD>   Data di nascita locale (obbligatoria)
-  --time <HH:mm>        Ora di nascita locale. Se omessa, carta senza case
-  --lat <gradi>         Latitudine, positiva a Nord (obbligatoria)
-  --lon <gradi>         Longitudine, positiva a Est (obbligatoria)
-  --tz <IANA>           Fuso orario, es. Europe/Rome (obbligatorio)
-  --orologio <quale>    Su quale orologio è stata letta l'ora di nascita: fuso
-                        (default), tempo-medio-locale (il meridiano del luogo,
-                        quattro minuti per grado: gli orologi prima dell'ora
-                        unica) o tempo-vero-locale (la meridiana: il medio più
-                        l'equazione del tempo). Con gli ultimi due --tz non
-                        entra nel conto dell'ora di nascita
-  --houses <sistema>    placidus (default), koch, segni-interi, equale,
-                        regiomontano, campano, porfirio, topocentrico, alcabizio
-  --minor               Includi anche gli aspetti minori
-  --orbite <scuola>     Le orbite degli aspetti del tema e del cielo: greene
-                        (default, la predefinita di Astrodienst), leo (How to
-                        Judge a Nativity, 1928) oppure lilly (Christian
-                        Astrology, 1647: metà dell'orbita di ciascun pianeta,
-                        i sette e i cinque aspetti tolemaici). Transiti e passaggi
-                        usano sempre quelle di Robert Hand, 1°
-  --zodiaco <nome>      tropicale (default) oppure siderale. Fra i due corrono
-                        più di ventiquattro gradi: quasi un segno intero
-  --ayanamsa <nome>     Con --zodiaco siderale: lahiri (default), true-chitra,
-                        krishnamurti, raman, yukteshwar, fagan-bradley
+const USAGE_VEDICA = `\
   --nakshatra           Aggiunge la tabella dei ventisette nakshatra con pada e
                         signore. Richiede --zodiaco siderale: un nakshatra è un
                         tratto di cielo fra stelle fisse
@@ -157,7 +129,59 @@ Opzioni
                         ruota. Disegna il varga nominato da --varga, o il D-1 se
                         non ce n'è. Richiede --zodiaco siderale; lo stile del nord
                         vuole anche l'ora, perché le sue caselle sono case
-  --fortuna <formula>   Parte di Fortuna: settore (default, si inverte nei temi
+`;
+
+const USAGE_SISTEMA = `\
+  --sistema <nome>      Quale lettura: tropicale (default) oppure jyotisha, che
+                        porta con sé nakshatra, dasha, navamsa e drishti e vuole
+                        --zodiaco siderale
+`;
+
+const USAGE_PANCHANGA = `\
+Panchanga
+  --panchanga           Le cinque parti del calendario indiano (tithi, vara,
+                        nakshatra, yoga, karana) di un istante in un luogo.
+                        Nessuna nascita, ma --lat e --lon sono obbligatorie: la
+                        vara comincia all'alba. Siderale per definizione
+  --on --at --tz        L'istante. Se omessi, adesso
+  --ayanamsa <nome>     La convenzione siderale. Default lahiri
+
+`;
+
+const USAGE = `
+dodicisegni: calcolo del tema natale da riga di comando
+
+  dodicisegni --date 1968-03-12 --time 14:30 --lat 40.8518 --lon 14.2681 --tz Europe/Rome
+  dodicisegni --date 1968-03-12 --time 14:30 --lat 40.8518 --lon 14.2681 --tz Europe/Rome \\
+              --transits --on 2026-08-15
+  dodicisegni --sky
+
+Opzioni
+  --date <YYYY-MM-DD>   Data di nascita locale (obbligatoria)
+  --time <HH:mm>        Ora di nascita locale. Se omessa, carta senza case
+  --lat <gradi>         Latitudine, positiva a Nord (obbligatoria)
+  --lon <gradi>         Longitudine, positiva a Est (obbligatoria)
+  --tz <IANA>           Fuso orario, es. Europe/Rome (obbligatorio)
+  --orologio <quale>    Su quale orologio è stata letta l'ora di nascita: fuso
+                        (default), tempo-medio-locale (il meridiano del luogo,
+                        quattro minuti per grado: gli orologi prima dell'ora
+                        unica) o tempo-vero-locale (la meridiana: il medio più
+                        l'equazione del tempo). Con gli ultimi due --tz non
+                        entra nel conto dell'ora di nascita
+  --houses <sistema>    placidus (default), koch, segni-interi, equale,
+                        regiomontano, campano, porfirio, topocentrico, alcabizio
+  --minor               Includi anche gli aspetti minori
+  --orbite <scuola>     Le orbite degli aspetti del tema e del cielo: greene
+                        (default, la predefinita di Astrodienst), leo (How to
+                        Judge a Nativity, 1928) oppure lilly (Christian
+                        Astrology, 1647: metà dell'orbita di ciascun pianeta,
+                        i sette e i cinque aspetti tolemaici). Transiti e passaggi
+                        usano sempre quelle di Robert Hand, 1°
+  --zodiaco <nome>      tropicale (default) oppure siderale. Fra i due corrono
+                        più di ventiquattro gradi: quasi un segno intero
+  --ayanamsa <nome>     Con --zodiaco siderale: lahiri (default), true-chitra,
+                        krishnamurti, raman, yukteshwar, fagan-bradley
+${VEDICA ? USAGE_VEDICA : ''}  --fortuna <formula>   Parte di Fortuna: settore (default, si inverte nei temi
                         notturni) oppure diurna (sempre ASC + Luna − Sole)
   --dignita <scuola>    Aggiunge alla sezione DIGNITÀ la tavola di una scuola:
                         lilly (Christian Astrology, 1647), con triplicità,
@@ -183,10 +207,7 @@ Opzioni
   --lettura             Stampa il tema preceduto dalle istruzioni per farlo
                         interpretare: si incolla in un assistente. Solo per il
                         tema natale, e non si combina con --json
-  --sistema <nome>      Quale lettura: tropicale (default) oppure jyotisha, che
-                        porta con sé nakshatra, dasha, navamsa e drishti e vuole
-                        --zodiaco siderale
-  --repository <url>    Indirizzo del sorgente, per la riga di provenienza in
+${VEDICA ? USAGE_SISTEMA : ''}  --repository <url>    Indirizzo del sorgente, per la riga di provenienza in
                         fondo a --lettura. Omesso, la riga non compare
   --ephe <percorso>     Cartella dei file .se1
   --help                Mostra questo messaggio
@@ -262,15 +283,7 @@ Oraria
   --derivata <casa>     Conta --oraria da un'altra casa: il coniuge del
                         fratello è --oraria 7 --derivata 3
 
-Panchanga
-  --panchanga           Le cinque parti del calendario indiano (tithi, vara,
-                        nakshatra, yoga, karana) di un istante in un luogo.
-                        Nessuna nascita, ma --lat e --lon sono obbligatorie: la
-                        vara comincia all'alba. Siderale per definizione
-  --on --at --tz        L'istante. Se omessi, adesso
-  --ayanamsa <nome>     La convenzione siderale. Default lahiri
-
-Elezione
+${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --elezione            Ore planetarie, Ascendente e vuoti di corso della Luna
                         in un luogo. Nessuna nascita, ma --lat e --lon sono
                         obbligatorie: alba e tramonto dipendono dal luogo
@@ -468,6 +481,18 @@ function main(argv: string[]): number {
     return 0;
   }
 
+  if (!VEDICA) {
+    const chieste: string[] = OPZIONI_VEDICHE.filter((nome) => values[nome] !== undefined && values[nome] !== false);
+    if (values.sistema === 'jyotisha') chieste.push('sistema jyotisha');
+    if (chieste.length > 0) {
+      process.stderr.write(
+        `${chieste.map((nome) => `--${nome}`).join(', ')}: l'astrologia vedica è congelata e non è mantenuta.\n` +
+          'Il codice resta, e si accende con DODICISEGNI_VEDICA=1.\n',
+      );
+      return 2;
+    }
+  }
+
   // La lettura vale per il tema natale e per nient'altro. Le istruzioni
   // parlano di chi è una persona a partire da Sole, Luna e Ascendente: su un
   // elenco di transiti o su un calendario di ore planetarie non hanno appiglio,
@@ -606,7 +631,8 @@ function main(argv: string[]): number {
   if (values.lettura) {
     const sistema = values.sistema ?? 'tropicale';
     if (!SISTEMI.includes(sistema as Sistema)) {
-      process.stderr.write(`Sistema "${sistema}" non riconosciuto. Ammessi: ${SISTEMI.join(', ')}.\n`);
+      const ammessi = SISTEMI.filter((s) => VEDICA || s !== 'jyotisha');
+      process.stderr.write(`Sistema "${sistema}" non riconosciuto. Ammessi: ${ammessi.join(', ')}.\n`);
       return 2;
     }
     if (sistema === 'jyotisha' && values.zodiaco !== 'siderale') {
@@ -619,7 +645,9 @@ function main(argv: string[]): number {
     if (sistema === 'tropicale' && values.zodiaco === 'siderale') {
       process.stderr.write(
         'Le istruzioni tropicali su un tema siderale darebbero una lettura sbagliata di\n' +
-          'quasi un segno. Aggiungi --sistema jyotisha, oppure togli --zodiaco siderale.\n',
+          (VEDICA
+            ? 'quasi un segno. Aggiungi --sistema jyotisha, oppure togli --zodiaco siderale.\n'
+            : 'quasi un segno. Togli --zodiaco siderale.\n'),
       );
       return 2;
     }

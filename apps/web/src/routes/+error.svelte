@@ -16,12 +16,14 @@
 <script lang="ts">
   import { page } from '$app/state';
   import AnteprimaSociale from '#lib/components/AnteprimaSociale.svelte';
+  import { CODICE_CONGELATO } from '#lib/congelata.js';
   import { SECTIONS } from '#lib/navigation.js';
   import { SITE_NAME } from '#lib/project.js';
   import { titoloCompleto } from '#lib/seo.js';
 
   const nonTrovata = $derived(page.status === 404);
-  const titolo = $derived(nonTrovata ? 'Pagina non trovata' : 'Errore');
+  const congelata = $derived(page.error?.code === CODICE_CONGELATO);
+  const titolo = $derived(congelata ? 'Pagina ritirata' : nonTrovata ? 'Pagina non trovata' : 'Errore');
   const completo = $derived(titoloCompleto(titolo));
 </script>
 
@@ -39,7 +41,12 @@
 <div class="errore">
   <h1>{titolo}</h1>
 
-  {#if nonTrovata}
+  {#if congelata}
+    <p>
+      {page.error?.message} Il calcolo occidentale continua: l'oraria, il tema
+      natale, i transiti, l'elezione e il cielo.
+    </p>
+  {:else if nonTrovata}
     <p>
       A questo indirizzo non c'è nessuna pagina. Se ci sei arrivato da un
       collegamento, può essere stato copiato a metà.

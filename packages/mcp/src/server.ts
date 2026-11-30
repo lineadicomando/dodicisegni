@@ -65,10 +65,12 @@ export function createServer(context: ToolContext = {}): McpServer {
         'Per MOSTRARE la carta invece che leggerla c\'è draw_chart_wheel, che ne restituisce ' +
         "l'immagine: si chiama dopo compute_natal_chart e non al posto suo, perché un disegno " +
         'non contiene le avvertenze del calcolo. ' +
-        "Per l'astrologia indiana c'è compute_jyotisha_chart, che non è compute_natal_chart con " +
-        "un'opzione: zodiaco siderale, case a segni interi, nakshatra, dasha e drishti. " +
-        'Il Jyotisha si disegna quadrato e non in una ruota: per mostrarlo c\'è ' +
-        'draw_jyotisha_chart, e non draw_chart_wheel. ' +
+        (context.vedica
+          ? "Per l'astrologia indiana c'è compute_jyotisha_chart, che non è compute_natal_chart con " +
+            "un'opzione: zodiaco siderale, case a segni interi, nakshatra, dasha e drishti. " +
+            'Il Jyotisha si disegna quadrato e non in una ruota: per mostrarlo c\'è ' +
+            'draw_jyotisha_chart, e non draw_chart_wheel. '
+          : '') +
         "Il server restituisce solo dati astronomici: l'interpretazione, se richiesta, spetta a te. " +
         "Se chi scrive vuole una lettura e non i numeri, c'è il prompt lettura_del_tema, che " +
         'consegna il tema insieme alle istruzioni per interpretarlo.',
@@ -77,9 +79,9 @@ export function createServer(context: ToolContext = {}): McpServer {
 
   registerSearchLocation(server, context);
   registerComputeNatalChart(server, context);
-  registerComputeJyotishaChart(server, context);
+  if (context.vedica) registerComputeJyotishaChart(server, context);
   registerDrawChartWheel(server, context);
-  registerDrawJyotishaChart(server, context);
+  if (context.vedica) registerDrawJyotishaChart(server, context);
   registerDrawHoraryFigure(server, context);
   registerDrawHoraryCourse(server, context);
   registerComputeSky(server, context);

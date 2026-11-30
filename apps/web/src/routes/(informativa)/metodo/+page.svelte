@@ -10,7 +10,7 @@
   Ogni numero qui dentro sta anche in `packages/core`, ed è il posto in cui
   cambia per primo: `orbite.ts` per le orbite, `constants.ts` per corpi e
   sistemi di case, `ayanamsa.ts` per i sei ayanamsa. Le cinque parti
-  dell'astrologia indiana hanno ciascuna una pagina qui sotto, con le tavole
+  dell'astrologia indiana, congelata (`lib/congelata.ts`), hanno ciascuna una pagina qui sotto, con le tavole
   di `nakshatra.ts`, `dasha.ts`, `varga.ts` e `drishti.ts`, che
   `jyotisha.test.ts` guarda come `orbite.test.ts` guarda le orbite. Quando
   quelli cambiano, questa pagina è vecchia. Generarla dai valori vorrebbe dire
@@ -20,12 +20,13 @@
   accanto). I sistemi di case e gli ayanamsa nessun test li vede.
 -->
 <script lang="ts">
+  import { VEDICA } from '#lib/congelata.js';
   import Meta from '#lib/components/Meta.svelte';
 </script>
 
 <Meta
-  titolo="Metodo: case, ayanamsa, orbite e dasha"
-  descrizione="Le convenzioni con cui il sito calcola: effemeridi, ayanamsa, case, orbite, Parte di Fortuna, Jyotisha, le quattro scuole delle dignità e l'oraria."
+  titolo="Metodo: case, ayanamsa, orbite e dignità"
+  descrizione="Le convenzioni con cui il sito calcola: effemeridi, ayanamsa, case, orbite, Parte di Fortuna, le quattro scuole delle dignità e l'oraria."
 />
 
 <h1>Metodo</h1>
@@ -116,8 +117,7 @@
   Non esiste un ayanamsa giusto: dipende da quale stella si prende come chiodo
   e a quale longitudine la si fissa. Fra Lahiri (l'ufficiale del governo
   indiano, e il predefinito qui) e Raman corre più di un grado e mezzo,
-  abbastanza da spostare la Luna di un nakshatra e con essa l'intera sequenza
-  delle dasha. Il sito ne espone sei: <strong>Lahiri</strong>,
+  abbastanza da portare un corpo vicino al confine da un segno all'altro. Il sito ne espone sei: <strong>Lahiri</strong>,
   <strong>Chitrapaksha vero</strong>, <strong>Krishnamurti</strong>,
   <strong>Raman</strong>, <strong>Yukteshwar</strong> e
   <strong>Fagan/Bradley</strong>. Il valore in gradi viaggia col risultato, non
@@ -216,10 +216,12 @@
   Nera; anche qui la variante vera esiste ed è un altro punto.
 </p>
 
-<p>
-  Nell'astrologia indiana i corpi si chiamano <em>graha</em>; quando sono
-  retrogradi si marcano con <code>℞</code>.
-</p>
+{#if VEDICA}
+  <p>
+    Nell'astrologia indiana i corpi si chiamano <em>graha</em>; quando sono
+    retrogradi si marcano con <code>℞</code>.
+  </p>
+{/if}
 
 <h2 id="aspetti">Gli aspetti e le orbite</h2>
 
@@ -366,46 +368,48 @@
   diversamente possa rifare la somma senza rifare il tema.
 </p>
 
-<h2 id="jyotisha">L'astrologia indiana</h2>
+{#if VEDICA}
+  <h2 id="jyotisha">L'astrologia indiana</h2>
 
-<p>
-  I termini restano in sanscrito, qui come nel resto del sito: <em>nakshatra</em>,
-  <em>dasha</em>, <em>varga</em>, <em>drishti</em>, <em>tithi</em>. Tradurli
-  produrrebbe parole che nessun libro usa e che non si possono cercare da
-  nessuna parte, e «dimore lunari» per i nakshatra è una perifrasi, non un nome.
-  Tutto quello che segue vale <strong>nello zodiaco siderale</strong>.
-</p>
+  <p>
+    I termini restano in sanscrito, qui come nel resto del sito: <em>nakshatra</em>,
+    <em>dasha</em>, <em>varga</em>, <em>drishti</em>, <em>tithi</em>. Tradurli
+    produrrebbe parole che nessun libro usa e che non si possono cercare da
+    nessuna parte, e «dimore lunari» per i nakshatra è una perifrasi, non un nome.
+    Tutto quello che segue vale <strong>nello zodiaco siderale</strong>.
+  </p>
 
-<p>
-  Ciascuna delle cinque parti ha una pagina sua, con le tavole e un esempio da
-  rifare a mano:
-</p>
+  <p>
+    Ciascuna delle cinque parti ha una pagina sua, con le tavole e un esempio da
+    rifare a mano:
+  </p>
 
-<ul>
-  <li id="nakshatra">
-    <a href="/metodo/nakshatra"><strong>I nakshatra</strong></a>: lo zodiaco in
-    ventisette parti da 13°20', ciascuna divisa in quattro pada, e il graha che
-    regge ognuna.
-  </li>
-  <li id="dasha">
-    <a href="/metodo/dasha"><strong>Le dasha vimshottari</strong></a>: il ciclo
-    di centoventi anni diviso fra i nove graha, il saldo alla nascita e le
-    suddivisioni; l'unico calcolo in cui un secondo d'arco vale ore.
-  </li>
-  <li id="varga">
-    <a href="/metodo/varga"><strong>I varga</strong></a>: le carte
-    divisionali. Il sito calcola le sedici del testo, e la regola di ciascuna
-    viaggia col risultato.
-  </li>
-  <li id="drishti">
-    <a href="/metodo/drishti"><strong>Le drishti</strong></a>: gli sguardi dei
-    graha, a segni interi e in un verso solo.
-  </li>
-  <li id="panchanga">
-    <a href="/metodo/panchanga"><strong>Il panchanga</strong></a>: tithi, vara,
-    nakshatra, yoga e karana, da due longitudini e un'alba.
-  </li>
-</ul>
+  <ul>
+    <li id="nakshatra">
+      <a href="/metodo/nakshatra"><strong>I nakshatra</strong></a>: lo zodiaco in
+      ventisette parti da 13°20', ciascuna divisa in quattro pada, e il graha che
+      regge ognuna.
+    </li>
+    <li id="dasha">
+      <a href="/metodo/dasha"><strong>Le dasha vimshottari</strong></a>: il ciclo
+      di centoventi anni diviso fra i nove graha, il saldo alla nascita e le
+      suddivisioni; l'unico calcolo in cui un secondo d'arco vale ore.
+    </li>
+    <li id="varga">
+      <a href="/metodo/varga"><strong>I varga</strong></a>: le carte
+      divisionali. Il sito calcola le sedici del testo, e la regola di ciascuna
+      viaggia col risultato.
+    </li>
+    <li id="drishti">
+      <a href="/metodo/drishti"><strong>Le drishti</strong></a>: gli sguardi dei
+      graha, a segni interi e in un verso solo.
+    </li>
+    <li id="panchanga">
+      <a href="/metodo/panchanga"><strong>Il panchanga</strong></a>: tithi, vara,
+      nakshatra, yoga e karana, da due longitudini e un'alba.
+    </li>
+  </ul>
+{/if}
 
 <h2 id="elezione">L'elezione: le ore planetarie</h2>
 

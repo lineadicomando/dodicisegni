@@ -56,7 +56,9 @@ beforeAll(async () => {
     .run(TOKYO_ID, normalizeName('Tokyo'));
   database.close();
 
-  const server = createServer({ databasePath });
+  // Accesa, perché la vedica è congelata e non abbandonata: le sue prove
+  // restano. Da spento la guarda `congelata.test.ts`.
+  const server = createServer({ databasePath, vedica: true });
   client = new Client({ name: 'test', version: '0.0.0' });
 
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();

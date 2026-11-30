@@ -40,6 +40,10 @@ import { CLOCK_SCHEMA, describeError, resolvePlace, type ToolContext } from './t
  * chi non specifica niente. */
 const SISTEMA_PREDEFINITO: Sistema = 'tropicale';
 
+/** I sistemi che questo server legge: la vedica è congelata, e c'è solo se accesa. */
+const sistemiDi = (context: ToolContext): readonly Sistema[] =>
+  SISTEMI.filter((sistema) => context.vedica || sistema !== 'jyotisha');
+
 export function registerLetturaDelTema(server: McpServer, context: ToolContext = {}): void {
   server.registerPrompt(
     'lettura_del_tema',
@@ -78,11 +82,13 @@ export function registerLetturaDelTema(server: McpServer, context: ToolContext =
           .string()
           .optional()
           .describe(
-            `Sistema astrologico della lettura. Ammessi: ${SISTEMI.join(', ')}. ` +
-              `Default: ${SISTEMA_PREDEFINITO}, che è l'astrologia occidentale. ` +
-              'jyotisha è quella indiana: zodiaco siderale, case a segni interi, e ' +
-              'in più nakshatra, dasha, navamsa, drishti e dignità. Non sceglierlo tu: ' +
-              'chiedilo solo se chi scrive lo domanda.',
+            `Sistema astrologico della lettura. Ammessi: ${sistemiDi(context).join(', ')}. ` +
+              `Default: ${SISTEMA_PREDEFINITO}, che è l'astrologia occidentale.` +
+              (context.vedica
+                ? ' jyotisha è quella indiana: zodiaco siderale, case a segni interi, e ' +
+                  'in più nakshatra, dasha, navamsa, drishti e dignità. Non sceglierlo tu: ' +
+                  'chiedilo solo se chi scrive lo domanda.'
+                : ''),
           ),
       },
     },
@@ -117,10 +123,11 @@ function componi(
   context: ToolContext,
 ): string {
   const sistema = args.sistema ?? SISTEMA_PREDEFINITO;
-  if (!SISTEMI.includes(sistema as Sistema)) {
+  const ammessi = sistemiDi(context);
+  if (!ammessi.includes(sistema as Sistema)) {
     // Rifiutato invece che ricondotto al predefinito: chi scrive un sistema
     // che non esiste deve saperlo, non ricevere una lettura di un altro.
-    return `Sistema "${sistema}" non riconosciuto. Ammessi: ${SISTEMI.join(', ')}.`;
+    return `Sistema "${sistema}" non riconosciuto. Ammessi: ${ammessi.join(', ')}.`;
   }
 
   const numero = (valore: string | undefined): number | undefined => {

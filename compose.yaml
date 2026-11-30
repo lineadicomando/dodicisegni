@@ -14,9 +14,13 @@ x-runtime: &runtime
       # morire il server all'avvio. Riguarda solo la superficie web: gli altri
       # due servizi condividono l'immagine e non lo usano.
       ORIGIN: ${ORIGIN:-}
+      # L'astrologia vedica è congelata: `1` la accende, per il sito alla build
+      # e per CLI e server MCP all'avvio (sotto, in `environment`).
+      DODICISEGNI_VEDICA: ${DODICISEGNI_VEDICA:-}
   image: dodicisegni:latest
   environment:
     GEONAMES_DB_PATH: /data/geonames.db
+    DODICISEGNI_VEDICA: ${DODICISEGNI_VEDICA:-}
 
 services:
   # Applicazione web e API REST. http://localhost:3000
@@ -98,6 +102,7 @@ services:
     profiles: [dev]
     environment:
       GEONAMES_DB_PATH: /data/geonames.db
+      DODICISEGNI_VEDICA: ${DODICISEGNI_VEDICA:-}
     # `dev` di SvelteKit compila i sorgenti dell'app, non quelli dei pacchetti
     # del monorepo: vanno costruiti una volta all'avvio, altrimenti
     # l'importazione di `dist` fallisce su un checkout pulito.

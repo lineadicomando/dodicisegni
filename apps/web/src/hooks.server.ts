@@ -1,4 +1,5 @@
 import type { Handle } from '@sveltejs/kit/hooks';
+import { apiCongelata, CODICE_CONGELATO, MESSAGGIO_CONGELATO, VEDICA } from '#lib/congelata.js';
 import { rinvio } from '#lib/rinvii.js';
 import { VERSION } from '#lib/version.js';
 
@@ -26,12 +27,18 @@ export const VERSION_HEADER = 'X-Dodicisegni-Version';
  * Prima di tutto, i rinvii degli indirizzi spostati (`lib/rinvii.ts`): un
  * collegamento vecchio arriva sempre come richiesta al server, mai da una
  * navigazione dentro l'applicazione, ed è qui che lo si intercetta.
+ *
+ * Poi le rotte della vedica, congelata (`lib/congelata.ts`): da spento
+ * rispondono 404 qui, con la stessa forma degli altri errori, e le rotte non
+ * ne sanno niente.
  */
 export const handle: Handle = async ({ event, resolve }) => {
   const altrove = rinvio(event.url);
   const response = altrove
     ? new Response(null, { status: 301, headers: { location: altrove } })
-    : await resolve(event);
+    : !VEDICA && apiCongelata(event.url.pathname)
+      ? Response.json({ message: MESSAGGIO_CONGELATO, code: CODICE_CONGELATO }, { status: 404 })
+      : await resolve(event);
   if (event.url.pathname.startsWith('/api/')) response.headers.set(VERSION_HEADER, VERSION);
   for (const [nome, valore] of Object.entries(SICUREZZA)) response.headers.set(nome, valore);
   return response;

@@ -22,6 +22,12 @@ import { defineConfig } from 'vite';
  * tenerlo fuori è il fatto che lo importi solo `lib/server`.
  */
 export default defineConfig({
+  /*
+   * La vedica è congelata, e si accende con `DODICISEGNI_VEDICA=1`. Alla build
+   * e non all'avvio perché lo deve sapere anche il client: menù, testi, pagine.
+   * La regola è quella di `vedicaAccesa` in `core`. Vedi `lib/congelata.ts`.
+   */
+  define: { __DODICISEGNI_VEDICA__: JSON.stringify(process.env['DODICISEGNI_VEDICA'] === '1') },
   plugins: [
     sveltekit({
       preprocess: vitePreprocess(),

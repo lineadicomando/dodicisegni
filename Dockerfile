@@ -60,6 +60,10 @@ COPY apps/ apps/
 # nessuno lo legge più. Vuoto, l'origine si ricava dalla richiesta.
 ARG ORIGIN
 
+# Accende l'astrologia vedica, congelata: solo con `1`, e il sito la legge alla
+# build. Vuoto o assente, è spenta.
+ARG DODICISEGNI_VEDICA
+
 RUN npm run build -w @dodicisegni/ruota -w @dodicisegni/lettura -w @dodicisegni/core -w @dodicisegni/geo \
   && npm run build -w @dodicisegni/mcp \
   && npm run build -w @dodicisegni/web

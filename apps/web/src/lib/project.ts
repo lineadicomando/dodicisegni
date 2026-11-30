@@ -1,3 +1,5 @@
+import { VEDICA } from '#lib/congelata.js';
+
 /**
  * URL pubblico del repository.
  *
@@ -42,7 +44,9 @@ export const SITE_SHORT_NAME = '12segni';
  * d'ingresso, quando l'ingresso era il tema natale; ora l'ingresso è l'oraria
  * e si intitola col suo nome, come ogni altra sezione.
  */
-export const SITE_TAGLINE = 'Astrologia oraria, tema natale, transiti e vedica';
+export const SITE_TAGLINE = VEDICA
+  ? 'Astrologia oraria, tema natale, transiti e vedica'
+  : 'Astrologia oraria, tema natale e transiti';
 
 /**
  * Che cos'è il sito, in una riga.
@@ -54,7 +58,7 @@ export const SITE_TAGLINE = 'Astrologia oraria, tema natale, transiti e vedica';
  * stretta apposta.
  */
 export const SITE_DESCRIPTION =
-  'Astrologia oraria secondo Lilly, temi natali, transiti, Jyotisha, cielo e ore planetarie, calcolati con le effemeridi Swiss Ephemeris.';
+  `Astrologia oraria secondo Lilly, temi natali, transiti, ${VEDICA ? 'Jyotisha, ' : ''}cielo e ore planetarie, calcolati con le effemeridi Swiss Ephemeris.`;
 
 /**
  * La licenza, nella forma che i dati strutturati vogliono: un indirizzo, non

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PAGINE_CONGELATE, VEDICA } from './congelata';
 import { SECTIONS } from './navigation';
 import { SITE_NAME } from './project';
 import {
@@ -120,6 +121,8 @@ describe('PAGINE_PUBBLICHE', () => {
   // nessuno se ne accorge leggendo il sito.
   it('contiene ogni pagina sotto routes/(informativa)', () => {
     for (const percorso of pagineDiProsa()) {
+      // Le pagine della vedica, congelata, ci sono solo se è accesa.
+      if (!VEDICA && PAGINE_CONGELATE.includes(percorso)) continue;
       expect(PAGINE_PUBBLICHE, `${percorso} manca da PAGINE_PUBBLICHE in lib/seo.ts`).toContain(percorso);
     }
   });
