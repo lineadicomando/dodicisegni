@@ -78,8 +78,8 @@ export const ORBITE_A_CONFRONTO =
   `${orbitaPredefinita(TRANSIT_ORB_CONVENTIONS, DEFAULT_TRANSIT_ORB_CONVENTION)}° contro ` +
   `${orbitaPredefinita(NATAL_ORB_CONVENTIONS, DEFAULT_NATAL_ORB_CONVENTION)}° sulla congiunzione`;
 import { GeoError, getLocation, searchLocations, type Location } from '@dodicisegni/geo';
-import { figuraNatale, figuraOraria, paletteDi, type OpzioniDisegno } from '@dodicisegni/ruota';
-import { figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
+import { figuraNatale, figuraOraria, lineaCorso, paletteDi, type OpzioniDisegno } from '@dodicisegni/ruota';
+import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
@@ -1905,6 +1905,65 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
           `Figura del tema orario, casa ${horary.question.effectiveHouse} — ${date} ${time ?? ''}${
             label ? ` — ${label}` : ''
           }. La perfezione, gli impedimenti e le avvertenze stanno in compute_horary, e un disegno non li porta.`,
+        );
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+/** La linea è stretta e alta: alla larghezza degli altri disegni l'immagine pesa il doppio. */
+const LARGHEZZA_LINEA = 640;
+
+export function registerDrawHoraryCourse(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'draw_horary_course',
+    {
+      title: 'Disegna la linea del corso di un tema orario',
+      description:
+        'Restituisce come IMMAGINE il corso dei significatori e della Luna di un tema orario: separazioni, ' +
+        'applicazioni, stazioni e cambi di segno in un ordine solo, col tempo che scende, la domanda in ' +
+        "mezzo e i modi (traslazione, collezione, proibizione, frustrazione, refranazione) nominati accanto ai loro eventi. Serve a mostrare chi " +
+        'arriva prima. Sta dopo compute_horary e non al suo posto: passa gli STESSI parametri (se là hai ' +
+        'omesso date e time, scrivi qui quelli della figura che hai ricevuto), e ricorda che **un disegno ' +
+        'non contiene le avvertenze del calcolo** né le considerazioni prima del giudizio. ' +
+        'È un disegno di questo programma e non di Lilly: non attribuirglielo. La distanza fra le righe non ' +
+        'è una durata, e un tetto lascia fuori gli eventi più lontani: il disegno dice quanti, e compute_horary ha ' +
+        'il corso. Non giudica: perfezioni e impedimenti hanno lo stesso colore. La figura è ' +
+        'draw_horary_figure.',
+      inputSchema: {
+        ...HORARY_SCHEMA,
+        theme: z.enum(['chiaro', 'scuro']).optional().describe('Colori. Default: chiaro.'),
+        width: z
+          .number()
+          .int()
+          .min(LARGHEZZA_MINIMA)
+          .max(LARGHEZZA_MASSIMA)
+          .optional()
+          .describe(
+            `Larghezza in punti, da ${LARGHEZZA_MINIMA} a ${LARGHEZZA_MASSIMA}. Default: ${LARGHEZZA_LINEA}. ` +
+              "L'altezza segue il numero di righe.",
+          ),
+      },
+    },
+    async (args) => {
+      try {
+        const eretto = erigiOraria(args, context);
+        if ('error' in eretto) return fail(eretto.error);
+        const { horary, label } = eretto;
+
+        const png = corsoPng(lineaCorso(horary), {
+          palette: paletteDi(args.theme ?? 'chiaro'),
+          larghezza: args.width ?? LARGHEZZA_LINEA,
+        });
+
+        const { date, time } = horary.chart.input;
+        return immagine(
+          png,
+          `Linea del corso, casa ${horary.question.effectiveHouse} — ${date} ${time ?? ''}${
+            label ? ` — ${label}` : ''
+          }. Disegno di questo programma, non di Lilly; le avvertenze stanno in compute_horary, e un disegno non le porta.`,
         );
       } catch (error) {
         return fail(describeError(error));

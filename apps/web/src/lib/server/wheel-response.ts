@@ -1,14 +1,16 @@
 import {
+  corsoSvg,
   figuraSvg,
   quadroSvg,
   ruotaSvg,
   type Figura,
+  type LineaCorso,
   type OpzioniDisegno,
   type OpzioniQuadro,
   type SquareChart,
   type WheelChart,
 } from '@dodicisegni/ruota';
-import { figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
+import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { WheelOptions } from './wheel';
 
 /**
@@ -76,6 +78,20 @@ export function figuraResponse(figura: Figura, { formato, palette, larghezza }: 
   }
 
   return new Response(figuraSvg(figura, { palette }), {
+    headers: { 'content-type': 'image/svg+xml; charset=utf-8' },
+  });
+}
+
+/** La linea del corso come risposta HTTP. L'altezza non è quella della larghezza. */
+export function corsoResponse(linea: LineaCorso, { formato, palette, larghezza }: WheelOptions): Response {
+  if (formato === 'png') {
+    const png = corsoPng(linea, { palette, ...(larghezza ? { larghezza } : {}) });
+    return new Response(new Uint8Array(png), {
+      headers: { 'content-type': 'image/png' },
+    });
+  }
+
+  return new Response(corsoSvg(linea, { palette }), {
     headers: { 'content-type': 'image/svg+xml; charset=utf-8' },
   });
 }

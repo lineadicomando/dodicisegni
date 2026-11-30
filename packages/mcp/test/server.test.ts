@@ -110,7 +110,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i quattordici tool con descrizione e schema', async () => {
+  it('espone i quindici tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -128,7 +128,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('compute_horary');
     expect(names).toContain('find_sign_course');
     expect(names).toContain('draw_horary_figure');
-    expect(names).toHaveLength(14);
+    expect(names).toContain('draw_horary_course');
+    expect(names).toHaveLength(15);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -848,6 +849,21 @@ describe('la figura di Lilly', () => {
     expect([...byte.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
     expect(textOf(result)).toContain('casa 10');
     expect(textOf(result)).toContain('Roma');
+  });
+
+  it('disegna la linea del corso, e dice che non è di Lilly', async () => {
+    const { tools } = await client.listTools();
+    const tool = tools.find((t) => t.name === 'draw_horary_course');
+    expect(tool?.description).toMatch(/compute_horary/);
+    expect(tool?.description).toMatch(/avvertenze/);
+    expect(tool?.description).toMatch(/non di Lilly/);
+    expect(tool?.inputSchema.required).toEqual(['question_house']);
+
+    const result = await client.callTool({ name: 'draw_horary_course', arguments: DOMANDA });
+    expect(result.isError).toBeFalsy();
+    const byte = Buffer.from(imageOf(result)?.data ?? '', 'base64');
+    expect([...byte.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    expect(textOf(result)).toContain('non di Lilly');
   });
 
   it('rifiuta la domanda senza luogo', async () => {
@@ -1600,13 +1616,14 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
 
   it('la ruota e il quadro accettano le stesse larghezze', async () => {
     const { tools } = await client.listTools();
-    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure'].map((nome) => {
+    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure', 'draw_horary_course'].map((nome) => {
       const width = (tools.find((tool) => tool.name === nome)!.inputSchema.properties as Record<string, { minimum: number; maximum: number }>).width!;
       return [width.minimum, width.maximum];
     });
 
     expect(limiti[0]).toEqual(limiti[1]);
     expect(limiti[0]).toEqual(limiti[2]);
+    expect(limiti[0]).toEqual(limiti[3]);
     expect(limiti[0]).toEqual([200, 4000]);
   });
 

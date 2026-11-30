@@ -28,7 +28,7 @@ voci aperte). Il resto si legge quando serve, cercando per parola:
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | il disegno: la ruota e il quadro vedico, SVG e PNG. Non dipende da `core` |
 | `packages/lettura` | il tema più le istruzioni per leggerlo: un documento per sistema, più l'oraria. Non dipende da `core` |
-| `packages/mcp` | server MCP: quattordici tool, due prompt di lettura, due risorse, stdio |
+| `packages/mcp` | server MCP: quindici tool, due prompt di lettura, due risorse, stdio |
 | `apps/web` | SvelteKit: interfaccia + API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: avvia il server di `web` compilato, non duplica superfici |
 

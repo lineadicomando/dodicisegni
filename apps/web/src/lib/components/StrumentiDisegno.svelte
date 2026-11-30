@@ -35,9 +35,11 @@
      * solo se qualcuno lo chiede.
      */
     link?: () => URLSearchParams;
+    /** Se offrire la stampa, che è della pagina intera: un secondo disegno non la ripete. */
+    stampa?: boolean;
   }
 
-  let { svg, nome, evidenza, link }: Props = $props();
+  let { svg, nome, evidenza, link, stampa = true }: Props = $props();
 
   /** Quanto resta scritto «copiato», prima di tornare a offrirsi. */
   const CONFERMA = 2500;
@@ -130,7 +132,9 @@
   </button>
   <!-- La stampa il browser la sa già fare, e chi la conosce usa la scorciatoia:
        questo pulsante è per chi non sa che questa pagina è fatta per finirci. -->
-  <button type="button" class="strumento" onclick={() => window.print()}>Stampa</button>
+  {#if stampa}
+    <button type="button" class="strumento" onclick={() => window.print()}>Stampa</button>
+  {/if}
 
   {#if link}
     <!-- `aria-live` sul pulsante stesso: la conferma è il pulsante che cambia

@@ -23,6 +23,7 @@
   import HorarySignificatorTable from '#lib/components/HorarySignificatorTable.svelte';
   import LegendaElementi from '#lib/components/LegendaElementi.svelte';
   import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
+  import LineaCorso from '#lib/components/LineaCorso.svelte';
   import LocationSearch from '#lib/components/LocationSearch.svelte';
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
@@ -343,6 +344,8 @@
           findings={horary.impediments}
           vuoto="Nessuno prima che i significatori cambino segno."
         />
+
+        <LineaCorso {horary} {evidenza} nome={['corso', placeLabel, horary.chart.input.date]} />
 
         <HoraryConsiderationList considerations={horary.considerations} />
 

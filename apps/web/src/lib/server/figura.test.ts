@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GET as natale } from '../../routes/api/chart/figura/+server';
+import { GET as corso } from '../../routes/api/horary/corso/+server';
 import { GET as oraria } from '../../routes/api/horary/figura/+server';
 
 type Rotta = (event: never) => Response | Promise<Response>;
@@ -45,5 +46,22 @@ describe('le rotte della figura di Lilly', () => {
     [oraria, `date=2026-10-27&time=22:15&${LUOGO}`, 'CASA_NON_VALIDA'],
   ])('rifiuta dicendo perché (%#)', async (rotta, query, code) => {
     await expect(chiama(rotta, query)).rejects.toMatchObject({ status: 400, body: { code } });
+  });
+});
+
+describe('la rotta della linea del corso', () => {
+  it('disegna in SVG, col testo equivalente, e in PNG', async () => {
+    const svg = await (await chiama(corso, DOMANDA)).text();
+    expect(svg).toMatch(/<desc>.*la domanda/);
+    expect(svg).toContain('data-domanda');
+    const png = new Uint8Array(await (await chiama(corso, `${DOMANDA}&format=png&width=400`)).arrayBuffer());
+    expect([...png.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+  });
+
+  it('rifiuta come i dati', async () => {
+    await expect(chiama(corso, `date=2026-10-27&time=22:15&${LUOGO}`)).rejects.toMatchObject({
+      status: 400,
+      body: { code: 'CASA_NON_VALIDA' },
+    });
   });
 });
