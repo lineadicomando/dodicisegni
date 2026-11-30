@@ -11,8 +11,8 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 
 ## Dove siamo
 
-Al 30 novembre 2026: versione **0.37.0** (tag `v0.37.0`), da pubblicare; su
-https://dodicisegni.it c'è la 0.35.2. `git status -sb` deve dire che `main` è allineato a
+Al 30 novembre 2026: versione **0.37.0** (tag `v0.37.0`), pubblicata su
+https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a
 `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
 metà. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
 
