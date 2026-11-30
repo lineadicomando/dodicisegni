@@ -434,7 +434,8 @@
 
   @media (max-width: 60rem) {
     .due {
-      grid-template-columns: 1fr;
+      /* `minmax(0, …)` come `.griglia`: `1fr` si allarga con la tabella. */
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

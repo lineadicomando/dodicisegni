@@ -17,6 +17,7 @@
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL, ZODIAC_ORDER } from '@dodicisegni/ruota';
   import { formatDegrees, formatSignDegree } from '#lib/format.js';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   interface Props {
     conditions: LillyConditions;
@@ -25,6 +26,8 @@
   }
 
   let { conditions, evidenza }: Props = $props();
+
+  const id = $props.id();
 
   const SOLE: Record<LillySolarState, string> = {
     cazimi: 'cazimi',
@@ -69,7 +72,7 @@
 </script>
 
 <section>
-  <h3 class="titolo-sezione">Condizioni secondo Lilly</h3>
+  <h3 class="titolo-sezione" {id}>Condizioni secondo Lilly</h3>
 
   <ul class="istante">
     {#if conditions.hour}
@@ -103,86 +106,90 @@
     {/each}
   </ul>
 
-  <table>
-    <thead>
-      <tr>
-        <th><span class="nascosto">Glifo</span></th>
-        <th>Corpo</th>
-        <th class="numerico">Casa</th>
-        <th>Dal Sole</th>
-        <th>Fase</th>
-        <th>Moto</th>
-        <th>Antiscion</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each conditions.bodies as body (body.id)}
-        <tr
-          onmouseenter={() => evidenza?.sorvola(body.id)}
-          onmouseleave={() => evidenza?.sorvola(null)}
-          class:evidenziato={evidenza?.attivo === body.id}
-        >
-          <td class="glifo">{BODY_GLYPH[body.id]}</td>
-          <td>{body.name}</td>
-          <td class="numerico">{body.house ?? '—'}</td>
-          <td>{body.sun ? `${formatDegrees(body.sun.distance)} ${SOLE[body.sun.state]}` : '—'}</td>
-          <td>{body.phase ?? '—'}</td>
-          <td>
-            {[
-              body.motion.pace,
-              body.motion.direction === 'retrogrado' ? 'retrogrado' : '',
-              body.peregrine ? 'peregrino' : '',
-              body.besieged ? 'assediato' : '',
-            ]
-              .filter(Boolean)
-              .join(', ')}
-          </td>
-          <td>{formatZodiacal(body.antiscion)}</td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
-
-  <h4>Il conto di p. 115</h4>
-  <table>
-    <thead>
-      <tr>
-        <th><span class="nascosto">Glifo</span></th>
-        <th>Corpo</th>
-        <th>Fortezze</th>
-        <th>Debilità</th>
-        <th class="numerico">Differenza</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each conditions.bodies as body (body.id)}
-        {@const { fortitudes, debilities, totals } = body.score}
-        <tr
-          onmouseenter={() => evidenza?.sorvola(body.id)}
-          onmouseleave={() => evidenza?.sorvola(null)}
-          class:evidenziato={evidenza?.attivo === body.id}
-        >
-          <td class="glifo">{BODY_GLYPH[body.id]}</td>
-          <td>{body.name}</td>
-          <td>{fortitudes.map(riga).join(', ') || '—'} <strong>= {totals.fortitudes}</strong></td>
-          <td>{debilities.map(riga).join(', ') || '—'} <strong>= {totals.debilities}</strong></td>
-          <td class="numerico">{totals.net > 0 ? '+' : ''}{totals.net}</td>
-        </tr>
-      {/each}
-      <!-- La Parte di Fortuna ha la sua tavola, p. 145, e la stessa forma di
-           conto: sta in coda, separata dai pianeti dalla sua riga di fonte. -->
-      {#if conditions.partOfFortune}
-        {@const fortuna = conditions.partOfFortune}
+  <TabellaLarga titolo={id} ferme={2}>
+    <table>
+      <thead>
         <tr>
-          <td class="glifo">⊗</td>
-          <td>Fortuna <span class="tenue">{formatZodiacal(fortuna.longitude)}, casa {fortuna.house}</span></td>
-          <td>{fortuna.score.fortitudes.map(riga).join(', ') || '—'} <strong>= {fortuna.score.totals.fortitudes}</strong></td>
-          <td>{fortuna.score.debilities.map(riga).join(', ') || '—'} <strong>= {fortuna.score.totals.debilities}</strong></td>
-          <td class="numerico">{fortuna.score.totals.net > 0 ? '+' : ''}{fortuna.score.totals.net}</td>
+          <th><span class="nascosto">Glifo</span></th>
+          <th>Corpo</th>
+          <th class="numerico">Casa</th>
+          <th>Dal Sole</th>
+          <th>Fase</th>
+          <th>Moto</th>
+          <th>Antiscion</th>
         </tr>
-      {/if}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each conditions.bodies as body (body.id)}
+          <tr
+            onmouseenter={() => evidenza?.sorvola(body.id)}
+            onmouseleave={() => evidenza?.sorvola(null)}
+            class:evidenziato={evidenza?.attivo === body.id}
+          >
+            <td class="glifo">{BODY_GLYPH[body.id]}</td>
+            <td>{body.name}</td>
+            <td class="numerico">{body.house ?? '—'}</td>
+            <td>{body.sun ? `${formatDegrees(body.sun.distance)} ${SOLE[body.sun.state]}` : '—'}</td>
+            <td>{body.phase ?? '—'}</td>
+            <td>
+              {[
+                body.motion.pace,
+                body.motion.direction === 'retrogrado' ? 'retrogrado' : '',
+                body.peregrine ? 'peregrino' : '',
+                body.besieged ? 'assediato' : '',
+              ]
+                .filter(Boolean)
+                .join(', ')}
+            </td>
+            <td>{formatZodiacal(body.antiscion)}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </TabellaLarga>
+
+  <h4 id="{id}-conto">Il conto di p. 115</h4>
+  <TabellaLarga titolo="{id}-conto" ferme={2}>
+    <table>
+      <thead>
+        <tr>
+          <th><span class="nascosto">Glifo</span></th>
+          <th>Corpo</th>
+          <th>Fortezze</th>
+          <th>Debilità</th>
+          <th class="numerico">Differenza</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each conditions.bodies as body (body.id)}
+          {@const { fortitudes, debilities, totals } = body.score}
+          <tr
+            onmouseenter={() => evidenza?.sorvola(body.id)}
+            onmouseleave={() => evidenza?.sorvola(null)}
+            class:evidenziato={evidenza?.attivo === body.id}
+          >
+            <td class="glifo">{BODY_GLYPH[body.id]}</td>
+            <td>{body.name}</td>
+            <td>{fortitudes.map(riga).join(', ') || '—'} <strong>= {totals.fortitudes}</strong></td>
+            <td>{debilities.map(riga).join(', ') || '—'} <strong>= {totals.debilities}</strong></td>
+            <td class="numerico">{totals.net > 0 ? '+' : ''}{totals.net}</td>
+          </tr>
+        {/each}
+        <!-- La Parte di Fortuna ha la sua tavola, p. 145, e la stessa forma di
+             conto: sta in coda, separata dai pianeti dalla sua riga di fonte. -->
+        {#if conditions.partOfFortune}
+          {@const fortuna = conditions.partOfFortune}
+          <tr>
+            <td class="glifo">⊗</td>
+            <td>Fortuna <span class="tenue">{formatZodiacal(fortuna.longitude)}, casa {fortuna.house}</span></td>
+            <td>{fortuna.score.fortitudes.map(riga).join(', ') || '—'} <strong>= {fortuna.score.totals.fortitudes}</strong></td>
+            <td>{fortuna.score.debilities.map(riga).join(', ') || '—'} <strong>= {fortuna.score.totals.debilities}</strong></td>
+            <td class="numerico">{fortuna.score.totals.net > 0 ? '+' : ''}{fortuna.score.totals.net}</td>
+          </tr>
+        {/if}
+      </tbody>
+    </table>
+  </TabellaLarga>
 
   <ul class="fonti">
     <li>{conditions.source}</li>

@@ -23,6 +23,7 @@
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatSignDegree } from '#lib/format.js';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL, ZODIAC_ORDER } from '@dodicisegni/ruota';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   interface Props {
     dignities: WesternDignities;
@@ -39,6 +40,8 @@
   }
 
   let { dignities, houses = [], sect = undefined, evidenza }: Props = $props();
+
+  const id = $props.id();
 
   const SCHEMI: readonly DomicileScheme[] = ['tradizionale', 'moderno'];
 
@@ -72,35 +75,37 @@
 </script>
 
 <section>
-  <h3 class="titolo-sezione">Dignità</h3>
+  <h3 class="titolo-sezione" {id}>Dignità</h3>
 
-  <table>
-    <thead>
-      <tr>
-        <th><span class="nascosto">Glifo</span></th>
-        <th>Corpo</th>
-        <th>Tradizionale</th>
-        <th>Moderna</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each dignities.bodies as body (body.id)}
-        <tr
-          onmouseenter={() => evidenza?.sorvola(body.id)}
-          onmouseleave={() => evidenza?.sorvola(null)}
-          class:evidenziato={evidenza?.attivo === body.id}
-        >
-          <td class="glifo">{BODY_GLYPH[body.id]}</td>
-          <td>{body.name}</td>
-          {#each SCHEMI as schema (schema)}
-            <td class:tenue={body.dignities[schema].length === 0}>
-              {body.dignities[schema].join(', ') || '—'}
-            </td>
-          {/each}
+  <TabellaLarga titolo={id} ferme={2}>
+    <table>
+      <thead>
+        <tr>
+          <th><span class="nascosto">Glifo</span></th>
+          <th>Corpo</th>
+          <th>Tradizionale</th>
+          <th>Moderna</th>
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each dignities.bodies as body (body.id)}
+          <tr
+            onmouseenter={() => evidenza?.sorvola(body.id)}
+            onmouseleave={() => evidenza?.sorvola(null)}
+            class:evidenziato={evidenza?.attivo === body.id}
+          >
+            <td class="glifo">{BODY_GLYPH[body.id]}</td>
+            <td>{body.name}</td>
+            {#each SCHEMI as schema (schema)}
+              <td class:tenue={body.dignities[schema].length === 0}>
+                {body.dignities[schema].join(', ') || '—'}
+              </td>
+            {/each}
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </TabellaLarga>
 
   <ul class="fonti">
     <li>Domicili tradizionali: {dignities.sources.domicili.tradizionale}</li>
@@ -114,71 +119,75 @@
        nessuno. Chiuso all'inizio, perché sono dodici righe che servono a chi
        le cerca. -->
   <details>
-    <summary>Signori dei segni{conCase ? ' e delle case' : ''}</summary>
-    <table>
-      <thead>
-        <tr>
-          <th><span class="nascosto">Glifo</span></th>
-          <th>Segno</th>
-          <th>Tradizionale</th>
-          <th>Moderno</th>
-          {#if conCase}<th class="numerico">Case</th>{/if}
-        </tr>
-      </thead>
-      <tbody>
-        {#each ZODIAC_ORDER as sign (sign)}
-          {@const signori = dignities.signLords[sign]}
+    <summary id="{id}-signori">Signori dei segni{conCase ? ' e delle case' : ''}</summary>
+    <TabellaLarga titolo="{id}-signori" ferme={2}>
+      <table>
+        <thead>
           <tr>
-            <td class="glifo">{SIGN_GLYPH[sign]}</td>
-            <td>{SIGN_LABEL[sign]}</td>
-            <td>{nome(signori.tradizionale)}</td>
-            <td class:diverso={signori.moderno !== signori.tradizionale}>{nome(signori.moderno)}</td>
-            {#if conCase}<td class="numerico">{caseDi(sign) || '—'}</td>{/if}
+            <th><span class="nascosto">Glifo</span></th>
+            <th>Segno</th>
+            <th>Tradizionale</th>
+            <th>Moderno</th>
+            {#if conCase}<th class="numerico">Case</th>{/if}
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each ZODIAC_ORDER as sign (sign)}
+            {@const signori = dignities.signLords[sign]}
+            <tr>
+              <td class="glifo">{SIGN_GLYPH[sign]}</td>
+              <td>{SIGN_LABEL[sign]}</td>
+              <td>{nome(signori.tradizionale)}</td>
+              <td class:diverso={signori.moderno !== signori.tradizionale}>{nome(signori.moderno)}</td>
+              {#if conCase}<td class="numerico">{caseDi(sign) || '—'}</td>{/if}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     {#if conCase}
       <p class="fonti">Case: ciascuna al signore del segno della sua cuspide.</p>
     {/if}
   </details>
 
   {#if lilly}
-    <h4>Secondo Lilly</h4>
-    <table>
-      <thead>
-        <tr>
-          <th><span class="nascosto">Glifo</span></th>
-          <th>Corpo</th>
-          <th>Domicilio</th>
-          <th>Esaltaz.</th>
-          <th>Triplicità</th>
-          <th>Termine</th>
-          <th>Faccia</th>
-          <th>Dignità del corpo</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each lilly.bodies as body (body.id)}
-          <tr
-            onmouseenter={() => evidenza?.sorvola(body.id)}
-            onmouseleave={() => evidenza?.sorvola(null)}
-            class:evidenziato={evidenza?.attivo === body.id}
-          >
-            <td class="glifo">{BODY_GLYPH[body.id]}</td>
-            <td>{body.name}</td>
-            <td>{nome(body.rulers.domicilio)}</td>
-            <td>{nome(body.rulers.esaltazione)}</td>
-            <td>{nome(body.rulers.triplicita)}</td>
-            <td>{nome(body.rulers.termine)}</td>
-            <td>{nome(body.rulers.faccia)}</td>
-            <td class:tenue={body.dignities.length === 0}>
-              {body.dignities.map(voce).join(', ') || '—'}
-            </td>
+    <h4 id="{id}-lilly">Secondo Lilly</h4>
+    <TabellaLarga titolo="{id}-lilly" ferme={2}>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="nascosto">Glifo</span></th>
+            <th>Corpo</th>
+            <th>Domicilio</th>
+            <th>Esaltaz.</th>
+            <th>Triplicità</th>
+            <th>Termine</th>
+            <th>Faccia</th>
+            <th>Dignità del corpo</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each lilly.bodies as body (body.id)}
+            <tr
+              onmouseenter={() => evidenza?.sorvola(body.id)}
+              onmouseleave={() => evidenza?.sorvola(null)}
+              class:evidenziato={evidenza?.attivo === body.id}
+            >
+              <td class="glifo">{BODY_GLYPH[body.id]}</td>
+              <td>{body.name}</td>
+              <td>{nome(body.rulers.domicilio)}</td>
+              <td>{nome(body.rulers.esaltazione)}</td>
+              <td>{nome(body.rulers.triplicita)}</td>
+              <td>{nome(body.rulers.termine)}</td>
+              <td>{nome(body.rulers.faccia)}</td>
+              <td class:tenue={body.dignities.length === 0}>
+                {body.dignities.map(voce).join(', ') || '—'}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     <p class="fonti">
       {lilly.source} Le colonne dicono chi governa il grado in cui sta ciascun corpo.
       {#if sect}
@@ -194,41 +203,43 @@
        di trattini sembrerebbe un dato. Il triangolo ha due colonne perché
        sono due fatti: chi ne è signore, e chi lo governa nella setta. -->
   {#if tolomeo}
-    <h4>Secondo Tolomeo</h4>
-    <table>
-      <thead>
-        <tr>
-          <th><span class="nascosto">Glifo</span></th>
-          <th>Corpo</th>
-          <th>Domicilio</th>
-          <th>Esaltaz.</th>
-          <th>Triangolo</th>
-          <th>Governa</th>
-          <th>Termine</th>
-          <th>Dignità del corpo</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each tolomeo.bodies as body (body.id)}
-          <tr
-            onmouseenter={() => evidenza?.sorvola(body.id)}
-            onmouseleave={() => evidenza?.sorvola(null)}
-            class:evidenziato={evidenza?.attivo === body.id}
-          >
-            <td class="glifo">{BODY_GLYPH[body.id]}</td>
-            <td>{body.name}</td>
-            <td>{nome(body.rulers.domicilio)}</td>
-            <td>{nome(body.rulers.esaltazione)}</td>
-            <td>{nomi(body.rulers.triplicita)}</td>
-            <td>{nomi(body.rulers.triplicitaDiSetta)}</td>
-            <td>{nome(body.rulers.termine)}</td>
-            <td class:tenue={body.dignities.length === 0}>
-              {body.dignities.map(voce).join(', ') || '—'}
-            </td>
+    <h4 id="{id}-tolomeo">Secondo Tolomeo</h4>
+    <TabellaLarga titolo="{id}-tolomeo" ferme={2}>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="nascosto">Glifo</span></th>
+            <th>Corpo</th>
+            <th>Domicilio</th>
+            <th>Esaltaz.</th>
+            <th>Triangolo</th>
+            <th>Governa</th>
+            <th>Termine</th>
+            <th>Dignità del corpo</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each tolomeo.bodies as body (body.id)}
+            <tr
+              onmouseenter={() => evidenza?.sorvola(body.id)}
+              onmouseleave={() => evidenza?.sorvola(null)}
+              class:evidenziato={evidenza?.attivo === body.id}
+            >
+              <td class="glifo">{BODY_GLYPH[body.id]}</td>
+              <td>{body.name}</td>
+              <td>{nome(body.rulers.domicilio)}</td>
+              <td>{nome(body.rulers.esaltazione)}</td>
+              <td>{nomi(body.rulers.triplicita)}</td>
+              <td>{nomi(body.rulers.triplicitaDiSetta)}</td>
+              <td>{nome(body.rulers.termine)}</td>
+              <td class:tenue={body.dignities.length === 0}>
+                {body.dignities.map(voce).join(', ') || '—'}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     <p class="fonti">
       {tolomeo.source} Le colonne dicono chi governa il grado in cui sta ciascun corpo.
       {#if sect}
@@ -243,49 +254,51 @@
   <!-- La triplicità ha due colonne, come il triangolo di Tolomeo: i tre
        signori del cap. XI, che lo sono sempre, e chi la governa nella setta. -->
   {#if bonatti}
-    <h4>Secondo Bonatti</h4>
-    <table>
-      <thead>
-        <tr>
-          <th><span class="nascosto">Glifo</span></th>
-          <th>Corpo</th>
-          <th>Domicilio</th>
-          <th>Esaltaz.</th>
-          <th>Triplicità</th>
-          <th>Governa</th>
-          <th>Termine</th>
-          <th>Faccia</th>
-          <th>Dignità del corpo</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each bonatti.bodies as body (body.id)}
-          <tr
-            onmouseenter={() => evidenza?.sorvola(body.id)}
-            onmouseleave={() => evidenza?.sorvola(null)}
-            class:evidenziato={evidenza?.attivo === body.id}
-          >
-            <td class="glifo">{BODY_GLYPH[body.id]}</td>
-            <td>{body.name}</td>
-            <td>{nome(body.rulers.domicilio)}</td>
-            <td>{nome(body.rulers.esaltazione)}</td>
-            <td>
-              {nomi([
-                body.rulers.triplicita.diurno,
-                body.rulers.triplicita.notturno,
-                body.rulers.triplicita.partecipe,
-              ])}
-            </td>
-            <td>{nome(body.rulers.triplicitaDiSetta)}</td>
-            <td>{nome(body.rulers.termine)}</td>
-            <td>{nome(body.rulers.faccia)}</td>
-            <td class:tenue={body.dignities.length === 0}>
-              {body.dignities.map(voce).join(', ') || '—'}
-            </td>
+    <h4 id="{id}-bonatti">Secondo Bonatti</h4>
+    <TabellaLarga titolo="{id}-bonatti" ferme={2}>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="nascosto">Glifo</span></th>
+            <th>Corpo</th>
+            <th>Domicilio</th>
+            <th>Esaltaz.</th>
+            <th>Triplicità</th>
+            <th>Governa</th>
+            <th>Termine</th>
+            <th>Faccia</th>
+            <th>Dignità del corpo</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each bonatti.bodies as body (body.id)}
+            <tr
+              onmouseenter={() => evidenza?.sorvola(body.id)}
+              onmouseleave={() => evidenza?.sorvola(null)}
+              class:evidenziato={evidenza?.attivo === body.id}
+            >
+              <td class="glifo">{BODY_GLYPH[body.id]}</td>
+              <td>{body.name}</td>
+              <td>{nome(body.rulers.domicilio)}</td>
+              <td>{nome(body.rulers.esaltazione)}</td>
+              <td>
+                {nomi([
+                  body.rulers.triplicita.diurno,
+                  body.rulers.triplicita.notturno,
+                  body.rulers.triplicita.partecipe,
+                ])}
+              </td>
+              <td>{nome(body.rulers.triplicitaDiSetta)}</td>
+              <td>{nome(body.rulers.termine)}</td>
+              <td>{nome(body.rulers.faccia)}</td>
+              <td class:tenue={body.dignities.length === 0}>
+                {body.dignities.map(voce).join(', ') || '—'}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     <p class="fonti">
       {bonatti.source} Le colonne dicono chi governa il grado in cui sta ciascun corpo; la
       triplicità elenca i tre signori, di giorno, di notte e il partecipe.
@@ -301,43 +314,45 @@
   <!-- Niente colonne per faccia ed esilio: in Valente non si sono trovati.
        Il triangolo ha due colonne: i tre signori, e il loro ordine nella setta. -->
   {#if valente}
-    <h4>Secondo Valente</h4>
-    <table>
-      <thead>
-        <tr>
-          <th><span class="nascosto">Glifo</span></th>
-          <th>Corpo</th>
-          <th>Domicilio</th>
-          <th>Esaltaz.</th>
-          <th>Triangolo</th>
-          <th>Ordine</th>
-          <th>Termine</th>
-          <th>Dignità del corpo</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each valente.bodies as body (body.id)}
-          <tr
-            onmouseenter={() => evidenza?.sorvola(body.id)}
-            onmouseleave={() => evidenza?.sorvola(null)}
-            class:evidenziato={evidenza?.attivo === body.id}
-          >
-            <td class="glifo">{BODY_GLYPH[body.id]}</td>
-            <td>{body.name}</td>
-            <td>{nome(body.rulers.domicilio)}</td>
-            <td>{nome(body.rulers.esaltazione)}</td>
-            <td>
-              {nomi([body.rulers.triplicita.diurno, body.rulers.triplicita.notturno, body.rulers.triplicita.terzo])}
-            </td>
-            <td>{nomi(body.rulers.triplicitaDiSetta)}</td>
-            <td>{nome(body.rulers.termine)}</td>
-            <td class:tenue={body.dignities.length === 0}>
-              {body.dignities.map(voce).join(', ') || '—'}
-            </td>
+    <h4 id="{id}-valente">Secondo Valente</h4>
+    <TabellaLarga titolo="{id}-valente" ferme={2}>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="nascosto">Glifo</span></th>
+            <th>Corpo</th>
+            <th>Domicilio</th>
+            <th>Esaltaz.</th>
+            <th>Triangolo</th>
+            <th>Ordine</th>
+            <th>Termine</th>
+            <th>Dignità del corpo</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each valente.bodies as body (body.id)}
+            <tr
+              onmouseenter={() => evidenza?.sorvola(body.id)}
+              onmouseleave={() => evidenza?.sorvola(null)}
+              class:evidenziato={evidenza?.attivo === body.id}
+            >
+              <td class="glifo">{BODY_GLYPH[body.id]}</td>
+              <td>{body.name}</td>
+              <td>{nome(body.rulers.domicilio)}</td>
+              <td>{nome(body.rulers.esaltazione)}</td>
+              <td>
+                {nomi([body.rulers.triplicita.diurno, body.rulers.triplicita.notturno, body.rulers.triplicita.terzo])}
+              </td>
+              <td>{nomi(body.rulers.triplicitaDiSetta)}</td>
+              <td>{nome(body.rulers.termine)}</td>
+              <td class:tenue={body.dignities.length === 0}>
+                {body.dignities.map(voce).join(', ') || '—'}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     <p class="fonti">
       {valente.source} Le colonne dicono chi governa il grado in cui sta ciascun corpo; il
       triangolo elenca i tre signori, di giorno, di notte e il terzo.

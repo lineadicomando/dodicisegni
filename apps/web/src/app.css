@@ -397,6 +397,38 @@ tbody tr.evidenziato {
   background: var(--accento-tenue);
 }
 
+/* Le colonne ferme di una tabella che scorre (`TabellaLarga`): senza il nome del
+   corpo, una riga fatta scorrere non si sa più di chi sia. Il fondo è quello
+   della riga, o il testo che passa sotto si leggerebbe attraverso; sta in
+   `:where()` perché la riga evidenziata e quella scelta lo cambino ancora. */
+@media screen {
+  /* Coi bordi collassati le linee sono della tabella, e le celle ferme le
+     coprono: separati, ogni cella porta la sua. */
+  .tabella-larga.trabocca table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .tabella-larga.trabocca :is(th, td):first-child,
+  .tabella-larga.trabocca.due :is(th, td):nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+
+  .tabella-larga.trabocca.due :is(th, td):nth-child(2) {
+    left: var(--prima);
+  }
+
+  :where(.tabella-larga.trabocca) :where(tr) {
+    background: var(--sfondo);
+  }
+
+  :where(.tabella-larga.trabocca) :where(th, td):where(:first-child, :nth-child(2)) {
+    background: inherit;
+  }
+}
+
 /* Il nome di una tabella — CORPI, ASPETTI, ASSI E CUSPIDI. In maiuscoletto
    spaziato come prima, ma nel serif: è la scala più piccola a cui la voce delle
    intestazioni arriva, e su un maiuscoletto largo il serif si legge come una

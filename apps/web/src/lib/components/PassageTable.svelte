@@ -10,6 +10,7 @@
   } from '@dodicisegni/ruota';
   import { formatLocalInstant, formatWindow } from '#lib/format.js';
   import { byInstant, collapseNodalAxis } from '#lib/nodal-axis.js';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   /**
    * Gli istanti in cui i transiti si perfezionano.
@@ -27,45 +28,49 @@
 
   let { passages, title = 'Passaggi esatti', orbite = undefined }: Props = $props();
 
+  const id = $props.id();
+
   const righe = $derived(collapseNodalAxis(passages, byInstant));
   const accorpato = $derived(righe.length < passages.length);
 </script>
 
 <section>
-  <h3 class="titolo-sezione">{title} <span class="conteggio">{righe.length}</span></h3>
+  <h3 class="titolo-sezione" {id}>{title} <span class="conteggio">{righe.length}</span></h3>
   {#if righe.length === 0}
     <p class="tenue">Nessun aspetto si perfeziona in questo arco di tempo.</p>
   {:else}
-    <table>
-      <thead>
-        <tr>
-          <th>Quando</th>
-          <th colspan="2">In transito</th>
-          <th colspan="2">Al punto natale</th>
-          <th>In orbita</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each righe as passage, index (index)}
-          <tr class:minore={!ASPECT_MAJOR[passage.aspect]}>
-            <td class="quando">{formatLocalInstant(passage.local)}</td>
-            <td class="glifo-piccolo" title={BODY_LABEL[passage.transiting]}>
-              {BODY_GLYPH[passage.transiting]}{passage.retrograde ? ' ℞' : ''}
-            </td>
-            <td>{passage.aspect}</td>
-            <td
-              class="glifo-piccolo"
-              class:sigla={isNatalPointSigla(passage.natal)}
-              title={natalPointLabel(passage.natal)}
-            >
-              {natalPointGlyph(passage.natal)}
-            </td>
-            <td class="tenue">{natalPointLabel(passage.natal)}</td>
-            <td class="tenue finestra">{formatWindow(passage.window)}</td>
+    <TabellaLarga titolo={id}>
+      <table>
+        <thead>
+          <tr>
+            <th>Quando</th>
+            <th colspan="2">In transito</th>
+            <th colspan="2">Al punto natale</th>
+            <th>In orbita</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each righe as passage, index (index)}
+            <tr class:minore={!ASPECT_MAJOR[passage.aspect]}>
+              <td class="quando">{formatLocalInstant(passage.local)}</td>
+              <td class="glifo-piccolo" title={BODY_LABEL[passage.transiting]}>
+                {BODY_GLYPH[passage.transiting]}{passage.retrograde ? ' ℞' : ''}
+              </td>
+              <td>{passage.aspect}</td>
+              <td
+                class="glifo-piccolo"
+                class:sigla={isNatalPointSigla(passage.natal)}
+                title={natalPointLabel(passage.natal)}
+              >
+                {natalPointGlyph(passage.natal)}
+              </td>
+              <td class="tenue">{natalPointLabel(passage.natal)}</td>
+              <td class="tenue finestra">{formatWindow(passage.window)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     {#if accorpato}
       <p class="nota-asse">
         L'asse dei Nodi compare una volta sola: un aspetto a un nodo è per

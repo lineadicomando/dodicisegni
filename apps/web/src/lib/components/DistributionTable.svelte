@@ -13,6 +13,7 @@
 <script lang="ts">
   import type { Distribution, DistributionGroup } from '@dodicisegni/core';
   import { ELEMENT_COLOR, ELEMENT_ORDER, MODALITY_ORDER, natalPointLabel } from '@dodicisegni/ruota';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   interface Props {
     distribution: Distribution;
@@ -20,6 +21,8 @@
   }
 
   let { distribution, title = 'Distribuzione' }: Props = $props();
+
+  const id = $props.id();
 
   /**
    * I gruppi che hanno qualcosa dentro.
@@ -39,56 +42,86 @@
   );
 </script>
 
-<section>
-  <h3 class="titolo-sezione">{title}</h3>
+<!-- Su uno schermo stretto la tabella è larga solo per le parole in testa: lì si
+     abbreviano alla vista, e restano intere per chi ascolta. -->
+{#snippet nome(parola: string)}
+  <span class="intera">{parola}</span><span class="breve" aria-hidden="true">{parola.slice(0, 3)}</span>
+{/snippet}
 
-  <table>
-    <thead>
-      <tr>
-        <th><span class="nascosto">Gruppo</span></th>
-        {#each ELEMENT_ORDER as elemento (elemento)}
-          <!-- Il colore è quello dei settori della ruota: la tabella e il
-               disegno parlano dello stesso elemento, e devono dirlo con lo
-               stesso segno. Il nome resta scritto, perché il colore da solo
-               non è un'informazione. -->
-          <th class="numerico" style:color={ELEMENT_COLOR[elemento]}>{elemento}</th>
-        {/each}
-        {#each MODALITY_ORDER as modo, indice (modo)}
-          <th class="numerico" class:stacco={indice === 0}>{modo}</th>
-        {/each}
-      </tr>
-    </thead>
-    <tbody>
-      {#each righe as [nome, gruppo] (nome)}
+<section>
+  <h3 class="titolo-sezione" {id}>{title}</h3>
+
+  <TabellaLarga titolo={id}>
+    <table>
+      <thead>
         <tr>
-          <!-- Il titolo della riga porta nel `title` ciò che ha contato: è la
-               risposta alla sola domanda che un conteggio del genere solleva,
-               e per tre gruppi non vale una colonna in più. -->
-          <td class="gruppo" title={gruppo.counted.map(natalPointLabel).join(', ')}>
-            {nome}
-            <span class="quanti">{gruppo.counted.length}</span>
-          </td>
+          <th><span class="nascosto">Gruppo</span></th>
           {#each ELEMENT_ORDER as elemento (elemento)}
-            <td class="numerico" class:zero={gruppo.elements[elemento] === 0}>
-              {gruppo.elements[elemento]}
-            </td>
+            <!-- Il colore è quello dei settori della ruota: la tabella e il
+                 disegno parlano dello stesso elemento, e devono dirlo con lo
+                 stesso segno. Il nome resta scritto, perché il colore da solo
+                 non è un'informazione. -->
+            <th class="numerico" style:color={ELEMENT_COLOR[elemento]}>{@render nome(elemento)}</th>
           {/each}
           {#each MODALITY_ORDER as modo, indice (modo)}
-            <td
-              class="numerico"
-              class:stacco={indice === 0}
-              class:zero={gruppo.modalities[modo] === 0}
-            >
-              {gruppo.modalities[modo]}
-            </td>
+            <th class="numerico" class:stacco={indice === 0}>{@render nome(modo)}</th>
           {/each}
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each righe as [nome, gruppo] (nome)}
+          <tr>
+            <!-- Il titolo della riga porta nel `title` ciò che ha contato: è la
+                 risposta alla sola domanda che un conteggio del genere solleva,
+                 e per tre gruppi non vale una colonna in più. -->
+            <td class="gruppo" title={gruppo.counted.map(natalPointLabel).join(', ')}>
+              {nome}
+              <span class="quanti">{gruppo.counted.length}</span>
+            </td>
+            {#each ELEMENT_ORDER as elemento (elemento)}
+              <td class="numerico" class:zero={gruppo.elements[elemento] === 0}>
+                {gruppo.elements[elemento]}
+              </td>
+            {/each}
+            {#each MODALITY_ORDER as modo, indice (modo)}
+              <td
+                class="numerico"
+                class:stacco={indice === 0}
+                class:zero={gruppo.modalities[modo] === 0}
+              >
+                {gruppo.modalities[modo]}
+              </td>
+            {/each}
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </TabellaLarga>
 </section>
 
 <style>
+  .breve {
+    display: none;
+  }
+
+  /* La soglia del menù, in `routes/+layout.svelte`. */
+  @media screen and (max-width: 38rem) {
+    .breve {
+      display: inline;
+    }
+
+    /* Come `.nascosto` di `app.css`: tolto alla vista, non alla lettura. */
+    .intera {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   /* Una riga verticale sottile fra i due gruppi di colonne: sono due
      classificazioni indipendenti, e senza stacco si leggono come sette colonne
      di una cosa sola. */

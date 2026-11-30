@@ -2,6 +2,7 @@
   import type { SignIngress, Station } from '@dodicisegni/core';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL } from '@dodicisegni/ruota';
   import { formatLocalInstant, formatSignDegree } from '#lib/format.js';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   /**
    * Ingressi nei segni e stazioni, in un elenco solo.
@@ -18,6 +19,8 @@
   }
 
   let { ingresses, stations, title = 'Ingressi e stazioni' }: Props = $props();
+
+  const id = $props.id();
 
   interface Riga {
     /** Per l'ordine: gli istanti locali si scambiano attorno al cambio dell'ora. */
@@ -61,33 +64,35 @@
 </script>
 
 <section>
-  <h3 class="titolo-sezione">{title} <span class="conteggio">{righe.length}</span></h3>
+  <h3 class="titolo-sezione" {id}>{title} <span class="conteggio">{righe.length}</span></h3>
   {#if righe.length === 0}
     <p class="tenue">Nessun ingresso e nessuna stazione in questo arco di tempo.</p>
   {:else}
-    <table>
-      <thead>
-        <tr>
-          <th>Quando</th>
-          <th>Corpo</th>
-          <th><span class="nascosto">Segno</span></th>
-          <th>Cosa fa</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each righe as riga, index (index)}
+    <TabellaLarga titolo={id}>
+      <table>
+        <thead>
           <tr>
-            <td class="quando">{formatLocalInstant(riga.local)}</td>
-            <td>
-              <span class="glifo-piccolo">{BODY_GLYPH[riga.body]}</span>
-              {BODY_LABEL[riga.body]}
-            </td>
-            <td class="glifo-piccolo">{riga.glifo}</td>
-            <td class="tenue">{riga.testo}</td>
+            <th>Quando</th>
+            <th>Corpo</th>
+            <th><span class="nascosto">Segno</span></th>
+            <th>Cosa fa</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each righe as riga, index (index)}
+            <tr>
+              <td class="quando">{formatLocalInstant(riga.local)}</td>
+              <td>
+                <span class="glifo-piccolo">{BODY_GLYPH[riga.body]}</span>
+                {BODY_LABEL[riga.body]}
+              </td>
+              <td class="glifo-piccolo">{riga.glifo}</td>
+              <td class="tenue">{riga.testo}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
   {/if}
 </section>
 

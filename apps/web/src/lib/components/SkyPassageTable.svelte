@@ -2,6 +2,7 @@
   import type { OrbConventionInfo, SkyPassage } from '@dodicisegni/core';
   import { ASPECT_MAJOR, BODY_GLYPH, BODY_LABEL } from '@dodicisegni/ruota';
   import { formatLocalInstant, formatWindow } from '#lib/format.js';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   /**
    * Gli istanti in cui due corpi in cielo formano un aspetto esatto.
@@ -18,43 +19,47 @@
   }
 
   let { passages, title = 'Incontri', orbite = undefined }: Props = $props();
+
+  const id = $props.id();
 </script>
 
 <section>
-  <h3 class="titolo-sezione">{title} <span class="conteggio">{passages.length}</span></h3>
+  <h3 class="titolo-sezione" {id}>{title} <span class="conteggio">{passages.length}</span></h3>
   {#if passages.length === 0}
     <p class="tenue">Nessun aspetto si perfeziona in questo arco di tempo.</p>
   {:else}
-    <table>
-      <thead>
-        <tr>
-          <th>Quando</th>
-          <th>Il più veloce</th>
-          <th>Aspetto</th>
-          <th>Il più lento</th>
-          <th>In orbita</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each passages as passage, index (index)}
-          <tr class:minore={!ASPECT_MAJOR[passage.aspect]}>
-            <td class="quando">{formatLocalInstant(passage.local)}</td>
-            <!-- I due lati portano entrambi il nome: nominarne uno solo
-                 lascerebbe credere che l'altro conti meno. -->
-            <td>
-              <span class="glifo-piccolo">{BODY_GLYPH[passage.faster]}</span>
-              {BODY_LABEL[passage.faster]}{passage.retrograde.faster ? ' ℞' : ''}
-            </td>
-            <td>{passage.aspect}</td>
-            <td>
-              <span class="glifo-piccolo">{BODY_GLYPH[passage.slower]}</span>
-              {BODY_LABEL[passage.slower]}{passage.retrograde.slower ? ' ℞' : ''}
-            </td>
-            <td class="tenue finestra">{formatWindow(passage.window)}</td>
+    <TabellaLarga titolo={id}>
+      <table>
+        <thead>
+          <tr>
+            <th>Quando</th>
+            <th>Il più veloce</th>
+            <th>Aspetto</th>
+            <th>Il più lento</th>
+            <th>In orbita</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each passages as passage, index (index)}
+            <tr class:minore={!ASPECT_MAJOR[passage.aspect]}>
+              <td class="quando">{formatLocalInstant(passage.local)}</td>
+              <!-- I due lati portano entrambi il nome: nominarne uno solo
+                   lascerebbe credere che l'altro conti meno. -->
+              <td>
+                <span class="glifo-piccolo">{BODY_GLYPH[passage.faster]}</span>
+                {BODY_LABEL[passage.faster]}{passage.retrograde.faster ? ' ℞' : ''}
+              </td>
+              <td>{passage.aspect}</td>
+              <td>
+                <span class="glifo-piccolo">{BODY_GLYPH[passage.slower]}</span>
+                {BODY_LABEL[passage.slower]}{passage.retrograde.slower ? ' ℞' : ''}
+              </td>
+              <td class="tenue finestra">{formatWindow(passage.window)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
   {/if}
   {#if orbite}
     <p class="fonti" title={orbite.rule}>Orbite delle finestre: {orbite.name}. {orbite.source}</p>

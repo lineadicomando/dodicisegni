@@ -9,6 +9,7 @@
     natalPointLabel,
   } from '@dodicisegni/ruota';
   import { byOrb, collapseNodalAxis } from '#lib/nodal-axis.js';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   /**
    * I due lati non sono intercambiabili: uno si muove e l'altro è fermo per
@@ -26,6 +27,8 @@
 
   let { aspects, evidenza, title = 'Aspetti al tema', orbite }: Props = $props();
 
+  const id = $props.id();
+
   // I due nodi sono opposti per definizione: ogni loro contatto arriva in
   // coppia e descrive un fatto solo. Vedi `lib/nodal-axis.ts`.
   const righe = $derived(collapseNodalAxis(aspects, byOrb));
@@ -33,69 +36,71 @@
 </script>
 
 <section>
-  <h3 class="titolo-sezione">{title} <span class="conteggio">{righe.length}</span></h3>
+  <h3 class="titolo-sezione" {id}>{title} <span class="conteggio">{righe.length}</span></h3>
   {#if righe.length === 0}
     <p class="tenue">Nessun aspetto entro le orbite dei transiti, che sono strette di proposito.</p>
   {:else}
-    <table>
-      <thead>
-        <tr>
-          <th colspan="2">In transito</th>
-          <th colspan="2">Al punto natale</th>
-          <th class="numerico">Orbita</th>
-          <th>Direzione</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each righe as aspect, index (index)}
-          <tr
-            onmouseenter={() => evidenza.sorvola(aspect.transiting)}
-            onmouseleave={() => evidenza.sorvola(null)}
-            class:evidenziato={evidenza.attivo === aspect.transiting}
-            class:minore={!ASPECT_MAJOR[aspect.aspect]}
-          >
-            <!-- Gli stessi glifi dell'altro lato: con un luogo del transito
-                 anche qui può comparire un asse, e i corpi li rendono uguale.
-
-                 Il transitante è un pulsante, il punto natale no: nella ruota
-                 si isolano i corpi dell'anello esterno, e un aspetto attenuato
-                 lo è già rispetto a quelli.
-
-                 Fuori dal giro del tabulatore: la ruota e la tabella dei corpi
-                 in transito lo attraversano già, e qui le righe sono troppe
-                 perché la tastiera possa scavalcarle. -->
-            <td class="glifo-piccolo" class:sigla={isNatalPointSigla(aspect.transiting)}>
-              <button
-                type="button"
-                class="scelta"
-                tabindex="-1"
-                aria-label="{natalPointLabel(aspect.transiting)} in transito. Isola i suoi aspetti."
-                aria-pressed={evidenza.fissato === aspect.transiting}
-                onclick={() => evidenza.commuta(aspect.transiting)}
-              >
-                {natalPointGlyph(aspect.transiting)}{aspect.retrograde ? ' ℞' : ''}
-              </button>
-            </td>
-            <td>{aspect.aspect}</td>
-            <td
-              class="glifo-piccolo"
-              class:sigla={isNatalPointSigla(aspect.natal)}
-              title={natalPointLabel(aspect.natal)}
-            >
-              {natalPointGlyph(aspect.natal)}
-            </td>
-            <td class="tenue">{natalPointLabel(aspect.natal)}</td>
-            <td class="numerico">{formatDegrees(aspect.orb)}</td>
-            <!-- L'abbreviazione sta in colonna, la parola intera nel titolo:
-                 per esteso allargherebbe la tabella di quanto occupa
-                 «applicativo», che è la colonna più stretta che ci sia. -->
-            <td class="tenue" title={aspect.applying ? 'applicativo' : 'separativo'}>
-              {aspect.applying ? 'appl.' : 'sep.'}
-            </td>
+    <TabellaLarga titolo={id}>
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2">In transito</th>
+            <th colspan="2">Al punto natale</th>
+            <th class="numerico">Orbita</th>
+            <th>Direzione</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each righe as aspect, index (index)}
+            <tr
+              onmouseenter={() => evidenza.sorvola(aspect.transiting)}
+              onmouseleave={() => evidenza.sorvola(null)}
+              class:evidenziato={evidenza.attivo === aspect.transiting}
+              class:minore={!ASPECT_MAJOR[aspect.aspect]}
+            >
+              <!-- Gli stessi glifi dell'altro lato: con un luogo del transito
+                   anche qui può comparire un asse, e i corpi li rendono uguale.
+
+                   Il transitante è un pulsante, il punto natale no: nella ruota
+                   si isolano i corpi dell'anello esterno, e un aspetto attenuato
+                   lo è già rispetto a quelli.
+
+                   Fuori dal giro del tabulatore: la ruota e la tabella dei corpi
+                   in transito lo attraversano già, e qui le righe sono troppe
+                   perché la tastiera possa scavalcarle. -->
+              <td class="glifo-piccolo" class:sigla={isNatalPointSigla(aspect.transiting)}>
+                <button
+                  type="button"
+                  class="scelta"
+                  tabindex="-1"
+                  aria-label="{natalPointLabel(aspect.transiting)} in transito. Isola i suoi aspetti."
+                  aria-pressed={evidenza.fissato === aspect.transiting}
+                  onclick={() => evidenza.commuta(aspect.transiting)}
+                >
+                  {natalPointGlyph(aspect.transiting)}{aspect.retrograde ? ' ℞' : ''}
+                </button>
+              </td>
+              <td>{aspect.aspect}</td>
+              <td
+                class="glifo-piccolo"
+                class:sigla={isNatalPointSigla(aspect.natal)}
+                title={natalPointLabel(aspect.natal)}
+              >
+                {natalPointGlyph(aspect.natal)}
+              </td>
+              <td class="tenue">{natalPointLabel(aspect.natal)}</td>
+              <td class="numerico">{formatDegrees(aspect.orb)}</td>
+              <!-- L'abbreviazione sta in colonna, la parola intera nel titolo:
+                   per esteso allargherebbe la tabella di quanto occupa
+                   «applicativo», che è la colonna più stretta che ci sia. -->
+              <td class="tenue" title={aspect.applying ? 'applicativo' : 'separativo'}>
+                {aspect.applying ? 'appl.' : 'sep.'}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
     {#if accorpato}
       <p class="nota-asse">
         L'asse dei Nodi compare una volta sola: un aspetto a un nodo è per

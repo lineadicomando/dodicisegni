@@ -2,6 +2,7 @@
   import type { BodyId, PlanetaryHour, VoidOfCourse } from '@dodicisegni/core';
   import { formatLocalInstant, formatSignDegree } from '#lib/format.js';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL } from '@dodicisegni/ruota';
+  import TabellaLarga from '#lib/components/TabellaLarga.svelte';
 
   /**
    * Le ore planetarie di un luogo, raggruppate per giorno.
@@ -32,6 +33,8 @@
   }
 
   let { hours, voids, filters = undefined, onselect, selected = null }: Props = $props();
+
+  const id = $props.id();
 
   /** «solo le ore di Giove, senza quelle con la Luna vuota». */
   const criterio = $derived.by(() => {
@@ -99,104 +102,108 @@
     </p>
   {:else}
     {#each giorni as giorno (giorno.data)}
-      <h4 class="giorno">{intestazione(giorno.data)}</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Ora</th>
-            <th>Reggitore</th>
-            <th>Parte</th>
-            <th>Durata</th>
-            <th>Ascendente</th>
-            <th>Luna</th>
-            {#if onselect}
-              <th><span class="nascosto">Confronto con il tema</span></th>
-            {/if}
-          </tr>
-        </thead>
-        <tbody>
-          {#each giorno.ore as ora (ora.start)}
-            <tr class:vuota={ora.moonVoid} class:scelta={selected === ora.start}>
-              <td class="quando">{orario(ora.local.start)}–{orario(ora.local.end)}</td>
-              <td>
-                <span class="glifo-piccolo">{BODY_GLYPH[ora.ruler]}</span>
-                {BODY_LABEL[ora.ruler]}
-              </td>
-              <td class="tenue">{ora.diurnal ? 'diurna' : 'notturna'} {ora.index}</td>
-              <td class="numero">{ora.minutes} min</td>
-              <td class="numero">
-                {formatSignDegree(ora.ascendant.signDegree)}
-                <span class="glifo-piccolo">{SIGN_GLYPH[ora.ascendant.sign]}</span>
-              </td>
-              <!-- Il vuoto di corso è un fatto, non un divieto: la casella dice
-                   che la Luna non conclude più nulla in quel segno, e che cosa
-                   farne lo decide chi legge. -->
-              <td class="tenue">{ora.moonVoid ? 'vuota di corso' : ''}</td>
-
-              <!-- Un pulsante vero, e non una riga che reagisce al clic: la
-                   scelta si fa anche da tastiera, e settantadue righe che
-                   rispondono ovunque le si tocchi si scelgono per sbaglio
-                   mentre si legge. -->
+      <h4 class="giorno" id="{id}-{giorno.data}">{intestazione(giorno.data)}</h4>
+      <TabellaLarga titolo="{id}-{giorno.data}">
+        <table>
+          <thead>
+            <tr>
+              <th>Ora</th>
+              <th>Reggitore</th>
+              <th>Parte</th>
+              <th>Durata</th>
+              <th>Ascendente</th>
+              <th>Luna</th>
               {#if onselect}
-                <td>
-                  <button
-                    type="button"
-                    class="confronta"
-                    aria-pressed={selected === ora.start}
-                    onclick={() => onselect(ora)}
-                  >
-                    {selected === ora.start ? 'nel tema' : 'confronta'}
-                  </button>
-                </td>
+                <th><span class="nascosto">Confronto con il tema</span></th>
               {/if}
             </tr>
-          {/each}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {#each giorno.ore as ora (ora.start)}
+              <tr class:vuota={ora.moonVoid} class:scelta={selected === ora.start}>
+                <td class="quando">{orario(ora.local.start)}–{orario(ora.local.end)}</td>
+                <td>
+                  <span class="glifo-piccolo">{BODY_GLYPH[ora.ruler]}</span>
+                  {BODY_LABEL[ora.ruler]}
+                </td>
+                <td class="tenue">{ora.diurnal ? 'diurna' : 'notturna'} {ora.index}</td>
+                <td class="numero">{ora.minutes} min</td>
+                <td class="numero">
+                  {formatSignDegree(ora.ascendant.signDegree)}
+                  <span class="glifo-piccolo">{SIGN_GLYPH[ora.ascendant.sign]}</span>
+                </td>
+                <!-- Il vuoto di corso è un fatto, non un divieto: la casella dice
+                     che la Luna non conclude più nulla in quel segno, e che cosa
+                     farne lo decide chi legge. -->
+                <td class="tenue">{ora.moonVoid ? 'vuota di corso' : ''}</td>
+
+                <!-- Un pulsante vero, e non una riga che reagisce al clic: la
+                     scelta si fa anche da tastiera, e settantadue righe che
+                     rispondono ovunque le si tocchi si scelgono per sbaglio
+                     mentre si legge. -->
+                {#if onselect}
+                  <td>
+                    <button
+                      type="button"
+                      class="confronta"
+                      aria-pressed={selected === ora.start}
+                      onclick={() => onselect(ora)}
+                    >
+                      {selected === ora.start ? 'nel tema' : 'confronta'}
+                    </button>
+                  </td>
+                {/if}
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </TabellaLarga>
     {/each}
   {/if}
 </section>
 
 <section>
-  <h3 class="titolo-sezione">
+  <h3 class="titolo-sezione" id="{id}-vuota">
     Luna vuota di corso <span class="conteggio">{voids.length}</span>
   </h3>
   {#if voids.length === 0}
     <p class="tenue">Nessun tratto in questo arco di tempo.</p>
   {:else}
-    <table>
-      <thead>
-        <tr>
-          <th>Da</th>
-          <th>A</th>
-          <th>Durata</th>
-          <th>Nel segno</th>
-          <th>Ultimo aspetto</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each voids as periodo (periodo.start)}
+    <TabellaLarga titolo="{id}-vuota">
+      <table>
+        <thead>
           <tr>
-            <td class="quando">{formatLocalInstant(periodo.local.start)}</td>
-            <td class="quando">{formatLocalInstant(periodo.local.end)}</td>
-            <td class="numero">{durata(periodo.minutes)}</td>
-            <td>
-              <span class="glifo-piccolo">{SIGN_GLYPH[periodo.sign]}</span>
-              {SIGN_LABEL[periodo.sign]} → {SIGN_LABEL[periodo.nextSign]}
-            </td>
-            <td class="tenue">
-              {#if periodo.lastAspect}
-                {periodo.lastAspect.aspect}
-                <span class="glifo-piccolo">{BODY_GLYPH[periodo.lastAspect.body]}</span>
-                {BODY_LABEL[periodo.lastAspect.body]}
-              {:else}
-                nessuno nel segno
-              {/if}
-            </td>
+            <th>Da</th>
+            <th>A</th>
+            <th>Durata</th>
+            <th>Nel segno</th>
+            <th>Ultimo aspetto</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each voids as periodo (periodo.start)}
+            <tr>
+              <td class="quando">{formatLocalInstant(periodo.local.start)}</td>
+              <td class="quando">{formatLocalInstant(periodo.local.end)}</td>
+              <td class="numero">{durata(periodo.minutes)}</td>
+              <td>
+                <span class="glifo-piccolo">{SIGN_GLYPH[periodo.sign]}</span>
+                {SIGN_LABEL[periodo.sign]} → {SIGN_LABEL[periodo.nextSign]}
+              </td>
+              <td class="tenue">
+                {#if periodo.lastAspect}
+                  {periodo.lastAspect.aspect}
+                  <span class="glifo-piccolo">{BODY_GLYPH[periodo.lastAspect.body]}</span>
+                  {BODY_LABEL[periodo.lastAspect.body]}
+                {:else}
+                  nessuno nel segno
+                {/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </TabellaLarga>
   {/if}
 </section>
 
