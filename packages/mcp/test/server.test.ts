@@ -110,7 +110,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i tredici tool con descrizione e schema', async () => {
+  it('espone i quattordici tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -127,7 +127,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('draw_jyotisha_chart');
     expect(names).toContain('compute_horary');
     expect(names).toContain('find_sign_course');
-    expect(names).toHaveLength(13);
+    expect(names).toContain('draw_horary_figure');
+    expect(names).toHaveLength(14);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -828,6 +829,49 @@ describe('compute_natal_chart', () => {
     });
 
     expect(textOf(result)).toMatch(/ambigua/);
+  });
+});
+
+describe('la figura di Lilly', () => {
+  const DOMANDA = { question_house: 10, date: '2026-10-27', time: '22:15', location_id: ROMA_ID };
+
+  it("disegna il tema orario e dice che i dati stanno in compute_horary", async () => {
+    const { tools } = await client.listTools();
+    const tool = tools.find((t) => t.name === 'draw_horary_figure');
+    expect(tool?.description).toMatch(/compute_horary/);
+    expect(tool?.description).toMatch(/avvertenze/);
+    expect(tool?.inputSchema.required).toEqual(['question_house']);
+
+    const result = await client.callTool({ name: 'draw_horary_figure', arguments: DOMANDA });
+    expect(result.isError).toBeFalsy();
+    const byte = Buffer.from(imageOf(result)?.data ?? '', 'base64');
+    expect([...byte.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    expect(textOf(result)).toContain('casa 10');
+    expect(textOf(result)).toContain('Roma');
+  });
+
+  it('rifiuta la domanda senza luogo', async () => {
+    const result = await client.callTool({ name: 'draw_horary_figure', arguments: { question_house: 7 } });
+    expect(result.isError).toBe(true);
+    expect(textOf(result)).toMatch(/Non inventarlo/);
+  });
+
+  it('disegna il tema natale con form=figura, coi limiti suoi', async () => {
+    const nascita = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID, form: 'figura' };
+    const result = await client.callTool({ name: 'draw_chart_wheel', arguments: nascita });
+    expect(result.isError).toBeFalsy();
+    expect(imageOf(result)?.mimeType).toBe('image/png');
+    expect(textOf(result)).toContain('regiomontano');
+
+    for (const [extra, motivo] of [
+      [{ time: undefined }, /senza l'ora/],
+      [{ with_transits: true }, /with_transits/],
+      [{ zodiac: 'siderale' }, /./],
+    ] as const) {
+      const no = await client.callTool({ name: 'draw_chart_wheel', arguments: { ...nascita, ...extra } });
+      expect(no.isError).toBe(true);
+      expect(textOf(no)).toMatch(motivo);
+    }
   });
 });
 
@@ -1556,12 +1600,13 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
 
   it('la ruota e il quadro accettano le stesse larghezze', async () => {
     const { tools } = await client.listTools();
-    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart'].map((nome) => {
+    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure'].map((nome) => {
       const width = (tools.find((tool) => tool.name === nome)!.inputSchema.properties as Record<string, { minimum: number; maximum: number }>).width!;
       return [width.minimum, width.maximum];
     });
 
     expect(limiti[0]).toEqual(limiti[1]);
+    expect(limiti[0]).toEqual(limiti[2]);
     expect(limiti[0]).toEqual([200, 4000]);
   });
 

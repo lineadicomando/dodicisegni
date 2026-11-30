@@ -30,7 +30,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | il disegno: la ruota e il quadro vedico, geometria, glifi, colori, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico |
-| `packages/mcp` | server MCP: tredici tool, due prompt di lettura e due risorse, trasporto stdio |
+| `packages/mcp` | server MCP: quattordici tool, due prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -60,7 +60,7 @@ npx dodicisegni --help        # tutte le opzioni
 **Applicazione web.** Sei sezioni (l'ingresso `/` è l'astrologia oraria, il
 tema natale sta su `/natale`) e tre pagine di testo: `/metodo` dice come si
 calcola, `/glossario` i termini, `/privacy` che cosa resta sul dispositivo.
-Gli endpoint sono quattordici, tutti in GET perché un tema è una funzione pura
+Gli endpoint sono sedici, tutti in GET perché un tema è una funzione pura
 dei suoi parametri.
 Le dieci rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
 tabella di testo che il server MCP dà ai suoi agenti; il testo ha un tetto di

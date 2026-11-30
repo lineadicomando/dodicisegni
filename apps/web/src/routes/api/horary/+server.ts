@@ -1,10 +1,9 @@
-import { computeHoraryLilly, formatHoraryCompact, type HoraryQuestion } from '@dodicisegni/core';
-import { error } from '@sveltejs/kit';
+import { formatHoraryCompact } from '@dodicisegni/core';
 import { placeLabel } from '#lib/server/birth.js';
 import { toHttpError } from '#lib/server/errors.js';
 import { readFormat, testo } from '#lib/server/formato.js';
-import { resolveSkyMoment } from '#lib/server/moment.js';
-import { isHttpError, resolvePlace } from '#lib/server/place.js';
+import { computeHoraryFrom } from '#lib/server/horary.js';
+import { isHttpError } from '#lib/server/place.js';
 import type { RequestHandler } from './$types';
 
 /**
@@ -34,19 +33,7 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
   try {
     const parameters = url.searchParams;
     const formato = readFormat(parameters);
-    const place = resolvePlace(parameters);
-    const { moment, explicit } = resolveSkyMoment(parameters, place.timezone);
-    if (explicit && !moment.time) {
-      throw error(400, "Con date va indicato anche time: senza l'ora la figura non ha case.", {
-        code: 'ORA_NON_VALIDA',
-      });
-    }
-
-    const question: HoraryQuestion = { house: readHouse(parameters, 'house', true)! };
-    const derivedFrom = readHouse(parameters, 'derivedFrom', false);
-    if (derivedFrom !== undefined) question.derivedFrom = derivedFrom;
-
-    const horary = computeHoraryLilly(moment, { latitude: place.latitude, longitude: place.longitude }, { question });
+    const { horary, place, explicit } = computeHoraryFrom(parameters);
 
     // Privata come un tema: l'indirizzo dice dove e quando qualcuno ha posto
     // una domanda. «Adesso» invece invecchia mentre lo si legge.
@@ -60,19 +47,3 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     toHttpError(cause);
   }
 };
-
-/** Una casa, 1-12, o l'errore che dice quale parametro è sbagliato. */
-function readHouse(parameters: URLSearchParams, name: string, required: boolean): number | undefined {
-  const raw = parameters.get(name);
-  if (raw === null || raw === '') {
-    if (!required) return undefined;
-    throw error(400, `Manca "${name}": la casa del quesito, da 1 a 12, scelta dalla domanda.`, {
-      code: 'CASA_NON_VALIDA',
-    });
-  }
-  const house = Number(raw);
-  if (!Number.isInteger(house) || house < 1 || house > 12) {
-    throw error(400, `"${name}" deve essere una casa da 1 a 12, non "${raw}".`, { code: 'CASA_NON_VALIDA' });
-  }
-  return house;
-}

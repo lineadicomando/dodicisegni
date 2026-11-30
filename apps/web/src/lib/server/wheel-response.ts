@@ -1,12 +1,14 @@
 import {
+  figuraSvg,
   quadroSvg,
   ruotaSvg,
+  type Figura,
   type OpzioniDisegno,
   type OpzioniQuadro,
   type SquareChart,
   type WheelChart,
 } from '@dodicisegni/ruota';
-import { quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
+import { figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { WheelOptions } from './wheel';
 
 /**
@@ -60,6 +62,20 @@ export function quadroResponse(
   }
 
   return new Response(quadroSvg(chart, disegno), {
+    headers: { 'content-type': 'image/svg+xml; charset=utf-8' },
+  });
+}
+
+/** La figura di Lilly come risposta HTTP, accanto agli altri disegni per la stessa ragione. */
+export function figuraResponse(figura: Figura, { formato, palette, larghezza }: WheelOptions): Response {
+  if (formato === 'png') {
+    const png = figuraPng(figura, { palette, ...(larghezza ? { larghezza } : {}) });
+    return new Response(new Uint8Array(png), {
+      headers: { 'content-type': 'image/png' },
+    });
+  }
+
+  return new Response(figuraSvg(figura, { palette }), {
     headers: { 'content-type': 'image/svg+xml; charset=utf-8' },
   });
 }

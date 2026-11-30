@@ -16,6 +16,7 @@ import {
   registerComputeSky,
   registerComputeTransits,
   registerDrawChartWheel,
+  registerDrawHoraryFigure,
   registerDrawJyotishaChart,
   registerFindElectionHours,
   registerFindSkyEvents,
@@ -57,6 +58,7 @@ export function createServer(context: ToolContext = {}): McpServer {
         'Per GIUDICARE una domanda con l\'astrologia oraria («otterrò il lavoro?») c\'è ' +
         "compute_horary, col metodo di Lilly: vuole il luogo di chi chiede e la casa del quesito, " +
         "che scegli tu dalla domanda; il prompt lettura_oraria porta le istruzioni per leggerlo. " +
+        'La figura di Lilly di una domanda la disegna draw_horary_figure, dopo compute_horary. ' +
         'Per il presente ometti sempre la data: la data corrente la mette il server. ' +
         'Per MOSTRARE la carta invece che leggerla c\'è draw_chart_wheel, che ne restituisce ' +
         "l'immagine: si chiama dopo compute_natal_chart e non al posto suo, perché un disegno " +
@@ -76,6 +78,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerComputeJyotishaChart(server, context);
   registerDrawChartWheel(server, context);
   registerDrawJyotishaChart(server, context);
+  registerDrawHoraryFigure(server, context);
   registerComputeSky(server, context);
   registerComputeHorary(server, context);
   registerComputeTransits(server, context);

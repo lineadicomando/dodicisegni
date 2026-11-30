@@ -55,6 +55,7 @@ import {
   type PassageRange,
   type Place,
   type SkyEventOptions,
+  type HoraryLilly,
   type HoraryQuestion,
   type SkyMoment,
   type SkyOptions,
@@ -77,8 +78,8 @@ export const ORBITE_A_CONFRONTO =
   `${orbitaPredefinita(TRANSIT_ORB_CONVENTIONS, DEFAULT_TRANSIT_ORB_CONVENTION)}° contro ` +
   `${orbitaPredefinita(NATAL_ORB_CONVENTIONS, DEFAULT_NATAL_ORB_CONVENTION)}° sulla congiunzione`;
 import { GeoError, getLocation, searchLocations, type Location } from '@dodicisegni/geo';
-import { paletteDi, type OpzioniDisegno } from '@dodicisegni/ruota';
-import { quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
+import { figuraNatale, figuraOraria, paletteDi, type OpzioniDisegno } from '@dodicisegni/ruota';
+import { figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
@@ -993,6 +994,79 @@ export function registerFindSignCourse(server: McpServer, context: ToolContext =
   );
 }
 
+/** I parametri di una domanda, gli stessi per i dati e per il disegno. */
+const HORARY_SCHEMA = {
+  question_house: z
+    .number()
+    .int()
+    .min(1)
+    .max(12)
+    .describe('La casa del quesito, 1-12, contata dall\'Ascendente o da derived_from.'),
+  derived_from: z
+    .number()
+    .int()
+    .min(1)
+    .max(12)
+    .optional()
+    .describe('Per le case derivate: la casa da cui contare question_house. Ometti altrimenti.'),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .describe('Giorno della domanda, YYYY-MM-DD. OMETTILO per adesso.'),
+  time: z
+    .string()
+    .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+    .optional()
+    .describe(
+      "Ora della domanda, HH:mm. OMETTILA per adesso. Con una date passata è obbligatoria: " +
+        "senza l'ora la figura non ha case.",
+    ),
+  timezone: z
+    .string()
+    .optional()
+    .describe("Fuso IANA dell'istante. Default: quello della località, se viene da search_location."),
+  location_id: z.number().int().optional().describe('Dove si trova chi chiede, da search_location.'),
+  latitude: z.number().min(-90).max(90).optional().describe('Latitudine, positiva a Nord. Con longitude.'),
+  longitude: z.number().min(-180).max(180).optional().describe('Longitudine, positiva a Est. Con latitude.'),
+};
+
+/** Erige la figura di una domanda, o dice che cosa manca. */
+function erigiOraria(
+  args: z.infer<z.ZodObject<typeof HORARY_SCHEMA>>,
+  context: ToolContext,
+): { horary: HoraryLilly; label: string | undefined } | { error: string } {
+  const observation = resolveObservation(
+    args,
+    context,
+    'senza luogo la figura non ha case, e la domanda non ha un significatore',
+  );
+  if ('error' in observation) return { error: observation.error };
+  if (!observation.place) {
+    return {
+      error:
+        'Il tema orario vuole il luogo in cui si trova chi chiede: indica location_id (da ' +
+          'search_location) oppure latitude e longitude. Non inventarlo: chiedilo.',
+    };
+  }
+  if (args.date !== undefined && args.time === undefined) {
+    return {
+      error:
+        "Con una date va indicata anche time: senza l'ora della domanda la figura non ha case. " +
+          "Per l'istante presente ometti tutte e due.",
+    };
+  }
+  const timezone = args.timezone ?? observation.timezone ?? 'UTC';
+  const question: HoraryQuestion = { house: args.question_house };
+  if (args.derived_from !== undefined) question.derivedFrom = args.derived_from;
+
+  const horary = computeHoraryLilly(skyMoment(args, timezone), observation.place, {
+    question,
+    ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+  });
+  return { horary, label: observation.label };
+}
+
 export function registerComputeHorary(server: McpServer, context: ToolContext = {}): void {
   server.registerTool(
     'compute_horary',
@@ -1021,39 +1095,7 @@ export function registerComputeHorary(server: McpServer, context: ToolContext = 
         'cercalo con search_location. Il risultato non dice se la cosa avverrà: il giudizio, ' +
         'attribuito a Lilly, lo fa chi legge, e il prompt lettura_oraria porta le istruzioni.',
       inputSchema: {
-        question_house: z
-          .number()
-          .int()
-          .min(1)
-          .max(12)
-          .describe('La casa del quesito, 1-12, contata dall\'Ascendente o da derived_from.'),
-        derived_from: z
-          .number()
-          .int()
-          .min(1)
-          .max(12)
-          .optional()
-          .describe('Per le case derivate: la casa da cui contare question_house. Ometti altrimenti.'),
-        date: z
-          .string()
-          .regex(/^\d{4}-\d{2}-\d{2}$/)
-          .optional()
-          .describe('Giorno della domanda, YYYY-MM-DD. OMETTILO per adesso.'),
-        time: z
-          .string()
-          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
-          .optional()
-          .describe(
-            "Ora della domanda, HH:mm. OMETTILA per adesso. Con una date passata è obbligatoria: " +
-              "senza l'ora la figura non ha case.",
-          ),
-        timezone: z
-          .string()
-          .optional()
-          .describe("Fuso IANA dell'istante. Default: quello della località, se viene da search_location."),
-        location_id: z.number().int().optional().describe('Dove si trova chi chiede, da search_location.'),
-        latitude: z.number().min(-90).max(90).optional().describe('Latitudine, positiva a Nord. Con longitude.'),
-        longitude: z.number().min(-180).max(180).optional().describe('Longitudine, positiva a Est. Con latitude.'),
+        ...HORARY_SCHEMA,
         format: z
           .enum(['compact', 'json'])
           .optional()
@@ -1062,34 +1104,11 @@ export function registerComputeHorary(server: McpServer, context: ToolContext = 
     },
     async (args) => {
       try {
-        const observation = resolveObservation(
-          args,
-          context,
-          'senza luogo la figura non ha case, e la domanda non ha un significatore',
-        );
-        if ('error' in observation) return fail(observation.error);
-        if (!observation.place) {
-          return fail(
-            'Il tema orario vuole il luogo in cui si trova chi chiede: indica location_id (da ' +
-              'search_location) oppure latitude e longitude. Non inventarlo: chiedilo.',
-          );
-        }
-        if (args.date !== undefined && args.time === undefined) {
-          return fail(
-            "Con una date va indicata anche time: senza l'ora della domanda la figura non ha case. " +
-              "Per l'istante presente ometti tutte e due.",
-          );
-        }
-        const timezone = args.timezone ?? observation.timezone ?? 'UTC';
-        const question: HoraryQuestion = { house: args.question_house };
-        if (args.derived_from !== undefined) question.derivedFrom = args.derived_from;
-
-        const horary = computeHoraryLilly(skyMoment(args, timezone), observation.place, {
-          question,
-          ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
-        });
+        const eretto = erigiOraria(args, context);
+        if ('error' in eretto) return fail(eretto.error);
+        const { horary, label } = eretto;
         if (args.format === 'json') return ok(JSON.stringify(horary, null, 2));
-        const header = observation.label ? `Luogo: ${observation.label}\n` : '';
+        const header = label ? `Luogo: ${label}\n` : '';
         return ok(header + formatHoraryCompact(horary));
       } catch (error) {
         return fail(describeError(error));
@@ -1539,6 +1558,16 @@ export function registerDrawChartWheel(server: McpServer, context: ToolContext =
               'smettono di essere una trama leggibile.',
           ),
         ...ORB_CONVENTION_SCHEMA,
+        form: z
+          .enum(['ruota', 'figura'])
+          .optional()
+          .describe(
+            'ruota (default). figura: la figura quadrata di Lilly (Christian Astrology, 1647, p. 33), con le ' +
+              "cuspidi sulle linee e i pianeti coi loro gradi, senza linee d'aspetto né trans-saturniani. Solo " +
+              "se chi scrive chiede Lilly o la figura tradizionale: vuole l'ora, lo zodiaco tropicale e non " +
+              'ammette with_transits; senza house_system usa Regiomontano, come Lilly. Per una domanda oraria ' +
+              "c'è draw_horary_figure.",
+          ),
         with_transits: z
           .boolean()
           .optional()
@@ -1605,6 +1634,26 @@ export function registerDrawChartWheel(server: McpServer, context: ToolContext =
         if (args.orb_convention) options.orbConvention = args.orb_convention;
         if (args.house_system) options.houseSystem = args.house_system;
         if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+
+        if (args.form === 'figura') {
+          if (args.with_transits) return fail('La figura di Lilly non ha un anello per i transiti: togli with_transits o usa form=ruota.');
+          if (args.time === undefined) {
+            return fail("La figura di Lilly è fatta di case, e senza l'ora di nascita non ce ne sono: usa form=ruota.");
+          }
+          const natale = computeNatalChart(birth, {
+            ...options,
+            houseSystem: options.houseSystem ?? 'regiomontano',
+            dignitySchool: 'lilly',
+          });
+          const figura = figuraPng(figuraNatale(natale), {
+            palette: paletteDi(args.theme ?? 'chiaro'),
+            larghezza: args.width ?? LARGHEZZA_MCP,
+          });
+          return immagine(
+            figura,
+            `Figura di Lilly del tema natale — ${args.date} ${args.time}${place.label ? ` — ${place.label}` : ''}, case ${natale.houseSystem}.`,
+          );
+        }
 
         const chart = computeNatalChart(birth, options);
 
@@ -1799,6 +1848,63 @@ export function registerDrawJyotishaChart(server: McpServer, context: ToolContex
           `${quale} in stile ${forma} — ${args.date}${dove}. ` +
             'I nove graha nei dodici segni, col ℞ sui retrogradi; i gradi e le ' +
             'avvertenze stanno in compute_jyotisha_chart, e un disegno non li porta.',
+        );
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerDrawHoraryFigure(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'draw_horary_figure',
+    {
+      title: 'Disegna la figura di un tema orario, come la stampa Lilly',
+      description:
+        "Restituisce il tema orario come IMMAGINE: la figura quadrata di Lilly (Christian Astrology, 1647, " +
+        'p. 33), col segno e il grado sulle linee delle cuspidi, i sette pianeti coi Nodi e la Parte di ' +
+        "Fortuna, e al centro giorno, ora, signori del giorno e dell'ora e corso della Luna. " +
+        'Sta a compute_horary come draw_chart_wheel sta a compute_natal_chart: si chiama dopo e non al ' +
+        'posto suo, perché **un disegno non contiene le avvertenze del calcolo**, né la perfezione, gli ' +
+        'impedimenti e le considerazioni prima del giudizio. ' +
+        'Prende gli stessi parametri di compute_horary: passa gli STESSI che hai usato là. Se là hai ' +
+        'omesso date e time, qui scrivi quelli della figura che hai ricevuto, o disegneresti un altro istante. ' +
+        'Sottolineati i significatori e in tinta la casa del quesito: evidenziarli è nostro, Lilly non lo fa. ' +
+        "Nel cartiglio «a» è l'ultima separazione della Luna e «ad» le applicazioni, fino a due; «vac.» vuol " +
+        'dire fuori dalle orbite di p. 107, ed è una lettura: Lilly la regola non la scrive. ' +
+        'Per la ruota di una nascita c\'è draw_chart_wheel.',
+      inputSchema: {
+        ...HORARY_SCHEMA,
+        theme: z.enum(['chiaro', 'scuro']).optional().describe('Colori. Default: chiaro.'),
+        width: z
+          .number()
+          .int()
+          .min(LARGHEZZA_MINIMA)
+          .max(LARGHEZZA_MASSIMA)
+          .optional()
+          .describe(
+            `Larghezza in punti, da ${LARGHEZZA_MINIMA} a ${LARGHEZZA_MASSIMA}. Default: ${LARGHEZZA_MCP}.`,
+          ),
+      },
+    },
+    async (args) => {
+      try {
+        const eretto = erigiOraria(args, context);
+        if ('error' in eretto) return fail(eretto.error);
+        const { horary, label } = eretto;
+
+        const png = figuraPng(figuraOraria(horary), {
+          palette: paletteDi(args.theme ?? 'chiaro'),
+          larghezza: args.width ?? LARGHEZZA_MCP,
+        });
+
+        const { date, time } = horary.chart.input;
+        return immagine(
+          png,
+          `Figura del tema orario, casa ${horary.question.effectiveHouse} — ${date} ${time ?? ''}${
+            label ? ` — ${label}` : ''
+          }. La perfezione, gli impedimenti e le avvertenze stanno in compute_horary, e un disegno non li porta.`,
         );
       } catch (error) {
         return fail(describeError(error));

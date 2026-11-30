@@ -1,6 +1,7 @@
 <script lang="ts">
   import { orologioLetto } from '#lib/orologi.js';
   import type { AyanamsaId, HouseSystem, NatalChart, NatalOrbConvention, Zodiac } from '@dodicisegni/core';
+  import { figuraNatale } from '@dodicisegni/ruota';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import {
@@ -26,11 +27,13 @@
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
   import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
   import DignityTable from '#lib/components/DignityTable.svelte';
+  import FiguraLilly from '#lib/components/FiguraLilly.svelte';
   import DistributionTable from '#lib/components/DistributionTable.svelte';
   import LegendaElementi from '#lib/components/LegendaElementi.svelte';
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
 
@@ -70,6 +73,14 @@
   const evidenza = new Evidenza();
   /** Il nodo della ruota, che gli strumenti devono avere in mano per salvarla. */
   let disegno = $state<SVGSVGElement | null>(null);
+
+  /**
+   * Il disegno scelto. La figura si offre solo con la scuola di Lilly e con le
+   * case: cambiando scuola si torna alla ruota da sé, senza perdere la scelta.
+   */
+  let quale = $state<'ruota' | 'figura'>('ruota');
+  const conFigura = $derived(chart?.dignities?.lilly !== undefined && chart.houses.length === 12);
+  const figura = $derived(chart && conFigura && quale === 'figura' ? figuraNatale(chart) : null);
 
   /**
    * Se il modulo mostri anche il resto di sé.
@@ -289,7 +300,19 @@
   >
     <div class="griglia">
       <div class="ruota">
-        <ChartWheel {chart} {evidenza} bind:elemento={disegno} />
+        {#if figura}
+          <FiguraLilly
+            {figura}
+            titolo="Figura del tema natale, come la stampa Lilly"
+            {evidenza}
+            bind:elemento={disegno}
+          />
+        {:else}
+          <ChartWheel {chart} {evidenza} bind:elemento={disegno} />
+        {/if}
+        {#if conFigura}
+          <SceltaDisegno bind:disegno={quale} />
+        {/if}
         <LegendaElementi />
         <StrumentiDisegno
           svg={disegno}
@@ -297,7 +320,13 @@
           nome={['tema', placeLabel, chart.input.date]}
           link={() => mostrati ?? chartParameters(birth, opzioniTema)}
         />
-        {#if chart.aspects.length > 0}
+        {#if figura}
+          <p class="suggerimento istruzione">
+            La figura di <em>Christian Astrology</em>, p. 33: la cuspide è la linea, e i
+            pianeti stanno nella casa della loro longitudine. Le case sono quelle del
+            sistema scelto; Lilly usa Regiomontano.
+          </p>
+        {:else if chart.aspects.length > 0}
           <p class="suggerimento istruzione">
             Scegli un corpo, qui o nelle tabelle, per isolarne gli aspetti. Resta
             scelto finché non lo scegli di nuovo.

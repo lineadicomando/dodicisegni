@@ -316,8 +316,10 @@ fieldset.senza-cornice {
 }
 
 @media (max-width: 60rem) {
+  /* `minmax(0, …)` e non `1fr`: quello si lascia allargare dalla tabella più
+     larga, e su un telefono il disegno usciva dallo schermo con lei. */
   .griglia {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

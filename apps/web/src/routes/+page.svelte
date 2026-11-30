@@ -16,6 +16,7 @@
   import BodyTable from '#lib/components/BodyTable.svelte';
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
   import ChartWheel from '#lib/components/ChartWheel.svelte';
+  import FiguraLilly from '#lib/components/FiguraLilly.svelte';
   import DignityTable from '#lib/components/DignityTable.svelte';
   import HoraryConsiderationList from '#lib/components/HoraryConsiderationList.svelte';
   import HoraryFindingTable from '#lib/components/HoraryFindingTable.svelte';
@@ -27,9 +28,11 @@
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import MomentFields from '#lib/components/MomentFields.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import SignCourseTable from '#lib/components/SignCourseTable.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
+  import { figuraOraria } from '@dodicisegni/ruota';
   import { CASE_LILLY } from '#lib/case-lilly.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { nowMoment } from '#lib/moment.js';
@@ -64,6 +67,20 @@
   let errorMessage = $state<string | null>(null);
   const evidenza = new Evidenza();
   let disegno = $state<SVGSVGElement | null>(null);
+  /** Quale dei due disegni si guarda: non ricalcola niente, e non va nell'indirizzo. */
+  let quale = $state<'ruota' | 'figura'>('ruota');
+  const figura = $derived(horary && quale === 'figura' ? figuraOraria(horary) : null);
+  /**
+   * La carta della ruota con la Parte di Fortuna di Lilly (p. 145), che nella
+   * risposta sta fra le condizioni e non nella carta.
+   */
+  const cartaRuota = $derived.by(() => {
+    if (!horary) return null;
+    const fortuna = horary.chart.dignities?.lilly?.conditions.partOfFortune;
+    if (!fortuna) return horary.chart;
+    const { longitude, sign, house } = fortuna;
+    return { ...horary.chart, partOfFortune: { longitude, sign, signDegree: longitude % 30, house } };
+  });
   let aperto = $state(true);
 
   const parametri = $derived(
@@ -267,17 +284,38 @@
   >
     <div class="griglia">
       <div class="ruota">
-        <ChartWheel
-          chart={horary.chart}
-          {evidenza}
-          label="Ruota del tema orario con le posizioni planetarie e i loro aspetti"
-          bind:elemento={disegno}
-        />
+        {#if figura}
+          <FiguraLilly
+            {figura}
+            titolo="Figura del tema orario, come la stampa Lilly"
+            {evidenza}
+            bind:elemento={disegno}
+          />
+        {:else if cartaRuota}
+          <ChartWheel
+            chart={cartaRuota}
+            {evidenza}
+            label="Ruota del tema orario con le posizioni planetarie e i loro aspetti"
+            bind:elemento={disegno}
+          />
+        {/if}
+        <SceltaDisegno bind:disegno={quale} />
         <LegendaElementi />
         <StrumentiDisegno svg={disegno} {evidenza} nome={['oraria', placeLabel, horary.chart.input.date]} />
-        <p class="suggerimento istruzione">
-          Scegli un corpo, qui o nelle tabelle, per isolarne gli aspetti.
-        </p>
+        {#if figura}
+          <p class="suggerimento istruzione">
+            La figura di <em>Christian Astrology</em>, p. 33: la cuspide è la linea, e i
+            pianeti stanno nella casa della loro longitudine. Al centro i signori del
+            giorno e dell'ora e il corso della Luna: da chi si separa («a») e a chi
+            applica («ad»); «vac.» vuol dire fuori dalle orbite di p. 107, una lettura
+            nostra. Sottolineati i significatori e in tinta la casa del quesito, che
+            Lilly non segna.
+          </p>
+        {:else}
+          <p class="suggerimento istruzione">
+            Scegli un corpo, qui o nelle tabelle, per isolarne gli aspetti.
+          </p>
+        {/if}
       </div>
 
       <div class="tabelle">
