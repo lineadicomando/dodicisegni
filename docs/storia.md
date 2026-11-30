@@ -65,6 +65,7 @@ porta il nome del file.
 | 58, `58-luna-vuota-lilly.md` | `a554c2e` |
 | 59, `59-informativa-produzione.md` | `4ca76ce` |
 | 49, `49-revisione-resto.md` | `7f7425b` |
+| 55, `55-speculum.md`, non fatta | `c8dff02` |
 
 ## Le versioni
 

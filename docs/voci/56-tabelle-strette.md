@@ -25,7 +25,8 @@ tutte le pagine, anche senza una scuola.
 **B. Meno colonne**, o abbreviate, sotto una certa larghezza.
 **C. Una riga diventa una scheda** (`display: block` sotto i 30rem).
 
-**La proposta: A per tutte, e in più B per la sola distribuzione.**
+**Scelta dal proprietario il 30 novembre 2026: A per tutte, e in più B per la sola
+distribuzione.**
 
 - **A non toglie dati**, ed è la ragione che decide: in una tabella di dignità ogni
   colonna è una regola della scuola, e nasconderne una su un telefono mostrerebbe una

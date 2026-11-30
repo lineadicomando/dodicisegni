@@ -195,3 +195,8 @@ alla 0.32.0).
   dove Hand ne dà uno. Le tavole di `/metodo` ora si confrontano col motore
   (`metodo.test.ts`). Nessun difetto nel codice, nessuna versione. Non guastati:
   `mcp`, `lettura`, `cli.ts`, i componenti Svelte, la vedica.
+- **30 novembre 2026, voci 54, 55 e 56.** Le scelte, argomentate nei file delle voci e
+  confermate dal proprietario: gli antiscia solo disegnati, le tabelle larghe che
+  scorrono da sole, lo speculum chiuso senza farlo (`docs/esaminato.md`). Aperta la 60, la
+  ricerca sugli aspetti alle cuspidi. Misurati: il «neer» di p. 187 (3°00') e le tabelle a
+  360 punti. L'allineamento di dodicicase è passato nel suo `TODO.md` (voce 20).

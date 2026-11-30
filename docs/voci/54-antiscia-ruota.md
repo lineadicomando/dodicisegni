@@ -33,7 +33,7 @@ fatto nuovo: campo in `core`, tabella, testo compatto, MCP, `/metodo`; seconda c
 
 **C. Una soglia per «neer».** Tre gradi, o le metà delle orbite. Nessun testo la dà.
 
-**La proposta: A, adesso.** C è esclusa dal vincolo («nessun peso senza un autore
+**Scelta dal proprietario il 30 novembre 2026: A.** C è esclusa dal vincolo («nessun peso senza un autore
 fuori dal repo»): tre gradi sarebbero ricavati da un esempio solo. Fra A e B, la
 voce chiede un disegno, e A dà tutto ciò che B e il «neer» di p. 187 insieme: il
 caso che Lilly usa davvero in quella figura, a tre gradi, B lo tacerebbe, mentre sul
@@ -43,7 +43,7 @@ buono, quadrato o opposizione il contrantiscion): un predicato onesto dovrebbe
 dire anche quelli, e non è più una voce piccola. Se un giorno l'oraria vorrà gli
 antiscia fra i fatti, si apre una voce sua che parta da pp. 90-92 intere.
 
-## Come, se è A
+## Come
 
 - Strato **spento** all'inizio, un interruttore sotto la ruota accanto a
   `SceltaDisegno`; solo dove ci sono `conditions` (oraria, tema e cielo con Lilly).

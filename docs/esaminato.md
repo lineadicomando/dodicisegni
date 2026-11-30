@@ -51,7 +51,7 @@ un luogo del libro II in cui Lilly le applica diversamente.
 **Le rappresentazioni grafiche in *Christian Astrology*.** Cercate il 30
 novembre 2026 su tutte le 894 pagine del PDF, a miniatura, guardando poi da
 vicino quelle che le voci 52-55 citano: la figura quadrata col cartiglio (52,
-chiusa) e il corso (53, chiusa), gli antiscia (54) e lo speculum (55).
+chiusa) e il corso (53, chiusa), gli antiscia (54) e lo speculum (55, chiusa senza farlo).
 Lasciate: le cornici tonde, stellate e ornate (pp. 177, 196, 385, 399, 437,
 439: stesso contenuto della quadrata); la conta delle testimonianze pro e
 contro (p. 241: pesarle è già giudicare); la tavola per i giorni critici
@@ -63,6 +63,15 @@ N − 34 dove si è controllato): 419, 423, 424, 426, 429, 431, 433, 435, 449,
 451, 453, 455, 470, 471, 473, 476, 486, 489, 501, 502, 504, 505, 507 (libro
 II); 534, 770, 776 (libro III). Se una dottrina nuova le chiede, si parte da
 qui.
+
+**Lo speculum di p. 509.** Voce 55, chiusa dal proprietario il 30 novembre 2026 senza
+farlo. Lilly lo dà nel libro III per le direzioni e la rettificazione (pp. 509-511), che il
+motore non calcola; da solo è una tavola di consultazione di posizioni, cuspidi, termini e
+antiscia che il tema ha già, e una tabella composta nella pagina metterebbe i raggi fuori
+dal motore e dalle prove. I fatti letti sull'immagine: i Nodi e la Fortuna non gettano raggi
+(p. 511), i termini cominciano al grado intero (p. 510), gli aspetti sinistri si aggiungono
+e i destri si tolgono. Lo riaprirebbe una voce sulle direzioni primarie, di cui sarebbe il
+primo passo. I raggi alle cuspidi, che Lilly usa nell'oraria, sono la voce 60.
 
 ## Le scuole occidentali
 
