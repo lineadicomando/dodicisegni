@@ -3,13 +3,16 @@
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import {
     ASPECT_COLOR,
+    ASSE_ANTISCIA,
     CENTER,
     ELEMENT_COLOR,
     PADDING,
+    RAGGIO_ANTISCIA,
     SIGN_ELEMENT,
     SIGN_GLYPH,
     SIZE,
     ZODIAC_ORDER,
+    antisciaDi,
     arcPath,
     natalPointLongitude,
     natalWheelPoints,
@@ -49,6 +52,8 @@
      * e fissarne i valori calcolati, e per farlo bisogna averlo in mano.
      */
     elemento?: SVGSVGElement | null;
+    /** Gli antiscia di Lilly, dove la carta ne porta le condizioni. Non coi transiti. */
+    antiscia?: boolean;
   }
 
   let {
@@ -57,6 +62,7 @@
     evidenza,
     label = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     elemento = $bindable(null),
+    antiscia = false,
   }: Props = $props();
 
   const highlighted = $derived(evidenza.attivo);
@@ -113,6 +119,10 @@
     transits ? spread(transitWheelPoints(transits), R.outerSeparation) : [],
   );
 
+  const antisciaPosati = $derived(antiscia && !transits ? antisciaDi(chart) : []);
+  /** Isolando un corpo restano i suoi due segni. */
+  const antisciaVisti = $derived(antisciaPosati.filter((s) => !highlighted || s.body === highlighted));
+
   /** Le linee al centro: gli aspetti del tema, o quelli dei transiti a esso. */
   const lines = $derived.by(() => {
     const drawn = transits
@@ -149,7 +159,9 @@
   role="img"
   aria-label={transits
     ? 'Ruota con il tema natale, i corpi in transito e i loro aspetti'
-    : label}
+    : antisciaPosati.length > 0
+      ? `${label}, antiscia e contrantiscia`
+      : label}
 >
   <!-- Settori dei segni, colorati per elemento -->
   {#each ZODIAC_ORDER as sign, index (sign)}
@@ -270,6 +282,51 @@
       >
     {/each}
   {/if}
+
+  <!-- Antiscia: pieno il segno dell'antiscion, vuoto quello del contrantiscion -->
+  {#if antisciaPosati.length > 0}
+    {@const [a, b] = [toXY(ASSE_ANTISCIA[0], R.zodiacInner), toXY(ASSE_ANTISCIA[1], R.zodiacInner)]}
+    <line
+      x1={a.x}
+      y1={a.y}
+      x2={b.x}
+      y2={b.y}
+      stroke="var(--quadrante-forte)"
+      stroke-width="1.5"
+      stroke-dasharray="7 6"
+    />
+  {/if}
+  {#each antisciaVisti as segno (`${segno.body}-${segno.kind}`)}
+    {@const punto = toXY(segno.longitude, R.zodiacInner)}
+    {@const capo = toXY(segno.display, RAGGIO_ANTISCIA + 9)}
+    {@const glifo = toXY(segno.display, RAGGIO_ANTISCIA)}
+    <g data-antiscia={segno.kind}>
+      <title>{segno.label}</title>
+      <line
+        x1={punto.x}
+        y1={punto.y}
+        x2={capo.x}
+        y2={capo.y}
+        stroke="var(--testo-tenue)"
+        stroke-width="1"
+      />
+      <circle
+        cx={punto.x}
+        cy={punto.y}
+        r="4.5"
+        fill={segno.kind === 'antiscion' ? 'var(--testo-tenue)' : 'var(--sfondo)'}
+        stroke="var(--testo-tenue)"
+        stroke-width="1.5"
+      />
+      <text
+        x={glifo.x}
+        y={glifo.y}
+        class="glifo-antiscion"
+        text-anchor="middle"
+        dominant-baseline="central">{segno.glyph}</text
+      >
+    </g>
+  {/each}
 
   <!-- Aspetti: corda fra i due punti, arco quando sono congiunti -->
   <g class="aspetti">
@@ -457,6 +514,11 @@
     fill: var(--testo-tenue);
   }
 
+  .glifo-antiscion {
+    font-size: 15px;
+    fill: var(--testo-tenue);
+  }
+
   /* Su uno schermo stretto la ruota scende sotto i trecento punti, e i glifi
      con lei: a dieci pixel non si distingue più ♃ da ♄, e il ℞ sparisce del
      tutto. Due rimedi insieme, perché nessuno dei due da solo basta.
@@ -491,7 +553,8 @@
       font-size: 28px;
     }
 
-    .retrogrado {
+    .retrogrado,
+    .glifo-antiscion {
       font-size: 18px;
     }
 

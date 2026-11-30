@@ -30,6 +30,7 @@
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import MomentFields from '#lib/components/MomentFields.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaAntiscia from '#lib/components/SceltaAntiscia.svelte';
   import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import SignCourseTable from '#lib/components/SignCourseTable.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
@@ -71,6 +72,7 @@
   let disegno = $state<SVGSVGElement | null>(null);
   /** Quale dei due disegni si guarda: non ricalcola niente, e non va nell'indirizzo. */
   let quale = $state<'ruota' | 'figura'>('ruota');
+  let antiscia = $state(false);
   const figura = $derived(horary && quale === 'figura' ? figuraOraria(horary) : null);
   /**
    * La carta della ruota con la Parte di Fortuna di Lilly (p. 145), che nella
@@ -300,10 +302,14 @@
             chart={cartaRuota}
             {evidenza}
             label="Ruota del tema orario con le posizioni planetarie e i loro aspetti"
+            {antiscia}
             bind:elemento={disegno}
           />
         {/if}
         <SceltaDisegno bind:disegno={quale} />
+        {#if !figura}
+          <SceltaAntiscia bind:accesi={antiscia} />
+        {/if}
         <LegendaElementi />
         <StrumentiDisegno svg={disegno} {evidenza} nome={['oraria', placeLabel, horary.chart.input.date]} />
         {#if figura}

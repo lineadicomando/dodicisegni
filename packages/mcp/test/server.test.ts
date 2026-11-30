@@ -881,6 +881,26 @@ describe('la figura di Lilly', () => {
     expect(textOf(result)).toMatch(/Non inventarlo/);
   });
 
+  it('segna gli antiscia sulla ruota solo se chiesti, coi limiti loro', async () => {
+    const nascita = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
+    const senza = await client.callTool({ name: 'draw_chart_wheel', arguments: nascita });
+    const con = await client.callTool({ name: 'draw_chart_wheel', arguments: { ...nascita, antiscia: true } });
+    expect(con.isError).toBeFalsy();
+    expect(textOf(con)).toContain('pp. 90-92');
+    expect(textOf(senza)).not.toContain('pp. 90-92');
+    expect(imageOf(con)?.data).not.toBe(imageOf(senza)?.data);
+
+    for (const [extra, motivo] of [
+      [{ form: 'figura' }, /form=ruota/],
+      [{ with_transits: true }, /with_transits/],
+      [{ zodiac: 'siderale' }, /tropicale/],
+    ] as const) {
+      const no = await client.callTool({ name: 'draw_chart_wheel', arguments: { ...nascita, antiscia: true, ...extra } });
+      expect(no.isError).toBe(true);
+      expect(textOf(no)).toMatch(motivo);
+    }
+  });
+
   it('disegna il tema natale con form=figura, coi limiti suoi', async () => {
     const nascita = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID, form: 'figura' };
     const result = await client.callTool({ name: 'draw_chart_wheel', arguments: nascita });

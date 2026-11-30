@@ -27,6 +27,7 @@
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import MomentFields from '#lib/components/MomentFields.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaAntiscia from '#lib/components/SceltaAntiscia.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import SkyMotionTable from '#lib/components/SkyMotionTable.svelte';
   import SkyPassageTable from '#lib/components/SkyPassageTable.svelte';
@@ -64,6 +65,7 @@
   let loading = $state(false);
   let errorMessage = $state<string | null>(null);
   const evidenza = new Evidenza();
+  let antiscia = $state(false);
   /** Il nodo della ruota, che gli strumenti devono avere in mano per salvarla. */
   let disegno = $state<SVGSVGElement | null>(null);
 
@@ -332,8 +334,12 @@
           chart={sky}
           {evidenza}
           label="Ruota del cielo con le posizioni planetarie e i loro aspetti"
+          {antiscia}
           bind:elemento={disegno}
         />
+        {#if sky.dignities?.lilly}
+          <SceltaAntiscia bind:accesi={antiscia} />
+        {/if}
         <LegendaElementi />
         <StrumentiDisegno svg={disegno} {evidenza} nome={['cielo', placeLabel, sky.input.date]} />
         <p class="suggerimento istruzione">

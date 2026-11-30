@@ -42,6 +42,32 @@ export function readWheelOptions(parameters: URLSearchParams): WheelOptions {
   return { formato, palette: paletteDi(tema), larghezza: readLarghezza(parameters, formato) };
 }
 
+/**
+ * Gli antiscia sulla ruota: `antiscia=true`. Sono di Lilly, e il tema si
+ * calcola allora con la sua scuola; con un'altra, o nel siderale, si rifiuta.
+ */
+export function readAntiscia(parameters: URLSearchParams): boolean {
+  const grezzo = parameters.get('antiscia');
+  if (grezzo === null || grezzo === 'false') return false;
+  if (grezzo !== 'true') {
+    throw error(400, `Valore di "antiscia" non valido: "${grezzo}". Attesi "true" oppure "false".`, {
+      code: 'ANTISCIA_NON_VALIDI',
+    });
+  }
+  if (parameters.get('zodiac') === 'siderale') {
+    throw error(400, 'Gli antiscia sono della scuola di Lilly, che è tropicale: togli "zodiac=siderale".', {
+      code: 'ANTISCIA_NON_VALIDI',
+    });
+  }
+  const scuola = parameters.get('dignitySchool');
+  if (scuola !== null && scuola !== 'lilly') {
+    throw error(400, `Gli antiscia sono della scuola di Lilly: togli "dignitySchool=${scuola}".`, {
+      code: 'ANTISCIA_NON_VALIDI',
+    });
+  }
+  return true;
+}
+
 function readLarghezza(
   parameters: URLSearchParams,
   formato: 'svg' | 'png',

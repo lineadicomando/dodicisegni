@@ -1577,6 +1577,15 @@ export function registerDrawChartWheel(server: McpServer, context: ToolContext =
               'ammette with_transits; senza house_system usa Regiomontano, come Lilly. Per una domanda oraria ' +
               "c'è draw_horary_figure.",
           ),
+        antiscia: z
+          .boolean()
+          .optional()
+          .describe(
+            'Segna sul bordo dello zodiaco gli antiscia (pieni) e i contrantiscia (vuoti) dei sette, col loro ' +
+              'asse: Lilly, pp. 90-92. Default: false. Solo se chi scrive li chiede. Il disegno è nostro e non ' +
+              'dice quali cadono su qualcosa; i gradi stanno in compute_natal_chart con dignity_school=lilly. ' +
+              'Vuole lo zodiaco tropicale e form=ruota, e non ammette with_transits.',
+          ),
         with_transits: z
           .boolean()
           .optional()
@@ -1644,6 +1653,15 @@ export function registerDrawChartWheel(server: McpServer, context: ToolContext =
         if (args.house_system) options.houseSystem = args.house_system;
         if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
 
+        if (args.antiscia) {
+          if (args.form === 'figura') return fail('Gli antiscia si segnano sulla ruota: togli antiscia o usa form=ruota.');
+          if (args.with_transits) return fail('La bi-ruota non ha posto per gli antiscia: togli antiscia o with_transits.');
+          if (options.zodiac === 'siderale') {
+            return fail('Gli antiscia sono della scuola di Lilly, che è tropicale: togli antiscia o lo zodiaco siderale.');
+          }
+          options.dignitySchool = 'lilly';
+        }
+
         if (args.form === 'figura') {
           if (args.with_transits) return fail('La figura di Lilly non ha un anello per i transiti: togli with_transits o usa form=ruota.');
           if (args.time === undefined) {
@@ -1669,9 +1687,14 @@ export function registerDrawChartWheel(server: McpServer, context: ToolContext =
         const disegno: OpzioniDisegno = {
           palette: paletteDi(args.theme ?? 'chiaro'),
           aspettiMinori: args.minor_aspects ?? false,
+          antiscia: args.antiscia ?? false,
         };
 
         let didascalia = descriviDisegno(chart, args.time, place.label);
+
+        if (args.antiscia) {
+          didascalia += '\nAntiscia pieni e contrantiscia vuoti sul bordo dello zodiaco (Lilly, pp. 90-92); il disegno è nostro.';
+        }
 
         if (args.with_transits) {
           const moment = transitMoment(args, place.timezone);

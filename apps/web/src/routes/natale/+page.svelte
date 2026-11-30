@@ -33,6 +33,7 @@
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaAntiscia from '#lib/components/SceltaAntiscia.svelte';
   import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
@@ -79,6 +80,7 @@
    * case: cambiando scuola si torna alla ruota da sé, senza perdere la scelta.
    */
   let quale = $state<'ruota' | 'figura'>('ruota');
+  let antiscia = $state(false);
   const conFigura = $derived(chart?.dignities?.lilly !== undefined && chart.houses.length === 12);
   const figura = $derived(chart && conFigura && quale === 'figura' ? figuraNatale(chart) : null);
 
@@ -309,10 +311,13 @@
             bind:elemento={disegno}
           />
         {:else}
-          <ChartWheel {chart} {evidenza} bind:elemento={disegno} />
+          <ChartWheel {chart} {evidenza} {antiscia} bind:elemento={disegno} />
         {/if}
         {#if conFigura}
           <SceltaDisegno bind:disegno={quale} />
+        {/if}
+        {#if chart.dignities?.lilly && !figura}
+          <SceltaAntiscia bind:accesi={antiscia} />
         {/if}
         <LegendaElementi />
         <StrumentiDisegno
