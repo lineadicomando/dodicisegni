@@ -20,9 +20,10 @@ niente. Chiusa una riga, la si toglie dall'elenco e la si segna qui sotto.
 Chiuse il 30 novembre 2026, e i numeri restano: la **1**, tavole e regole di
 dottrina (0.27.0, 0.28.0, 0.31.0), la **2**, corso, aspetti, orbite e
 distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0), la **3**,
-`format.ts` (0.35.0), la **6**, `packages/ruota`, e la **9**, la produzione (ne
+`format.ts` (0.35.0), la **4**, `cli.ts`, `types.ts` e `index.ts` (0.36.0), la
+**6**, `packages/ruota`, e la **9**, la produzione (ne
 è uscita la voce 59, chiusa). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
-La prossima è la **4**.
+La prossima è la **5**.
 
 I file senza cartella stanno in `packages/core/src/`. Una lettura che il
 codice segue senza dirlo si dichiara nel commento; se il testo non la regge,
@@ -31,8 +32,6 @@ parola in tutto l'`ocr.txt`: in Rao e in Lilly smentivano la regola come
 l'aveva presa il motore. Un sospetto si riproduce con uno script usa e getta
 su `packages/core/dist`, contando i casi, prima di correggere.
 
-4. **`cli.ts`** (letto solo il parsing dei numeri), `types.ts` e `index.ts`:
-   che cosa è esportato e non dovrebbe, o viceversa.
 5. **L'interfaccia**, in un browser (`docs/lavorare.md` dice come si prova
    lì una corsa o un campo): le tabelle Svelte una per una, `ChartWheel`,
    `ChartSettings`, `BirthForm`, `esporta.ts`,
@@ -42,6 +41,8 @@ su `packages/core/dist`, contando i casi, prima di correggere.
    l'accessibilità oltre ciò che `docs/esaminato.md` registra, con la skill
    `chrome-devtools-mcp:a11y-debugging`. Con questa riga anche ciò che le
    voci del 14 novembre non hanno provato a mano:
+   - `/metodo` dice la Luna vuota di Lilly «più stretta» della moderna: da
+     controllare dopo la 0.34.0;
    - voce 45: link e lettura presi da ciò che è a schermo sul tema natale e
      sui transiti (provati solo su `/vedica`); le corse sui passaggi dei
      transiti e sul calendario del cielo (provate solo su elezione e

@@ -77,7 +77,7 @@
     });
   }
 
-  /** `587` → `9 h 47 min`: i vuoti durano da minuti a un giorno e mezzo. */
+  /** `587` → `9 h 47 min`: i vuoti durano da minuti a due giorni e mezzo. */
   function durata(minuti: number): string {
     if (minuti < 60) return `${minuti} min`;
     const ore = Math.floor(minuti / 60);

@@ -397,6 +397,7 @@ export type {
   WesternDignities,
   LillyBodyConditions,
   LillyConditions,
+  LillyFortuneConditions,
   LillyScoreItem,
   LillyScoreRow,
   LillySolarState,

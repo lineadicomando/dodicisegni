@@ -1,0 +1,117 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
+
+/** Lancia la CLI: importarla la esegue, con gli argomenti di `process.argv`. */
+async function cli(...argomenti: string[]) {
+  vi.resetModules();
+  vi.stubEnv('DODICISEGNI_VEDICA', '');
+  const { argv, exitCode } = process;
+  let out = '';
+  let err = '';
+  const o = vi.spyOn(process.stdout, 'write').mockImplementation((s) => ((out += String(s)), true));
+  const e = vi.spyOn(process.stderr, 'write').mockImplementation((s) => ((err += String(s)), true));
+  process.argv = ['node', 'cli', ...argomenti];
+  try {
+    await import('../src/cli.js');
+    return { out, err, codice: process.exitCode };
+  } finally {
+    o.mockRestore();
+    e.mockRestore();
+    process.argv = argv;
+    process.exitCode = exitCode;
+  }
+}
+
+const cartella = mkdtempSync(join(tmpdir(), 'dodicisegni-cli-'));
+afterAll(() => rmSync(cartella, { recursive: true, force: true }));
+afterEach(() => vi.unstubAllEnvs());
+
+const NASCITA = ['--date', '1968-03-12', '--time', '14:30', '--lat', '40.85', '--lon', '14.27', '--tz', 'Europe/Rome'];
+const LUOGO = ['--lat', '45', '--lon', '12', '--tz', 'Europe/Rome'];
+const ARCO = ['--from', '2026-01-01', '--to', '2026-01-03'];
+const ISTANTE = ['--on', '2026-10-27', '--at', '22:15', '--tz', 'Europe/Rome'];
+const FIGURA = ['--oraria', '7', '--on', '2026-10-27', '--at', '22:15', ...LUOGO];
+
+describe('ogni comando rifiuta ciò che non legge', () => {
+  it.each([
+    [['--sky', '--date', '2000-01-01', '--time', '12:00'], '--date, --time', '--on e --at'],
+    [['--oraria', '7', '--date', '2000-01-01', '--time', '12:00', ...LUOGO], '--date, --time', '--on e --at'],
+    [[...FIGURA, '--houses', 'koch'], '--houses', 'Lilly'],
+    [[...FIGURA, '--zodiaco', 'siderale'], '--zodiaco', 'Lilly'],
+    [[...FIGURA, '--dignita', 'tolomeo'], '--dignita', 'Lilly'],
+    [[...FIGURA, '--lettura'], '--lettura', '--oraria'],
+    [['--elezione', ...LUOGO, '--on', '2000-01-01'], '--on', '--from e --to'],
+    [['--elezione', '--sky', ...LUOGO], '--sky', '--elezione'],
+    [[...NASCITA, ...ARCO], '--from, --to', '--passages oppure --attivi'],
+    [[...NASCITA, '--senza-vuoti'], '--senza-vuoti', 'tema natale'],
+    [[...NASCITA, '--passages', ...ARCO, '--transits', '--on', '2000-01-01'], '--transits', '--passages'],
+    [[...NASCITA, '--passages', ...ARCO, '--svg', join(cartella, 'x.svg')], '--svg', 'non ha un disegno'],
+    [[...NASCITA, '--transits', ...ARCO], '--from, --to', '--transits'],
+    [['--sky', '--passages', ...ARCO, '--png', join(cartella, 'x.png')], '--png', 'non ha un disegno'],
+    [['--sky', '--events', ...ARCO, '--minor'], '--minor', '--sky --events'],
+    [['--sky', '--corso', 'luna', ...ISTANTE, '--zodiaco', 'siderale'], '--zodiaco', '--sky --corso'],
+    [['--sky', '--corso', 'luna', ...ISTANTE, '--dignita', 'lilly'], '--dignita', '--sky --corso'],
+    [['--sky', ...ISTANTE, '--fortuna', 'diurna'], '--fortuna', '--sky'],
+  ])('%j', async (argomenti, quali, perche) => {
+    const { out, err, codice } = await cli(...argomenti);
+    expect(codice).toBe(2);
+    expect(out).toBe('');
+    expect(err).toContain(quali);
+    expect(err).toContain(perche);
+  });
+
+  it('e accetta ciò che legge', async () => {
+    const svg = (nome: string): string[] => ['--svg', join(cartella, nome), '--tema', 'scuro'];
+    for (const argomenti of [
+      [...NASCITA, '--houses', 'koch', '--minor', '--orbite', 'lilly', '--fortuna', 'diurna', '--dignita', 'lilly', ...svg('a.svg')],
+      [...NASCITA, '--figura', ...svg('b.svg')],
+      [...NASCITA, '--lettura', '--repository', 'https://esempio.it'],
+      [...NASCITA, '--zodiaco', 'siderale', '--ayanamsa', 'raman', '--json'],
+      [...NASCITA, '--orologio', 'tempo-medio-locale'],
+      [...NASCITA, '--transits', '--on', '2026-01-01', '--at', '12:00', '--transit-lat', '45', '--transit-lon', '12', '--transit-tz', 'UTC', ...svg('c.svg')],
+      [...NASCITA, '--passages', ...ARCO, '--moon', '--minor', '--transit-tz', 'UTC'],
+      [...NASCITA, '--attivi', ...ARCO],
+      ['--sky', ...ISTANTE, '--lat', '45', '--lon', '12', '--houses', 'koch', '--orbite', 'leo', '--dignita', 'tolomeo', ...svg('d.svg')],
+      ['--sky', '--passages', ...ARCO, '--tz', 'UTC', '--moon', '--minor'],
+      ['--sky', '--events', ...ARCO, '--tz', 'UTC', '--zodiaco', 'siderale', '--ayanamsa', 'lahiri'],
+      ['--sky', '--corso', 'luna', ...ISTANTE, '--json'],
+      [...FIGURA, '--derivata', '3', '--linea', ...svg('e.svg')],
+      ['--elezione', ...ARCO, ...LUOGO, '--reggitori', 'giove,venere', '--senza-vuoti'],
+    ]) {
+      const { out, err, codice } = await cli(...argomenti);
+      expect(codice, `${argomenti.join(' ')}\n${err}`).toBe(0);
+      expect(out).not.toBe('');
+    }
+    expect(readFileSync(join(cartella, 'e.svg'), 'utf8')).toContain('<svg');
+  }, 20_000);
+
+  it('i colori e la larghezza vogliono il disegno che li usa', async () => {
+    expect((await cli(...NASCITA, '--tema', 'scuro')).err).toContain('aggiungi --svg o --png');
+    expect((await cli(...NASCITA, '--larghezza', '800', '--svg', join(cartella, 'y.svg'))).err).toContain('aggiungi --png');
+  });
+});
+
+describe('gli argomenti', () => {
+  it('una coordinata negativa si scrive anche staccata', async () => {
+    const { out, codice } = await cli('--date', '1968-03-12', '--time', '14:30', '--lat', '-33.9', '--lon', '-74', '--tz', 'America/New_York');
+    expect(codice).toBe(0);
+    expect(out).toContain('33.9000S 74.0000O');
+  });
+
+  it.each([
+    [['--pippo'], 2, 'Opzione sconosciuta: --pippo.'],
+    [['pippo'], 2, 'Argomento inatteso: pippo.'],
+    [[...NASCITA, '--svg'], 2, '--svg: il valore manca'],
+    [['--date', '1968-03-12', '--time', '', ...LUOGO], 2, '--time è vuota'],
+    [['--date', '1968-03-12', '--lat', ' ', '--lon', '12', '--tz', 'UTC'], 2, '--lat è vuota'],
+    [[...NASCITA, '--passages', '--from', 'pippo'], 1, 'Errore [DATA_NON_VALIDA]'],
+    [[...NASCITA, '--svg', join(cartella, 'manca', 'a.svg')], 1, 'il disegno non si può scrivere'],
+  ])('%j si rifiuta con una riga', async (argomenti, atteso, messaggio) => {
+    const { err, codice } = await cli(...argomenti);
+    expect(codice).toBe(atteso);
+    expect(err).toContain(messaggio);
+    expect(err).not.toContain('    at ');
+  });
+});

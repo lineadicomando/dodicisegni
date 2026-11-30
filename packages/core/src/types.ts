@@ -764,7 +764,11 @@ export interface LillyScoreRow {
   points: number;
   /** Per `casa`. */
   house?: number;
-  /** Per `partile`: l'aspetto e il corpo. Per le ricezioni: l'altro pianeta. */
+  /**
+   * Per `partile`, e per `aspetto` nel conto della Parte di Fortuna: l'aspetto
+   * e il corpo. Per le ricezioni: l'altro pianeta. Per `segno` e `termine`
+   * della Parte di Fortuna: il signore dei termini.
+   */
   aspect?: AspectId;
   with?: BodyId;
   /** Per `stella`. */
@@ -1504,7 +1508,7 @@ export interface Place {
   latitude: number;
   /** Longitudine in gradi decimali, positiva a Est. */
   longitude: number;
-  /** Altitudine in metri sul livello del mare (usata solo dal sistema topocentrico). */
+  /** Altitudine in metri sul livello del mare (la riceve solo il calcolo di alba e tramonto). */
   altitude?: number;
 }
 
@@ -2032,7 +2036,7 @@ export interface ActiveTransit {
   aspect: AspectId;
   /** Angolo esatto dell'aspetto in gradi. */
   angle: number;
-  /** L'orbita usata, in gradi: quella dell'aspetto più i bonus dei luminari. */
+  /** L'orbita usata, in gradi: quella della convenzione, o la sostituta di chi chiama. */
   orb: number;
   /**
    * Ingresso in orbita, nel fuso dell'arco.
@@ -2539,7 +2543,8 @@ export interface HoraryLilly {
  * Il tratto in cui la Luna non perfeziona più alcun aspetto maggiore prima di
  * lasciare il segno.
  *
- * Dura da pochi minuti a un giorno e mezzo. La tradizione sconsiglia di
+ * Dura da pochi minuti a due giorni e mezzo, se la Luna attraversa il segno
+ * senza aspetti. La tradizione sconsiglia di
  * cominciare qualcosa mentre è in corso — il perché è interpretazione, e sta
  * a chi legge; qui c'è solo quando comincia e quando finisce.
  */

@@ -22,6 +22,7 @@ import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png
 import { letturaDaIncollare, SISTEMI, type OpzioniLettura, type Sistema } from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
 import { computeNatalChart } from './chart.js';
+import { coordinateNegative, erroreDiParse, opzioneVuota, opzioniEstranee, type Comando } from './cli-opzioni.js';
 import { ChartError } from './errors.js';
 import {
   formatChartCompact,
@@ -155,6 +156,8 @@ dodicisegni: calcolo del tema natale da riga di comando
   dodicisegni --date 1968-03-12 --time 14:30 --lat 40.8518 --lon 14.2681 --tz Europe/Rome \\
               --transits --on 2026-08-15
   dodicisegni --sky
+
+Un'opzione che il comando non legge si rifiuta.
 
 Opzioni
   --date <YYYY-MM-DD>   Data di nascita locale (obbligatoria)
@@ -410,7 +413,7 @@ function vargaDa(chart: NatalChart, lista: string, hora: HoraConvention | undefi
 
 function main(argv: string[]): number {
   const { values } = parseArgs({
-    args: argv,
+    args: coordinateNegative(argv),
     options: {
       date: { type: 'string' },
       time: { type: 'string' },
@@ -480,6 +483,19 @@ function main(argv: string[]): number {
     process.stdout.write(`dodicisegni ${VERSION}\n`);
     return 0;
   }
+
+  const vuota = opzioneVuota(values);
+  if (vuota !== undefined) {
+    process.stderr.write(`--${vuota} è vuota.\n`);
+    return 2;
+  }
+
+  /** Dice quali opzioni il comando non legge; `true` se ce ne sono. */
+  const rifiuta = (comando: Comando): boolean => {
+    const estranee = opzioniEstranee(values, comando);
+    if (estranee !== undefined) process.stderr.write(`${estranee}\n`);
+    return estranee !== undefined;
+  };
 
   if (!VEDICA) {
     const chieste: string[] = OPZIONI_VEDICHE.filter((nome) => values[nome] !== undefined && values[nome] !== false);
@@ -653,8 +669,17 @@ function main(argv: string[]): number {
     }
   }
 
+  if (values.tema !== undefined && !values.svg && !values.png) {
+    process.stderr.write('--tema dice i colori di un disegno: aggiungi --svg o --png.\n');
+    return 2;
+  }
+  if (values.larghezza !== undefined && !values.png) {
+    process.stderr.write("--larghezza è quella dell'immagine: aggiungi --png.\n");
+    return 2;
+  }
+
   // Anche l'oraria: è la figura di una domanda, non di una nascita.
-  if (values.oraria !== undefined) return printHorary(values);
+  if (values.oraria !== undefined) return rifiuta('--oraria') ? 2 : printHorary(values);
   if (values.derivata !== undefined) {
     process.stderr.write('--derivata vale solo con --oraria.\n');
     return 2;
@@ -662,7 +687,7 @@ function main(argv: string[]): number {
 
   // L'elezione, come il cielo, non riguarda nessuna nascita: si risponde prima
   // di chiedere una data di nascita che non servirebbe.
-  if (values.elezione) return printElection(values);
+  if (values.elezione) return rifiuta('--elezione') ? 2 : printElection(values);
 
   // Il panchanga nemmeno: è la qualità di un istante in un luogo.
   if (values.panchanga) return printPanchanga(values);
@@ -687,11 +712,15 @@ function main(argv: string[]): number {
         process.stderr.write('--corso è un elenco a sé: non si combina con --passages o --events.\n');
         return 2;
       }
-      return printCourse(values);
+      return rifiuta('--sky --corso') ? 2 : printCourse(values);
     }
-    if (values.passages) return printSkyPassages(values);
-    if (values.events) return printSkyEvents(values);
-    return printSky(values, scuolaDignita);
+    if (values.passages) return rifiuta('--sky --passages') ? 2 : printSkyPassages(values);
+    if (values.events) return rifiuta('--sky --events') ? 2 : printSkyEvents(values);
+    if (values['transit-tz']) {
+      process.stderr.write('Con --sky il fuso si indica con --tz.\n');
+      return 2;
+    }
+    return rifiuta('--sky') ? 2 : printSky(values, scuolaDignita);
   }
 
   if (values.events) {
@@ -700,6 +729,30 @@ function main(argv: string[]): number {
   }
   if (values.corso !== undefined) {
     process.stderr.write('--corso richiede --sky: il corso è di un corpo in cielo, non di un tema.\n');
+    return 2;
+  }
+
+  if (values.passages && values.attivi) {
+    process.stderr.write(
+      '--passages e --attivi sono due elenchi diversi, quando e che cosa: chiedine uno.\n',
+    );
+    return 2;
+  }
+
+  // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
+  // ha scritte aspetterebbe un risultato che non arriva.
+  if (!values.transits && !values.passages && !values.attivi) {
+    const orphans = (['on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'] as const).filter(
+      (key) => values[key],
+    );
+    if (orphans.length > 0) {
+      process.stderr.write(
+        `${orphans.map((o) => `--${o}`).join(', ')} richiede --transits oppure --sky.\n`,
+      );
+      return 2;
+    }
+  }
+  if (rifiuta(values.attivi ? '--attivi' : values.passages ? '--passages' : values.transits ? '--transits' : '')) {
     return 2;
   }
 
@@ -744,13 +797,6 @@ function main(argv: string[]): number {
 
   const chart = computeNatalChart(birth, options);
 
-  if (values.passages && values.attivi) {
-    process.stderr.write(
-      '--passages e --attivi sono due elenchi diversi, quando e che cosa: chiedine uno.\n',
-    );
-    return 2;
-  }
-
   if (values.attivi) {
     const range = passageRange(values, birth.timezone);
     const passageOptions: PassageOptions = { minorAspects: values.minor };
@@ -782,18 +828,6 @@ function main(argv: string[]): number {
   }
 
   if (!values.transits) {
-    // Le opzioni del transito senza `--transits` verrebbero ignorate in
-    // silenzio, e chi le ha scritte aspetterebbe un risultato che non arriva.
-    const orphans = (['on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'] as const).filter(
-      (key) => values[key],
-    );
-    if (orphans.length > 0) {
-      process.stderr.write(
-        `${orphans.map((o) => `--${o}`).join(', ')} richiede --transits oppure --sky.\n`,
-      );
-      return 2;
-    }
-
     // Il quadro prende il posto della ruota, non le si aggiunge: `--svg` è un
     // nome di file solo.
     if (values.quadro !== undefined) {
@@ -1108,7 +1142,6 @@ function printSky(values: {
   on?: string | undefined;
   at?: string | undefined;
   tz?: string | undefined;
-  'transit-tz'?: string | undefined;
   lat?: string | undefined;
   lon?: string | undefined;
   houses?: string | undefined;
@@ -1123,10 +1156,6 @@ function printSky(values: {
   orbite?: string | undefined;
   json: boolean;
 }, dignitySchool?: DignitySchool): number {
-  if (values['transit-tz']) {
-    process.stderr.write('Con --sky il fuso si indica con --tz.\n');
-    return 2;
-  }
   // Mezzo luogo non è un luogo: senza una delle due coordinate assi e case
   // uscirebbero calcolati su un meridiano arbitrario.
   if (Boolean(values.lat) !== Boolean(values.lon)) {
@@ -1266,13 +1295,6 @@ function printSkyPassages(values: {
 }
 
 /**
- * Stampa ingressi e stazioni dell'arco.
- *
- * Sono gli eventi di un corpo solo: non c'è nessuna coppia, e quindi nemmeno
- * la Luna da escludere per rumore — anche se resta fuori dai predefiniti,
- * dove cambierebbe segno ogni due giorni e mezzo.
- */
-/**
  * Le cinque parti del calendario indiano per un istante in un luogo.
  *
  * Il luogo è obbligatorio come nell'elezione, e per la stessa ragione: la vara
@@ -1337,6 +1359,13 @@ function printPanchanga(values: {
   return 0;
 }
 
+/**
+ * Stampa ingressi e stazioni dell'arco.
+ *
+ * Sono gli eventi di un corpo solo: non c'è nessuna coppia, e quindi nemmeno
+ * la Luna da escludere per rumore — anche se resta fuori dai predefiniti,
+ * dove cambierebbe segno ogni due giorni e mezzo.
+ */
 function printSkyEvents(values: {
   from?: string | undefined;
   to?: string | undefined;
@@ -1472,6 +1501,9 @@ function orbiteDa(valore: string | undefined): NatalOrbConvention | undefined | 
 /** Un anno dopo, alla stessa data: il 29 febbraio diventa il 1° marzo. */
 function addYear(date: string): string {
   const next = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(next.getTime())) {
+    throw new ChartError('DATA_NON_VALIDA', `Data "${date}" non valida: atteso il formato YYYY-MM-DD.`);
+  }
   next.setUTCFullYear(next.getUTCFullYear() + 1);
   return next.toISOString().slice(0, 10);
 }
@@ -1499,11 +1531,27 @@ function momentFrom(
   return moment;
 }
 
+// Chi legge può smettere prima della fine (`| head`): non è un errore.
+if (process.stdout.listenerCount('error') === 0) {
+  process.stdout.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code !== 'EPIPE') throw error;
+    process.exit();
+  });
+}
+
 try {
   process.exitCode = main(process.argv.slice(2));
 } catch (error) {
-  if (error instanceof ChartError) {
+  const parse = erroreDiParse(error);
+  if (parse !== undefined) {
+    process.stderr.write(`${parse} Le opzioni: --help.\n`);
+    process.exitCode = 2;
+  } else if (error instanceof ChartError) {
     process.stderr.write(`Errore [${error.code}]: ${error.message}\n`);
+    process.exitCode = 1;
+  } else if (error instanceof Error && 'syscall' in error && 'path' in error) {
+    // Un file che non si può scrivere: il percorso è nel messaggio.
+    process.stderr.write(`Errore: il disegno non si può scrivere (${error.message}).\n`);
     process.exitCode = 1;
   } else {
     throw error;

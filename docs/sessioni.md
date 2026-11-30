@@ -106,3 +106,20 @@ alla 0.32.0).
   (bozza del 2 novembre 2026): l'indirizzo perde percorso e parametri solo nelle
   fasi `dns` e `connection`, le risposte 4xx e 5xx contano come fallimenti, e
   senza `failure_fraction` si mandano tutti. Non provato in un browser.
+- **30 novembre 2026, voce 49, riga 4.** `cli.ts`, `index.ts` e i commenti di
+  `types.ts` (non le parti vediche). Corretti nella 0.36.0, riprodotti prima:
+  (1) le opzioni che un comando non legge si ignoravano: `--sky` e `--oraria`
+  con `--date` e `--time` davano l'adesso, l'oraria taceva `--houses` e
+  `--zodiaco`, `--passages --svg` finiva bene senza il file. Ora una tavola
+  (`cli-opzioni.ts`) dice che cosa legge ciascuno, e il resto si rifiuta; le
+  opzioni vediche hanno i controlli di prima. (2) `--lon -74` era un errore:
+  nessun luogo a Ovest o a Sud senza `=`. (3) `--time ""` dava un tema senza
+  ora, `--lat " "` l'equatore. (4) Una traccia invece di un messaggio per
+  l'opzione sconosciuta, la data storta di `--from`, il file che non si scrive e
+  `| head`. La CLI non aveva prove sue: `cli.test.ts`. In `types.ts` tre commenti
+  falsi (l'altitudine, l'orbita dei transiti attivi, la durata della Luna vuota)
+  e uno incompleto (`LillyScoreRow`). La durata era falsa anche su `/metodo`: su
+  1497 vuoti dei giorni 1-28 di ogni mese, 2020-2029, 49 passano il giorno e
+  mezzo, il più lungo 3606 minuti. In `index.ts` mancava `LillyFortuneConditions`.
+  Molti export non li usa nessun pacchetto: sono la libreria, e restano. Lasciato:
+  un tetto a `--larghezza`, che è la macchina di chi la chiede.

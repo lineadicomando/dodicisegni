@@ -446,7 +446,7 @@
 <p>
   Accanto alle ore compare il <strong>vuoto di corso</strong> della Luna: il
   tratto in cui non perfeziona più alcun aspetto maggiore prima di lasciare il
-  segno, e che dura da pochi minuti a un giorno e mezzo. È il criterio moderno;
+  segno, e che dura da pochi minuti a due giorni e mezzo. È il criterio moderno;
   quello di Lilly, più stretto, è detto <a href="#lilly">qui sotto</a>. Il sito
   dice quando comincia e quando finisce. Che la tradizione sconsigli di
   cominciare qualcosa mentre è in corso è interpretazione, e sta a chi legge.
