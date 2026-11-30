@@ -7,30 +7,27 @@ trovato a posto è in `docs/esaminato.md`, *La revisione del 13 novembre
 2026*, e non si rifà). Il resto l'ha scorso o saltato: questa voce lo
 rilegge, **una riga dell'elenco per sessione**. Un difetto vale quando è
 riprodotto con un input scritto; ciò che si trova si corregge subito o
-diventa una voce sua.
+diventa una voce sua. La vedica è congelata e non si rivede.
 
 **Versione**: niente, finché non trova qualcosa.
 
 **Verifica**: la voce si chiude quando ogni riga ha in `docs/sessioni.md`
 che cosa è stato letto e che cosa ne è uscito, non quando non si trova più
-niente. Chiusa una riga, la si segna qui sotto e la si toglie dall'elenco.
-
-## Stato
-
-| Riga | Stato |
-|---|---|
-| 1. Le tavole e le regole di dottrina | chiusa il 30 novembre 2026. Lilly, Tolomeo, Valente, Bonatti e il filo comune il 14 e 15 novembre (due difetti: 0.27.0 e 0.28.0; il racconto in `docs/archivio/sessioni-voce-49-riga-1.md`), il Jyotisha il 30 (tre difetti: 0.31.0; `docs/sessioni.md`) |
-| 2. Corso, aspetti, orbite, distribuzione | chiusa il 30 novembre 2026 (tre difetti: 0.33.0; `docs/sessioni.md`); la Luna vuota degli esempi era la voce 58, chiusa con la 0.34.0 |
-| 3. `format.ts` | **la prossima** |
-| 4–9 | da fare |
+niente. Chiusa una riga, la si toglie dall'elenco e la si segna qui sotto.
 
 ## Le righe, in ordine di quanto può costare un errore
 
-I file senza cartella stanno in `packages/core/src/`. Le righe 1 e 2 sono
-chiuse, e i numeri restano. Una lettura che il codice segue senza dirlo si dichiara nel
-commento; se il testo non la regge, è un difetto. Conviene leggere anche le
-risposte agli esercizi di una fonte: in Rao smentivano la regola come l'aveva
-presa il motore.
+Chiuse il 30 novembre 2026, e i numeri restano: la **1**, tavole e regole di
+dottrina (0.27.0, 0.28.0, 0.31.0), e la **2**, corso, aspetti, orbite e
+distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0). Il racconto in
+`docs/sessioni.md` e `docs/archivio/`. La prossima è la **3**.
+
+I file senza cartella stanno in `packages/core/src/`. Una lettura che il
+codice segue senza dirlo si dichiara nel commento; se il testo non la regge,
+è un difetto. Di una regola si leggono anche gli esempi svolti, cercando la
+parola in tutto l'`ocr.txt`: in Rao e in Lilly smentivano la regola come
+l'aveva presa il motore. Un sospetto si riproduce con uno script usa e getta
+su `packages/core/dist`, contando i casi, prima di correggere.
 
 3. **`format.ts`**, non letto tranne `assertReadable` e `clockLabel`: è il
    testo che leggono gli agenti e la base di `format=compact`. Un campo del
@@ -67,8 +64,8 @@ presa il motore.
    esista, e casi di bordo che il nome promette e il corpo non tocca.
 9. **La produzione**: i log (la promessa di `/privacy` sulle query string;
    la voce 33, chiusa, l'ha controllata per l'istanza interna) e il
-   comportamento dietro Cloudflare. Le intestazioni sono fatte (`hooks.server.ts`); una Content-Security-Policy
-   non c'è, per scelta. Con questa riga: il controllo dei `.txt` di
+   comportamento dietro Cloudflare. Le intestazioni sono fatte
+   (`hooks.server.ts`); una Content-Security-Policy non c'è, per scelta. Con questa riga: il controllo dei `.txt` di
    GeoNames (`looksLikeTable` in `packages/geo/scripts/import-geonames.mjs`,
    voce 46) non è provato su un'importazione vera né su una risposta HTML.
 

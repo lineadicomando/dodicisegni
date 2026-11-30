@@ -17,8 +17,8 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   come stampati; a pp. 219, 240 e 437 il motore scrive un'applicazione in
   più; a pp. 286 e 399 un «vac» che Lilly non scrive (a p. 399 Lilly ha
   anche una seconda separazione). Le alternative scartate: «vac» solo senza
-  aspetti nel segno, o dal verdetto della Luna vuota, che non riproducono
-  nessuno dei due «vac» stampati. La seconda applicazione Lilly la scrive
+  aspetti nel segno, o dal verdetto della Luna vuota di allora, che non
+  riproducono nessuno dei due «vac» stampati. La seconda applicazione Lilly la scrive
   quando segue la prima di poche ore, ma una soglia non ha un autore.
   Che un aspetto sia in orbita lo dice `chart.aspects`, senza una seconda
   tavola (`cartiglioLuna` in `packages/ruota/src/figura.ts`).
@@ -67,7 +67,8 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   il 30 ottobre 2026, con la voce 17. Ogni incontro del corso porta
   `approaching`: chi si avvicina all'aspetto un quarto d'ora prima
   dell'esatto, il corpo, l'altro o tutti e due. Il corso resta neutro; il
-  classificatore di Lilly continua a usare il peso (p. 108).
+  classificatore di Lilly continua a usare il peso (p. 108), e dalla 0.33.0 lo
+  usa anche la vuota di corso.
 
 - **La Luna cosignificatrice non proibisce.** Scelto dal proprietario il 30
   ottobre 2026, con la voce 17, dopo una misura: su 720 figure di Roma del
@@ -193,121 +194,8 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   `jyotisha.ts`, `dasha.ts`, `nakshatra.ts`, `stati.ts`, `varga.ts`,
   `hora.ts`, `drishti.ts`, `panchanga.ts` e `quadro-svg.ts`; aperto il quarto
   pada di Santhanam, vol. I, p. 295. *Se intralcia* il lavoro su Lilly si
-  toglie, e resta il tag. Le scelte qui sotto valgono per quando si riprende.
-
-- **Il D-2 si fa con più convenzioni nominate, Parashara predefinita.** Hora
-  del Sole e della Luna come nei testi, e Leone-Cancro accanto, dichiarata
-  come lettura corrente senza un classico che la enunci. Scelto dal
-  proprietario il 27 ottobre 2026 fra quattro strade, fatto il 28 in
-  `a828b3f`. Il risultato è un'unione col discriminante `kind`:
-  `SignVargaChart` (`'segni'`) e `HoraVargaChart` (`'signori'`, il solo D-2
-  di Parashara, che il quadro rifiuta con `VARGA_SENZA_SEGNI`).
-
-- **L'avvertenza sull'ora va anche al D-24 e al D-27.** Scelto dal
-  proprietario il 30 ottobre 2026, voce 5. I varga fini sono cinque: i tre
-  con parti sotto il grado e i due con parti di poco più (1°15' e
-  1°6'40"), che l'Ascendente attraversa in cinque o sei minuti, meno del
-  quarto d'ora a cui di solito si dà l'ora. Il D-30 no: tratti da cinque a
-  otto gradi. Restano segnati a mano col campo `fine` di `VARGAS`, senza una
-  soglia calcolata.
-
-- **Le hora moderne entrano con un autore, e non nei conti del BPHS.**
-  Scelto dal proprietario il 30 ottobre 2026, voce 5. Parivritti-dvaya,
-  Kashinatha, Raman Suprajarama e Uma-Shambhu sono convenzioni del D-2 accanto
-  a Parashara e Leone-Cancro. La parivritti-dvaya è nata anonima, ma Rao
-  (2003, tavola 1; 2012, View 4) la descrive e le dà un uso, e si cita lui.
-  Con una delle quattro il D-2 mostrato la segue, mentre i varga buoni di
-  Santhanam e il vimshopaka contano la hora di Parashara e lo dicono
-  (`bphsHoraConvention` in `hora.ts`): un conto del BPHS su una carta di
-  Rath sarebbe un ibrido. Il conto di Rao (§6.6) resta col suo Leone-Cancro.
-
-- **Il D-60 si conta dal segno stesso, con una convenzione sola.** Il verso
-  6.33 dice *tad-rāśeḥ* e l'esempio di Santhanam lo applica, e P.V.R.
-  Narasimha Rao lo legge allo stesso modo (in un'email del 2009 riportata su
-  un forum, copia in `texts/tecnica/d60-letture-in-rete-2026`); la lettura
-  dall'Ariete, cercata il 28 ottobre 2026, non ha trovato un autore.
-  Confermato dal proprietario il 28 ottobre 2026. Le ragioni nella
-  trascrizione di 6.33 (`texts/jyotisha/bphs-santhanam-1992-vol1`) e in
-  `texts/tecnica/d60-letture-in-rete-2026`. Una seconda convenzione entra
-  solo con un autore e un testo.
-
-- **I varga buoni si contano secondo Santhanam, con l'arudha, la hora che
-  segue la convenzione e il 6.53 come nota.** Quattro scelte prese dal
-  proprietario il 28 ottobre 2026, voce 19: in 6.52 i *segni* di uccha,
-  moolatrikona e propri, come traduce Santhanam (l'altra lettura di
-  *adhipateḥ* non ha un autore); l'arudha lagna calcolato secondo 29.1-7, e
-  non un conto senza (quello di Narasimha Rao è entrato accanto il 29
-  ottobre, qui sotto); il 6.53 come giudizio sull'effetto, che non toglie
-  varga dal conto; la hora per segno con `leone-cancro`, con la nota di
-  Santhanam a p. 90 con `parashara`, dichiarata come sua.
-
-- **Lo Scorpione e l'Acquario hanno due signori nel calcolo dell'arudha.**
-  BPHS 29.7 vuole il più forte, 46.157 dà Ketu e Rahu accanto a Marte e
-  Saturno, e il più forte si sceglie con la procedura di 46.158-166, che il
-  testo dà per la chara dasha. Scelto dal proprietario il 28 ottobre 2026
-  contro il signore unico di 4.6-24 e contro il riportare entrambi; vale
-  per gli arudha e quindi per i varga buoni. Fuori dall'arudha (dignità,
-  relazioni, vimshopaka) i signori restano quelli di 4.6-24. Riletto il 30
-  novembre 2026 (voce 49): «chi dà più anni» di 46.163 si conta come vuole
-  46.156, all'indietro dall'Acquario. La carta di Santhanam a vol. I, p.
-  295, non vista quando si è scelto, conta il quarto pada, l'Acquario, dal
-  solo Saturno.
-
-- **Rahu e Ketu hanno le dignità di BPHS 47.35-36, solo nella tabella del
-  tema, per segno e senza neecha.** Scelto dal proprietario il 29 ottobre
-  2026, voce 19. Uccha, moolatrikona e segno proprio come li dà il verso,
-  tutte le corrispondenze (per Ketu lo Scorpione è uccha e segno proprio
-  insieme); la neecha no, perché il verso non dice il segno e la regola del
-  settimo di 3.49 è detta dei sette; Vergine e Pesci, «secondo alcuni»,
-  riferiti nella fonte e non usati. Restano ai sette graha le corrispondenze
-  dei varga, i varga buoni, il vimshopaka, le relazioni e i signori dei
-  segni di 4.6-24.
-
-- **Il 6.53: combustione, guerra e avastha come dati, con letture
-  dichiarate.** Scelto dal proprietario il 29 ottobre 2026, voce 19.
-  Combustione coi limiti del *Surya Siddhanta* IX.6-9 e X.1; la tavola di
-  Santhanam resta fuori. Il 30 ottobre 2026, voce 25, il proprietario ha
-  scelto di giudicarla nella misura del testo, i gradi di tempo di IX.4-5:
-  la differenza di ascensione obliqua (a est, all'alba) o di discensione (a
-  ovest, la sera) fra il Sole e il pianeta, alla latitudine del luogo e col
-  pianeta alla sua latitudine eclittica (`timeDegreesFromSun` in
-  `stati.ts`); calcolata con la geometria esatta e non con le regole
-  approssimate del testo, con la longitudine accanto, che decide solo oltre
-  i circoli polari. Su mille nascite per latitudine il giudizio cambia
-  rispetto alla longitudine in 81 casi su 6000 all'equatore, 458 a Roma, 772
-  a 55° nord, 1404 a 64°. Guerra planetaria fra i
-  cinque *tārāgraha*, in coordinate eclittiche geocentriche, a distanza
-  angolare sotto un grado, che alla congiunzione è la differenza delle
-  latitudini (*Surya Siddhanta* VII.12 e 19), con le sole
-  regole di Venere e del nord (BPHS 79.9, SS VII.21 e 23), dichiarando che
-  le qualità osservative restano fuori. Avastha *śayanādi* di 45.30-37
-  calcolata e mostrata come dato, col navamsa per l'*aṃśa* e la ghati in
-  corso come nell'esempio di Santhanam, senza dire quali avastha annullino i
-  varga buoni. Il conto dei varga buoni non cambia: il 6.53 resta una nota.
-
-- **I varga buoni si contano anche secondo Narasimha Rao, e gli arudha dei
-  graha sono i suoi.** Scelto dal proprietario il 29 ottobre 2026, voce 19.
-  Il conto di Rao (2000, §6.6: uccha, moolatrikona e segno proprio, senza
-  l'arudha) sta accanto a quello di Santhanam, sempre tutti e due e col
-  nome. Gli arudha dei graha entrano secondo Rao per intero (§9.5 e le
-  regole del segno più forte di §15.5.2, con le rasi drishti che
-  richiedono), non col BPHS completato da noi: 29.7 non dice come si sceglie
-  il segno più forte, e 46.158-166 confronta due signori, non due segni. Gli
-  arudha dei bhava restano del BPHS. In 46.164 conta anche l'uccha di Rahu
-  e Ketu di 47.35: è lo stesso libro.
-
-- **Gli arudha dei graha nei varga restano indeterminati dove la catena
-  guarda il grado.** Scelto dal proprietario il 30 ottobre 2026, voce 25.
-  Rao (§9.5, p. 94) li calcola in ogni divisionale, ma due spareggi
-  (§15.5.1, 5b; §15.5.2, 6) guardano quanto un graha è avanzato nel segno,
-  e nel segno di un varga il grado non è definito. Contro il grado «del
-  varga» (gradi × N modulo 30), che è l'uso dei programmi e non di Rao, e
-  che non vale per il D-30: quando la catena arriva lì, segno proprio e
-  arudha mancano e `ownSignRule` dice dove si è fermata. Succede solo a
-  Marte e Saturno, per il co-signore di Scorpione e Acquario: misurato su
-  4200 carte, 26 arudha su 37800 (22 dalla 0.31.0, con lo sguardo dei due
-  co-signori nella regola 2); dove l'arudha c'è, coincide con quello
-  del grado «del varga» (`arudha-graha.test.ts`).
+  toglie, e resta il tag. Le scelte di dottrina fatte prima, le indagini e gli inciampi stanno in
+  `docs/archivio/vedica.md`, e valgono per quando si riprende.
 
 ## Il motore e le risposte
 
@@ -381,11 +269,6 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   aneddoti: la voce è sobria e impersonale («il sito», «il motore»). Fatti,
   fonti, link, ancore, tavole e `<Meta>` non si toccano in una revisione di
   forma. Il lavoro è in `750708f`.
-
-- **Dasha è femminile, con tutti i suoi periodi.** Scelto dal proprietario
-  il 30 ottobre 2026: la dasha, la mahadasha, le antardasha, le
-  pratyantardasha, come il sanscrito *daśā*. Vale per pagine, CLI,
-  documenti, commenti e test; la regola è anche in `CLAUDE.md`, *Stile*.
 
 - **La terza modalità è «mutevole», e «mobile» non nomina nessuna
   modalità.** Scelto dal proprietario il 30 ottobre 2026, voce 30. Per il

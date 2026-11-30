@@ -28,7 +28,7 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - per spegnere il server di sviluppo lanciato in sottofondo si usa la porta
   (`fuser -k 5173/tcp`, o `kill $(lsof -ti tcp:5173)`), **mai** `pkill -f`
   con qualcosa del comando: il comando che lo lancia contiene la stessa
-  stringa e chiude anche la shell (è successo ancora il 27 novembre). E prima di
+  stringa e chiude anche la shell (è successo ancora il 30 novembre). E prima di
   provare il server compilato (`npm start -w @dodicisegni/web`) va rifatto
   `npm run build`: `apps/web/build` non è nel repo e resta com'era all'ultima
   build, che può essere di settimane prima.
@@ -75,29 +75,19 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 - la vedica è spenta: CLI, server MCP e sito la mostrano solo con
   `DODICISEGNI_VEDICA=1` (il sito alla build, `npm run dev` compreso);
-- `computeJyotisha` non è una funzione della sola carta: per l'alba delle
-  avastha (`stati.ts`) chiama `initEphemeris` e `lastSunrise` di
-  `panchanga.ts`, con `JyotishaOptions.ephemerisPath` se c'è. Resta
-  sincrona, e l'alba non usa i flag siderali.
 - la CLI vuole le opzioni lunghe per tutto: `--date`, `--time`, `--lat`,
-  `--lon`, `--tz`. La tabella compatta del Jyotisha si vede con `--zodiaco
-  siderale --lettura --sistema jyotisha` (i varga, con `--varga`, si
-  stampano senza `--lettura`), le dignità di una scuola con `--dignita
+  `--lon`, `--tz`. Le dignità di una scuola si vedono con `--dignita
   <scuola>` e una nascita con l'ora, perché ci sia la setta.
+- gli istanti che le ricerche danno (`exact`) sono al minuto: un confronto con
+  un istante chiesto non sa rispondere dentro quel minuto, e va deciso con la
+  posizione del corpo (`INCERTEZZA` in `corso.ts`).
+- il verso di un aspetto si prende dalla derivata e non da un passo avanti nel
+  tempo, che vicino all'esatto lo scavalca (`isApplying`).
 
 ## La pagina nel browser
 
-- `/api/jyotish` si fa memorizzare dal browser per un giorno
-  (`private, max-age=86400`): provando la pagina `/vedica` dopo aver
-  cambiato il motore, il browser può mostrare la risposta vecchia, e il
-  browser di prova di Chrome DevTools la conserva fra una sessione e
-  l'altra. Basta cambiare di un minuto l'ora nell'indirizzo. Per la stessa
-  ragione i componenti di `/vedica` mettono una guardia sui campi nuovi
-  (`{#if jyotisha.arudhas}`) anche dove il tipo li dà per presenti.
-- la pagina `/vedica` legge il luogo solo da `locationId`
-  (`/vedica?date=1968-03-12&time=14:30&locationId=3172394` è Napoli): con
-  `latitude` e `longitude` mostra il modulo vuoto, mentre `/api/jyotish` li
-  accetta tutti e due.
+- la pagina Oraria (`/`) legge il luogo solo da `locationId`: con `latitude` e
+  `longitude` mostra il modulo vuoto, mentre la rotta li accetta tutti e due.
 - per provare una corsa fra due richieste in un browser si sostituisce
   `window.fetch` dalla console con una versione che ritarda la prima
   chiamata e registra se il suo `signal` risulta annullato: è come sono
@@ -120,16 +110,6 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   a 360, 560 e 610 punti, con la voce attiva nella prima riga.
 
 ## Le superfici di una dottrina
-
-Il Jyotisha è congelato (`docs/decisioni.md`). Se si riprende, le superfici sono cinque: la tabella compatta (`format.ts`), la
-pagina `/vedica` (un componente per sezione), la descrizione di
-`compute_jyotisha_chart` (`packages/mcp/src/tools.ts`), il documento di
-lettura (`packages/lettura/src/jyotisha.ts`, con le prove in
-`lettura.test.ts`) e, quando è una convenzione, `/metodo/varga` o un'altra
-sottopagina di `/metodo`. Quest'ultima nessun test la confronta con la prosa,
-ed è quella che si dimentica. Chi aggiunge un varga o una convenzione della
-hora trova l'elenco dei testi da toccare nei commenti sopra `VARGAS`
-(`varga.ts`) e `HORA_CONVENTIONS` (`hora.ts`).
 
 Nelle scuole occidentali le superfici sono quelle del tema tropicale e del
 cielo, che porta la scuola anche senza nascita (`/api/sky`, `compute_sky`,

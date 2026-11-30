@@ -12,21 +12,22 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 ## Dove siamo
 
 Al 30 novembre 2026: versione **0.34.0** (tag `v0.34.0`), pubblicata su
-https://dodicisegni.it.
-`git status -sb` deve dire che `main` è allineato a `origin`, o avanti dei
-soli commit della sessione; altro è lavoro lasciato a metà. Push e deploy li
-chiede il proprietario, e si fanno come in `CLAUDE.local.md`.
+https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a
+`origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
+metà. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
 
-L'ultima sessione (`docs/sessioni.md`) ha chiuso le righe 1 e 2 della voce 49
-(0.31.0 e 0.33.0), la voce 57: l'astrologia vedica è congelata (0.32.0; le
-regole in `CLAUDE.md`), e la 58: la Luna vuota di Lilly (0.34.0). Su dodicicase la pagina dei servizi promette ancora il tema
-Jyotisha: va corretta là. **Da confermare dal proprietario**: che
-la riga sul bordo dei disegni (0.30.3) non si veda più sul suo schermo,
-l'unico dove si vedeva; se c'è ancora, si riparte da `docs/lavorare.md`, *La
-pagina nel browser*.
+L'ultima sessione (`docs/sessioni.md`) ha chiuso le righe 1 e 2 della voce 49,
+la voce 57 (la vedica è congelata) e la 58 (la Luna vuota di Lilly).
 
-**Da dove si riprende**: voce 49, riga 3. In alternativa, le voci piccole 54
+**Da dove si riprende**: voce 49, riga 3. In alternativa le voci piccole 54
 (gli antiscia: prima la scelta su che cosa vuol dire «cade su») e 56.
+
+**In attesa del proprietario**:
+- se la riga sul bordo dei disegni (0.30.3) si veda ancora sul suo schermo,
+  l'unico dove si vedeva; se sì, `docs/lavorare.md`, *La pagina nel browser*;
+- se correggere dodicicase (`~/Progetti/it-dodicicase`), dove
+  `src/routes/(sito)/servizi` promette ancora il tema Jyotisha, e lo nominano
+  `src/routes/(sito)/metodo` e la skill `motore-dodicisegni`.
 
 ## Le voci
 

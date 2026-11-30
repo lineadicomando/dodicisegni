@@ -32,7 +32,7 @@ seconda, se un giorno si volesse, è una lettura da decidere. Per leggerne
 altre: le date di Lilly sono giuliane (+10 giorni nel Seicento); «hora
 meridiana» è il mezzogiorno vero, da convertire in tempo medio con
 l'equazione del tempo (nel novembre 1645, le 11:45); nel PDF locale la
-pagina stampata N è la PDF N + 34 almeno fino a p. 289, salvo la numerazione
+pagina stampata N è la PDF N + 34 (verificato fino a p. 482), salvo la numerazione
 disordinata di pp. 182-185; le figure si trovano
 con miniature delle pagine, perché l'OCR non le legge. Sono state cercate e
 lette tutte le figure fra le pagine PDF 200 e 330 (stampate 166-296); il
@@ -94,44 +94,6 @@ non danno punti, e il solo conto (trattato delle rivoluzioni, PDF p. 484) è
 domicilio 5, esaltazione 4, termine 5, triplicità 3, per scegliere il
 signore dell'anno. Da cercare in al-Qabīṣī o Ibn Ezra, se mai servisse.
 
-## Il Jyotisha
-
-**Due verifiche sulla hora, senza esito.** Dalla voce 5, chiusa il 30
-ottobre 2026. *La Kashinatha su Leone e Cancro*: il motore segue Rao
-(2003), «Leo and Cancer form a pair», e manda la hora del Sole al Leone e
-quella della Luna al Cancro anche lì; PyJHora manda tutto il Leone al Leone
-e tutto il Cancro al Cancro (`planet_hora_dict_for_odd_even_signs`). La
-carta 1 di Rao (p. 4 del PDF, trascritta) non distingue le due letture, e
-che cosa faccia Jagannatha Hora non si trova in rete (cercato il 30 ottobre
-2026); servirebbe il programma, che gira su Windows. Se Rao stesso, in un
-testo successivo, la desse come PyJHora, cambiano la riga `source` della
-Kashinatha in `hora.ts` e il test della coppia in `varga.test.ts`. *La
-parivritti alternata*, che PyJHora chiama «Somanatha» (dispari dall'Ariete in
-avanti, pari dai Pesci all'indietro): cercata lo stesso giorno, compare come
-voce di menù anche in Deva Guru («D2 Somanath», accanto a un «D2
-Samasaptaka»; `texts/tecnica/deva-guru-varga-2026`), dove «Somanath» è il
-nome di una famiglia di varga (D-2, D-3, D-9), ma nessuno ne scrive la regola
-con un nome. Entra solo con un autore.
-
-**Le relazioni dei nodi e la debolezza del 6.53, nel Jyotisha.** Ferme
-senza fonte (voce 19). Santhanam (vol. I, p. 41) dà le relazioni di Rahu e
-Ketu secondo altri testi, non secondo 3.55; *durbalāḥ* di 6.53 non ha una
-soglia nel verso. Entrano se una fonte con un nome le dà.
-
-**Una seconda fonte per l'esaltazione dei nodi nel Jyotisha.** Chiusa col
-BPHS stesso, 47.34-36. Santhanam in nota a 3.50 rimanda alla sua traduzione
-dello *Horasara*, p. 20, non trovata su archive.org; l'altra, Subrahmanya
-Sastri (1949), è in `texts/jyotisha/horasara-subrahmanya-sastri-1949`,
-protetta, e per i nodi non è stata letta.
-
-**Gli esempi di Santhanam che non seguono i versi.** Letti il 30 novembre
-2026 (voce 49), e lasciati stare: nella carta dei pada (vol. I, p. 295) il
-nono e il decimo restano nel settimo dal bhava, contro 29.4; nella tavola
-della chara dasha (vol. II, p. 556) il Capricorno ha 5 anni dove il conto ne
-dà 2, e lo Scorpione 6, cioè Marte, mentre Ketu, che la carta stampa nel
-Leone e non opposto a Rahu, ne darebbe 9. Gli altri nove segni della tavola
-tornano, e l'Acquario pure.
-
 ## Il motore e le case
 
 **Le fonti per le cuspidi che sembrano indipendenti e non lo sono.** Da non
@@ -177,7 +139,7 @@ attribute». Contati il 30 ottobre 2026: le due caselle di
 `BirthForm.svelte`, una di `ChartSettings.svelte`, le caselle dei varga in
 `JyotishaSettings.svelte` (una per varga), l'area di testo di
 `StrumentiLettura.svelte`, una casella in `elezione`, due pulsanti di scelta
-in `vedica` e la casella della casa derivata in `oraria`. `MomentFields` e
+in `vedica` e la casella della casa derivata dell'oraria. `MomentFields` e
 `LocationSearch` un `id` ce l'hanno.
 Non è accessibilità: stanno dentro un `<label>`, o hanno un `aria-label`
 (l'area di testo di `StrumentiLettura.svelte`), che è ciò che li nomina.

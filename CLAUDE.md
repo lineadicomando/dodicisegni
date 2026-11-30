@@ -18,7 +18,8 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `docs/lavorare.md` | gli inciampi noti (una sezione per attività), le superfici da attraversare, come si chiude e si apre una voce |
 | `docs/fonti.md` | come si salvano e si leggono le fonti testuali |
 | `docs/storia.md` | in quale commit si rilegge una voce chiusa; che cosa ha portato ogni versione |
-| `docs/sessioni.md` | il racconto delle ultime sessioni; le più vecchie, e le versioni più vecchie, in `docs/archivio/` |
+| `docs/sessioni.md` | il racconto delle ultime sessioni |
+| `docs/archivio/` | sessioni e versioni più vecchie; `vedica.md`, le scelte e gli inciampi del Jyotisha |
 
 ## Mappa
 
@@ -44,7 +45,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 Dalla 0.32.0: il progetto è occidentale, e prima di tutto Lilly. Il codice
 Jyotisha resta, compilato e provato, dietro `DODICISEGNI_VEDICA=1`, spento di
 fabbrica (`packages/core/src/congelata.ts`, `apps/web/src/lib/congelata.ts`).
-Le regole, per intero in `docs/decisioni.md`, *Il Jyotisha*:
+Le regole (per intero in `docs/decisioni.md`, *Il Jyotisha*):
 
 - niente funzioni nuove, niente revisioni, niente scelte di dottrina da
   chiedere al proprietario; si tocca solo se non compila o non passa le prove;
@@ -136,10 +137,8 @@ segni e le stazioni», «Espone i transiti su /api/transits».
 Commenti e identificatori di dominio in italiano dove il dominio è italiano
 (`incontri`, `ingressi`, i `code` degli errori); il resto in inglese.
 
-I termini dell'astrologia indiana **restano in sanscrito**: `nakshatra`,
-`tithi`, `karana`, `yoga`, `dasha`, `varga`, `drishti`, `pada`; la prima
-volta che compaiono in un commento si spiegano in mezza riga. Il genere segue
-il sanscrito: la dasha, la mahadasha, le antardasha.
+I termini dell'astrologia indiana restano in sanscrito, col genere del
+sanscrito (la dasha); la prima volta si spiegano in mezza riga.
 
 La terza modalità è **mutevole** in ogni sistema: «mobile» nei testi
 tradizionali vuol dire cardinale, e nel repo non nomina nessuna modalità.

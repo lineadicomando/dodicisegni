@@ -1,4 +1,4 @@
-# Le versioni, dalla 0.1.0 alla 0.28.0
+# Le versioni, dalla 0.1.0 alla 0.32.0
 
 Archivio di `docs/storia.md`, *Le versioni*, dove continua. Si cerca per
 numero o per parola.
@@ -39,3 +39,13 @@ numero o per parola.
 | 0.26.1 | l'ora di nascita si può leggere sul tempo medio o sul tempo vero del luogo: `clock` su rotte e MCP, `--orologio` sulla riga di comando, un interruttore nel modulo | 50 |
 | 0.27.0 | l'oraria di Lilly riporta per sestile e trigono la terza condizione di p. 125: nessun quadrato o opposizione di un altro pianeta a un significatore prima della perfezione, la Luna cosignificatrice esclusa (una lettura in più in `oraria.json`) | 51 |
 | 0.28.0 | la riga dei termini di Bonatti (`termsSource`) cita per il Leone la fine del cap. XIV, dove il passo sta, e non il cap. XV | 49 |
+| 0.29.0 | l'oraria è la pagina d'ingresso e il tema natale passa su `/natale`; `/?date=…` senza `house` e `/oraria` rinviano (301) agli indirizzi nuovi. Slogan e descrizione del sito aprono con l'oraria | — |
+| 0.29.1 | la pagina d'ingresso e la sua voce nel menù si chiamano «Astrologia oraria»; `twitter:image` e `og:image:type` su ogni pagina, e l'anteprima sociale anche sulla pagina d'errore; il menù va su due righe sotto i 38rem invece dei 34 | — |
+| 0.29.2 | l'informativa (`/privacy`) dichiara l'IP abbreviato, il solo user agent fra le intestazioni, il log degli errori, il conteggio delle richieste per percorso e per giorno e quattordici giorni di conservazione invece di sette; l'oraria e la vedica fra le pagine che scrivono o no i dati nell'indirizzo | — |
+| 0.29.3 | il menù mette Elezione dopo Transiti, poi Cielo e Vedica; lo stesso ordine nella pagina d'errore, nelle scorciatoie del manifesto e nella sitemap | — |
+| 0.30.0 | il documento dell'oraria (prompt `lettura_oraria`, prompt da copiare della pagina) non rifiuta più le domande su salute, morte, cause e denaro: le giudica con l'avviso del footer, che la lettura non sostituisce il parere di professionisti; lo stesso nelle descrizioni di `compute_horary` e `lettura_oraria`. I documenti del tema natale e vedico portano lo stesso avviso al posto del divieto di consulenze mediche, psichiatriche, legali o finanziarie | — |
+| 0.30.1 | la figura quadrata di Lilly: accanto alla ruota nell'oraria e, con la scuola di Lilly, nel tema natale; rotte `/api/horary/figura` e `/api/chart/figura`, tool `draw_horary_figure`, `form=figura` in `draw_chart_wheel`, `--figura` e `--oraria` con `--svg`/`--png` nella CLI. La Parte di Fortuna di Lilly sulla ruota dell'oraria. Nessuna risposta cambia. Su una colonna il disegno non esce più dallo schermo con le tabelle larghe | 52 |
+| 0.30.2 | la linea del corso di una domanda oraria: nella pagina, in `/api/horary/corso`, col tool `draw_horary_course` e con `--oraria --linea` nella CLI. Nessuna risposta cambia | 53 |
+| 0.30.3 | la figura di Lilly, il quadro vedico e la linea del corso dentro la pagina non dipingono il fondo: a larghezze dispari lasciavano una riga verticale sul bordo destro. I file scaricati e le rotte lo tengono | — |
+| 0.31.0 | tre correzioni nel Jyotisha: il pada dell'Acquario quando decide «chi dà più anni» (46.163, all'indietro); i nomi di Narasimha Rao nel suo conto dei varga buoni (Airavata, Nagapurusha, Indrasana); gli arudha dei graha contano lo sguardo di tutti e due i co-signori nella regola 2 | 49 |
+| 0.32.0 | l'astrologia vedica è congelata: senza `DODICISEGNI_VEDICA=1` spariscono `/vedica`, le pagine indiane di metodo e glossario, `/api/jyotish`, due tool MCP, la lettura vedica e le opzioni della CLI. Il codice resta; nessun calcolo cambia | 57 |
