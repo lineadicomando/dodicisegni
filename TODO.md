@@ -2,7 +2,7 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in
 `docs/voci/`, e **si legge solo quella su cui si lavora**. I numeri sono
-stabili e non si riusano: il prossimo è il **57**. Come si chiude e si apre
+stabili e non si riusano: il prossimo è il **58**. Come si chiude e si apre
 una voce: `docs/lavorare.md`.
 
 Prima di cominciare: `npm test`, `npm run typecheck` e `npm run lint` verdi
@@ -37,3 +37,4 @@ versione*).
 | 54. Gli antiscia sulla ruota | `54-antiscia-ruota.md` | bassa | piccola | terza | da cominciare |
 | 55. Lo speculum | `55-speculum.md` | bassa | media | terza | da confermare |
 | 56. Le tabelle larghe sul telefono | `56-tabelle-strette.md` | bassa | piccola | — | da cominciare |
+| 57. L'astrologia vedica si congela | `57-vedica-congelata.md` | alta | media | seconda | in corso |
