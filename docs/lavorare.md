@@ -112,7 +112,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   era una riga. Che c'entri lo strato a sé di `.ruota` (appesa) è dedotto.
   Le schermate DevTools la nascondono (RGB): si vede nel canale alfa di una
   schermata vera, o come un livello di scarto in quelle della VM
-  (`cmdln-vm-test`, non `omitBackground`) a 1227 o 1229 punti.
+  (`cmdln-vm-test`, non `omitBackground`) a 1227 o 1229 punti. Il proprietario non
+  la vede più (30 novembre 2026).
 - il menù dell'interfaccia va su due righe da tre sotto i 38rem
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
