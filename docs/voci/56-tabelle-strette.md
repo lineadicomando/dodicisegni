@@ -31,7 +31,7 @@ tutte le pagine, anche senza una scuola.
   colonna è una regola della scuola, e nasconderne una su un telefono mostrerebbe una
   dottrina a metà a chi non sa che manca. B in generale fa proprio questo.
 - **C** rompe il confronto fra righe, che è ciò per cui una tabella di signori si
-  guarda, e va riscritta per ciascuna delle tredici.
+  guarda, e va riscritta per ciascuna delle sette.
 - **La distribuzione** invece ha sette numeri di una cifra: è larga per le parole in
   testa («cardinale», «mutevole»). Sotto i 38rem, la soglia del menù, le intestazioni si
   abbreviano alla vista (`fuo`, `ter`, `car`, `mut`…) e restano intere per chi ascolta;
