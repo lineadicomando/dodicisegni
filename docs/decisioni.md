@@ -293,7 +293,8 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 - **Le tabelle larghe scorrono da sole, e nessuna colonna si nasconde.** Scelto dal
   proprietario il 30 novembre 2026 (voce 56): in una tabella di dignità ogni colonna è una
-  regola della scuola. Solo la distribuzione abbrevia le intestazioni, alla vista.
+  regola della scuola. Solo la distribuzione abbrevia le intestazioni, alla vista. Sopra
+  gli 80rem la tabella si mostra intera, anche oltre la colonna: il margine le basta.
 
 - **La prosa del sito si rivede con la skill di scrittura italiana anti
   pattern AI, senza «anima» decorativa.** Chiesto dal proprietario il 30

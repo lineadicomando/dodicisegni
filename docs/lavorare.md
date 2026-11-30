@@ -128,6 +128,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
   a 360, 560 e 610 punti, con la voce attiva nella prima riga.
 
+- una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`;
+  la griglia che la contiene vuole `minmax(0, 1fr)`, perché `1fr` si allarga con lei, e un
+  testo `.nascosto` in una cella vuole un antenato `position: relative`, o allarga la pagina.
+
 ## Il desktop e il server
 
 - il pacchetto **non** si lancia con `--version`: apre l'applicazione, sul profilo vero.

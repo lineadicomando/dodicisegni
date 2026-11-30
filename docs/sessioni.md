@@ -27,3 +27,8 @@ vecchie, in `docs/archivio/`:
   «moyity» e «degree ascending» con le varianti dell'OCR: p. 208. Scelta la (a). Una cuspide
   si misura sul grado stampato: col motore slitta di gradi (p. 162, da 11°33' a 9°21' ♋). A 360
   punti la tabella dei raggi sta nei 320.
+- **30 novembre 2026, voce 56 (nessuna versione).** `TabellaLarga.svelte` attorno a dignità,
+  condizioni, distribuzione, aspetti, elezione e calendari. A 360 punti tutte le pagine stanno
+  nei 360. La voce non aveva misurato i calendari: passaggi 541, incontri del cielo 524,
+  e lì allargava anche un `1fr` della griglia. A 1280 Bonatti (561 in una colonna di 510) è
+  intera come prima. Lighthouse a 100, tastiera e stampa provate.
