@@ -153,3 +153,23 @@ alla 0.32.0).
   dal server, SVG e PNG esportati validi, ricerca del luogo e ruota da tastiera.
   Lasciati: gli aspetti minori non entrano nel calendario del cielo; nel testo
   compatto dell'oraria l'avvertenza della figura si legge due volte.
+- **30 novembre 2026, voce 49, riga 7.** Il desktop eseguito: il pacchetto
+  costruito in una cartella a parte (`electron-builder --linux dir
+  -c.directories.output=…`), l'`app.asar` sostituito dalla stessa app con davanti
+  un modulo che risponde ai dialoghi e ne registra i testi, su uno schermo
+  virtuale (`weston --backend=headless`, `--ozone-platform=wayland
+  --no-sandbox`), con `XDG_CONFIG_HOME` suo e GeoNames da un server locale lento,
+  rotto o buono. Regge: la correzione del 14 novembre (chiusa la finestra durante
+  l'importazione il messaggio è quello giusto, il processo muore e non resta un
+  database a metà), l'importazione intera e il secondo avvio, «Continua senza»,
+  «Esci», il server che cade, la seconda istanza, i collegamenti esterni
+  (`window.open`, navigazione, `file:`), niente service worker né Node nella
+  pagina, effemeridi e PNG nel pacchetto. Corretti nella 0.37.1: il dialogo
+  prometteva le località «per coordinate», che i moduli non accettano senza una
+  località (resta solo il Cielo); l'errore non diceva perché (`HTTP 500…`);
+  restavano per sempre i 205 MB della cache; la finestra chiusa prima di comparire
+  dava `Object has been destroyed` (non raggiungibile da chi usa l'app). `/privacy`
+  dentro il desktop parlava di Cloudflare. Non provati: gli appunti (senza fuoco
+  il browser li nega), il dialogo di salvataggio di un disegno, l'AppImage montata,
+  Windows. Inciampo: `dodicisegni --version` sul pacchetto apre l'applicazione, sul
+  profilo vero.

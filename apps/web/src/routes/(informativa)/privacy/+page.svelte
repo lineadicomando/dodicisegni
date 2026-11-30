@@ -65,7 +65,7 @@
 </p>
 
 <p>
-  Questa informativa vale per l'istanza che stai usando. Il codice è libero e
+  Questa informativa descrive il sito pubblico del progetto. Il codice è libero e
   chiunque può metterne in rete una propria copia: chi lo fa diventa titolare
   del trattamento per la propria istanza, e le condizioni qui descritte non lo
   vincolano.
@@ -363,6 +363,16 @@
   errori, lo stesso passaggio da Cloudflare; i rapporti d'errore li mandano solo i
   browser. Il server MCP, quando gira sul tuo
   computer, calcola lì: non manda richieste al sito e non passa da Cloudflare.
+</p>
+
+<h2>L'applicazione desktop</h2>
+
+<p>
+  Il pacchetto per il computer contiene lo stesso sito e il suo server, e
+  <strong>calcola sulla tua macchina</strong>: niente di quello che scrivi ne
+  esce, e ciò che qui si dice di Cloudflare, dell'ospitalità e dei log non lo
+  riguarda. L'unica cosa che scarica è il dataset delle località, da GeoNames, al
+  primo avvio e solo se lo accetti: GeoNames vede allora il tuo indirizzo IP.
 </p>
 
 <h2>I tuoi diritti</h2>

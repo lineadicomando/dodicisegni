@@ -14,7 +14,7 @@ import { app, BrowserWindow, dialog, shell, utilityProcess } from 'electron';
 import type { UtilityProcess } from 'electron';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -122,6 +122,9 @@ async function attendiServer(url: string, processo: UtilityProcess): Promise<voi
   throw new Error('Il server interno non ha risposto entro 20 secondi.');
 }
 
+/** Che cosa si dice quando l'importazione non arriva in fondo. */
+const NON_IMPORTATO = "L'importazione non è andata a buon fine; si può riprovare al prossimo avvio";
+
 /** La finestra dell'avanzamento e la promessa che dice quando ha caricato. */
 type Avanzamento = { finestra: BrowserWindow; pronta: Promise<void> };
 
@@ -165,24 +168,30 @@ function preparaAvanzamento(): Avanzamento {
  * carica come prima.
  */
 async function importaDatabase({ finestra: splash, pronta }: Avanzamento): Promise<void> {
-  splash.show();
+  if (!splash.isDestroyed()) splash.show();
   // Le righe si mandano a una pagina che è già in piedi: `webContents.send`
   // prima del caricamento non le mette in coda, le perde.
-  await pronta;
-
+  // Chi la chiude prima la fa rifiutare: vale come chiuderla dopo.
+  await pronta.catch(() => undefined);
   await mkdir(dirname(databasePath), { recursive: true });
+  if (splash.isDestroyed()) throw new Error(`${NON_IMPORTATO}.`);
+
+  const cacheDir = join(app.getPath('userData'), 'geonames-cache');
   const processo = spawn(process.execPath, [importScript], {
     env: {
       ...process.env,
       ELECTRON_RUN_AS_NODE: '1',
       GEONAMES_DB_PATH: databasePath,
-      GEONAMES_CACHE_DIR: join(app.getPath('userData'), 'geonames-cache'),
+      GEONAMES_CACHE_DIR: cacheDir,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   splash.on('closed', () => processo.kill());
 
+  // La ragione la dice lo script, in una riga che sparirebbe con la finestra.
+  let ragione: string | undefined;
   const scrivi = (riga: string) => {
+    if (riga.startsWith('Importazione fallita: ')) ragione = riga.slice('Importazione fallita: '.length);
     if (!splash.isDestroyed()) splash.webContents.send('riga', riga);
   };
   for (const flusso of [processo.stdout, processo.stderr]) {
@@ -202,8 +211,12 @@ async function importaDatabase({ finestra: splash, pronta }: Avanzamento): Promi
   // solleva `Object has been destroyed` al posto del messaggio qui sotto.
   if (!splash.isDestroyed()) splash.destroy();
   if (codice !== 0) {
-    throw new Error("L'importazione non è andata a buon fine; si può riprovare al prossimo avvio.");
+    throw new Error(`${NON_IMPORTATO}${ragione === undefined ? '' : ` (${ragione})`}.`);
   }
+
+  // I file scaricati non servono più: il database c'è, e non si rifà. Se non
+  // si lasciano cancellare resta dello spazio occupato, non un guasto.
+  await rm(cacheDir, { recursive: true, force: true }).catch(() => undefined);
 }
 
 type EsitoDatabase = 'pronto' | 'assente' | 'esci';
@@ -220,9 +233,10 @@ async function preparaDatabase(): Promise<EsitoDatabase> {
     message: 'Database delle località assente',
     detail:
       'La ricerca delle località usa un database locale costruito dai dati ' +
-      'GeoNames: scaricarlo richiede circa 215 MB di traffico e ~90 MB su ' +
-      "disco, una volta sola. Senza, il resto dell'app funziona ma le " +
-      'località vanno inserite per coordinate.',
+      'GeoNames: scaricarlo richiede circa 215 MB di traffico e, alla fine, ' +
+      '~90 MB su disco, una volta sola. Senza non si può scegliere un luogo, ' +
+      "e resta il solo Cielo: l'oraria, il tema, i transiti e l'elezione ne " +
+      'vogliono uno.',
     buttons: ['Scarica ora', 'Continua senza', 'Esci'],
     defaultId: 0,
     cancelId: 2,
