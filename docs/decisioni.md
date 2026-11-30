@@ -28,6 +28,17 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   742). La scelta del disegno non sta nell'indirizzo, come lo stile del
   quadro vedico. Significatori e casa del quesito evidenziati sono nostri.
 
+- **La linea del corso.** Scelto dal proprietario il 30 novembre 2026, con
+  la voce 53 (0.30.2). Scala per eventi, comune a tutte le linee, perché i
+  modi dipendono dall'ordine fra corpi diversi: un tempo proporzionale
+  schiaccia la Luna (1-2 giorni) contro Saturno (fino a 530), e una scala
+  per riga non lascia confrontare le righe. In verticale, per stare a 360
+  punti con le date. Per corpo tre separazioni, otto eventi futuri e il
+  cambio di segno, senza gli incontri con la Luna sulle linee degli altri;
+  gli eventi dei modi sempre, e il disegno dice quanti ne restano fuori. In
+  `packages/ruota`, con rotta, tool e CLI. È nostra e non di Lilly: perfezioni
+  e impedimenti hanno lo stesso colore.
+
 - **L'oraria: scuole a pacchetti, e Lilly per prima.** Deciso il 18 e il
   27 ottobre 2026 con la voce 17, chiusa il 30. Un substrato neutro, il
   corso di `corso.ts`, con sopra le scuole, ciascuna intera e nominata; una

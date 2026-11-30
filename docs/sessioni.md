@@ -78,3 +78,12 @@ delle versioni in `docs/storia.md`. In `docs/archivio/` le più vecchie:
   pagina traboccava già prima, con la ruota: corretta la colonna
   (`minmax(0, 1fr)`), le tabelle larghe sono la voce 56. A 360 punti le
   voci della figura sono piccole, circa 7 punti.
+- **30 novembre 2026, voce 53.** La linea del corso (0.30.2), chiusa. Le
+  scelte proposte con una misura su 120 figure di Roma 2026 (Saturno: in
+  mediana 89 separazioni, 19 senza la Luna; ogni modo cita uno o due eventi)
+  e prese dal proprietario (`docs/decisioni.md`, *L'oraria*). Su 300 figure e
+  252 eventi, ogni evento di un modo tocca almeno una linea disegnata.
+  `packages/ruota/src/corso.ts` e `corso-svg.ts`; le prove hanno una figura
+  per ciascuno dei sette modi, e sono state guardate cadere. Nella pagina le
+  stesse righe a parole per chi non vede il disegno. Corretti i conteggi
+  scritti a mano che la 52 aveva lasciato indietro (README, `seo.ts`, la skill).

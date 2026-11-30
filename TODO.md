@@ -11,18 +11,18 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 
 ## Dove siamo
 
-Al 30 novembre 2026: versione **0.30.1** (tag `v0.30.1`), **in locale, né
+Al 30 novembre 2026: versione **0.30.2** (tag `v0.30.2`), **in locale, né
 pushata né pubblicata**: su `origin` e su https://dodicisegni.it c'è la
-0.30.0. `git status -sb` deve dire che `main` è avanti dei soli commit della
-voce 52; altro è lavoro lasciato a metà. Push e deploy li chiede il
+0.30.0. `git status -sb` deve dire che `main` è avanti dei soli commit delle
+voci 52 e 53; altro è lavoro lasciato a metà. Push e deploy li chiede il
 proprietario, e si fanno come in `CLAUDE.local.md`.
 
-L'ultima sessione (`docs/sessioni.md`, in fondo) ha chiuso la voce 52, la
-figura di Lilly, e aperto la 56.
+L'ultima sessione (`docs/sessioni.md`, in fondo) ha chiuso le voci 52 (la
+figura di Lilly) e 53 (la linea del corso), e aperto la 56.
 
-**Da dove si riprende**: voce 53, la linea del corso: prima le scelte da
-proporre al proprietario. In alternativa, voce 49, riga 1f (il Jyotisha,
-ultima scuola della prima riga).
+**Da dove si riprende**: voce 49, riga 1f (il Jyotisha, ultima scuola della
+prima riga). In alternativa, le voci piccole 54 (gli antiscia: prima la
+scelta su che cosa vuol dire «cade su») e 56.
 
 ## Le voci
 
@@ -32,7 +32,6 @@ versione*).
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
 | 49. La revisione di ciò che il 13 novembre non è stato guardato | `49-revisione-resto.md` | media | grande | — | in corso: della riga 1 resta il Jyotisha, poi le righe 2-9 |
-| 53. La linea del corso nell'oraria | `53-linea-del-corso.md` | media | media | terza | da cominciare |
 | 54. Gli antiscia sulla ruota | `54-antiscia-ruota.md` | bassa | piccola | terza | da cominciare |
 | 55. Lo speculum | `55-speculum.md` | bassa | media | terza | da confermare |
 | 56. Le tabelle larghe sul telefono | `56-tabelle-strette.md` | bassa | piccola | — | da cominciare |
