@@ -71,7 +71,13 @@ antiscia che il tema ha già, e una tabella composta nella pagina metterebbe i r
 dal motore e dalle prove. I fatti letti sull'immagine: i Nodi e la Fortuna non gettano raggi
 (p. 511), i termini cominciano al grado intero (p. 510), gli aspetti sinistri si aggiungono
 e i destri si tolgono. Lo riaprirebbe una voce sulle direzioni primarie, di cui sarebbe il
-primo passo. I raggi alle cuspidi, che Lilly usa nell'oraria, sono la voce 60.
+primo passo. I raggi alle cuspidi, che Lilly usa nell'oraria,
+sono entrati con la voce 60 (`docs/decisioni.md`).
+
+**I raggi alle cuspidi: che cosa resta da guardare.** Voce 60, 30 novembre 2026. Letti
+sull'OCR e non sull'immagine: le regole di pp. 168, 193, 224, 259, 368 e 394, e i giudizi di pp.
+154, 156-157 e 394. Non misurati: «vitiate the cusp» (p. 200), «□ in signes of long ascensions»
+che vale un △ (p. 181), le figure non cercate oltre p. 296.
 
 ## Le scuole occidentali
 

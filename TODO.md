@@ -11,16 +11,16 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 
 ## Dove siamo
 
-Al 30 novembre 2026: versione **0.37.1** (tag `v0.37.1`), pubblicata su
-https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a
+Al 30 novembre 2026: versione **0.38.0** (tag `v0.38.0`), non ancora pubblicata:
+su https://dodicisegni.it c'è la 0.37.1. `git status -sb` deve dire che `main` è allineato a
 `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
 metà. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
 
-L'ultima sessione ha chiuso la revisione del codice (voce 49) con le voci 55, 57, 58 e
+L'ultima sessione ha chiuso la voce 60, i raggi alle cuspidi; quella prima la revisione
+del codice (voce 49) con le voci 55, 57, 58 e
 59: ciò che è stato lasciato com'è o mai provato sta in `docs/esaminato.md`, in fondo.
 
-**Da dove si riprende**: voce 56, poi 54: le scelte sono prese, nei loro file. La 60
-è in lavorazione: la regola è a p. 208, la scelta nel suo file.
+**Da dove si riprende**: voce 56, poi 54: le scelte sono prese, nei loro file.
 L'allineamento di dodicicase sta nel suo `TODO.md`, voce 20, e ha una sessione sua.
 
 ## Le voci
@@ -32,4 +32,3 @@ versione*).
 |---|---|---|---|---|---|
 | 54. Gli antiscia sulla ruota | `54-antiscia-ruota.md` | bassa | piccola | terza | da cominciare: solo il disegno |
 | 56. Le tabelle larghe sul telefono | `56-tabelle-strette.md` | bassa | piccola | — | da cominciare: scorre la sola tabella |
-| 60. Gli aspetti alle cuspidi | `60-raggi-alle-cuspidi.md` | bassa | media | — | scelta la (a), in lavorazione |

@@ -22,3 +22,8 @@ vecchie, in `docs/archivio/`:
   revisione del codice: archiviate le sessioni della voce 49 e le versioni fino alla
   0.36.0; ciò che ne resta valido è passato in `esaminato.md`, `decisioni.md`,
   `lavorare.md` e nella skill `nuova-funzione`.
+- **30 novembre 2026, voce 60 (0.38.0).** La prima passata, sulle sole parole «cusp» e
+  «behold», faceva cadere la metà dell'orbita in tre casi; la regola è uscita cercando
+  «moyity» e «degree ascending» con le varianti dell'OCR: p. 208. Scelta la (a). Una cuspide
+  si misura sul grado stampato: col motore slitta di gradi (p. 162, da 11°33' a 9°21' ♋). A 360
+  punti la tabella dei raggi sta nei 320.

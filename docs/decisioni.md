@@ -122,6 +122,17 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   capita in 120 figure, entro 1° in 223. Un predicato sarebbe una voce sua, da pp. 90-92
   intere.
 
+- **I raggi alle cuspidi: entro la metà dell'orbita del pianeta, p. 208.** Scelto dal
+  proprietario il 30 novembre 2026, con la voce 60 (0.38.0). P. 208 ha due gradi, l'aspetto
+  al segno e «more properly to the degree ascending, within the moyity of his owne Orbs»:
+  si espone il secondo, per i sette, alle dodici cuspidi e alla Fortuna (p. 145), senza la
+  congiunzione. Lì Lilly parla del signore dell'Ascendente, di ✶ e △ e del grado che sorge:
+  il resto è una lettura dagli esempi, dichiarata nei `readings`. Dei diciotto raggi
+  nominati in nove figure quattordici sono entro la metà; i quattro fuori (pp. 162, 393, 400,
+  436) cadono nel segno. Contati su otto figure, la metà tiene 13 nominati su 17 e 26 taciuti, il
+  segno 17 e 93: per questo il solo segno resta fuori. Il partile non è richiesto (p. 455;
+  p. 473 lo dice apposta). Le tavole intere: `git show a9df22c:docs/voci/60-raggi-alle-cuspidi.md`.
+
 ## Le scuole occidentali
 
 - **Le dignità occidentali: due colonne di default, le scuole a richiesta,
