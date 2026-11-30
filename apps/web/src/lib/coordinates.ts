@@ -14,7 +14,11 @@ const LIMITE: Record<Axis, number> = { latitudine: 90, longitudine: 180 };
 
 /** Lettere che indicano l'emisfero negativo: Sud, West, Ovest. */
 const NEGATIVE = new Set(['S', 'W', 'O']);
-const POSITIVE = new Set(['N', 'E']);
+/** Le lettere di ciascun asse: un `13°20'E` nella latitudine è la coordinata sbagliata, non un valore. */
+const LETTERE: Record<Axis, ReadonlySet<string>> = {
+  latitudine: new Set(['N', 'S']),
+  longitudine: new Set(['E', 'W', 'O']),
+};
 
 /**
  * Interpreta una coordinata scritta a mano.
@@ -37,7 +41,7 @@ export function parseCoordinate(input: string, axis: Axis): number | null {
   if (lettere.length > 1) return null;
 
   const emisfero = lettere[0];
-  if (emisfero !== undefined && !NEGATIVE.has(emisfero) && !POSITIVE.has(emisfero)) return null;
+  if (emisfero !== undefined && !LETTERE[axis].has(emisfero)) return null;
 
   const numeri = testo.match(/-?\d+(?:\.\d+)?/g);
   if (!numeri || numeri.length === 0 || numeri.length > 3) return null;
@@ -53,9 +57,11 @@ export function parseCoordinate(input: string, axis: Axis): number | null {
   if (numeri.length > 1 && (m < 0 || m >= 60 || s < 0 || s >= 60)) return null;
 
   const magnitudine = Math.abs(g) + m / 60 + s / 3600;
-  const negativo = (emisfero !== undefined && NEGATIVE.has(emisfero)) || g < 0;
+  // Dal testo e non dal numero: `-0°30'` è mezzo grado a Sud, e `-0 < 0` è falso.
+  const meno = gradi.startsWith('-');
+  const negativo = (emisfero !== undefined && NEGATIVE.has(emisfero)) || meno;
   // Segno meno ed emisfero negativo insieme si annullerebbero: `-38S` è ambiguo.
-  if (g < 0 && emisfero !== undefined && NEGATIVE.has(emisfero)) return null;
+  if (meno && emisfero !== undefined && NEGATIVE.has(emisfero)) return null;
 
   const valore = negativo ? -magnitudine : magnitudine;
   return Math.abs(valore) <= LIMITE[axis] ? valore : null;

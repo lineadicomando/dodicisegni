@@ -32,7 +32,7 @@
   import SkyPassageTable from '#lib/components/SkyPassageTable.svelte';
   import { houseSystemOrDefault } from '#lib/house-systems.js';
   import { orbConventionOrDefault } from '#lib/orbite.js';
-  import { ayanamsaOrDefault, zodiacOrDefault } from '#lib/zodiacs.js';
+  import { ayanamsaOrDefault, siderale, zodiacOrDefault } from '#lib/zodiacs.js';
   import { dignitySchoolOrNone, type DignitySchoolChoice } from '#lib/scuole-dignita.js';
   import DignityTable from '#lib/components/DignityTable.svelte';
   import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
@@ -130,8 +130,7 @@
    * è la ricarica, il segnalibro e il link da mandare a qualcuno — non il
    * tasto Indietro.
    */
-  function nellIndirizzo(): void {
-    const parametri = skyParameters(moment, opzioniCielo, location);
+  function nellIndirizzo(parametri: URLSearchParams): void {
     void goto(`?${parametri}`, { shallow: true, replace: true });
   }
 
@@ -162,14 +161,17 @@
     errorMessage = null;
 
     try {
-      const body = await fetchSky(skyParameters(moment, opzioniCielo, location));
+      const parametri = skyParameters(moment, opzioniCielo, location);
+      const body = await fetchSky(parametri);
       if (richiesta !== ultima) return false;
       sky = body.sky;
       placeLabel = body.place?.label ?? null;
       // Il calendario partiva dal giorno precedente: si ricomincia da capo.
+      corsaCalendario.ferma();
       calendar = null;
       calendarError = null;
-      nellIndirizzo();
+      loadingCalendar = false;
+      nellIndirizzo(parametri);
       return true;
     } catch (cause) {
       if (richiesta !== ultima) return false;
@@ -196,9 +198,11 @@
     const orizzonte = cielo.sect
       ? ` · Sole ${cielo.sect === 'diurna' ? 'sopra' : 'sotto'} l'orizzonte`
       : '';
+    const zodiaco = cielo.ayanamsa ? ` · ${siderale(cielo.ayanamsa)}` : '';
+    const domificazione = cielo.houseSystem ? ` · case ${cielo.houseSystem}` : '';
     return (
       `${cielo.input.date}${ora} · ${cielo.input.timezone} · UT ${ut}` +
-      `${tsl}${orizzonte} · effemeridi ${cielo.ephemerisMode}`
+      `${tsl}${orizzonte}${domificazione}${zodiaco} · effemeridi ${cielo.ephemerisMode}`
     );
   }
 
@@ -214,12 +218,22 @@
   const corsaCalendario = new Corsa();
 
   async function loadCalendar(): Promise<void> {
+    // Del cielo a schermo e non del modulo, che può essere già cambiato.
+    if (!sky) return;
     const segnale = corsaCalendario.parti();
     loadingCalendar = true;
     calendarError = null;
 
     try {
-      const risposta = await fetchSkyCalendar(skyCalendarParameters(moment, MESI, zodiac), segnale);
+      const risposta = await fetchSkyCalendar(
+        skyCalendarParameters(
+          { date: sky.input.date, time: '', timezone: sky.input.timezone },
+          MESI,
+          sky.zodiac,
+          sky.ayanamsa?.id,
+        ),
+        segnale,
+      );
       if (segnale.aborted) return;
       calendar = risposta;
     } catch (cause) {
@@ -362,9 +376,13 @@
           <SkyPassageTable
             passages={calendar.passages}
             title="Incontri nei prossimi {MESI} mesi"
+            orbite={calendar.orbConvention}
           />
           <SkyMotionTable ingresses={calendar.ingresses} stations={calendar.stations} />
         </div>
+        {#each calendar.warnings.filter((voce) => !sky?.warnings.includes(voce)) as voce, i (i)}
+          <p class="suggerimento">{voce}</p>
+        {/each}
         <p class="suggerimento">
           Il momento in cui due corpi formano un aspetto esatto, e quello in cui un corpo
           cambia segno o inverte il moto. Qui il luogo non conta: un incontro fra due

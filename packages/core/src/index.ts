@@ -308,6 +308,8 @@ export type {
   ChartFormatOptions,
   ChartOptions,
   ChartPoint,
+  FortuneFormula,
+  PartOfFortune,
   DashaPeriod,
   DashaYear,
   DignitySchool,

@@ -12,7 +12,7 @@
 -->
 <script lang="ts">
   import type { Distribution, DistributionGroup } from '@dodicisegni/core';
-  import { ELEMENT_COLOR, ELEMENT_ORDER, MODALITY_ORDER } from '@dodicisegni/ruota';
+  import { ELEMENT_COLOR, ELEMENT_ORDER, MODALITY_ORDER, natalPointLabel } from '@dodicisegni/ruota';
 
   interface Props {
     distribution: Distribution;
@@ -45,7 +45,7 @@
   <table>
     <thead>
       <tr>
-        <th></th>
+        <th><span class="nascosto">Gruppo</span></th>
         {#each ELEMENT_ORDER as elemento (elemento)}
           <!-- Il colore è quello dei settori della ruota: la tabella e il
                disegno parlano dello stesso elemento, e devono dirlo con lo
@@ -64,7 +64,7 @@
           <!-- Il titolo della riga porta nel `title` ciò che ha contato: è la
                risposta alla sola domanda che un conteggio del genere solleva,
                e per tre gruppi non vale una colonna in più. -->
-          <td class="gruppo" title={gruppo.counted.join(', ')}>
+          <td class="gruppo" title={gruppo.counted.map(natalPointLabel).join(', ')}>
             {nome}
             <span class="quanti">{gruppo.counted.length}</span>
           </td>

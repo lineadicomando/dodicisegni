@@ -4,6 +4,7 @@
     AyanamsaId,
     HouseSystem,
     NatalChart,
+    OrbConventionInfo,
     TransitChart,
     TransitPassage,
     Zodiac,
@@ -21,7 +22,7 @@
   } from '#lib/api.js';
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { houseSystemOrDefault } from '#lib/house-systems.js';
-  import { ayanamsaOrDefault, zodiacOrDefault } from '#lib/zodiacs.js';
+  import { ayanamsaOrDefault, siderale, zodiacOrDefault } from '#lib/zodiacs.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { birthStore } from '#lib/birth-store.svelte.js';
   import AngleTable from '#lib/components/AngleTable.svelte';
@@ -40,6 +41,8 @@
   import Risultato from '#lib/components/Risultato.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import TransitAspectTable from '#lib/components/TransitAspectTable.svelte';
+  import { avvertenzeColTema } from '#lib/avvertenze.js';
+  import { orologioLetto } from '#lib/orologi.js';
   import { isCompleteMoment, nowMoment } from '#lib/moment.js';
 
   // La stessa nascita del tema e dell'elezione: si scrive una volta sola.
@@ -90,6 +93,8 @@
   let passages = $state<TransitPassage[] | null>(null);
   let loadingPassages = $state(false);
   let passagesError = $state<string | null>(null);
+  let passagesWarnings = $state<string[]>([]);
+  let passagesOrbite = $state<OrbConventionInfo | undefined>(undefined);
 
   const canSubmit = $derived(isComplete(birth) && isCompleteMoment(transit));
   /* Due moduli in uno: la nascita e l'istante da confrontarle. */
@@ -123,11 +128,15 @@
   function condizioni(natale: NatalChart, quadro: TransitChart): string {
     const ora = quadro.time.timeKnown ? ` alle ${quadro.input.time}` : ' (mezzogiorno)';
     const ut = quadro.time.utc.replace('T', ' ').replace('Z', '');
-    const nascita = natale.time.timeKnown ? ` alle ${natale.input.time}` : ' (ora ignota)';
+    const nascita = natale.time.timeKnown
+      ? ` alle ${natale.input.time} (${orologioLetto(natale.time, natale.input.timezone)})`
+      : ' (ora ignota)';
+    const caseNatali = natale.houses.length > 0 ? ` · case ${natale.houseSystem}` : '';
+    const zodiaco = quadro.ayanamsa ? ` · ${siderale(quadro.ayanamsa)}` : '';
     const da = transitPlaceLabel ? ` · guardato da ${transitPlaceLabel}` : '';
     return (
       `Transiti del ${quadro.input.date}${ora} · ${quadro.input.timezone} · UT ${ut}` +
-      ` · su nascita del ${natale.input.date}${nascita} · case ${natale.houseSystem}` +
+      ` · su nascita del ${natale.input.date}${nascita}${caseNatali}${zodiaco}` +
       ` · effemeridi ${quadro.ephemerisMode}${da}`
     );
   }
@@ -152,18 +161,18 @@
       zodiac = zodiacOrDefault(parametri.get('zodiac'));
       ayanamsa = ayanamsaOrDefault(parametri.get('ayanamsa'));
 
+      const luogoTransito = Number(parametri.get('transitLocationId'));
+      if (Number.isInteger(luogoTransito) && luogoTransito > 0) {
+        transitLocation = await fetchLocation(luogoTransito);
+      }
+
       const transitDate = parametri.get('transitDate');
       if (transitDate) {
         transit = {
           date: transitDate,
           time: parametri.get('transitTime') ?? '',
-          timezone: parametri.get('transitTimezone') || nowMoment().timezone,
+          timezone: parametri.get('transitTimezone') || transitLocation?.timezone || nowMoment().timezone,
         };
-      }
-
-      const luogoTransito = Number(parametri.get('transitLocationId'));
-      if (Number.isInteger(luogoTransito) && luogoTransito > 0) {
-        transitLocation = await fetchLocation(luogoTransito);
       }
 
       if (await calcola()) aperto = false;
@@ -202,8 +211,7 @@
       placeLabel = body.place?.label ?? null;
       transitPlaceLabel = body.transitPlace?.label ?? null;
       // Il calendario riguardava l'istante precedente: si ricomincia da capo.
-      passages = null;
-      passagesError = null;
+      dimenticaPassaggi();
       return true;
     } catch (cause) {
       if (richiesta !== ultima) return false;
@@ -236,18 +244,30 @@
   /** Una ricerca dei passaggi alla volta: vedi `lib/corsa.ts`. */
   const corsaPassaggi = new Corsa();
 
+  /** Via il calendario dell'istante di prima, anche quello ancora in arrivo. */
+  function dimenticaPassaggi(): void {
+    corsaPassaggi.ferma();
+    passages = null;
+    passagesError = null;
+    loadingPassages = false;
+  }
+
   async function loadPassages(): Promise<void> {
+    // Del quadro a schermo e non del modulo, che può essere già cambiato.
+    if (!mostrati) return;
     const segnale = corsaPassaggi.parti();
     loadingPassages = true;
     passagesError = null;
 
     try {
       const body = await fetchPassages(
-        passageParameters(birth, opzioniTema, transit, MESI),
+        passageParameters(mostrati, MESI),
         segnale,
       );
       if (segnale.aborted) return;
       passages = body.passages;
+      passagesWarnings = body.warnings;
+      passagesOrbite = body.orbConvention;
     } catch (cause) {
       if (segnale.aborted) return;
       passagesError =
@@ -355,7 +375,7 @@
   <Risultato
     titolo={placeLabel ?? 'Transiti'}
     meta={condizioni(chart, transits)}
-    avvertenze={transits.warnings}
+    avvertenze={avvertenzeColTema(transits.warnings, chart.warnings)}
   >
     <div class="griglia">
       <div class="ruota">
@@ -411,7 +431,10 @@
 
     <section class="passaggi">
       {#if passages}
-        <PassageTable {passages} title="Passaggi esatti nei dodici mesi" />
+        <PassageTable {passages} title="Passaggi esatti nei dodici mesi" orbite={passagesOrbite} />
+        {#each passagesWarnings.filter((voce) => !transits?.warnings.includes(voce)) as voce, i (i)}
+          <p class="suggerimento">{voce}</p>
+        {/each}
         <p class="suggerimento">
           Il momento in cui ogni aspetto diventa esatto, e la finestra in cui resta
           entro l'orbita. Un pianeta lento che retrograda torna sullo stesso punto

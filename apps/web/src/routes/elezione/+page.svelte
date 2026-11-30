@@ -37,6 +37,7 @@
   import Risultato from '#lib/components/Risultato.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import TransitAspectTable from '#lib/components/TransitAspectTable.svelte';
+  import { avvertenzeColTema } from '#lib/avvertenze.js';
   import { formatDegrees } from '#lib/format.js';
   import { BODY_LABEL, SIGN_LABEL } from '@dodicisegni/ruota';
   import { nowMoment, shiftDate, type MomentInput } from '#lib/moment.js';
@@ -154,11 +155,9 @@
    * La voce della cronologia si sostituisce invece di aggiungersi, perché le
    * frecce dei giorni riempirebbero la cronologia di voci da risalire una a una.
    */
-  function nellIndirizzo(): void {
-    if (!location) return;
-    const parametri = new URLSearchParams({ locationId: String(location.id), from });
-    if (ruler) parametri.set('rulers', ruler);
-    if (skipMoonVoid) parametri.set('skipMoonVoid', 'true');
+  function nellIndirizzo(chiesti: URLSearchParams): void {
+    const parametri = new URLSearchParams(chiesti);
+    parametri.delete('to');
     void goto(`?${parametri}`, { shallow: true, replace: true });
   }
 
@@ -182,16 +181,14 @@
     errorMessage = null;
 
     try {
-      const risposta = await fetchElection(
-        electionParameters(location, from, GIORNI - 1, {
-          ruler: ruler === '' ? null : ruler,
-          skipMoonVoid,
-        }),
-        segnale,
-      );
+      const chiesti = electionParameters(location, from, GIORNI - 1, {
+        ruler: ruler === '' ? null : ruler,
+        skipMoonVoid,
+      });
+      const risposta = await fetchElection(chiesti, segnale);
       if (segnale.aborted) return false;
       election = risposta;
-      nellIndirizzo();
+      nellIndirizzo(chiesti);
       // L'ora scelta apparteneva all'elenco precedente: un giorno diverso, o
       // un filtro diverso, non la contiene più. Tenerne a schermo la ruota
       // significherebbe mostrare un confronto che nessuna riga rivendica.
@@ -288,7 +285,7 @@
       `${ora.local.start.slice(0, 10)} · ${inizio}–${fine} · ${election?.range.timezone}` +
       ` · ${ora.minutes} min · Ascendente ${formatDegrees(ora.ascendant.signDegree)}` +
       ` ${SIGN_LABEL[ora.ascendant.sign]} · sulla nascita del ${natale.input.date}${nascita}` +
-      ` · case ${natale.houseSystem}${vuota}`
+      `${natale.houses.length > 0 ? ` · case ${natale.houseSystem}` : ''}${vuota}`
     );
   }
 
@@ -474,7 +471,7 @@
     titolo="Ora di {BODY_LABEL[scelta.ruler]}, {scelta.diurnal
       ? 'diurna'
       : 'notturna'} {scelta.index}"
-    avvertenze={transits.warnings}
+    avvertenze={avvertenzeColTema(transits.warnings, chart.warnings)}
     meta={condizioni(scelta, chart)}
     bind:elemento={confronto}
   >

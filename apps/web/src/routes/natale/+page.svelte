@@ -16,7 +16,7 @@
   import { houseSystemOrDefault } from '#lib/house-systems.js';
   import { orbConventionOrDefault } from '#lib/orbite.js';
   import { dignitySchoolOrNone, type DignitySchoolChoice } from '#lib/scuole-dignita.js';
-  import { ayanamsaOrDefault, zodiacOrDefault } from '#lib/zodiacs.js';
+  import { ayanamsaOrDefault, siderale, zodiacOrDefault } from '#lib/zodiacs.js';
   import { birthStore } from '#lib/birth-store.svelte.js';
   import AngleTable from '#lib/components/AngleTable.svelte';
   import AspectTable from '#lib/components/AspectTable.svelte';
@@ -152,11 +152,12 @@
     // non di chi la incolla altrove: scrivere «tropicale» su ogni tema
     // sarebbe una parola in più su nove temi su dieci.
     const zodiaco = carta.ayanamsa
-      ? ` · siderale ${carta.ayanamsa.name}`
+      ? ` · ${siderale(carta.ayanamsa)}`
       : '';
+    const domificazione = carta.houses.length > 0 ? ` · case ${carta.houseSystem}` : '';
     return (
       `${carta.input.date}${ora} · ${orologioLetto(carta.time, carta.input.timezone)} · UT ${ut}` +
-      ` · TSL ${carta.siderealTime.formatted}${settore}${zodiaco}` +
+      ` · TSL ${carta.siderealTime.formatted}${settore}${domificazione}${zodiaco}` +
       ` · effemeridi ${carta.ephemerisMode}`
     );
   }
@@ -339,9 +340,19 @@
              aspetti lo troverebbe solo chi ha scorso tutto. Qui e non sotto la
              ruota perché quella è appesa, e un elemento appeso non viene spinto
              da ciò che lo segue — se lo porta sotto, sovrapponendocisi. -->
-        <StrumentiLettura
-          tavola={() => fetchChartCompact(mostrati ?? chartParameters(birth, opzioniTema))}
-        />
+        <!-- Non nel siderale: le istruzioni sono tropicali, e sotto un altro
+             zodiaco darebbero una lettura sbagliata di quasi un segno. La riga
+             di comando rifiuta la stessa coppia. -->
+        {#if chart.zodiac === 'siderale'}
+          <p class="suggerimento">
+            Il prompt per un'AI c'è solo nello zodiaco tropicale, per cui le sue
+            istruzioni sono scritte.
+          </p>
+        {:else}
+          <StrumentiLettura
+            tavola={() => fetchChartCompact(mostrati ?? chartParameters(birth, opzioniTema))}
+          />
+        {/if}
 
         <BodyTable bodies={chart.bodies} partOfFortune={chart.partOfFortune} {evidenza} />
 

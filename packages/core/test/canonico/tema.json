@@ -526,6 +526,7 @@
       "longitude": 281.3436859745165,
       "sign": "capricorno",
       "signDegree": 11.343685974516518,
+      "formula": "settore",
       "house": 6
     },
     "dignities": {
@@ -1294,6 +1295,7 @@
       "longitude": 129.67376073695414,
       "sign": "leone",
       "signDegree": 9.673760736954137,
+      "formula": "settore",
       "house": 7
     },
     "dignities": {

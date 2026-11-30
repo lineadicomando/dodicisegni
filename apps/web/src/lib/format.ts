@@ -54,3 +54,27 @@ export function formatLocalInstant(local: string): string {
   const [, anno, mese, giorno, ore, minuti] = match;
   return `${Number(giorno)} ${MESI[Number(mese) - 1]} ${anno}, ${ore}:${minuti}`;
 }
+
+/** Il solo giorno di un istante locale, `27 ott`, con l'anno se lo si chiede. Vedi `formatLocalInstant`. */
+export function formatLocalDay(local: string, conAnno = true): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(local);
+  if (!match) return local;
+  const [, anno, mese, giorno] = match;
+  return `${Number(giorno)} ${MESI[Number(mese) - 1]}${conAnno ? ` ${anno}` : ''}`;
+}
+
+/**
+ * La finestra in cui un aspetto resta in orbita. L'anno sta in fondo, e anche
+ * all'inizio se è un altro: la finestra di un pianeta lento può durare più di un anno.
+ */
+export function formatWindow(window: { start: string; end: string } | undefined): string {
+  if (!window) return 'oltre i tre anni';
+  const altroAnno = window.start.slice(0, 4) !== window.end.slice(0, 4);
+  return `${formatLocalDay(window.start, altroAnno)} – ${formatLocalDay(window.end)}`;
+}
+
+/** Un arco o uno scarto in minuti, `+2m35s`. */
+export function formatMinutes(minuti: number): string {
+  const secondi = Math.round(Math.abs(minuti) * 60);
+  return `${minuti < 0 ? '-' : '+'}${Math.floor(secondi / 60)}m${String(secondi % 60).padStart(2, '0')}s`;
+}

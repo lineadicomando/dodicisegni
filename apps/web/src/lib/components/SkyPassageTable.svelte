@@ -1,6 +1,7 @@
 <script lang="ts">
-  import type { SkyPassage } from '@dodicisegni/core';
+  import type { OrbConventionInfo, SkyPassage } from '@dodicisegni/core';
   import { ASPECT_MAJOR, BODY_GLYPH, BODY_LABEL } from '@dodicisegni/ruota';
+  import { formatLocalInstant, formatWindow } from '#lib/format.js';
 
   /**
    * Gli istanti in cui due corpi in cielo formano un aspetto esatto.
@@ -12,27 +13,11 @@
   interface Props {
     passages: SkyPassage[];
     title?: string;
+    /** Con quali orbite le finestre: vedi `AspectTable`. */
+    orbite?: OrbConventionInfo | undefined;
   }
 
-  let { passages, title = 'Incontri' }: Props = $props();
-
-  /** `2026-02-20T17:54+01:00` → `20 feb 2026, 17:54`. */
-  function quando(local: string): string {
-    return new Date(local).toLocaleString('it-IT', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  }
-
-  function finestra(passage: SkyPassage): string {
-    if (!passage.window) return 'oltre i tre anni';
-    const giorno = (iso: string): string =>
-      new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
-    return `${giorno(passage.window.start)} – ${giorno(passage.window.end)}`;
-  }
+  let { passages, title = 'Incontri', orbite = undefined }: Props = $props();
 </script>
 
 <section>
@@ -53,7 +38,7 @@
       <tbody>
         {#each passages as passage, index (index)}
           <tr class:minore={!ASPECT_MAJOR[passage.aspect]}>
-            <td class="quando">{quando(passage.local)}</td>
+            <td class="quando">{formatLocalInstant(passage.local)}</td>
             <!-- I due lati portano entrambi il nome: nominarne uno solo
                  lascerebbe credere che l'altro conti meno. -->
             <td>
@@ -65,15 +50,24 @@
               <span class="glifo-piccolo">{BODY_GLYPH[passage.slower]}</span>
               {BODY_LABEL[passage.slower]}{passage.retrograde.slower ? ' ℞' : ''}
             </td>
-            <td class="tenue finestra">{finestra(passage)}</td>
+            <td class="tenue finestra">{formatWindow(passage.window)}</td>
           </tr>
         {/each}
       </tbody>
     </table>
   {/if}
+  {#if orbite}
+    <p class="fonti" title={orbite.rule}>Orbite delle finestre: {orbite.name}. {orbite.source}</p>
+  {/if}
 </section>
 
 <style>
+  .fonti {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: var(--testo-tenue);
+  }
+
   /* Il numero accanto al nome della sezione. Prendeva `--linea-forte`, che è
      il colore di un bordo: 1,89:1 sulla superficie chiara, illeggibile. Sta già
      dentro un titolo tenue, quindi non c'è un colore più debole da dargli — la

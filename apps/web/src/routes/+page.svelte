@@ -130,15 +130,17 @@
   async function load(): Promise<boolean> {
     if (!parametri || mancanti.length > 0) return false;
     const richiesta = ++ultima;
+    // Fermati adesso: durante la richiesta il modulo può cambiare.
+    const chiesti = parametri;
     loading = true;
     errorMessage = null;
     try {
-      const body = await fetchHorary(parametri);
+      const body = await fetchHorary(chiesti);
       if (richiesta !== ultima) return false;
       horary = body.horary;
-      mostrati = parametri;
+      mostrati = chiesti;
       placeLabel = body.place?.label ?? null;
-      void goto(`?${parametri}`, { shallow: true, replace: true });
+      void goto(`?${chiesti}`, { shallow: true, replace: true });
       return true;
     } catch (cause) {
       if (richiesta !== ultima) return false;
@@ -281,7 +283,7 @@
   <Risultato
     titolo={placeLabel ?? 'Tema orario'}
     meta={condizioni(horary)}
-    avvertenze={[...horary.warnings, ...horary.chart.warnings]}
+    avvertenze={horary.warnings}
   >
     <div class="griglia">
       <div class="ruota">

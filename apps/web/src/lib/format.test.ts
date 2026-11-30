@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDegrees, formatLocalInstant, formatSignDegree } from './format';
+import { formatDegrees, formatLocalDay, formatLocalInstant, formatMinutes, formatSignDegree, formatWindow } from './format';
 
 describe('formatDegrees', () => {
   it('scrive gradi e primi con i primi a due cifre', () => {
@@ -54,5 +54,29 @@ describe('formatLocalInstant', () => {
 
   it('lascia com\'è una stringa che non riconosce', () => {
     expect(formatLocalInstant('adesso')).toBe('adesso');
+  });
+});
+
+describe('formatWindow', () => {
+  const finestra = (start: string, end: string) => formatWindow({ start, end });
+
+  it('scrive i giorni del fuso in cui la finestra è stata calcolata', () => {
+    expect(finestra('2026-01-05T00:05+09:00', '2026-01-09T23:50+09:00')).toBe('5 gen – 9 gen 2026');
+  });
+
+  it("dice l'anno da tutte e due le parti quando cambia", () => {
+    expect(finestra('2025-12-20T10:00+01:00', '2027-01-03T10:00+01:00')).toBe('20 dic 2025 – 3 gen 2027');
+  });
+
+  it('senza finestra lo dice', () => {
+    expect(formatWindow(undefined)).toBe('oltre i tre anni');
+    expect(formatLocalDay('2026-10-27T22:15:00+01:00')).toBe('27 ott 2026');
+  });
+});
+
+describe('formatMinutes', () => {
+  it('scrive segno, minuti e secondi', () => {
+    expect(formatMinutes(2.583333)).toBe('+2m35s');
+    expect(formatMinutes(-14.25)).toBe('-14m15s');
   });
 });

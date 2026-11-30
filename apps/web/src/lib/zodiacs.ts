@@ -12,6 +12,7 @@
  */
 
 import type { AyanamsaId, Zodiac } from '@dodicisegni/core';
+import { formatDegrees } from './format';
 
 export const ZODIACS: readonly { value: Zodiac; label: string }[] = [
   { value: 'tropicale', label: 'Tropicale' },
@@ -48,4 +49,9 @@ export function zodiacOrDefault(value: string | null): Zodiac {
 /** L'ayanamsa scritto in un indirizzo, se esiste. Altrimenti Lahiri. */
 export function ayanamsaOrDefault(value: string | null): AyanamsaId {
   return AYANAMSAS.some((ayanamsa) => ayanamsa.value === value) ? (value as AyanamsaId) : 'lahiri';
+}
+
+/** Lo zodiaco siderale in una riga di testa: l'ayanamsa e quanto valeva, non il solo nome. */
+export function siderale(ayanamsa: { name: string; degrees: number }): string {
+  return `siderale ${ayanamsa.name} ${formatDegrees(ayanamsa.degrees)}`;
 }

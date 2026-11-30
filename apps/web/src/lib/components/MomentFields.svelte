@@ -48,7 +48,7 @@
    * di nascita. Senza scriverlo, «ore 9» sarebbe un'ora ambigua fra due
    * orologi.
    */
-  const zona = $derived(value.timezone.replace('_', ' '));
+  const zona = $derived(value.timezone.replaceAll('_', ' '));
 
   /** Le ampiezze del passo, dalla più fine: è anche l'ordine del menù. */
   type Passo = { unit: StepUnit; label: string; uno: string };
@@ -71,7 +71,8 @@
   }
 
   function adesso(): void {
-    value = nowMoment();
+    // Nello stesso fuso: accanto a un luogo scelto il fuso è il suo.
+    value = nowMoment(new Date(), value.timezone);
     // Anche questo è un salto a un altro istante: due controlli accanto di cui
     // uno ricalcola e l'altro no sarebbero due gesti diversi senza dirlo.
     onstep?.();

@@ -21,9 +21,9 @@ Chiuse il 30 novembre 2026, e i numeri restano: la **1**, tavole e regole di
 dottrina (0.27.0, 0.28.0, 0.31.0), la **2**, corso, aspetti, orbite e
 distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0), la **3**,
 `format.ts` (0.35.0), la **4**, `cli.ts`, `types.ts` e `index.ts` (0.36.0), la
-**6**, `packages/ruota`, e la **9**, la produzione (ne
+**5**, l'interfaccia (0.37.0), la **6**, `packages/ruota`, e la **9**, la produzione (ne
 è uscita la voce 59, chiusa). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
-La prossima è la **5**.
+La prossima è la **7**.
 
 I file senza cartella stanno in `packages/core/src/`. Una lettura che il
 codice segue senza dirlo si dichiara nel commento; se il testo non la regge,
@@ -32,25 +32,6 @@ parola in tutto l'`ocr.txt`: in Rao e in Lilly smentivano la regola come
 l'aveva presa il motore. Un sospetto si riproduce con uno script usa e getta
 su `packages/core/dist`, contando i casi, prima di correggere.
 
-5. **L'interfaccia**, in un browser (`docs/lavorare.md` dice come si prova
-   lì una corsa o un campo): le tabelle Svelte una per una, `ChartWheel`,
-   `ChartSettings`, `BirthForm`, `esporta.ts`,
-   `cielo.ts`, `+error.svelte`; le pagine `(informativa)`, cioè che cosa
-   `/metodo` e `/privacy` promettono contro ciò che il codice fa (due
-   correzioni del 13 novembre erano promesse di `/metodo` non mantenute);
-   l'accessibilità oltre ciò che `docs/esaminato.md` registra, con la skill
-   `chrome-devtools-mcp:a11y-debugging`. Con questa riga anche ciò che le
-   voci del 14 novembre non hanno provato a mano:
-   - `/metodo` dice la Luna vuota di Lilly «più stretta» della moderna: da
-     controllare dopo la 0.34.0;
-   - voce 45: link e lettura presi da ciò che è a schermo sul tema natale e
-     sui transiti (provati solo su `/vedica`); le corse sui passaggi dei
-     transiti e sul calendario del cielo (provate solo su elezione e
-     ricerca delle località, stesso codice);
-   - voce 50: l'interruttore «Ora di un orologio locale» cliccato nel
-     modulo (provati l'indirizzo che lo accende e la richiesta);
-   - voce 51: la riga `nessun-aspetto-malevolo` sulla pagina Oraria (vista
-     solo nella tabella compatta).
 7. **`apps/desktop` eseguito davvero**: la revisione non aveva un binario
    di Electron. Compresa la correzione del 14 novembre in `importaDatabase`
    (`main.ts`), scritta sulla sola lettura: chiudere la finestra durante

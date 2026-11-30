@@ -532,6 +532,7 @@
         "longitude": 257.93226917340553,
         "sign": "sagittario",
         "signDegree": 17.93226917340553,
+        "formula": "settore",
         "house": 6
       }
     },
@@ -5489,6 +5490,7 @@
         "longitude": 257.93226917340553,
         "sign": "sagittario",
         "signDegree": 17.93226917340553,
+        "formula": "settore",
         "house": 6
       }
     },
@@ -21186,6 +21188,7 @@
       "longitude": 259.3785705283676,
       "sign": "sagittario",
       "signDegree": 19.378570528367618,
+      "formula": "settore",
       "house": 6
     }
   },

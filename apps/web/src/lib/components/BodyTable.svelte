@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ChartPoint, TransitingBody } from '@dodicisegni/core';
+  import type { PartOfFortune, TransitingBody } from '@dodicisegni/core';
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatSignDegree } from '#lib/format.js';
   import {
@@ -25,7 +25,7 @@
      * posizioni di nascita si passano qui senza adattarle.
      */
     bodies: TransitingBody[];
-    partOfFortune?: ChartPoint | undefined;
+    partOfFortune?: PartOfFortune | undefined;
     /** Il corpo isolato, condiviso con la ruota e con gli aspetti. */
     evidenza: Evidenza;
     title?: string;
@@ -68,7 +68,7 @@
   <table>
     <thead>
       <tr>
-        <th></th>
+        <th><span class="nascosto">Glifo</span></th>
         <th>Corpo</th>
         <th>Posizione</th>
         {#if withHouses}<th class="numerico">{houseTitle}</th>{/if}
@@ -118,7 +118,18 @@
       {#if partOfFortune}
         <tr class="punto">
           <td class="glifo glifo-punto">{POINT_GLYPH.fortuna}</td>
-          <td>Parte di Fortuna</td>
+          <td>
+            Parte di Fortuna
+            <!-- La guardia: una risposta in cache può precedere il campo. -->
+            {#if partOfFortune.formula}
+              <span
+                class="tenue"
+                title={partOfFortune.formula === 'settore'
+                  ? 'La formula si inverte nei temi notturni'
+                  : 'Sempre Ascendente + Luna − Sole'}>formula {partOfFortune.formula === 'settore' ? 'di settore' : 'diurna'}</span
+              >
+            {/if}
+          </td>
           <td>
             {formatSignDegree(partOfFortune.signDegree)}
             <span

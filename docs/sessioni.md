@@ -123,3 +123,33 @@ alla 0.32.0).
   mezzo, il più lungo 3606 minuti. In `index.ts` mancava `LillyFortuneConditions`.
   Molti export non li usa nessun pacchetto: sono la libreria, e restano. Lasciato:
   un tetto a `--larghezza`, che è la macchina di chi la chiede.
+- **30 novembre 2026, voce 49, riga 5.** Le tabelle Svelte non vediche, le cinque
+  pagine, `ChartWheel`, `ChartSettings`, `BirthForm`, `MomentFields`,
+  `LocationSearch`, `esporta.ts`, `cielo.ts`, `+error.svelte`, `/metodo` e
+  `/privacy`, poi in Chrome sul server compilato. Corretti nella 0.37.0:
+  (1) l'oraria restava **vuota** quando un'avvertenza compariva due volte
+  (un'ora ambigua o inesistente, i tempi medi, Moshier: `horary.warnings`
+  contiene già quelle della figura, e la chiave dell'elenco è il testo);
+  (2) le ore di passaggi, incontri, ingressi e Luna vuota passavano dal fuso del
+  browser: la Luna vuota di Tokyo, vista da Roma, usciva otto ore prima accanto
+  a ore planetarie di Tokyo; (3) i transiti e il confronto dell'elezione
+  tacevano le avvertenze del tema, passaggi e calendario le proprie; (4) il
+  calendario siderale ignorava l'ayanamsa scelto; (5) passaggi e calendario si
+  componevano dal modulo e non dal quadro a schermo, e una ricerca in volo
+  finiva sotto il quadro dopo; lo stesso per il prompt dell'oraria e gli
+  indirizzi; (6) «adesso» con un luogo del transito riportava il fuso del
+  browser; (7) `-0°30'` diventava positivo, e una longitudine passava per
+  latitudine; (8) il prompt tropicale si copiava sotto un tema siderale, che la
+  CLI rifiuta; (9) il filtro dell'elezione senza ore dava la colpa ai poli;
+  (10) promesse di `/metodo` non mantenute: la formula della Fortuna accanto al
+  punto (non era nemmeno nel JSON: `PartOfFortune.formula`), l'equazione del
+  tempo accanto all'ora, le orbite sotto ogni elenco, il sistema di case col
+  tema; e due frasi corrette (Lilith e Chirone «su richiesta», la Luna di Lilly
+  «più stretta»). Provati a mano i resti delle voci 45 (link, lettura, corse dei
+  passaggi e del calendario), 50 (l'interruttore dell'orologio) e 51 (la riga
+  `nessun-aspetto-malevolo`). Lighthouse dà 100 di accessibilità su oraria,
+  natale e cielo; le intestazioni vuote delle colonne dei glifi ora hanno un
+  nome. Nessun collegamento interno rotto, nessun `id` doppio nelle pagine rese
+  dal server, SVG e PNG esportati validi, ricerca del luogo e ruota da tastiera.
+  Lasciati: gli aspetti minori non entrano nel calendario del cielo; nel testo
+  compatto dell'oraria l'avvertenza della figura si legge due volte.

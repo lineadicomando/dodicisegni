@@ -17,9 +17,9 @@ import type {
   Angles,
   BirthData,
   ChartOptions,
-  ChartPoint,
   House,
   NatalChart,
+  PartOfFortune,
   Sect,
 } from './types.js';
 
@@ -79,7 +79,7 @@ export function computeNatalChart(birth: BirthData, options: ChartOptions = {}):
   let houses: House[] = [];
   let angles: Angles | undefined;
   let sect: Sect | undefined;
-  let partOfFortune: ChartPoint | undefined;
+  let partOfFortune: PartOfFortune | undefined;
   if (time.timeKnown) {
     const houseResult = computeHouses(
       time.julianDayUT,

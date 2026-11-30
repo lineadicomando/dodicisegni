@@ -37,7 +37,7 @@
     <thead>
       <tr>
         <th>Per</th>
-        <th></th>
+        <th><span class="nascosto">Glifo</span></th>
         <th>Pianeta</th>
         <th>Perché</th>
         <th>Dove</th>

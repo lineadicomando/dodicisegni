@@ -77,7 +77,7 @@
   <table>
     <thead>
       <tr>
-        <th></th>
+        <th><span class="nascosto">Glifo</span></th>
         <th>Corpo</th>
         <th>Tradizionale</th>
         <th>Moderna</th>
@@ -118,7 +118,7 @@
     <table>
       <thead>
         <tr>
-          <th></th>
+          <th><span class="nascosto">Glifo</span></th>
           <th>Segno</th>
           <th>Tradizionale</th>
           <th>Moderno</th>
@@ -148,7 +148,7 @@
     <table>
       <thead>
         <tr>
-          <th></th>
+          <th><span class="nascosto">Glifo</span></th>
           <th>Corpo</th>
           <th>Domicilio</th>
           <th>Esaltaz.</th>
@@ -184,7 +184,7 @@
       {#if sect}
         Triplicità col reggente {sect === 'diurna' ? 'diurno' : 'notturno'}, dalla setta del tema.
       {:else}
-        Senza l'ora la setta manca, e la triplicità c'è solo nell'acqua, dove il reggente è
+        Senza l'ora e il luogo la setta manca, e la triplicità c'è solo nell'acqua, dove il reggente è
         lo stesso di giorno e di notte.
       {/if}
     </p>
@@ -198,7 +198,7 @@
     <table>
       <thead>
         <tr>
-          <th></th>
+          <th><span class="nascosto">Glifo</span></th>
           <th>Corpo</th>
           <th>Domicilio</th>
           <th>Esaltaz.</th>
@@ -234,7 +234,7 @@
       {#if sect}
         Il triangolo è governato {sect === 'diurna' ? 'di giorno' : 'di notte'}, dalla setta del tema.
       {:else}
-        Senza l'ora la setta manca, e chi governa il triangolo non si dice.
+        Senza l'ora e il luogo la setta manca, e chi governa il triangolo non si dice.
       {/if}
     </p>
     <p class="fonti">{tolomeo.termsSource}</p>
@@ -247,7 +247,7 @@
     <table>
       <thead>
         <tr>
-          <th></th>
+          <th><span class="nascosto">Glifo</span></th>
           <th>Corpo</th>
           <th>Domicilio</th>
           <th>Esaltaz.</th>
@@ -292,7 +292,7 @@
       {#if sect}
         La governa {sect === 'diurna' ? 'di giorno' : 'di notte'} il signore della setta del tema.
       {:else}
-        Senza l'ora la setta manca, e chi governa la triplicità non si dice.
+        Senza l'ora e il luogo la setta manca, e chi governa la triplicità non si dice.
       {/if}
     </p>
     <p class="fonti">{bonatti.termsSource}</p>
@@ -305,7 +305,7 @@
     <table>
       <thead>
         <tr>
-          <th></th>
+          <th><span class="nascosto">Glifo</span></th>
           <th>Corpo</th>
           <th>Domicilio</th>
           <th>Esaltaz.</th>
@@ -345,7 +345,7 @@
         L'ordine è quello {sect === 'diurna' ? 'di giorno' : 'di notte'}, dalla setta del tema: chi
         presiede, il secondo, il terzo.
       {:else}
-        Senza l'ora la setta manca, e l'ordine non si dice.
+        Senza l'ora e il luogo la setta manca, e l'ordine non si dice.
       {/if}
     </p>
     <p class="fonti">{valente.termsSource}</p>

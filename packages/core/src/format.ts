@@ -98,7 +98,8 @@ export function formatChartCompact(
     const house =
       chart.partOfFortune.house !== undefined ? ` casa ${chart.partOfFortune.house}` : '';
     lines.push(
-      `${'Fortuna'.padEnd(11)} ${formatZodiacal(chart.partOfFortune.longitude).padEnd(11)}  ${house}`,
+      `${'Fortuna'.padEnd(11)} ${formatZodiacal(chart.partOfFortune.longitude).padEnd(11)}  ${house}` +
+        `  (formula: ${chart.partOfFortune.formula})`,
     );
   }
 

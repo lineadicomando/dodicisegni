@@ -1,5 +1,5 @@
 import { arcForward, degreeInSign, normalize360, signOf } from './math.js';
-import type { ChartPoint, Sect } from './types.js';
+import type { FortuneFormula, PartOfFortune, Sect } from './types.js';
 
 /**
  * Stabilisce se il tema è diurno o notturno, cioè se il Sole si trovava sopra
@@ -31,8 +31,8 @@ export function computePartOfFortune(
   sunLongitude: number,
   moonLongitude: number,
   sect: Sect,
-  formula: 'settore' | 'diurna' = 'settore',
-): ChartPoint {
+  formula: FortuneFormula = 'settore',
+): PartOfFortune {
   const nocturnal = formula === 'settore' && sect === 'notturna';
 
   const longitude = normalize360(
@@ -45,5 +45,6 @@ export function computePartOfFortune(
     longitude,
     sign: signOf(longitude),
     signDegree: degreeInSign(longitude),
+    formula,
   };
 }

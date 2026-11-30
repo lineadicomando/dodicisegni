@@ -33,4 +33,12 @@ describe('una richiesta alla volta', () => {
     altra.parti();
     expect(segnale.aborted).toBe(false);
   });
+
+  it('si ferma senza che ne parta un\'altra', () => {
+    const corsa = new Corsa();
+    corsa.ferma();
+    const segnale = corsa.parti();
+    corsa.ferma();
+    expect(segnale.aborted).toBe(true);
+  });
 });

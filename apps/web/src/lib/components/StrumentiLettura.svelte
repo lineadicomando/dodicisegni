@@ -9,8 +9,8 @@
 
   È anche la ragione per cui non c'è una chat qui dentro: una casella di testo
   su questa pagina significherebbe mandare data, ora e luogo di nascita a un
-  fornitore terzo, e l'informativa dice che il browser di chi apre il sito non
-  contatta nessun altro server.
+  fornitore che li legge e li tiene, e l'informativa dice che le pagine non
+  caricano niente da altri siti.
 -->
 <script lang="ts">
   import { letturaDaIncollare, letturaOrariaDaIncollare, type Sistema } from '@dodicisegni/lettura';

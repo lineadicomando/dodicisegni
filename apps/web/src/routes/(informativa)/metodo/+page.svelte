@@ -202,7 +202,9 @@
 <p>
   Di serie: i dieci fra luminari e pianeti (Sole, Luna, Mercurio, Venere,
   Marte, Giove, Saturno, Urano, Nettuno, Plutone), più l'asse dei Nodi lunari.
-  Su richiesta anche <strong>Lilith</strong> e <strong>Chirone</strong>.
+  <strong>Lilith</strong> e <strong>Chirone</strong> il motore li calcola, ma il
+  tema di questo sito non li porta: si seguono nominandoli nel calendario del
+  cielo dell'interfaccia REST.
 </p>
 
 <p>
@@ -338,7 +340,8 @@
   Qui il predefinito è la formula che tiene conto del settore, cioè quella che
   si inverte di notte. L'altra resta disponibile, e serve soprattutto a
   riprodurre il risultato di un altro programma quando lo si sta confrontando.
-  La formula usata è dichiarata accanto al punto.
+  Si chiede dall'interfaccia REST, dalla riga di comando o dal server MCP. La
+  formula usata è dichiarata accanto al punto.
 </p>
 
 <p>
@@ -447,7 +450,7 @@
   Accanto alle ore compare il <strong>vuoto di corso</strong> della Luna: il
   tratto in cui non perfeziona più alcun aspetto maggiore prima di lasciare il
   segno, e che dura da pochi minuti a due giorni e mezzo. È il criterio moderno;
-  quello di Lilly, più stretto, è detto <a href="#lilly">qui sotto</a>. Il sito
+  quello di Lilly, che guarda l'istante, è detto <a href="#lilly">qui sotto</a>. Il sito
   dice quando comincia e quando finisce. Che la tradizione sconsigli di
   cominciare qualcosa mentre è in corso è interpretazione, e sta a chi legge.
 </p>

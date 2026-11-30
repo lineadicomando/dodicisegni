@@ -106,7 +106,7 @@
   <table>
     <thead>
       <tr>
-        <th></th>
+        <th><span class="nascosto">Glifo</span></th>
         <th>Corpo</th>
         <th class="numerico">Casa</th>
         <th>Dal Sole</th>
@@ -147,7 +147,7 @@
   <table>
     <thead>
       <tr>
-        <th></th>
+        <th><span class="nascosto">Glifo</span></th>
         <th>Corpo</th>
         <th>Fortezze</th>
         <th>Debilità</th>

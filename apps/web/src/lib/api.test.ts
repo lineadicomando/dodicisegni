@@ -293,6 +293,9 @@ describe('skyCalendarParameters', () => {
   it('scrive il siderale solo quando è chiesto', () => {
     expect(skyCalendarParameters(ISTANTE, 3, 'tropicale').has('zodiac')).toBe(false);
     expect(skyCalendarParameters(ISTANTE, 3, 'siderale').get('zodiac')).toBe('siderale');
+    // Con l'ayanamsa: fra Lahiri e Raman un ingresso si sposta di un giorno e mezzo.
+    expect(skyCalendarParameters(ISTANTE, 3, 'siderale', 'raman').get('ayanamsa')).toBe('raman');
+    expect(skyCalendarParameters(ISTANTE, 3, 'tropicale', 'raman').has('ayanamsa')).toBe(false);
   });
 });
 
@@ -371,16 +374,23 @@ describe('transitParameters', () => {
 
 describe('passageParameters', () => {
   it('parte dal giorno che si sta guardando', () => {
-    const parameters = passageParameters(nascita(), OPZIONI, ISTANTE, 2);
+    const parameters = passageParameters(transitParameters(nascita(), OPZIONI, ISTANTE, TOKYO), 2);
     expect(parameters.get('from')).toBe('2026-09-01');
     expect(parameters.get('to')).toBe('2026-11-01');
     expect(parameters.get('transitTimezone')).toBe('Europe/Rome');
   });
 
   it('porta con sé la nascita', () => {
-    const parameters = passageParameters(nascita(), OPZIONI, ISTANTE, 2);
+    const parameters = passageParameters(transitParameters(nascita(), OPZIONI, ISTANTE, TOKYO), 2);
     expect(parameters.get('date')).toBe('1968-03-12');
     expect(parameters.get('locationId')).toBe('3172394');
+  });
+
+  it("non porta l'istante né il luogo del quadro, che un arco non ha", () => {
+    const parameters = passageParameters(transitParameters(nascita(), OPZIONI, ISTANTE, TOKYO), 2);
+    for (const nome of ['transitDate', 'transitTime', 'transitLocationId']) {
+      expect(parameters.has(nome), nome).toBe(false);
+    }
   });
 });
 
@@ -477,7 +487,7 @@ describe('l’indirizzo condiviso ricalcola lo stesso tema', () => {
   });
 
   it('rilegge la nascita anche dai parametri dei passaggi', () => {
-    const { birth } = readBirth(passageParameters(nascita(), OPZIONI, ISTANTE, 2));
+    const { birth } = readBirth(passageParameters(transitParameters(nascita(), OPZIONI, ISTANTE, TOKYO), 2));
     expect(birth.date).toBe('1968-03-12');
     expect(birth.timezone).toBe('Europe/Rome');
   });

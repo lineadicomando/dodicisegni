@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { BodyId, PlanetaryHour, VoidOfCourse } from '@dodicisegni/core';
-  import { formatSignDegree } from '#lib/format.js';
+  import { formatLocalInstant, formatSignDegree } from '#lib/format.js';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL } from '@dodicisegni/ruota';
 
   /**
@@ -61,20 +61,12 @@
       day: 'numeric',
       month: 'long',
       year: 'numeric',
+      timeZone: 'UTC',
     });
   }
 
   function orario(local: string): string {
     return local.slice(11, 16);
-  }
-
-  function quando(local: string): string {
-    return new Date(local).toLocaleString('it-IT', {
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
   }
 
   /** `587` → `9 h 47 min`: i vuoti durano da minuti a due giorni e mezzo. */
@@ -98,8 +90,12 @@
 
   {#if hours.length === 0}
     <p class="tenue">
-      Nessuna ora planetaria in questo arco: alle latitudini polari il Sole può non
+      {#if criterio}
+        Nessuna ora di questo arco risponde al filtro.
+      {:else}
+        Nessuna ora planetaria in questo arco: alle latitudini polari il Sole può non
       sorgere né tramontare, e senza alba non c'è niente da dividere in dodici.
+      {/if}
     </p>
   {:else}
     {#each giorni as giorno (giorno.data)}
@@ -181,8 +177,8 @@
       <tbody>
         {#each voids as periodo (periodo.start)}
           <tr>
-            <td class="quando">{quando(periodo.local.start)}</td>
-            <td class="quando">{quando(periodo.local.end)}</td>
+            <td class="quando">{formatLocalInstant(periodo.local.start)}</td>
+            <td class="quando">{formatLocalInstant(periodo.local.end)}</td>
             <td class="numero">{durata(periodo.minutes)}</td>
             <td>
               <span class="glifo-piccolo">{SIGN_GLYPH[periodo.sign]}</span>

@@ -125,3 +125,17 @@ describe('distanceKm', () => {
     expect(distanceKm(38.1333, 13.3333, 38.1333, -13.3333)).toBeGreaterThan(2000);
   });
 });
+
+describe('il segno e la lettera', () => {
+  it('meno zero gradi è a Sud, o a Ovest', () => {
+    expect(parseCoordinate("-0°30'", 'latitudine')).toBe(-0.5);
+    expect(parseCoordinate('-0.5', 'longitudine')).toBe(-0.5);
+    expect(parseCoordinate("-0°30'S", 'latitudine')).toBeNull();
+  });
+
+  it("la lettera dell'altro asse è la coordinata sbagliata", () => {
+    expect(parseCoordinate("13°20'E", 'latitudine')).toBeNull();
+    expect(parseCoordinate("38°08'N", 'longitudine')).toBeNull();
+    expect(parseCoordinate("13°20'O", 'longitudine')).toBeCloseTo(-13.3333, 4);
+  });
+});

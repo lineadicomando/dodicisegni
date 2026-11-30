@@ -19,6 +19,7 @@ import type {
   NatalChart,
   NatalOrbConvention,
   NodeDrishti,
+  OrbConventionInfo,
   PassageRange,
   PlanetaryHour,
   SignIngress,
@@ -317,6 +318,7 @@ export async function fetchSky(parameters: URLSearchParams): Promise<SkyResponse
 
 export interface SkyCalendarResponse {
   range: PassageRange;
+  orbConvention?: OrbConventionInfo;
   passages: SkyPassage[];
   ingresses: SignIngress[];
   stations: Station[];
@@ -334,6 +336,7 @@ export function skyCalendarParameters(
   moment: MomentInput,
   months: number,
   zodiac?: Zodiac,
+  ayanamsa?: AyanamsaId,
 ): URLSearchParams {
   const parameters = new URLSearchParams({
     from: moment.date,
@@ -343,7 +346,10 @@ export function skyCalendarParameters(
 
   // Qui lo zodiaco tocca i soli ingressi nei segni: un incontro fra due corpi
   // avviene nello stesso istante in entrambi. Vedi la rotta.
-  if (zodiac === 'siderale') parameters.set('zodiac', 'siderale');
+  if (zodiac === 'siderale') {
+    parameters.set('zodiac', 'siderale');
+    if (ayanamsa) parameters.set('ayanamsa', ayanamsa);
+  }
 
   return parameters;
 }
@@ -493,6 +499,7 @@ export async function fetchTransits(parameters: URLSearchParams): Promise<Transi
 export interface PassagesResponse extends ChartResponse {
   range: PassageRange;
   passages: TransitPassage[];
+  orbConvention?: OrbConventionInfo;
   warnings: string[];
 }
 
@@ -501,18 +508,17 @@ export interface PassagesResponse extends ChartResponse {
  *
  * L'arco parte dal giorno che si sta guardando: chi ha davanti il cielo di
  * una data vuole sapere che cosa si perfeziona a partire da lì, non da oggi.
+ * Si compone dai parametri del quadro a schermo, quelli di
+ * `transitParameters`, e non dal modulo: cambiato senza ricalcolare, darebbe i
+ * passaggi di un'altra nascita sotto il tema vecchio.
  */
-export function passageParameters(
-  birth: BirthInput,
-  options: ChartOptionsInput,
-  transit: MomentInput,
-  months: number,
-): URLSearchParams {
-  const parameters = chartParameters(birth, options);
+export function passageParameters(quadro: URLSearchParams, months: number): URLSearchParams {
+  const parameters = new URLSearchParams(quadro);
+  const from = quadro.get('transitDate') ?? '';
 
-  parameters.set('from', transit.date);
-  parameters.set('to', shiftDate(transit.date, 'month', months));
-  parameters.set('transitTimezone', transit.timezone);
+  for (const nome of ['transitDate', 'transitTime', 'transitLocationId']) parameters.delete(nome);
+  parameters.set('from', from);
+  parameters.set('to', shiftDate(from, 'month', months));
 
   return parameters;
 }

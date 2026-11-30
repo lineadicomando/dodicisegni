@@ -11,6 +11,7 @@
  */
 
 import type { LocalClock } from '@dodicisegni/core';
+import { formatMinutes } from './format';
 
 export const OROLOGI: readonly { value: LocalClock; label: string }[] = [
   { value: 'fuso', label: 'Ora civile, quella del fuso' },
@@ -28,8 +29,16 @@ export function orologioDa(valore: string | null): LocalClock {
  * oppure l'orologio locale su cui l'ora è stata letta. Con un orologio locale
  * il fuso non è entrato nel conto, e nominarlo direbbe il falso.
  */
-export function orologioLetto(time: { clock?: LocalClock }, timezone: string): string {
+export function orologioLetto(
+  time: { clock?: LocalClock; equationOfTimeMinutes?: number },
+  timezone: string,
+): string {
   if (time.clock === 'tempo-medio-locale') return 'tempo medio locale';
-  if (time.clock === 'tempo-vero-locale') return 'tempo vero locale';
+  if (time.clock === 'tempo-vero-locale') {
+    const { equationOfTimeMinutes } = time;
+    return equationOfTimeMinutes === undefined
+      ? 'tempo vero locale'
+      : `tempo vero locale, equazione del tempo ${formatMinutes(equationOfTimeMinutes)}`;
+  }
   return timezone;
 }

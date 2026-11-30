@@ -20,4 +20,10 @@ export class Corsa {
     this.#inVolo = new AbortController();
     return this.#inVolo.signal;
   }
+
+  /** Annulla la richiesta in volo, se c'è, senza farne partire un'altra. */
+  ferma(): void {
+    this.#inVolo?.abort();
+    this.#inVolo = null;
+  }
 }

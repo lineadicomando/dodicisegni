@@ -46,6 +46,9 @@
     meta,
     children,
   }: Props = $props();
+
+  /** Una volta ciascuna: due fonti possono dire la stessa cosa, e la chiave è il testo. */
+  const uniche = $derived([...new Set(avvertenze)]);
 </script>
 
 <section class="risultato" bind:this={elemento}>
@@ -58,11 +61,11 @@
     <p class="meta" aria-live="polite">{meta}</p>
   </div>
 
-  {#if avvertenze.length > 0}
+  {#if uniche.length > 0}
     <div class="avvertenze">
       <h3>Avvertenze</h3>
       <ul>
-        {#each avvertenze as avvertenza (avvertenza)}
+        {#each uniche as avvertenza (avvertenza)}
           <li>{avvertenza}</li>
         {/each}
       </ul>

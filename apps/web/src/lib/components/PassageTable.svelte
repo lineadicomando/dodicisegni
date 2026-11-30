@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { TransitPassage } from '@dodicisegni/core';
+  import type { OrbConventionInfo, TransitPassage } from '@dodicisegni/core';
   import {
     ASPECT_MAJOR,
     BODY_GLYPH,
@@ -8,6 +8,7 @@
     natalPointGlyph,
     natalPointLabel,
   } from '@dodicisegni/ruota';
+  import { formatLocalInstant, formatWindow } from '#lib/format.js';
   import { byInstant, collapseNodalAxis } from '#lib/nodal-axis.js';
 
   /**
@@ -20,29 +21,14 @@
   interface Props {
     passages: TransitPassage[];
     title?: string;
+    /** Con quali orbite le finestre: vedi `AspectTable`. */
+    orbite?: OrbConventionInfo | undefined;
   }
 
-  let { passages, title = 'Passaggi esatti' }: Props = $props();
+  let { passages, title = 'Passaggi esatti', orbite = undefined }: Props = $props();
 
   const righe = $derived(collapseNodalAxis(passages, byInstant));
-
-  /** `2026-06-03T09:19+02:00` → `3 giu 2026, 09:19`. */
-  function quando(local: string): string {
-    return new Date(local).toLocaleString('it-IT', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  }
-
-  function finestra(passage: TransitPassage): string {
-    if (!passage.window) return 'oltre i tre anni';
-    const giorno = (iso: string): string =>
-      new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
-    return `${giorno(passage.window.start)} – ${giorno(passage.window.end)}`;
-  }
+  const accorpato = $derived(righe.length < passages.length);
 </script>
 
 <section>
@@ -62,7 +48,7 @@
       <tbody>
         {#each righe as passage, index (index)}
           <tr class:minore={!ASPECT_MAJOR[passage.aspect]}>
-            <td class="quando">{quando(passage.local)}</td>
+            <td class="quando">{formatLocalInstant(passage.local)}</td>
             <td class="glifo-piccolo" title={BODY_LABEL[passage.transiting]}>
               {BODY_GLYPH[passage.transiting]}{passage.retrograde ? ' ℞' : ''}
             </td>
@@ -75,15 +61,36 @@
               {natalPointGlyph(passage.natal)}
             </td>
             <td class="tenue">{natalPointLabel(passage.natal)}</td>
-            <td class="tenue finestra">{finestra(passage)}</td>
+            <td class="tenue finestra">{formatWindow(passage.window)}</td>
           </tr>
         {/each}
       </tbody>
     </table>
+    {#if accorpato}
+      <p class="nota-asse">
+        L'asse dei Nodi compare una volta sola: un aspetto a un nodo è per
+        definizione un aspetto all'altro.
+      </p>
+    {/if}
+  {/if}
+  {#if orbite}
+    <p class="fonti" title={orbite.rule}>Orbite delle finestre: {orbite.name}. {orbite.source}</p>
   {/if}
 </section>
 
 <style>
+  .fonti {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: var(--testo-tenue);
+  }
+
+  .nota-asse {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    color: var(--testo-tenue);
+  }
+
   /* Il numero accanto al nome della sezione. Prendeva `--linea-forte`, che è
      il colore di un bordo: 1,89:1 sulla superficie chiara, illeggibile. Sta già
      dentro un titolo tenue, quindi non c'è un colore più debole da dargli — la

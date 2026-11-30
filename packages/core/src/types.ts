@@ -1542,7 +1542,7 @@ export interface ChartOptions extends ZodiacOptions {
    * è la semplificazione adottata da parte dei programmi moderni, utile solo
    * per confrontare i risultati con essi.
    */
-  partOfFortuneFormula?: 'settore' | 'diurna';
+  partOfFortuneFormula?: FortuneFormula;
   /**
    * La scuola delle dignità da aggiungere a quelle comuni, in
    * `NatalChart.dignities`. Omessa, nessuna: triplicità, termini e facce non
@@ -1618,6 +1618,17 @@ export interface ChartPoint {
   signDegree: number;
   /** Casa occupata, 1-12. */
   house?: number;
+}
+
+/**
+ * La formula della Parte di Fortuna: `settore` inverte Sole e Luna nei temi
+ * notturni, `diurna` usa sempre Ascendente + Luna − Sole.
+ */
+export type FortuneFormula = 'settore' | 'diurna';
+
+/** La Parte di Fortuna, con la formula: di notte le due danno segni diversi. */
+export interface PartOfFortune extends ChartPoint {
+  formula: FortuneFormula;
 }
 
 /**
@@ -1709,10 +1720,10 @@ export interface NatalChart {
   /** Assente se l'ora di nascita è ignota. */
   angles?: Angles;
   /**
-   * Parte di Fortuna. Assente se l'ora di nascita è ignota: dipende
-   * dall'Ascendente.
+   * Parte di Fortuna, con la formula che l'ha data. Assente se l'ora di nascita
+   * è ignota: dipende dall'Ascendente.
    */
-  partOfFortune?: ChartPoint;
+  partOfFortune?: PartOfFortune;
   /** Settore diurno o notturno. Assente se l'ora di nascita è ignota. */
   sect?: Sect;
   /**

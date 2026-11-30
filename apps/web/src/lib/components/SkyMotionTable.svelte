@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { SignIngress, Station } from '@dodicisegni/core';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL } from '@dodicisegni/ruota';
-  import { formatSignDegree } from '#lib/format.js';
+  import { formatLocalInstant, formatSignDegree } from '#lib/format.js';
 
   /**
    * Ingressi nei segni e stazioni, in un elenco solo.
@@ -20,6 +20,8 @@
   let { ingresses, stations, title = 'Ingressi e stazioni' }: Props = $props();
 
   interface Riga {
+    /** Per l'ordine: gli istanti locali si scambiano attorno al cambio dell'ora. */
+    exact: string;
     local: string;
     body: SignIngress['body'];
     glifo: string;
@@ -31,6 +33,7 @@
     [
       ...ingresses.map(
         (ingress): Riga => ({
+          exact: ingress.exact,
           local: ingress.local,
           body: ingress.body,
           glifo: SIGN_GLYPH[ingress.sign],
@@ -42,6 +45,7 @@
       ),
       ...stations.map(
         (station): Riga => ({
+          exact: station.exact,
           local: station.local,
           body: station.body,
           glifo: SIGN_GLYPH[station.sign],
@@ -52,19 +56,8 @@
           retrograde: station.direction === 'retrograda',
         }),
       ),
-    ].sort((a, b) => a.local.localeCompare(b.local)),
+    ].sort((a, b) => a.exact.localeCompare(b.exact)),
   );
-
-  /** `2026-01-26T18:35+01:00` → `26 gen 2026, 18:35`. */
-  function quando(local: string): string {
-    return new Date(local).toLocaleString('it-IT', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  }
 </script>
 
 <section>
@@ -77,14 +70,14 @@
         <tr>
           <th>Quando</th>
           <th>Corpo</th>
-          <th></th>
+          <th><span class="nascosto">Segno</span></th>
           <th>Cosa fa</th>
         </tr>
       </thead>
       <tbody>
         {#each righe as riga, index (index)}
           <tr>
-            <td class="quando">{quando(riga.local)}</td>
+            <td class="quando">{formatLocalInstant(riga.local)}</td>
             <td>
               <span class="glifo-piccolo">{BODY_GLYPH[riga.body]}</span>
               {BODY_LABEL[riga.body]}
