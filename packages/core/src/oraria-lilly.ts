@@ -16,8 +16,7 @@
  * quando. Quel passo è di Lilly, e del lettore.
  */
 
-import { CHALDEAN_ORDER } from './constants.js';
-import { findSignCourse } from './corso.js';
+import { findSignCourse, peso } from './corso.js';
 import { DOMICILES } from './dignita.js';
 import { lillyRulersAt, lillyTriplicityRuler } from './dignita-lilly.js';
 import { LILLY_HOUSE_POINTS, lillyHouse } from './condizioni-lilly.js';
@@ -97,12 +96,6 @@ const SETTE: readonly BodyId[] = ['sole', 'luna', 'mercurio', 'venere', 'marte',
 
 /** I segni di ascensione breve che p. 122 nomina per i primi gradi. */
 const ASCENSIONE_BREVE: readonly ZodiacSign[] = ['capricorno', 'acquario', 'pesci', 'ariete', 'toro', 'gemelli'];
-
-/** Il peso di un pianeta: più alto per i più lenti, nell'ordine caldeo. */
-function peso(body: BodyId): number {
-  const indice = CHALDEAN_ORDER.indexOf(body);
-  return indice < 0 ? -1 : CHALDEAN_ORDER.length - indice;
-}
 
 /**
  * Il tema orario di una domanda, secondo Lilly.

@@ -579,7 +579,9 @@
   di segno. Quello di Lilly (p. 112) guarda anche gli aspetti che la Luna sta
   ancora formando quando esce dal segno: se è già in orbita con un pianeta,
   secondo le metà delle orbite di p. 107, quella è un'applicazione e la Luna non
-  è vuota. Le due definizioni danno tratti diversi. Il calendario elettivo usa
+  è vuota. Dei due applica sempre il più leggero; il più pesante solo da
+  retrogrado (p. 108), e per questo un pianeta lento non smette di essere vuoto
+  perché la Luna gli passa. Le due definizioni danno tratti diversi. Il calendario elettivo usa
   la moderna; il corso di un pianeta fino al cambio di segno, che sta sotto il
   tema orario, le porta tutte e due col loro nome invece di sceglierne una.
 </p>

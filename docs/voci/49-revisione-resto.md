@@ -20,20 +20,18 @@ niente. Chiusa una riga, la si segna qui sotto e la si toglie dall'elenco.
 | Riga | Stato |
 |---|---|
 | 1. Le tavole e le regole di dottrina | chiusa il 30 novembre 2026. Lilly, Tolomeo, Valente, Bonatti e il filo comune il 14 e 15 novembre (due difetti: 0.27.0 e 0.28.0; il racconto in `docs/archivio/sessioni-voce-49-riga-1.md`), il Jyotisha il 30 (tre difetti: 0.31.0; `docs/sessioni.md`) |
-| 2. Corso, aspetti, orbite, distribuzione | **la prossima**; la parte vedica è tolta, col congelamento della voce 57 |
-| 3–9 | da fare |
+| 2. Corso, aspetti, orbite, distribuzione | chiusa il 30 novembre 2026 (tre difetti: 0.33.0; `docs/sessioni.md`); la Luna vuota degli esempi è la voce 58 |
+| 3. `format.ts` | **la prossima** |
+| 4–9 | da fare |
 
 ## Le righe, in ordine di quanto può costare un errore
 
-I file senza cartella stanno in `packages/core/src/`. La riga 1 è chiusa, e i
-numeri restano. Una lettura che il codice segue senza dirlo si dichiara nel
+I file senza cartella stanno in `packages/core/src/`. Le righe 1 e 2 sono
+chiuse, e i numeri restano. Una lettura che il codice segue senza dirlo si dichiara nel
 commento; se il testo non la regge, è un difetto. Conviene leggere anche le
 risposte agli esercizi di una fonte: in Rao smentivano la regola come l'aveva
 presa il motore.
 
-2. **`corso.ts`, `aspects.ts`, `orbite.ts`, `distribution.ts`**, letti senza i
-   commenti o solo per l'aritmetica. Di `orbite.ts` e `corso.ts` la parte di
-   Lilly (pp. 107, 110, 112) non è stata riletta con la sua scuola.
 3. **`format.ts`**, non letto tranne `assertReadable` e `clockLabel`: è il
    testo che leggono gli agenti e la base di `format=compact`. Un campo del
    risultato che la tabella non riporta, o arrotonda male, non lo vede

@@ -287,7 +287,8 @@ export function orbConventionInfo(
     source: convention.source,
     rule: convention.rule,
   };
-  const overridden = Object.keys(overrides ?? {}) as AspectId[];
+  // Come in `checkOrbs`: una chiave `undefined` non sostituisce niente.
+  const overridden = (Object.keys(overrides ?? {}) as AspectId[]).filter((id) => overrides?.[id] !== undefined);
   if (overridden.length > 0) info.overridden = overridden;
   return info;
 }

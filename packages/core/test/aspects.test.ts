@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeAspects, computeCrossAspects } from '../src/aspects.js';
 import { degreeInSign, signOf } from '../src/math.js';
-import { natalOrbConvention, transitOrbConvention } from '../src/orbite.js';
+import { natalOrbConvention, orbConventionInfo, transitOrbConvention } from '../src/orbite.js';
 import type { AspectPoint, BodyId, CelestialBody } from '../src/types.js';
 
 /**
@@ -210,5 +210,44 @@ describe('le convenzioni delle orbite', () => {
 
   it('rifiuta una convenzione che non conosce', () => {
     expect(() => natalOrbConvention('tolomeo' as never)).toThrow(/greene, leo, lilly/);
+  });
+});
+
+describe('il verso vicino all esatto', () => {
+  it('resta applicativo fino all ultimo', () => {
+    // Un passo avanti nel tempo scavalcherebbe l'esatto e li direbbe separativi.
+    for (const [scarto, velocita] of [[0.01, 13], [0.01, 1], [0.0005, 0.1]] as const) {
+      const prima = computeCrossAspects([point('luna', 90 - scarto, velocita)], [point('sole', 0)]);
+      const dopo = computeCrossAspects([point('luna', 90 + scarto, velocita)], [point('sole', 0)]);
+      expect(prima[0]?.applying).toBe(true);
+      expect(dopo[0]?.applying).toBe(false);
+    }
+  });
+
+  it('vale ai due lati della congiunzione e dell opposizione, a cavallo dell Ariete', () => {
+    const verso = (a: number, b: number, velocita: number) =>
+      computeCrossAspects([point('luna', a, velocita)], [point('sole', b)])[0]?.applying;
+    expect(verso(359.99, 0, 13)).toBe(true);
+    expect(verso(0.01, 0, 13)).toBe(false);
+    expect(verso(0.01, 0, -1)).toBe(true);
+    expect(verso(179.99, 0, 13)).toBe(true);
+    expect(verso(180.01, 0, 13)).toBe(false);
+    expect(verso(180.01, 0, -1)).toBe(true);
+  });
+});
+
+describe('le orbite sostituite', () => {
+  it('danno l aspetto più stretto quando si sovrappongono', () => {
+    // A 71° il quintile è a un grado e il sestile a undici.
+    const [aspetto] = computeAspects([body('marte', 0), body('giove', 71)], {
+      minorAspects: true,
+      orbs: { sestile: 12, quintile: 12 },
+    });
+    expect(aspetto).toMatchObject({ aspect: 'quintile' });
+  });
+
+  it('non dichiarano sostituita una chiave senza valore', () => {
+    const info = orbConventionInfo(natalOrbConvention(), { trigono: undefined, sestile: 4 } as never);
+    expect(info.overridden).toEqual(['sestile']);
   });
 });

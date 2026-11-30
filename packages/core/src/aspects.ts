@@ -1,21 +1,7 @@
 import { ASPECTS, NON_ASPECTING_PAIRS, type AspectDefinition } from './constants.js';
-import { angularSeparation } from './math.js';
+import { angularSeparation, signedDifference } from './math.js';
 import { checkOrbs, natalOrbConvention, pairOrb, type OrbConventionDefinition } from './orbite.js';
 import type { Aspect, AspectId, AspectPoint, BodyId, CelestialBody, PointAspect } from './types.js';
-
-/** Passo temporale massimo, in giorni, per stabilire se un aspetto è applicativo. */
-const APPLYING_PROBE_DAYS = 0.05;
-
-/**
- * Quanto al più deve spostarsi il più rapido dei due punti durante la sonda.
- *
- * Un'ora e un quarto è un passo giusto per un pianeta, che in tanto tempo
- * percorre frazioni di grado. Non lo è per l'Ascendente in transito, che ne
- * percorre diciotto: la sonda scavalcherebbe l'aspetto e lo direbbe separativo
- * proprio mentre si chiude. Il passo si accorcia quindi con la velocità, che è
- * anche il modo di avvicinarsi alla derivata che questo calcolo vuole essere.
- */
-const APPLYING_PROBE_ARC = 0.1;
 
 export interface AspectOptions {
   /** Includi gli aspetti minori che la convenzione tratta. */
@@ -100,8 +86,8 @@ export function computeCrossAspects<From extends string, To extends string>(
 /**
  * L'aspetto fra due punti, o `null` se non ne formano nessuno.
  *
- * Le orbite non si sovrappongono fra aspetti diversi: al primo che combacia
- * ci si ferma.
+ * Le orbite delle convenzioni non si sovrappongono fra aspetti diversi. Quelle
+ * sostituite da chi chiama possono farlo, e allora vince il più stretto.
  */
 function aspectBetween<From extends string, To extends string>(
   a: AspectPoint<From>,
@@ -109,15 +95,16 @@ function aspectBetween<From extends string, To extends string>(
   rules: AspectRules,
 ): PointAspect<From, To> | null {
   const separation = angularSeparation(a.longitude, b.longitude);
+  let closest: PointAspect<From, To> | null = null;
 
   for (const definition of rules.definitions) {
     const orb = Math.abs(separation - definition.angle);
     const limit = pairOrb(rules.convention, definition.id, a.id, b.id, rules.orbs);
     // Un'orbita nulla non è un aspetto esatto al secondo: è un aspetto che la
     // convenzione non concede, come fra due punti senza orbita in Greene.
-    if (limit <= 0 || orb > limit) continue;
+    if (limit <= 0 || orb > limit || (closest && closest.orb <= orb)) continue;
 
-    return {
+    closest = {
       aspect: definition.id,
       angle: definition.angle,
       from: a.id,
@@ -127,7 +114,7 @@ function aspectBetween<From extends string, To extends string>(
     };
   }
 
-  return null;
+  return closest;
 }
 
 function rulesFor(options: AspectOptions): AspectRules {
@@ -142,7 +129,7 @@ function rulesFor(options: AspectOptions): AspectRules {
 
 /**
  * Gli aspetti da cercare: quelli che la convenzione tratta, e fra questi i
- * minori solo se chiesti. In `ASPECTS` l'ordine, che decide chi vince.
+ * minori solo se chiesti.
  */
 export function aspectsOf(
   convention: OrbConventionDefinition,
@@ -159,26 +146,24 @@ function sortByOrb<T extends { orb: number }>(aspects: T[]): T[] {
 }
 
 /**
- * Un aspetto è applicativo se, avanzando di un piccolo passo temporale,
- * lo scarto dall'angolo esatto diminuisce.
+ * Un aspetto è applicativo se lo scarto dall'angolo esatto sta diminuendo: se
+ * la sua derivata, che viene dalle due velocità, ha il segno opposto allo
+ * scarto.
+ *
+ * La derivata e non un passo avanti nel tempo: per quanto corto, un passo
+ * scavalca l'esatto quando l'esatto è più vicino del passo, e dice separativo
+ * un aspetto che si sta chiudendo. Con un passo di un'ora e un quarto succedeva
+ * nell'ultima mezz'ora di ogni aspetto.
  *
  * Vale anche con un punto fermo — un asse, una posizione natale — perché a
  * muovere lo scarto basta uno dei due.
  */
 function isApplying(a: AspectPoint, b: AspectPoint, angle: number): boolean {
-  const step = probeStep(a, b);
-  const now = Math.abs(angularSeparation(a.longitude, b.longitude) - angle);
-  const later = Math.abs(
-    angularSeparation(a.longitude + a.speed * step, b.longitude + b.speed * step) - angle,
-  );
-  return later < now;
-}
-
-/** Il passo della sonda: abbastanza corto da non superare ciò che misura. */
-function probeStep(a: AspectPoint, b: AspectPoint): number {
-  const fastest = Math.max(Math.abs(a.speed), Math.abs(b.speed));
-  if (fastest === 0) return APPLYING_PROBE_DAYS;
-  return Math.min(APPLYING_PROBE_DAYS, APPLYING_PROBE_ARC / fastest);
+  const differenza = signedDifference(a.longitude, b.longitude);
+  const scarto = Math.abs(differenza) - angle;
+  // La separazione cresce quando la differenza col segno si allontana da zero.
+  const versoDellaSeparazione = differenza < 0 ? b.speed - a.speed : a.speed - b.speed;
+  return scarto * versoDellaSeparazione < 0;
 }
 
 function isNonAspectingPair(a: BodyId, b: BodyId): boolean {

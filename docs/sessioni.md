@@ -77,3 +77,24 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   quelle della CLI e del server MCP è stata guardata cadere. Provato sul
   server compilato nei due stati: da spento nessun nome, sette pagine e due
   rotte a 404; da acceso com'era. Il fascicolo canonico non cambia.
+- **30 novembre 2026, voce 49, riga 2.** `corso.ts`, `aspects.ts`, `orbite.ts`
+  e `distribution.ts`, con pp. 107-112 di Lilly rilette sulle immagini. Tre
+  difetti, tutti in 0.33.0. (1) `applying` provava un passo avanti nel tempo,
+  che vicino all'esatto lo scavalcava: su 350 istanti a 3 e 20 minuti prima di
+  un aspetto di inizio 2026, 200 davano «separativo». Ora è la derivata. (2) Il
+  corso chiesto al minuto di un ingresso (quello che il corso stesso stampa)
+  sbagliava l'ingresso o l'uscita in 59 casi su 60: gli istanti sono al minuto,
+  e a decidere ora è il segno del corpo. L'aspetto del minuto stesso resta fra
+  gli eventi. (3) Nella vuota di Lilly contava anche l'aspetto portato da un
+  pianeta più leggero, contro p. 108: un pianeta lento non era vuoto finché la
+  Luna gli passava. Il peso decide, come nel resto della scuola
+  (`docs/decisioni.md`). Per la Luna non cambia niente. Nello stesso verdetto,
+  dalla libreria, entravano i corpi oltre i sette nominati da chi chiama e ne
+  uscivano i sette non nominati. Minori, solo dalla libreria: con orbite
+  sostituite che si sovrappongono vince l'aspetto più stretto, e `overridden`
+  non elenca le chiavi `undefined`. A posto: le due colonne di p. 107, Leo
+  p. 47 (sulla trascrizione), la tavola di Greene (sulla copia di
+  Astrodienst), la distribuzione (provata anche nel siderale). Le prove nuove
+  guardate cadere sul codice di prima. Il fascicolo canonico cambia nel solo
+  testo della regola. Aperta la voce 58: gli esempi svolti (pp. 165, 385, 439)
+  non stanno tutti con la lettura del motore.
