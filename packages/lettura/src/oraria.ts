@@ -94,6 +94,11 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    Se non c'è nessun modo della perfezione, dillo: è anch'esso una risposta.
    La ricezione fra i significatori, per Lilly, può portare a compimento ciò
    che l'aspetto da solo negherebbe (p. 112).
+   Sotto RAGGI ALLE CUSPIDI trovi gli aspetti dei pianeti ai gradi delle case e
+   alla Parte di Fortuna, entro la metà dell'orbita del pianeta (p. 208): Lilly
+   li usa come testimonianze accanto all'incontro dei significatori, non al suo
+   posto, e ne nomina pochi, quelli che toccano chi chiede, la casa del quesito
+   o la Parte. Fai lo stesso, senza elencarli.
 
 5. La risposta. Ricomponi i punti in una risposta alla domanda, nel registro
    attribuito, con le ragioni principali in vista: due o tre, non l'elenco

@@ -417,6 +417,7 @@ describe('superficie MCP', () => {
     expect(horary?.inputSchema.required).toEqual(['question_house']);
     expect(horary?.description).toMatch(/OMETTI date e time/);
     expect(horary?.description).toMatch(/LUOGO È OBBLIGATORIO/);
+    expect(horary?.description).toMatch(/raggi dei sette alle cuspidi/);
     expect(horary?.description).toMatch(/non sostituisce il parere di professionisti/);
     // compute_sky deve rimandare qui, o un modello sceglie il cielo per una domanda.
     expect(tools.find((tool) => tool.name === 'compute_sky')?.description).toMatch(/compute_horary/);
@@ -430,6 +431,7 @@ describe('superficie MCP', () => {
     expect(testo).toContain('Luogo: Roma');
     expect(testo).toContain('TEMA ORARIO (LILLY) — casa 10');
     expect(testo).toContain('SIGNIFICATORI');
+    expect(testo).toContain('RAGGI ALLE CUSPIDI (p. 208)');
     expect(testo).toContain('CONSIDERAZIONI PRIMA DEL GIUDIZIO');
   });
 

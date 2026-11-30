@@ -291,6 +291,11 @@ describe("il documento dell'oraria", () => {
     expect(testo).toContain('La riga «Parte di Fortuna» ha il suo conto');
   });
 
+  it('dice che i raggi alle cuspidi stanno accanto all’incontro, non al suo posto', () => {
+    expect(testo).toContain('Sotto RAGGI ALLE CUSPIDI');
+    expect(testo).toContain('non al suo posto');
+  });
+
   it('non è uno dei sistemi del tema natale', () => {
     expect(SISTEMI).not.toContain('oraria');
   });

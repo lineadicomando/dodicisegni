@@ -12,8 +12,9 @@ import type { RequestHandler } from './$types';
  * Il tema orario di una domanda secondo Lilly (Christian Astrology, 1647):
  * la figura dell'istante col Regiomontano e il suo pacchetto, i
  * significatori, i modi della perfezione e degli impedimenti con la pagina
- * del libro, le considerazioni prima del giudizio, il corso dei significatori
- * fino al cambio di segno. Non dice se la cosa avverrà.
+ * del libro, i raggi dei sette alle cuspidi e alla Parte di Fortuna entro la
+ * metà dell'orbita (`rays`, p. 208), le considerazioni prima del giudizio, il
+ * corso dei significatori fino al cambio di segno. Non dice se la cosa avverrà.
  *
  * - `house` (obbligatorio): la casa del quesito, 1-12. La sceglie chi chiede,
  *   dalla domanda: il motore non la indovina. Un valore fuori da 1-12 è
