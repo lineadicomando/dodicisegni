@@ -1,0 +1,1325 @@
+TEMA NATALE — 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-03-12T13:30:00Z
+Tempo siderale locale: 01:48:06 | Settore: diurna
+
+CORPI
+Sole        22°03' Pes    casa  8
+Luna        22°53' Leo    casa  1
+Mercurio    24°31' Acq    casa  7
+Venere      26°18' Acq    casa  7
+Marte       18°31' Ari    casa  9
+Giove       28°15' Leo  R casa  1
+Saturno     12°26' Ari    casa  9
+Urano       27°24' Ver  R casa  3
+Nettuno     26°29' Sco  R casa  4
+Plutone     21°32' Ver  R casa  2
+Nodo Nord   20°12' Ari  R casa  9
+Nodo Sud    20°12' Bil  R casa  3
+Fortuna     11°21' Cap    casa 6  (formula: settore)
+
+ASSI
+ASC 10°30' Leo   MC  29°04' Ari
+DSC 10°30' Acq   IC  29°04' Bil
+
+CUSPIDI
+ 1. 10°30' Leo   2. 1°26' Ver    3. 27°07' Ver 
+ 4. 29°04' Bil   5. 5°29' Sag    6. 10°29' Cap 
+ 7. 10°30' Acq   8. 1°26' Pes    9. 27°07' Pes 
+10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°10'  applicativo
+Sole        opposizione     Plutone       0°31'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        opposizione     Mercurio      1°38'  applicativo
+Marte       congiunzione    Nodo Nord     1°41'  applicativo
+Marte       opposizione     Nodo Sud      1°41'  applicativo
+Giove       quadrato        Nettuno       1°46'  applicativo
+Mercurio    congiunzione    Venere        1°47'  separativo
+Venere      opposizione     Giove         1°56'  applicativo
+Mercurio    quadrato        Nettuno       1°57'  applicativo
+Luna        sestile         Nodo Sud      2°41'  separativo
+Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        opposizione     Venere        3°25'  applicativo
+Luna        quadrato        Nettuno       3°35'  applicativo
+Mercurio    opposizione     Giove         3°43'  applicativo
+Mercurio    trigono         Nodo Sud      4°19'  separativo
+Luna        trigono         Marte         4°22'  separativo
+Sole        trigono         Nettuno       4°26'  applicativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        congiunzione    Giove         5°21'  applicativo
+Sole        opposizione     Urano         5°22'  applicativo
+Urano       congiunzione    Plutone       5°52'  applicativo
+Mercurio    sestile         Marte         6°00'  separativo
+Marte       congiunzione    Saturno       6°05'  separativo
+Marte       trigono         Giove         9°43'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 2  aria 2  acqua 2      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 1  terra 1  aria 1  acqua 0      | cardinale 3  fisso 0  mutevole 0
+Assi     fuoco 2  terra 0  aria 0  acqua 0      | cardinale 1  fisso 1  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      10
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   11
+Can   Luna       Luna       12
+Leo   Sole       Sole       1
+Ver   Mercurio   Mercurio   2 3
+Bil   Venere     Venere     4
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      5
+Cap   Saturno    Saturno    6
+Acq   Saturno    Urano      7
+Pes   Giove      Nettuno    8 9
+Tradiz. — domicilio Marte; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Marte; esilio —
+Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.
+Mutue — Sole e Giove (domicilio / domicilio)
+Semplici — Sole riceve Luna (domicilio); Sole riceve Marte (esaltazione); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Venere riceve Sole (esaltazione); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Saturno riceve Mercurio (domicilio); Saturno riceve Venere (domicilio)
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TEMA NATALE — 1968-03-12 (ora ignota, mezzogiorno locale) — 40.8518N 14.2681E
+Case: non calcolate | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-03-12T11:00:00Z
+Tempo siderale locale: 23:17:41
+
+CORPI
+Sole        21°56' Pes   
+Luna        21°28' Leo   
+Mercurio    24°25' Acq   
+Venere      26°10' Acq   
+Marte       18°27' Ari   
+Giove       28°15' Leo  R
+Saturno     12°25' Ari   
+Urano       27°25' Ver  R
+Nettuno     26°29' Sco  R
+Plutone     21°32' Ver  R
+Nodo Nord   20°13' Ari  R
+Nodo Sud    20°13' Bil  R
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°18'  applicativo
+Sole        opposizione     Plutone       0°25'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        sestile         Nodo Sud      1°15'  separativo
+Luna        trigono         Nodo Nord     1°15'  separativo
+Mercurio    congiunzione    Venere        1°45'  separativo
+Marte       congiunzione    Nodo Nord     1°46'  applicativo
+Marte       opposizione     Nodo Sud      1°46'  applicativo
+Giove       quadrato        Nettuno       1°47'  applicativo
+Mercurio    quadrato        Nettuno       2°04'  applicativo
+Venere      opposizione     Giove         2°05'  applicativo
+Luna        opposizione     Mercurio      2°57'  applicativo
+Luna        trigono         Marte         3°01'  separativo
+Mercurio    opposizione     Giove         3°50'  applicativo
+Mercurio    trigono         Nodo Sud      4°12'  separativo
+Sole        trigono         Nettuno       4°32'  applicativo
+Luna        opposizione     Venere        4°43'  applicativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        quadrato        Nettuno       5°01'  applicativo
+Sole        opposizione     Urano         5°28'  applicativo
+Urano       congiunzione    Plutone       5°53'  applicativo
+Mercurio    sestile         Marte         5°58'  separativo
+Marte       congiunzione    Saturno       6°01'  separativo
+Luna        congiunzione    Giove         6°48'  applicativo
+Luna        trigono         Saturno       9°02'  separativo
+Marte       trigono         Giove         9°48'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 2  aria 2  acqua 2      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 1  terra 0  aria 1  acqua 0      | cardinale 2  fisso 0  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Segno tradiz.    moderno
+Ari   Marte      Marte
+Tor   Venere     Venere
+Gem   Mercurio   Mercurio
+Can   Luna       Luna
+Leo   Sole       Sole
+Ver   Mercurio   Mercurio
+Bil   Venere     Venere
+Sco   Marte      Plutone
+Sag   Giove      Giove
+Cap   Saturno    Saturno
+Acq   Saturno    Urano
+Pes   Giove      Nettuno
+Tradiz. — domicilio Marte; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Marte; esilio —
+Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.
+Mutue — Sole e Giove (domicilio / domicilio)
+Semplici — Sole riceve Luna (domicilio); Sole riceve Marte (esaltazione); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Venere riceve Sole (esaltazione); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Saturno riceve Mercurio (domicilio); Saturno riceve Venere (domicilio)
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+- Ora di nascita non fornita: la carta è calcolata a mezzogiorno locale. Case, assi e posizione della Luna sono indicativi.
+
+════════
+
+TEMA NATALE — 1968-03-12 14:30 (tempo vero locale, UTC+00:47:19, equazione del tempo -9m45s) — 40.8518N 14.2681E
+Case: placidus | Zodiaco: siderale (Lahiri 23°25') | Effemeridi: moshier | UT: 1968-03-12T13:42:41Z
+Tempo siderale locale: 02:00:49 | Settore: diurna
+
+CORPI
+Sole        28°39' Acq    casa  8
+Luna        29°36' Can    casa  1
+Mercurio    1°07' Acq     casa  7
+Venere      2°54' Acq     casa  7
+Marte       25°07' Pes    casa  9
+Giove       4°50' Leo   R casa  1
+Saturno     19°02' Pes    casa  9
+Urano       4°00' Ver   R casa  2
+Nettuno     3°04' Sco   R casa  4
+Plutone     28°07' Leo  R casa  2
+Nodo Nord   26°48' Pes  R casa  9
+Nodo Sud    26°48' Ver  R casa  3
+Fortuna     20°32' Sag    casa 6  (formula: settore)
+
+ASSI
+ASC 19°35' Can   MC  8°59' Ari
+DSC 19°35' Cap   IC  8°59' Bil
+
+CUSPIDI
+ 1. 19°35' Can   2. 10°45' Leo   3. 6°47' Ver  
+ 4. 8°59' Bil    5. 15°15' Sco   6. 19°51' Sag 
+ 7. 19°35' Cap   8. 10°45' Acq   9. 6°47' Pes  
+10. 8°59' Ari   11. 15°15' Tor  12. 19°51' Gem 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°10'  applicativo
+Sole        opposizione     Plutone       0°31'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        opposizione     Mercurio      1°31'  applicativo
+Marte       congiunzione    Nodo Nord     1°40'  applicativo
+Marte       opposizione     Nodo Sud      1°40'  applicativo
+Giove       quadrato        Nettuno       1°46'  applicativo
+Mercurio    congiunzione    Venere        1°47'  separativo
+Venere      opposizione     Giove         1°56'  applicativo
+Mercurio    quadrato        Nettuno       1°57'  applicativo
+Luna        trigono         Nodo Nord     2°48'  separativo
+Luna        sestile         Nodo Sud      2°48'  separativo
+Luna        opposizione     Venere        3°18'  applicativo
+Luna        quadrato        Nettuno       3°28'  applicativo
+Mercurio    opposizione     Giove         3°43'  applicativo
+Mercurio    trigono         Nodo Sud      4°19'  separativo
+Sole        trigono         Nettuno       4°25'  applicativo
+Luna        trigono         Marte         4°29'  separativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        congiunzione    Giove         5°14'  applicativo
+Sole        opposizione     Urano         5°21'  applicativo
+Urano       congiunzione    Plutone       5°52'  applicativo
+Mercurio    sestile         Marte         6°00'  separativo
+Marte       congiunzione    Saturno       6°06'  separativo
+Marte       trigono         Giove         9°43'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 2  terra 1  aria 3  acqua 4      | cardinale 1  fisso 6  mutevole 3
+Punti    fuoco 1  terra 1  aria 0  acqua 1      | cardinale 0  fisso 0  mutevole 3
+Assi     fuoco 1  terra 0  aria 0  acqua 1      | cardinale 2  fisso 0  mutevole 0
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TEMA NATALE — 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-03-12T13:30:00Z
+Tempo siderale locale: 01:48:06 | Settore: diurna
+
+CORPI
+Sole        22°03' Pes    casa  8
+Luna        22°53' Leo    casa  1
+Mercurio    24°31' Acq    casa  7
+Venere      26°18' Acq    casa  7
+Marte       18°31' Ari    casa  9
+Giove       28°15' Leo  R casa  1
+Saturno     12°26' Ari    casa  9
+Urano       27°24' Ver  R casa  3
+Nettuno     26°29' Sco  R casa  4
+Plutone     21°32' Ver  R casa  2
+Nodo Nord   20°12' Ari  R casa  9
+Nodo Sud    20°12' Bil  R casa  3
+Fortuna     11°21' Cap    casa 6  (formula: settore)
+
+ASSI
+ASC 10°30' Leo   MC  29°04' Ari
+DSC 10°30' Acq   IC  29°04' Bil
+
+CUSPIDI
+ 1. 10°30' Leo   2. 1°26' Ver    3. 27°07' Ver 
+ 4. 29°04' Bil   5. 5°29' Sag    6. 10°29' Cap 
+ 7. 10°30' Acq   8. 1°26' Pes    9. 27°07' Pes 
+10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°10'  applicativo
+Sole        opposizione     Plutone       0°31'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        opposizione     Mercurio      1°38'  applicativo
+Marte       congiunzione    Nodo Nord     1°41'  applicativo
+Marte       opposizione     Nodo Sud      1°41'  applicativo
+Giove       quadrato        Nettuno       1°46'  applicativo
+Mercurio    congiunzione    Venere        1°47'  separativo
+Venere      opposizione     Giove         1°56'  applicativo
+Mercurio    quadrato        Nettuno       1°57'  applicativo
+Luna        sestile         Nodo Sud      2°41'  separativo
+Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        opposizione     Venere        3°25'  applicativo
+Luna        quadrato        Nettuno       3°35'  applicativo
+Mercurio    opposizione     Giove         3°43'  applicativo
+Mercurio    trigono         Nodo Sud      4°19'  separativo
+Luna        trigono         Marte         4°22'  separativo
+Sole        trigono         Nettuno       4°26'  applicativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        congiunzione    Giove         5°21'  applicativo
+Sole        opposizione     Urano         5°22'  applicativo
+Urano       congiunzione    Plutone       5°52'  applicativo
+Mercurio    sestile         Marte         6°00'  separativo
+Marte       congiunzione    Saturno       6°05'  separativo
+Marte       trigono         Giove         9°43'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 2  aria 2  acqua 2      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 1  terra 1  aria 1  acqua 0      | cardinale 3  fisso 0  mutevole 0
+Assi     fuoco 2  terra 0  aria 0  acqua 0      | cardinale 1  fisso 1  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      10
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   11
+Can   Luna       Luna       12
+Leo   Sole       Sole       1
+Ver   Mercurio   Mercurio   2 3
+Bil   Venere     Venere     4
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      5
+Cap   Saturno    Saturno    6
+Acq   Saturno    Urano      7
+Pes   Giove      Nettuno    8 9
+Tradiz. — domicilio Marte; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Marte; esilio —
+Lilly (a richiesta): Lilly, Christian Astrology (1647), pp. 104-105: esaltazioni col grado e i Nodi, triplicità di giorno e di notte, termini «according to Ptolomy», facce caldee.
+Triplicità: reggente diurno, dalla setta del tema.
+Corpo       domic.    esalt.    tripl.    termine   faccia    | dignità
+Sole        Giove     Venere    Marte     Marte     Marte     | —
+Luna        Sole      —         Sole      Giove     Marte     | —
+Mercurio    Saturno   —         Saturno   Giove     Luna      | —
+Venere      Saturno   —         Saturno   Marte     Luna      | —
+Marte       Marte     Sole      Sole      Mercurio  Sole      | domicilio
+Giove       Sole      —         Sole      Marte     Marte     | —
+Saturno     Marte     Sole      Sole      Venere    Sole      | caduta
+Urano       Mercurio  Mercurio  Venere    Marte     Mercurio  | —
+Nettuno     Marte     —         Marte     Mercurio  Venere    | —
+Plutone     Mercurio  Mercurio  Venere    Saturno   Mercurio  | —
+Nodo Nord   Marte     Sole      Sole      Mercurio  Venere    | —
+Nodo Sud    Venere    Saturno   Saturno   Mercurio  Giove     | —
+Ricezioni: Lilly, p. 112 (mutua, per «any essentiall dignity») e p. 176 (semplice), sulla tavola di p. 104.
+Mutue — Sole e Marte (esaltazione e triplicità e faccia / triplicità e termine e faccia); Sole e Giove (domicilio e triplicità / domicilio); Venere e Saturno (termine / domicilio e triplicità)
+Semplici — Sole riceve Luna (domicilio e triplicità); Sole riceve Marte (esaltazione e triplicità e faccia); Sole riceve Giove (domicilio e triplicità); Sole riceve Saturno (esaltazione e triplicità e faccia); Luna riceve Mercurio (faccia); Luna riceve Venere (faccia); Mercurio riceve Marte (termine); Venere riceve Sole (esaltazione); Venere riceve Saturno (termine); Marte riceve Sole (triplicità e termine e faccia); Marte riceve Luna (faccia); Marte riceve Venere (termine); Marte riceve Giove (termine e faccia); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Giove riceve Luna (termine); Giove riceve Mercurio (termine); Saturno riceve Mercurio (domicilio e triplicità); Saturno riceve Venere (domicilio e triplicità)
+
+CONDIZIONI (LILLY)
+Fonte: Lilly, Christian Astrology (1647): punti dalla tavola di p. 115, applicata come a pp. 177-181; casa con la regola dei cinque gradi (p. 33), moto medio dal libro I (pp. 57-80), Sole a p. 113, orientale e occidentale e assedio a p. 114, partile a p. 106, antiscion a p. 90, Ascendente e Via Combusta a p. 122; la Parte di Fortuna da p. 144 e la sua tavola a p. 145.
+Lettura: Sotto i raggi entro 17° in qualunque segno, come dice p. 113; la combustione (8°30') solo nello stesso segno. Nell'esempio di pp. 179-180 Lilly dà «Free from Combustion» a Mercurio e alla Luna, che la regola mette sotto i raggi.
+Lettura: Ricezione mutua per domicilio o per esaltazione: conta come dignità («shall have Dignities», p. 115), e chi ce l'ha non è peregrino.
+Lettura: Veloce o lento confrontando il moto col segno con la media: un retrogrado è sempre lento, come il Saturno di p. 178.
+Lettura: Assediato: fra Saturno e Marte nello stesso segno, come nell'esempio di p. 114.
+Lettura: Stelle in longitudine ed entro 5° tutte e tre: Algol per la tavola, Spica per l'esempio di p. 179, Regolo come loro. A p. 179 Lilly scrive «within six degrees» per Venere, ma non conta Regolo alla Luna, che il motore mette a 5°40'.
+Lettura: Parte di Fortuna (p. 145): congiunzione, aspetti e opposizione coi pianeti entro la metà dell'orbita del pianeta (p. 107), perché la Parte un'orbita sua non ce l'ha; coi Nodi, che non ne hanno, partile.
+Lettura: Parte di Fortuna: la casa con la regola dei cinque gradi e la riga «Not Combust, or under the ☉ Beams», come stampate. A p. 180 Lilly la mette in seconda a più di cinque gradi dalla cuspide e non le conta quella riga.
+Lettura: Parte di Fortuna: combusta entro 8°30' dal Sole nello stesso segno, cazimi compreso; sotto i raggi entro 17°, e lì non prende né l'una né l'altra riga; libera oltre.
+Istante: ora di Sole (9ª diurna, giorno di Marte, 14:09-15:07); Ascendente a 10°30'; Luna non in Via Combusta
+Non calcolato: stelle (Regolo, Spica, Algol): manca il catalogo delle stelle (sefstars.txt)
+Corpo      casa dal Sole                fase        moto
+Sole       8    —                       —           veloce
+Luna       1    150°50' libero          occidentale veloce, peregrino
+Mercurio   7    27°32' libero           orientale   lento, peregrino
+Venere     7    25°45' libero           orientale   veloce, peregrino
+Marte      9    26°29' libero           occidentale veloce
+Giove      2    156°12' libero          occidentale lento, retrogrado
+Saturno    9    20°23' libero           occidentale veloce, peregrino
+Conto di p. 115: fortezze | debilità | differenza
+Sole       ricezione per domicilio con Giove 5, veloce 2 = 7 | casa 8 2 = 2 | +5
+Luna       casa 1 5, veloce 2, crescente 2, libero dal Sole 5 = 14 | peregrino 5 = 5 | +9
+Mercurio   casa 7 4, diretto 4, libero dal Sole 5 = 13 | peregrino 5, lento 2, orientale 2 = 9 | +4
+Venere     casa 7 4, diretto 4, veloce 2, libero dal Sole 5 = 15 | peregrino 5, orientale 2 = 7 | +8
+Marte      domicilio 5, casa 9 2, diretto 4, veloce 2, libero dal Sole 5 = 18 | occidentale 2 = 2 | +16
+Giove      ricezione per domicilio con Sole 5, casa 2 3, libero dal Sole 5 = 13 | retrogrado 5, lento 2, occidentale 2 = 9 | +4
+Saturno    casa 9 2, diretto 4, veloce 2, libero dal Sole 5 = 13 | caduta 4, peregrino 5, occidentale 2 = 11 | +2
+Parte di Fortuna (p. 144, Asc + Luna − Sole di giorno e di notte) a 11°21' Cap, casa 6; conto di p. 145: libero dal Sole 5 = 5 | segno capricorno 5, casa 6 4, quadrato Saturno 3 = 12 | -7
+Antiscia: Sole 7°57' Bil, Luna 7°07' Tor, Mercurio 5°29' Sco, Venere 3°42' Sco, Marte 11°29' Ver, Giove 1°45' Tor, Saturno 17°34' Ver; il contrantiscion è il punto opposto.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TEMA NATALE — 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-03-12T13:30:00Z
+Tempo siderale locale: 01:48:06 | Settore: diurna
+
+CORPI
+Sole        22°03' Pes    casa  8
+Luna        22°53' Leo    casa  1
+Mercurio    24°31' Acq    casa  7
+Venere      26°18' Acq    casa  7
+Marte       18°31' Ari    casa  9
+Giove       28°15' Leo  R casa  1
+Saturno     12°26' Ari    casa  9
+Urano       27°24' Ver  R casa  3
+Nettuno     26°29' Sco  R casa  4
+Plutone     21°32' Ver  R casa  2
+Nodo Nord   20°12' Ari  R casa  9
+Nodo Sud    20°12' Bil  R casa  3
+Fortuna     11°21' Cap    casa 6  (formula: settore)
+
+ASSI
+ASC 10°30' Leo   MC  29°04' Ari
+DSC 10°30' Acq   IC  29°04' Bil
+
+CUSPIDI
+ 1. 10°30' Leo   2. 1°26' Ver    3. 27°07' Ver 
+ 4. 29°04' Bil   5. 5°29' Sag    6. 10°29' Cap 
+ 7. 10°30' Acq   8. 1°26' Pes    9. 27°07' Pes 
+10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°10'  applicativo
+Sole        opposizione     Plutone       0°31'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        opposizione     Mercurio      1°38'  applicativo
+Marte       congiunzione    Nodo Nord     1°41'  applicativo
+Marte       opposizione     Nodo Sud      1°41'  applicativo
+Giove       quadrato        Nettuno       1°46'  applicativo
+Mercurio    congiunzione    Venere        1°47'  separativo
+Venere      opposizione     Giove         1°56'  applicativo
+Mercurio    quadrato        Nettuno       1°57'  applicativo
+Luna        sestile         Nodo Sud      2°41'  separativo
+Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        opposizione     Venere        3°25'  applicativo
+Luna        quadrato        Nettuno       3°35'  applicativo
+Mercurio    opposizione     Giove         3°43'  applicativo
+Mercurio    trigono         Nodo Sud      4°19'  separativo
+Luna        trigono         Marte         4°22'  separativo
+Sole        trigono         Nettuno       4°26'  applicativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        congiunzione    Giove         5°21'  applicativo
+Sole        opposizione     Urano         5°22'  applicativo
+Urano       congiunzione    Plutone       5°52'  applicativo
+Mercurio    sestile         Marte         6°00'  separativo
+Marte       congiunzione    Saturno       6°05'  separativo
+Marte       trigono         Giove         9°43'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 2  aria 2  acqua 2      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 1  terra 1  aria 1  acqua 0      | cardinale 3  fisso 0  mutevole 0
+Assi     fuoco 2  terra 0  aria 0  acqua 0      | cardinale 1  fisso 1  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      10
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   11
+Can   Luna       Luna       12
+Leo   Sole       Sole       1
+Ver   Mercurio   Mercurio   2 3
+Bil   Venere     Venere     4
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      5
+Cap   Saturno    Saturno    6
+Acq   Saturno    Urano      7
+Pes   Giove      Nettuno    8 9
+Tradiz. — domicilio Marte; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Marte; esilio —
+Tolomeo (a richiesta): Tolomeo, Tetrabiblos, ed. Robbins (Loeb 1940): domicili I.17, esaltazioni per segno e cadute I.19, triplicità I.18 coi co-reggenti dell'acqua, termini «secondo Tolomeo» I.21 dalla tavola greca di p. 106; niente facce (I.23), niente esilio, niente punteggio.
+Termini: tavola greca di Robbins, p. 106 (cod. Vat. gr. 1453), le cui somme per pianeta (Saturno 57, Giove 79, Marte 66, Venere 82, Mercurio 76) sono quelle dei termini egizi, come Tolomeo dice a p. 103. Proclo dà doppie lezioni in Toro, Cancro, Leone, Bilancia, Scorpione, Capricorno e Pesci (nota a pp. 106-107). Nel Leone la tavola mette primo Giove, il testo di p. 105 Saturno: qui si segue la tavola.
+Triangolo: i signori di I.18, e chi lo governa di giorno, dalla setta del tema.
+Corpo       domic.    esalt.    triangolo            governa        termine   | dignità
+Sole        Giove     Venere    Marte+Luna+Venere    Marte+Venere   Marte     | —
+Luna        Sole      —         Sole+Giove           Sole           Venere    | —
+Mercurio    Saturno   —         Saturno+Mercurio     Saturno        Giove     | triplicità
+Venere      Saturno   —         Saturno+Mercurio     Saturno        Marte     | —
+Marte       Marte     Sole      Sole+Giove           Sole           Mercurio  | domicilio
+Giove       Sole      —         Sole+Giove           Sole           Marte     | triplicità
+Saturno     Marte     Sole      Sole+Giove           Sole           Venere    | caduta
+Urano       Mercurio  Mercurio  Luna+Venere          Venere         Marte     | —
+Nettuno     Marte     —         Marte+Luna+Venere    Marte+Venere   Mercurio  | —
+Plutone     Mercurio  Mercurio  Luna+Venere          Venere         Saturno   | —
+Nodo Nord   Marte     Sole      Sole+Giove           Sole           Mercurio  | —
+Nodo Sud    Venere    Saturno   Saturno+Mercurio     Saturno        Giove     | —
+Ricezioni: Tolomeo non definisce la ricezione: queste sono di Lilly (p. 112 mutua, p. 176 semplice) per domicilio ed esaltazione, che coincidono con Tolomeo I.17 e I.19. Sulle triplicità e i termini di Tolomeo non si contano, per non mescolare le due scuole.
+Mutue — Sole e Giove (domicilio / domicilio)
+Semplici — Sole riceve Luna (domicilio); Sole riceve Marte (esaltazione); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Venere riceve Sole (esaltazione); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Saturno riceve Mercurio (domicilio); Saturno riceve Venere (domicilio)
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TEMA NATALE — 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-03-12T13:30:00Z
+Tempo siderale locale: 01:48:06 | Settore: diurna
+
+CORPI
+Sole        22°03' Pes    casa  8
+Luna        22°53' Leo    casa  1
+Mercurio    24°31' Acq    casa  7
+Venere      26°18' Acq    casa  7
+Marte       18°31' Ari    casa  9
+Giove       28°15' Leo  R casa  1
+Saturno     12°26' Ari    casa  9
+Urano       27°24' Ver  R casa  3
+Nettuno     26°29' Sco  R casa  4
+Plutone     21°32' Ver  R casa  2
+Nodo Nord   20°12' Ari  R casa  9
+Nodo Sud    20°12' Bil  R casa  3
+Fortuna     11°21' Cap    casa 6  (formula: settore)
+
+ASSI
+ASC 10°30' Leo   MC  29°04' Ari
+DSC 10°30' Acq   IC  29°04' Bil
+
+CUSPIDI
+ 1. 10°30' Leo   2. 1°26' Ver    3. 27°07' Ver 
+ 4. 29°04' Bil   5. 5°29' Sag    6. 10°29' Cap 
+ 7. 10°30' Acq   8. 1°26' Pes    9. 27°07' Pes 
+10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°10'  applicativo
+Sole        opposizione     Plutone       0°31'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        opposizione     Mercurio      1°38'  applicativo
+Marte       congiunzione    Nodo Nord     1°41'  applicativo
+Marte       opposizione     Nodo Sud      1°41'  applicativo
+Giove       quadrato        Nettuno       1°46'  applicativo
+Mercurio    congiunzione    Venere        1°47'  separativo
+Venere      opposizione     Giove         1°56'  applicativo
+Mercurio    quadrato        Nettuno       1°57'  applicativo
+Luna        sestile         Nodo Sud      2°41'  separativo
+Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        opposizione     Venere        3°25'  applicativo
+Luna        quadrato        Nettuno       3°35'  applicativo
+Mercurio    opposizione     Giove         3°43'  applicativo
+Mercurio    trigono         Nodo Sud      4°19'  separativo
+Luna        trigono         Marte         4°22'  separativo
+Sole        trigono         Nettuno       4°26'  applicativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        congiunzione    Giove         5°21'  applicativo
+Sole        opposizione     Urano         5°22'  applicativo
+Urano       congiunzione    Plutone       5°52'  applicativo
+Mercurio    sestile         Marte         6°00'  separativo
+Marte       congiunzione    Saturno       6°05'  separativo
+Marte       trigono         Giove         9°43'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 2  aria 2  acqua 2      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 1  terra 1  aria 1  acqua 0      | cardinale 3  fisso 0  mutevole 0
+Assi     fuoco 2  terra 0  aria 0  acqua 0      | cardinale 1  fisso 1  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      10
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   11
+Can   Luna       Luna       12
+Leo   Sole       Sole       1
+Ver   Mercurio   Mercurio   2 3
+Bil   Venere     Venere     4
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      5
+Cap   Saturno    Saturno    6
+Acq   Saturno    Urano      7
+Pes   Giove      Nettuno    8 9
+Tradiz. — domicilio Marte; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Marte; esilio —
+Bonatti (a richiesta): Bonatti, Decem tractatus astronomiae (Ratdolt 1491), tratt. II, parte 2: domicili cap. VI, esilio cap. VII, esaltazioni col grado e i Nodi cap. VIII, cadute cap. X, triplicità coi tre signori cap. XI, termini cap. XIV, facce caldee cap. XVII (ff. 14v-21r); niente punteggio.
+Termini: tavola del cap. XIV (f. 19v), quelli che Bonatti dice di Tolomeo, con le somme dei termini egizi (Saturno 57, Giove 79, Marte 66, Venere 82, Mercurio 76). Uguali alla tavola greca di Robbins in undici segni; nel Leone Saturno è primo e Giove ultimo, come la fine del cap. XIV spiega (f. 20r) e come Tolomeo scrive a p. 105.
+Triplicità: i tre signori del cap. XI (giorno+notte+partecipe), e chi la governa di giorno, dalla setta del tema.
+Corpo       domic.    esalt.    triplicità                 governa   termine   faccia    | dignità
+Sole        Giove     Venere    Venere+Marte+Luna          Venere    Marte     Marte     | —
+Luna        Sole      —         Sole+Giove+Saturno         Sole      Venere    Marte     | —
+Mercurio    Saturno   —         Saturno+Mercurio+Giove     Saturno   Giove     Luna      | triplicità
+Venere      Saturno   —         Saturno+Mercurio+Giove     Saturno   Marte     Luna      | —
+Marte       Marte     Sole      Sole+Giove+Saturno         Sole      Mercurio  Sole      | domicilio
+Giove       Sole      —         Sole+Giove+Saturno         Sole      Giove     Marte     | triplicità, termine
+Saturno     Marte     Sole      Sole+Giove+Saturno         Sole      Venere    Sole      | triplicità, caduta
+Urano       Mercurio  Mercurio  Venere+Luna+Marte          Venere    Marte     Mercurio  | —
+Nettuno     Marte     —         Venere+Marte+Luna          Venere    Mercurio  Venere    | —
+Plutone     Mercurio  Mercurio  Venere+Luna+Marte          Venere    Saturno   Mercurio  | —
+Nodo Nord   Marte     Sole      Sole+Giove+Saturno         Sole      Mercurio  Venere    | —
+Nodo Sud    Venere    Saturno   Saturno+Mercurio+Giove     Saturno   Giove     Giove     | —
+Ricezioni: Bonatti, tratt. III, parte 2: la ricezione nasce da un'applicazione (PDF pp. 167-168), e chi si applica è ricevuto dal signore del domicilio, dell'esaltazione o di due dignità minori insieme (termine e triplicità, termine e faccia, faccia e triplicità), mai di una sola; la triplicità per tutti e tre i signori. L'applicazione come il cap. 4 (p. 158): il più leggero, nell'ordine delle sfere dalla Luna a Saturno, per corpo nello stesso segno o per sestile, quadrato e trigono (l'opposizione il passo non la nomina), con meno gradi nel suo segno del più pesante e sei gradi o meno fra i due; il moto retrogrado non conta. Le orbite che Bonatti dà a p. 159 (Saturno 9, Giove 9, Marte 8, Sole 15, Venere 7, Mercurio 7, Luna 12, tratt. III, parte 1) non sono usate. Non ci sono ricezioni mutue: l'applicazione va in un verso solo.
+Mutue — —
+Semplici — —
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TEMA NATALE — 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-03-12T13:30:00Z
+Tempo siderale locale: 01:48:06 | Settore: diurna
+
+CORPI
+Sole        22°03' Pes    casa  8
+Luna        22°53' Leo    casa  1
+Mercurio    24°31' Acq    casa  7
+Venere      26°18' Acq    casa  7
+Marte       18°31' Ari    casa  9
+Giove       28°15' Leo  R casa  1
+Saturno     12°26' Ari    casa  9
+Urano       27°24' Ver  R casa  3
+Nettuno     26°29' Sco  R casa  4
+Plutone     21°32' Ver  R casa  2
+Nodo Nord   20°12' Ari  R casa  9
+Nodo Sud    20°12' Bil  R casa  3
+Fortuna     11°21' Cap    casa 6  (formula: settore)
+
+ASSI
+ASC 10°30' Leo   MC  29°04' Ari
+DSC 10°30' Acq   IC  29°04' Bil
+
+CUSPIDI
+ 1. 10°30' Leo   2. 1°26' Ver    3. 27°07' Ver 
+ 4. 29°04' Bil   5. 5°29' Sag    6. 10°29' Cap 
+ 7. 10°30' Acq   8. 1°26' Pes    9. 27°07' Pes 
+10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      quadrato        Nettuno       0°10'  applicativo
+Sole        opposizione     Plutone       0°31'  separativo
+Urano       sestile         Nettuno       0°56'  applicativo
+Luna        opposizione     Mercurio      1°38'  applicativo
+Marte       congiunzione    Nodo Nord     1°41'  applicativo
+Marte       opposizione     Nodo Sud      1°41'  applicativo
+Giove       quadrato        Nettuno       1°46'  applicativo
+Mercurio    congiunzione    Venere        1°47'  separativo
+Venere      opposizione     Giove         1°56'  applicativo
+Mercurio    quadrato        Nettuno       1°57'  applicativo
+Luna        sestile         Nodo Sud      2°41'  separativo
+Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        opposizione     Venere        3°25'  applicativo
+Luna        quadrato        Nettuno       3°35'  applicativo
+Mercurio    opposizione     Giove         3°43'  applicativo
+Mercurio    trigono         Nodo Sud      4°19'  separativo
+Luna        trigono         Marte         4°22'  separativo
+Sole        trigono         Nettuno       4°26'  applicativo
+Nettuno     sestile         Plutone       4°57'  separativo
+Luna        congiunzione    Giove         5°21'  applicativo
+Sole        opposizione     Urano         5°22'  applicativo
+Urano       congiunzione    Plutone       5°52'  applicativo
+Mercurio    sestile         Marte         6°00'  separativo
+Marte       congiunzione    Saturno       6°05'  separativo
+Marte       trigono         Giove         9°43'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 2  aria 2  acqua 2      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 1  terra 1  aria 1  acqua 0      | cardinale 3  fisso 0  mutevole 0
+Assi     fuoco 2  terra 0  aria 0  acqua 0      | cardinale 1  fisso 1  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      10
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   11
+Can   Luna       Luna       12
+Leo   Sole       Sole       1
+Ver   Mercurio   Mercurio   2 3
+Bil   Venere     Venere     4
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      5
+Cap   Saturno    Saturno    6
+Acq   Saturno    Urano      7
+Pes   Giove      Nettuno    8 9
+Tradiz. — domicilio Marte; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Marte; esilio —
+Valente (a richiesta): Vettio Valente, Anthologiae, ed. Kroll (1908): domicili I.2, esaltazioni col grado e cadute al grado opposto III.4 (p. 140), triangoli coi tre signori ordinati per setta II.1 (pp. 55-56), termini I.3 nell'ed. Pingree (1986); niente Nodi, facce, esilio né punteggio.
+Termini: Valente I.3 nell'edizione critica di Pingree (Teubner 1986, pp. 13-18). In undici segni sono gli egizi, quelli della tavola che Tolomeo riferisce (Tetrabiblos I.21, ed. Robbins, p. 96): nell'Ariete Giove 6 e Mercurio 8 mancano nel codice M e Pingree li integra dalla copia di Rhosus, nello Scorpione legge Giove 5 con Rhosus contro il 6 di M (che in Kroll fa sommare 31). Nella Bilancia Valente ha numeri suoi, Saturno 6, Mercurio 5, Giove 8, Venere 7, Marte 4, che Pingree stampa senza note: gli egizi danno Mercurio 8, Giove 7, Marte 2. Somme per pianeta: Saturno 57, Giove 80, Marte 68, Venere 82, Mercurio 73.
+Triangolo: i tre signori di II.1 (giorno+notte+terzo), e il loro ordine di giorno, dalla setta del tema.
+Corpo       domic.    esalt.    triangolo                  ordine                     termine   | dignità
+Sole        Giove     Venere    Venere+Marte+Luna          Venere>Marte>Luna          Marte     | —
+Luna        Sole      —         Sole+Giove+Saturno         Sole>Giove>Saturno         Mercurio  | —
+Mercurio    Saturno   —         Saturno+Mercurio+Giove     Saturno>Mercurio>Giove     Marte     | triplicità
+Venere      Saturno   —         Saturno+Mercurio+Giove     Saturno>Mercurio>Giove     Saturno   | —
+Marte       Marte     Sole      Sole+Giove+Saturno         Sole>Giove>Saturno         Mercurio  | domicilio
+Giove       Sole      —         Sole+Giove+Saturno         Sole>Giove>Saturno         Marte     | triplicità
+Saturno     Marte     Sole      Sole+Giove+Saturno         Sole>Giove>Saturno         Mercurio  | triplicità, caduta
+Urano       Mercurio  Mercurio  Venere+Luna+Marte          Venere>Luna>Marte          Marte     | —
+Nettuno     Marte     —         Venere+Marte+Luna          Venere>Marte>Luna          Saturno   | —
+Plutone     Mercurio  Mercurio  Venere+Luna+Marte          Venere>Luna>Marte          Marte     | —
+Nodo Nord   Marte     Sole      Sole+Giove+Saturno         Sole>Giove>Saturno         Marte     | —
+Nodo Sud    Venere    Saturno   Saturno+Mercurio+Giove     Saturno>Mercurio>Giove     Venere    | —
+Ricezioni: Valente non definisce una ricezione fra due pianeti (il suo ὑποδοχεύς, II.31, ed. Kroll pp. 102-105, è il signore del segno): queste sono di Lilly (p. 112 mutua, p. 176 semplice) per domicilio ed esaltazione. Sui triangoli e i termini di Valente non si contano, per non mescolare le scuole.
+Mutue — Sole e Giove (domicilio / domicilio)
+Semplici — Sole riceve Luna (domicilio); Sole riceve Marte (esaltazione); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Venere riceve Sole (esaltazione); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Saturno riceve Mercurio (domicilio); Saturno riceve Venere (domicilio)
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+CIELO — 2026-10-30 (ora non indicata, mezzogiorno locale)
+Zodiaco: tropicale | Effemeridi: moshier | UT: 2026-10-30T11:00:00Z
+Senza luogo: posizioni valide ovunque, nessun asse e nessuna casa.
+
+CORPI
+Sole        7°02' Sco    
+Luna        5°24' Can    
+Mercurio    18°13' Sco  R
+Venere      27°03' Bil  R
+Marte       17°50' Leo   
+Giove       24°08' Leo   
+Saturno     9°23' Ari   R
+Urano       4°44' Gem   R
+Nettuno     2°07' Ari   R
+Plutone     3°07' Acq    
+Nodo Nord   26°09' Acq  R
+Nodo Sud    26°09' Leo  R
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Mercurio    quadrato        Marte         0°23'  applicativo
+Venere      trigono         Nodo Nord     0°53'  applicativo
+Venere      sestile         Nodo Sud      0°53'  applicativo
+Nettuno     sestile         Plutone       1°00'  separativo
+Urano       trigono         Plutone       1°37'  applicativo
+Sole        trigono         Luna          1°39'  applicativo
+Giove       opposizione     Nodo Nord     2°01'  applicativo
+Giove       congiunzione    Nodo Sud      2°01'  applicativo
+Urano       sestile         Nettuno       2°37'  applicativo
+Venere      sestile         Giove         2°55'  applicativo
+Luna        quadrato        Nettuno       3°17'  separativo
+Sole        quadrato        Plutone       3°55'  separativo
+Luna        quadrato        Saturno       3°59'  applicativo
+Saturno     sestile         Urano         4°39'  applicativo
+Mercurio    quadrato        Giove         5°55'  separativo
+Venere      quadrato        Plutone       6°04'  separativo
+Marte       congiunzione    Giove         6°18'  applicativo
+Saturno     congiunzione    Nettuno       7°16'  applicativo
+Luna        trigono         Venere        8°21'  separativo
+Marte       trigono         Saturno       8°27'  separativo
+Sole        congiunzione    Venere        9°59'  separativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 0  aria 3  acqua 3      | cardinale 4  fisso 5  mutevole 1
+Punti    fuoco 1  terra 0  aria 1  acqua 0      | cardinale 0  fisso 2  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Segno tradiz.    moderno
+Ari   Marte      Marte
+Tor   Venere     Venere
+Gem   Mercurio   Mercurio
+Can   Luna       Luna
+Leo   Sole       Sole
+Ver   Mercurio   Mercurio
+Bil   Venere     Venere
+Sco   Marte      Plutone
+Sag   Giove      Giove
+Cap   Saturno    Saturno
+Acq   Saturno    Urano
+Pes   Giove      Nettuno
+Tradiz. — domicilio Luna, Venere; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Luna, Venere; esilio —
+Lilly (a richiesta): Lilly, Christian Astrology (1647), pp. 104-105: esaltazioni col grado e i Nodi, triplicità di giorno e di notte, termini «according to Ptolomy», facce caldee.
+Triplicità: senza l'ora e il luogo la setta manca, e il reggente c'è solo nell'acqua, dove è lo stesso di giorno e di notte.
+Corpo       domic.    esalt.    tripl.    termine   faccia    | dignità
+Sole        Marte     —         Marte     Giove     Marte     | —
+Luna        Luna      Giove     Marte     Marte     Venere    | domicilio
+Mercurio    Marte     —         Marte     Venere    Sole      | —
+Venere      Venere    Saturno   —         Marte     Giove     | domicilio
+Marte       Sole      —         —         Venere    Giove     | —
+Giove       Sole      —         —         Giove     Marte     | termine
+Saturno     Marte     Sole      —         Venere    Marte     | caduta
+Urano       Mercurio  Nodo Nord —         Mercurio  Giove     | —
+Nettuno     Marte     Sole      —         Giove     Marte     | —
+Plutone     Saturno   —         —         Saturno   Venere    | —
+Nodo Nord   Saturno   —         —         Marte     Luna      | —
+Nodo Sud    Sole      —         —         Marte     Marte     | —
+Ricezioni: Lilly, p. 112 (mutua, per «any essentiall dignity») e p. 176 (semplice), sulla tavola di p. 104.
+Mutue — Sole e Marte (domicilio / domicilio e triplicità e faccia); Sole e Giove (domicilio / termine); Venere e Marte (termine / termine); Venere e Saturno (termine / esaltazione); Marte e Giove (faccia / faccia)
+Semplici — Sole riceve Mercurio (faccia); Sole riceve Marte (domicilio); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Venere riceve Luna (faccia); Venere riceve Mercurio (termine); Venere riceve Marte (termine); Venere riceve Saturno (termine); Marte riceve Sole (domicilio e triplicità e faccia); Marte riceve Luna (triplicità e termine); Marte riceve Mercurio (domicilio e triplicità); Marte riceve Venere (termine); Marte riceve Giove (faccia); Marte riceve Saturno (domicilio e faccia); Giove riceve Sole (termine); Giove riceve Luna (esaltazione); Giove riceve Venere (faccia); Giove riceve Marte (faccia); Saturno riceve Venere (esaltazione)
+
+CONDIZIONI (LILLY)
+Fonte: Lilly, Christian Astrology (1647): punti dalla tavola di p. 115, applicata come a pp. 177-181; casa con la regola dei cinque gradi (p. 33), moto medio dal libro I (pp. 57-80), Sole a p. 113, orientale e occidentale e assedio a p. 114, partile a p. 106, antiscion a p. 90, Ascendente e Via Combusta a p. 122; la Parte di Fortuna da p. 144 e la sua tavola a p. 145.
+Lettura: Sotto i raggi entro 17° in qualunque segno, come dice p. 113; la combustione (8°30') solo nello stesso segno. Nell'esempio di pp. 179-180 Lilly dà «Free from Combustion» a Mercurio e alla Luna, che la regola mette sotto i raggi.
+Lettura: Ricezione mutua per domicilio o per esaltazione: conta come dignità («shall have Dignities», p. 115), e chi ce l'ha non è peregrino.
+Lettura: Veloce o lento confrontando il moto col segno con la media: un retrogrado è sempre lento, come il Saturno di p. 178.
+Lettura: Assediato: fra Saturno e Marte nello stesso segno, come nell'esempio di p. 114.
+Lettura: Stelle in longitudine ed entro 5° tutte e tre: Algol per la tavola, Spica per l'esempio di p. 179, Regolo come loro. A p. 179 Lilly scrive «within six degrees» per Venere, ma non conta Regolo alla Luna, che il motore mette a 5°40'.
+Lettura: Parte di Fortuna (p. 145): congiunzione, aspetti e opposizione coi pianeti entro la metà dell'orbita del pianeta (p. 107), perché la Parte un'orbita sua non ce l'ha; coi Nodi, che non ne hanno, partile.
+Lettura: Parte di Fortuna: la casa con la regola dei cinque gradi e la riga «Not Combust, or under the ☉ Beams», come stampate. A p. 180 Lilly la mette in seconda a più di cinque gradi dalla cuspide e non le conta quella riga.
+Lettura: Parte di Fortuna: combusta entro 8°30' dal Sole nello stesso segno, cazimi compreso; sotto i raggi entro 17°, e lì non prende né l'una né l'altra riga; libera oltre.
+Istante: Luna non in Via Combusta
+Non calcolato: casa: senza l'ora e il luogo le case non ci sono
+Non calcolato: stelle (Regolo, Spica, Algol): manca il catalogo delle stelle (sefstars.txt)
+Non calcolato: Parte di Fortuna: senza l'ora e il luogo l'Ascendente e le case non ci sono
+Corpo      casa dal Sole                fase        moto
+Sole       —    —                       —           veloce
+Luna       —    121°39' libero          orientale   veloce
+Mercurio   —    11°11' sotto i raggi    occidentale lento, retrogrado, peregrino
+Venere     —    9°59' sotto i raggi     orientale   lento, retrogrado
+Marte      —    79°12' libero           orientale   lento
+Giove      —    72°54' libero           orientale   veloce
+Saturno    —    152°21' libero          occidentale lento, retrogrado, peregrino
+Conto di p. 115: fortezze | debilità | differenza
+Sole       ricezione per domicilio con Marte 5, veloce 2 = 7 | — = 0 | +7
+Luna       domicilio 5, veloce 2, libero dal Sole 5 = 12 | calante 2 = 2 | +10
+Mercurio   occidentale 2 = 2 | peregrino 5, retrogrado 5, lento 2, sotto i raggi 4 = 16 | -14
+Venere     domicilio 5 = 5 | retrogrado 5, lento 2, orientale 2, sotto i raggi 4 = 13 | -8
+Marte      ricezione per domicilio con Sole 5, diretto 4, orientale 2, libero dal Sole 5 = 16 | lento 2 = 2 | +14
+Giove      termine 2, diretto 4, veloce 2, orientale 2, libero dal Sole 5 = 15 | — = 0 | +15
+Saturno    libero dal Sole 5 = 5 | caduta 4, peregrino 5, retrogrado 5, lento 2, occidentale 2 = 18 | -13
+Antiscia: Sole 22°58' Acq, Luna 24°36' Gem, Mercurio 11°47' Acq, Venere 2°57' Pes, Marte 12°10' Tor, Giove 5°52' Tor, Saturno 20°37' Ver; il contrantiscion è il punto opposto.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+- Ora non indicata: il cielo è quello di mezzogiorno locale. La Luna percorre circa 13° al giorno, quindi la sua posizione va presa per approssimata.
+
+════════
+
+TRANSITI — 2026-08-01 12:00 (Europe/Rome, UTC+02:00)
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Case natali: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 2026-08-01T10:00:00Z
+Luogo del transito: 41.9028N 12.4964E | TSL: 07:30:07 | Case dell'istante: placidus
+
+IN TRANSITO (casa natale, fra parentesi la casa dell'istante)
+Sole        9°11' Leo     casa 12  (10)
+Luna        11°26' Pes    casa  8  ( 5)
+Mercurio    19°52' Can    casa 12  ( 9)
+Venere      24°29' Ver    casa  2  (12)
+Marte       23°21' Gem    casa 11  ( 9)
+Giove       7°03' Leo     casa 12  (10)
+Saturno     14°43' Ari  R casa  9  ( 6)
+Urano       5°01' Gem     casa 10  ( 8)
+Nettuno     4°15' Ari   R casa  9  ( 6)
+Plutone     4°10' Acq   R casa  6  ( 4)
+Nodo Nord   0°55' Pes   R casa  7  ( 5)
+
+ASSI DELL'ISTANTE
+ASC 17°39' Bil   MC  20°50' Can
+DSC 17°39' Ari   IC  20°50' Cap
+
+CUSPIDI DELL'ISTANTE
+ 1. 17°39' Bil   2. 14°51' Sco   3. 16°20' Sag 
+ 4. 20°50' Cap   5. 24°21' Acq   6. 23°32' Pes 
+ 7. 17°39' Ari   8. 14°51' Tor   9. 16°20' Gem 
+10. 20°50' Can  11. 24°21' Leo  12. 23°32' Ver 
+
+ASPETTI (in transito → natale)
+Orbite: Robert Hand
+Mercurio    quadrato        Nodo Nord     0°20'  applicativo
+Mercurio    quadrato        Nodo Sud      0°20'  applicativo
+Marte       sestile         Luna          0°28'  separativo
+Medio Cielo quadrato        Nodo Sud      0°38'  separativo
+Medio Cielo quadrato        Nodo Nord     0°38'  separativo
+Medio Cielo sestile         Plutone       0°42'  applicativo
+Ascendente  opposizione     Marte         0°53'  applicativo
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+PASSAGGI — dal 2026-10-18 al 2026-11-01 (Europe/Rome)
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Zodiaco: tropicale
+Orbite: Robert Hand, per le finestre
+
+Data e ora locali | transitante | aspetto | punto natale | moto | finestra
+2026-10-19 18:21 Sole        trigono         Venere      D  2026-10-18 → 2026-10-20
+2026-10-19 22:33 Sole        semisestile     Nettuno     D  2026-10-18 → 2026-10-20
+2026-10-20 03:53 Marte       semiquadrato    Urano       D  2026-10-18 → 2026-10-22
+2026-10-20 05:18 Marte       trigono         Saturno     D  2026-10-18 → 2026-10-22
+2026-10-20 19:22 Mercurio    quinconce       Nodo Nord   D  2026-10-18 → 2026-10-29
+2026-10-20 19:22 Mercurio    semisestile     Nodo Sud    D  2026-10-18 → 2026-10-29
+2026-10-20 20:59 Sole        semisestile     Urano       D  2026-10-19 → 2026-10-21
+2026-10-21 07:23 Giove       congiunzione    Luna        D  2026-10-14 → 2026-10-28
+2026-10-21 12:28 Sole        biquintile      Sole        D  2026-10-20 → 2026-10-22
+2026-10-21 17:12 Sole        sestile         Giove       D  2026-10-20 → 2026-10-22
+2026-10-22 13:14 Sole        opposizione     Medio Cielo D  2026-10-21 → 2026-10-23
+2026-10-24 11:51 Nodo Nord   quadrato        Nettuno     R  2026-10-05 → 2026-11-12
+2026-10-26 22:57 Venere      opposizione     Medio Cielo R  2026-10-25 → 2026-10-28
+2026-10-27 00:08 Marte       biquintile      Sole        D  2026-10-25 → 2026-10-28
+2026-10-27 15:44 Mercurio    quinconce       Nodo Nord   R  2026-10-18 → 2026-10-29
+2026-10-27 15:44 Mercurio    semisestile     Nodo Sud    R  2026-10-18 → 2026-10-29
+2026-10-27 17:21 Nodo Nord   congiunzione    Venere      R  2026-10-08 → 2026-11-15
+2026-10-28 08:19 Sole        quintile        Luna        D  2026-10-27 → 2026-10-29
+2026-10-28 08:41 Venere      sestile         Giove       R  2026-10-26 → 2026-10-30
+2026-10-28 11:08 Saturno     semiquadrato    Mercurio    R  2026-10-14 → 2026-11-15
+2026-10-28 16:51 Venere      biquintile      Sole        R  2026-10-27 → 2026-10-30
+2026-10-29 20:09 Venere      semisestile     Urano       R  2026-10-28 → 2026-10-31
+2026-10-29 23:50 Sole        semiquadrato    Plutone     D  2026-10-28 → 2026-10-30
+2026-10-30 03:45 Mercurio    quinconce       Marte       R  2026-10-28 → 2026-10-31
+2026-10-30 06:12 Mercurio    biquintile      Saturno     R  2026-10-28 → 2026-10-31
+2026-10-30 12:14 Sole        sesquiquadrato  Sole        D  2026-10-29 → 2026-10-31
+2026-10-31 14:06 Venere      semisestile     Nettuno     R  2026-10-29 → 2026-11-02
+2026-10-31 20:22 Marte       trigono         Marte       D  2026-10-29 → 2026-11-02
+2026-10-31 22:21 Venere      trigono         Venere      R  2026-10-30 → 2026-11-03
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TRANSITI ATTIVI — dal 2026-10-18 al 2026-11-01 (Europe/Rome)
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Zodiaco: tropicale
+Orbite: Robert Hand
+
+In orbita | transitante | aspetto | punto natale | orbita | ai bordi dell'arco | esatto nell'arco
+2026-10-14 → 2026-10-18  Marte       congiunzione    Ascendente   1°00'  0°44' → —  mai; al più vicino 0°44' il 2026-10-18
+2026-10-14 → 2026-10-28  Giove       congiunzione    Luna         1°00'  0°29' → —  2026-10-21 07:23
+2026-10-02 → 2026-10-28  Saturno     trigono         Ascendente   1°00'  0°14' → —  mai; al più vicino 0°14' il 2026-10-18
+2026-10-18 → 2026-10-22  Marte       trigono         Saturno      1°00'  — → —  2026-10-20 05:18
+2026-10-25 → 2026-11-12  Giove       opposizione     Mercurio     1°00'  — → 0°05'  mai; al più vicino 0°05' il 2026-11-01
+2026-10-29 → 2026-11-02  Marte       trigono         Marte        1°00'  — → 0°35'  2026-10-31 20:22
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+INCONTRI IN CIELO — dal 2026-10-18 al 2026-11-01 (Europe/Rome)
+Orbite: Robert Hand, per le finestre
+
+Data e ora locali | più veloce | aspetto | più lento | moto | finestra
+2026-10-20 04:05 Sole        trigono         Nodo Nord   D/R  2026-10-19 → 2026-10-21
+2026-10-20 08:56 Venere      quadrato        Plutone     R/D  2026-10-18 → 2026-10-22
+2026-10-24 05:44 Venere      congiunzione    Sole        R/D  2026-10-23 → 2026-10-24
+2026-10-26 13:11 Sole        quadrato        Plutone     D/D  2026-10-25 → 2026-10-27
+2026-10-30 18:20 Mercurio    quadrato        Marte       R/D  2026-10-30 → 2026-10-31
+2026-11-01 10:31 Venere      trigono         Nodo Nord   R/R  2026-10-30 → 2026-11-03
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+EVENTI DEL CIELO — dal 2026-10-18 al 2026-11-01 (Europe/Rome)
+Zodiaco: tropicale
+
+INGRESSI NEI SEGNI
+2026-10-23 11:38 Sole        bilancia → scorpione
+2026-10-25 10:10 Venere      scorpione → bilancia  (all'indietro)
+
+STAZIONI
+2026-10-24 09:13 Mercurio    retrograda  20°59' Sco
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+ELEZIONE — dal 2026-10-24 al 2026-10-25 (Europe/Rome)
+Luogo: 41.9028N 12.4964E | Zodiaco: tropicale
+
+ORE PLANETARIE
+Ora locale | reggitore | d/n | durata | Ascendente | Luna
+— 2026-10-23
+23:48-00:55 Saturno    n 6  67m 29°01' Can  
+— 2026-10-24
+00:55-02:02 Giove      n 7  67m 12°09' Leo  
+02:02-03:09 Marte      n 8  67m 25°10' Leo  
+03:09-04:16 Sole       n 9  67m 8°13' Ver   
+04:16-05:23 Venere     n10  67m 21°22' Ver  
+05:23-06:30 Mercurio   n11  67m 4°34' Bil   
+06:30-07:37 Luna       n12  67m 17°45' Bil  
+07:37-08:30 Saturno    d 1  53m 0°50' Sco   
+08:30-09:23 Giove      d 2  53m 11°04' Sco  
+09:23-10:16 Marte      d 3  53m 21°19' Sco  
+10:16-11:08 Sole       d 4  53m 1°40' Sag   
+11:08-12:01 Venere     d 5  53m 12°18' Sag  
+12:01-12:54 Mercurio   d 6  53m 23°29' Sag  
+12:54-13:47 Luna       d 7  53m 5°35' Cap   
+13:47-14:39 Saturno    d 8  53m 19°09' Cap  
+14:39-15:32 Giove      d 9  53m 4°55' Acq   
+15:32-16:25 Marte      d10  53m 23°37' Acq  
+16:25-17:18 Sole       d11  53m 15°24' Pes  
+17:18-18:11 Venere     d12  53m 8°51' Ari   
+18:11-19:18 Mercurio   n 1  67m 1°16' Tor   
+19:18-20:25 Luna       n 2  67m 25°35' Tor  
+20:25-21:33 Saturno    n 3  67m 15°11' Gem  
+21:33-22:40 Giove      n 4  67m 1°35' Can   
+22:40-23:47 Marte      n 5  67m 16°08' Can  
+23:47-00:55 Sole       n 6  67m 29°43' Can  
+— 2026-10-25
+00:55-02:02 Venere     n 7  67m 12°53' Leo  
+02:02-02:09 Mercurio   n 8  67m 25°57' Leo  
+02:09-03:17 Luna       n 9  67m 9°03' Ver   
+03:17-04:24 Saturno    n10  67m 22°15' Ver  
+04:24-05:31 Giove      n11  67m 5°30' Bil   
+05:31-06:39 Marte      n12  67m 18°42' Bil  
+06:39-07:31 Sole       d 1  53m 1°50' Sco   
+07:31-08:24 Venere     d 2  53m 12°01' Sco  
+08:24-09:16 Mercurio   d 3  53m 22°14' Sco  
+09:16-10:09 Luna       d 4  53m 2°33' Sag   
+10:09-11:01 Saturno    d 5  53m 13°11' Sag  
+11:01-11:54 Giove      d 6  53m 24°22' Sag  
+11:54-12:46 Marte      d 7  53m 6°30' Cap   
+12:46-13:39 Sole       d 8  53m 20°09' Cap  
+13:39-14:31 Venere     d 9  53m 6°01' Acq   
+14:31-15:24 Mercurio   d10  53m 24°50' Acq  
+15:24-16:17 Luna       d11  53m 16°41' Pes  
+16:17-17:09 Saturno    d12  53m 10°03' Ari  
+17:09-18:17 Giove      n 1  68m 2°15' Tor   
+18:17-19:24 Marte      n 2  68m 26°27' Tor  
+19:24-20:32 Sole       n 3  68m 15°57' Gem  
+20:32-21:39 Venere     n 4  68m 2°18' Can   
+21:39-22:47 Mercurio   n 5  68m 16°50' Can  
+22:47-23:54 Luna       n 6  68m 0°26' Leo   
+23:54-01:02 Saturno    n 7  68m 13°38' Leo  
+
+LUNA VUOTA DI CORSO
+(nessun tratto in questo arco di tempo)
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+ELEZIONE — dal 2026-10-18 al 2026-11-01 (Europe/Rome)
+Luogo: 41.9028N 12.4964E | Zodiaco: tropicale
+Elenco filtrato: solo le ore di Giove; escluse quelle con la Luna vuota di corso
+
+ORE PLANETARIE
+Ora locale | reggitore | d/n | durata | Ascendente | Luna
+— 2026-10-18
+05:19-06:24 Giove      n11  66m 29°04' Ver  
+12:01-12:55 Giove      d 6  54m 18°19' Sag  
+— 2026-10-19
+09:19-10:13 Giove      d 3  54m 16°47' Sco  
+15:36-16:30 Giove      d10  54m 17°46' Acq  
+22:43-23:49 Giove      n 5  66m 12°39' Can  
+— 2026-10-20
+06:26-07:33 Giove      n12  66m 13°55' Bil  
+12:55-13:48 Giove      d 7  54m 1°59' Cap   
+19:23-20:29 Giove      n 2  66m 22°04' Tor  
+— 2026-10-21
+03:08-04:14 Giove      n 9  66m 5°45' Ver   
+16:28-17:22 Giove      d11  53m 11°38' Pes  
+23:48-00:55 Giove      n 6  67m 27°36' Can  
+— 2026-10-22
+07:35-08:28 Giove      d 1  53m 28°50' Bil  
+13:47-14:41 Giove      d 8  53m 17°12' Cap  
+20:27-21:34 Giove      n 3  67m 13°38' Gem  
+— 2026-10-23
+04:15-05:22 Giove      n10  67m 20°30' Ver  
+— 2026-10-24
+00:55-02:02 Giove      n 7  67m 12°09' Leo  
+08:30-09:23 Giove      d 2  53m 11°04' Sco  
+14:39-15:32 Giove      d 9  53m 4°55' Acq   
+21:33-22:40 Giove      n 4  67m 1°35' Can   
+— 2026-10-25
+04:24-05:31 Giove      n11  67m 5°30' Bil   
+11:01-11:54 Giove      d 6  53m 24°22' Sag  
+17:09-18:17 Giove      n 1  68m 2°15' Tor   
+— 2026-10-26
+01:02-02:10 Giove      n 8  68m 26°44' Leo  
+08:24-09:17 Giove      d 3  52m 23°09' Sco  
+14:31-15:23 Giove      d10  52m 26°04' Acq  
+21:39-22:47 Giove      n 5  68m 17°32' Can  
+— 2026-10-27
+05:33-06:41 Giove      n12  68m 20°38' Bil  
+11:54-12:46 Giove      d 7  52m 8°23' Cap   
+— 2026-10-28
+02:10-03:18 Giove      n 9  68m 11°33' Ver  
+09:18-10:10 Giove      d 4  52m 5°15' Sag   
+15:21-16:13 Giove      d11  52m 20°37' Pes  
+22:46-23:54 Giove      n 6  68m 2°34' Leo   
+— 2026-10-29
+06:43-07:35 Giove      d 1  52m 5°49' Sco   
+12:45-13:37 Giove      d 8  52m 24°16' Cap  
+19:20-20:29 Giove      n 3  68m 19°01' Gem  
+— 2026-10-30
+03:19-04:28 Giove      n10  68m 26°40' Ver  
+10:10-11:02 Giove      d 5  51m 17°39' Sag  
+16:11-17:02 Giove      d12  51m 16°08' Ari  
+23:54-01:03 Giove      n 7  69m 17°22' Leo  
+— 2026-10-31
+07:37-08:28 Giove      d 2  51m 17°46' Sco  
+13:36-14:27 Giove      d 9  51m 13°00' Acq  
+20:27-21:36 Giove      n 4  69m 6°35' Can   
+— 2026-11-01
+11:02-11:53 Giove      d 6  51m 0°49' Cap   
+17:00-18:09 Giove      n 1  69m 9°14' Tor   
+
+LUNA VUOTA DI CORSO
+2026-10-18 18:13 → 2026-10-19 03:40 (567 min) in capricorno, dopo quadrato a Sole, poi acquario
+2026-10-21 10:43 → 2026-10-21 14:35 (232 min) in acquario, dopo trigono a Sole, poi pesci
+2026-10-23 05:31 → 2026-10-23 21:54 (983 min) in pesci, dopo trigono a Mercurio, poi ariete
+2026-10-25 23:59 → 2026-10-26 00:35 (36 min) in ariete, dopo opposizione a Venere, poi toro
+2026-10-27 15:51 → 2026-10-28 02:02 (611 min) in toro, dopo quadrato a Giove, poi gemelli
+2026-10-29 22:43 → 2026-10-30 03:06 (263 min) in gemelli, dopo trigono a Venere, poi cancro
+2026-10-31 23:00 → 2026-11-01 05:18 (378 min) in cancro, dopo quadrato a Venere, poi leone
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+CORSO — Luna dal 2026-10-20 12:00 (ora locale, UTC+02:00) fino all'uscita dal segno
+Zodiaco: tropicale
+Luna a 16°16' Acq, nel segno dal 2026-10-19 01:40 UTC
+Aspetti tolemaici cercati con: Sole, Mercurio, Venere, Marte, Giove, Saturno
+Si separa da: opposizione a Marte, esatto il 2026-10-20 04:25
+
+EVENTI
+2026-10-20 19:42  quadrato a Mercurio, si avvicina Luna
+2026-10-21 00:49  opposizione a Giove, si avvicina Luna
+2026-10-21 10:42  trigono a Sole, si avvicina Luna
+2026-10-21 14:35  ingresso in pesci
+
+VUOTO DI CORSO
+moderna: non vuoto. Vuota se fino al cambio di segno non perfeziona più nessun aspetto tolemaico con i corpi nominati.
+  Fonte: Il criterio del calendario elettivo (election.ts): vuota dall'ultimo aspetto esatto al cambio di segno.
+Lilly: non vuoto, adesso applica a Mercurio (quadrato a 3°48'), all'uscita applica a Venere (trigono a 2°21'). Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno dopo è un'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.
+  Fonte: Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+TEMA ORARIO (LILLY) — casa 7, cuspide in capricorno
+Fonte: Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, nature dei pianeti nel libro I.
+Lettura: Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).
+Lettura: La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.
+Lettura: Proibizione: un terzo pianeta, più leggero del significatore più pesante, perfeziona con lui prima che i due si incontrino (pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.
+Lettura: Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113).
+Lettura: Refranazione: il più leggero applica in orbita all'istante e si ferma retrogrado prima di perfezionare (p. 111).
+Lettura: Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione è all'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa.
+Lettura: Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.
+Lettura: Le case dell'Ascendente e del quesito sono rette dal signore tradizionale del segno della cuspide; la figura è eretta col Regiomontano, come le figure del libro II.
+Lettura: Qualità della perfezione (p. 125): le case «good», «proper» e «friendly» sono quelle a cui la tavola delle fortezze di p. 115 dà punti positivi, cioè tutte tranne la 6, l'8 e la 12; la casa conta con la regola dei cinque gradi (p. 33).
+Lettura: Qualità della perfezione: la congiunzione si giudica nella casa del grado in cui si compie («if this ☌ … be in a Succedant house»), con le cuspidi della figura.
+Lettura: Qualità della perfezione: «have dignity in the Degrees wherein they are» (quadrato) vuol dire non peregrino (p. 112); «essentially well dignified» e «Essentially or Accidentally strong» non hanno una soglia, e non si calcolano.
+Lettura: Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita.
+
+SIGNIFICATORI
+querente        Luna       signore della 1, 3°53' Pes, in casa 9
+quesito         Saturno    signore della 7, 27°40' Pes, in casa 10
+
+PERFEZIONE
+congiunzione (congiunzione), p. 125. Il signore dell'Ascendente e quello del quesito si affrettano alla congiunzione e la perfezionano.
+  Eventi: Luna congiunzione Saturno 2026-01-23 10:33
+  Qualità, sì, p. 125: La congiunzione si compie nella prima casa o in un angolo («in the first house, or in any Angle»). In casa 10, angolare.
+  Qualità, no, p. 125: Più presto se i significatori sono veloci nel moto («swift in motion»). Luna lento, Saturno veloce, rispetto al moto medio del libro I.
+  Qualità, non calcolata, p. 125: Più presto se sono forti, per dignità essenziale o accidentale («Essentially or Accidentally strong»). Senza soglia nel testo: non calcolata. Le differenze della tavola di p. 115: Luna 12, Saturno 16.
+
+IMPEDIMENTI
+(nessuno entro la finestra)
+
+CONSIDERAZIONI PRIMA DEL GIUDIZIO
+no            p. 121 La figura è radicale quando il signore dell'ora e quello dell'Ascendente sono della stessa triplicità, lo stesso pianeta, o della stessa natura. Ora di Saturno, Ascendente cancro di Luna: nessuna delle tre.
+no            p. 122 Ascendono 0, 1 o 2 gradi di un segno, soprattutto nei segni di ascensione breve. cancro a 5.69°.
+no            p. 122 Ascendono 27, 28 o 29 gradi di un segno.
+non calcolata p. 122 La Luna negli ultimi gradi di un segno, soprattutto in Gemelli, Scorpione o Capricorno. Lilly non dice da che grado: non si calcola.
+no            p. 122 La Luna in Via Combusta, gli ultimi 15° della Bilancia e i primi 15° dello Scorpione («as some say»).
+sì            p. 122 La Luna vuota di corso, secondo la definizione di p. 112.
+no            p. 122 La cuspide della settima afflitta, o il suo signore retrogrado o impedito. Signore della settima: Saturno, diretto. Si calcola solo il retrogrado: «afflitta» e «impedito» Lilly non li misura.
+no            p. 122 Saturno nell'Ascendente, soprattutto retrogrado.
+no            p. 123 Saturno nella settima.
+no            p. 123 Il signore dell'Ascendente combusto.
+sì            p. 123 Il signore della settima sfortunato, in caduta, o nei termini dei malefici. Saturno: nel termine di Saturno. «Sfortunato» non si misura.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+CIELO — 2026-01-21 15:00 (Europe/Rome, UTC+01:00)
+Zodiaco: tropicale | Effemeridi: moshier | UT: 2026-01-21T14:00:00Z
+Luogo: 41.9028N 12.4964E | Case: regiomontano | Tempo siderale: 22:53:47 | Settore: diurna
+
+CORPI
+Sole        1°32' Acq     casa  8
+Luna        3°53' Pes     casa  9
+Mercurio    1°29' Acq     casa  8
+Venere      5°06' Acq     casa  8
+Marte       28°36' Cap    casa  8
+Giove       18°37' Can  R casa  1
+Saturno     27°40' Pes    casa 10
+Urano       27°32' Tor  R casa 11
+Nettuno     29°53' Pes    casa 10
+Plutone     3°22' Acq     casa  8
+Nodo Nord   11°05' Pes  R casa  9
+Nodo Sud    11°05' Ver  R casa  3
+
+ASSI
+ASC 5°41' Can   MC  12°03' Pes
+DSC 5°41' Cap   IC  12°03' Ver
+
+CUSPIDI
+ 1. 5°41' Can    2. 28°15' Can   3. 18°07' Leo 
+ 4. 12°03' Ver   5. 18°03' Bil   6. 2°34' Sag  
+ 7. 5°41' Cap    8. 28°15' Cap   9. 18°07' Acq 
+10. 12°03' Pes  11. 18°03' Ari  12. 2°34' Gem  
+
+ASPETTI
+Orbite: William Lilly (moieties)
+Sole        congiunzione    Mercurio      0°03'  applicativo
+Marte       sestile         Saturno       0°55'  separativo
+Mercurio    congiunzione    Marte         2°54'  separativo
+Sole        congiunzione    Marte         2°57'  separativo
+Sole        congiunzione    Venere        3°33'  separativo
+Mercurio    congiunzione    Venere        3°36'  applicativo
+Mercurio    sestile         Saturno       3°49'  separativo
+Sole        sestile         Saturno       3°52'  separativo
+Venere      congiunzione    Marte         6°30'  separativo
+Venere      sestile         Saturno       7°25'  separativo
+Giove       trigono         Saturno       9°03'  separativo
+Sole        opposizione     Giove        12°55'  separativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 0  terra 2  aria 4  acqua 4      | cardinale 2  fisso 5  mutevole 3
+Punti    fuoco 0  terra 1  aria 0  acqua 1      | cardinale 0  fisso 0  mutevole 2
+Assi     fuoco 0  terra 0  aria 0  acqua 2      | cardinale 1  fisso 0  mutevole 1
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      11
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   12
+Can   Luna       Luna       1 2
+Leo   Sole       Sole       3
+Ver   Mercurio   Mercurio   4
+Bil   Venere     Venere     5
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      6
+Cap   Saturno    Saturno    7 8
+Acq   Saturno    Urano      9
+Pes   Giove      Nettuno    10
+Tradiz. — domicilio —; esaltazione Marte, Giove; esilio Sole; caduta —
+Moderno — domicilio Nettuno; esilio Sole
+Lilly (a richiesta): Lilly, Christian Astrology (1647), pp. 104-105: esaltazioni col grado e i Nodi, triplicità di giorno e di notte, termini «according to Ptolomy», facce caldee.
+Triplicità: reggente diurno, dalla setta del tema.
+Corpo       domic.    esalt.    tripl.    termine   faccia    | dignità
+Sole        Saturno   —         Saturno   Saturno   Venere    | esilio
+Luna        Giove     Venere    Marte     Venere    Saturno   | —
+Mercurio    Saturno   —         Saturno   Saturno   Venere    | —
+Venere      Saturno   —         Saturno   Saturno   Venere    | faccia
+Marte       Saturno   Marte     Venere    Saturno   Sole      | esaltazione
+Giove       Luna      Giove     Marte     Mercurio  Mercurio  | esaltazione
+Saturno     Giove     Venere    Marte     Saturno   Marte     | termine
+Urano       Venere    Luna      Venere    Marte     Saturno   | —
+Nettuno     Giove     Venere    Marte     Saturno   Marte     | —
+Plutone     Saturno   —         Saturno   Saturno   Venere    | —
+Nodo Nord   Giove     Venere    Marte     Giove     Giove     | —
+Nodo Sud    Mercurio  Mercurio  Venere    Venere    Venere    | —
+Ricezioni: Lilly, p. 112 (mutua, per «any essentiall dignity») e p. 176 (semplice), sulla tavola di p. 104.
+Mutue — Luna e Giove (domicilio / domicilio); Venere e Saturno (esaltazione / domicilio e triplicità e termine); Marte e Saturno (triplicità e faccia / domicilio e termine)
+Semplici — Sole riceve Marte (faccia); Luna riceve Giove (domicilio); Mercurio riceve Giove (termine e faccia); Venere riceve Sole (faccia); Venere riceve Luna (esaltazione e termine); Venere riceve Mercurio (faccia); Venere riceve Marte (triplicità); Venere riceve Saturno (esaltazione); Marte riceve Luna (triplicità); Marte riceve Giove (triplicità); Marte riceve Saturno (triplicità e faccia); Giove riceve Luna (domicilio); Giove riceve Saturno (domicilio); Saturno riceve Sole (domicilio e triplicità e termine); Saturno riceve Luna (faccia); Saturno riceve Mercurio (domicilio e triplicità e termine); Saturno riceve Venere (domicilio e triplicità e termine); Saturno riceve Marte (domicilio e termine)
+
+CONDIZIONI (LILLY)
+Fonte: Lilly, Christian Astrology (1647): punti dalla tavola di p. 115, applicata come a pp. 177-181; casa con la regola dei cinque gradi (p. 33), moto medio dal libro I (pp. 57-80), Sole a p. 113, orientale e occidentale e assedio a p. 114, partile a p. 106, antiscion a p. 90, Ascendente e Via Combusta a p. 122; la Parte di Fortuna da p. 144 e la sua tavola a p. 145.
+Lettura: Sotto i raggi entro 17° in qualunque segno, come dice p. 113; la combustione (8°30') solo nello stesso segno. Nell'esempio di pp. 179-180 Lilly dà «Free from Combustion» a Mercurio e alla Luna, che la regola mette sotto i raggi.
+Lettura: Ricezione mutua per domicilio o per esaltazione: conta come dignità («shall have Dignities», p. 115), e chi ce l'ha non è peregrino.
+Lettura: Veloce o lento confrontando il moto col segno con la media: un retrogrado è sempre lento, come il Saturno di p. 178.
+Lettura: Assediato: fra Saturno e Marte nello stesso segno, come nell'esempio di p. 114.
+Lettura: Stelle in longitudine ed entro 5° tutte e tre: Algol per la tavola, Spica per l'esempio di p. 179, Regolo come loro. A p. 179 Lilly scrive «within six degrees» per Venere, ma non conta Regolo alla Luna, che il motore mette a 5°40'.
+Lettura: Parte di Fortuna (p. 145): congiunzione, aspetti e opposizione coi pianeti entro la metà dell'orbita del pianeta (p. 107), perché la Parte un'orbita sua non ce l'ha; coi Nodi, che non ne hanno, partile.
+Lettura: Parte di Fortuna: la casa con la regola dei cinque gradi e la riga «Not Combust, or under the ☉ Beams», come stampate. A p. 180 Lilly la mette in seconda a più di cinque gradi dalla cuspide e non le conta quella riga.
+Lettura: Parte di Fortuna: combusta entro 8°30' dal Sole nello stesso segno, cazimi compreso; sotto i raggi entro 17°, e lì non prende né l'una né l'altra riga; libera oltre.
+Istante: ora di Saturno (10ª diurna, giorno di Mercurio, 14:44-15:31); Ascendente a 5°41'; Luna non in Via Combusta
+Non calcolato: stelle (Regolo, Spica, Algol): manca il catalogo delle stelle (sefstars.txt)
+Corpo      casa dal Sole                fase        moto
+Sole       8    —                       —           veloce, peregrino
+Luna       9    32°21' libero           occidentale lento
+Mercurio   8    0°03' cazimi            orientale   veloce, peregrino
+Venere     8    3°33' combusto          occidentale veloce
+Marte      8    2°57' sotto i raggi     orientale   veloce
+Giove      1    167°05' libero          occidentale lento, retrogrado
+Saturno    10   56°08' libero           occidentale veloce
+Conto di p. 115: fortezze | debilità | differenza
+Sole       veloce 2 = 2 | esilio 5, peregrino 5, casa 8 2 = 12 | -10
+Luna       ricezione per domicilio con Giove 5, casa 9 2, crescente 2, libero dal Sole 5 = 14 | lento 2 = 2 | +12
+Mercurio   diretto 4, veloce 2, cazimi 5 = 11 | peregrino 5, casa 8 2, orientale 2 = 9 | +2
+Venere     faccia 1, diretto 4, veloce 2, occidentale 2 = 9 | casa 8 2, combusto 5 = 7 | +2
+Marte      esaltazione 4, diretto 4, veloce 2, orientale 2 = 12 | casa 8 2, sotto i raggi 4 = 6 | +6
+Giove      esaltazione 4, ricezione per domicilio con Luna 5, casa 1 5, libero dal Sole 5 = 19 | retrogrado 5, lento 2, occidentale 2 = 9 | +10
+Saturno    termine 2, casa 10 5, diretto 4, veloce 2, libero dal Sole 5 = 18 | occidentale 2 = 2 | +16
+Parte di Fortuna (p. 144, Asc + Luna − Sole di giorno e di notte) a 8°02' Leo, casa 2; conto di p. 145: segno leone 4, casa 2 3, libero dal Sole 5 = 12 | — = 0 | +12
+Antiscia: Sole 28°28' Sco, Luna 26°07' Bil, Mercurio 28°31' Sco, Venere 24°54' Sco, Marte 1°24' Sag, Giove 11°23' Gem, Saturno 2°20' Bil; il contrantiscion è il punto opposto.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+CORSO — Luna dal 2026-01-21 15:00 (ora locale, UTC+01:00) fino all'uscita dal segno
+Zodiaco: tropicale
+Luna a 3°53' Pes, nel segno dal 2026-01-21 06:50 UTC
+Aspetti tolemaici cercati con: Sole, Mercurio, Venere, Marte, Giove, Saturno
+
+EVENTI
+2026-01-22 17:41  trigono a Giove (Giove retrogrado), si avvicina ciascuno all'altro
+2026-01-23 10:33  congiunzione a Saturno, si avvicina Luna
+2026-01-23 14:26  ingresso in ariete
+
+VUOTO DI CORSO
+moderna: non vuoto. Vuota se fino al cambio di segno non perfeziona più nessun aspetto tolemaico con i corpi nominati.
+  Fonte: Il criterio del calendario elettivo (election.ts): vuota dall'ultimo aspetto esatto al cambio di segno.
+Lilly: vuoto, all'uscita applica a Marte (sestile a 0°08'). Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno dopo è un'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.
+  Fonte: Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+CORSO — Saturno dal 2026-01-21 15:00 (ora locale, UTC+01:00) fino all'uscita dal segno
+Zodiaco: tropicale
+Saturno a 27°40' Pes, nel segno dal 2025-09-01 08:06 UTC
+Aspetti tolemaici cercati con: Sole, Luna, Mercurio, Venere, Marte, Giove
+Si separa da: sestile a Marte, esatto il 2026-01-20 07:02
+
+EVENTI
+2026-01-23 10:33  congiunzione a Luna, si avvicina Luna
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

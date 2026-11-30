@@ -27,7 +27,7 @@ function corso(body: BodyId, events: CourseEvent[], separations: CourseEvent[] =
 
 function aspetto(withBody: BodyId, aspect: AspectId, giorno: number): CourseEvent {
   const exact = `2026-01-${String(giorno).padStart(2, '0')}T00:00Z`;
-  return { kind: 'aspetto', with: withBody, aspect, retrograde: { body: false, other: false }, exact, local: exact };
+  return { kind: 'aspetto', with: withBody, aspect, retrograde: { body: false, other: false }, approaching: ['body'], exact, local: exact };
 }
 
 function ingresso(giorno: number): CourseEvent {
@@ -458,7 +458,7 @@ describe('altre figure del libro II', () => {
       // of prohibition, abscission or frustration».
       const sestile = h.perfections.find((f) => f.mode === 'aspetto');
       expect(sestile).toMatchObject({ aspect: 'sestile' });
-      expect(sestile?.exact.slice(0, 10)).toBe('1646-07-07');
+      expect(sestile?.exact?.slice(0, 10)).toBe('1646-07-07');
       expect(h.impediments).toEqual([]);
     });
 

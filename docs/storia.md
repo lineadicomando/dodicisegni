@@ -64,6 +64,7 @@ porta il nome del file.
 | 57, `57-vedica-congelata.md` | `180123a` |
 | 58, `58-luna-vuota-lilly.md` | `a554c2e` |
 | 59, `59-informativa-produzione.md` | `4ca76ce` |
+| 49, `49-revisione-resto.md` | `7f7425b` |
 
 ## Le versioni
 

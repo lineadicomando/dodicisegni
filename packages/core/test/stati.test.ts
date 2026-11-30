@@ -235,7 +235,7 @@ describe('nel tema vedico', () => {
   it('conta le ghati dall\'alba del panchanga, la stessa', () => {
     const panchanga = computePanchanga(NAPOLI, NAPOLI);
     const avastha = vedico.states.avasthas!;
-    expect(avastha.sunrise).toBe(panchanga.vara.sunrise);
+    expect(avastha.sunrise).toBe(panchanga.vara?.sunrise);
     expect(avastha.ghati).toBe(Math.floor(avastha.ghatisSinceSunrise) + 1);
     // 14:30 a Roma è 13:30 UT; l'alba di quel giorno è poco dopo le 5:20 UT.
     expect(avastha.ghatisSinceSunrise).toBeGreaterThan(20);

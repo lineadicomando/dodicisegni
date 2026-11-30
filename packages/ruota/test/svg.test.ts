@@ -1,6 +1,7 @@
 import type { Aspect, CelestialBody, House, NatalChart } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
 import { CHIARA, SCURA } from '../src/palette.js';
+import { polar, radiiFor } from '../src/wheel.js';
 import { ruotaSvg } from '../src/svg.js';
 import type { WheelChart } from '../src/wheel.js';
 
@@ -38,6 +39,44 @@ function chart(extra: Partial<WheelChart> = {}): WheelChart {
     ...extra,
   };
 }
+
+/** Dove sta un testo nel disegno: il centro, come lo scrive `testo`. */
+function dove(svg: string, contenuto: string): { x: number; y: number }[] {
+  return [...svg.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*>([^<]*)<\/text>/g)]
+    .filter(([, , , testo]) => testo === contenuto)
+    .map(([, x, y]) => ({ x: Number(x), y: Number(y) }));
+}
+
+describe('dove stanno assi e case', () => {
+  const R = radiiFor(false);
+  const svg = ruotaSvg(chart({ houses: houses(20), angles: { ascendant: 20, midheaven: 290, descendant: 200, imumCoeli: 110 } as NatalChart['angles'] }));
+  const vicino = (contenuto: string, longitudine: number, raggio: number): void => {
+    const [posto, ...altri] = dove(svg, contenuto);
+    expect(altri, contenuto).toEqual([]);
+    const atteso = polar(longitudine, raggio, 20);
+    expect(Math.hypot(posto!.x - atteso.x, posto!.y - atteso.y), contenuto).toBeLessThan(0.1);
+  };
+
+  it('ogni sigla sul suo asse, fuori dallo zodiaco', () => {
+    vicino('ASC', 20, R.zodiacOuter + 14);
+    vicino('MC', 290, R.zodiacOuter + 14);
+    vicino('DSC', 200, R.zodiacOuter + 14);
+    vicino('IC', 110, R.zodiacOuter + 14);
+  });
+
+  it('ogni numero a metà della sua casa', () => {
+    for (let casa = 1; casa <= 12; casa += 1) vicino(String(casa), 20 + (casa - 1) * 30 + 15, R.houseNumbers);
+  });
+
+  it('le quattro cuspidi angolari, e solo quelle, hanno il colore e lo spessore degli assi', () => {
+    const angolari = [...svg.matchAll(/<line x1="([-\d.]+)" y1="([-\d.]+)"[^>]*stroke-width="2\.5"/g)].map(([, x, y]) => [Number(x), Number(y)]);
+    expect(angolari).toHaveLength(4);
+    for (const longitudine of [20, 110, 200, 290]) {
+      const atteso = polar(longitudine, R.houseSpanOuter, 20);
+      expect(angolari.some(([x, y]) => Math.hypot(x! - atteso.x, y! - atteso.y) < 0.1), `${longitudine}`).toBe(true);
+    }
+  });
+});
 
 describe('ruotaSvg', () => {
   it('produce un documento autosufficiente', () => {

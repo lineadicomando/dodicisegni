@@ -173,3 +173,25 @@ alla 0.32.0).
   il browser li nega), il dialogo di salvataggio di un disegno, l'AppImage montata,
   Windows. Inciampo: `dodicisegni --version` sul pacchetto apre l'applicazione, sul
   profilo vero.
+- **30 novembre 2026, voce 49, riga 8, e la voce è chiusa.** Le prove stesse. Lette
+  quelle di tema, cielo, transiti, passaggi, attivi, elezione, pool, rotte e
+  fascicolo; per il resto si è misurato: 491 guasti a caso (290 nel motore
+  occidentale, 48 nei disegni, 19 nelle località, 134 nel sito), in copie. Le
+  prove ne vedevano 355. Dei 136 rimasti quasi tutti sono equivalenti (un `<=` dove
+  l'uguale non capita, un margine), irraggiungibili (il modulo nativo che fallisce)
+  o gusto del disegno; una quarantina erano buchi, e hanno una prova che è stata
+  vista cadere sul suo guasto (`guasti.test.ts` in `core` e in `web`, e nelle prove
+  di `geo` e `ruota`). I più seri: le tavole delle orbite non erano lette valore per
+  valore; le coordinate corrette in un collegamento condiviso, lo zodiaco
+  dell'indirizzo e gli errori dell'API non li provava niente; «rispetta il limite e
+  lo mantiene entro il massimo» non guardava né il limite né il massimo; nessuna
+  prova diceva che l'avvertenza della Fortuna, o quella polare del cielo, ci fosse;
+  Bonatti poteva ricevere per esilio; nei disegni, sigle degli assi e numeri delle
+  case potevano stare altrove. Inoltre: le prove di `core`, `mcp`, `geo` e `lettura`
+  non passavano dal controllo dei tipi (25 errori, uno dei quali un evento senza
+  `approaching`); il fascicolo canonico non copriva le ricerche su un arco né il
+  testo compatto, e la regola della versione si appoggia a lui: due file nuovi,
+  `ricerche.json` e `compatto.txt`; la prova delle orbite dei transiti ammetteva 4°
+  dove Hand ne dà uno. Le tavole di `/metodo` ora si confrontano col motore
+  (`metodo.test.ts`). Nessun difetto nel codice, nessuna versione. Non guastati:
+  `mcp`, `lettura`, `cli.ts`, i componenti Svelte, la vedica.

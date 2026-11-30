@@ -20,8 +20,6 @@ describe('resolveTime', () => {
     const { time } = resolveTime({
       date: '1968-03-12',
       time: '14:30',
-      latitude: 40.8518,
-      longitude: 14.2681,
       timezone: 'Europe/Rome',
     });
 
@@ -35,8 +33,6 @@ describe('resolveTime', () => {
     const { time } = resolveTime({
       date: '1968-07-15',
       time: '14:30',
-      latitude: 40.8518,
-      longitude: 14.2681,
       timezone: 'Europe/Rome',
     });
 
@@ -48,8 +44,6 @@ describe('resolveTime', () => {
     const { time } = resolveTime({
       date: '1880-06-15',
       time: '12:00',
-      latitude: 41.9028,
-      longitude: 12.4964,
       timezone: 'Europe/Rome',
     });
 
@@ -63,8 +57,6 @@ describe('resolveTime', () => {
     const { warnings } = resolveTime({
       date: '2024-03-31',
       time: '02:30',
-      latitude: 41.9028,
-      longitude: 12.4964,
       timezone: 'Europe/Rome',
     });
 
@@ -75,8 +67,6 @@ describe('resolveTime', () => {
     const { warnings } = resolveTime({
       date: '2024-10-27',
       time: '02:30',
-      latitude: 41.9028,
-      longitude: 12.4964,
       timezone: 'Europe/Rome',
     });
 
@@ -107,7 +97,7 @@ describe('resolveTime', () => {
 
   describe('prima dell\'ora unica', () => {
     const nel1850 = (longitude: number) =>
-      resolveTime({ date: '1850-06-01', time: '12:00', latitude: 41, longitude, timezone: 'Europe/Rome' });
+      resolveTime({ date: '1850-06-01', time: '12:00', longitude, timezone: 'Europe/Rome' });
 
     it('dà a Roma, Lecce e Torino lo stesso istante, e dice che è il tempo di Roma', () => {
       const [roma, lecce, torino] = [12.4964, 18.1743, 7.6869].map(nel1850);
@@ -213,8 +203,6 @@ describe('resolveTime', () => {
     const { warnings } = resolveTime({
       date: '2024-06-15',
       time: '09:15',
-      latitude: 41.9028,
-      longitude: 12.4964,
       timezone: 'Europe/Rome',
     });
 
@@ -224,8 +212,6 @@ describe('resolveTime', () => {
   it('ripiega su mezzogiorno locale quando l\'ora è ignota', () => {
     const { time, warnings } = resolveTime({
       date: '1968-03-12',
-      latitude: 40.8518,
-      longitude: 14.2681,
       timezone: 'Europe/Rome',
     });
 
@@ -241,8 +227,6 @@ describe('resolveTime', () => {
       resolveTime({
         date: '2000-01-01',
         time: '12:00',
-        latitude: 0,
-        longitude: 0,
         timezone: 'Europa/Roma',
       }),
     ).toThrow(ChartError);
@@ -253,8 +237,6 @@ describe('resolveTime', () => {
       resolveTime({
         date: '12/03/1968',
         time: '14:30',
-        latitude: 0,
-        longitude: 0,
         timezone: 'Europe/Rome',
       }),
     ).toThrow(/DATA_NON_VALIDA|formato/);

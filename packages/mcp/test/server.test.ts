@@ -81,6 +81,11 @@ function textOf(result: Awaited<ReturnType<Client['callTool']>>): string {
     .join('\n');
 }
 
+/** Il testo di un blocco di prompt o di una risorsa; vuoto se non è testo. */
+function testoDi(blocco: object | undefined): string {
+  return blocco !== undefined && 'text' in blocco ? String(blocco.text) : '';
+}
+
 /** La resa compatta senza il blocco finale delle avvertenze. */
 function senzaAvvertenze(compact: string): string {
   const inizio = compact.indexOf('\nAVVERTENZE');
@@ -216,7 +221,7 @@ describe('superficie MCP', () => {
   it('serve il contenuto di una risorsa', async () => {
     const result = await client.readResource({ uri: 'dodicisegni://riferimento/aspetti' });
 
-    expect(String(result.contents[0]?.text)).toContain('congiunzione');
+    expect(testoDi(result.contents[0])).toContain('congiunzione');
   });
 
   it('calcola un tema vedico siderale e a segni interi', async () => {
@@ -453,7 +458,7 @@ describe('superficie MCP', () => {
         location_id: String(ROMA_ID),
       },
     });
-    const testo = String(result.messages[0]?.content?.text);
+    const testo = testoDi(result.messages[0]?.content);
     expect(testo).toContain('Secondo il metodo di Lilly');
     expect(testo.indexOf('Il registro è attribuito')).toBeLessThan(testo.indexOf('«Otterrò il lavoro?»'));
     expect(testo.indexOf('«Otterrò il lavoro?»')).toBeLessThan(testo.indexOf('TEMA ORARIO (LILLY)'));
@@ -465,7 +470,7 @@ describe('superficie MCP', () => {
       arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID) },
     });
 
-    const testo = String(result.messages[0]?.content?.text);
+    const testo = testoDi(result.messages[0]?.content);
     expect(result.messages[0]?.role).toBe('user');
     expect(testo).toContain('ricalcolarlo e non correggerlo');
     expect(testo.indexOf('Scrivi da un centro')).toBeLessThan(testo.indexOf('CORPI'));
@@ -486,7 +491,7 @@ describe('superficie MCP', () => {
       },
     });
 
-    const testo = String(result.messages[0]?.content?.text);
+    const testo = testoDi(result.messages[0]?.content);
     expect(testo).toContain('tema vedico (Jyotisha)');
     expect(testo).toContain('Zodiaco: siderale');
     // Le case a segni interi, perché è così che il Jyotisha le conta e le
@@ -508,7 +513,7 @@ describe('superficie MCP', () => {
         },
       })
       .then((result) => {
-        const testo = String(result.messages[0]?.content?.text);
+        const testo = testoDi(result.messages[0]?.content);
         for (const sezione of ['NAKSHATRA', 'DASHA VIMSHOTTARI', 'NAVAMSA (D9)', 'DRISHTI']) {
           expect(testo).toContain(sezione);
         }
@@ -522,7 +527,7 @@ describe('superficie MCP', () => {
         arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID) },
       })
       .then((result) => {
-        const testo = String(result.messages[0]?.content?.text);
+        const testo = testoDi(result.messages[0]?.content);
         expect(testo).toContain('Zodiaco: tropicale');
         expect(testo).not.toContain('NAKSHATRA');
         expect(testo).not.toContain('DASHA');
@@ -535,7 +540,7 @@ describe('superficie MCP', () => {
       arguments: { date: '1968-03-12', location_id: String(ROMA_ID), sistema: 'vedico' },
     });
 
-    const testo = String(result.messages[0]?.content?.text);
+    const testo = testoDi(result.messages[0]?.content);
     expect(testo).toContain('non riconosciuto');
     expect(testo).toContain('tropicale');
     expect(testo).not.toContain('Scrivi da un centro');
@@ -549,7 +554,7 @@ describe('superficie MCP', () => {
       arguments: { date: '1968-03-12', location_id: '999999999' },
     });
 
-    expect(String(result.messages[0]?.content?.text)).toContain('search_location');
+    expect(testoDi(result.messages[0]?.content)).toContain('search_location');
   });
 });
 
@@ -1403,7 +1408,7 @@ describe('le orbite', () => {
 
   it('la risorsa degli aspetti nomina le convenzioni con la fonte', async () => {
     const { contents } = await client.readResource({ uri: 'dodicisegni://riferimento/aspetti' });
-    const testo = String(contents[0]?.text ?? '');
+    const testo = testoDi(contents[0]);
     expect(testo).toMatch(/greene \(predefinita\)/);
     expect(testo).toMatch(/p\. 47/);
     expect(testo).toMatch(/hand \(predefinita\)/);
@@ -1596,7 +1601,7 @@ describe('elenchi vuoti e nomi sconosciuti', () => {
     expect(tool.isError).toBeFalsy();
     // La figura del prompt è quella del tool, riga per riga: stessa data, stessa ora.
     const figura = textOf(tool);
-    expect(String(prompt.messages[0]?.content?.text)).toContain(figura.slice(figura.indexOf('TEMA ORARIO')));
+    expect(testoDi(prompt.messages[0]?.content)).toContain(figura.slice(figura.indexOf('TEMA ORARIO')));
     expect(figura).toContain('03:07');
   });
 });
@@ -1612,7 +1617,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
   it('compute_transits confronta le orbite che la risorsa aspetti dichiara', async () => {
     const testo = await descrizione('compute_transits');
     const risorsa = await client.readResource({ uri: 'dodicisegni://riferimento/aspetti' });
-    const tavole = String(risorsa.contents[0]?.text).split('## Transiti');
+    const tavole = testoDi(risorsa.contents[0]).split('## Transiti');
     const congiunzione = (tavola: string): string =>
       tavola.split('\n').find((riga) => riga.startsWith('| congiunzione'))!.split('|')[4]!.trim();
 

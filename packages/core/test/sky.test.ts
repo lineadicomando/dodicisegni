@@ -110,8 +110,11 @@ describe('computeSky', () => {
     const senza = computeSky(ISTANTE);
     const con = computeSky(ISTANTE, { minorAspects: true });
 
-    expect(con.aspects.length).toBeGreaterThanOrEqual(senza.aspects.length);
-    expect(senza.aspects.some((aspect) => aspect.aspect === 'quinconce')).toBe(false);
+    const MAGGIORI = ['congiunzione', 'opposizione', 'trigono', 'quadrato', 'sestile'];
+    const maggiore = (aspect: { aspect: string }): boolean => MAGGIORI.includes(aspect.aspect);
+    expect(senza.aspects.every(maggiore)).toBe(true);
+    expect(con.aspects.some((aspect) => !maggiore(aspect))).toBe(true);
+    expect(con.aspects.filter(maggiore)).toEqual(senza.aspects);
   });
 });
 

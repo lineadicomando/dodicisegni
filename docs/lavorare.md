@@ -67,6 +67,15 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   rilancia (`gh run rerun <id> --failed`) e, se è un tetto, le si dà il suo.
 - `vitest` non mostra i `console.log` delle prove che passano: per guardare
   un valore lo si scrive in un file sotto `/tmp`.
+- le prove passano dal controllo dei tipi (`tsconfig.test.json` in `core`, `mcp`,
+  `geo` e `lettura`, come già in `ruota`): un caso costruito a mano senza un campo
+  obbligatorio non compila.
+- che cosa una prova afferma si misura guastando il codice: un operatore scambiato,
+  un numero più uno, un `warnings.push` tolto, poi `vitest related` sul file. Un
+  guasto che passa è una prova che manca, o codice equivalente. Si fa su una copia
+  (`node_modules` a collegamenti), e con la macchina libera: su sei processi un
+  guasto di `core` costa una quindicina di secondi. Ciò che ne è uscito sta nei due
+  `guasti.test.ts`.
 - una prova che avvolge l'`expect` in un `try/catch` passa sempre: nel `try`
   va solo la chiamata, e l'asserzione dopo. Una prova nuova si guarda cadere
   almeno una volta senza la correzione.

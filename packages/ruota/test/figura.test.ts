@@ -112,6 +112,23 @@ describe('le figure stampate di Lilly, cella per cella', () => {
   });
 });
 
+describe('il corso della Luna detto a parole', () => {
+  // L'etichetta di chi non vede il disegno dice ciò che dice il cartiglio.
+  const etichetta = (date: string, time: string): string =>
+    figuraSvg(
+      figuraOraria(
+        computeHoraryLilly({ date, time, timezone: 'UTC' }, { latitude: 51.533, longitude: -0.1 }, { question: { house: 7 } }),
+      ),
+    );
+
+  it('«vac.» quando non si separa da nessuno, e il pianeta quando si separa', () => {
+    const vuota = etichetta('1646-06-27', '07:26');
+    expect(vuota).toContain('la Luna non si separa da nessuno in orbita, applica a opposizione con Sole');
+    const separa = etichetta('1634-07-26', '11:00');
+    expect(separa).toContain('la Luna si separa da congiunzione con Mercurio, applica a congiunzione con Venere');
+  }, 30_000);
+});
+
 describe('il corso della Luna nel cartiglio', () => {
   // Le date di Lilly sono giuliane: qui gregoriane, dieci giorni dopo.
   const righe = (date: string, time: string): string[] =>

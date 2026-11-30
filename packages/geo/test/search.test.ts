@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { loadSchema, normalizeName } from '../src/database.js';
+import { loadSchema, normalizeName, openDatabase } from '../src/database.js';
 import { databaseInfo, getLocation, searchLocations } from '../src/search.js';
 import { GeoError } from '../src/types.js';
 
@@ -154,6 +154,12 @@ describe('normalizeName', () => {
   });
 });
 
+describe('openDatabase', () => {
+  it('apre in sola lettura', () => {
+    expect(() => openDatabase(databasePath).exec('DELETE FROM locations')).toThrow(/readonly/);
+  });
+});
+
 describe('searchLocations', () => {
   it('restituisce tutti gli omonimi, senza scegliere per il chiamante', () => {
     const results = searchLocations('Rome', { databasePath });
@@ -203,7 +209,24 @@ describe('searchLocations', () => {
 
   it('rispetta il limite e lo mantiene entro il massimo', () => {
     expect(searchLocations('Rome', { databasePath, limit: 1 })).toHaveLength(1);
-    expect(() => searchLocations('Rome', { databasePath, limit: 9999 })).not.toThrow();
+    // Sessanta omonime: il tetto è 50, il predefinito 10, e sotto uno non si va.
+    const molte = join(directory, 'molte.db');
+    const database = new DatabaseSync(molte);
+    database.exec(loadSchema());
+    const copia = database.prepare(
+      `INSERT INTO locations (id, name_en, name_it, country_code, country_en, country_it, region_en,
+        region_it, latitude, longitude, timezone, population)
+       VALUES (?, 'Villa', NULL, 'IT', 'Italy', 'Italia', NULL, NULL, 45, 9, 'Europe/Rome', ?)`,
+    );
+    const nome = database.prepare('INSERT INTO location_names (location_id, search_name) VALUES (?, ?)');
+    for (let id = 1; id <= 60; id += 1) {
+      copia.run(id, id);
+      nome.run(id, 'villa');
+    }
+    database.close();
+    const quante = (limit?: number): number =>
+      searchLocations('Villa', { databasePath: molte, ...(limit === undefined ? {} : { limit }) }).length;
+    expect([quante(), quante(9999), quante(0), quante(51), quante(49)]).toEqual([10, 50, 1, 50, 49]);
   });
 
   it('tratta i metacaratteri di LIKE come testo, non come jolly', () => {

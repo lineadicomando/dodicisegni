@@ -1,5 +1,24 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { findActiveTransits } from '../src/attivi.js';
 import { computeNatalChart } from '../src/chart.js';
+import { findSignCourse } from '../src/corso.js';
+import { findElectionHours } from '../src/election.js';
+import {
+  formatActiveTransitsCompact,
+  formatChartCompact,
+  formatElectionCompact,
+  formatHoraryCompact,
+  formatPassagesCompact,
+  formatSignCourseCompact,
+  formatSkyCompact,
+  formatSkyEventsCompact,
+  formatSkyPassagesCompact,
+  formatTransitsCompact,
+} from '../src/format.js';
+import { findTransitPassages } from '../src/passages.js';
+import { findSignIngresses, findStations } from '../src/sky-events.js';
+import { findSkyPassages } from '../src/sky-passages.js';
+import { resolveTime } from '../src/time.js';
 import { initEphemeris, resetEphemerisCache } from '../src/ephemeris.js';
 import { computeHoraryLilly } from '../src/oraria-lilly.js';
 import { computeJyotisha } from '../src/jyotisha.js';
@@ -32,10 +51,11 @@ import type { BirthData, Place, VargaId } from '../src/types.js';
  * **Ogni caso oltre il primo è scelto per un ramo** che il tema di Napoli
  * del 1968 non tocca: la notte, l'ora ignota, lo zodiaco siderale con un
  * ayanamsa diverso dal predefinito, le quattro scuole delle dignità, un cielo
- * senza luogo. Le rotte che costano secondi (passaggi, transiti attivi,
- * calendario del cielo, elezione) restano fuori: girano su intervalli, e un
- * intervallo abbastanza corto da stare in una prova non direbbe di più dei
- * calcoli d'istante che usano.
+ * senza luogo. Le ricerche su un arco (passaggi, transiti attivi, calendario
+ * del cielo, elezione, corso) ci sono su archi corti: hanno del codice loro,
+ * radici, finestre, filtri, che i calcoli d'istante non toccano. E c'è il testo
+ * compatto, che è una risposta quanto il JSON: prima del 30 novembre 2026 un suo
+ * cambiamento non lo vedeva nessun file.
  */
 
 /**
@@ -148,6 +168,7 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
       E,
     ),
   }),
+  ricerche,
   oraria: () => ({
     'Roma 2026-10-27 22:15, settima casa': computeHoraryLilly(
       { date: '2026-10-27', time: '22:15', timezone: 'Europe/Rome' },
@@ -164,6 +185,62 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   }),
 };
 
+/** Due settimane con un ritorno all'ora solare, un passaggio di Saturno e una stazione. */
+const ARCO = { from: '2026-10-18', to: '2026-11-01', timezone: 'Europe/Rome' };
+
+/** Le ricerche su un arco. */
+function ricerche() {
+  const natale = computeNatalChart(NAPOLI, E);
+  const istante = resolveTime({ date: '2026-10-20', time: '12:00', timezone: 'Europe/Rome' }).time.julianDayUT;
+  const corso = (body: 'luna' | 'sole') =>
+    findSignCourse(istante, body, { timezone: 'Europe/Rome', ...E });
+  return {
+    passaggi: findTransitPassages(natale, ARCO, { ...E, minorAspects: true }),
+    attivi: findActiveTransits(natale, ARCO, { ...E, bodies: ['marte', 'giove', 'saturno', 'plutone'] }),
+    incontri: findSkyPassages(ARCO, E),
+    ingressi: findSignIngresses(ARCO, E),
+    'ingressi, siderale Raman': findSignIngresses(ARCO, { ...E, zodiac: 'siderale', ayanamsa: 'raman' }),
+    stazioni: findStations(ARCO, E),
+    elezione: findElectionHours({ ...ARCO, from: '2026-10-24', to: '2026-10-25' }, ROMA, E),
+    'elezione, filtrata': findElectionHours(ARCO, ROMA, { ...E, rulers: ['giove'], skipMoonVoid: true }),
+    'corso della Luna': corso('luna'),
+    'corso del Sole': corso('sole'),
+  };
+}
+
+/** Il testo compatto di ogni superficie, uno dopo l'altro. */
+function compatto(): string {
+  const natale = computeNatalChart(NAPOLI, E);
+  const r = ricerche();
+  const testi: string[] = [
+    formatChartCompact(natale),
+    formatChartCompact(computeNatalChart({ ...NAPOLI, time: undefined }, E)),
+    formatChartCompact(computeNatalChart({ ...NAPOLI, clock: 'tempo-vero-locale' }, { ...E, zodiac: 'siderale' })),
+    ...(['lilly', 'tolomeo', 'bonatti', 'valente'] as const).map((dignitySchool) =>
+      formatChartCompact(computeNatalChart(NAPOLI, { ...E, dignitySchool })),
+    ),
+    formatSkyCompact(computeSky({ date: '2026-10-30', timezone: 'Europe/Rome' }, { ...E, dignitySchool: 'lilly' })),
+    formatTransitsCompact(
+      natale,
+      computeTransits(natale, { date: '2026-08-01', time: '12:00', timezone: 'Europe/Rome' }, { ...E, place: ROMA }),
+    ),
+    formatPassagesCompact(natale, r.passaggi.passages, ARCO, r.passaggi.orbConvention, r.passaggi.warnings),
+    formatActiveTransitsCompact(natale, r.attivi.transits, ARCO, r.attivi.orbConvention, r.attivi.warnings),
+    formatSkyPassagesCompact(r.incontri.passages, ARCO, r.incontri.orbConvention, r.incontri.warnings),
+    formatSkyEventsCompact(r.ingressi.ingresses, r.stazioni.stations, ARCO, r.ingressi.warnings),
+    formatElectionCompact(r.elezione),
+    formatElectionCompact(r['elezione, filtrata']),
+    formatSignCourseCompact(r['corso della Luna']),
+    formatHoraryCompact(
+      computeHoraryLilly({ date: '2026-01-21', time: '15:00', timezone: 'Europe/Rome' }, ROMA, {
+        ...E,
+        question: { house: 7 },
+      }),
+    ),
+  ];
+  return `${testi.join('\n\n════════\n\n')}\n`;
+}
+
 function scrivi(risposte: Record<string, unknown>): string {
   return `${JSON.stringify(risposte, null, 2)}\n`;
 }
@@ -174,6 +251,10 @@ describe('il fascicolo canonico', () => {
       await expect(scrivi(calcola())).toMatchFileSnapshot(`./canonico/${nome}.json`);
     });
   }
+
+  it('dà le risposte del fascicolo: il testo compatto', async () => {
+    await expect(compatto()).toMatchFileSnapshot('./canonico/compatto.txt');
+  });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {
     expect(scrivi(FASCICOLO['tema']!())).toBe(scrivi(FASCICOLO['tema']!()));

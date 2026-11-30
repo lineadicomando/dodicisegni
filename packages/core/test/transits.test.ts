@@ -47,7 +47,7 @@ describe('computeTransits', () => {
     expect(ritorno?.aspect).toBe('congiunzione');
     // Il Sole avanza di circa un grado al giorno e la data anniversaria non
     // cade sull'istante esatto del ritorno: un grado scarso di scarto.
-    expect(ritorno?.orb).toBeLessThan(1.5);
+    expect(ritorno?.orb).toBeLessThanOrEqual(1);
   });
 
   it('misura gli aspetti sulla separazione fra transitante e punto natale', () => {
@@ -72,10 +72,10 @@ describe('computeTransits', () => {
   it('usa orbite molto più strette di quelle natali', () => {
     const transits = computeTransits(natal, OGGI, { minorAspects: true });
 
-    // Il massimo concesso è 2° (congiunzione) più 1° per ciascun luminare
-    // della coppia. Con le orbite natali si arriverebbe a 12°.
+    // Un grado, quella di Hand. Con le orbite natali si arriverebbe a 10°.
+    expect(transits.aspects.length).toBeGreaterThan(0);
     for (const aspect of transits.aspects) {
-      expect(aspect.orb).toBeLessThanOrEqual(4);
+      expect(aspect.orb).toBeLessThanOrEqual(1);
     }
   });
 

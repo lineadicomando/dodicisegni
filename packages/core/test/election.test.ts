@@ -98,8 +98,6 @@ describe('findElectionHours', () => {
       date: alba.local.start.slice(0, 10),
       time: alba.local.start.slice(11, 16),
       timezone: 'Europe/Rome',
-      latitude: PALERMO.latitude,
-      longitude: PALERMO.longitude,
     });
     const sole = sky.bodies.find((body) => body.id === 'sole')!;
 

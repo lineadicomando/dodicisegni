@@ -57,6 +57,13 @@ describe('polar', () => {
 });
 
 describe('spread', () => {
+  it("non dipende dall'ordine in cui i corpi arrivano", () => {
+    const punti = [point('a', 300), point('b', 12), point('c', 100), point('d', 102), point('e', 355)];
+    const atteso = spread(punti, 7);
+    expect(atteso.map((p) => p.point.longitude)).toEqual([12, 100, 102, 300, 355]);
+    expect(spread([...punti].reverse(), 7)).toEqual(atteso);
+  });
+
   it('non tocca i glifi già distanti', () => {
     const placed = spread([point('a', 10), point('b', 100)], 7);
 

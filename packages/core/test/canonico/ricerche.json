@@ -1,0 +1,2870 @@
+{
+  "passaggi": {
+    "passages": [
+      {
+        "transiting": "sole",
+        "natal": "venere",
+        "aspect": "trigono",
+        "angle": 120,
+        "exact": "2026-10-19T16:21Z",
+        "local": "2026-10-19T18:21+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-18T18:12+02:00",
+          "end": "2026-10-20T18:31+02:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "nettuno",
+        "aspect": "semisestile",
+        "angle": 30,
+        "exact": "2026-10-19T20:33Z",
+        "local": "2026-10-19T22:33+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-18T22:23+02:00",
+          "end": "2026-10-20T22:42+02:00"
+        }
+      },
+      {
+        "transiting": "marte",
+        "natal": "urano",
+        "aspect": "semiquadrato",
+        "angle": 45,
+        "exact": "2026-10-20T01:53Z",
+        "local": "2026-10-20T03:53+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-18T07:30+02:00",
+          "end": "2026-10-22T00:41+02:00"
+        }
+      },
+      {
+        "transiting": "marte",
+        "natal": "saturno",
+        "aspect": "trigono",
+        "angle": 120,
+        "exact": "2026-10-20T03:18Z",
+        "local": "2026-10-20T05:18+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-18T08:54+02:00",
+          "end": "2026-10-22T02:06+02:00"
+        }
+      },
+      {
+        "transiting": "mercurio",
+        "natal": "nodo-nord",
+        "aspect": "quinconce",
+        "angle": 150,
+        "exact": "2026-10-20T17:22Z",
+        "local": "2026-10-20T19:22+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-18T19:51+02:00",
+          "end": "2026-10-29T07:17+01:00"
+        }
+      },
+      {
+        "transiting": "mercurio",
+        "natal": "nodo-sud",
+        "aspect": "semisestile",
+        "angle": 30,
+        "exact": "2026-10-20T17:22Z",
+        "local": "2026-10-20T19:22+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-18T19:51+02:00",
+          "end": "2026-10-29T07:17+01:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "urano",
+        "aspect": "semisestile",
+        "angle": 30,
+        "exact": "2026-10-20T18:59Z",
+        "local": "2026-10-20T20:59+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-19T20:50+02:00",
+          "end": "2026-10-21T21:08+02:00"
+        }
+      },
+      {
+        "transiting": "giove",
+        "natal": "luna",
+        "aspect": "congiunzione",
+        "angle": 0,
+        "exact": "2026-10-21T05:23Z",
+        "local": "2026-10-21T07:23+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-14T16:32+02:00",
+          "end": "2026-10-28T13:23+01:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "sole",
+        "aspect": "biquintile",
+        "angle": 144,
+        "exact": "2026-10-21T10:28Z",
+        "local": "2026-10-21T12:28+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-20T12:19+02:00",
+          "end": "2026-10-22T12:36+02:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "giove",
+        "aspect": "sestile",
+        "angle": 60,
+        "exact": "2026-10-21T15:12Z",
+        "local": "2026-10-21T17:12+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-20T17:04+02:00",
+          "end": "2026-10-22T17:20+02:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "medio-cielo",
+        "aspect": "opposizione",
+        "angle": 180,
+        "exact": "2026-10-22T11:14Z",
+        "local": "2026-10-22T13:14+02:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-21T13:06+02:00",
+          "end": "2026-10-23T13:22+02:00"
+        }
+      },
+      {
+        "transiting": "nodo-nord",
+        "natal": "nettuno",
+        "aspect": "quadrato",
+        "angle": 90,
+        "exact": "2026-10-24T09:51Z",
+        "local": "2026-10-24T11:51+02:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-05T14:44+02:00",
+          "end": "2026-11-12T08:07+01:00"
+        }
+      },
+      {
+        "transiting": "venere",
+        "natal": "medio-cielo",
+        "aspect": "opposizione",
+        "angle": 180,
+        "exact": "2026-10-26T21:57Z",
+        "local": "2026-10-26T22:57+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-25T07:21+01:00",
+          "end": "2026-10-28T15:45+01:00"
+        }
+      },
+      {
+        "transiting": "marte",
+        "natal": "sole",
+        "aspect": "biquintile",
+        "angle": 144,
+        "exact": "2026-10-26T23:08Z",
+        "local": "2026-10-27T00:08+01:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-25T02:08+01:00",
+          "end": "2026-10-28T22:36+01:00"
+        }
+      },
+      {
+        "transiting": "mercurio",
+        "natal": "nodo-nord",
+        "aspect": "quinconce",
+        "angle": 150,
+        "exact": "2026-10-27T14:44Z",
+        "local": "2026-10-27T15:44+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-18T19:52+02:00",
+          "end": "2026-10-29T07:17+01:00"
+        }
+      },
+      {
+        "transiting": "mercurio",
+        "natal": "nodo-sud",
+        "aspect": "semisestile",
+        "angle": 30,
+        "exact": "2026-10-27T14:44Z",
+        "local": "2026-10-27T15:44+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-18T19:52+02:00",
+          "end": "2026-10-29T07:17+01:00"
+        }
+      },
+      {
+        "transiting": "nodo-nord",
+        "natal": "venere",
+        "aspect": "congiunzione",
+        "angle": 0,
+        "exact": "2026-10-27T16:21Z",
+        "local": "2026-10-27T17:21+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-08T21:13+02:00",
+          "end": "2026-11-15T14:40+01:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "luna",
+        "aspect": "quintile",
+        "angle": 72,
+        "exact": "2026-10-28T07:19Z",
+        "local": "2026-10-28T08:19+01:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-27T08:16+01:00",
+          "end": "2026-10-29T08:22+01:00"
+        }
+      },
+      {
+        "transiting": "venere",
+        "natal": "giove",
+        "aspect": "sestile",
+        "angle": 60,
+        "exact": "2026-10-28T07:41Z",
+        "local": "2026-10-28T08:41+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-26T16:09+01:00",
+          "end": "2026-10-30T03:15+01:00"
+        }
+      },
+      {
+        "transiting": "saturno",
+        "natal": "mercurio",
+        "aspect": "semiquadrato",
+        "angle": 45,
+        "exact": "2026-10-28T10:08Z",
+        "local": "2026-10-28T11:08+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-14T15:42+02:00",
+          "end": "2026-11-15T05:57+01:00"
+        }
+      },
+      {
+        "transiting": "venere",
+        "natal": "sole",
+        "aspect": "biquintile",
+        "angle": 144,
+        "exact": "2026-10-28T15:51Z",
+        "local": "2026-10-28T16:51+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-27T00:00+01:00",
+          "end": "2026-10-30T11:57+01:00"
+        }
+      },
+      {
+        "transiting": "venere",
+        "natal": "urano",
+        "aspect": "semisestile",
+        "angle": 30,
+        "exact": "2026-10-29T19:09Z",
+        "local": "2026-10-29T20:09+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-28T01:59+01:00",
+          "end": "2026-10-31T17:28+01:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "plutone",
+        "aspect": "semiquadrato",
+        "angle": 45,
+        "exact": "2026-10-29T22:50Z",
+        "local": "2026-10-29T23:50+01:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-28T23:48+01:00",
+          "end": "2026-10-30T23:51+01:00"
+        }
+      },
+      {
+        "transiting": "mercurio",
+        "natal": "marte",
+        "aspect": "quinconce",
+        "angle": 150,
+        "exact": "2026-10-30T02:45Z",
+        "local": "2026-10-30T03:45+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-28T20:16+01:00",
+          "end": "2026-10-31T05:25+01:00"
+        }
+      },
+      {
+        "transiting": "mercurio",
+        "natal": "saturno",
+        "aspect": "biquintile",
+        "angle": 144,
+        "exact": "2026-10-30T05:12Z",
+        "local": "2026-10-30T06:12+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-28T23:25+01:00",
+          "end": "2026-10-31T07:31+01:00"
+        }
+      },
+      {
+        "transiting": "sole",
+        "natal": "sole",
+        "aspect": "sesquiquadrato",
+        "angle": 135,
+        "exact": "2026-10-30T11:14Z",
+        "local": "2026-10-30T12:14+01:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-29T12:12+01:00",
+          "end": "2026-10-31T12:14+01:00"
+        }
+      },
+      {
+        "transiting": "venere",
+        "natal": "nettuno",
+        "aspect": "semisestile",
+        "angle": 30,
+        "exact": "2026-10-31T13:06Z",
+        "local": "2026-10-31T14:06+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-29T17:04+01:00",
+          "end": "2026-11-02T16:16+01:00"
+        }
+      },
+      {
+        "transiting": "marte",
+        "natal": "marte",
+        "aspect": "trigono",
+        "angle": 120,
+        "exact": "2026-10-31T19:22Z",
+        "local": "2026-10-31T20:22+01:00",
+        "retrograde": false,
+        "window": {
+          "start": "2026-10-29T21:05+01:00",
+          "end": "2026-11-02T20:17+01:00"
+        }
+      },
+      {
+        "transiting": "venere",
+        "natal": "venere",
+        "aspect": "trigono",
+        "angle": 120,
+        "exact": "2026-10-31T21:21Z",
+        "local": "2026-10-31T22:21+01:00",
+        "retrograde": true,
+        "window": {
+          "start": "2026-10-30T00:36+01:00",
+          "end": "2026-11-03T01:44+01:00"
+        }
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ],
+    "orbConvention": {
+      "id": "hand",
+      "name": "Robert Hand",
+      "source": "astro.com, FAQ fq_fh_sr_fore_e.htm: le previsioni di Robert Hand «use an orb of 1° for all transits to all natal planets». Copia del 27 ottobre 2026.",
+      "rule": "1° per ogni aspetto e ogni coppia, senza eccezioni per i luminari. Il motore la usa anche per gli assi natali e per gli incontri fra i corpi in cielo, che la frase di Hand non nomina."
+    }
+  },
+  "attivi": {
+    "transits": [
+      {
+        "transiting": "marte",
+        "natal": "ascendente",
+        "aspect": "congiunzione",
+        "angle": 0,
+        "orb": 1,
+        "throughout": false,
+        "perfections": [],
+        "enters": "2026-10-14T20:11+02:00",
+        "leaves": "2026-10-18T11:52+02:00",
+        "orbAtFrom": 0.731436119101744,
+        "closest": {
+          "orb": 0.731436119101744,
+          "local": "2026-10-18T00:00+02:00"
+        }
+      },
+      {
+        "transiting": "giove",
+        "natal": "luna",
+        "aspect": "congiunzione",
+        "angle": 0,
+        "orb": 1,
+        "throughout": false,
+        "perfections": [
+          {
+            "exact": "2026-10-21T05:23Z",
+            "local": "2026-10-21T07:23+02:00",
+            "retrograde": false
+          }
+        ],
+        "enters": "2026-10-14T16:31+02:00",
+        "leaves": "2026-10-28T13:23+01:00",
+        "orbAtFrom": 0.4892892041758614
+      },
+      {
+        "transiting": "saturno",
+        "natal": "ascendente",
+        "aspect": "trigono",
+        "angle": 120,
+        "orb": 1,
+        "throughout": false,
+        "perfections": [],
+        "enters": "2026-10-02T01:02+02:00",
+        "leaves": "2026-10-28T16:34+01:00",
+        "orbAtFrom": 0.2382376041994121,
+        "closest": {
+          "orb": 0.2382376041994121,
+          "local": "2026-10-18T00:00+02:00"
+        }
+      },
+      {
+        "transiting": "marte",
+        "natal": "saturno",
+        "aspect": "trigono",
+        "angle": 120,
+        "orb": 1,
+        "throughout": false,
+        "perfections": [
+          {
+            "exact": "2026-10-20T03:18Z",
+            "local": "2026-10-20T05:18+02:00",
+            "retrograde": false
+          }
+        ],
+        "enters": "2026-10-18T08:54+02:00",
+        "leaves": "2026-10-22T02:06+02:00"
+      },
+      {
+        "transiting": "giove",
+        "natal": "mercurio",
+        "aspect": "opposizione",
+        "angle": 180,
+        "orb": 1,
+        "throughout": false,
+        "perfections": [],
+        "enters": "2026-10-25T18:45+01:00",
+        "leaves": "2026-11-12T02:27+01:00",
+        "orbAtTo": 0.07960579078559249,
+        "closest": {
+          "orb": 0.07960579078559249,
+          "local": "2026-11-01T23:59+01:00"
+        }
+      },
+      {
+        "transiting": "marte",
+        "natal": "marte",
+        "aspect": "trigono",
+        "angle": 120,
+        "orb": 1,
+        "throughout": false,
+        "perfections": [
+          {
+            "exact": "2026-10-31T19:22Z",
+            "local": "2026-10-31T20:22+01:00",
+            "retrograde": false
+          }
+        ],
+        "enters": "2026-10-29T21:05+01:00",
+        "leaves": "2026-11-02T20:17+01:00",
+        "orbAtTo": 0.5779946583628117
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ],
+    "orbConvention": {
+      "id": "hand",
+      "name": "Robert Hand",
+      "source": "astro.com, FAQ fq_fh_sr_fore_e.htm: le previsioni di Robert Hand «use an orb of 1° for all transits to all natal planets». Copia del 27 ottobre 2026.",
+      "rule": "1° per ogni aspetto e ogni coppia, senza eccezioni per i luminari. Il motore la usa anche per gli assi natali e per gli incontri fra i corpi in cielo, che la frase di Hand non nomina."
+    }
+  },
+  "incontri": {
+    "passages": [
+      {
+        "faster": "sole",
+        "slower": "nodo-nord",
+        "aspect": "trigono",
+        "angle": 120,
+        "exact": "2026-10-20T02:05Z",
+        "local": "2026-10-20T04:05+02:00",
+        "retrograde": {
+          "faster": false,
+          "slower": true
+        },
+        "window": {
+          "start": "2026-10-19T05:09+02:00",
+          "end": "2026-10-21T03:01+02:00"
+        }
+      },
+      {
+        "faster": "venere",
+        "slower": "plutone",
+        "aspect": "quadrato",
+        "angle": 90,
+        "exact": "2026-10-20T06:56Z",
+        "local": "2026-10-20T08:56+02:00",
+        "retrograde": {
+          "faster": true,
+          "slower": false
+        },
+        "window": {
+          "start": "2026-10-18T14:19+02:00",
+          "end": "2026-10-22T01:25+02:00"
+        }
+      },
+      {
+        "faster": "venere",
+        "slower": "sole",
+        "aspect": "congiunzione",
+        "angle": 0,
+        "exact": "2026-10-24T03:44Z",
+        "local": "2026-10-24T05:44+02:00",
+        "retrograde": {
+          "faster": true,
+          "slower": false
+        },
+        "window": {
+          "start": "2026-10-23T14:49+02:00",
+          "end": "2026-10-24T20:40+02:00"
+        }
+      },
+      {
+        "faster": "sole",
+        "slower": "plutone",
+        "aspect": "quadrato",
+        "angle": 90,
+        "exact": "2026-10-26T12:11Z",
+        "local": "2026-10-26T13:11+01:00",
+        "retrograde": {
+          "faster": false,
+          "slower": false
+        },
+        "window": {
+          "start": "2026-10-25T12:59+01:00",
+          "end": "2026-10-27T13:24+01:00"
+        }
+      },
+      {
+        "faster": "mercurio",
+        "slower": "marte",
+        "aspect": "quadrato",
+        "angle": 90,
+        "exact": "2026-10-30T17:20Z",
+        "local": "2026-10-30T18:20+01:00",
+        "retrograde": {
+          "faster": true,
+          "slower": false
+        },
+        "window": {
+          "start": "2026-10-30T01:15+01:00",
+          "end": "2026-10-31T10:22+01:00"
+        }
+      },
+      {
+        "faster": "venere",
+        "slower": "nodo-nord",
+        "aspect": "trigono",
+        "angle": 120,
+        "exact": "2026-11-01T09:31Z",
+        "local": "2026-11-01T10:31+01:00",
+        "retrograde": {
+          "faster": true,
+          "slower": true
+        },
+        "window": {
+          "start": "2026-10-30T06:33+01:00",
+          "end": "2026-11-03T23:54+01:00"
+        }
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ],
+    "orbConvention": {
+      "id": "hand",
+      "name": "Robert Hand",
+      "source": "astro.com, FAQ fq_fh_sr_fore_e.htm: le previsioni di Robert Hand «use an orb of 1° for all transits to all natal planets». Copia del 27 ottobre 2026.",
+      "rule": "1° per ogni aspetto e ogni coppia, senza eccezioni per i luminari. Il motore la usa anche per gli assi natali e per gli incontri fra i corpi in cielo, che la frase di Hand non nomina."
+    }
+  },
+  "ingressi": {
+    "ingresses": [
+      {
+        "body": "sole",
+        "sign": "scorpione",
+        "from": "bilancia",
+        "exact": "2026-10-23T09:38Z",
+        "local": "2026-10-23T11:38+02:00",
+        "retrograde": false
+      },
+      {
+        "body": "venere",
+        "sign": "bilancia",
+        "from": "scorpione",
+        "exact": "2026-10-25T09:10Z",
+        "local": "2026-10-25T10:10+01:00",
+        "retrograde": true
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
+  "ingressi, siderale Raman": {
+    "ingresses": [
+      {
+        "body": "giove",
+        "sign": "leone",
+        "from": "cancro",
+        "exact": "2026-10-20T13:09Z",
+        "local": "2026-10-20T15:09+02:00",
+        "retrograde": false
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
+  "stazioni": {
+    "stations": [
+      {
+        "body": "mercurio",
+        "direction": "retrograda",
+        "exact": "2026-10-24T07:13Z",
+        "local": "2026-10-24T09:13+02:00",
+        "longitude": 230.97899398255893,
+        "sign": "scorpione",
+        "signDegree": 20.978993982558933
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
+  "elezione": {
+    "range": {
+      "from": "2026-10-24",
+      "to": "2026-10-25",
+      "timezone": "Europe/Rome"
+    },
+    "place": {
+      "latitude": 41.9028,
+      "longitude": 12.4964
+    },
+    "hours": [
+      {
+        "ruler": "saturno",
+        "diurnal": false,
+        "index": 6,
+        "start": "2026-10-23T21:48Z",
+        "end": "2026-10-23T22:55Z",
+        "local": {
+          "start": "2026-10-23T23:48+02:00",
+          "end": "2026-10-24T00:55+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 119.01286328461492,
+          "sign": "cancro",
+          "signDegree": 29.012863284614923
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 7,
+        "start": "2026-10-23T22:55Z",
+        "end": "2026-10-24T00:02Z",
+        "local": {
+          "start": "2026-10-24T00:55+02:00",
+          "end": "2026-10-24T02:02+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 132.14613879949357,
+          "sign": "leone",
+          "signDegree": 12.14613879949357
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": false,
+        "index": 8,
+        "start": "2026-10-24T00:02Z",
+        "end": "2026-10-24T01:09Z",
+        "local": {
+          "start": "2026-10-24T02:02+02:00",
+          "end": "2026-10-24T03:09+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 145.1627557869815,
+          "sign": "leone",
+          "signDegree": 25.162755786981506
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": false,
+        "index": 9,
+        "start": "2026-10-24T01:09Z",
+        "end": "2026-10-24T02:16Z",
+        "local": {
+          "start": "2026-10-24T03:09+02:00",
+          "end": "2026-10-24T04:16+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 158.22486842361803,
+          "sign": "vergine",
+          "signDegree": 8.224868423618034
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": false,
+        "index": 10,
+        "start": "2026-10-24T02:16Z",
+        "end": "2026-10-24T03:23Z",
+        "local": {
+          "start": "2026-10-24T04:16+02:00",
+          "end": "2026-10-24T05:23+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 171.37432155197016,
+          "sign": "vergine",
+          "signDegree": 21.374321551970155
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": false,
+        "index": 11,
+        "start": "2026-10-24T03:23Z",
+        "end": "2026-10-24T04:30Z",
+        "local": {
+          "start": "2026-10-24T05:23+02:00",
+          "end": "2026-10-24T06:30+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 184.57154486775434,
+          "sign": "bilancia",
+          "signDegree": 4.571544867754341
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": false,
+        "index": 12,
+        "start": "2026-10-24T04:30Z",
+        "end": "2026-10-24T05:37Z",
+        "local": {
+          "start": "2026-10-24T06:30+02:00",
+          "end": "2026-10-24T07:37+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 197.742497500278,
+          "sign": "bilancia",
+          "signDegree": 17.742497500278006
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": true,
+        "index": 1,
+        "start": "2026-10-24T05:37Z",
+        "end": "2026-10-24T06:30Z",
+        "local": {
+          "start": "2026-10-24T07:37+02:00",
+          "end": "2026-10-24T08:30+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 210.83159354935444,
+          "sign": "scorpione",
+          "signDegree": 0.8315935493544373
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 2,
+        "start": "2026-10-24T06:30Z",
+        "end": "2026-10-24T07:23Z",
+        "local": {
+          "start": "2026-10-24T08:30+02:00",
+          "end": "2026-10-24T09:23+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 221.06966856364068,
+          "sign": "scorpione",
+          "signDegree": 11.069668563640676
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": true,
+        "index": 3,
+        "start": "2026-10-24T07:23Z",
+        "end": "2026-10-24T08:16Z",
+        "local": {
+          "start": "2026-10-24T09:23+02:00",
+          "end": "2026-10-24T10:16+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 231.31422056163092,
+          "sign": "scorpione",
+          "signDegree": 21.31422056163092
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": true,
+        "index": 4,
+        "start": "2026-10-24T08:16Z",
+        "end": "2026-10-24T09:08Z",
+        "local": {
+          "start": "2026-10-24T10:16+02:00",
+          "end": "2026-10-24T11:08+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 241.66957754031472,
+          "sign": "sagittario",
+          "signDegree": 1.6695775403147195
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": true,
+        "index": 5,
+        "start": "2026-10-24T09:08Z",
+        "end": "2026-10-24T10:01Z",
+        "local": {
+          "start": "2026-10-24T11:08+02:00",
+          "end": "2026-10-24T12:01+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 252.3067290932803,
+          "sign": "sagittario",
+          "signDegree": 12.306729093280296
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": true,
+        "index": 6,
+        "start": "2026-10-24T10:01Z",
+        "end": "2026-10-24T10:54Z",
+        "local": {
+          "start": "2026-10-24T12:01+02:00",
+          "end": "2026-10-24T12:54+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 263.4848029972291,
+          "sign": "sagittario",
+          "signDegree": 23.48480299722911
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": true,
+        "index": 7,
+        "start": "2026-10-24T10:54Z",
+        "end": "2026-10-24T11:47Z",
+        "local": {
+          "start": "2026-10-24T12:54+02:00",
+          "end": "2026-10-24T13:47+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 275.58459858956553,
+          "sign": "capricorno",
+          "signDegree": 5.58459858956553
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": true,
+        "index": 8,
+        "start": "2026-10-24T11:47Z",
+        "end": "2026-10-24T12:39Z",
+        "local": {
+          "start": "2026-10-24T13:47+02:00",
+          "end": "2026-10-24T14:39+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 289.15153448855904,
+          "sign": "capricorno",
+          "signDegree": 19.151534488559037
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 9,
+        "start": "2026-10-24T12:39Z",
+        "end": "2026-10-24T13:32Z",
+        "local": {
+          "start": "2026-10-24T14:39+02:00",
+          "end": "2026-10-24T15:32+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 304.9115115032445,
+          "sign": "acquario",
+          "signDegree": 4.911511503244526
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": true,
+        "index": 10,
+        "start": "2026-10-24T13:32Z",
+        "end": "2026-10-24T14:25Z",
+        "local": {
+          "start": "2026-10-24T15:32+02:00",
+          "end": "2026-10-24T16:25+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 323.6146384137111,
+          "sign": "acquario",
+          "signDegree": 23.614638413711077
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": true,
+        "index": 11,
+        "start": "2026-10-24T14:25Z",
+        "end": "2026-10-24T15:18Z",
+        "local": {
+          "start": "2026-10-24T16:25+02:00",
+          "end": "2026-10-24T17:18+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 345.40640484874905,
+          "sign": "pesci",
+          "signDegree": 15.406404848749048
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": true,
+        "index": 12,
+        "start": "2026-10-24T15:18Z",
+        "end": "2026-10-24T16:11Z",
+        "local": {
+          "start": "2026-10-24T17:18+02:00",
+          "end": "2026-10-24T18:11+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 8.853699059674813,
+          "sign": "ariete",
+          "signDegree": 8.853699059674813
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": false,
+        "index": 1,
+        "start": "2026-10-24T16:11Z",
+        "end": "2026-10-24T17:18Z",
+        "local": {
+          "start": "2026-10-24T18:11+02:00",
+          "end": "2026-10-24T19:18+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 31.2615944057806,
+          "sign": "toro",
+          "signDegree": 1.261594405780599
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": false,
+        "index": 2,
+        "start": "2026-10-24T17:18Z",
+        "end": "2026-10-24T18:25Z",
+        "local": {
+          "start": "2026-10-24T19:18+02:00",
+          "end": "2026-10-24T20:25+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 55.5807282780751,
+          "sign": "toro",
+          "signDegree": 25.5807282780751
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": false,
+        "index": 3,
+        "start": "2026-10-24T18:25Z",
+        "end": "2026-10-24T19:33Z",
+        "local": {
+          "start": "2026-10-24T20:25+02:00",
+          "end": "2026-10-24T21:33+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 75.18093414062074,
+          "sign": "gemelli",
+          "signDegree": 15.180934140620735
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 4,
+        "start": "2026-10-24T19:33Z",
+        "end": "2026-10-24T20:40Z",
+        "local": {
+          "start": "2026-10-24T21:33+02:00",
+          "end": "2026-10-24T22:40+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 91.58472131049065,
+          "sign": "cancro",
+          "signDegree": 1.5847213104906501
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": false,
+        "index": 5,
+        "start": "2026-10-24T20:40Z",
+        "end": "2026-10-24T21:47Z",
+        "local": {
+          "start": "2026-10-24T22:40+02:00",
+          "end": "2026-10-24T23:47+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 106.13628839632652,
+          "sign": "cancro",
+          "signDegree": 16.13628839632652
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": false,
+        "index": 6,
+        "start": "2026-10-24T21:47Z",
+        "end": "2026-10-24T22:55Z",
+        "local": {
+          "start": "2026-10-24T23:47+02:00",
+          "end": "2026-10-25T00:55+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 119.72128158308288,
+          "sign": "cancro",
+          "signDegree": 29.721281583082884
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": false,
+        "index": 7,
+        "start": "2026-10-24T22:55Z",
+        "end": "2026-10-25T00:02Z",
+        "local": {
+          "start": "2026-10-25T00:55+02:00",
+          "end": "2026-10-25T02:02+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 132.88469003648132,
+          "sign": "leone",
+          "signDegree": 12.884690036481317
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": false,
+        "index": 8,
+        "start": "2026-10-25T00:02Z",
+        "end": "2026-10-25T01:09Z",
+        "local": {
+          "start": "2026-10-25T02:02+02:00",
+          "end": "2026-10-25T02:09+01:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 145.94373339218703,
+          "sign": "leone",
+          "signDegree": 25.943733392187028
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": false,
+        "index": 9,
+        "start": "2026-10-25T01:09Z",
+        "end": "2026-10-25T02:17Z",
+        "local": {
+          "start": "2026-10-25T02:09+01:00",
+          "end": "2026-10-25T03:17+01:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 159.05407613331013,
+          "sign": "vergine",
+          "signDegree": 9.054076133310133
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": false,
+        "index": 10,
+        "start": "2026-10-25T02:17Z",
+        "end": "2026-10-25T03:24Z",
+        "local": {
+          "start": "2026-10-25T03:17+01:00",
+          "end": "2026-10-25T04:24+01:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 172.25175299644562,
+          "sign": "vergine",
+          "signDegree": 22.251752996445617
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 11,
+        "start": "2026-10-25T03:24Z",
+        "end": "2026-10-25T04:31Z",
+        "local": {
+          "start": "2026-10-25T04:24+01:00",
+          "end": "2026-10-25T05:31+01:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 185.493041784945,
+          "sign": "bilancia",
+          "signDegree": 5.493041784945007
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": false,
+        "index": 12,
+        "start": "2026-10-25T04:31Z",
+        "end": "2026-10-25T05:39Z",
+        "local": {
+          "start": "2026-10-25T05:31+01:00",
+          "end": "2026-10-25T06:39+01:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 198.70276930806452,
+          "sign": "bilancia",
+          "signDegree": 18.702769308064518
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": true,
+        "index": 1,
+        "start": "2026-10-25T05:39Z",
+        "end": "2026-10-25T06:31Z",
+        "local": {
+          "start": "2026-10-25T06:39+01:00",
+          "end": "2026-10-25T07:31+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 211.82818526532014,
+          "sign": "scorpione",
+          "signDegree": 1.828185265320144
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": true,
+        "index": 2,
+        "start": "2026-10-25T06:31Z",
+        "end": "2026-10-25T07:24Z",
+        "local": {
+          "start": "2026-10-25T07:31+01:00",
+          "end": "2026-10-25T08:24+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 222.0213416718998,
+          "sign": "scorpione",
+          "signDegree": 12.02134167189979
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": true,
+        "index": 3,
+        "start": "2026-10-25T07:24Z",
+        "end": "2026-10-25T08:16Z",
+        "local": {
+          "start": "2026-10-25T08:24+01:00",
+          "end": "2026-10-25T09:16+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 232.22812445736685,
+          "sign": "scorpione",
+          "signDegree": 22.228124457366846
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": true,
+        "index": 4,
+        "start": "2026-10-25T08:16Z",
+        "end": "2026-10-25T09:09Z",
+        "local": {
+          "start": "2026-10-25T09:16+01:00",
+          "end": "2026-10-25T10:09+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 242.55689672624584,
+          "sign": "sagittario",
+          "signDegree": 2.5568967262458386
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": true,
+        "index": 5,
+        "start": "2026-10-25T09:09Z",
+        "end": "2026-10-25T10:01Z",
+        "local": {
+          "start": "2026-10-25T10:09+01:00",
+          "end": "2026-10-25T11:01+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 253.18307069354898,
+          "sign": "sagittario",
+          "signDegree": 13.183070693548984
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 6,
+        "start": "2026-10-25T10:01Z",
+        "end": "2026-10-25T10:54Z",
+        "local": {
+          "start": "2026-10-25T11:01+01:00",
+          "end": "2026-10-25T11:54+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 264.3710131624757,
+          "sign": "sagittario",
+          "signDegree": 24.37101316247572
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": true,
+        "index": 7,
+        "start": "2026-10-25T10:54Z",
+        "end": "2026-10-25T11:46Z",
+        "local": {
+          "start": "2026-10-25T11:54+01:00",
+          "end": "2026-10-25T12:46+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 276.5079446914071,
+          "sign": "capricorno",
+          "signDegree": 6.50794469140709
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": true,
+        "index": 8,
+        "start": "2026-10-25T11:46Z",
+        "end": "2026-10-25T12:39Z",
+        "local": {
+          "start": "2026-10-25T12:46+01:00",
+          "end": "2026-10-25T13:39+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 290.1460362308964,
+          "sign": "capricorno",
+          "signDegree": 20.146036230896414
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": true,
+        "index": 9,
+        "start": "2026-10-25T12:39Z",
+        "end": "2026-10-25T13:31Z",
+        "local": {
+          "start": "2026-10-25T13:39+01:00",
+          "end": "2026-10-25T14:31+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 306.01254580859836,
+          "sign": "acquario",
+          "signDegree": 6.012545808598361
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": true,
+        "index": 10,
+        "start": "2026-10-25T13:31Z",
+        "end": "2026-10-25T14:24Z",
+        "local": {
+          "start": "2026-10-25T14:31+01:00",
+          "end": "2026-10-25T15:24+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 324.8354786007541,
+          "sign": "acquario",
+          "signDegree": 24.835478600754072
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": true,
+        "index": 11,
+        "start": "2026-10-25T14:24Z",
+        "end": "2026-10-25T15:17Z",
+        "local": {
+          "start": "2026-10-25T15:24+01:00",
+          "end": "2026-10-25T16:17+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 346.68932423722475,
+          "sign": "pesci",
+          "signDegree": 16.689324237224753
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": true,
+        "index": 12,
+        "start": "2026-10-25T15:17Z",
+        "end": "2026-10-25T16:09Z",
+        "local": {
+          "start": "2026-10-25T16:17+01:00",
+          "end": "2026-10-25T17:09+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 10.055358276567045,
+          "sign": "ariete",
+          "signDegree": 10.055358276567045
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 1,
+        "start": "2026-10-25T16:09Z",
+        "end": "2026-10-25T17:17Z",
+        "local": {
+          "start": "2026-10-25T17:09+01:00",
+          "end": "2026-10-25T18:17+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 32.256670777876344,
+          "sign": "toro",
+          "signDegree": 2.2566707778763444
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "marte",
+        "diurnal": false,
+        "index": 2,
+        "start": "2026-10-25T17:17Z",
+        "end": "2026-10-25T18:24Z",
+        "local": {
+          "start": "2026-10-25T18:17+01:00",
+          "end": "2026-10-25T19:24+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 56.45380345719795,
+          "sign": "toro",
+          "signDegree": 26.45380345719795
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "sole",
+        "diurnal": false,
+        "index": 3,
+        "start": "2026-10-25T18:24Z",
+        "end": "2026-10-25T19:32Z",
+        "local": {
+          "start": "2026-10-25T19:24+01:00",
+          "end": "2026-10-25T20:32+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 75.95130285739187,
+          "sign": "gemelli",
+          "signDegree": 15.951302857391866
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "venere",
+        "diurnal": false,
+        "index": 4,
+        "start": "2026-10-25T19:32Z",
+        "end": "2026-10-25T20:39Z",
+        "local": {
+          "start": "2026-10-25T20:32+01:00",
+          "end": "2026-10-25T21:39+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 92.29946858686492,
+          "sign": "cancro",
+          "signDegree": 2.2994685868649185
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "mercurio",
+        "diurnal": false,
+        "index": 5,
+        "start": "2026-10-25T20:39Z",
+        "end": "2026-10-25T21:47Z",
+        "local": {
+          "start": "2026-10-25T21:39+01:00",
+          "end": "2026-10-25T22:47+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 106.83456314163804,
+          "sign": "cancro",
+          "signDegree": 16.834563141638043
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "luna",
+        "diurnal": false,
+        "index": 6,
+        "start": "2026-10-25T21:47Z",
+        "end": "2026-10-25T22:54Z",
+        "local": {
+          "start": "2026-10-25T22:47+01:00",
+          "end": "2026-10-25T23:54+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 120.43108539006988,
+          "sign": "leone",
+          "signDegree": 0.43108539006988167
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "saturno",
+        "diurnal": false,
+        "index": 7,
+        "start": "2026-10-25T22:54Z",
+        "end": "2026-10-26T00:02Z",
+        "local": {
+          "start": "2026-10-25T23:54+01:00",
+          "end": "2026-10-26T01:02+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 133.62522093390527,
+          "sign": "leone",
+          "signDegree": 13.625220933905268
+        },
+        "moonVoid": false
+      }
+    ],
+    "voids": [],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
+  "elezione, filtrata": {
+    "range": {
+      "from": "2026-10-18",
+      "to": "2026-11-01",
+      "timezone": "Europe/Rome"
+    },
+    "place": {
+      "latitude": 41.9028,
+      "longitude": 12.4964
+    },
+    "hours": [
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 11,
+        "start": "2026-10-18T03:19Z",
+        "end": "2026-10-18T04:24Z",
+        "local": {
+          "start": "2026-10-18T05:19+02:00",
+          "end": "2026-10-18T06:24+02:00"
+        },
+        "minutes": 66,
+        "ascendant": {
+          "longitude": 179.06962281060396,
+          "sign": "vergine",
+          "signDegree": 29.06962281060396
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 6,
+        "start": "2026-10-18T10:01Z",
+        "end": "2026-10-18T10:55Z",
+        "local": {
+          "start": "2026-10-18T12:01+02:00",
+          "end": "2026-10-18T12:55+02:00"
+        },
+        "minutes": 54,
+        "ascendant": {
+          "longitude": 258.31754746606765,
+          "sign": "sagittario",
+          "signDegree": 18.31754746606765
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 3,
+        "start": "2026-10-19T07:19Z",
+        "end": "2026-10-19T08:13Z",
+        "local": {
+          "start": "2026-10-19T09:19+02:00",
+          "end": "2026-10-19T10:13+02:00"
+        },
+        "minutes": 54,
+        "ascendant": {
+          "longitude": 226.7762411897245,
+          "sign": "scorpione",
+          "signDegree": 16.776241189724487
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 10,
+        "start": "2026-10-19T13:36Z",
+        "end": "2026-10-19T14:30Z",
+        "local": {
+          "start": "2026-10-19T15:36+02:00",
+          "end": "2026-10-19T16:30+02:00"
+        },
+        "minutes": 54,
+        "ascendant": {
+          "longitude": 317.7644535173439,
+          "sign": "acquario",
+          "signDegree": 17.764453517343895
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 5,
+        "start": "2026-10-19T20:43Z",
+        "end": "2026-10-19T21:49Z",
+        "local": {
+          "start": "2026-10-19T22:43+02:00",
+          "end": "2026-10-19T23:49+02:00"
+        },
+        "minutes": 66,
+        "ascendant": {
+          "longitude": 102.65003028570801,
+          "sign": "cancro",
+          "signDegree": 12.650030285708013
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 12,
+        "start": "2026-10-20T04:26Z",
+        "end": "2026-10-20T05:33Z",
+        "local": {
+          "start": "2026-10-20T06:26+02:00",
+          "end": "2026-10-20T07:33+02:00"
+        },
+        "minutes": 66,
+        "ascendant": {
+          "longitude": 193.90875274654707,
+          "sign": "bilancia",
+          "signDegree": 13.908752746547066
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 7,
+        "start": "2026-10-20T10:55Z",
+        "end": "2026-10-20T11:48Z",
+        "local": {
+          "start": "2026-10-20T12:55+02:00",
+          "end": "2026-10-20T13:48+02:00"
+        },
+        "minutes": 54,
+        "ascendant": {
+          "longitude": 271.9913083385434,
+          "sign": "capricorno",
+          "signDegree": 1.9913083385433765
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 2,
+        "start": "2026-10-20T17:23Z",
+        "end": "2026-10-20T18:29Z",
+        "local": {
+          "start": "2026-10-20T19:23+02:00",
+          "end": "2026-10-20T20:29+02:00"
+        },
+        "minutes": 66,
+        "ascendant": {
+          "longitude": 52.06471819707268,
+          "sign": "toro",
+          "signDegree": 22.06471819707268
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 9,
+        "start": "2026-10-21T01:08Z",
+        "end": "2026-10-21T02:14Z",
+        "local": {
+          "start": "2026-10-21T03:08+02:00",
+          "end": "2026-10-21T04:14+02:00"
+        },
+        "minutes": 66,
+        "ascendant": {
+          "longitude": 155.75019528861733,
+          "sign": "vergine",
+          "signDegree": 5.750195288617334
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 11,
+        "start": "2026-10-21T14:28Z",
+        "end": "2026-10-21T15:22Z",
+        "local": {
+          "start": "2026-10-21T16:28+02:00",
+          "end": "2026-10-21T17:22+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 341.63339543528724,
+          "sign": "pesci",
+          "signDegree": 11.633395435287241
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 6,
+        "start": "2026-10-21T21:48Z",
+        "end": "2026-10-21T22:55Z",
+        "local": {
+          "start": "2026-10-21T23:48+02:00",
+          "end": "2026-10-22T00:55+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 117.59968280822115,
+          "sign": "cancro",
+          "signDegree": 27.599682808221147
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 1,
+        "start": "2026-10-22T05:35Z",
+        "end": "2026-10-22T06:28Z",
+        "local": {
+          "start": "2026-10-22T07:35+02:00",
+          "end": "2026-10-22T08:28+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 208.83995463461545,
+          "sign": "bilancia",
+          "signDegree": 28.839954634615452
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 8,
+        "start": "2026-10-22T11:47Z",
+        "end": "2026-10-22T12:41Z",
+        "local": {
+          "start": "2026-10-22T13:47+02:00",
+          "end": "2026-10-22T14:41+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 287.2029908891492,
+          "sign": "capricorno",
+          "signDegree": 17.20299088914919
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 3,
+        "start": "2026-10-22T18:27Z",
+        "end": "2026-10-22T19:34Z",
+        "local": {
+          "start": "2026-10-22T20:27+02:00",
+          "end": "2026-10-22T21:34+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 73.63482915158278,
+          "sign": "gemelli",
+          "signDegree": 13.634829151582778
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 10,
+        "start": "2026-10-23T02:15Z",
+        "end": "2026-10-23T03:22Z",
+        "local": {
+          "start": "2026-10-23T04:15+02:00",
+          "end": "2026-10-23T05:22+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 170.49872661885172,
+          "sign": "vergine",
+          "signDegree": 20.49872661885172
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 7,
+        "start": "2026-10-23T22:55Z",
+        "end": "2026-10-24T00:02Z",
+        "local": {
+          "start": "2026-10-24T00:55+02:00",
+          "end": "2026-10-24T02:02+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 132.14613879949357,
+          "sign": "leone",
+          "signDegree": 12.14613879949357
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 2,
+        "start": "2026-10-24T06:30Z",
+        "end": "2026-10-24T07:23Z",
+        "local": {
+          "start": "2026-10-24T08:30+02:00",
+          "end": "2026-10-24T09:23+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 221.06966856364068,
+          "sign": "scorpione",
+          "signDegree": 11.069668563640676
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 9,
+        "start": "2026-10-24T12:39Z",
+        "end": "2026-10-24T13:32Z",
+        "local": {
+          "start": "2026-10-24T14:39+02:00",
+          "end": "2026-10-24T15:32+02:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 304.9115115032445,
+          "sign": "acquario",
+          "signDegree": 4.911511503244526
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 4,
+        "start": "2026-10-24T19:33Z",
+        "end": "2026-10-24T20:40Z",
+        "local": {
+          "start": "2026-10-24T21:33+02:00",
+          "end": "2026-10-24T22:40+02:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 91.58472131049065,
+          "sign": "cancro",
+          "signDegree": 1.5847213104906501
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 11,
+        "start": "2026-10-25T03:24Z",
+        "end": "2026-10-25T04:31Z",
+        "local": {
+          "start": "2026-10-25T04:24+01:00",
+          "end": "2026-10-25T05:31+01:00"
+        },
+        "minutes": 67,
+        "ascendant": {
+          "longitude": 185.493041784945,
+          "sign": "bilancia",
+          "signDegree": 5.493041784945007
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 6,
+        "start": "2026-10-25T10:01Z",
+        "end": "2026-10-25T10:54Z",
+        "local": {
+          "start": "2026-10-25T11:01+01:00",
+          "end": "2026-10-25T11:54+01:00"
+        },
+        "minutes": 53,
+        "ascendant": {
+          "longitude": 264.3710131624757,
+          "sign": "sagittario",
+          "signDegree": 24.37101316247572
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 1,
+        "start": "2026-10-25T16:09Z",
+        "end": "2026-10-25T17:17Z",
+        "local": {
+          "start": "2026-10-25T17:09+01:00",
+          "end": "2026-10-25T18:17+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 32.256670777876344,
+          "sign": "toro",
+          "signDegree": 2.2566707778763444
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 8,
+        "start": "2026-10-26T00:02Z",
+        "end": "2026-10-26T01:10Z",
+        "local": {
+          "start": "2026-10-26T01:02+01:00",
+          "end": "2026-10-26T02:10+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 146.72698562489697,
+          "sign": "leone",
+          "signDegree": 26.72698562489697
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 3,
+        "start": "2026-10-26T07:24Z",
+        "end": "2026-10-26T08:17Z",
+        "local": {
+          "start": "2026-10-26T08:24+01:00",
+          "end": "2026-10-26T09:17+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 233.14439644822818,
+          "sign": "scorpione",
+          "signDegree": 23.14439644822818
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 10,
+        "start": "2026-10-26T13:31Z",
+        "end": "2026-10-26T14:23Z",
+        "local": {
+          "start": "2026-10-26T14:31+01:00",
+          "end": "2026-10-26T15:23+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 326.07388471345087,
+          "sign": "acquario",
+          "signDegree": 26.073884713450866
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 5,
+        "start": "2026-10-26T20:39Z",
+        "end": "2026-10-26T21:47Z",
+        "local": {
+          "start": "2026-10-26T21:39+01:00",
+          "end": "2026-10-26T22:47+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 107.5335201251,
+          "sign": "cancro",
+          "signDegree": 17.533520125099997
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 12,
+        "start": "2026-10-27T04:33Z",
+        "end": "2026-10-27T05:41Z",
+        "local": {
+          "start": "2026-10-27T05:33+01:00",
+          "end": "2026-10-27T06:41+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 200.62546651733584,
+          "sign": "bilancia",
+          "signDegree": 20.625466517335838
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 7,
+        "start": "2026-10-27T10:54Z",
+        "end": "2026-10-27T11:46Z",
+        "local": {
+          "start": "2026-10-27T11:54+01:00",
+          "end": "2026-10-27T12:46+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 278.38737232255147,
+          "sign": "capricorno",
+          "signDegree": 8.387372322551471
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 9,
+        "start": "2026-10-28T01:10Z",
+        "end": "2026-10-28T02:18Z",
+        "local": {
+          "start": "2026-10-28T02:10+01:00",
+          "end": "2026-10-28T03:18+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 161.55520313637132,
+          "sign": "vergine",
+          "signDegree": 11.555203136371318
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 4,
+        "start": "2026-10-28T08:18Z",
+        "end": "2026-10-28T09:10Z",
+        "local": {
+          "start": "2026-10-28T09:18+01:00",
+          "end": "2026-10-28T10:10+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 245.24237041441648,
+          "sign": "sagittario",
+          "signDegree": 5.242370414416484
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 11,
+        "start": "2026-10-28T14:21Z",
+        "end": "2026-10-28T15:13Z",
+        "local": {
+          "start": "2026-10-28T15:21+01:00",
+          "end": "2026-10-28T16:13+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 350.6123203160269,
+          "sign": "pesci",
+          "signDegree": 20.61232031602691
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 6,
+        "start": "2026-10-28T21:46Z",
+        "end": "2026-10-28T22:54Z",
+        "local": {
+          "start": "2026-10-28T22:46+01:00",
+          "end": "2026-10-28T23:54+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 122.57004063651169,
+          "sign": "leone",
+          "signDegree": 2.570040636511692
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 1,
+        "start": "2026-10-29T05:43Z",
+        "end": "2026-10-29T06:35Z",
+        "local": {
+          "start": "2026-10-29T06:43+01:00",
+          "end": "2026-10-29T07:35+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 215.82022444046873,
+          "sign": "scorpione",
+          "signDegree": 5.820224440468735
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 8,
+        "start": "2026-10-29T11:45Z",
+        "end": "2026-10-29T12:37Z",
+        "local": {
+          "start": "2026-10-29T12:45+01:00",
+          "end": "2026-10-29T13:37+01:00"
+        },
+        "minutes": 52,
+        "ascendant": {
+          "longitude": 294.2700296328375,
+          "sign": "capricorno",
+          "signDegree": 24.27002963283752
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 3,
+        "start": "2026-10-29T18:20Z",
+        "end": "2026-10-29T19:29Z",
+        "local": {
+          "start": "2026-10-29T19:20+01:00",
+          "end": "2026-10-29T20:29+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 79.01902176005365,
+          "sign": "gemelli",
+          "signDegree": 19.019021760053647
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 10,
+        "start": "2026-10-30T02:19Z",
+        "end": "2026-10-30T03:28Z",
+        "local": {
+          "start": "2026-10-30T03:19+01:00",
+          "end": "2026-10-30T04:28+01:00"
+        },
+        "minutes": 68,
+        "ascendant": {
+          "longitude": 176.66666758381808,
+          "sign": "vergine",
+          "signDegree": 26.666667583818082
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 5,
+        "start": "2026-10-30T09:10Z",
+        "end": "2026-10-30T10:02Z",
+        "local": {
+          "start": "2026-10-30T10:10+01:00",
+          "end": "2026-10-30T11:02+01:00"
+        },
+        "minutes": 51,
+        "ascendant": {
+          "longitude": 257.65394058307726,
+          "sign": "sagittario",
+          "signDegree": 17.653940583077258
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 12,
+        "start": "2026-10-30T15:11Z",
+        "end": "2026-10-30T16:02Z",
+        "local": {
+          "start": "2026-10-30T16:11+01:00",
+          "end": "2026-10-30T17:02+01:00"
+        },
+        "minutes": 51,
+        "ascendant": {
+          "longitude": 16.12724252143752,
+          "sign": "ariete",
+          "signDegree": 16.12724252143752
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 7,
+        "start": "2026-10-30T22:54Z",
+        "end": "2026-10-31T00:03Z",
+        "local": {
+          "start": "2026-10-30T23:54+01:00",
+          "end": "2026-10-31T01:03+01:00"
+        },
+        "minutes": 69,
+        "ascendant": {
+          "longitude": 137.3608760027132,
+          "sign": "leone",
+          "signDegree": 17.360876002713212
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 2,
+        "start": "2026-10-31T06:37Z",
+        "end": "2026-10-31T07:28Z",
+        "local": {
+          "start": "2026-10-31T07:37+01:00",
+          "end": "2026-10-31T08:28+01:00"
+        },
+        "minutes": 51,
+        "ascendant": {
+          "longitude": 227.76069723255935,
+          "sign": "scorpione",
+          "signDegree": 17.76069723255935
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 9,
+        "start": "2026-10-31T12:36Z",
+        "end": "2026-10-31T13:27Z",
+        "local": {
+          "start": "2026-10-31T13:36+01:00",
+          "end": "2026-10-31T14:27+01:00"
+        },
+        "minutes": 51,
+        "ascendant": {
+          "longitude": 312.99528335103474,
+          "sign": "acquario",
+          "signDegree": 12.995283351034743
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 4,
+        "start": "2026-10-31T19:27Z",
+        "end": "2026-10-31T20:36Z",
+        "local": {
+          "start": "2026-10-31T20:27+01:00",
+          "end": "2026-10-31T21:36+01:00"
+        },
+        "minutes": 69,
+        "ascendant": {
+          "longitude": 96.58557533394836,
+          "sign": "cancro",
+          "signDegree": 6.585575333948356
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": true,
+        "index": 6,
+        "start": "2026-11-01T10:02Z",
+        "end": "2026-11-01T10:53Z",
+        "local": {
+          "start": "2026-11-01T11:02+01:00",
+          "end": "2026-11-01T11:53+01:00"
+        },
+        "minutes": 51,
+        "ascendant": {
+          "longitude": 270.8141168330563,
+          "sign": "capricorno",
+          "signDegree": 0.8141168330562891
+        },
+        "moonVoid": false
+      },
+      {
+        "ruler": "giove",
+        "diurnal": false,
+        "index": 1,
+        "start": "2026-11-01T16:00Z",
+        "end": "2026-11-01T17:09Z",
+        "local": {
+          "start": "2026-11-01T17:00+01:00",
+          "end": "2026-11-01T18:09+01:00"
+        },
+        "minutes": 69,
+        "ascendant": {
+          "longitude": 39.238336097225,
+          "sign": "toro",
+          "signDegree": 9.238336097225002
+        },
+        "moonVoid": false
+      }
+    ],
+    "voids": [
+      {
+        "sign": "capricorno",
+        "nextSign": "acquario",
+        "start": "2026-10-18T16:13Z",
+        "end": "2026-10-19T01:40Z",
+        "local": {
+          "start": "2026-10-18T18:13+02:00",
+          "end": "2026-10-19T03:40+02:00"
+        },
+        "minutes": 567,
+        "lastAspect": {
+          "body": "sole",
+          "aspect": "quadrato"
+        }
+      },
+      {
+        "sign": "acquario",
+        "nextSign": "pesci",
+        "start": "2026-10-21T08:43Z",
+        "end": "2026-10-21T12:35Z",
+        "local": {
+          "start": "2026-10-21T10:43+02:00",
+          "end": "2026-10-21T14:35+02:00"
+        },
+        "minutes": 232,
+        "lastAspect": {
+          "body": "sole",
+          "aspect": "trigono"
+        }
+      },
+      {
+        "sign": "pesci",
+        "nextSign": "ariete",
+        "start": "2026-10-23T03:31Z",
+        "end": "2026-10-23T19:54Z",
+        "local": {
+          "start": "2026-10-23T05:31+02:00",
+          "end": "2026-10-23T21:54+02:00"
+        },
+        "minutes": 983,
+        "lastAspect": {
+          "body": "mercurio",
+          "aspect": "trigono"
+        }
+      },
+      {
+        "sign": "ariete",
+        "nextSign": "toro",
+        "start": "2026-10-25T22:59Z",
+        "end": "2026-10-25T23:35Z",
+        "local": {
+          "start": "2026-10-25T23:59+01:00",
+          "end": "2026-10-26T00:35+01:00"
+        },
+        "minutes": 36,
+        "lastAspect": {
+          "body": "venere",
+          "aspect": "opposizione"
+        }
+      },
+      {
+        "sign": "toro",
+        "nextSign": "gemelli",
+        "start": "2026-10-27T14:51Z",
+        "end": "2026-10-28T01:02Z",
+        "local": {
+          "start": "2026-10-27T15:51+01:00",
+          "end": "2026-10-28T02:02+01:00"
+        },
+        "minutes": 611,
+        "lastAspect": {
+          "body": "giove",
+          "aspect": "quadrato"
+        }
+      },
+      {
+        "sign": "gemelli",
+        "nextSign": "cancro",
+        "start": "2026-10-29T21:43Z",
+        "end": "2026-10-30T02:06Z",
+        "local": {
+          "start": "2026-10-29T22:43+01:00",
+          "end": "2026-10-30T03:06+01:00"
+        },
+        "minutes": 263,
+        "lastAspect": {
+          "body": "venere",
+          "aspect": "trigono"
+        }
+      },
+      {
+        "sign": "cancro",
+        "nextSign": "leone",
+        "start": "2026-10-31T22:00Z",
+        "end": "2026-11-01T04:18Z",
+        "local": {
+          "start": "2026-10-31T23:00+01:00",
+          "end": "2026-11-01T05:18+01:00"
+        },
+        "minutes": 378,
+        "lastAspect": {
+          "body": "venere",
+          "aspect": "quadrato"
+        }
+      }
+    ],
+    "filters": {
+      "rulers": [
+        "giove"
+      ],
+      "skipMoonVoid": true
+    },
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
+  "corso della Luna": {
+    "body": "luna",
+    "name": "Luna",
+    "at": "2026-10-20T10:00Z",
+    "local": "2026-10-20T12:00+02:00",
+    "longitude": 316.2716794887581,
+    "sign": "acquario",
+    "signDegree": 16.271679488758082,
+    "with": [
+      "sole",
+      "mercurio",
+      "venere",
+      "marte",
+      "giove",
+      "saturno"
+    ],
+    "separations": [
+      {
+        "kind": "aspetto",
+        "with": "venere",
+        "aspect": "quadrato",
+        "retrograde": {
+          "body": false,
+          "other": true
+        },
+        "approaching": [
+          "body",
+          "other"
+        ],
+        "exact": "2026-10-19T08:52Z",
+        "local": "2026-10-19T10:52+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "saturno",
+        "aspect": "sestile",
+        "retrograde": {
+          "body": false,
+          "other": true
+        },
+        "approaching": [
+          "body",
+          "other"
+        ],
+        "exact": "2026-10-19T21:51Z",
+        "local": "2026-10-19T23:51+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "marte",
+        "aspect": "opposizione",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "body"
+        ],
+        "exact": "2026-10-20T02:25Z",
+        "local": "2026-10-20T04:25+02:00"
+      }
+    ],
+    "events": [
+      {
+        "kind": "aspetto",
+        "with": "mercurio",
+        "aspect": "quadrato",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "body"
+        ],
+        "exact": "2026-10-20T17:42Z",
+        "local": "2026-10-20T19:42+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "giove",
+        "aspect": "opposizione",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "body"
+        ],
+        "exact": "2026-10-20T22:49Z",
+        "local": "2026-10-21T00:49+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "sole",
+        "aspect": "trigono",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "body"
+        ],
+        "exact": "2026-10-21T08:42Z",
+        "local": "2026-10-21T10:42+02:00"
+      },
+      {
+        "kind": "ingresso",
+        "sign": "pesci",
+        "from": "acquario",
+        "retrograde": false,
+        "exact": "2026-10-21T12:35Z",
+        "local": "2026-10-21T14:35+02:00"
+      }
+    ],
+    "voids": [
+      {
+        "school": "moderno",
+        "name": "moderna",
+        "source": "Il criterio del calendario elettivo (election.ts): vuota dall'ultimo aspetto esatto al cambio di segno.",
+        "rule": "Vuota se fino al cambio di segno non perfeziona più nessun aspetto tolemaico con i corpi nominati.",
+        "void": false
+      },
+      {
+        "school": "lilly",
+        "name": "Lilly",
+        "source": "Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).",
+        "rule": "Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno dopo è un'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.",
+        "void": false,
+        "applyingNow": {
+          "with": "mercurio",
+          "aspect": "quadrato",
+          "orb": 3.8008764628824565
+        },
+        "applyingAtExit": {
+          "with": "venere",
+          "aspect": "trigono",
+          "orb": 2.3575202368686803
+        }
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ],
+    "lastPerfected": {
+      "kind": "aspetto",
+      "with": "marte",
+      "aspect": "opposizione",
+      "retrograde": {
+        "body": false,
+        "other": false
+      },
+      "approaching": [
+        "body"
+      ],
+      "exact": "2026-10-20T02:25Z",
+      "local": "2026-10-20T04:25+02:00"
+    },
+    "entered": "2026-10-19T01:40Z"
+  },
+  "corso del Sole": {
+    "body": "sole",
+    "name": "Sole",
+    "at": "2026-10-20T10:00Z",
+    "local": "2026-10-20T12:00+02:00",
+    "longitude": 207.03214391538393,
+    "sign": "bilancia",
+    "signDegree": 27.032143915383926,
+    "with": [
+      "luna",
+      "mercurio",
+      "venere",
+      "marte",
+      "giove",
+      "saturno"
+    ],
+    "separations": [
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "opposizione",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-09-26T16:49Z",
+        "local": "2026-09-26T18:49+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "trigono",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-01T07:06Z",
+        "local": "2026-10-01T09:06+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "quadrato",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-03T13:25Z",
+        "local": "2026-10-03T15:25+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "saturno",
+        "aspect": "opposizione",
+        "retrograde": {
+          "body": false,
+          "other": true
+        },
+        "approaching": [
+          "body",
+          "other"
+        ],
+        "exact": "2026-10-04T12:29Z",
+        "local": "2026-10-04T14:29+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "sestile",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-05T20:38Z",
+        "local": "2026-10-05T22:38+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "congiunzione",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-10T15:50Z",
+        "local": "2026-10-10T17:50+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "giove",
+        "aspect": "sestile",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "body"
+        ],
+        "exact": "2026-10-15T08:22Z",
+        "local": "2026-10-15T10:22+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "sestile",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-15T21:56Z",
+        "local": "2026-10-15T23:56+02:00"
+      },
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "quadrato",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-18T16:13Z",
+        "local": "2026-10-18T18:13+02:00"
+      }
+    ],
+    "events": [
+      {
+        "kind": "aspetto",
+        "with": "luna",
+        "aspect": "trigono",
+        "retrograde": {
+          "body": false,
+          "other": false
+        },
+        "approaching": [
+          "other"
+        ],
+        "exact": "2026-10-21T08:42Z",
+        "local": "2026-10-21T10:42+02:00"
+      },
+      {
+        "kind": "ingresso",
+        "sign": "scorpione",
+        "from": "bilancia",
+        "retrograde": false,
+        "exact": "2026-10-23T09:38Z",
+        "local": "2026-10-23T11:38+02:00"
+      }
+    ],
+    "voids": [
+      {
+        "school": "moderno",
+        "name": "moderna",
+        "source": "Il criterio del calendario elettivo (election.ts): vuota dall'ultimo aspetto esatto al cambio di segno.",
+        "rule": "Vuota se fino al cambio di segno non perfeziona più nessun aspetto tolemaico con i corpi nominati.",
+        "void": false
+      },
+      {
+        "school": "lilly",
+        "name": "Lilly",
+        "source": "Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).",
+        "rule": "Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno dopo è un'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.",
+        "void": true
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ],
+    "lastPerfected": {
+      "kind": "aspetto",
+      "with": "luna",
+      "aspect": "quadrato",
+      "retrograde": {
+        "body": false,
+        "other": false
+      },
+      "approaching": [
+        "other"
+      ],
+      "exact": "2026-10-18T16:13Z",
+      "local": "2026-10-18T18:13+02:00"
+    },
+    "entered": "2026-09-23T00:05Z"
+  }
+}
