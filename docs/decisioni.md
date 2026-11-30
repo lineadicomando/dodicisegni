@@ -306,7 +306,7 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 - **I thread del pool web sono al massimo quattro, e la quinta richiesta
   pesante aspetta.** Sono uno meno dei nuclei, fino a quattro
-  (`OPERAI`, `apps/web/src/lib/server/pool.ts:142`). Le due ragioni stanno nel
+  (`OPERAI`, `apps/web/src/lib/server/pool.ts`). Le due ragioni stanno nel
   commento lì sopra: uno meno dei nuclei perché il lavoro è tutto CPU e un
   nucleo resta al filo principale, che serve le richieste leggere; il tetto
   di quattro per la memoria, perché ogni thread carica la sua copia del

@@ -18,8 +18,8 @@ commit di documenti. `git status -sb` deve dire che `main` è allineato a
 metà. Push e deploy li chiede il proprietario, e si fanno come in
 `CLAUDE.local.md`.
 
-L'ultima sessione (`docs/sessioni.md`, in fondo) ha chiuso le voci 52 (la
-figura di Lilly) e 53 (la linea del corso), e aperto la 56.
+Le ultime sessioni (`docs/sessioni.md`) hanno chiuso le voci 52 (la figura di
+Lilly) e 53 (la linea del corso), aperto la 56 e rivisto i documenti.
 
 **Da dove si riprende**: voce 49, riga 1f (il Jyotisha, ultima scuola della
 prima riga). In alternativa, le voci piccole 54 (gli antiscia: prima la

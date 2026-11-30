@@ -1,8 +1,7 @@
 # 54. Gli antiscia sulla ruota
 
-**Priorità bassa, taglia piccola.** Uno strato da accendere
-sulla ruota dell'oraria (e del tema con la scuola di Lilly): un segno sul
-bordo per ogni antiscion e contrantiscion, e l'asse 0° Cancro - 0°
+**Priorità bassa, taglia piccola.** Uno strato da accendere sulla ruota
+dell'oraria (e del tema con la scuola di Lilly): un segno sul bordo per ogni antiscion e contrantiscion, e l'asse 0° Cancro - 0°
 Capricorno. Le posizioni ci sono già (`conditions.bodies[].antiscion` e
 `.contrantiscion`); Lilly ne ha solo tavole (pp. 90-92, 181), il disegno è
 nostro.

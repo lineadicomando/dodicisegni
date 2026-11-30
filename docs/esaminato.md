@@ -50,8 +50,8 @@ un luogo del libro II in cui Lilly le applica diversamente.
 
 **Le rappresentazioni grafiche in *Christian Astrology*.** Cercate il 30
 novembre 2026 su tutte le 894 pagine del PDF, a miniatura, guardando poi da
-vicino quelle che le voci 52-55 citano. Entrano in quelle voci la figura
-quadrata col cartiglio, il corso della Luna, gli antiscia e lo speculum.
+vicino quelle che le voci 52-55 citano: la figura quadrata col cartiglio (52,
+chiusa) e il corso (53, chiusa), gli antiscia (54) e lo speculum (55).
 Lasciate: le cornici tonde, stellate e ornate (pp. 177, 196, 385, 399, 437,
 439: stesso contenuto della quadrata); la conta delle testimonianze pro e
 contro (p. 241: pesarle è già giudicare); la tavola per i giorni critici
@@ -175,7 +175,7 @@ Non è accessibilità: stanno dentro un `<label>`, o hanno un `aria-label`
 (l'area di testo di `StrumentiLettura.svelte`), che è ciò che li nomina.
 Riguarda l'autocompilazione del browser, che senza `name` non sa che
 cosa proporre, e il progetto in parte la spegne già (`autocomplete="off"` in
-`BirthForm.svelte:79` e `:91` e in `LocationSearch.svelte:156`). Prima di
+`BirthForm.svelte` e in `LocationSearch.svelte`). Prima di
 aggiungere `name` per zittire l'avviso va ricordato che un browser che ricorda
 date e luoghi di nascita costruisce lo stesso archivio che il service worker si
 rifiuta di costruire (`lib/cache-policy.ts`).

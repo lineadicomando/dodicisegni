@@ -28,7 +28,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 |---|---|
 | `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP |
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
-| `packages/ruota` | il disegno: la ruota e il quadro vedico, geometria, glifi, colori, SVG e PNG |
+| `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico |
 | `packages/mcp` | server MCP: quindici tool, due prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
@@ -64,7 +64,7 @@ Gli endpoint sono diciassette, tutti in GET perché un tema è una funzione pura
 dei suoi parametri.
 Le dieci rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
 tabella di testo che il server MCP dà ai suoi agenti; il testo ha un tetto di
-mille righe, il JSON no. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
+mille righe, il JSON no. Sei rotte disegnano, in SVG o in PNG. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
 `X-Dodicisegni-Version` con la versione del motore che l'ha prodotta: chi
 conserva un risultato sa da lì se è ancora quello che il motore darebbe.
 

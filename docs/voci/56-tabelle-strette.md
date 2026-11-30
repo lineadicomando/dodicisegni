@@ -13,6 +13,6 @@ a 360 punti, `document.documentElement.scrollWidth`.
 `overflow-x`, raggiungibile da tastiera) o ridurne le colonne. Da guardare
 anche le altre pagine.
 
-**Versione**: seconda o terza cifra no, se cambia solo l'impaginazione;
-decidere con le domande di `CLAUDE.md`. **Verifica**: nessuno scorrimento
+**Versione**: nessuna risposta cambia e non arriva niente di nuovo; nessuna
+cifra, o la terza se si aggiunge un comando. **Verifica**: nessuno scorrimento
 della pagina a 360 punti su `/`, `/natale`, `/cielo`, `/vedica`.
