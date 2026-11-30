@@ -15,6 +15,8 @@
  * deve avere modo di incontrarlo.
  */
 
+export * from './corso.js';
+export * from './corso-svg.js';
 export * from './figura.js';
 export * from './figura-svg.js';
 export * from './glyphs.js';

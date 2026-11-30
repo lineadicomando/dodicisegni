@@ -13,6 +13,8 @@
 
 import { Resvg } from '@resvg/resvg-js';
 import { existsSync } from 'node:fs';
+import type { LineaCorso } from './corso.js';
+import { corsoSvg, LARGHEZZA_CORSO, type OpzioniCorso } from './corso-svg.js';
 import { FIGURA_SIZE, type Figura } from './figura.js';
 import { figuraSvg, FIGURA_PADDING, type OpzioniFigura } from './figura-svg.js';
 import { quadroSvg, QUADRO_PADDING, type OpzioniQuadro } from './quadro-svg.js';
@@ -108,13 +110,27 @@ export function figuraPng(figura: Figura, opzioni: OpzioniFiguraPng = {}): Buffe
   return rasterizza(figuraSvg(figura, disegno), larghezza, cartelleFont);
 }
 
+export interface OpzioniCorsoPng extends OpzioniCorso {
+  /** Larghezza dell'immagine in punti. L'altezza segue il numero di righe. */
+  larghezza?: number;
+  /** Cartelle in cui cercare i font, in aggiunta a quelle standard. */
+  cartelleFont?: readonly string[];
+}
+
+/** Disegna la linea del corso e la rasterizza. */
+export function corsoPng(linea: LineaCorso, opzioni: OpzioniCorsoPng = {}): Buffer {
+  const { larghezza = LARGHEZZA_CORSO * 2, cartelleFont, ...disegno } = opzioni;
+
+  return rasterizza(corsoSvg(linea, disegno), larghezza, cartelleFont);
+}
+
 /**
  * Da SVG a PNG, con i font trovati davvero.
  *
- * Una funzione sola per i tre disegni, e non è pulizia: la parte di valore qui
+ * Una funzione sola per tutti i disegni, e non è pulizia: la parte di valore qui
  * è l'elenco delle cartelle — senza, su un'immagine `slim` il PNG esce **senza
  * testo**, e sembra un disegno riuscito finché non lo si legge. Duplicarla
- * significherebbe che un giorno uno dei tre la perde.
+ * significherebbe che un giorno uno la perde.
  */
 function rasterizza(
   svg: string,

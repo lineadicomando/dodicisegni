@@ -2,20 +2,23 @@
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import {
+  corsoSvg,
   figuraNatale,
   figuraOraria,
   figuraSvg,
+  lineaCorso,
   paletteDi,
   quadroSvg,
   ruotaSvg,
   type Figura,
+  type LineaCorso,
   type NomeTema,
   type OpzioniDisegno,
   type Palette,
   type StileQuadro,
   type WheelChart,
 } from '@dodicisegni/ruota';
-import { figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
+import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import { letturaDaIncollare, SISTEMI, type OpzioniLettura, type Sistema } from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
 import { computeNatalChart } from './chart.js';
@@ -252,6 +255,10 @@ Oraria
                         significatori. Non dice se la cosa avverrà. Con --svg
                         e --png ne salva anche la figura quadrata, col cartiglio,
                         i significatori e la casa del quesito evidenziati
+  --linea               Con --oraria, --svg e --png salvano la linea del corso
+                        invece della figura: separazioni, applicazioni, stazioni
+                        e cambi di segno dei significatori e della Luna in un
+                        ordine solo, coi modi nominati. È un disegno nostro
   --derivata <casa>     Conta --oraria da un'altra casa: il coniuge del
                         fratello è --oraria 7 --derivata 3
 
@@ -423,6 +430,7 @@ function main(argv: string[]): number {
       svg: { type: 'string' },
       png: { type: 'string' },
       figura: { type: 'boolean', default: false },
+      linea: { type: 'boolean', default: false },
       tema: { type: 'string' },
       larghezza: { type: 'string' },
       help: { type: 'boolean', default: false },
@@ -576,6 +584,21 @@ function main(argv: string[]): number {
       return 2;
     }
     scuolaDignita = 'lilly';
+  }
+
+  if (values.linea) {
+    if (values.oraria === undefined) {
+      process.stderr.write('--linea vale solo con --oraria: è il corso dei significatori di una domanda.\n');
+      return 2;
+    }
+    if (values.figura) {
+      process.stderr.write('--linea e --figura sono due disegni, e --svg scrive un file solo: chiedine uno.\n');
+      return 2;
+    }
+    if (!values.svg && !values.png) {
+      process.stderr.write('--linea dice come disegnare, non dove: aggiungi --svg o --png.\n');
+      return 2;
+    }
   }
 
   // Un tema vedico letto con le istruzioni tropicali, o viceversa, non dà un
@@ -749,7 +772,7 @@ function main(argv: string[]): number {
       return scriviQuadro(chart, values.quadro, values);
     }
 
-    const disegno = values.figura ? scriviFigura(figuraNatale(chart), values) : scriviDisegno(chart, values);
+    const disegno = values.figura ? scriviResa(resaFigura(figuraNatale(chart)), values) : scriviDisegno(chart, values);
     if (disegno !== null) return disegno;
 
     if (values.lettura) {
@@ -890,9 +913,15 @@ function resaDa(values: {
   return { palette: paletteDi(values.tema as NomeTema | undefined), larghezza };
 }
 
-/** Salva la figura di Lilly, se è stata chiesta. Come `scriviDisegno`. */
-function scriviFigura(
-  figura: Figura,
+/**
+ * Salva un disegno dell'oraria o la figura natale, se è stato chiesto. Come
+ * `scriviDisegno`.
+ */
+function scriviResa(
+  disegna: {
+    svg: (opzioni: { palette: Palette }) => string;
+    png: (opzioni: { palette: Palette; larghezza?: number }) => Buffer;
+  },
   values: {
     svg?: string | undefined;
     png?: string | undefined;
@@ -906,15 +935,25 @@ function scriviFigura(
   const { palette, larghezza } = resa;
 
   if (values.svg) {
-    writeFileSync(values.svg, figuraSvg(figura, { palette }));
+    writeFileSync(values.svg, disegna.svg({ palette }));
     process.stderr.write(`${values.svg}\n`);
   }
   if (values.png) {
-    writeFileSync(values.png, figuraPng(figura, { palette, ...(larghezza ? { larghezza } : {}) }));
+    writeFileSync(values.png, disegna.png({ palette, ...(larghezza ? { larghezza } : {}) }));
     process.stderr.write(`${values.png}\n`);
   }
 
   return null;
+}
+
+/** La figura di Lilly, nei due formati. */
+function resaFigura(figura: Figura): Parameters<typeof scriviResa>[0] {
+  return { svg: (o) => figuraSvg(figura, o), png: (o) => figuraPng(figura, o) };
+}
+
+/** La linea del corso, nei due formati. */
+function resaLinea(linea: LineaCorso): Parameters<typeof scriviResa>[0] {
+  return { svg: (o) => corsoSvg(linea, o), png: (o) => corsoPng(linea, o) };
 }
 
 /**
@@ -1102,6 +1141,7 @@ function printSky(values: {
  * Stampa il tema orario di una domanda secondo Lilly.
  */
 function printHorary(values: {
+  linea: boolean;
   oraria?: string | undefined;
   derivata?: string | undefined;
   on?: string | undefined;
@@ -1129,7 +1169,10 @@ function printHorary(values: {
     { latitude: Number(values.lat), longitude: Number(values.lon) },
     { question, ...(values.ephe ? { ephemerisPath: values.ephe } : {}) },
   );
-  const disegno = scriviFigura(figuraOraria(horary), values);
+  const disegno = scriviResa(
+    values.linea ? resaLinea(lineaCorso(horary)) : resaFigura(figuraOraria(horary)),
+    values,
+  );
   if (disegno !== null) return disegno;
   process.stdout.write(values.json ? `${JSON.stringify(horary, null, 2)}\n` : `${formatHoraryCompact(horary)}\n`);
   return 0;

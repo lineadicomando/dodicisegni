@@ -19,6 +19,7 @@ import { describe, expect, it } from 'vitest';
 import { BODY_GLYPH, SIGN_GLYPH, ZODIAC_ORDER } from '../src/glyphs.js';
 import { CHIARA, SCURA } from '../src/palette.js';
 import type * as qui from '../src/types.js';
+import type { OrariaCorso } from '../src/corso.js';
 import type { NatalFigura, OrariaFigura } from '../src/figura.js';
 import { GRAHA, GRAHA_SIGLA, type SquareChart } from '../src/quadro.js';
 
@@ -64,9 +65,10 @@ describe('i tipi ridichiarati', () => {
 
     // E la figura di Lilly, dal tema orario e dal tema natale.
     const oraria = (horary: core.HoraryLilly): OrariaFigura => horary;
+    const corso = (horary: core.HoraryLilly): OrariaCorso => horary;
     const figura = (chart: core.NatalChart): NatalFigura => chart;
 
-    expect([natale, cuspidi, assi, aspetti, fortuna, transiti, quadro, oraria, figura]).toHaveLength(9);
+    expect([natale, cuspidi, assi, aspetti, fortuna, transiti, quadro, oraria, corso, figura]).toHaveLength(10);
   });
 
   it('danno una sigla a ogni graha, e solo a quelli', () => {
