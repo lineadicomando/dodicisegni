@@ -313,6 +313,12 @@ describe('la figura', () => {
     expect(minimo).toBeGreaterThan(10);
   }, 30_000);
 
+  it('dentro la pagina non dipinge il fondo, nel file sì', () => {
+    const f = figuraOraria(horary);
+    expect(figuraSvg(f)).toMatch(/<rect x="-16" y="-16"/);
+    expect(figuraSvg(f, { fondo: false })).not.toMatch(/<rect x="-16" y="-16"/);
+  });
+
   it('diventa un PNG', () => {
     const png = figuraPng(figuraOraria(horary), { larghezza: 400, palette: SCURA });
     expect([...png.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);

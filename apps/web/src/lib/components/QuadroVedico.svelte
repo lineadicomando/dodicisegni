@@ -49,6 +49,7 @@
     return quadroSvg(chart, {
       stile,
       palette: PALETTE_PAGINA,
+      fondo: false,
       label: `${titolo} in quadro ${stile === 'nord' ? 'nord' : 'sud'}-indiano`,
     });
   });

@@ -48,19 +48,29 @@ const TETTO_CARTIGLIO = 34;
 
 export interface OpzioniFigura {
   palette?: Palette;
+  /**
+   * Se dipingere il fondo. Default: sì, che un file trasparente perde i glifi.
+   *
+   * Dentro una pagina no: il fondo c'è già, e un rettangolo opaco che finisce
+   * a mezzo punto lascia sul bordo una colonna semitrasparente che Chrome,
+   * componendo a parte lo strato del disegno, può mostrare come una riga.
+   */
+  fondo?: boolean;
   /** Descrizione per chi non vede il disegno. */
   label?: string;
 }
 
 /** Disegna la figura e restituisce un documento SVG completo. */
 export function figuraSvg(figura: Figura, opzioni: OpzioniFigura = {}): string {
-  const { palette = CHIARA, label } = opzioni;
+  const { palette = CHIARA, label, fondo = true } = opzioni;
   const descrizione = descrivi(figura, label);
   const lato = FIGURA_SIZE + FIGURA_PADDING * 2;
 
-  const pezzi: string[] = [
-    `<rect x="${-FIGURA_PADDING}" y="${-FIGURA_PADDING}" width="${lato}" height="${lato}" fill="${palette.sfondo}"/>`,
-  ];
+  const pezzi: string[] = fondo
+    ? [
+        `<rect x="${-FIGURA_PADDING}" y="${-FIGURA_PADDING}" width="${lato}" height="${lato}" fill="${palette.sfondo}"/>`,
+      ]
+    : [];
 
   for (const casa of figura.case) {
     if (casa.quesito) {

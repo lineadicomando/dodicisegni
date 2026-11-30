@@ -133,6 +133,14 @@ const FONT = "'DejaVu Sans', system-ui, sans-serif";
 export interface OpzioniQuadro {
   palette?: Palette;
   /**
+   * Se dipingere il fondo. Default: sì, che un file trasparente perde i glifi.
+   *
+   * Dentro una pagina no: il fondo c'è già, e un rettangolo opaco che finisce
+   * a mezzo punto lascia sul bordo una colonna semitrasparente che Chrome,
+   * componendo a parte lo strato del disegno, può mostrare come una riga.
+   */
+  fondo?: boolean;
+  /**
    * Quale dei due stili. Default: `sud`.
    *
    * Il predefinito è quello che si disegna sempre. Lo stile del nord ha le
@@ -156,7 +164,7 @@ export interface OpzioniQuadro {
  * le divisionali.
  */
 export function quadroSvg(chart: SquareChart, opzioni: OpzioniQuadro = {}): string {
-  const { palette = CHIARA, stile = 'sud', label } = opzioni;
+  const { palette = CHIARA, stile = 'sud', label, fondo = true } = opzioni;
 
   const celle = celleQuadro(chart, stile);
   // Il ℞ è un segno grafico, e chi il disegno non lo vede non lo incontra:
@@ -174,11 +182,13 @@ export function quadroSvg(chart: SquareChart, opzioni: OpzioniQuadro = {}): stri
       `Quadro vedico in stile ${stile === 'nord' ? 'nord-indiano' : 'sud-indiano'}, ` +
         'con i nove graha nei dodici segni') + retrogradi;
 
-  const pezzi: string[] = [
-    `<rect x="${-QUADRO_PADDING}" y="${-QUADRO_PADDING}" width="${
-      QUADRO_SIZE + QUADRO_PADDING * 2
-    }" height="${QUADRO_SIZE + QUADRO_PADDING * 2}" fill="${palette.sfondo}"/>`,
-  ];
+  const pezzi: string[] = fondo
+    ? [
+        `<rect x="${-QUADRO_PADDING}" y="${-QUADRO_PADDING}" width="${
+          QUADRO_SIZE + QUADRO_PADDING * 2
+        }" height="${QUADRO_SIZE + QUADRO_PADDING * 2}" fill="${palette.sfondo}"/>`,
+      ]
+    : [];
 
   const layout = impagina(celle, stile);
   for (const cella of celle) pezzi.push(...disegnaCella(cella, stile, palette, layout));

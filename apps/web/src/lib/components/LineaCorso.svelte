@@ -22,7 +22,7 @@
   let elemento = $state<SVGSVGElement | null>(null);
 
   const linea = $derived(lineaCorso(horary));
-  const svg = $derived(corsoSvg(linea, { palette: PALETTE_PAGINA }));
+  const svg = $derived(corsoSvg(linea, { palette: PALETTE_PAGINA, fondo: false }));
 
   $effect(() => {
     void svg;

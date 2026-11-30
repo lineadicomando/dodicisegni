@@ -38,3 +38,10 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   sezioni citate e conteggi; tolti tre numeri di riga scaduti. Archiviate le
   versioni fino alla 0.28.0 e le sessioni dal 27 al 30 novembre; `CLAUDE.md`
   accorciato; in `docs/lavorare.md` *Le superfici di un disegno*.
+- **30 novembre 2026, 0.30.3.** Segnalata dal proprietario: una riga verticale
+  a destra del disegno. Nella sua schermata la colonna ha alfa 131 = 0,515 ×
+  255, la frazione del bordo destro (612,515): il rettangolo di fondo
+  dell'SVG. Sulla VM, a 1229 punti, la stessa colonna nella figura (oraria e
+  natale) e nel quadro vedico nei due stili, mai con la ruota; dopo, nessuna
+  su 48 schermate (Chrome, Firefox). La riga visibile sul suo schermo non si è
+  riprodotta altrove: conferma sua.

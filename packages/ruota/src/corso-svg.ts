@@ -25,18 +25,27 @@ const NOTA_CARATTERI = 66;
 
 export interface OpzioniCorso {
   palette?: Palette;
+  /**
+   * Se dipingere il fondo. Default: sì, che un file trasparente perde i glifi.
+   *
+   * Dentro una pagina no: il fondo c'è già, e un rettangolo opaco che finisce
+   * a mezzo punto lascia sul bordo una colonna semitrasparente che Chrome,
+   * componendo a parte lo strato del disegno, può mostrare come una riga.
+   */
+  fondo?: boolean;
   /** Descrizione per chi non vede il disegno; le righe la seguono in `desc`. */
   label?: string;
 }
 
 /** Disegna la linea e restituisce un documento SVG completo. */
 export function corsoSvg(linea: LineaCorso, opzioni: OpzioniCorso = {}): string {
-  const { palette = CHIARA, label = 'La linea del corso dei significatori e della Luna, in ordine di tempo' } = opzioni;
+  const { palette = CHIARA, label = 'La linea del corso dei significatori e della Luna, in ordine di tempo', fondo = true } =
+    opzioni;
   const { corpi, righe } = linea;
 
   const alte = righe.map((r) => Math.max(RIGA, r.modi.length * RIGA_MODO + 12));
   const centri = alte.map((alta, i) => TESTATA + alte.slice(0, i).reduce((s, x) => s + x, 0) + alta / 2);
-  const fondo = TESTATA + alte.reduce((s, x) => s + x, 0);
+  const piede = TESTATA + alte.reduce((s, x) => s + x, 0);
   const x = (i: number): number => PRIMA_LINEA + i * PASSO_LINEA;
 
   const note = [
@@ -47,15 +56,17 @@ export function corsoSvg(linea: LineaCorso, opzioni: OpzioniCorso = {}): string 
       : []),
     ...fuoriAParole(corpi).map((r) => `${r}.`),
   ].flatMap((nota) => aCapo(nota, NOTA_CARATTERI));
-  const altezza = fondo + 22 + note.length * NOTA + 6;
+  const altezza = piede + 22 + note.length * NOTA + 6;
 
-  const pezzi: string[] = [
-    `<rect x="0" y="0" width="${LARGHEZZA_CORSO}" height="${altezza}" fill="${palette.sfondo}"/>`,
-  ];
+  const pezzi: string[] = fondo
+    ? [
+        `<rect x="0" y="0" width="${LARGHEZZA_CORSO}" height="${altezza}" fill="${palette.sfondo}"/>`,
+      ]
+    : [];
 
   // Prima le linee, poi ciò che ci sta sopra.
   corpi.forEach(({ body, ruolo, fine }, i) => {
-    const giu = fine === undefined ? fondo : (centri[fine] as number);
+    const giu = fine === undefined ? piede : (centri[fine] as number);
     const tratto = (da: number, a: number, extra = ''): string =>
       `<path d="M ${x(i)} ${n(da)} L ${x(i)} ${n(a)}" stroke="${palette.quadranteForte}" stroke-width="2" fill="none"${extra}/>`;
     if (fine === undefined) {
@@ -91,7 +102,7 @@ export function corsoSvg(linea: LineaCorso, opzioni: OpzioniCorso = {}): string 
     });
   });
 
-  note.forEach((nota, i) => pezzi.push(testo(12, fondo + 26 + i * NOTA, nota, 13, palette.testoTenue, 'start')));
+  note.forEach((nota, i) => pezzi.push(testo(12, piede + 26 + i * NOTA, nota, 13, palette.testoTenue, 'start')));
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LARGHEZZA_CORSO} ${altezza}" width="${LARGHEZZA_CORSO}" height="${altezza}" font-family="${FONT}" role="img" aria-label="${esc(label)}">`,

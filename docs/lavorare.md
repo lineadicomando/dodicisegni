@@ -105,6 +105,12 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `input` con `bubbles: true`.
 - il server MCP del browser può riavviarsi fra una chiamata e l'altra, e gli
   id delle pagine cambiano: si riapre la pagina e si rimette l'emulazione.
+- un SVG dentro la pagina non dipinge il fondo (`fondo: false`): `.ruota` è
+  uno strato a sé, largo mezzo punto a finestre dispari, e un rettangolo
+  opaco vi lascia una colonna semitrasparente, che Chrome su Wayland mostra
+  come una riga. Le schermate DevTools la nascondono (sono RGB): si vede nel
+  canale alfa di una schermata vera, o come un livello di colore di scarto
+  in quelle della VM (`cmdln-vm-test`), a 1227 o 1229 punti.
 - il menù dell'interfaccia va su due righe da tre sotto i 38rem
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova

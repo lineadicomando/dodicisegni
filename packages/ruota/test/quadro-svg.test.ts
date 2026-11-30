@@ -47,6 +47,11 @@ describe('quadroSvg', () => {
     expect(quadroSvg(CARTA, { palette: SCURA })).toContain(`fill="${SCURA.sfondo}"`);
   });
 
+  it('dentro la pagina il fondo non lo dipinge', () => {
+    expect(quadroSvg(CARTA)).toContain('<rect');
+    expect(quadroSvg(CARTA, { fondo: false })).not.toContain('<rect');
+  });
+
   it('usa le sigle e non i glifi dei pianeti', () => {
     // In una casella che al massimo è un ottavo del riquadro ce ne stanno tre
     // per riga, e la convenzione dei quadri vedici è questa.

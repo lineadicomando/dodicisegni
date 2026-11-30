@@ -21,7 +21,7 @@
 
   let contenitore = $state<HTMLDivElement | null>(null);
 
-  const svg = $derived(figuraSvg(figura, { palette: PALETTE_PAGINA, label: titolo }));
+  const svg = $derived(figuraSvg(figura, { palette: PALETTE_PAGINA, fondo: false, label: titolo }));
 
   // Il nodo cambia a ogni ridisegno: si rilega dopo che l'HTML è entrato.
   $effect(() => {

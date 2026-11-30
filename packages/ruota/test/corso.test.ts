@@ -204,6 +204,12 @@ describe('la linea del corso', () => {
     }
   }, 60_000);
 
+  it('dentro la pagina non dipinge il fondo, nel file sì', () => {
+    const l = lineaCorso(oraria('2026-01-13', '12:10', 7));
+    expect(corsoSvg(l)).toContain('<rect');
+    expect(corsoSvg(l, { fondo: false })).not.toContain('<rect');
+  });
+
   it('diventa un PNG', () => {
     const png = corsoPng(lineaCorso(oraria('2026-01-13', '12:10', 7)), { larghezza: 300 });
     expect([...png.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
