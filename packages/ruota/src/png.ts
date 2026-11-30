@@ -13,6 +13,8 @@
 
 import { Resvg } from '@resvg/resvg-js';
 import { existsSync } from 'node:fs';
+import { FIGURA_SIZE, type Figura } from './figura.js';
+import { figuraSvg, FIGURA_PADDING, type OpzioniFigura } from './figura-svg.js';
 import { quadroSvg, QUADRO_PADDING, type OpzioniQuadro } from './quadro-svg.js';
 import { QUADRO_SIZE, type SquareChart } from './quadro.js';
 import { ruotaSvg, type OpzioniDisegno } from './svg.js';
@@ -89,13 +91,30 @@ export function quadroPng(chart: SquareChart, opzioni: OpzioniQuadroPng = {}): B
   return rasterizza(quadroSvg(chart, disegno), larghezza, cartelleFont);
 }
 
+export interface OpzioniFiguraPng extends OpzioniFigura {
+  /** Larghezza dell'immagine in punti. L'altezza segue, il disegno è quadrato. */
+  larghezza?: number;
+  /** Cartelle in cui cercare i font, in aggiunta a quelle standard. */
+  cartelleFont?: readonly string[];
+}
+
+/** Larghezza predefinita della figura. Stessa scala della ruota. */
+export const LARGHEZZA_FIGURA = (FIGURA_SIZE + FIGURA_PADDING * 2) * 2;
+
+/** Disegna la figura di Lilly e la rasterizza. */
+export function figuraPng(figura: Figura, opzioni: OpzioniFiguraPng = {}): Buffer {
+  const { larghezza = LARGHEZZA_FIGURA, cartelleFont, ...disegno } = opzioni;
+
+  return rasterizza(figuraSvg(figura, disegno), larghezza, cartelleFont);
+}
+
 /**
  * Da SVG a PNG, con i font trovati davvero.
  *
- * Una funzione sola per i due disegni, e non è pulizia: la parte di valore qui
+ * Una funzione sola per i tre disegni, e non è pulizia: la parte di valore qui
  * è l'elenco delle cartelle — senza, su un'immagine `slim` il PNG esce **senza
  * testo**, e sembra un disegno riuscito finché non lo si legge. Duplicarla
- * significherebbe che un giorno uno dei due la perde.
+ * significherebbe che un giorno uno dei tre la perde.
  */
 function rasterizza(
   svg: string,

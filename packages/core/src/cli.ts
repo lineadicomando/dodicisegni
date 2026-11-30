@@ -2,15 +2,20 @@
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import {
+  figuraNatale,
+  figuraOraria,
+  figuraSvg,
   paletteDi,
   quadroSvg,
   ruotaSvg,
+  type Figura,
   type NomeTema,
   type OpzioniDisegno,
+  type Palette,
   type StileQuadro,
   type WheelChart,
 } from '@dodicisegni/ruota';
-import { quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
+import { figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import { letturaDaIncollare, SISTEMI, type OpzioniLettura, type Sistema } from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
 import { computeNatalChart } from './chart.js';
@@ -185,6 +190,11 @@ Opzioni
   --version             Stampa la versione e finisce
 
 Disegno
+  --figura              Fa scrivere a --svg e --png la figura quadrata di Lilly
+                        (Christian Astrology, 1647, p. 33) invece della ruota:
+                        le cuspidi sulle linee e i pianeti coi loro gradi.
+                        Vuole l'ora; calcola con --dignita lilly e, se --houses
+                        non dice altro, con le case di Regiomontano
   --svg <file>          Salva la ruota come disegno vettoriale
   --png <file>          Salva la ruota come immagine, al doppio del riquadro
   --tema <chiaro|scuro> Colori del disegno. Default chiaro, che è il fondo su
@@ -239,7 +249,9 @@ Oraria
                         adesso). Dà i significatori, la perfezione e i suoi
                         impedimenti con la pagina, le considerazioni prima del
                         giudizio, la figura col conto di Lilly e il corso dei
-                        significatori. Non dice se la cosa avverrà
+                        significatori. Non dice se la cosa avverrà. Con --svg
+                        e --png ne salva anche la figura quadrata, col cartiglio,
+                        i significatori e la casa del quesito evidenziati
   --derivata <casa>     Conta --oraria da un'altra casa: il coniuge del
                         fratello è --oraria 7 --derivata 3
 
@@ -410,6 +422,7 @@ function main(argv: string[]): number {
       ephe: { type: 'string' },
       svg: { type: 'string' },
       png: { type: 'string' },
+      figura: { type: 'boolean', default: false },
       tema: { type: 'string' },
       larghezza: { type: 'string' },
       help: { type: 'boolean', default: false },
@@ -535,6 +548,36 @@ function main(argv: string[]): number {
     }
   }
 
+  // La figura di Lilly è tropicale e di una scuola sola, e ha dodici case.
+  if (values.figura) {
+    const altrove = (['transits', 'passages', 'attivi', 'sky', 'events', 'elezione'] as const).filter(
+      (key) => values[key],
+    );
+    if (altrove.length > 0) {
+      process.stderr.write(
+        `--figura vale solo per il tema natale, non con ${altrove.map((key) => `--${key}`).join(', ')}.\n`,
+      );
+      return 2;
+    }
+    if (values.zodiaco === 'siderale') {
+      process.stderr.write('--figura vale nello zodiaco tropicale: la scuola di Lilly non ne ha un altro.\n');
+      return 2;
+    }
+    if (scuolaDignita !== undefined && scuolaDignita !== 'lilly') {
+      process.stderr.write('--figura è di Lilly: non si disegna con --dignita di un\'altra scuola.\n');
+      return 2;
+    }
+    if (!values.svg && !values.png) {
+      process.stderr.write('--figura dice come disegnare, non dove: aggiungi --svg o --png.\n');
+      return 2;
+    }
+    if (values.oraria === undefined && !values.time) {
+      process.stderr.write("--figura vuole l'ora: senza non ci sono case, e la figura è fatta di case.\n");
+      return 2;
+    }
+    scuolaDignita = 'lilly';
+  }
+
   // Un tema vedico letto con le istruzioni tropicali, o viceversa, non dà un
   // errore: dà un ibrido plausibile, che è peggio. Le due cose vanno insieme.
   if (values.lettura) {
@@ -634,6 +677,7 @@ function main(argv: string[]): number {
   if (orbite) options.orbConvention = orbite;
   if (scuolaDignita) options.dignitySchool = scuolaDignita;
   if (values.houses) options.houseSystem = values.houses as HouseSystem;
+  else if (values.figura) options.houseSystem = 'regiomontano';
   if (values.ephe) options.ephemerisPath = values.ephe;
   if (values.fortuna) {
     // Un valore non riconosciuto agirebbe come `diurna` in silenzio:
@@ -705,7 +749,7 @@ function main(argv: string[]): number {
       return scriviQuadro(chart, values.quadro, values);
     }
 
-    const disegno = scriviDisegno(chart, values);
+    const disegno = values.figura ? scriviFigura(figuraNatale(chart), values) : scriviDisegno(chart, values);
     if (disegno !== null) return disegno;
 
     if (values.lettura) {
@@ -820,6 +864,60 @@ interface OpzioniDisegnoCli {
 }
 
 /**
+ * I colori e la larghezza di un disegno, o `null` dopo aver detto quale valore
+ * non va.
+ */
+function resaDa(values: {
+  tema?: string | undefined;
+  larghezza?: string | undefined;
+}): { palette: Palette; larghezza: number | undefined } | null {
+  // Un valore non riconosciuto agirebbe come `chiaro` in silenzio, e chi ha
+  // scritto `--tema scura` si ritroverebbe il disegno sbagliato senza saperlo.
+  if (values.tema && values.tema !== 'chiaro' && values.tema !== 'scuro') {
+    process.stderr.write('Valore di --tema non riconosciuto: atteso "chiaro" oppure "scuro".\n');
+    return null;
+  }
+
+  let larghezza: number | undefined;
+  if (values.larghezza) {
+    larghezza = Number(values.larghezza);
+    if (!Number.isFinite(larghezza) || larghezza < 100) {
+      process.stderr.write('--larghezza vuole un numero di punti, almeno 100.\n');
+      return null;
+    }
+  }
+
+  return { palette: paletteDi(values.tema as NomeTema | undefined), larghezza };
+}
+
+/** Salva la figura di Lilly, se è stata chiesta. Come `scriviDisegno`. */
+function scriviFigura(
+  figura: Figura,
+  values: {
+    svg?: string | undefined;
+    png?: string | undefined;
+    tema?: string | undefined;
+    larghezza?: string | undefined;
+  },
+): number | null {
+  if (!values.svg && !values.png) return null;
+  const resa = resaDa(values);
+  if (resa === null) return 2;
+  const { palette, larghezza } = resa;
+
+  if (values.svg) {
+    writeFileSync(values.svg, figuraSvg(figura, { palette }));
+    process.stderr.write(`${values.svg}\n`);
+  }
+  if (values.png) {
+    writeFileSync(values.png, figuraPng(figura, { palette, ...(larghezza ? { larghezza } : {}) }));
+    process.stderr.write(`${values.png}\n`);
+  }
+
+  return null;
+}
+
+/**
  * Salva la ruota, se è stata chiesta.
  *
  * Restituisce `null` quando è andato tutto bene — anche quando non c'era
@@ -834,25 +932,13 @@ function scriviDisegno(
 ): number | null {
   if (!values.svg && !values.png) return null;
 
-  // Un valore non riconosciuto agirebbe come `chiaro` in silenzio, e chi ha
-  // scritto `--tema scura` si ritroverebbe il disegno sbagliato senza saperlo.
-  if (values.tema && values.tema !== 'chiaro' && values.tema !== 'scuro') {
-    process.stderr.write('Valore di --tema non riconosciuto: atteso "chiaro" oppure "scuro".\n');
-    return 2;
-  }
-
-  let larghezza: number | undefined;
-  if (values.larghezza) {
-    larghezza = Number(values.larghezza);
-    if (!Number.isFinite(larghezza) || larghezza < 100) {
-      process.stderr.write('--larghezza vuole un numero di punti, almeno 100.\n');
-      return 2;
-    }
-  }
+  const resa = resaDa(values);
+  if (resa === null) return 2;
+  const { palette, larghezza } = resa;
 
   const disegno: OpzioniDisegno = {
     ...extra,
-    palette: paletteDi(values.tema as NomeTema | undefined),
+    palette,
     aspettiMinori: values.minor,
   };
 
@@ -900,19 +986,9 @@ function scriviQuadro(
     return 2;
   }
 
-  if (values.tema && values.tema !== 'chiaro' && values.tema !== 'scuro') {
-    process.stderr.write('Valore di --tema non riconosciuto: atteso "chiaro" oppure "scuro".\n');
-    return 2;
-  }
-
-  let larghezza: number | undefined;
-  if (values.larghezza) {
-    larghezza = Number(values.larghezza);
-    if (!Number.isFinite(larghezza) || larghezza < 100) {
-      process.stderr.write('--larghezza vuole un numero di punti, almeno 100.\n');
-      return 2;
-    }
-  }
+  const resa = resaDa(values);
+  if (resa === null) return 2;
+  const { palette, larghezza } = resa;
 
   const hora = horaDa(values.hora);
   if (hora === null) return 2;
@@ -927,7 +1003,7 @@ function scriviQuadro(
     );
     return 2;
   }
-  const disegno = { palette: paletteDi(values.tema as NomeTema | undefined), stile };
+  const disegno = { palette, stile };
 
   // Lo stile del nord ha le case fisse: senza lagna la geometria si rifiuta,
   // e qui il rifiuto va tradotto in un consiglio invece che in una traccia.
@@ -1034,6 +1110,10 @@ function printHorary(values: {
   lat?: string | undefined;
   lon?: string | undefined;
   ephe?: string | undefined;
+  svg?: string | undefined;
+  png?: string | undefined;
+  tema?: string | undefined;
+  larghezza?: string | undefined;
   json: boolean;
 }): number {
   if (!values.lat || !values.lon) {
@@ -1049,6 +1129,8 @@ function printHorary(values: {
     { latitude: Number(values.lat), longitude: Number(values.lon) },
     { question, ...(values.ephe ? { ephemerisPath: values.ephe } : {}) },
   );
+  const disegno = scriviFigura(figuraOraria(horary), values);
+  if (disegno !== null) return disegno;
   process.stdout.write(values.json ? `${JSON.stringify(horary, null, 2)}\n` : `${formatHoraryCompact(horary)}\n`);
   return 0;
 }
