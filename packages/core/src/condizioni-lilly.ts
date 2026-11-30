@@ -237,7 +237,7 @@ export function computeLillyConditions(input: LillyConditionsInput): LillyCondit
   const corpo = (id: BodyId): CelestialBody | undefined => bodies.find((body) => body.id === id);
 
   const conCase = houses.length > 0;
-  if (!conCase) missing.push("casa: senza l'ora le case non ci sono");
+  if (!conCase) missing.push("casa: senza l'ora e il luogo le case non ci sono");
   const stelle = 'longitudes' in input.stars ? input.stars.longitudes : undefined;
   if ('missing' in input.stars) missing.push(`stelle (Regolo, Spica, Algol): ${input.stars.missing}`);
 
@@ -396,7 +396,7 @@ export function computeLillyConditions(input: LillyConditionsInput): LillyCondit
       stelle,
     });
   } else if (input.ascendant === undefined || !conCase) {
-    missing.push("Parte di Fortuna: senza l'ora l'Ascendente e le case non ci sono");
+    missing.push("Parte di Fortuna: senza l'ora e il luogo l'Ascendente e le case non ci sono");
   }
   if (stelle) result.stars = stelle;
   return result;

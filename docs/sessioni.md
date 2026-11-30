@@ -42,3 +42,27 @@ alla 0.32.0).
   0.34.0. Ciò che serve solo alla vedica è in `docs/archivio/vedica.md`;
   archiviate le versioni fino alla 0.32.0 e le sessioni fino alla voce 57;
   accorciati `CLAUDE.md`, `TODO.md` e la voce 49.
+- **30 novembre 2026, voce 49, riga 3.** `format.ts` per intero (le tabelle
+  vediche, congelate, no), confrontato campo per campo con `types.ts` e coi
+  chiamanti (rotte, tool MCP, CLI). I difetti, riprodotti e corretti nella
+  0.35.0: (1) passaggi e incontri senza righe perdevano le avvertenze, anche
+  quella che il corpo non era calcolabile; (2) i transiti, i passaggi e gli
+  attivi tacevano le avvertenze del tema (una nascita alle 2:30 del 29 settembre
+  1985, ambigua di un'ora, non ne dava nessuna), e il JSON MCP di passaggi e
+  attivi non le aveva: ora `natalWarnings`; (3) l'elezione senza ore taceva i
+  vuoti, e col filtro diceva «nessuna ora calcolabile» (23 giorni su 324 del
+  2026 con le sole ore della Luna); (4) `find_sky_events` con `include` scriveva
+  «nessuna in questo arco» per l'elenco non chiesto; (5) gli ingressi siderali
+  non si distinguevano dai tropicali; (6) lo scarto `UTC+00:60` per 288 centesimi
+  di grado di longitudine su 36.001, e i secondi dei tempi medi persi; (7) le
+  ore del corso senza fuso, e oltre il cambio dell'ora legale ambigue; (8) il
+  nome grezzo (`nodo-nord`) di un transitante che manca nel tema; (9) senza
+  l'ora «Case: placidus», e senza il luogo un «senza l'ora» falso nelle scuole.
+  L'ingresso fra gli eventi di un modo dell'oraria dice il segno. La descrizione
+  di `compute_natal_chart` prometteva «gli stessi dati» del JSON: latitudine,
+  distanza, velocità, Vertex e i punti contati nella distribuzione stanno solo
+  lì, e ora lo dice. Lasciati: `separations` del corso (la tabella dà l'ultima)
+  e, nel JSON di `find_sky_events`, la lista vuota dell'elenco non chiesto, che
+  chi ha scritto `include` sa leggere. Le 15 prove di `format.test.ts` sui
+  difetti guardate cadere sul codice di prima; il fascicolo canonico non cambia,
+  e la cifra è la seconda perché cambia `format=compact`.

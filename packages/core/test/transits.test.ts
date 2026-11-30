@@ -276,7 +276,7 @@ describe('formatTransitsCompact', () => {
   it('intesta con l istante del transito e con la nascita su cui si legge', () => {
     // Un quadro di transiti senza la data di nascita è un cielo qualsiasi.
     expect(reso).toContain('TRANSITI — 2024-06-15 12:00 (Europe/Rome, UTC+02:00)');
-    expect(reso).toContain('Tema natale: 1968-03-12 14:30 — 40.8518N 14.2681E');
+    expect(reso).toContain('Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E');
     expect(reso).toContain('Case natali: placidus');
   });
 

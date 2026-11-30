@@ -99,7 +99,7 @@ export const GET: RequestHandler = async ({ url, setHeaders, request }) => {
       return testo(
         [
           formatSkyPassagesCompact(incontri.passages, range, incontri.orbConvention, warnings),
-          formatSkyEventsCompact(ingressi.ingresses, stazioni.stations, range, []),
+          formatSkyEventsCompact(ingressi.ingresses, stazioni.stations, range, [], eventOptions),
         ].join('\n\n'),
       );
     }

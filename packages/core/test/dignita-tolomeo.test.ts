@@ -225,7 +225,7 @@ describe('il pacchetto di Tolomeo nel tema', () => {
   it("senza l'ora non dice chi governa il triangolo", () => {
     const chart = computeNatalChart({ ...NAPOLI, time: undefined }, { dignitySchool: 'tolomeo' });
     expect(chart.dignities?.tolomeo?.bodies.every((b) => b.rulers.triplicitaDiSetta === undefined)).toBe(true);
-    expect(formatChartCompact(chart)).toContain("senza l'ora la setta manca, e chi lo governa non si dice");
+    expect(formatChartCompact(chart)).toContain("senza l'ora e il luogo la setta manca, e chi lo governa non si dice");
   });
 
   it('vale anche per il cielo, senza condizioni', () => {

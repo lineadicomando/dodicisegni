@@ -225,7 +225,7 @@ describe('il pacchetto di Valente nel tema', () => {
   it("senza l'ora non dice l'ordine del triangolo", () => {
     const chart = computeNatalChart({ ...NAPOLI, time: undefined }, { dignitySchool: 'valente' });
     expect(chart.dignities?.valente?.bodies.every((b) => b.rulers.triplicitaDiSetta === undefined)).toBe(true);
-    expect(formatChartCompact(chart)).toContain("senza l'ora la setta manca, e l'ordine non si dice");
+    expect(formatChartCompact(chart)).toContain("senza l'ora e il luogo la setta manca, e l'ordine non si dice");
   });
 
   it('vale anche per il cielo', () => {

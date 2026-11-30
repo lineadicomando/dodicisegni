@@ -1256,6 +1256,16 @@ describe('find_sky_events', () => {
     const testo = textOf(result);
     expect(testo).toContain('STAZIONI');
     expect(testo).not.toContain('INCONTRI IN CIELO');
+    // Non chiesti, e non «nessuno in questo arco».
+    expect(testo).not.toContain('INGRESSI');
+  });
+
+  it('dice lo zodiaco degli ingressi', async () => {
+    const arco = { from: '2026-03-01', to: '2026-04-30', include: ['ingressi'], bodies: ['sole'] };
+    const testo = textOf(await client.callTool({ name: 'find_sky_events', arguments: { ...arco, zodiac: 'siderale' } }));
+    expect(testo).toContain('Zodiaco: siderale (Lahiri)');
+    expect(testo).not.toContain('STAZIONI');
+    expect(textOf(await client.callTool({ name: 'find_sky_events', arguments: arco }))).toContain('Zodiaco: tropicale');
   });
 
   it('trova le lunazioni quando la Luna è chiesta per nome', async () => {
@@ -1300,6 +1310,26 @@ describe('find_sky_events', () => {
 
 describe('find_transit_passages', () => {
   const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
+
+  it.each(['find_transit_passages', 'find_active_transits'])(
+    '%s porta nel JSON le avvertenze del tema, che lì non c’è',
+    async (name) => {
+      const result = await client.callTool({
+        name,
+        // Le 2:30 del ritorno all'ora solare: ricorrono due volte.
+        arguments: {
+          date: '1985-09-29',
+          time: '02:30',
+          location_id: ROMA_ID,
+          from: '2026-01-01',
+          to: '2026-01-31',
+          format: 'json',
+        },
+      });
+      const { natalWarnings } = JSON.parse(textOf(result));
+      expect(natalWarnings).toEqual([expect.stringContaining('è ambigua')]);
+    },
+  );
 
   it('trova i passaggi ripetuti di un pianeta lento sullo stesso punto', async () => {
     // Il ritorno di Saturno passa tre volte fra il 2026 e il 2027: è la
@@ -1679,14 +1709,14 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
       const medio = textOf(
         await client.callTool({ name: 'compute_natal_chart', arguments: { ...LECCE, clock: 'tempo-medio-locale' } }),
       );
-      expect(medio).toContain('(tempo medio locale, UTC+01:13)');
+      expect(medio).toContain('(tempo medio locale, UTC+01:12:42)');
       expect(medio).toContain('UT: 1850-06-01T10:47:18Z');
       expect(medio).not.toContain('non era ancora un fuso');
 
       const vero = textOf(
         await client.callTool({ name: 'compute_jyotisha_chart', arguments: { ...LECCE, clock: 'tempo-vero-locale' } }),
       );
-      expect(vero).toMatch(/tempo vero locale, UTC\+01:15, equazione del tempo \+2m35s/);
+      expect(vero).toMatch(/tempo vero locale, UTC\+01:15:17, equazione del tempo \+2m35s/);
     });
 
     it('lo offrono tutti i tool che partono da una nascita, con i valori del motore', async () => {

@@ -403,8 +403,9 @@ export function registerComputeNatalChart(server: McpServer, context: ToolContex
           .enum(['compact', 'json'])
           .optional()
           .describe(
-            'compact (default): tabella densa, circa un quarto del JSON, con gli stessi dati. ' +
-              'json: oggetto completo, da usare solo se devi elaborare i valori numerici.',
+            'compact (default): tabella densa, circa un quarto del JSON. ' +
+              'json: oggetto completo, coi decimali e con ciò che la tabella non porta (latitudine, distanza e ' +
+              'velocità dei corpi, Vertex, i punti contati nella distribuzione): da usare solo se ti servono.',
           ),
       },
     },
@@ -1346,10 +1347,11 @@ export function registerFindSkyEvents(server: McpServer, context: ToolContext = 
         if (kinds.has('ingressi') || kinds.has('stazioni')) {
           parti.push(
             formatSkyEventsCompact(
-              ingressi.ingresses,
-              stazioni.stations,
+              kinds.has('ingressi') ? ingressi.ingresses : null,
+              kinds.has('stazioni') ? stazioni.stations : null,
               range,
               kinds.has('incontri') ? [] : warnings,
+              zodiaco,
             ),
           );
         }
@@ -2084,7 +2086,7 @@ export function registerFindTransitPassages(server: McpServer, context: ToolCont
         assertReadable(passages.length, range);
 
         if (args.format === 'json') {
-          return ok(JSON.stringify({ range, orbConvention, passages, warnings }, null, 2));
+          return ok(JSON.stringify({ range, orbConvention, passages, warnings, natalWarnings: chart.warnings }, null, 2));
         }
 
         const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';
@@ -2204,7 +2206,7 @@ export function registerFindActiveTransits(server: McpServer, context: ToolConte
         assertReadable(transits.length, range);
 
         if (args.format === 'json') {
-          return ok(JSON.stringify({ range, orbConvention, transits, warnings }, null, 2));
+          return ok(JSON.stringify({ range, orbConvention, transits, warnings, natalWarnings: chart.warnings }, null, 2));
         }
 
         const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';

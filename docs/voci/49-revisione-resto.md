@@ -18,9 +18,10 @@ niente. Chiusa una riga, la si toglie dall'elenco e la si segna qui sotto.
 ## Le righe, in ordine di quanto può costare un errore
 
 Chiuse il 30 novembre 2026, e i numeri restano: la **1**, tavole e regole di
-dottrina (0.27.0, 0.28.0, 0.31.0), e la **2**, corso, aspetti, orbite e
-distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0). Il racconto in
-`docs/sessioni.md` e `docs/archivio/`. La prossima è la **3**.
+dottrina (0.27.0, 0.28.0, 0.31.0), la **2**, corso, aspetti, orbite e
+distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0), e la **3**,
+`format.ts` (0.35.0). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
+La prossima è la **4**.
 
 I file senza cartella stanno in `packages/core/src/`. Una lettura che il
 codice segue senza dirlo si dichiara nel commento; se il testo non la regge,
@@ -29,10 +30,6 @@ parola in tutto l'`ocr.txt`: in Rao e in Lilly smentivano la regola come
 l'aveva presa il motore. Un sospetto si riproduce con uno script usa e getta
 su `packages/core/dist`, contando i casi, prima di correggere.
 
-3. **`format.ts`**, non letto tranne `assertReadable` e `clockLabel`: è il
-   testo che leggono gli agenti e la base di `format=compact`. Un campo del
-   risultato che la tabella non riporta, o arrotonda male, non lo vede
-   nessuna prova che guardi il JSON.
 4. **`cli.ts`** (letto solo il parsing dei numeri), `types.ts` e `index.ts`:
    che cosa è esportato e non dovrebbe, o viceversa.
 5. **L'interfaccia**, in un browser (`docs/lavorare.md` dice come si prova

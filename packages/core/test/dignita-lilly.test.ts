@@ -359,6 +359,6 @@ describe('il pacchetto di Lilly nel tema', () => {
     const testo = formatChartCompact(
       computeNatalChart({ ...NAPOLI, time: undefined }, { dignitySchool: 'lilly' }),
     );
-    expect(testo).toContain("senza l'ora la setta manca");
+    expect(testo).toContain("senza l'ora e il luogo la setta manca");
   });
 });

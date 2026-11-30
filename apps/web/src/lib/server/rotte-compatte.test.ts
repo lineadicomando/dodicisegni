@@ -107,6 +107,19 @@ describe('format=compact sulle rotte di calcolo', () => {
       },
     ],
     [
+      '/api/sky/calendar, siderale',
+      calendar,
+      `${QUANDO}&timezone=Europe/Rome&zodiac=siderale`,
+      () => {
+        const incontri = findSkyPassages(ARCO, { minorAspects: false });
+        const zodiaco = { zodiac: 'siderale' as const };
+        return [
+          formatSkyPassagesCompact(incontri.passages, ARCO, incontri.orbConvention, incontri.warnings),
+          formatSkyEventsCompact(findSignIngresses(ARCO, zodiaco).ingresses, findStations(ARCO, zodiaco).stations, ARCO, [], zodiaco),
+        ].join('\n\n');
+      },
+    ],
+    [
       '/api/election',
       election,
       'from=2029-08-24&to=2029-08-25&timezone=Europe/Rome&latitude=45.0703&longitude=7.6869',

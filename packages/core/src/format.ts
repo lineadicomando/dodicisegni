@@ -1,3 +1,4 @@
+import { DEFAULT_AYANAMSA, findAyanamsa } from './ayanamsa.js';
 import { BODIES, NATAL_POINT_NAMES, SIGN_ABBR, ZODIAC_SIGNS } from './constants.js';
 import { ChartError } from './errors.js';
 import { PARASHARA_GRAHAS, PARASHARA_NODES, parasharaExaltation, parasharaNodeSigns } from './dignita-parashara.js';
@@ -57,6 +58,7 @@ import type {
   LillySolarState,
   LillyStar,
   Zodiac,
+  ZodiacOptions,
   GrahaStates,
   GrahaArudhas,
 } from './types.js';
@@ -79,11 +81,11 @@ export function formatChartCompact(
   const place = formatPlace(input);
   const when = time.timeKnown
     ? `${input.date} ${input.time} (${clockLabel(input.timezone, time)})`
-    : `${input.date} (ora ignota)`;
+    : `${input.date} (ora ignota, mezzogiorno locale)`;
 
   lines.push(`TEMA NATALE — ${when} — ${place}`);
   lines.push(
-    `Case: ${chart.houseSystem} | ${zodiacLine(chart)} | Effemeridi: ${chart.ephemerisMode} | UT: ${time.utc}`,
+    `Case: ${chart.houses.length > 0 ? chart.houseSystem : 'non calcolate'} | ${zodiacLine(chart)} | Effemeridi: ${chart.ephemerisMode} | UT: ${time.utc}`,
   );
   lines.push(
     `Tempo siderale locale: ${chart.siderealTime.formatted}` +
@@ -174,14 +176,10 @@ export function formatTransitsCompact(natal: NatalChart, transits: TransitChart)
   const when = time.timeKnown
     ? `${input.date} ${input.time} (${clockLabel(input.timezone, time)})`
     : `${input.date} (ora non indicata, mezzogiorno locale)`;
-  const birth = natal.time.timeKnown
-    ? `${natal.input.date} ${natal.input.time}`
-    : `${natal.input.date} (ora ignota)`;
-
   lines.push(`TRANSITI — ${when}`);
-  lines.push(`Tema natale: ${birth} — ${formatPlace(natal.input)}`);
+  lines.push(birthLine(natal));
   lines.push(
-    `Case natali: ${natal.houseSystem} | ${zodiacLine(transits)} | Effemeridi: ${transits.ephemerisMode} | UT: ${time.utc}`,
+    `Case natali: ${natal.houses.length > 0 ? natal.houseSystem : 'non calcolate'} | ${zodiacLine(transits)} | Effemeridi: ${transits.ephemerisMode} | UT: ${time.utc}`,
   );
   if (transits.place) {
     const siderale = transits.siderealTime ? ` | TSL: ${transits.siderealTime.formatted}` : '';
@@ -214,7 +212,7 @@ export function formatTransitsCompact(natal: NatalChart, transits: TransitChart)
     );
   }
 
-  lines.push(...warningLines(transits.warnings));
+  lines.push(...warningLines(transits.warnings, natal.warnings));
 
   return lines.join('\n');
 }
@@ -275,6 +273,7 @@ export function formatSkyPassagesCompact(
 
   if (passages.length === 0) {
     lines.push('(nessun aspetto si perfeziona in questo arco di tempo)');
+    lines.push(...warningLines(warnings));
     return lines.join('\n');
   }
 
@@ -303,20 +302,31 @@ export function formatSkyPassagesCompact(
  * Le due tabelle stanno insieme perché rispondono alla stessa domanda — che
  * cosa cambia nel cielo in questo periodo — e perché spesso si spiegano a
  * vicenda: un pianeta che si ferma appena dentro un segno lo lascerà di nuovo.
+ *
+ * `null` è un elenco non chiesto, e la sua tabella non c'è: scriverla vuota
+ * direbbe che nell'arco non ce n'è nessuno. Lo zodiaco è quello con cui gli
+ * eventi sono stati cercati, e si dichiara come nelle altre tabelle.
  */
 export function formatSkyEventsCompact(
-  ingresses: readonly SignIngress[],
-  stations: readonly Station[],
+  ingresses: readonly SignIngress[] | null,
+  stations: readonly Station[] | null,
   range: PassageRange,
   warnings: readonly string[] = [],
+  zodiac: ZodiacOptions = {},
 ): string {
-  const lines = [`EVENTI DEL CIELO — dal ${range.from} al ${range.to} (${range.timezone})`];
+  const siderale = zodiac.zodiac === 'siderale';
+  const lines = [
+    `EVENTI DEL CIELO — dal ${range.from} al ${range.to} (${range.timezone})`,
+    siderale
+      ? `Zodiaco: siderale (${findAyanamsa(zodiac.ayanamsa ?? DEFAULT_AYANAMSA).name})`
+      : 'Zodiaco: tropicale',
+  ];
 
-  lines.push('', 'INGRESSI NEI SEGNI');
-  if (ingresses.length === 0) {
+  if (ingresses) lines.push('', 'INGRESSI NEI SEGNI');
+  if (ingresses?.length === 0) {
     lines.push('(nessuno in questo arco di tempo)');
   }
-  for (const ingress of ingresses) {
+  for (const ingress of ingresses ?? []) {
     lines.push(
       `${ingress.local.slice(0, 16).replace('T', ' ')} ` +
         `${bodyName(ingress.body).padEnd(11)} ${ingress.from} → ${ingress.sign}` +
@@ -324,11 +334,11 @@ export function formatSkyEventsCompact(
     );
   }
 
-  lines.push('', 'STAZIONI');
-  if (stations.length === 0) {
+  if (stations) lines.push('', 'STAZIONI');
+  if (stations?.length === 0) {
     lines.push('(nessuna in questo arco di tempo)');
   }
-  for (const station of stations) {
+  for (const station of stations ?? []) {
     lines.push(
       `${station.local.slice(0, 16).replace('T', ' ')} ` +
         `${bodyName(station.body).padEnd(11)} ${station.direction.padEnd(11)} ` +
@@ -380,7 +390,7 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
           ? `${bodyName(e.body)} ${e.aspect} ${bodyName(e.with)} ${quando(e.local)}`
           : e.kind === 'stazione'
             ? `${bodyName(e.body)} stazione ${e.direction} ${quando(e.local)}`
-            : `${bodyName(e.body)} ingresso ${quando(e.local)}`,
+            : `${bodyName(e.body)} ingresso in ${e.sign} ${quando(e.local)}`,
       )
       .join('; ');
     const ricezioni = (f.reception ?? [])
@@ -425,6 +435,12 @@ function chiSiAvvicina(approaching: readonly ('body' | 'other')[], lui: string, 
   return '—';
 }
 
+/** Lo scarto da Greenwich scritto in un istante ISO, per esempio `UTC+01:00`. */
+function scartoIso(iso: string): string {
+  const scarto = /[+-]\d{2}:\d{2}$/.exec(iso)?.[0] ?? '+00:00';
+  return `UTC${scarto}`;
+}
+
 /**
  * Il corso di un corpo fino all'uscita dal segno, e le due Lune vuote.
  *
@@ -433,11 +449,16 @@ function chiSiAvvicina(approaching: readonly ('body' | 'other')[], lui: string, 
  * legge deve vedere su che cosa divergono.
  */
 export function formatSignCourseCompact(course: SignCourse): string {
-  const quando = (iso: string): string => iso.slice(0, 16).replace('T', ' ');
+  // Lo scarto da Greenwich si dice in testa, e poi solo dove cambia: il corso
+  // di un pianeta lento attraversa il passaggio all'ora legale.
+  const scarto = scartoIso(course.local);
+  const quando = (iso: string): string =>
+    iso.slice(0, 16).replace('T', ' ') + (scartoIso(iso) === scarto ? '' : ` (${scartoIso(iso)})`);
   const lines = [
-    `CORSO — ${course.name} dal ${quando(course.local)} fino all'uscita dal segno`,
+    `CORSO — ${course.name} dal ${quando(course.local)} (ora locale, ${scarto}) fino all'uscita dal segno`,
+    'Zodiaco: tropicale',
     `${course.name} a ${formatZodiacal(course.longitude)}` +
-      (course.entered ? `, nel segno dal ${quando(course.entered)} UTC` : ''),
+      (course.entered ? `, nel segno dal ${course.entered.slice(0, 16).replace('T', ' ')} UTC` : ''),
     `Aspetti tolemaici cercati con: ${course.with.map(bodyName).join(', ')}`,
   ];
   if (course.lastPerfected?.kind === 'aspetto') {
@@ -489,19 +510,17 @@ export function formatPassagesCompact(
   orbConvention: OrbConventionInfo,
   warnings: readonly string[] = [],
 ): string {
-  const birth = natal.time.timeKnown
-    ? `${natal.input.date} ${natal.input.time}`
-    : `${natal.input.date} (ora ignota)`;
-
   const lines = [
     `PASSAGGI — dal ${range.from} al ${range.to} (${range.timezone})`,
-    `Tema natale: ${birth} — ${formatPlace(natal.input)}`,
+    birthLine(natal),
+    zodiacLine(natal),
     `${orbLine(orbConvention)}, per le finestre`,
     '',
   ];
 
   if (passages.length === 0) {
     lines.push('(nessun aspetto si perfeziona in questo arco di tempo)');
+    lines.push(...warningLines(warnings, natal.warnings));
     return lines.join('\n');
   }
 
@@ -513,13 +532,13 @@ export function formatPassagesCompact(
 
     lines.push(
       `${passage.local.slice(0, 16).replace('T', ' ')} ` +
-        `${nameOf(natal, passage.transiting).padEnd(11)} ${passage.aspect.padEnd(15)} ` +
+        `${bodyName(passage.transiting).padEnd(11)} ${passage.aspect.padEnd(15)} ` +
         `${natalPointName(natal, passage.natal).padEnd(11)} ` +
         `${passage.retrograde ? 'R' : 'D'}  ${window}`,
     );
   }
 
-  lines.push(...warningLines(warnings));
+  lines.push(...warningLines(warnings, natal.warnings));
 
   return lines.join('\n');
 }
@@ -539,20 +558,17 @@ export function formatActiveTransitsCompact(
   orbConvention: OrbConventionInfo,
   warnings: readonly string[] = [],
 ): string {
-  const birth = natal.time.timeKnown
-    ? `${natal.input.date} ${natal.input.time}`
-    : `${natal.input.date} (ora ignota)`;
-
   const lines = [
     `TRANSITI ATTIVI — dal ${range.from} al ${range.to} (${range.timezone})`,
-    `Tema natale: ${birth} — ${formatPlace(natal.input)}`,
+    birthLine(natal),
+    zodiacLine(natal),
     orbLine(orbConvention),
     '',
   ];
 
   if (transits.length === 0) {
     lines.push('(nessun transito in orbita in questo arco di tempo)');
-    lines.push(...warningLines(warnings));
+    lines.push(...warningLines(warnings, natal.warnings));
     return lines.join('\n');
   }
 
@@ -576,13 +592,13 @@ export function formatActiveTransitsCompact(
 
     lines.push(
       `${enters} → ${leaves}  ` +
-        `${nameOf(natal, transit.transiting).padEnd(11)} ${transit.aspect.padEnd(15)} ` +
+        `${bodyName(transit.transiting).padEnd(11)} ${transit.aspect.padEnd(15)} ` +
         `${natalPointName(natal, transit.natal).padEnd(11)} ` +
         `${formatDegrees(transit.orb).padStart(6)}  ${edges}  ${exact}`,
     );
   }
 
-  lines.push(...warningLines(warnings));
+  lines.push(...warningLines(warnings, natal.warnings));
 
   return lines.join('\n');
 }
@@ -602,7 +618,7 @@ export function formatElectionCompact(election: ElectionResult): string {
   const { range, place, hours, voids, filters } = election;
   const lines = [
     `ELEZIONE — dal ${range.from} al ${range.to} (${range.timezone})`,
-    `Luogo: ${formatPlace(place)}`,
+    `Luogo: ${formatPlace(place)} | Zodiaco: tropicale`,
   ];
 
   // Il filtro va dichiarato subito: chi legge deve sapere che le ore mancanti
@@ -614,14 +630,16 @@ export function formatElectionCompact(election: ElectionResult): string {
     lines.push(`Elenco filtrato: ${criteri.join('; ')}`);
   }
 
-  if (hours.length === 0) {
-    lines.push('', '(nessuna ora planetaria calcolabile in questo arco)');
-    lines.push(...warningLines(election.warnings));
-    return lines.join('\n');
-  }
-
   lines.push('', 'ORE PLANETARIE');
-  lines.push('Ora locale | reggitore | d/n | durata | Ascendente | Luna');
+  // Perché l'elenco sia vuoto lo dicono la riga del filtro o le avvertenze; i
+  // vuoti di corso restano, e col filtro sono la ragione per cui le ore mancano.
+  if (hours.length === 0) {
+    lines.push(
+      filters
+        ? "(nessuna ora di quest'arco risponde al filtro)"
+        : '(nessuna ora planetaria calcolabile in questo arco)',
+    );
+  } else lines.push('Ora locale | reggitore | d/n | durata | Ascendente | Luna');
 
   let day = '';
   for (const hour of hours) {
@@ -880,7 +898,7 @@ function lillyLines(lilly: NonNullable<WesternDignities['lilly']>, sect: Sect | 
     `Lilly (a richiesta): ${lilly.source}`,
     sect
       ? `Triplicità: reggente ${sect === 'diurna' ? 'diurno' : 'notturno'}, dalla setta del tema.`
-      : "Triplicità: senza l'ora la setta manca, e il reggente c'è solo nell'acqua, dove è lo stesso di giorno e di notte.",
+      : "Triplicità: senza l'ora e il luogo la setta manca, e il reggente c'è solo nell'acqua, dove è lo stesso di giorno e di notte.",
     `${'Corpo'.padEnd(11)} ${['domic.', 'esalt.', 'tripl.', 'termine', 'faccia'].map((t) => t.padEnd(9)).join(' ')} | dignità`,
   ];
   for (const body of lilly.bodies) {
@@ -915,7 +933,7 @@ function ptolemyLines(
     tolomeo.termsSource,
     sect
       ? `Triangolo: i signori di I.18, e chi lo governa di ${sect === 'diurna' ? 'giorno' : 'notte'}, dalla setta del tema.`
-      : "Triangolo: i signori di I.18; senza l'ora la setta manca, e chi lo governa non si dice.",
+      : "Triangolo: i signori di I.18; senza l'ora e il luogo la setta manca, e chi lo governa non si dice.",
     `${'Corpo'.padEnd(11)} ${['domic.', 'esalt.'].map((t) => t.padEnd(9)).join(' ')} ${'triangolo'.padEnd(20)} ${'governa'.padEnd(14)} ${'termine'.padEnd(9)} | dignità`,
   ];
   for (const body of tolomeo.bodies) {
@@ -944,7 +962,7 @@ function bonattiLines(bonatti: NonNullable<WesternDignities['bonatti']>, sect: S
     bonatti.termsSource,
     sect
       ? `Triplicità: i tre signori del cap. XI (giorno+notte+partecipe), e chi la governa di ${sect === 'diurna' ? 'giorno' : 'notte'}, dalla setta del tema.`
-      : "Triplicità: i tre signori del cap. XI (giorno+notte+partecipe); senza l'ora la setta manca, e chi la governa non si dice.",
+      : "Triplicità: i tre signori del cap. XI (giorno+notte+partecipe); senza l'ora e il luogo la setta manca, e chi la governa non si dice.",
     `${'Corpo'.padEnd(11)} ${['domic.', 'esalt.'].map((t) => t.padEnd(9)).join(' ')} ${'triplicità'.padEnd(26)} ${'governa'.padEnd(9)} ${['termine', 'faccia'].map((t) => t.padEnd(9)).join(' ')} | dignità`,
   ];
   for (const body of bonatti.bodies) {
@@ -975,7 +993,7 @@ function valensLines(valente: NonNullable<WesternDignities['valente']>, sect: Se
     valente.termsSource,
     sect
       ? `Triangolo: i tre signori di II.1 (giorno+notte+terzo), e il loro ordine di ${sect === 'diurna' ? 'giorno' : 'notte'}, dalla setta del tema.`
-      : "Triangolo: i tre signori di II.1 (giorno+notte+terzo); senza l'ora la setta manca, e l'ordine non si dice.",
+      : "Triangolo: i tre signori di II.1 (giorno+notte+terzo); senza l'ora e il luogo la setta manca, e l'ordine non si dice.",
     `${'Corpo'.padEnd(11)} ${['domic.', 'esalt.'].map((t) => t.padEnd(9)).join(' ')} ${'triangolo'.padEnd(26)} ${'ordine'.padEnd(26)} ${'termine'.padEnd(9)} | dignità`,
   ];
   for (const body of valente.bodies) {
@@ -1094,15 +1112,6 @@ function scoreRowLabel(row: LillyScoreRow): string {
 }
 
 /**
- * Da dove sono contati i gradi, detto sempre e non solo quando è insolito.
- *
- * Un tema siderale che tacesse si leggerebbe come tropicale, e sbaglierebbe di
- * quasi un segno; ma anche il tropicale lo dichiara, perché un'assenza non è
- * un'affermazione — chi non trova la riga non sa se sia tropicale o se sia
- * stata dimenticata. Con l'ayanamsa in chiaro, chi segue un'altra scuola rifà
- * il conto invece di doverci credere.
- */
-/**
  * La convenzione delle orbite in una riga: il nome, e gli aspetti di cui chi
  * ha chiamato ha cambiato l'orbita. La fonte e la regola stanno nel JSON.
  */
@@ -1111,6 +1120,15 @@ function orbLine(info: OrbConventionInfo): string {
   return `Orbite: ${info.name}${cambiate}`;
 }
 
+/**
+ * Da dove sono contati i gradi, detto sempre e non solo quando è insolito.
+ *
+ * Un tema siderale che tacesse si leggerebbe come tropicale, e sbaglierebbe di
+ * quasi un segno; ma anche il tropicale lo dichiara, perché un'assenza non è
+ * un'affermazione — chi non trova la riga non sa se sia tropicale o se sia
+ * stata dimenticata. Con l'ayanamsa in chiaro, chi segue un'altra scuola rifà
+ * il conto invece di doverci credere.
+ */
 function zodiacLine(chart: { zodiac: Zodiac; ayanamsa?: AyanamsaInfo }): string {
   if (!chart.ayanamsa) return `Zodiaco: ${chart.zodiac}`;
   return `Zodiaco: ${chart.zodiac} (${chart.ayanamsa.name} ${formatDegrees(chart.ayanamsa.degrees)})`;
@@ -1583,9 +1601,27 @@ function formatGrahaStatesCompact(stati: GrahaStates): string {
   return lines.join('\n');
 }
 
-function warningLines(warnings: readonly string[]): string[] {
-  if (warnings.length === 0) return [];
-  return ['', 'AVVERTENZE', ...warnings.map((warning) => `- ${warning}`)];
+/**
+ * Le avvertenze, e dopo quelle del tema natale da cui il calcolo dipende: un'ora
+ * di nascita ambigua sposta i punti bersagliati quanto il tema, e chi legge i
+ * transiti il tema non ce l'ha davanti.
+ */
+function warningLines(warnings: readonly string[], natal: readonly string[] = []): string[] {
+  const righe = [
+    ...warnings,
+    ...natal.filter((warning) => !warnings.includes(warning)).map((warning) => `Tema natale: ${warning}`),
+  ];
+  if (righe.length === 0) return [];
+  return ['', 'AVVERTENZE', ...righe.map((riga) => `- ${riga}`)];
+}
+
+/** Su quale nascita si sta lavorando: data, ora, orologio e luogo. */
+function birthLine(natal: NatalChart): string {
+  const { input, time } = natal;
+  const quando = time.timeKnown
+    ? `${input.date} ${input.time} (${clockLabel(input.timezone, time)})`
+    : `${input.date} (ora ignota, mezzogiorno locale)`;
+  return `Tema natale: ${quando} — ${formatPlace(input)}`;
 }
 
 function nameOf(chart: { bodies: readonly CelestialBody[] }, id: string): string {
@@ -1643,10 +1679,13 @@ function clockLabel(timezone: string, time: ResolvedTime): string {
   return `${timezone}, ${scarto}`;
 }
 
+/**
+ * Lo scarto da Greenwich, coi secondi se non è un numero intero di minuti: è
+ * un tempo medio, e arrotondarlo al minuto darebbe anche `+00:60`.
+ */
 function formatOffset(minutes: number): string {
-  const sign = minutes >= 0 ? '+' : '-';
-  const absolute = Math.abs(minutes);
-  const hours = Math.floor(absolute / 60);
-  const rest = Math.round(absolute % 60);
-  return `${sign}${String(hours).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
+  const secondi = Math.round(Math.abs(minutes) * 60);
+  const due = (n: number): string => String(n).padStart(2, '0');
+  const resto = secondi % 60 === 0 ? '' : `:${due(secondi % 60)}`;
+  return `${minutes >= 0 ? '+' : '-'}${due(Math.floor(secondi / 3600))}:${due(Math.floor((secondi % 3600) / 60))}${resto}`;
 }

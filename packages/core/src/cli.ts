@@ -1364,7 +1364,7 @@ function printSkyEvents(values: {
   process.stdout.write(
     values.json
       ? `${JSON.stringify({ range, ingresses, stations, warnings: tutte }, null, 2)}\n`
-      : `${formatSkyEventsCompact(ingresses, stations, range, tutte)}\n`,
+      : `${formatSkyEventsCompact(ingresses, stations, range, tutte, options)}\n`,
   );
   return 0;
 }
