@@ -260,8 +260,9 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 - **Cloudflare resta davanti al sito e si dichiara; i log non si attivano.**
   Scelte del proprietario, 30 novembre 2026 (voce 59). Cloudflare serve a non
   esporre il server, e `/privacy` dice che vede le richieste in chiaro, dati di
-  nascita compresi. I rapporti d'errore NEL si spengono nel suo pannello. Il
-  testo segue il server com'è, senza registro degli accessi: chi ne attiva uno
+  nascita compresi. I rapporti d'errore NEL restano accesi e si dichiarano
+  (prima si era detto di spegnerli): possono portare l'indirizzo coi parametri,
+  anche per una risposta 400, e il testo lo dice. Il testo segue il server com'è, senza registro degli accessi: chi ne attiva uno
   cambia prima l'informativa.
 
 - **La prosa del sito si rivede con la skill di scrittura italiana anti

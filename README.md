@@ -180,9 +180,9 @@ senza parametri e nessuna intestazione, conservato quattordici giorni. È una
 dichiarazione, non una configurazione: su un'altra istanza va riscritta, o
 configurato il server di conseguenza, e finché non corrisponde dice il falso.
 Gli indirizzi delle pagine portano dati di nascita (`/natale?date=…`): un log
-che tenesse i parametri li conserverebbe. Se davanti c'è Cloudflare, spegni
-*Network Error Logging*: accende nei browser dei rapporti d'errore che
-contengono l'indirizzo richiesto.
+che tenesse i parametri li conserverebbe. L'informativa dichiara anche i rapporti d'errore che
+Cloudflare chiede ai browser (*Network Error Logging*) e che possono contenere
+l'indirizzo intero: senza Cloudflare, o spegnendoli, quella parte va tolta.
 
 ## Sviluppo
 

@@ -11,7 +11,7 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 
 ## Dove siamo
 
-Al 30 novembre 2026: versione **0.35.1** (tag `v0.35.1`), da pubblicare; su
+Al 30 novembre 2026: versione **0.35.2** (tag `v0.35.2`), da pubblicare; su
 https://dodicisegni.it c'è la 0.34.0. `git status -sb` deve dire che `main` è allineato a
 `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
 metà. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
@@ -24,8 +24,6 @@ L'ultima sessione (`docs/sessioni.md`) ha chiuso le righe 1, 2, 3, 6 e 9 della v
 (gli antiscia: prima la scelta su che cosa vuol dire «cade su») e 56.
 
 **In attesa del proprietario**:
-- che spenga *Network Error Logging* nel pannello di Cloudflare: fatto, `curl -sI
-  https://dodicisegni.it/` non ha più `nel` (o ha `max_age` 0);
 - se la riga sul bordo dei disegni (0.30.3) si veda ancora sul suo schermo,
   l'unico dove si vedeva; se sì, `docs/lavorare.md`, *La pagina nel browser*;
 - se correggere dodicicase (`~/Progetti/it-dodicicase`), dove

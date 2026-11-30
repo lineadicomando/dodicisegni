@@ -39,13 +39,15 @@
     <li>Nessuna statistica, nessuna pubblicità, nessun contenuto caricato da altri siti.</li>
     <li>I dati di nascita inseriti non vengono conservati: servono al calcolo e finiscono lì.</li>
     <li>Le richieste passano da <a href="#cloudflare">Cloudflare</a>, che le riceve in chiaro per inoltrarle al server.</li>
+    <li>Se una richiesta fallisce, alcuni browser ne mandano un <a href="#rapporti">rapporto</a> a Cloudflare.</li>
   </ul>
 </div>
 
 <p>
-  Tre cose vanno spiegate per esteso, e lo sono qui sotto: il log degli errori
+  Quattro cose vanno spiegate per esteso, e lo sono qui sotto: il log degli errori
   del server, il fatto che i dati inseriti passino per l'indirizzo della
-  richiesta, e chi altro quelle richieste le vede passare.
+  richiesta, chi altro quelle richieste le vede passare, e i rapporti che il
+  browser manda quando una richiesta fallisce.
 </p>
 
 <h2>Titolare del trattamento</h2>
@@ -183,7 +185,7 @@
   resta sul tuo dispositivo dice chi sei.
 </p>
 
-<p>Tre cose il browser le conserva, e sarebbe scorretto tacerle.</p>
+<p>Quattro cose il browser le conserva, e sarebbe scorretto tacerle.</p>
 
 <ul>
   <li>
@@ -213,6 +215,12 @@
     guardato. Disinstallando l'applicazione, o cancellando i dati del sito
     dalle impostazioni del browser, sparisce tutto.
   </li>
+  <li>
+    I browser che li prevedono ricordano, per <strong>sette giorni</strong>
+    dall'ultima visita al massimo, l'istruzione di mandare a Cloudflare i
+    <a href="#rapporti">rapporti d'errore</a>. È la stessa per tutti e non
+    contiene niente di te; sparisce cancellando i dati di navigazione.
+  </li>
 </ul>
 
 <p>
@@ -224,9 +232,10 @@
 </p>
 
 <p>
-  Nessuno di questi elementi richiede il tuo consenso: sono strettamente
-  necessari a far funzionare la navigazione e non permettono di riconoscerti.
-  Non c'è quindi nessun banner. Le opzioni che scegli nel modulo, sistema di
+  I primi tre non richiedono il tuo consenso: sono strettamente necessari a far
+  funzionare la navigazione e non permettono di riconoscerti. Nemmeno il quarto
+  permette di riconoscerti: serve a sapere quando il sito non risponde. Non c'è
+  nessun banner. Le opzioni che scegli nel modulo, sistema di
   case e aspetti minori, non vengono memorizzate affatto: vivono nella pagina
   aperta e spariscono quando la chiudi.
 </p>
@@ -290,6 +299,41 @@
   sicurezza del servizio (art. 6, par. 1, lett. f del Regolamento UE 2016/679).
 </p>
 
+<h3 id="rapporti">I rapporti d'errore</h3>
+
+<p>
+  Con ogni risposta Cloudflare chiede al browser di segnalargli le richieste
+  fallite (<em>Network Error Logging</em>). I browser che lo prevedono, e non
+  tutti lo fanno, mandano allora un rapporto
+  <strong>direttamente a Cloudflare</strong>, all'indirizzo
+  <code>a.nel.cloudflare.com</code>. Succede quando il sito non si raggiunge, e
+  anche quando risponde con un errore, per esempio a un calcolo con un dato
+  sbagliato o a una pagina che non esiste. Delle richieste riuscite non parte
+  niente.
+</p>
+
+<p>
+  Il rapporto contiene l'indirizzo richiesto, il metodo, il tipo d'errore, i
+  tempi, e la pagina del sito da cui la richiesta partiva. Se il sito è stato
+  raggiunto, l'indirizzo è intero: <strong>ci possono quindi essere la data,
+  l'ora e il luogo di nascita</strong>. Se non si è trovato o non si è aperta
+  la connessione, ne resta il solo nome del sito. Come ogni richiesta, arriva
+  dal tuo indirizzo IP: Cloudflare dichiara di usarlo per ricavarne operatore,
+  paese e area, di tenerlo in memoria solo per la durata della richiesta, di
+  non registrarlo e di non conservare dati personali (<a
+    href="https://developers.cloudflare.com/network-error-logging/"
+    target="_blank"
+    rel="noopener">la sua documentazione</a>).
+</p>
+
+<p>
+  <strong>Finalità:</strong> accorgersi dei guasti che il server non può vedere,
+  perché le richieste non gli arrivano.
+  <strong>Base giuridica:</strong> il legittimo interesse del titolare al
+  funzionamento del servizio (art. 6, par. 1, lett. f del Regolamento UE
+  2016/679).
+</p>
+
 <h3>L'ospitalità</h3>
 
 <p>
@@ -316,7 +360,8 @@
   utilizzabili direttamente, e per il server MCP con
   cui il calcolo viene esposto agli agenti conversazionali: nessuna
   autenticazione, nessuna conservazione delle richieste, lo stesso log degli
-  errori, lo stesso passaggio da Cloudflare. Il server MCP, quando gira sul tuo
+  errori, lo stesso passaggio da Cloudflare; i rapporti d'errore li mandano solo i
+  browser. Il server MCP, quando gira sul tuo
   computer, calcola lì: non manda richieste al sito e non passa da Cloudflare.
 </p>
 

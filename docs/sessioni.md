@@ -101,3 +101,8 @@ alla 0.32.0).
   per l'inclusione dell'accordo nel contratto self-service. Non controllati: la
   certificazione sul sito del Data Privacy Framework (il testo dice «dichiara») e
   se i rapporti NEL portino i parametri.
+- **30 novembre 2026, dopo la voce 59.** Il proprietario tiene i rapporti
+  d'errore NEL: dichiarati in `/privacy` (0.35.2). Dalla specifica del W3C
+  (bozza del 2 novembre 2026): l'indirizzo perde percorso e parametri solo nelle
+  fasi `dns` e `connection`, le risposte 4xx e 5xx contano come fallimenti, e
+  senza `failure_fraction` si mandano tutti. Non provato in un browser.
