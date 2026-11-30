@@ -11,11 +11,12 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 
 ## Dove siamo
 
-Al 30 novembre 2026: versione **0.30.2** (tag `v0.30.2`), **in locale, né
-pushata né pubblicata**: su `origin` e su https://dodicisegni.it c'è la
-0.30.0. `git status -sb` deve dire che `main` è avanti dei soli commit delle
-voci 52 e 53; altro è lavoro lasciato a metà. Push e deploy li chiede il
-proprietario, e si fanno come in `CLAUDE.local.md`.
+Al 30 novembre 2026: versione **0.30.2** (tag `v0.30.2`), pushata su
+`origin` e **pubblicata** su https://dodicisegni.it; dopo il tag ci sono solo
+commit di documenti. `git status -sb` deve dire che `main` è allineato a
+`origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
+metà. Push e deploy li chiede il proprietario, e si fanno come in
+`CLAUDE.local.md`.
 
 L'ultima sessione (`docs/sessioni.md`, in fondo) ha chiuso le voci 52 (la
 figura di Lilly) e 53 (la linea del corso), e aperto la 56.
