@@ -43,3 +43,26 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   dopo la 0.30.2 e la 0.30.3: controllati contro il codice percorsi, nomi,
   commit, tag e conteggi; archiviate le versioni fino alla 0.28.0 e le
   sessioni dal 27 al 30 novembre; `CLAUDE.md` accorciato.
+- **30 novembre 2026, voce 49, riga 1f.** Il Jyotisha, e con lui la prima
+  riga: riletti sulle immagini i sei file. A posto senza modifiche
+  `dignita-parashara.ts` (3.49-54, 4.6-24, 47.34-41) e `maitri.ts`
+  (3.55-58, con la tavola di p. 40); a posto tavole e pesi di `vimshopaka.ts`,
+  `varga-buoni.ts`, `arudha-graha.ts`. Tre difetti, tutti in 0.31.0: (1) in
+  46.163 «chi dà più anni» si contava in avanti anche dall'Acquario, dove
+  46.156 e l'esempio di p. 556 contano all'indietro; (2) i nomi del conto di
+  Rao erano quelli di Parashara, e tre a p. 64 sono altri; (3) nella regola
+  (2) di §15.5.2 contava solo il co-signore più forte, e l'esercizio 26 (p.
+  206, mai letta) dice che contano tutti e due. Misura su 300 nascite di Roma:
+  cambia un pada in 18 carte, 20 arudha di graha su 2700 nella rashi e 263 su
+  37800 nei varga; gli indeterminati passano da 26 a 22. Prove nuove: gli
+  esercizi 13, 25 e 26 di Rao, gli anni della tavola di p. 556, la carta dei
+  dodici pada di p. 295 (tornano nove). Dichiarate nei commenti: 46.164 prima
+  di 161-163, i signori dei kendra di 4.6-24, le letture della regola (2) di
+  Rao, 7.11-16 fuori dal vimshopaka. Il commento di quest'ultimo chiamava a
+  prova l'esempio di p. 99, che non ha varga esaltati. Su `/metodo/varga` gli
+  otto segni di Santhanam sono al più sette. Non toccato: il quarto pada di
+  p. 295, contato dal solo Saturno, contro la scelta del 28 ottobre 2026
+  (`docs/decisioni.md`). Con la suite intera sono
+  cadute una prova di `ruota` (prima di cominciare: il messaggio non è stato
+  letto) e, alla fine, una di `server.test.ts` di `mcp` per i 5 secondi; i
+  due workspace, rilanciati da soli, passano.

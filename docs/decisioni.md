@@ -215,7 +215,11 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   testo dà per la chara dasha. Scelto dal proprietario il 28 ottobre 2026
   contro il signore unico di 4.6-24 e contro il riportare entrambi; vale
   per gli arudha e quindi per i varga buoni. Fuori dall'arudha (dignità,
-  relazioni, vimshopaka) i signori restano quelli di 4.6-24.
+  relazioni, vimshopaka) i signori restano quelli di 4.6-24. Riletto il 30
+  novembre 2026 (voce 49): «chi dà più anni» di 46.163 si conta come vuole
+  46.156, all'indietro dall'Acquario. La carta di Santhanam a vol. I, p.
+  295, non vista quando si è scelto, conta il quarto pada, l'Acquario, dal
+  solo Saturno.
 
 - **Rahu e Ketu hanno le dignità di BPHS 47.35-36, solo nella tabella del
   tema, per segno e senza neecha.** Scelto dal proprietario il 29 ottobre
@@ -269,7 +273,8 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   che non vale per il D-30: quando la catena arriva lì, segno proprio e
   arudha mancano e `ownSignRule` dice dove si è fermata. Succede solo a
   Marte e Saturno, per il co-signore di Scorpione e Acquario: misurato su
-  4200 carte, 26 arudha su 37800; dove l'arudha c'è, coincide con quello
+  4200 carte, 26 arudha su 37800 (22 dalla 0.31.0, con lo sguardo dei due
+  co-signori nella regola 2); dove l'arudha c'è, coincide con quello
   del grado «del varga» (`arudha-graha.test.ts`).
 
 ## Il motore e le risposte

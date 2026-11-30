@@ -124,6 +124,14 @@ dello *Horasara*, p. 20, non trovata su archive.org; l'altra, Subrahmanya
 Sastri (1949), è in `texts/jyotisha/horasara-subrahmanya-sastri-1949`,
 protetta, e per i nodi non è stata letta.
 
+**Gli esempi di Santhanam che non seguono i versi.** Letti il 30 novembre
+2026 (voce 49), e lasciati stare: nella carta dei pada (vol. I, p. 295) il
+nono e il decimo restano nel settimo dal bhava, contro 29.4; nella tavola
+della chara dasha (vol. II, p. 556) il Capricorno ha 5 anni dove il conto ne
+dà 2, e lo Scorpione 6, cioè Marte, mentre Ketu, che la carta stampa nel
+Leone e non opposto a Rahu, ne darebbe 9. Gli altri nove segni della tavola
+tornano, e l'Acquario pure.
+
 ## Il motore e le case
 
 **Le fonti per le cuspidi che sembrano indipendenti e non lo sono.** Da non
