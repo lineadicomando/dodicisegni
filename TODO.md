@@ -18,8 +18,11 @@ commit di documenti. `git status -sb` deve dire che `main` è allineato a
 metà. Push e deploy li chiede il proprietario, e si fanno come in
 `CLAUDE.local.md`.
 
-Le ultime sessioni (`docs/sessioni.md`) hanno chiuso le voci 52 (la figura di
-Lilly) e 53 (la linea del corso), aperto la 56 e rivisto i documenti.
+L'ultima sessione (`docs/sessioni.md`) ha chiuso le voci 52 (la figura di
+Lilly) e 53 (la linea del corso), aperto la 56 e tolto una riga sul bordo dei
+disegni (0.30.3). **Da confermare dal proprietario**: che la riga non si veda
+più sul suo schermo, l'unico dove si vedeva; se c'è ancora, si riparte da
+`docs/lavorare.md`, *La pagina nel browser*.
 
 **Da dove si riprende**: voce 49, riga 1f (il Jyotisha, ultima scuola della
 prima riga). In alternativa, le voci piccole 54 (gli antiscia: prima la

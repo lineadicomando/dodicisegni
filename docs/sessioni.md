@@ -20,8 +20,7 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   stellium ogni cinque (corpo minimo oltre 10 su 800). Salvate in `texts/` le
   pp. 736 e 742. Guardate nel browser a 360 punti, nei due temi. A 360 la
   pagina traboccava già prima, con la ruota: corretta la colonna
-  (`minmax(0, 1fr)`), le tabelle larghe sono la voce 56. A 360 punti le
-  voci della figura sono piccole, circa 7 punti.
+  (`minmax(0, 1fr)`), le tabelle larghe sono la voce 56.
 - **30 novembre 2026, voce 53.** La linea del corso (0.30.2), chiusa. Le
   scelte proposte con una misura su 120 figure di Roma 2026 (Saturno: in
   mediana 89 separazioni, 19 senza la Luna; ogni modo cita uno o due eventi)
@@ -31,13 +30,7 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   per ciascuno dei sette modi, e sono state guardate cadere. Nella pagina le
   stesse righe a parole per chi non vede il disegno. Corretti i conteggi
   scritti a mano che la 52 aveva lasciato indietro (README, `seo.ts`, la skill).
-  Push e deploy della 0.30.2 chiesti dal proprietario e fatti: footer, rotte
-  nuove e PNG provati in rete, controlli di GitHub verdi.
-- **30 novembre 2026, senza codice.** Revisione dei documenti chiesta dal
-  proprietario. Controllati contro il codice percorsi, nomi, commit, tag,
-  sezioni citate e conteggi; tolti tre numeri di riga scaduti. Archiviate le
-  versioni fino alla 0.28.0 e le sessioni dal 27 al 30 novembre; `CLAUDE.md`
-  accorciato; in `docs/lavorare.md` *Le superfici di un disegno*.
+  Pubblicata.
 - **30 novembre 2026, 0.30.3.** Segnalata dal proprietario: una riga verticale
   a destra del disegno. Nella sua schermata la colonna ha alfa 131 = 0,515 ×
   255, la frazione del bordo destro (612,515): il rettangolo di fondo
@@ -45,3 +38,8 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   natale) e nel quadro vedico nei due stili, mai con la ruota; dopo, nessuna
   su 48 schermate (Chrome, Firefox). La riga visibile sul suo schermo non si è
   riprodotta altrove: conferma sua.
+  Pubblicata.
+- **30 novembre 2026, documenti.** Due revisioni chieste dal proprietario,
+  dopo la 0.30.2 e la 0.30.3: controllati contro il codice percorsi, nomi,
+  commit, tag e conteggi; archiviate le versioni fino alla 0.28.0 e le
+  sessioni dal 27 al 30 novembre; `CLAUDE.md` accorciato.

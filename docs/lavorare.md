@@ -105,12 +105,13 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `input` con `bubbles: true`.
 - il server MCP del browser può riavviarsi fra una chiamata e l'altra, e gli
   id delle pagine cambiano: si riapre la pagina e si rimette l'emulazione.
-- un SVG dentro la pagina non dipinge il fondo (`fondo: false`): `.ruota` è
-  uno strato a sé, largo mezzo punto a finestre dispari, e un rettangolo
-  opaco vi lascia una colonna semitrasparente, che Chrome su Wayland mostra
-  come una riga. Le schermate DevTools la nascondono (sono RGB): si vede nel
-  canale alfa di una schermata vera, o come un livello di colore di scarto
-  in quelle della VM (`cmdln-vm-test`), a 1227 o 1229 punti.
+- un SVG dentro la pagina non dipinge il fondo (`fondo: false`): a finestre
+  dispari il suo bordo cade a mezzo punto, e il rettangolo opaco lascia lì
+  una colonna semitrasparente, che sullo schermo del proprietario (Wayland)
+  era una riga. Che c'entri lo strato a sé di `.ruota` (appesa) è dedotto.
+  Le schermate DevTools la nascondono (RGB): si vede nel canale alfa di una
+  schermata vera, o come un livello di scarto in quelle della VM
+  (`cmdln-vm-test`, non `omitBackground`) a 1227 o 1229 punti.
 - il menù dell'interfaccia va su due righe da tre sotto i 38rem
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
@@ -147,7 +148,8 @@ Dove è passata la figura di Lilly (voce 52), nell'ordine:
 - la CLI (`scriviResa` in `cli.ts`), la rotta (`wheel-response.ts`, e
   `computeHoraryFrom` per l'oraria), il tool `draw_*` con la frase sulle
   avvertenze e la sua larghezza nella prova delle larghezze;
-- la pagina: un componente con `{@html}`, `PALETTE_PAGINA`, i `data-corpo`
+- la pagina: un componente con `{@html}`, `PALETTE_PAGINA`, `fondo: false`
+  (*La pagina nel browser*), i `data-corpo`
   per `Evidenza` e `StrumentiDisegno`, provato a 360 punti nei due temi e
   con «Scarica SVG» (nel file non devono restare `var()`);
 - i conteggi scritti a mano: `grep -rniE 'quindici tool|diciassette'` su

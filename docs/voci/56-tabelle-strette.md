@@ -9,6 +9,10 @@ con loro (`.griglia` in `app.css`).
 **Come riprodurre**: `/?date=2026-10-27&time=22:15&house=7&locationId=3169070&timezone=Europe/Rome`
 a 360 punti, `document.documentElement.scrollWidth`.
 
+Da guardare insieme: a 360 punti le voci della figura di Lilly sono alte circa
+7 punti (`TETTO` e `postaMigliore`, `packages/ruota`), e quelle della linea
+del corso circa 9.
+
 **La scelta da fare**: far scorrere la sola tabella (un contenitore con
 `overflow-x`, raggiungibile da tastiera) o ridurne le colonne. Da guardare
 anche le altre pagine.
