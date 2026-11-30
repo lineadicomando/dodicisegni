@@ -257,6 +257,13 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 ## Il sito, la lingua e il progetto
 
+- **Cloudflare resta davanti al sito e si dichiara; i log non si attivano.**
+  Scelte del proprietario, 30 novembre 2026 (voce 59). Cloudflare serve a non
+  esporre il server, e `/privacy` dice che vede le richieste in chiaro, dati di
+  nascita compresi. I rapporti d'errore NEL si spengono nel suo pannello. Il
+  testo segue il server com'è, senza registro degli accessi: chi ne attiva uno
+  cambia prima l'informativa.
+
 - **La prosa del sito si rivede con la skill di scrittura italiana anti
   pattern AI, senza «anima» decorativa.** Chiesto dal proprietario il 30
   ottobre 2026, senza calibrare una voce d'autore: perimetro le pagine

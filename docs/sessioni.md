@@ -92,3 +92,12 @@ alla 0.32.0).
   località, 1.217.417 nomi). Un difetto minore: una pagina HTML al posto di uno
   zip entrava in cache, e l'errore arrivava dopo aver scaricato i 190 MB
   successivi; ora si guarda subito. Nessuna versione.
+- **30 novembre 2026, voce 59.** Aperta e chiusa (0.35.1). Le scelte sono del
+  proprietario (`docs/decisioni.md`, *Il sito*). `/privacy` e il README riscritti
+  sulla configurazione attiva: 576 righe del registro degli errori di tutto il
+  server, coi soli campi dichiarati e nessun indirizzo coi parametri. Le
+  affermazioni su Cloudflare dalle sue pagine, lette quel giorno: accordo sul
+  trattamento 6.4 del 3 aprile 2026, informativa del 4 novembre 2025, Trust Hub
+  per l'inclusione dell'accordo nel contratto self-service. Non controllati: la
+  certificazione sul sito del Data Privacy Framework (il testo dice «dichiara») e
+  se i rapporti NEL portino i parametri.

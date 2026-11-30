@@ -12,11 +12,12 @@
   const AGGIORNAMENTO = '30 novembre 2026';
 
   /**
-   * Giorni di conservazione dei log del server, accessi ed errori.
+   * Giorni di conservazione del log degli errori del server.
    *
    * È una dichiarazione, non una configurazione: va resa vera sul server che
    * sta davanti all'applicazione, con la rotazione, l'IP abbreviato e
-   * l'indirizzo senza parametri. Vedi «Prima di mettere in rete» nel README.
+   * l'indirizzo senza parametri. Lo stesso vale per Cloudflare e per
+   * l'ospitalità, che sono dell'istanza pubblica. Vedi «Prima di mettere in rete» nel README.
    */
   const RITENZIONE_LOG = 14;
 </script>
@@ -35,15 +36,16 @@
     <li>Nessuno strumento che ti riconosca fra una visita e l'altra.</li>
     <li>Nessun account, nessuna registrazione, nessuna newsletter.</li>
     <li>Nessuna profilazione e nessuna finalità di marketing.</li>
-    <li>Nessun servizio di terze parti: aprendo il sito il browser non contatta nessun altro server.</li>
+    <li>Nessuna statistica, nessuna pubblicità, nessun contenuto caricato da altri siti.</li>
     <li>I dati di nascita inseriti non vengono conservati: servono al calcolo e finiscono lì.</li>
+    <li>Le richieste passano da <a href="#cloudflare">Cloudflare</a>, che le riceve in chiaro per inoltrarle al server.</li>
   </ul>
 </div>
 
 <p>
-  Restano due cose che il sito <em>fa</em> registrare, e qui sotto sono spiegate
-  per esteso: i log tecnici del server, e il fatto che i dati inseriti passino
-  per l'indirizzo della richiesta.
+  Tre cose vanno spiegate per esteso, e lo sono qui sotto: il log degli errori
+  del server, il fatto che i dati inseriti passino per l'indirizzo della
+  richiesta, e chi altro quelle richieste le vede passare.
 </p>
 
 <h2>Titolare del trattamento</h2>
@@ -78,9 +80,8 @@
 <p>
   Il calcolo avviene <strong>in memoria</strong>, alla richiesta: il risultato
   viene restituito e dimenticato. Non esiste alcun archivio dei temi calcolati,
-  nessuna cronologia, nessun salvataggio su disco. Lo stesso vale per la ricerca
-  della località, che interroga una copia locale del dataset GeoNames senza
-  uscire dal server.
+  nessuna cronologia, nessun salvataggio su disco. Anche la ricerca della
+  località interroga una copia del dataset GeoNames che sta sul server.
 </p>
 
 <p>
@@ -88,10 +89,10 @@
   <strong>i valori inseriti compaiono nell'indirizzo</strong> della richiesta
   (<code>/api/chart?date=…&amp;time=…</code>). La scelta è voluta, e rende un
   tema riproducibile. Ha due conseguenze: quell'indirizzo resta nella
-  cronologia del tuo browser, e arriva al server che tiene i log descritti qui
-  sotto. Nei log, invece, i valori non restano: il server è configurato per
-  registrare il percorso <em>senza</em> i parametri, proprio per non
-  conservarli.
+  cronologia del tuo browser, e arriva al server passando da
+  <a href="#cloudflare">Cloudflare</a>. Nei log del server, invece, i valori non
+  restano: il solo che riguardi le richieste ne registra il percorso
+  <em>senza</em> i parametri, proprio per non conservarli.
 </p>
 
 <p>
@@ -127,50 +128,50 @@
   </li>
 </ul>
 
-<h2>I log tecnici del server</h2>
+<h2>Il log degli errori del server</h2>
 
 <p>
-  L'applicazione è servita da un <em>reverse proxy</em> che tiene un registro
-  degli accessi, come qualsiasi server web. Vi finiscono:
+  Il server <strong>non tiene un registro degli accessi</strong>: le richieste
+  che ricevono la loro risposta non vengono scritte da nessuna parte, e le visite
+  non si contano.
+</p>
+
+<p>
+  Il <em>reverse proxy</em> davanti all'applicazione registra soltanto le
+  richieste che non è riuscito a servire, per esempio perché l'applicazione non
+  rispondeva o la connessione si è interrotta. Di ciascuna scrive:
 </p>
 
 <ul>
   <li>
-    l'indirizzo IP da cui arriva la richiesta, <strong>abbreviato</strong>:
+    l'indirizzo IP da cui arriva la connessione, <strong>abbreviato</strong>:
     l'ultimo dei quattro numeri di un indirizzo IPv4 e gli ultimi cinque gruppi
-    di un IPv6 non vengono scritti;
+    di un IPv6 non vengono scritti. Di norma è un indirizzo di Cloudflare e non
+    il tuo;
   </li>
-  <li>data e ora;</li>
-  <li>il percorso richiesto, senza i parametri;</li>
-  <li>il codice di risposta e la quantità di dati inviati;</li>
+  <li>data, ora e durata;</li>
   <li>
-    il tipo di browser dichiarato (<em>user agent</em>), e nessun'altra
-    intestazione della richiesta.
+    il nome del sito, il metodo, il protocollo e il percorso richiesto, senza i
+    parametri;
   </li>
+  <li>l'errore.</li>
 </ul>
 
 <p>
-  Un secondo registro tiene le sole richieste finite in errore, con gli stessi
-  dati.
+  Nessuna intestazione della richiesta, e quindi nemmeno il tipo di browser.
+  L'applicazione, per conto suo, annota i propri guasti imprevisti: il messaggio
+  d'errore e il punto del programma in cui sono avvenuti, senza l'indirizzo della richiesta e senza
+  quello di chi l'ha fatta.
 </p>
 
 <p>
-  <strong>Finalità:</strong> far funzionare il servizio, diagnosticare i guasti,
-  difenderlo dagli abusi, e sapere quanto viene usata ciascuna sezione del sito
-  per decidere come svilupparlo.
+  <strong>Finalità:</strong> far funzionare il servizio e diagnosticare i guasti.
   <strong>Base giuridica:</strong> il legittimo interesse del titolare
   (art. 6, par. 1, lett. f del Regolamento UE 2016/679).
-  <strong>Conservazione:</strong> {RITENZIONE_LOG} giorni, dopo i quali i
-  registri vengono cancellati per rotazione automatica.
-</p>
-
-<p>
-  Per l'ultima finalità, prima della cancellazione, dai registri si ricava un
-  conteggio: quante richieste ha ricevuto ogni percorso in ogni giorno, e
-  nient'altro. Nel conteggio non c'è nessun indirizzo IP, nessun browser e
-  nessun orario, e non c'è niente che riguardi una persona: per questo, a
-  differenza dei registri, si conserva. I registri non vengono incrociati con
-  altro e non vengono comunicati a nessuno.
+  <strong>Conservazione:</strong> {RITENZIONE_LOG} giorni, dopo i quali il
+  registro del proxy viene cancellato per rotazione automatica; le annotazioni
+  dell'applicazione spariscono a ogni suo aggiornamento. Non vengono incrociati
+  con altro e non vengono comunicati a nessuno.
 </p>
 
 <h2 id="cookie">Cookie</h2>
@@ -245,31 +246,68 @@
   esiste nessun processo decisionale automatizzato che ti riguardi, e i dati
   non vengono usati per finalità commerciali, pubblicitarie o promozionali,
   né ceduti o venduti a terzi per quelle finalità. Del resto
-  mancherebbe la materia: di te restano un indirizzo IP abbreviato e un
-  percorso, per
-  {RITENZIONE_LOG} giorni.
+  mancherebbe la materia: il server non tiene traccia delle visite.
 </p>
 
-<h2>Servizi di terze parti</h2>
+<h2>Chi altro è coinvolto</h2>
 
 <p>
-  Non ce ne sono. Nessuno strumento di statistica, nessuna rete pubblicitaria,
-  nessun servizio di mappe, nessun font caricato da un dominio esterno, nessuna
-  CDN. Le pagine usano i caratteri già presenti sul tuo sistema e i simboli
-  astrologici dello standard Unicode.
+  Le pagine non caricano niente da altri siti: nessuno strumento di statistica,
+  nessuna rete pubblicitaria, nessun servizio di mappe, nessun carattere
+  tipografico esterno. Usano i caratteri già presenti sul tuo sistema e i simboli
+  astrologici dello standard Unicode. Anche i dati su cui il sito lavora, le
+  effemeridi <em>Swiss Ephemeris</em> e il dataset delle località
+  <em>GeoNames</em>, sono copiati sul server: durante un calcolo non parte
+  nessuna chiamata verso altri. I collegamenti in fondo alla pagina sono
+  collegamenti normali, e contattano quei siti solo se decidi di aprirli.
+</p>
+
+<p>Due fornitori, però, stanno fra te e il calcolo.</p>
+
+<h3 id="cloudflare">Cloudflare</h3>
+
+<p>
+  Il sito è dietro la rete di <strong>Cloudflare, Inc.</strong> (101 Townsend
+  St, San Francisco, CA 94107, Stati Uniti), che riceve ogni richiesta e la
+  inoltra al server. Serve a non esporre l'indirizzo del server e a difenderlo
+  dagli abusi. Per farlo Cloudflare
+  <strong>decifra il traffico e lo cifra di nuovo</strong>: vede quindi il tuo
+  indirizzo IP, il tipo di browser e gli indirizzi richiesti per intero,
+  <strong>compresi la data, l'ora e il luogo di nascita</strong> che portano
+  con sé. Conserva una copia dei file uguali per tutti, come
+  programmi, stili e icone, e <strong>non delle pagine né delle risposte del
+  calcolo</strong>.
 </p>
 
 <p>
-  Anche i dati su cui il sito lavora sono in locale: le effemeridi
-  <em>Swiss Ephemeris</em> e il dataset delle località <em>GeoNames</em> sono
-  copiati sul server, quindi durante un calcolo non parte nessuna chiamata
-  verso l'esterno. I collegamenti a quei progetti in fondo alla pagina sono
-  collegamenti normali: contattano quei siti solo se decidi di aprirli.
+  Cloudflare tratta questi dati come responsabile del trattamento, secondo il
+  suo
+  <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener">accordo sul trattamento dei dati</a>,
+  che fa parte del contratto di servizio. Quali dati raccolga dal traffico e per
+  quanto tempo li tenga lo dice la sua
+  <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">informativa</a>.
+  <strong>Base giuridica:</strong> il legittimo interesse del titolare alla
+  sicurezza del servizio (art. 6, par. 1, lett. f del Regolamento UE 2016/679).
+</p>
+
+<h3>L'ospitalità</h3>
+
+<p>
+  Il server è una macchina virtuale di Oracle Cloud, nella regione di
+  Francoforte (Germania).
 </p>
 
 <h2>Trasferimenti fuori dallo Spazio economico europeo</h2>
 
-<p>Non ne avvengono.</p>
+<p>
+  Il server è in Germania. Cloudflare invece è una società statunitense con una
+  rete in tutto il mondo: i dati che passano da lei possono essere trattati
+  fuori dallo Spazio economico europeo, Stati Uniti compresi. Cloudflare dichiara
+  di trasferirli in base alla propria certificazione al <em>Data Privacy
+  Framework</em> fra Unione europea e Stati Uniti e, se questa venisse meno,
+  alle clausole contrattuali tipo della Commissione europea, che il suo accordo
+  sul trattamento dei dati già contiene.
+</p>
 
 <h2>Interfaccia programmatica e server MCP</h2>
 
@@ -277,9 +315,9 @@
   Le stesse regole valgono per gli endpoint sotto <code>/api</code>,
   utilizzabili direttamente, e per il server MCP con
   cui il calcolo viene esposto agli agenti conversazionali: nessuna
-  autenticazione, nessuna conservazione delle richieste, gli stessi log
-  tecnici. Il server MCP, quando gira sul tuo computer, non produce
-  nemmeno quelli.
+  autenticazione, nessuna conservazione delle richieste, lo stesso log degli
+  errori, lo stesso passaggio da Cloudflare. Il server MCP, quando gira sul tuo
+  computer, calcola lì: non manda richieste al sito e non passa da Cloudflare.
 </p>
 
 <h2>I tuoi diritti</h2>
@@ -292,14 +330,11 @@
 
 <p>
   Nella pratica, sui dati di nascita questi diritti sono già soddisfatti dal
-  fatto che nulla viene conservato: non c'è un archivio da consultare o da
-  ripulire. Restano esercitabili sui log tecnici, per il tempo in cui esistono,
-  scrivendo al recapito indicato sopra e specificando l'indirizzo IP e il periodo
-  di riferimento: sono i soli elementi che permettono di ritrovare le righe
-  che ti riguardano. Poiché l'indirizzo è registrato abbreviato, quelle righe
-  si confondono con quelle degli indirizzi vicini al tuo: si possono ritrovare
-  solo insieme a loro. Il conteggio per percorso non contiene niente che ti
-  riguardi, e su quello non c'è nulla da esercitare.
+  fatto che il server non li conserva: non c'è un archivio da consultare o da
+  ripulire. Restano esercitabili, scrivendo al recapito indicato sopra, sul log
+  degli errori per il tempo in cui esiste e sui dati trattati da Cloudflare per
+  conto del sito. Nel log, però, l'indirizzo è abbreviato e di norma non è il
+  tuo: ritrovare le righe che ti riguardano può non essere possibile.
 </p>
 
 <p>

@@ -172,15 +172,17 @@ chi usa il programma attraverso la rete, e l'obbligo riguarda il codice che sta
 girando: puntare al repository di qualcun altro non lo assolve. Lo stesso
 indirizzo è il recapito che l'informativa privacy indica.
 
-**I log.** L'informativa dichiara un registro degli accessi e uno degli
-errori, con l'IP abbreviato (l'ultimo ottetto in IPv4, gli ultimi 80 bit in
-IPv6), il percorso senza parametri, delle intestazioni il solo user agent,
-conservati quattordici giorni; e un conteggio delle richieste per percorso e per
-giorno, ricavato dai registri prima che si cancellino. È una dichiarazione,
-non una configurazione: la rende vera il server che sta davanti
-all'applicazione, e finché non lo si configura l'informativa dice il falso.
+**L'informativa.** `/privacy` descrive l'istanza di https://dodicisegni.it: il
+passaggio da Cloudflare, l'ospitalità in Germania, nessun registro degli
+accessi, e un registro delle sole richieste non servite dal proxy, con l'IP
+abbreviato (l'ultimo ottetto in IPv4, gli ultimi 80 bit in IPv6), il percorso
+senza parametri e nessuna intestazione, conservato quattordici giorni. È una
+dichiarazione, non una configurazione: su un'altra istanza va riscritta, o
+configurato il server di conseguenza, e finché non corrisponde dice il falso.
 Gli indirizzi delle pagine portano dati di nascita (`/natale?date=…`): un log
-che tenesse i parametri li conserverebbe.
+che tenesse i parametri li conserverebbe. Se davanti c'è Cloudflare, spegni
+*Network Error Logging*: accende nei browser dei rapporti d'errore che
+contengono l'indirizzo richiesto.
 
 ## Sviluppo
 

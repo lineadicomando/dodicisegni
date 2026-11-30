@@ -21,7 +21,7 @@ Chiuse il 30 novembre 2026, e i numeri restano: la **1**, tavole e regole di
 dottrina (0.27.0, 0.28.0, 0.31.0), la **2**, corso, aspetti, orbite e
 distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0), la **3**,
 `format.ts` (0.35.0), la **6**, `packages/ruota`, e la **9**, la produzione (ne
-è uscita la voce 59). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
+è uscita la voce 59, chiusa). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
 La prossima è la **4**.
 
 I file senza cartella stanno in `packages/core/src/`. Una lettura che il
