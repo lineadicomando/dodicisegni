@@ -30,6 +30,7 @@ import { CHIARA, SCURA } from '../src/palette.js';
 import type * as qui from '../src/types.js';
 import type { OrariaCorso } from '../src/corso.js';
 import type { NatalFigura, OrariaFigura } from '../src/figura.js';
+import type { WheelChart } from '../src/wheel.js';
 import { GRAHA, GRAHA_SIGLA, type SquareChart } from '../src/quadro.js';
 
 /**
@@ -63,6 +64,8 @@ describe('i tipi ridichiarati', () => {
     const assi = (chart: core.NatalChart): qui.Angles | undefined => chart.angles;
     const aspetti = (chart: core.NatalChart): qui.Aspect[] => [...chart.aspects];
     const fortuna = (chart: core.NatalChart): qui.ChartPoint | undefined => chart.partOfFortune;
+    const condizioni = (chart: core.NatalChart): WheelChart => chart;
+    const cielo = (sky: core.SkyChart): WheelChart => sky;
     const transiti = (t: core.TransitChart): qui.TransitChart => t;
 
     // E un varga deve soddisfare il quadro. È ciò che fa sì che un renderer
@@ -77,7 +80,7 @@ describe('i tipi ridichiarati', () => {
     const corso = (horary: core.HoraryLilly): OrariaCorso => horary;
     const figura = (chart: core.NatalChart): NatalFigura => chart;
 
-    expect([natale, cuspidi, assi, aspetti, fortuna, transiti, quadro, oraria, corso, figura]).toHaveLength(10);
+    expect([natale, cuspidi, assi, aspetti, fortuna, condizioni, cielo, transiti, quadro, oraria, corso, figura]).toHaveLength(12);
   });
 
   it('danno una sigla a ogni graha, e solo a quelli', () => {

@@ -21,9 +21,12 @@ import type { AspectId, TransitChart } from './types.js';
 import { ASPECT_MAJOR, SIGN_ELEMENT, SIGN_GLYPH, ZODIAC_ORDER } from './glyphs.js';
 import { CHIARA, type Palette } from './palette.js';
 import {
+  ASSE_ANTISCIA,
   CENTER,
   PADDING,
+  RAGGIO_ANTISCIA,
   SIZE,
+  antisciaDi,
   arcPath,
   natalPointLongitude,
   natalWheelPoints,
@@ -53,6 +56,7 @@ const CORPO = {
   retrogrado: 13,
   numeroCasa: 15,
   etichettaAsse: 15,
+  antiscion: 15,
 } as const;
 
 /**
@@ -82,6 +86,12 @@ export interface OpzioniDisegno {
    * linea sullo stesso cerchio non sono più una trama leggibile.
    */
   aspettiMinori?: boolean;
+  /**
+   * Gli antiscia di Lilly sul bordo dello zodiaco, e il loro asse. Vuole una
+   * carta con le sue condizioni, e non si somma ai transiti, che hanno quello
+   * spazio: negli altri casi non disegna niente.
+   */
+  antiscia?: boolean;
 }
 
 /**
@@ -94,8 +104,9 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
   const {
     palette = CHIARA,
     transits = null,
-    label = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
+    label: etichetta = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     aspettiMinori = true,
+    antiscia = false,
   } = opzioni;
 
   const R = radiiFor(transits !== null);
@@ -105,6 +116,9 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
   const hasHouses = chart.houses.length === 12 && chart.angles !== undefined;
 
   const xy = (longitude: number, radius: number) => polar(longitude, radius, rotation);
+
+  const segnati = antiscia && transits === null ? antisciaDi(chart) : [];
+  const label = segnati.length > 0 ? `${etichetta}, antiscia e contrantiscia` : etichetta;
 
   const pezzi: string[] = [];
 
@@ -193,6 +207,32 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
         }),
       );
     }
+  }
+
+  // Antiscia: pieno il segno dell'antiscion, vuoto quello del contrantiscion.
+  if (segnati.length > 0) {
+    const [a, b] = ASSE_ANTISCIA.map((longitude) => xy(longitude, R.zodiacInner)) as [
+      { x: number; y: number },
+      { x: number; y: number },
+    ];
+    pezzi.push(
+      `<line x1="${n(a.x)}" y1="${n(a.y)}" x2="${n(b.x)}" y2="${n(b.y)}" stroke="${
+        palette.quadranteForte
+      }" stroke-width="1.5" stroke-dasharray="7 6"/>`,
+    );
+  }
+  for (const segno of segnati) {
+    const punto = xy(segno.longitude, R.zodiacInner);
+    const glifo = xy(segno.display, RAGGIO_ANTISCIA);
+    pezzi.push(
+      `<g data-antiscia="${segno.kind}"><title>${esc(segno.label)}</title>`,
+      linea(punto, xy(segno.display, RAGGIO_ANTISCIA + 9), palette.testoTenue, 1),
+      `<circle cx="${n(punto.x)}" cy="${n(punto.y)}" r="4.5" fill="${
+        segno.kind === 'antiscion' ? palette.testoTenue : palette.sfondo
+      }" stroke="${palette.testoTenue}" stroke-width="1.5"/>`,
+      testo(glifo.x, glifo.y, segno.glyph, CORPO.antiscion, palette.testoTenue),
+      '</g>',
+    );
   }
 
   for (const line of lineeAspetti(chart, transits, aspettiMinori)) {

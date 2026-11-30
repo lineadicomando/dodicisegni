@@ -67,6 +67,8 @@ describe('ogni comando rifiuta ciò che non legge', () => {
     for (const argomenti of [
       [...NASCITA, '--houses', 'koch', '--minor', '--orbite', 'lilly', '--fortuna', 'diurna', '--dignita', 'lilly', ...svg('a.svg')],
       [...NASCITA, '--figura', ...svg('b.svg')],
+      [...NASCITA, '--antiscia', ...svg('f.svg')],
+      ['--sky', ...ISTANTE, '--lat', '45', '--lon', '12', '--antiscia', ...svg('g.svg')],
       [...NASCITA, '--lettura', '--repository', 'https://esempio.it'],
       [...NASCITA, '--zodiaco', 'siderale', '--ayanamsa', 'raman', '--json'],
       [...NASCITA, '--orologio', 'tempo-medio-locale'],
@@ -85,7 +87,22 @@ describe('ogni comando rifiuta ciò che non legge', () => {
       expect(out).not.toBe('');
     }
     expect(readFileSync(join(cartella, 'e.svg'), 'utf8')).toContain('<svg');
+    expect(readFileSync(join(cartella, 'f.svg'), 'utf8')).toContain('data-antiscia');
+    expect(readFileSync(join(cartella, 'g.svg'), 'utf8')).toContain('data-antiscia');
+    expect(readFileSync(join(cartella, 'a.svg'), 'utf8')).not.toContain('data-antiscia');
   }, 20_000);
+
+  it.each([
+    [['--antiscia'], 'aggiungi --svg o --png'],
+    [['--antiscia', '--figura', '--svg', 'z.svg'], 'non con --figura'],
+    [['--antiscia', '--dignita', 'tolomeo', '--svg', 'z.svg'], "un'altra scuola"],
+    [['--antiscia', '--zodiaco', 'siderale', '--svg', 'z.svg'], 'tropicale'],
+    [['--antiscia', '--transits', '--svg', 'z.svg'], '--antiscia'],
+  ])('gli antiscia, coi limiti loro: %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
 
   it('i colori e la larghezza vogliono il disegno che li usa', async () => {
     expect((await cli(...NASCITA, '--tema', 'scuro')).err).toContain('aggiungi --svg o --png');

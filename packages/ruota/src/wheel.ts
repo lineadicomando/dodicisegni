@@ -17,13 +17,14 @@
 import type {
   Angles,
   Aspect,
+  BodyId,
   CelestialBody,
   ChartPoint,
   House,
   NatalPointId,
   TransitChart,
 } from './types.js';
-import { BODY_GLYPH, POINT_GLYPH } from './glyphs.js';
+import { BODY_GLYPH, BODY_LABEL, POINT_GLYPH, signOfLongitude } from './glyphs.js';
 
 /**
  * Quel che alla ruota serve di una carta.
@@ -38,6 +39,15 @@ export interface WheelChart {
   angles?: Angles;
   partOfFortune?: ChartPoint;
   aspects: readonly Aspect[];
+  /** Le condizioni di Lilly, da cui vengono gli antiscia. Ci sono solo con la sua scuola. */
+  dignities?: { lilly?: { conditions: { bodies: readonly AntisciaDiUnCorpo[] } } };
+}
+
+/** Quel che agli antiscia serve delle condizioni di un pianeta. */
+export interface AntisciaDiUnCorpo {
+  id: BodyId;
+  antiscion: number;
+  contrantiscion: number;
 }
 
 export const SIZE = 800;
@@ -268,6 +278,128 @@ export function natalWheelPoints(chart: WheelChart): WheelPoint[] {
   }
 
   return points;
+}
+
+/** Un antiscion o un contrantiscion da segnare sul bordo interno dello zodiaco. */
+export interface AntiscioSegnato {
+  body: BodyId;
+  kind: 'antiscion' | 'contrantiscion';
+  glyph: string;
+  /** La longitudine vera, dove sta il segno. */
+  longitude: number;
+  /** Dove sta il glifo, spostato da ciò che gli sta accanto. */
+  display: number;
+  label: string;
+}
+
+/** L'asse degli antiscia: 0° Cancro e 0° Capricorno (Lilly, p. 90). */
+export const ASSE_ANTISCIA: readonly [number, number] = [90, 270];
+
+/** Raggio del glifo piccolo: fra lo zodiaco e il cerchio delle case, coi numeri. */
+export const RAGGIO_ANTISCIA = 316;
+
+/* In gradi, a quel raggio e coi caratteri più grandi dello schermo stretto. */
+const FRA_ANTISCIA = 3.6;
+const DAL_NUMERO = 3.6;
+const DALLA_CUSPIDE = 1.8;
+
+/**
+ * Gli antiscia e i contrantiscia della carta (Lilly, *Christian Astrology*,
+ * pp. 90-92), se ne porta le condizioni. Il disegno è nostro: Lilly ne dà solo
+ * tavole (p. 181), e non dice quali cadono su qualcosa.
+ *
+ * Il segno sta sul grado vero; a spostarsi è il glifo, di quanto basta per non
+ * finire su un altro, su un numero di casa o su una cuspide.
+ */
+export function antisciaDi(chart: WheelChart): AntiscioSegnato[] {
+  const corpi = chart.dignities?.lilly?.conditions.bodies ?? [];
+  const ostacoli: { longitude: number; distanza: number }[] = [];
+  if (chart.houses.length === 12 && chart.angles) {
+    chart.houses.forEach((house, i) => {
+      const span = normalize360(chart.houses[(i + 1) % 12]!.longitude - house.longitude);
+      ostacoli.push({ longitude: house.longitude, distanza: DALLA_CUSPIDE });
+      ostacoli.push({ longitude: house.longitude + span / 2, distanza: DAL_NUMERO });
+    });
+  }
+
+  const segni = corpi.flatMap(({ id, antiscion, contrantiscion }) => [
+    { body: id, kind: 'antiscion' as const, longitude: antiscion },
+    { body: id, kind: 'contrantiscion' as const, longitude: contrantiscion },
+  ]);
+  return posa(segni, ostacoli).map(({ segno, display }) => ({
+    ...segno,
+    glyph: BODY_GLYPH[segno.body],
+    display,
+    label:
+      `${segno.kind === 'antiscion' ? 'Antiscion' : 'Contrantiscion'} di ${BODY_LABEL[segno.body]} ` +
+      `a ${gradiNelSegno(segno.longitude % 30)} gradi ${signOfLongitude(segno.longitude)}`,
+  }));
+}
+
+/** Le caselle in cui si prova un glifo, per grado. */
+const CASELLE = 4;
+
+/**
+ * Posa i glifi nelle caselle libere, **nell'ordine in cui stanno** e spostandoli
+ * nel complesso il meno possibile: spinti uno alla volta, in un gruppo stretto
+ * l'ultimo scavalcava gli altri, e la sua lineetta li attraversava.
+ *
+ * Il cerchio si taglia nel vuoto più ampio, come in `spread`.
+ */
+function posa<T extends { longitude: number }>(
+  segni: readonly T[],
+  ostacoli: readonly { longitude: number; distanza: number }[],
+): { segno: T; display: number }[] {
+  if (segni.length === 0) return [];
+  const ordinati = [...segni].sort((a, b) => a.longitude - b.longitude);
+  const vuoti = ordinati.map((s, i) => normalize360(s.longitude - ordinati.at(i - 1)!.longitude));
+  const primo = vuoti.indexOf(Math.max(...vuoti));
+  const origine = ordinati[primo]!.longitude - vuoti[primo]! / 2;
+  const inFila = [...ordinati.slice(primo), ...ordinati.slice(0, primo)];
+
+  const posti = Array.from({ length: 360 * CASELLE }, (_, k) => origine + k / CASELLE);
+  const libero = posti.map((posto) =>
+    ostacoli.every((o) => {
+      const scarto = normalize360(posto - o.longitude);
+      return Math.min(scarto, 360 - scarto) >= o.distanza;
+    }),
+  );
+  const salto = Math.ceil(FRA_ANTISCIA * CASELLE);
+
+  // `costo[k]`: il meglio coi segni fin qui, l'ultimo nella casella k o prima.
+  let costo = posti.map(() => 0);
+  const scelte: number[][] = [];
+  inFila.forEach((segno, i) => {
+    const vero = normalize360(segno.longitude - origine);
+    const nuovo: number[] = [];
+    const scelta: number[] = [];
+    let migliore = Infinity;
+    let dove = -1;
+    for (let k = 0; k < posti.length; k += 1) {
+      const prima = i === 0 ? 0 : k >= salto ? costo[k - salto]! : Infinity;
+      const qui = libero[k] ? prima + (k / CASELLE - vero) ** 2 : Infinity;
+      if (qui < migliore) {
+        migliore = qui;
+        dove = k;
+      }
+      nuovo.push(migliore);
+      scelta.push(dove);
+    }
+    costo = nuovo;
+    scelte.push(scelta);
+  });
+
+  // Senza posto per tutti restano dove sono: meglio accavallati che spariti.
+  if (costo.at(-1) === Infinity) return inFila.map((segno) => ({ segno, display: segno.longitude }));
+
+  const posati: { segno: T; display: number }[] = [];
+  let limite = posti.length - 1;
+  for (let i = inFila.length - 1; i >= 0; i -= 1) {
+    const k = scelte[i]![limite]!;
+    posati.push({ segno: inFila[i]!, display: normalize360(posti[k]!) });
+    limite = k - salto;
+  }
+  return posati.reverse();
 }
 
 /** I corpi in transito, che vanno nell'anello esterno. */

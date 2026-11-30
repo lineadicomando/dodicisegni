@@ -15,11 +15,11 @@ const ISTANTE = ['on', 'at', 'tz'];
 const ARCO = ['from', 'to', 'moon'];
 
 const COMANDI = {
-  '': [...TEMA, ...DISEGNO, 'dignita', 'figura', 'lettura', 'sistema', 'repository'],
+  '': [...TEMA, ...DISEGNO, 'dignita', 'figura', 'antiscia', 'lettura', 'sistema', 'repository'],
   '--transits': [...TEMA, ...DISEGNO, 'transits', 'on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'],
   '--passages': [...TEMA, ...ARCO, 'passages', 'transit-tz'],
   '--attivi': [...TEMA, ...ARCO, 'attivi', 'transit-tz'],
-  '--sky': [...ISTANTE, ...DISEGNO, 'sky', 'lat', 'lon', 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'dignita'],
+  '--sky': [...ISTANTE, ...DISEGNO, 'sky', 'lat', 'lon', 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'dignita', 'antiscia'],
   '--sky --passages': [...ARCO, 'sky', 'passages', 'tz', 'minor'],
   '--sky --events': [...ARCO, 'sky', 'events', 'tz', 'zodiaco', 'ayanamsa'],
   '--sky --corso': [...ISTANTE, 'sky', 'corso'],

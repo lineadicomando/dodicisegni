@@ -222,6 +222,10 @@ Disegno
                         le cuspidi sulle linee e i pianeti coi loro gradi.
                         Vuole l'ora; calcola con --dignita lilly e, se --houses
                         non dice altro, con le case di Regiomontano
+  --antiscia            Segna sulla ruota gli antiscia (pieni) e i contrantiscia
+                        (vuoti) dei sette, col loro asse (Lilly, pp. 90-92).
+                        Vale per il tema e per --sky, e calcola con --dignita
+                        lilly. Il disegno è nostro
   --svg <file>          Salva la ruota come disegno vettoriale
   --png <file>          Salva la ruota come immagine, al doppio del riquadro
   --tema <chiaro|scuro> Colori del disegno. Default chiaro, che è il fondo su
@@ -447,6 +451,7 @@ function main(argv: string[]): number {
       svg: { type: 'string' },
       png: { type: 'string' },
       figura: { type: 'boolean', default: false },
+      antiscia: { type: 'boolean', default: false },
       linea: { type: 'boolean', default: false },
       tema: { type: 'string' },
       larghezza: { type: 'string' },
@@ -623,6 +628,27 @@ function main(argv: string[]): number {
     }
     if (values.oraria === undefined && !values.time) {
       process.stderr.write("--figura vuole l'ora: senza non ci sono case, e la figura è fatta di case.\n");
+      return 2;
+    }
+    scuolaDignita = 'lilly';
+  }
+
+  // Gli antiscia stanno nelle condizioni di Lilly, e si segnano sulla ruota sola.
+  if (values.antiscia) {
+    if (values.figura) {
+      process.stderr.write('--antiscia si disegna sulla ruota, non con --figura.\n');
+      return 2;
+    }
+    if (values.zodiaco === 'siderale') {
+      process.stderr.write('--antiscia vale nello zodiaco tropicale: la scuola di Lilly non ne ha un altro.\n');
+      return 2;
+    }
+    if (scuolaDignita !== undefined && scuolaDignita !== 'lilly') {
+      process.stderr.write('--antiscia è di Lilly: non si disegna con --dignita di un\'altra scuola.\n');
+      return 2;
+    }
+    if (!values.svg && !values.png) {
+      process.stderr.write('--antiscia dice che cosa disegnare, non dove: aggiungi --svg o --png.\n');
       return 2;
     }
     scuolaDignita = 'lilly';
@@ -947,6 +973,7 @@ interface OpzioniDisegnoCli {
   tema?: string | undefined;
   larghezza?: string | undefined;
   minor: boolean;
+  antiscia?: boolean;
 }
 
 /**
@@ -1042,6 +1069,7 @@ function scriviDisegno(
     ...extra,
     palette,
     aspettiMinori: values.minor,
+    antiscia: values.antiscia ?? false,
   };
 
   if (values.svg) {
