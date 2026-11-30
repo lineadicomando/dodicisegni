@@ -163,6 +163,25 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 ## Il Jyotisha
 
+- **L'astrologia vedica è congelata.** Scelto dal proprietario il 30 novembre
+  2026, voce 57: non ha elementi per decidere sulle sue dottrine né per
+  giudicare i difetti che si trovano, e le scelte le fa lui; il progetto si
+  concentra sull'occidentale, e su Lilly. Contro la cancellazione (riprenderla
+  da un tag dopo un anno costa più che tenerla compilata) e contro il lasciarla
+  pubblicata con una dicitura. La 0.31.0 è l'ultima che la pubblica.
+  *L'interruttore*: `DODICISEGNI_VEDICA=1`, uno solo; il sito lo legge alla
+  build, CLI e server MCP all'avvio; il motore non lo guarda. *Le regole*:
+  niente funzioni nuove né revisioni; si tocca solo se non compila o non
+  passa le prove; le funzioni nuove non ci passano; non si chiedono al
+  proprietario scelte di dottrina. *Per riaccenderla* prima si riprende la
+  revisione da dove è ferma: letti contro le fonti `dignita-parashara.ts`,
+  `maitri.ts`, `vimshopaka.ts`, `varga-buoni.ts`, `arudha.ts` e
+  `arudha-graha.ts` (voce 49, riga 1f); non letti, o solo per l'aritmetica,
+  `jyotisha.ts`, `dasha.ts`, `nakshatra.ts`, `stati.ts`, `varga.ts`,
+  `hora.ts`, `drishti.ts`, `panchanga.ts` e `quadro-svg.ts`; aperto il quarto
+  pada di Santhanam, vol. I, p. 295. *Se intralcia* il lavoro su Lilly si
+  toglie, e resta il tag. Le scelte qui sotto valgono per quando si riprende.
+
 - **Il D-2 si fa con più convenzioni nominate, Parashara predefinita.** Hora
   del Sole e della Luna come nei testi, e Leone-Cancro accanto, dichiarata
   come lettura corrente senza un classico che la enunci. Scelto dal

@@ -61,6 +61,7 @@ porta il nome del file.
 | 33, `33-istanza-interna.md` | `77c3678` |
 | 52, `52-figura-lilly.md` | `b837c13` |
 | 53, `53-linea-del-corso.md` | `788ca1e` |
+| 57, `57-vedica-congelata.md` | `180123a` |
 
 ## Le versioni
 

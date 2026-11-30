@@ -28,7 +28,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni, SVG e PNG: la ruota (`wheel`, `svg`), il quadro vedico (`quadro`), la figura di Lilly (`figura`) e la linea del corso (`corso`). Non dipende da `core` |
 | `packages/lettura` | il tema più le istruzioni per leggerlo: un documento per sistema, più l'oraria. Non dipende da `core` |
-| `packages/mcp` | server MCP: quindici tool, due prompt di lettura, due risorse, stdio |
+| `packages/mcp` | server MCP: tredici tool (quindici con la vedica accesa), due prompt di lettura, due risorse, stdio |
 | `apps/web` | SvelteKit: interfaccia + API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: avvia il server di `web` compilato, non duplica superfici |
 
@@ -38,6 +38,21 @@ l'**astrologia oraria**, il tema natale è su `/natale`. I vecchi indirizzi
 `lib/rinvii.ts`.
 
 Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
+
+## La vedica è congelata
+
+Dalla 0.32.0: il progetto è occidentale, e prima di tutto Lilly. Il codice
+Jyotisha resta, compilato e provato, dietro `DODICISEGNI_VEDICA=1`, spento di
+fabbrica (`packages/core/src/congelata.ts`, `apps/web/src/lib/congelata.ts`).
+Le regole, per intero in `docs/decisioni.md`, *Il Jyotisha*:
+
+- niente funzioni nuove, niente revisioni, niente scelte di dottrina da
+  chiedere al proprietario; si tocca solo se non compila o non passa le prove;
+- una funzione nuova non ci passa, e non la nomina: `congelata.test.ts` (in
+  `core`, `mcp` e `web`) cade se da spento ne spunta il nome;
+- per riaccenderla non basta l'interruttore: prima si riprende la revisione.
+
+Lo zodiaco siderale di tema, cielo e transiti è un'altra cosa, e resta.
 
 ## Comandi
 

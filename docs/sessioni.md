@@ -66,3 +66,14 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   cadute una prova di `ruota` (prima di cominciare: il messaggio non è stato
   letto) e, alla fine, una di `server.test.ts` di `mcp` per i 5 secondi; i
   due workspace, rilanciati da soli, passano.
+- **30 novembre 2026, voce 57.** L'astrologia vedica si congela (0.32.0),
+  aperta e chiusa. La ragione e le regole in `docs/decisioni.md`, *Il
+  Jyotisha*. Prima, pubblicata la 0.31.0. Sul sito l'interruttore è una
+  costante della build (`define` di Vite), perché serve anche al client; le
+  pagine si chiudono con un `load` universale, le rotte in `hooks.server.ts`.
+  Il nome del `define` si legge con `typeof`, e la dichiarazione sta nel
+  modulo: il service worker lo raggiunge con un `tsconfig` suo. La prova del
+  sito spento rende l'HTML di ogni pagina pubblica e ci cerca i nomi; con
+  quelle della CLI e del server MCP è stata guardata cadere. Provato sul
+  server compilato nei due stati: da spento nessun nome, sette pagine e due
+  rotte a 404; da acceso com'era. Il fascicolo canonico non cambia.

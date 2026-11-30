@@ -19,4 +19,4 @@ anche le altre pagine.
 
 **Versione**: nessuna risposta cambia e non arriva niente di nuovo; nessuna
 cifra, o la terza se si aggiunge un comando. **Verifica**: nessuno scorrimento
-della pagina a 360 punti su `/`, `/natale`, `/cielo`, `/vedica`.
+della pagina a 360 punti su `/`, `/natale`, `/cielo` (`/vedica` è congelata).

@@ -73,6 +73,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Il motore e la CLI
 
+- la vedica è spenta: CLI, server MCP e sito la mostrano solo con
+  `DODICISEGNI_VEDICA=1` (il sito alla build, `npm run dev` compreso);
 - `computeJyotisha` non è una funzione della sola carta: per l'alba delle
   avastha (`stati.ts`) chiama `initEphemeris` e `lastSunrise` di
   `panchanga.ts`, con `JyotishaOptions.ephemerisPath` se c'è. Resta
@@ -119,7 +121,7 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Le superfici di una dottrina
 
-Nel Jyotisha le superfici sono cinque: la tabella compatta (`format.ts`), la
+Il Jyotisha è congelato (`docs/decisioni.md`). Se si riprende, le superfici sono cinque: la tabella compatta (`format.ts`), la
 pagina `/vedica` (un componente per sezione), la descrizione di
 `compute_jyotisha_chart` (`packages/mcp/src/tools.ts`), il documento di
 lettura (`packages/lettura/src/jyotisha.ts`, con le prove in
@@ -152,7 +154,7 @@ Dove è passata la figura di Lilly (voce 52), nell'ordine:
   (*La pagina nel browser*), i `data-corpo`
   per `Evidenza` e `StrumentiDisegno`, provato a 360 punti nei due temi e
   con «Scarica SVG» (nel file non devono restare `var()`);
-- i conteggi scritti a mano: `grep -rniE 'quindici tool|diciassette'` su
+- i conteggi scritti a mano: `grep -rniE 'tredici tool|quindici'` su
   `*.md`, `seo.ts` e la skill `nuova-funzione`.
 
 ## Chiudere e aprire una voce

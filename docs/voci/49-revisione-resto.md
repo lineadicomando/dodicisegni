@@ -20,7 +20,7 @@ niente. Chiusa una riga, la si segna qui sotto e la si toglie dall'elenco.
 | Riga | Stato |
 |---|---|
 | 1. Le tavole e le regole di dottrina | chiusa il 30 novembre 2026. Lilly, Tolomeo, Valente, Bonatti e il filo comune il 14 e 15 novembre (due difetti: 0.27.0 e 0.28.0; il racconto in `docs/archivio/sessioni-voce-49-riga-1.md`), il Jyotisha il 30 (tre difetti: 0.31.0; `docs/sessioni.md`) |
-| 2. Il Jyotisha, letto senza i commenti o solo per l'aritmetica | **la prossima** |
+| 2. Corso, aspetti, orbite, distribuzione | **la prossima**; la parte vedica è tolta, col congelamento della voce 57 |
 | 3–9 | da fare |
 
 ## Le righe, in ordine di quanto può costare un errore
@@ -31,11 +31,9 @@ commento; se il testo non la regge, è un difetto. Conviene leggere anche le
 risposte agli esercizi di una fonte: in Rao smentivano la regola come l'aveva
 presa il motore.
 
-2. **Il Jyotisha, letto senza i commenti o solo per l'aritmetica**:
-   `jyotisha.ts`, `dasha.ts`, `nakshatra.ts`, `stati.ts`, `varga.ts`,
-   `hora.ts`, `drishti.ts`; e `corso.ts`, `aspects.ts`, `orbite.ts`,
-   `distribution.ts`. Di `orbite.ts` e `corso.ts` la parte di Lilly
-   (pp. 107, 110, 112) non è stata riletta con la sua scuola.
+2. **`corso.ts`, `aspects.ts`, `orbite.ts`, `distribution.ts`**, letti senza i
+   commenti o solo per l'aritmetica. Di `orbite.ts` e `corso.ts` la parte di
+   Lilly (pp. 107, 110, 112) non è stata riletta con la sua scuola.
 3. **`format.ts`**, non letto tranne `assertReadable` e `clockLabel`: è il
    testo che leggono gli agenti e la base di `format=compact`. Un campo del
    risultato che la tabella non riporta, o arrotonda male, non lo vede
@@ -44,7 +42,7 @@ presa il motore.
    che cosa è esportato e non dovrebbe, o viceversa.
 5. **L'interfaccia**, in un browser (`docs/lavorare.md` dice come si prova
    lì una corsa o un campo): le tabelle Svelte una per una, `ChartWheel`,
-   `ChartSettings`, `JyotishaSettings`, `BirthForm`, `esporta.ts`,
+   `ChartSettings`, `BirthForm`, `esporta.ts`,
    `cielo.ts`, `+error.svelte`; le pagine `(informativa)`, cioè che cosa
    `/metodo` e `/privacy` promettono contro ciò che il codice fa (due
    correzioni del 13 novembre erano promesse di `/metodo` non mantenute);
@@ -59,8 +57,7 @@ presa il motore.
      modulo (provati l'indirizzo che lo accende e la richiesta);
    - voce 51: la riga `nessun-aspetto-malevolo` sulla pagina Oraria (vista
      solo nella tabella compatta).
-6. **`packages/ruota/src/quadro-svg.ts`**, provato a tappeto ma non letto
-   riga per riga; `glyphs.ts`, `types.ts`.
+6. **`packages/ruota`**: `glyphs.ts`, `types.ts` (il quadro vedico è congelato).
 7. **`apps/desktop` eseguito davvero**: la revisione non aveva un binario
    di Electron. Compresa la correzione del 14 novembre in `importaDatabase`
    (`main.ts`), scritta sulla sola lettura: chiudere la finestra durante
