@@ -2363,9 +2363,14 @@ export interface VoidVerdict {
   rule: string;
   void: boolean;
   /**
+   * Per Lilly: l'aspetto a cui il corpo applica nell'istante chiesto, il più
+   * stretto entro le orbite. È ciò che lo rende non vuoto.
+   */
+  applyingNow?: { with: BodyId; aspect: AspectId; orb: number };
+  /**
    * Per Lilly: l'aspetto che il corpo sta ancora formando quando esce dal
-   * segno, entro le orbite. È ciò che lo rende non vuoto anche dove il criterio
-   * moderno lo dice vuoto.
+   * segno, entro le orbite. Non entra nel verdetto; lo usa il cartiglio della
+   * figura quando nel segno non si perfeziona più nulla.
    */
   applyingAtExit?: { with: BodyId; aspect: AspectId; orb: number };
   note?: string;

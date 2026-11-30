@@ -204,7 +204,7 @@ export function cartiglioLuna(
   let a = dei(corso.events).slice(0, 2);
   if (a.length === 0) {
     const lilly = corso.voids.find((v) => v.school === 'lilly');
-    if (lilly && !lilly.void && lilly.applyingAtExit) {
+    if (lilly?.applyingAtExit) {
       const { aspect, with: altro } = lilly.applyingAtExit;
       a = [{ aspect, with: altro }];
     }

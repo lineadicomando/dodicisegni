@@ -98,3 +98,9 @@ versioni in `docs/storia.md`. Le più vecchie in `docs/archivio/`:
   guardate cadere sul codice di prima. Il fascicolo canonico cambia nel solo
   testo della regola. Aperta la voce 58: gli esempi svolti (pp. 165, 385, 439)
   non stanno tutti con la lettura del motore.
+- **30 novembre 2026, voce 58.** La Luna vuota di Lilly guarda l'istante
+  (0.34.0), aperta e chiusa. La scelta, proposta con gli esempi e la misura, è
+  del proprietario (`docs/decisioni.md`, *L'oraria*). Resta `applyingAtExit`,
+  che non entra più nel verdetto: lo usa il cartiglio, che non cambia.
+  Provata sulle undici figure datate di Lilly, sulla riga di comando e sulla
+  pagina Oraria nel browser. Prima, pubblicata la 0.33.0.

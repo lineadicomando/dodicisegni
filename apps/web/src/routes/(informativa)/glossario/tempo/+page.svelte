@@ -79,8 +79,8 @@
 <p>
   Il tratto in cui la Luna non forma più nessun aspetto prima di cambiare
   segno. Le definizioni non coincidono: quella moderna guarda gli aspetti
-  esatti, quella di Lilly anche quelli che la Luna sta ancora formando quando
-  esce dal segno.
+  esatti da qui al cambio di segno, quella di Lilly se la Luna sta formando
+  adesso un aspetto entro le orbite.
   → <a href="/metodo#lilly">Le due definizioni</a>
 </p>
 

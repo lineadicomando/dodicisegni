@@ -28,6 +28,19 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   742). La scelta del disegno non sta nell'indirizzo, come lo stile del
   quadro vedico. Significatori e casa del quesito evidenziati sono nostri.
 
+- **La Luna vuota di Lilly guarda l'istante.** Scelto dal proprietario il 30
+  novembre 2026, con la voce 58 (0.34.0). Di p. 112 («nor doth forthwith,
+  during his being in that Signe, apply to any other») vale «forthwith»: è
+  vuota la Luna che adesso non applica a nessuno entro le metà delle orbite,
+  anche se più avanti nel segno lo farà. A p. 439-440 va a essere «vacua
+  cursus» prima di due quadrati dello stesso segno, e la lettura di prima
+  (niente da perfezionare nel segno, niente in orbita all'uscita) la diceva non
+  vuota. P. 385 torna; a p. 399 il verdetto è vuota e Lilly non lo scrive; p.
+  165 non torna con nessuna lettura. Non si chiede che sia fuori dall'orbita
+  di chi lascia («totally seperated», p. 110): a p. 439 la vuota non ci sarebbe
+  mai. Sulla Luna del 2026 è vuota il 17,1% del tempo (3,4% prima, 24,5% la
+  moderna). Il cartiglio non cambia.
+
 - **La linea del corso.** Scelto dal proprietario il 30 novembre 2026, con
   la voce 53 (0.30.2). Scala per eventi, comune a tutte le linee, perché i
   modi dipendono dall'ordine fra corpi diversi: un tempo proporzionale

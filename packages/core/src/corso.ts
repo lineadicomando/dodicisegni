@@ -11,9 +11,8 @@
  *
  * Sopra la sequenza stanno i classificatori, ciascuno con un nome e una
  * fonte. I primi due sono le due Lune vuote, che non coincidono: quella
- * moderna guarda solo gli aspetti esatti prima del cambio di segno, quella di
- * Lilly anche quelli che il corpo sta ancora formando quando esce, dentro le
- * orbite dei due pianeti. Una scuola nuova è un classificatore nuovo, non un
+ * moderna guarda gli aspetti esatti da qui al cambio di segno, quella di Lilly
+ * quelli che il corpo sta formando adesso, dentro le orbite dei due pianeti. Una scuola nuova è un classificatore nuovo, non un
  * calcolo nuovo.
  *
  * Gli aspetti cercati sono i cinque tolemaici, fra i corpi nominati. Le
@@ -23,7 +22,7 @@
 
 import { computeAspects } from './aspects.js';
 import { CHALDEAN_ORDER } from './constants.js';
-import { computeBodies, initEphemeris } from './ephemeris.js';
+import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
 import { ChartError } from './errors.js';
 import { degreeInSign, signedDifference } from './math.js';
 import { natalOrbConvention } from './orbite.js';
@@ -85,10 +84,10 @@ const VUOTI = {
       'Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, ' +
       'during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).',
     rule:
-      'Vuota se fino al cambio di segno non perfeziona nessun aspetto, e se quando esce non sta formando ' +
-      'nessun aspetto entro la metà delle orbite dei due pianeti: un aspetto che si perfeziona nel segno ' +
-      'dopo, ma che è già in orbita, è un\'applicazione. Applica il più leggero al più pesante; il più pesante ' +
-      'al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.',
+      'Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), ' +
+      'anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno ' +
+      'dopo è un\'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero ' +
+      'solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.',
   },
 } as const;
 
@@ -132,11 +131,8 @@ export function findSignCourse(
   const conUscita = exit !== undefined && exit.julianDay <= end;
   const from = entry?.julianDay ?? julianDay;
 
-  // La vuota di Lilly guarda i sette anche quando chi chiama ne ha nominati
-  // altri: si cercano tutti, e nella sequenza vanno solo i nominati.
-  const cercati = SETTE.includes(body) ? [...new Set([...others, ...SETTE.filter((id) => id !== body)])] : others;
-  const tutte: Perfezione[] = [];
-  for (const other of cercati) {
+  const perfezioni: Perfezione[] = [];
+  for (const other of others) {
     const { passages, warnings: passageWarnings } = findSkyPassages(dayRange(from, end), {
       bodies: [body, other],
       ...(options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
@@ -147,7 +143,7 @@ export function findSignCourse(
       if (exact <= from || exact >= end) continue;
       const lui = passage.faster === body ? 'faster' : 'slower';
       const altro = lui === 'faster' ? 'slower' : 'faster';
-      tutte.push({
+      perfezioni.push({
         kind: 'aspetto',
         with: other,
         aspect: passage.aspect,
@@ -159,8 +155,6 @@ export function findSignCourse(
       });
     }
   }
-
-  const perfezioni = tutte.filter((event) => others.includes(event.with));
 
   const stazioni = findStations(dayRange(julianDay, end), {
     bodies: [body],
@@ -224,7 +218,7 @@ export function findSignCourse(
   if (entry) course.entered = julianDayToISO(entry.julianDay);
 
   if (exit && conUscita) {
-    course.voids = classifyVoids(body, others, tutte.filter(deveVenire), exit.julianDay, options);
+    course.voids = classifyVoids(body, perfezioni.filter(deveVenire), julianDay, exit.julianDay, context);
   }
   return course;
 }
@@ -242,7 +236,7 @@ function chiSiAvvicina(
   other: BodyId,
   angle: number,
   julianDay: number,
-  context: ReturnType<typeof initEphemeris>,
+  context: EphemerisContext,
 ): ('body' | 'other')[] {
   const prima = julianDay - 1 / 96;
   const { bodies } = computeBodies(prima, [body, other], context);
@@ -288,46 +282,46 @@ function applicaPerLilly(
  */
 function classifyVoids(
   body: BodyId,
-  others: readonly BodyId[],
   perfezioni: readonly Perfezione[],
+  julianDay: number,
   exit: number,
-  options: SignCourseOptions,
+  context: EphemerisContext,
 ): VoidVerdict[] {
-  const perfeziona = perfezioni.some((event) => others.includes(event.with));
-  const moderno: VoidVerdict = { school: 'moderno', ...VUOTI.moderno, void: !perfeziona };
+  const moderno: VoidVerdict = { school: 'moderno', ...VUOTI.moderno, void: perfezioni.length === 0 };
+  const lilly: VoidVerdict = { school: 'lilly', ...VUOTI.lilly, void: true };
   if (!SETTE.includes(body)) {
-    const note = 'Il corpo non è fra i sette: le moieties non gli danno orbita, e resta solo la perfezione.';
-    const coiSette = perfezioni.some((event) => SETTE.includes(event.with));
-    return [moderno, { school: 'lilly', ...VUOTI.lilly, void: !coiSette, note }];
+    lilly.void = !perfezioni.some((event) => SETTE.includes(event.with));
+    lilly.note =
+      'Il corpo non è fra i sette: le moieties non gli danno orbita, e resta solo la perfezione fino al cambio di segno.';
+    return [moderno, lilly];
   }
 
+  const adesso = applicazioneDi(body, julianDay, context);
+  lilly.void = adesso === undefined;
+  if (adesso) lilly.applyingNow = adesso;
   // Un minuto prima dell'uscita: l'ultimo istante in cui il corpo sta ancora
   // nel segno. Chi applica lì dentro le orbite applicava già.
-  const prima = exit - 1 / 1440;
-  const context = initEphemeris(options.ephemerisPath);
-  const { bodies } = computeBodies(prima, SETTE, context);
-  const lui = bodies.find((b) => b.id === body);
-  const inOrbita = computeAspects(bodies, { convention: natalOrbConvention('lilly') }).filter((aspect) => {
-    if (!aspect.applying || (aspect.from !== body && aspect.to !== body)) return false;
-    const altro = bodies.find((b) => b.id === (aspect.from === body ? aspect.to : aspect.from));
-    if (!lui || !altro) return false;
-    return applicaPerLilly(body, altro.id, lui.speed < 0, versoLEsatto(lui, altro, aspect.angle));
-  });
-  const applica = perfezioni.some(
-    (event) =>
-      SETTE.includes(event.with) &&
-      applicaPerLilly(body, event.with, event.retrograde.body, event.approaching),
-  );
-  const lilly: VoidVerdict = { school: 'lilly', ...VUOTI.lilly, void: !applica && inOrbita.length === 0 };
-  const applicazione = inOrbita[0];
-  if (applicazione) {
-    lilly.applyingAtExit = {
-      with: applicazione.from === body ? applicazione.to : applicazione.from,
-      aspect: applicazione.aspect,
-      orb: applicazione.orb,
-    };
-  }
+  const uscendo = applicazioneDi(body, exit - 1 / 1440, context);
+  if (uscendo) lilly.applyingAtExit = uscendo;
   return [moderno, lilly];
+}
+
+/** L'applicazione più stretta del corpo a uno dei sette, entro le orbite di Lilly, se ce n'è una. */
+function applicazioneDi(
+  body: BodyId,
+  julianDay: number,
+  context: EphemerisContext,
+): VoidVerdict['applyingNow'] {
+  const { bodies } = computeBodies(julianDay, SETTE, context);
+  const lui = bodies.find((b) => b.id === body);
+  if (!lui) return undefined;
+  for (const aspect of computeAspects(bodies, { convention: natalOrbConvention('lilly') })) {
+    if (!aspect.applying || (aspect.from !== body && aspect.to !== body)) continue;
+    const altro = bodies.find((b) => b.id === (aspect.from === body ? aspect.to : aspect.from));
+    if (!altro || !applicaPerLilly(body, altro.id, lui.speed < 0, versoLEsatto(lui, altro, aspect.angle))) continue;
+    return { with: altro.id, aspect: aspect.aspect, orb: aspect.orb };
+  }
+  return undefined;
 }
 
 /** Un aspetto esatto del corso, col giorno giuliano che serve a ordinarlo. */

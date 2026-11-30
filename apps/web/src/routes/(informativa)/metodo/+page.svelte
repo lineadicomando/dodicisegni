@@ -576,10 +576,12 @@
 <p>
   <strong>La Luna vuota di corso, due volte.</strong> Il criterio moderno, quello
   del calendario elettivo, la vuole vuota dall'ultimo aspetto esatto al cambio
-  di segno. Quello di Lilly (p. 112) guarda anche gli aspetti che la Luna sta
-  ancora formando quando esce dal segno: se è già in orbita con un pianeta,
-  secondo le metà delle orbite di p. 107, quella è un'applicazione e la Luna non
-  è vuota. Dei due applica sempre il più leggero; il più pesante solo da
+  di segno. Quello di Lilly (p. 112, «nor doth forthwith… apply to any other») guarda
+  l'istante: la Luna è vuota se adesso non applica a nessun pianeta entro le metà
+  delle orbite di p. 107, anche se più avanti nel segno lo farà, come nella
+  figura di p. 439; e un aspetto già in orbita vale anche quando si perfeziona
+  nel segno dopo, come a p. 385. Gli esempi di Lilly non sono tutti concordi: a p.
+  165 chiama vuota una Luna che applica a Saturno, a p. 399 non la nota. Dei due applica sempre il più leggero; il più pesante solo da
   retrogrado (p. 108), e per questo un pianeta lento non smette di essere vuoto
   perché la Luna gli passa. Le due definizioni danno tratti diversi. Il calendario elettivo usa
   la moderna; il corso di un pianeta fino al cambio di segno, che sta sotto il

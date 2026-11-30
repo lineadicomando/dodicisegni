@@ -702,8 +702,8 @@ function considerationsOf(
     page: 122,
     text: 'La Luna vuota di corso, secondo la definizione di p. 112.',
     ...(vuota ? { holds: vuota.void } : {}),
-    ...(vuota?.applyingAtExit
-      ? { detail: `All'uscita dal segno applica a ${nome(vuota.applyingAtExit.with)} per ${vuota.applyingAtExit.aspect}.` }
+    ...(vuota?.applyingNow
+      ? { detail: `Applica a ${nome(vuota.applyingNow.with)} per ${vuota.applyingNow.aspect}.` }
       : vuota
         ? {}
         : { detail: 'Il segno della Luna non finisce entro la finestra.' }),

@@ -54,14 +54,20 @@ describe('findSignCourse', () => {
   });
 
   it('separa la Luna vuota di Lilly da quella moderna', () => {
-    // Quando esce dal Toro la Luna non ha più aspetti esatti, ma sta formando
-    // un sestile a Saturno entro le orbite: per p. 112 applica, e non è vuota.
+    // Per la moderna è vuota fino ai Gemelli. Per Lilly smette quando entra
+    // nell'orbita del sestile a Saturno, che si perfeziona nel segno dopo: alle
+    // 22:15 non c'è ancora, all'una sì.
     const [moderno, lilly] = corso.voids;
     expect(moderno).toMatchObject({ school: 'moderno', void: true });
-    expect(lilly).toMatchObject({ school: 'lilly', void: false });
+    expect(lilly).toMatchObject({ school: 'lilly', void: true });
+    expect(lilly?.applyingNow).toBeUndefined();
     expect(lilly?.applyingAtExit).toMatchObject({ with: 'saturno', aspect: 'sestile' });
-    expect(lilly!.applyingAtExit!.orb).toBeLessThanOrEqual((12.5 + 10) / 2);
     expect(lilly?.source).toMatch(/p\. 112/);
+
+    const dopo = findSignCourse(istante('2026-10-28', '01:00'), 'luna').voids;
+    expect(dopo[0]?.void).toBe(true);
+    expect(dopo[1]).toMatchObject({ void: false, applyingNow: { with: 'saturno', aspect: 'sestile' } });
+    expect(dopo[1]!.applyingNow!.orb).toBeLessThanOrEqual((12.5 + 10) / 2);
   });
 
   it('porta le stazioni di un pianeta lento', () => {
@@ -151,11 +157,49 @@ describe('la vuota di Lilly e chi applica a chi (p. 108)', () => {
 });
 
 describe('gli esempi di Lilly', () => {
+  const vuota = (date: string, time: string) => {
+    const { time: t } = resolveTime({ date, time, timezone: 'UTC' });
+    const corso = findSignCourse(t.julianDayUT, 'luna');
+    return { corso, moderno: corso.voids[0]!, lilly: corso.voids[1]! };
+  };
+
   it('p. 385: la Luna che esce applicando al Sole non è vuota', () => {
     // «16. June 1646», ☽ 28 ♐ e ☉ 5 ♋: «applying to ☍ of ☉».
-    const { time } = resolveTime({ date: '1646-06-27', time: '07:26', timezone: 'UTC' });
-    const [moderno, lilly] = findSignCourse(time.julianDayUT, 'luna').voids;
-    expect(moderno?.void).toBe(true);
-    expect(lilly).toMatchObject({ void: false, applyingAtExit: { with: 'sole', aspect: 'opposizione' } });
+    const { moderno, lilly } = vuota('1646-06-27', '07:26');
+    expect(moderno.void).toBe(true);
+    expect(lilly).toMatchObject({ void: false, applyingNow: { with: 'sole', aspect: 'opposizione' } });
+  });
+
+  it('p. 439: è vuota prima dei quadrati dello stesso segno', () => {
+    // «11 march 1646/7», «☽ a ☍ ♀ ad vac ad □ ♂ et ♃»: p. 440, «going to be
+    // vacua cursus, afterwards she squares with ♂, then with ♃».
+    const { corso, moderno, lilly } = vuota('1647-03-21', '16:45');
+    const dopo = corso.events.flatMap((e) => (e.kind === 'aspetto' ? [`${e.aspect} ${e.with}`] : []));
+    expect(dopo).toEqual(['quadrato marte', 'quadrato giove']);
+    expect(moderno.void).toBe(false);
+    expect(lilly.void).toBe(true);
+    expect(lilly.applyingNow).toBeUndefined();
+  });
+
+  it('a pp. 165 e 399 il verdetto non è quello che Lilly scrive', () => {
+    // A p. 165 chiama vuota una Luna a quattro gradi dal trigono a Saturno, a
+    // p. 399 non scrive «vac» dove niente è in orbita: nessuna lettura li tiene
+    // tutti (`docs/decisioni.md`, *L'oraria*).
+    expect(vuota('1647-03-19', '10:15').lilly).toMatchObject({ void: false, applyingNow: { with: 'saturno' } });
+    expect(vuota('1644-04-08', '10:12').lilly.void).toBe(true);
+  });
+
+  it('nelle altre figure del libro non è vuota, e Lilly non la dice vuota', () => {
+    for (const [date, time] of [
+      ['1646-01-16', '13:30'], // p. 35
+      ['1634-07-26', '11:00'], // p. 177
+      ['1643-04-21', '16:31'], // p. 200
+      ['1634-04-10', '18:00'], // p. 219
+      ['1645-04-17', '14:15'], // p. 240
+      ['1645-05-18', '18:15'], // p. 286
+      ['1644-08-16', '20:24'], // p. 437
+    ] as const) {
+      expect(vuota(date, time).lilly.void, date).toBe(false);
+    }
   });
 });

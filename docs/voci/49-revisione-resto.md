@@ -20,7 +20,7 @@ niente. Chiusa una riga, la si segna qui sotto e la si toglie dall'elenco.
 | Riga | Stato |
 |---|---|
 | 1. Le tavole e le regole di dottrina | chiusa il 30 novembre 2026. Lilly, Tolomeo, Valente, Bonatti e il filo comune il 14 e 15 novembre (due difetti: 0.27.0 e 0.28.0; il racconto in `docs/archivio/sessioni-voce-49-riga-1.md`), il Jyotisha il 30 (tre difetti: 0.31.0; `docs/sessioni.md`) |
-| 2. Corso, aspetti, orbite, distribuzione | chiusa il 30 novembre 2026 (tre difetti: 0.33.0; `docs/sessioni.md`); la Luna vuota degli esempi è la voce 58 |
+| 2. Corso, aspetti, orbite, distribuzione | chiusa il 30 novembre 2026 (tre difetti: 0.33.0; `docs/sessioni.md`); la Luna vuota degli esempi era la voce 58, chiusa con la 0.34.0 |
 | 3. `format.ts` | **la prossima** |
 | 4–9 | da fare |
 

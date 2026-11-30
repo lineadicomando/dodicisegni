@@ -70,7 +70,9 @@
   {/if}
   {#each course.voids as v (v.school)}
     <p class="fonti">
-      <strong>{v.name}: {v.void ? 'vuota di corso' : 'non vuota'}</strong>{v.applyingAtExit
+      <strong>{v.name}: {v.void ? 'vuota di corso' : 'non vuota'}</strong>{v.applyingNow
+        ? ` (applica a ${BODY_LABEL[v.applyingNow.with]} di ${v.applyingNow.aspect})`
+        : ''}{v.applyingAtExit
         ? ` (esce dal segno applicando a ${BODY_LABEL[v.applyingAtExit.with]} di ${v.applyingAtExit.aspect})`
         : ''}. {v.rule}
       {v.note ?? ''}

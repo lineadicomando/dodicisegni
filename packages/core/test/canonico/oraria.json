@@ -1560,8 +1560,8 @@
             "school": "lilly",
             "name": "Lilly",
             "source": "Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).",
-            "rule": "Vuota se fino al cambio di segno non perfeziona nessun aspetto, e se quando esce non sta formando nessun aspetto entro la metà delle orbite dei due pianeti: un aspetto che si perfeziona nel segno dopo, ma che è già in orbita, è un'applicazione. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.",
-            "void": false,
+            "rule": "Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno dopo è un'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.",
+            "void": true,
             "applyingAtExit": {
               "with": "saturno",
               "aspect": "sestile",
@@ -3019,8 +3019,7 @@
         "id": "luna-vuota",
         "page": 122,
         "text": "La Luna vuota di corso, secondo la definizione di p. 112.",
-        "holds": false,
-        "detail": "All'uscita dal segno applica a Saturno per sestile."
+        "holds": true
       },
       {
         "id": "settima",
@@ -4574,8 +4573,8 @@
             "school": "lilly",
             "name": "Lilly",
             "source": "Lilly, Christian Astrology (1647), p. 112: «when he is seperated from a Planet, nor doth forthwith, during his being in that Signe, apply to any other»; chi applica a chi, p. 108; orbite di p. 107 (moieties).",
-            "rule": "Vuota se fino al cambio di segno non perfeziona nessun aspetto, e se quando esce non sta formando nessun aspetto entro la metà delle orbite dei due pianeti: un aspetto che si perfeziona nel segno dopo, ma che è già in orbita, è un'applicazione. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.",
-            "void": false,
+            "rule": "Vuota se in questo istante non applica a nessun pianeta entro la metà delle orbite dei due («forthwith»), anche se più avanti nel segno lo farà, come a p. 439; un aspetto già in orbita che si perfeziona nel segno dopo è un'applicazione, come a p. 385. Applica il più leggero al più pesante; il più pesante al più leggero solo se è retrogrado e gli va incontro (p. 108). Solo fra i sette, tutti.",
+            "void": true,
             "applyingAtExit": {
               "with": "marte",
               "aspect": "sestile",
@@ -5589,8 +5588,7 @@
         "id": "luna-vuota",
         "page": 122,
         "text": "La Luna vuota di corso, secondo la definizione di p. 112.",
-        "holds": false,
-        "detail": "All'uscita dal segno applica a Marte per sestile."
+        "holds": true
       },
       {
         "id": "settima",

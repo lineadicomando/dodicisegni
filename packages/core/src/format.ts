@@ -48,6 +48,7 @@ import type {
   VimshottariDasha,
   WesternDignities,
   SignCourse,
+  VoidVerdict,
   HoraryFinding,
   HoraryLilly,
   LillyConditions,
@@ -461,10 +462,9 @@ export function formatSignCourseCompact(course: SignCourse): string {
   if (course.voids.length > 0) {
     lines.push('', 'VUOTO DI CORSO');
     for (const verdict of course.voids) {
-      const perche = verdict.applyingAtExit
-        ? `, all'uscita applica a ${bodyName(verdict.applyingAtExit.with)} ` +
-          `(${verdict.applyingAtExit.aspect} a ${formatDegrees(verdict.applyingAtExit.orb)})`
-        : '';
+      const applica = (quando: string, a: VoidVerdict['applyingNow']): string =>
+        a ? `, ${quando} applica a ${bodyName(a.with)} (${a.aspect} a ${formatDegrees(a.orb)})` : '';
+      const perche = applica('adesso', verdict.applyingNow) + applica("all'uscita", verdict.applyingAtExit);
       lines.push(`${verdict.name}: ${verdict.void ? 'vuoto' : 'non vuoto'}${perche}. ${verdict.rule}`);
       lines.push(`  Fonte: ${verdict.source}`);
       if (verdict.note) lines.push(`  ${verdict.note}`);

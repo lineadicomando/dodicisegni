@@ -62,6 +62,7 @@ porta il nome del file.
 | 52, `52-figura-lilly.md` | `b837c13` |
 | 53, `53-linea-del-corso.md` | `788ca1e` |
 | 57, `57-vedica-congelata.md` | `180123a` |
+| 58, `58-luna-vuota-lilly.md` | `a554c2e` |
 
 ## Le versioni
 
@@ -85,3 +86,4 @@ Dalla 0.1.0 alla 0.28.0: `docs/archivio/versioni-fino-alla-0.28.md`.
 | 0.31.0 | tre correzioni nel Jyotisha: il pada dell'Acquario quando decide «chi dà più anni» (46.163, all'indietro); i nomi di Narasimha Rao nel suo conto dei varga buoni (Airavata, Nagapurusha, Indrasana); gli arudha dei graha contano lo sguardo di tutti e due i co-signori nella regola 2 | 49 |
 | 0.32.0 | l'astrologia vedica è congelata: senza `DODICISEGNI_VEDICA=1` spariscono `/vedica`, le pagine indiane di metodo e glossario, `/api/jyotish`, due tool MCP, la lettura vedica e le opzioni della CLI. Il codice resta; nessun calcolo cambia | 57 |
 | 0.33.0 | un aspetto resta applicativo fino all'esatto (prima diventava separativo nell'ultima mezz'ora); il corso chiesto al minuto di un ingresso sta nel segno in cui il corpo è, e l'aspetto di quel minuto non si perde; la vuota di Lilly conta solo l'applicazione del corpo (p. 108), e guarda i sette e solo loro | 49 |
+| 0.34.0 | la Luna vuota di Lilly guarda l'istante (p. 112, «forthwith», come a p. 439): cambiano il verdetto `lilly` del corso e la considerazione `luna-vuota` dell'oraria; nuovo campo `applyingNow` | 58 |

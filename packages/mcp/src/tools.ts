@@ -941,7 +941,8 @@ export function registerFindSignCourse(server: McpServer, context: ToolContext =
         'Elenca che cosa fa un corpo dall\'istante dato finché non cambia segno: gli aspetti tolemaici ' +
         'esatti coi sette pianeti, ciascuno con chi si avvicina, le stazioni, l\'ingresso nel segno dopo; da ' +
         'che cosa si sta separando; e, per tutti, la Luna vuota di corso in due letture nominate, la moderna ' +
-        'e quella di Lilly (p. 112), che possono divergere. USA QUESTO TOOL per «la Luna è vuota di corso?», ' +
+        '(nessun aspetto esatto fino al cambio di segno) e quella di Lilly (p. 112: adesso non applica a nessuno ' +
+        'entro le orbite), che possono divergere. USA QUESTO TOOL per «la Luna è vuota di corso?», ' +
         '«a che cosa applica la Luna?», «quando Marte cambia segno?». Non serve una nascita né un luogo: il ' +
         'corso è lo stesso ovunque. Per un calendario di giorni con le ore planetarie usa find_election_hours; ' +
         'per una domanda oraria compute_horary, che il corso lo contiene già. OMETTI date e time per adesso. ' +
