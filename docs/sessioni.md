@@ -66,3 +66,29 @@ alla 0.32.0).
   chi ha scritto `include` sa leggere. Le 15 prove di `format.test.ts` sui
   difetti guardate cadere sul codice di prima; il fascicolo canonico non cambia,
   e la cifra è la seconda perché cambia `format=compact`.
+- **30 novembre 2026, voce 49, riga 6.** `glyphs.ts` e `types.ts` di `ruota`:
+  nessun difetto. Confrontati col motore nomi, segni, elementi, modalità e
+  aspetti maggiori; `signOfLongitude` uguale a `signOf` su 200.000 longitudini e
+  ai confini; colori uguali in `app.css` e nelle palette, e sopra 4,5:1;
+  `tipi.test.ts` fa cadere il typecheck con un corpo o un aspetto in più. Quei
+  confronti ora sono prove (`tipi.test.ts`, e `palette.test.ts` in `web`,
+  guardata cadere). `⚺`, `⚻` e `⚼` mancano in DejaVu Sans: nessun disegno li
+  usa, e il commento, che diceva il contrario, lo dice. I tre disegni PNG di
+  produzione guardati interi: ruota, figura e corso hanno tutti i glifi.
+- **30 novembre 2026, voce 49, riga 9.** Letture sul server (`agent.cmdln.it`,
+  solo conteggi nei log) e richieste con una data di prova, 1901-02-03: non
+  compare nei log di Caddy né in quelli dei tre container, e in nessuna riga di
+  dodicisegni c'è `date=`. Ma l'informativa non corrisponde al server: voce 59.
+  Dietro Cloudflare: le risposte di `/api` non si conservano (`DYNAMIC`),
+  `cache-control` e le intestazioni arrivano intatti, i rinvii sono un salto
+  solo. Un difetto: Cloudflare tiene `/service-worker.js` quattro ore, e tre
+  quarti d'ora dopo il rilascio dava quello della build prima, che precarica 20
+  file non più attuali, cinque già 404: non si installa. Ora l'indirizzo porta
+  la build (`+layout.svelte`), provato in Chrome sul server compilato: si
+  installa, e la registrazione è una sola. GeoNames, da un server locale e con
+  la cache a parte: pagina HTML, risposta vuota o troncata al posto di un
+  `.txt` si rifiutano e in cache non resta niente, una cache guasta si
+  riscarica, e l'importazione intera dà le righe del database in uso (235.073
+  località, 1.217.417 nomi). Un difetto minore: una pagina HTML al posto di uno
+  zip entrava in cache, e l'errore arrivava dopo aver scaricato i 190 MB
+  successivi; ora si guarda subito. Nessuna versione.

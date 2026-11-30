@@ -48,8 +48,11 @@ export function signOfLongitude(longitude: number): ZodiacSign {
 const TESTO = '\uFE0E';
 
 /**
- * Simboli astrologici Unicode: sono in tutti i font di sistema, quindi la
- * ruota non richiede un font dedicato né immagini.
+ * Simboli astrologici Unicode: quelli dei corpi, dei segni e degli aspetti
+ * tolemaici li porta DejaVu Sans, che sta nell'immagine Docker, quindi i
+ * disegni non richiedono un font dedicato né immagini. Dei minori `⚺`, `⚻` e
+ * `⚼` DejaVu Sans non li ha: vanno solo nelle tabelle della pagina, col nome
+ * accanto, e in un disegno non si mettono.
  */
 export const BODY_GLYPH: Readonly<Record<BodyId, string>> = {
   sole: `☉${TESTO}`,

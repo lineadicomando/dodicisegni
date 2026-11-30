@@ -132,10 +132,11 @@ async function fetchCached(fileName) {
   // Un 200 non è ancora il file: un proxy o una pagina di cortesia rispondono
   // 200 con dell'HTML, e un `countryInfo.txt` così darebbe un database
   // «riuscito» coi paesi nominati per sigla. Si guarda prima di dargli il
-  // nome vero, così in cache non ci entra.
-  if (!(await looksLikeTable(partial))) {
+  // nome vero, così in cache non ci entra, e prima di scaricare gli altri.
+  const errore = await unusable(partial, fileName);
+  if (errore) {
     await rm(partial, { force: true });
-    throw new Error(`${fileName}: la risposta non è una tavola GeoNames (righe separate da tabulazioni)`);
+    throw new Error(`${fileName}: ${errore}`);
   }
   await rename(partial, cached);
   console.log(`ok (${mb((await stat(cached)).size)})`);
@@ -151,10 +152,22 @@ async function fetchCached(fileName) {
  * directory centrale.
  */
 async function looksLikeTable(path) {
-  if (path.replace(/\.part$/, '').endsWith('.zip')) return true;
   const righe = (await readFile(path, 'utf8')).split('\n');
   const tavola = righe.filter((riga) => !riga.startsWith('#') && riga.split('\t').length > 3);
   return tavola.length >= 50;
+}
+
+/** Perché il file non si può usare; niente, se si può. */
+async function unusable(path, fileName) {
+  if (!fileName.endsWith('.zip')) {
+    return (await looksLikeTable(path)) ? undefined : 'la risposta non è una tavola GeoNames (righe separate da tabulazioni)';
+  }
+  try {
+    await listZipEntries(path);
+    return undefined;
+  } catch {
+    return 'la risposta non è un archivio ZIP intero';
+  }
 }
 
 /**
@@ -164,20 +177,12 @@ async function looksLikeTable(path) {
  * scarta e si riscarica, invece di fallire a ogni avvio.
  */
 async function usableFromCache(path) {
-  if (!path.endsWith('.zip')) {
-    if (await looksLikeTable(path)) return true;
-    console.log(`  ${basename(path).padEnd(22)} in cache ma non è una tavola, lo riscarico`);
-    await rm(path, { force: true });
-    return false;
-  }
-  try {
-    await listZipEntries(path);
-    return true;
-  } catch {
-    console.log(`  ${basename(path).padEnd(22)} in cache ma incompleto, lo riscarico`);
-    await rm(path, { force: true });
-    return false;
-  }
+  const fileName = basename(path);
+  if (!(await unusable(path, fileName))) return true;
+  const perche = fileName.endsWith('.zip') ? 'incompleto' : 'non è una tavola';
+  console.log(`  ${fileName.padEnd(22)} in cache ma ${perche}, lo riscarico`);
+  await rm(path, { force: true });
+  return false;
 }
 
 /**

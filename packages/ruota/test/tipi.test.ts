@@ -14,9 +14,18 @@
  */
 
 import type * as core from '@dodicisegni/core';
-import { DEFAULT_BODIES } from '@dodicisegni/core';
+import { ASPECTS, BODIES, DEFAULT_BODIES, ZODIAC_SIGNS, computeDistribution } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
-import { BODY_GLYPH, SIGN_GLYPH, ZODIAC_ORDER } from '../src/glyphs.js';
+import {
+  ASPECT_MAJOR,
+  BODY_GLYPH,
+  BODY_LABEL,
+  SIGN_ELEMENT,
+  SIGN_GLYPH,
+  SIGN_MODALITY,
+  ZODIAC_ORDER,
+  signOfLongitude,
+} from '../src/glyphs.js';
 import { CHIARA, SCURA } from '../src/palette.js';
 import type * as qui from '../src/types.js';
 import type { OrariaCorso } from '../src/corso.js';
@@ -97,6 +106,23 @@ describe('le mappe del vocabolario', () => {
     const conosciuti = new Set<string>(ZODIAC_ORDER);
     expect(Object.keys(SIGN_GLYPH).every((sign) => conosciuti.has(sign))).toBe(true);
     expect(Object.keys(SIGN_GLYPH)).toHaveLength(ZODIAC_ORDER.length);
+  });
+
+  it('dicono dei corpi, dei segni e degli aspetti ciò che ne dice il motore', () => {
+    expect(BODY_LABEL).toEqual(Object.fromEntries(BODIES.map((body) => [body.id, body.name])));
+    expect(ZODIAC_ORDER).toEqual(ZODIAC_SIGNS);
+    expect(ASPECT_MAJOR).toEqual(Object.fromEntries(ASPECTS.map((aspect) => [aspect.id, aspect.major])));
+
+    // Elemento e modalità di ogni segno, dal conteggio del motore con un corpo
+    // solo: è la tavola che la legenda e la tabella mettono una accanto all'altra.
+    ZODIAC_ORDER.forEach((sign, i) => {
+      const sole = { id: 'sole', sign, longitude: i * 30 + 15 } as core.CelestialBody;
+      const { planets } = computeDistribution({ bodies: [sole] });
+      expect(planets.elements[SIGN_ELEMENT[sign]], sign).toBe(1);
+      expect(planets.modalities[SIGN_MODALITY[sign]], sign).toBe(1);
+      expect(signOfLongitude(i * 30)).toBe(sign);
+      expect(signOfLongitude(i * 30 - 360)).toBe(sign);
+    });
   });
 
   it('danno un colore a ogni aspetto in tutte e due le palette', () => {

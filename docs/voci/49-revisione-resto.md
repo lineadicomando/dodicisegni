@@ -19,8 +19,9 @@ niente. Chiusa una riga, la si toglie dall'elenco e la si segna qui sotto.
 
 Chiuse il 30 novembre 2026, e i numeri restano: la **1**, tavole e regole di
 dottrina (0.27.0, 0.28.0, 0.31.0), la **2**, corso, aspetti, orbite e
-distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0), e la **3**,
-`format.ts` (0.35.0). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
+distribuzione (0.33.0; ne è uscita la voce 58, 0.34.0), la **3**,
+`format.ts` (0.35.0), la **6**, `packages/ruota`, e la **9**, la produzione (ne
+è uscita la voce 59). Il racconto in `docs/sessioni.md` e `docs/archivio/`.
 La prossima è la **4**.
 
 I file senza cartella stanno in `packages/core/src/`. Una lettura che il
@@ -49,7 +50,6 @@ su `packages/core/dist`, contando i casi, prima di correggere.
      modulo (provati l'indirizzo che lo accende e la richiesta);
    - voce 51: la riga `nessun-aspetto-malevolo` sulla pagina Oraria (vista
      solo nella tabella compatta).
-6. **`packages/ruota`**: `glyphs.ts`, `types.ts` (il quadro vedico è congelato).
 7. **`apps/desktop` eseguito davvero**: la revisione non aveva un binario
    di Electron. Compresa la correzione del 14 novembre in `importaDatabase`
    (`main.ts`), scritta sulla sola lettura: chiudere la finestra durante
@@ -59,12 +59,6 @@ su `packages/core/dist`, contando i casi, prima di correggere.
    dei quattro difetti del 13 novembre avevano accanto una prova che
    guardava altro. Da cercare: prove che controllano solo che un avviso
    esista, e casi di bordo che il nome promette e il corpo non tocca.
-9. **La produzione**: i log (la promessa di `/privacy` sulle query string;
-   la voce 33, chiusa, l'ha controllata per l'istanza interna) e il
-   comportamento dietro Cloudflare. Le intestazioni sono fatte
-   (`hooks.server.ts`); una Content-Security-Policy non c'è, per scelta. Con questa riga: il controllo dei `.txt` di
-   GeoNames (`looksLikeTable` in `packages/geo/scripts/import-geonames.mjs`,
-   voce 46) non è provato su un'importazione vera né su una risposta HTML.
 
 Lasciato com'è, da non riaprire qui: il tetto di mille righe della voce 43
 è nostro e non viene da una misura d'uso (`docs/decisioni.md`).

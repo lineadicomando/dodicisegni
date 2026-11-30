@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dev } from '$app/env';
+  import { dev, version } from '$app/env';
   import { page } from '$app/state';
   import { cielo } from '#lib/cielo.svelte.js';
   import CieloStellato from '#lib/components/CieloStellato.svelte';
@@ -29,13 +29,20 @@
    * discarica che cresce di qualche megabyte a ogni doppio clic. E non
    * servirebbe a niente, perché quel server sta nella stessa macchina — l'app
    * desktop senza rete non ci va mai.
+   *
+   * L'indirizzo porta la **build**: davanti al sito una cache condivisa può
+   * tenere `/service-worker.js` per ore (Cloudflare, quattro), e dopo un
+   * rilascio darebbe quello di prima, che precarica file che non ci sono più e
+   * per un solo 404 non si installa. Con la build nell'indirizzo è un altro
+   * file, e quello di prima nessuno lo chiede. L'ambito resta lo stesso, quindi
+   * la registrazione nuova prende il posto della vecchia.
    */
   onMount(() => {
     if (dev) return;
     if (!('serviceWorker' in navigator)) return;
     if (/Electron\//.test(navigator.userAgent)) return;
 
-    void navigator.serviceWorker.register('/service-worker.js');
+    void navigator.serviceWorker.register(`/service-worker.js?v=${version}`);
   });
 </script>
 
