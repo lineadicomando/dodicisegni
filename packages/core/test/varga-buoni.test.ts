@@ -6,7 +6,7 @@ import { arudhaOf } from '../src/arudha.js';
 import { computeGoodVargas, GOOD_VARGA_NAMES, narasimhaRaoGoodVargas, VARGA_SCHEMES } from '../src/varga-buoni.js';
 import { VARGAS } from '../src/varga.js';
 import { computeVimshopaka } from '../src/vimshopaka.js';
-import type { BirthData, VargaId, ZodiacSign } from '../src/types.js';
+import type { BirthData, VargaId, VargaScheme, ZodiacSign } from '../src/types.js';
 
 const NASCITA: BirthData = {
   date: '1968-03-12',
@@ -179,6 +179,27 @@ describe('il conto di Narasimha Rao', () => {
       ['dashavarga', 4, 'Gopura'],
       ['shodashavarga', 7, 'Kalpavriksha'],
     ]);
+  });
+
+  it('usa i nomi di Rao, che in tre conti non sono quelli di Parashara', () => {
+    // §6.6.3 e §6.6.4, p. 64: «Airaavataamsa – 9», «Nagapurushaamsa – 4»,
+    // «Indraasanaamsa – 14».
+    const nomi = (buoni: number, scheme: VargaScheme) => {
+      const segni = Object.fromEntries(
+        VARGAS.map(({ id }) => [id, 'gemelli' as ZodiacSign]),
+      ) as Record<VargaId, ZodiacSign>;
+      // I varga dello schema, i primi `buoni` nel Leone, segno del Sole.
+      for (const id of VARGA_SCHEMES[scheme].slice(0, buoni)) segni[id] = 'leone';
+      return narasimhaRaoGoodVargas('sole', segni).schemes.find((s) => s.scheme === scheme);
+    };
+    expect(nomi(9, 'dashavarga')).toMatchObject({ good: 9, name: 'Airavata' });
+    expect(nomi(4, 'shodashavarga')).toMatchObject({ good: 4, name: 'Nagapurusha' });
+    expect(nomi(14, 'shodashavarga')).toMatchObject({ good: 14, name: 'Indrasana' });
+    expect(nomi(10, 'dashavarga')).toMatchObject({ good: 10, name: 'Sridhama' });
+    // Quelli di Parashara restano i suoi.
+    expect(GOOD_VARGA_NAMES.dashavarga[9]).toBe('Sakravahana');
+    expect(GOOD_VARGA_NAMES.shodashavarga[4]).toBe('Nagapushpa');
+    expect(GOOD_VARGA_NAMES.shodashavarga[14]).toBe('Sakrasimhasana');
   });
 
   it('sta accanto a quello di Santhanam, che con l\'arudha non conta mai di meno', () => {

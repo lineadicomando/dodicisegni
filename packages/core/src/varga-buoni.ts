@@ -14,7 +14,12 @@
  * - **6.52 come lo traduce Santhanam**: i *segni* di uccha, moolatrikona e
  *   propri. Il genitivo *adhipateḥ* si presterebbe anche a «i segni del
  *   signore di quei segni», ma quella lettura non ha un autore;
- * - **l'arudha lagna di BPHS 29.1-7**, calcolato in `arudha.ts`;
+ * - **l'arudha lagna di BPHS 29.1-7**, calcolato in `arudha.ts`. I due
+ *   signori dello Scorpione e dell'Acquario contano solo per trovarlo: i
+ *   signori dei kendra, e i segni che governano, sono quelli di 4.6-24.
+ *   Santhanam (p. 89) scrive che la regola può rendere buoni fino a otto
+ *   segni; con quei signori sono sette al più, e quattro se l'arudha è in un
+ *   segno mutevole;
  * - **6.53 come nota e non come filtro**: il verso dice che cosa producono i
  *   varga buoni di un graha combusto, sconfitto, in neecha, debole o in
  *   avastha come shayana, non che non vadano contati. La riga di ogni graha
@@ -55,7 +60,7 @@ export const VARGA_SCHEMES: Readonly<Record<VargaScheme, readonly VargaId[]>> = 
   shadvarga: ['d1', 'd2', 'd3', 'd9', 'd12', 'd30'],
   // 7.18: «sasaptāṃśake».
   saptavarga: ['d1', 'd2', 'd3', 'd7', 'd9', 'd12', 'd30'],
-  // 7.20: «dig-aṃśa-ādyāḥ kalāṃśāḥ ṣaṣṭi-bhāgakāḥ», D-10, D-16, D-60.
+  // 7.20: «dig-aṃśa-āḍhyāḥ kalāṃśāḥ ṣaṣṭi-bhāgakāḥ», D-10, D-16, D-60.
   dashavarga: ['d1', 'd2', 'd3', 'd7', 'd9', 'd10', 'd12', 'd16', 'd30', 'd60'],
   shodashavarga: ['d1', 'd2', 'd3', 'd4', 'd7', 'd9', 'd10', 'd12', 'd16', 'd20', 'd24', 'd27', 'd30', 'd40', 'd45', 'd60'],
 };
@@ -76,6 +81,18 @@ export const GOOD_VARGA_NAMES: Readonly<Record<VargaScheme, Readonly<Record<numb
     8: 'Chandanavana', 9: 'Poornachandra', 10: 'Uchchaisrava', 11: 'Dhanvantari',
     12: 'Suryakanta', 13: 'Vidruma', 14: 'Sakrasimhasana', 15: 'Goloka', 16: 'Srivallabha',
   },
+};
+
+/**
+ * I nomi di Narasimha Rao (2000, §6.6.1-4, pp. 63-64). Sono quelli di
+ * Parashara tranne tre: Airavata a nove e Nagapurusha e Indrasana a quattro e
+ * a quattordici. La grafia è uniformata all'altra tavola, senza le vocali
+ * doppie e senza «amsa» in coda.
+ */
+export const NARASIMHA_RAO_VARGA_NAMES: typeof GOOD_VARGA_NAMES = {
+  ...GOOD_VARGA_NAMES,
+  dashavarga: { ...GOOD_VARGA_NAMES.dashavarga, 9: 'Airavata' },
+  shodashavarga: { ...GOOD_VARGA_NAMES.shodashavarga, 4: 'Nagapurusha', 14: 'Indrasana' },
 };
 
 const SCHEMI: readonly VargaScheme[] = ['shadvarga', 'saptavarga', 'dashavarga', 'shodashavarga'];
@@ -123,7 +140,9 @@ const RAO_SOURCE =
   'pp. 63-65. Buono il varga nel segno di uccha, di moolatrikona o proprio, senza la regola ' +
   'dell\'arudha. Il D-2 è contato coi segni Leone e Cancro, come nel suo esempio (Giove D-2 in ' +
   'Cancro), qualunque sia la convenzione scelta per il D-2 del tema; il libro non dà altre ' +
-  'regole per il D-2. Stessi schemi e stessi nomi di BPHS 6.43-51.';
+  'regole per il D-2. Stessi schemi del BPHS; i nomi sono i suoi (pp. 63-64), che da quelli di ' +
+  '6.43-51 cambiano in tre conti: Airavata (9 nel dashavarga), Nagapurusha e Indrasana (4 e 14 ' +
+  'nello shodashavarga).';
 
 /**
  * Il conto di Narasimha Rao dai segni dei sedici varga: prende i segni e non
@@ -140,7 +159,7 @@ export function narasimhaRaoGoodVargas(
   const schemes = SCHEMI.map((scheme) => {
     const membri = VARGA_SCHEMES[scheme];
     const good = membri.filter((id) => goodVargas.includes(id)).length;
-    return { scheme, vargas: membri.length, good, name: GOOD_VARGA_NAMES[scheme][good] ?? null };
+    return { scheme, vargas: membri.length, good, name: NARASIMHA_RAO_VARGA_NAMES[scheme][good] ?? null };
   });
   return { goodVargas, schemes };
 }

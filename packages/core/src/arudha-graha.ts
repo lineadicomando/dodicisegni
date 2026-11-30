@@ -17,11 +17,18 @@
  * restano del BPHS, in `arudha.ts`. Scelto dal proprietario il 29 ottobre
  * 2026 (`docs/decisioni.md`).
  *
- * **Una lettura nostra, dichiarata.** In §15.5.1 la regola (2) conta il
- * dispositore del graha; se il graha sta nello Scorpione o nell'Acquario il
- * dispositore è a sua volta da scegliere fra due, e la scelta può girare in
- * tondo. Il motore conta allora tutti e due i co-signori: basta che uno dei
- * due congiunga o guardi. Rao non dice altro.
+ * **Scorpione e Acquario nella regola (2).** Per il segno più forte lo dice
+ * Rao: conta lo sguardo di tutti e due i co-signori, anche di quello che non
+ * è il più forte (esercizio 26, 5, p. 206: «Rahu's aspect also counts»). Il
+ * più forte serve alla (4) e alla (6).
+ *
+ * **Tre letture nostre, dichiarate.** In §15.5.1 la regola (2) conta il
+ * dispositore del graha, e se il graha sta nello Scorpione o nell'Acquario i
+ * dispositori sono due: il motore li conta tutti e due, come l'esercizio 26
+ * fa per i segni (sceglierne uno può girare in tondo). Dei tre posti che la
+ * (2) conta, il signore è uno: due co-signori che guardano valgono uno. E un
+ * graha nel suo segno non è il dispositore di sé stesso, perché nessuno
+ * congiunge sé stesso. Rao non dice altro.
  *
  * Rao lo applica a ogni divisionale, e così il motore: `computeGrahaArudhas`
  * per la rashi, `grahaArudhasOf` coi segni di un varga, dove il grado manca
@@ -190,8 +197,9 @@ const confronta = (vx: number | boolean, vy: number | boolean): Esito =>
  * Il più forte fra due segni, §15.5.2, regole 1-6, con la regola che ha
  * deciso. Per i due segni di uno stesso graha decide al più la (5).
  *
- * Tre regole guardano il signore del segno, e per Scorpione e Acquario il
- * signore può restare indeterminato (`strongerCoLord`, senza grado). Allora
+ * La (2) conta lo sguardo di tutti e due i co-signori di Scorpione e Acquario
+ * (esercizio 26, 5, p. 206). La (4) e la (6) vogliono il più forte, che può
+ * restare indeterminato (`strongerCoLord`, senza grado). Allora
  * la regola si prova con tutti e due i co-signori: se l'esito è lo stesso, il
  * dubbio non conta; se cambia, il segno più forte è `undefined`, e la regola
  * dice dove la catena si è fermata. Lo stesso per la (6), che guarda il
@@ -219,10 +227,11 @@ export function strongerRasi(x: ZodiacSign, y: ZodiacSign, p: Posizioni): { sign
   const r1 = confronta(grahaNel(x, p), grahaNel(y, p));
   if (r1 !== 'pari') return vince(r1, 'Più graha nel segno (§15.5.2, 1).');
 
-  const conto = (s: ZodiacSign, signore: BodyId): number =>
-    (['giove', 'mercurio', signore] as BodyId[]).filter((id) => vedeIlSegno(id, s, p)).length;
-  const r2 = coiSignori((lx, ly) => confronta(conto(x, lx), conto(y, ly)));
-  if (r2 === undefined) return indeterminato('(§15.5.2, 2)', `il conto cambia secondo il signore. ${senzaSignore}`);
+  const conto = (s: ZodiacSign): number =>
+    [['giove'], ['mercurio'], CO_SIGNORI[s] ?? [SIGNORE[s]]].filter((posto) =>
+      posto.some((id) => vedeIlSegno(id as BodyId, s, p)),
+    ).length;
+  const r2 = confronta(conto(x), conto(y));
   if (r2 !== 'pari') return vince(r2, 'Più fra Giove, Mercurio e il signore lo occupano o lo guardano (§15.5.2, 2).');
 
   const esaltato = (s: ZodiacSign) => NOVE.some((id) => p[id]?.sign === s && RAO_EXALTATION[id] === s);
@@ -299,7 +308,8 @@ const SOURCE_COMUNE =
   'graha, il 10° dal segno trovato. Per i graha con due segni il più forte secondo §15.5.2 ' +
   '(pp. 203-205), con le rasi drishti di §10.3 e, per Scorpione e Acquario, il co-signore più ' +
   'forte di §15.5.1; dignità della sua tavola 6 (p. 34), che per i nodi non sono quelle del ' +
-  'BPHS. Lettura del motore: un graha nello Scorpione o nell\'Acquario ha per dispositore ' +
+  'BPHS. Nella regola (2) di §15.5.2 conta lo sguardo di tutti e due i co-signori (esercizio ' +
+  '26, p. 206). Lettura del motore: un graha nello Scorpione o nell\'Acquario ha per dispositore ' +
   'tutti e due i co-signori.';
 
 const SOURCE =

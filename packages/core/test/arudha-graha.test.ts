@@ -72,7 +72,61 @@ describe('il segno più forte, §15.5.2', () => {
   });
 });
 
+describe('gli esercizi 25 e 26 di Rao, carta 12 (pp. 155, 203, 205-206)', () => {
+  const CHART_12 = pos({
+    sole: 'sagittario', luna: 'capricorno', marte: 'scorpione', mercurio: 'sagittario', giove: 'scorpione',
+    venere: 'toro', saturno: 'pesci', 'nodo-nord': 'bilancia', 'nodo-sud': 'ariete',
+  });
+
+  it('25: Saturno per l\'Acquario con la (4), Ketu per lo Scorpione con la regola di base', () => {
+    const acquario = strongerCoLord('acquario', CHART_12);
+    expect(acquario.lord).toBe('saturno');
+    expect(acquario.rule).toContain('(§15.5.1, 4)');
+    const scorpione = strongerCoLord('scorpione', CHART_12);
+    expect(scorpione.lord).toBe('nodo-sud');
+    expect(scorpione.rule).toContain('Uno dei due è nel segno');
+  });
+
+  it('26: i sei confronti, con la regola che decide', () => {
+    const attesi: [ZodiacSign, ZodiacSign, ZodiacSign, number][] = [
+      ['ariete', 'bilancia', 'ariete', 2],
+      ['toro', 'scorpione', 'scorpione', 1],
+      ['gemelli', 'sagittario', 'sagittario', 1],
+      ['cancro', 'capricorno', 'capricorno', 1],
+      // «though Saturn is the primary/stronger lord, Rahu's aspect also counts».
+      ['leone', 'acquario', 'acquario', 2],
+      ['vergine', 'pesci', 'pesci', 1],
+    ];
+    for (const [x, y, atteso, regola] of attesi) {
+      const r = strongerRasi(x, y, CHART_12);
+      expect(r.sign, `${x}-${y}`).toBe(atteso);
+      expect(r.rule, `${x}-${y}`).toContain(`(§15.5.2, ${regola})`);
+    }
+  });
+});
+
 describe('gli arudha dei graha, §9.5', () => {
+  it('rifanno l\'esercizio 13, carta 2 (pp. 89, 95, 99)', () => {
+    const carta2 = pos({
+      sole: 'acquario', luna: 'acquario', marte: 'acquario', mercurio: 'sagittario', giove: 'capricorno',
+      venere: 'toro', saturno: 'ariete', 'nodo-nord': 'cancro', 'nodo-sud': 'cancro',
+    });
+    const attesi: [BodyId, ZodiacSign, ZodiacSign][] = [
+      ['sole', 'leone', 'scorpione'],
+      ['luna', 'cancro', 'sagittario'],
+      ['marte', 'ariete', 'gemelli'],
+      ['mercurio', 'vergine', 'pesci'],
+      ['giove', 'sagittario', 'scorpione'],
+      ['venere', 'toro', 'acquario'],
+      ['saturno', 'acquario', 'sagittario'],
+      ['nodo-nord', 'acquario', 'vergine'],
+      ['nodo-sud', 'scorpione', 'pesci'],
+    ];
+    for (const [id, proprio, pada] of attesi) {
+      expect(grahaArudhaOf(id, carta2), id).toMatchObject({ ownSign: proprio, pada });
+    }
+  });
+
   /** L'esempio 30, Chart 1, pp. 94-95: i segni dei nove come li dice il testo. */
   const CHART_1 = pos({
     sole: 'pesci', luna: 'gemelli', marte: 'ariete', mercurio: 'pesci', giove: 'ariete',
@@ -132,13 +186,24 @@ describe('nei varga, dove il grado non c\'è', () => {
     expect(r.rule).toContain('5b');
   });
 
-  it('e con lui il segno più forte, se il conto della (2) dipende da chi è', () => {
-    // Ketu dal Cancro guarda lo Scorpione, Marte dalla Bilancia no: con Ketu
-    // signore lo Scorpione vince la (2), con Marte i due sono pari.
+  it('ma la (2) non dipende da chi è: conta lo sguardo di tutti e due', () => {
+    // Ketu dal Cancro guarda lo Scorpione, Marte dalla Bilancia non vede né
+    // l'uno né l'altro segno: basta Ketu, benché il più forte non si sappia.
     const p = segni({ marte: 'bilancia', 'nodo-sud': 'cancro' });
+    expect(strongerRasi('ariete', 'scorpione', p)).toEqual({
+      sign: 'scorpione',
+      rule: 'Più fra Giove, Mercurio e il signore lo occupano o lo guardano (§15.5.2, 2).',
+    });
+  });
+
+  it('e il segno più forte resta indeterminato se la parità della (4) dipende da chi è', () => {
+    // Pari fino alla (3): un graha per segno, e tutti e due visti da Mercurio
+    // e da Marte. Marte nell'Ariete, dispari, farebbe vincere lo Scorpione,
+    // che è pari; Ketu nel Cancro, pari, no.
+    const p = segni({ marte: 'ariete', 'nodo-sud': 'cancro', giove: 'gemelli', mercurio: 'scorpione' });
     const r = strongerRasi('ariete', 'scorpione', p);
     expect(r.sign).toBeUndefined();
-    expect(r.rule).toContain('(§15.5.2, 2)');
+    expect(r.rule).toContain('(§15.5.2, 4)');
     const marte = grahaArudhaOf('marte', p);
     expect(marte?.pada).toBeUndefined();
     expect(marte?.ownSign).toBeUndefined();
@@ -181,7 +246,7 @@ describe('nei varga, dove il grado non c\'è', () => {
     // Su cento nascite e i quattordici varga dal D-3 al D-60: dove il motore
     // dà l'arudha, darlo col grado «del varga» (gradi × N modulo 30, l'uso
     // dei programmi) non lo cambia. Gli indeterminati sono pochi: il 30
-    // ottobre 2026, su 4200 carte, 26 arudha.
+    // novembre 2026, su 4200 carte, 22 arudha.
     let indeterminati = 0;
     let determinati = 0;
     for (let i = 0; i < 100; i++) {

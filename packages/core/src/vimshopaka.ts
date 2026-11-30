@@ -8,17 +8,26 @@
  * varga nello schema, lo *swaviswa*, e si divide per 20 (7.26). La somma è
  * la forza nello schema.
  *
- * Due cose che il testo non dice da solo, e come le tratta il motore:
+ * Tre cose che il testo non dice da solo, e come le tratta il motore:
  *
- * - **I pesi del saptavarga.** Il verso 7.18 elenca sette numeri (5, 2, 3,
+ * - **I pesi del saptavarga.** I versi 7.18-19 elencano sette numeri (5, 2, 3,
  *   2½, 4½, 2, 1) senza dire a quale varga vada ciascuno. La tavola di
  *   Santhanam a p. 97 mette il saptamsa in coda: navamsa 2½, dwadasamsa 4½,
  *   trimsamsa 2, saptamsa 1. Il motore segue la tavola; PyJHora fa lo
  *   stesso. L'altra lettura, col saptamsa al suo posto fra drekkana e
  *   navamsa, non ha trovato un autore.
  * - **Esaltazione e moolatrikona non valgono 20.** Il verso 7.24 dà il pieno
- *   solo ai varga «propri»; un graha esaltato in un varga prende la
- *   relazione col signore del segno, come nell'esempio di Santhanam a p. 99.
+ *   solo ai varga «propri» (*svīyam*), e Santhanam (p. 98) fa scendere i
+ *   punti fuori dal segno proprio; il suo esempio (p. 99) non ha un varga
+ *   esaltato e non lo prova. Il 7.11 (p. 93), nello stesso capitolo, dà
+ *   forza piena anche all'uccha e nessuna al settimo da lì, con
+ *   l'interpolazione in mezzo (7.12): è un altro modo, senza i pesi e senza
+ *   le relazioni, e Santhanam lo tiene distinto («other sources of strength»,
+ *   p. 93, contro il «method» di 7.17-27). Il motore segue 7.17-27.
+ * - **Gli effetti di 7.13-16 non entrano nei punti**: la hora graduata dal
+ *   principio alla fine e il trimsamsa dove il Sole vale Marte e la Luna
+ *   Venere (pp. 94-95). Sole e Luna, che nel trimsamsa non hanno segni,
+ *   prendono lì la relazione col signore come gli altri.
  *
  * Nella hora il signore è il luminare, con tutte e due le convenzioni del
  * D-2: con Parashara la hora è sua, con Leone-Cancro il segno è del Sole o

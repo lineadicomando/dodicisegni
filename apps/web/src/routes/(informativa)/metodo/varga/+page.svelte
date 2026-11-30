@@ -221,8 +221,8 @@
   (Marte e Ketu, Saturno e Rahu), e il testo vuole il più forte: il sito lo
   sceglie con la regola che il BPHS dà per gli stessi due segni nella chara
   dasha (46.158-166), e dice quale ha scelto. È una regola larga, e Santhanam
-  stesso lo segnala: può rendere buoni fino a otto segni su dodici, e per
-  questo ogni varga buono porta la sua ragione. La hora di Parashara, che non ha segni,
+  stesso lo segnala: può rendere buoni fino a sette segni su dodici (lui
+  scrive otto), e per questo ogni varga buono porta la sua ragione. La hora di Parashara, che non ha segni,
   si conta con la nota di Santhanam (p. 90). Senza ora di nascita il conto
   non c'è, perché l'arudha vuole il lagna.
 </p>
@@ -232,6 +232,7 @@
   Rao (<em>Vedic Astrology: An Integrated Approach</em>, 2000, §6.6) conta
   solo i segni di esaltazione, di moolatrikona e propri, senza la regola
   dell'arudha, e la hora con i segni Leone e Cancro, come nel suo esempio. I
+  nomi dei conti sono i suoi, e in tre casi non sono quelli del BPHS. I
   due conti possono dare nomi molto diversi, e il sito li riporta tutti e due
   col nome di chi li fa, senza sceglierne uno.
 </p>
@@ -277,8 +278,8 @@
   di solito i gradi moltiplicati per il numero delle parti, ma è una scelta
   loro, non sua. Il sito non ne sceglie uno: quando la catena arriva lì,
   l'arudha resta <strong>indeterminato</strong>, e la nota dice dove si è
-  fermata. Succede di rado: il 30 ottobre 2026, su trecento nascite e
-  quattordici varga, a 26 arudha su più di trentasettemila. Dove l'arudha c'è,
+  fermata. Succede di rado: il 30 novembre 2026, su trecento nascite e
+  quattordici varga, a 22 arudha su più di trentasettemila. Dove l'arudha c'è,
   nessun grado lo cambierebbe.
 </p>
 

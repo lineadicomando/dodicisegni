@@ -15,6 +15,19 @@
  * scelta dal proprietario il 28 ottobre 2026 (`docs/decisioni.md`), e il
  * risultato dice per ogni pada quale regola ha deciso.
  *
+ * Due letture dentro quella procedura. 46.164, l'esaltato, si applica prima
+ * di 46.161-163, benché venga dopo: è detto senza condizioni («si prende quel
+ * segno, lasciando l'altro»). E *bahuvarṣa*, «chi dà più anni» (46.163), sono
+ * gli anni della chara dasha, contati come vuole 46.156: in avanti dallo
+ * Scorpione, all'indietro dall'Acquario, come nell'esempio di p. 556. Il
+ * pada invece si conta sempre in avanti.
+ *
+ * **La carta di Santhanam a p. 295**, coi dodici pada di una natività, torna
+ * in nove. Nel nono e nel decimo il signore è nel decimo dal bhava, il conto
+ * cade nel settimo e la carta ce lo lascia, contro 29.4 e la sua stessa
+ * traduzione. Nel quarto, l'Acquario, conta dal solo Saturno, mentre per
+ * 46.161-162 il più forte sarebbe Rahu. Il motore segue i versi.
+ *
  * Fonte: *Brihat Parashara Hora Shastra*, trad. R. Santhanam, vol. I (1992),
  * pp. 294-297, e vol. II (1992), pp. 553-556, letti sulle immagini in
  * `texts/jyotisha/bphs-santhanam-1992-vol1` e `-vol2`.
@@ -54,6 +67,20 @@ const NOVE: readonly BodyId[] = ['sole', 'luna', 'marte', 'mercurio', 'giove', '
 
 /** 46.163, «cara-sthira-dvandvāḥ kramato balaśālinaḥ»: cardinale, fisso, mutevole, in forza crescente. */
 const forzaDelSegno = (sign: ZodiacSign): number => indice(sign) % 3;
+
+/**
+ * Gli anni che un signore dà a un segno nella chara dasha, BPHS 46.155-156 e
+ * l'esempio alle pp. 555-556: dal segno a quello del signore, in avanti nel
+ * primo e nel terzo gruppo di tre segni dall'Ariete (i dispari), all'indietro
+ * nel secondo e nel quarto. Serve solo a 46.163: i dodici anni del signore
+ * nel suo segno (46.158) e l'anno in più o in meno di 46.165 non ci sono,
+ * perché due segni della stessa natura distano almeno tre anni e quell'anno
+ * non cambia chi ne dà di più.
+ */
+export function charaDashaYears(sign: ZodiacSign, lordSign: ZodiacSign): number {
+  const dispari = Math.floor(indice(sign) / 3) % 2 === 0;
+  return dispari ? avanti(sign, lordSign) : avanti(lordSign, sign);
+}
 
 /**
  * Il signore da cui contare il pada di un bhava, e, per Scorpione e
@@ -102,9 +129,15 @@ export function bhavaLord(
     );
   }
 
-  const da = avanti(bhava, sa);
-  const db = avanti(bhava, sb);
-  if (da !== db) return scegli(da > db ? a : b, 'Segni di pari forza: si prende il più lontano dal bhava (46.163).');
+  const da = charaDashaYears(bhava, sa);
+  const db = charaDashaYears(bhava, sb);
+  if (da !== db) {
+    return scegli(
+      da > db ? a : b,
+      'Segni di pari forza: si prende chi dà più anni nella chara dasha (46.163), contati ' +
+        `${bhava === 'acquario' ? "all'indietro dall'Acquario" : 'in avanti dallo Scorpione'} (46.156).`,
+    );
+  }
   return scegli(a, 'I due signori nello stesso segno: il pada è lo stesso, si nomina il signore di 4.6-24.');
 }
 
