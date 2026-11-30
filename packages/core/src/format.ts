@@ -416,6 +416,17 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
   if (horary.impediments.length === 0) lines.push('(nessuno entro la finestra)');
   lines.push(...horary.impediments.map(riga));
 
+  lines.push('', 'RAGGI ALLE CUSPIDI (p. 208) E ALLA PARTE DI FORTUNA (p. 145)');
+  if (horary.rays.length === 0) lines.push("(nessuno entro la metà dell'orbita del pianeta)");
+  for (const r of horary.rays) {
+    lines.push(
+      `${(r.house === undefined ? 'Parte di Fortuna' : `cuspide ${r.house}`).padEnd(16)} ` +
+        `${bodyName(r.body)} ${r.aspect}${r.side ? ` ${r.side}` : ''}, scarto ` +
+        `${r.offset < 0 ? '-' : '+'}${formatDegrees(r.offset)} entro ${formatDegrees(r.moiety)}, ` +
+        (r.applying ? 'applica' : 'separa'),
+    );
+  }
+
   lines.push('', 'CONSIDERAZIONI PRIMA DEL GIUDIZIO');
   for (const c of horary.considerations) {
     const esito = c.holds === undefined ? 'non calcolata' : c.holds ? 'sì' : 'no';

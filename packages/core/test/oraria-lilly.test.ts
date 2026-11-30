@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { ChartError } from '../src/errors.js';
-import { classifyLilly, computeHoraryLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
-import type { AspectId, BodyId, CourseEvent, SignCourse } from '../src/types.js';
+import { formatHoraryCompact } from '../src/format.js';
+import { classifyLilly, computeHoraryLilly, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
+import { computeSky } from '../src/sky.js';
+import type { AspectId, BodyId, CourseEvent, HoraryRay, SignCourse } from '../src/types.js';
 
 /**
  * Gli esempi del libro I danno le posizioni e lasciano al lettore il moto: un
@@ -693,5 +695,139 @@ describe('altre figure del libro II', () => {
       // Giove «placed in the seventh».
       expect(condizioni.bodies.find((b) => b.id === 'giove')?.house).toBe(7);
     });
+  });
+});
+
+describe('i raggi alle cuspidi e alla Parte di Fortuna (p. 208)', () => {
+  // Le cuspidi sono quelle stampate: l'ora di Lilly e la nostra differiscono di
+  // minuti, e una cuspide ne risente di gradi. I pianeti sono del motore, che
+  // sulle figure combacia entro pochi primi salvo la Luna.
+  const g = (segno: number, gradi: number, primi = 0): number => segno * 30 + gradi + primi / 60;
+  const raggi = (date: string, time: string, cuspidi: Record<number, number>, fortuna?: number): HoraryRay[] => {
+    const { bodies } = computeSky({ date, time, timezone: 'Europe/London' });
+    return raggiDiLilly(
+      bodies,
+      Object.entries(cuspidi).map(([number, longitude]) => ({ number: Number(number), longitude })),
+      fortuna,
+    );
+  };
+  const di = (lista: HoraryRay[], body: BodyId, house?: number): HoraryRay | undefined =>
+    lista.find((r) => r.body === body && r.house === house);
+
+  // [pagina, data gregoriana, ora, cuspidi, Parte, i raggi nominati]
+  type Nominato = [BodyId, number | undefined, AspectId, 'sinistro' | 'destro' | undefined, number];
+  const CASI: [string, string, string, Record<number, number>, number | undefined, Nominato[]][] = [
+    ['155', '1638-07-30', '11:45', { 1: g(6, 25, 23) }, undefined, [['venere', 1, 'trigono', 'sinistro', -3]]],
+    [
+      '162',
+      '1645-01-07',
+      '15:20',
+      { 1: g(3, 11, 33) },
+      undefined,
+      [
+        ['saturno', 1, 'quadrato', 'sinistro', 3.1],
+        ['luna', 1, 'sestile', 'sinistro', 5.3],
+        ['sole', 1, 'opposizione', undefined, 6.35],
+      ],
+    ],
+    [
+      '181 e 187',
+      '1634-07-26',
+      '11:06',
+      { 1: g(6, 14, 13), 2: g(7, 6, 35) },
+      g(7, 0, 10),
+      [
+        ['giove', 1, 'quadrato', 'sinistro', 3.3],
+        ['sole', 2, 'quadrato', 'sinistro', -3.4],
+        ['sole', undefined, 'quadrato', 'sinistro', 3],
+      ],
+    ],
+    ['436', '1643-02-05', '09:27', { 9: g(8, 27) }, undefined, [['saturno', 9, 'quadrato', 'destro', -4]]],
+    [
+      '453',
+      '1642-12-08',
+      '09:23',
+      { 10: g(7, 10) },
+      undefined,
+      [
+        ['luna', 10, 'trigono', 'sinistro', 0],
+        ['giove', 10, 'trigono', 'destro', 0.4],
+      ],
+    ],
+    // Senza data nel libro: i pianeti sono di questo giorno.
+    [
+      '455',
+      '1643-03-28',
+      '17:55',
+      { 1: g(6, 4, 6), 10: g(3, 5, 25), 11: g(4, 14) },
+      undefined,
+      [
+        ['sole', 11, 'trigono', 'sinistro', -6],
+        ['sole', 1, 'opposizione', undefined, 4],
+        ['sole', 10, 'quadrato', 'sinistro', 2.5],
+      ],
+    ],
+    ['473', '1644-05-24', '00:29', { 1: g(10, 13, 30) }, undefined, [['giove', 1, 'quadrato', 'destro', 0.65]]],
+  ];
+
+  it.each(CASI)('a p. %s trova quelli che Lilly nomina', (_pagina, date, time, cuspidi, fortuna, nominati) => {
+    const lista = raggi(date, time, cuspidi, fortuna);
+    for (const [body, house, aspect, side, offset] of nominati) {
+      const raggio = di(lista, body, house);
+      expect(raggio, `${body} → ${house ?? 'Parte'}`).toMatchObject({ aspect });
+      expect(raggio?.side).toBe(side);
+      expect(Math.abs(raggio!.offset - offset)).toBeLessThan(0.4);
+      expect(raggio?.page).toBe(house === undefined ? 145 : 208);
+    }
+  });
+
+  it('a p. 455 il Sole applica alla cuspide, e da un’opposizione passata si separa', () => {
+    const lista = raggi('1643-03-28', '17:55', { 1: g(6, 4, 6), 11: g(4, 14) });
+    expect(di(lista, 'sole', 11)?.applying).toBe(true);
+    expect(di(lista, 'sole', 1)?.applying).toBe(false);
+  });
+
+  it('lascia fuori i quattro che Lilly nomina oltre la metà, nel solo segno', () => {
+    expect(di(raggi('1645-01-07', '15:20', { 1: g(3, 11, 33) }), 'mercurio', 1)).toBeUndefined();
+    expect(di(raggi('1646-09-08', '16:05', { 6: g(2, 21) }), 'mercurio', 6)).toBeUndefined();
+    expect(di(raggi('1644-04-08', '10:12', { 7: g(9, 19, 52) }), 'saturno', 7)).toBeUndefined();
+    expect(di(raggi('1643-02-05', '09:27', { 9: g(8, 27) }), 'giove', 9)).toBeUndefined();
+  });
+
+  it('si ferma alla metà, non conta la congiunzione, i Nodi né i moderni, e gira attorno allo zero', () => {
+    const uno = (id: BodyId, longitude: number, speed = 1): { id: BodyId; longitude: number; speed: number }[] => [
+      { id, longitude, speed },
+    ];
+    const cuspide = [{ number: 1, longitude: 1 }];
+    // Saturno, metà 5°: il suo sestile sinistro cade a 356°, cinque gradi prima.
+    expect(raggiDiLilly(uno('saturno', 296), cuspide, undefined)).toMatchObject([
+      { aspect: 'sestile', side: 'sinistro', longitude: 356, offset: -5, moiety: 5, applying: true },
+    ]);
+    expect(raggiDiLilly(uno('saturno', 296, -1), cuspide, undefined)[0]?.applying).toBe(false);
+    expect(raggiDiLilly(uno('saturno', 295.99), cuspide, undefined)).toEqual([]);
+    expect(raggiDiLilly(uno('saturno', 1), cuspide, 1)).toEqual([]);
+    expect(raggiDiLilly(uno('nodo-nord', 61), cuspide, undefined)).toEqual([]);
+    expect(raggiDiLilly(uno('urano', 61), cuspide, undefined)).toEqual([]);
+    expect(raggiDiLilly(uno('saturno', 61), [], 1)).toMatchObject([
+      { to: 'parte-di-fortuna', aspect: 'sestile', side: 'destro', page: 145 },
+    ]);
+  });
+
+  it('sono nel tema orario, per casa e poi dal più stretto', () => {
+    const h = computeHoraryLilly(
+      { date: '1634-07-26', time: '11:06', timezone: 'Europe/London' },
+      { latitude: 51.5074, longitude: -0.1278 },
+      { question: { house: 2 } },
+    );
+    expect(di(h.rays, 'sole', 2)).toMatchObject({ aspect: 'quadrato', side: 'sinistro' });
+    expect(di(h.rays, 'sole')).toMatchObject({ to: 'parte-di-fortuna', aspect: 'quadrato' });
+    const case_ = h.rays.map((r) => r.house ?? 13);
+    expect(case_).toEqual([...case_].sort((a, b) => a - b));
+    const prima = h.rays.filter((r) => r.house === 1).map((r) => Math.abs(r.offset));
+    expect(prima).toEqual([...prima].sort((a, b) => a - b));
+    const testo = formatHoraryCompact(h);
+    expect(testo).toContain('RAGGI ALLE CUSPIDI (p. 208)');
+    expect(testo).toMatch(/cuspide 2 +Sole quadrato sinistro, scarto -4°\d\d' entro 8°30', applica/);
+    expect(testo).toMatch(/Parte di Fortuna Sole quadrato sinistro, scarto \+2°\d\d'/);
   });
 });

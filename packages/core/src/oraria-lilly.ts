@@ -22,14 +22,18 @@ import { lillyRulersAt, lillyTriplicityRuler } from './dignita-lilly.js';
 import { LILLY_HOUSE_POINTS, lillyHouse } from './condizioni-lilly.js';
 import { computeBodies, initEphemeris } from './ephemeris.js';
 import { ChartError } from './errors.js';
+import { normalize360, signedDifference } from './math.js';
+import { LILLY_MOIETIES } from './orbite.js';
 import { computeSky } from './sky.js';
 import type {
+  AspectId,
   BodyId,
   HoraryConsideration,
   HoraryEvent,
   HoraryFinding,
   HoraryLilly,
   HoraryOptions,
+  HoraryRay,
   House,
   HorarySignificator,
   LillyBodyConditions,
@@ -45,7 +49,8 @@ import type {
 export const HORARY_LILLY_SOURCE =
   'Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, ' +
   'applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, ' +
-  'frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, nature dei pianeti nel libro I.';
+  'frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, ' +
+  'raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, nature dei pianeti nel libro I.';
 
 /** Le letture fatte dove il testo lascia una scelta. Viaggiano col risultato. */
 export const HORARY_LILLY_READINGS: readonly string[] = [
@@ -75,6 +80,13 @@ export const HORARY_LILLY_READINGS: readonly string[] = [
     'pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione ' +
     'con Saturno o Marte resta fuori, perché è l\'afflizione di un pianeta e non di un aspetto (p. 102); conta l\'aspetto ' +
     'esatto, non quello solo in orbita.',
+  'Raggi alle cuspidi: entro la metà dell\'orbita del pianeta («to the degree ascending, within the moyity of his owne Orbs», ' +
+    'p. 208). Lì Lilly parla del signore dell\'Ascendente, di sestile e trigono e del grado che sorge; gli altri pianeti, il ' +
+    'quadrato, l\'opposizione e le altre cuspidi vengono dai giudizi del libro II (pp. 155, 162, 181, 187, 436, 453, 455, 473). ' +
+    'L\'aspetto al solo segno, che p. 208 mette sotto quello al grado, non si elenca: a pp. 162, 393, 400 e 436 Lilly nomina ' +
+    'un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.',
+  'Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ' +
+    'ogni quattro minuti circa.',
 ];
 
 /**
@@ -235,6 +247,12 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
     );
   }
 
+  const rays = raggiDiLilly(
+    chart.bodies,
+    chart.houses.map(({ number, longitude }) => ({ number, longitude })),
+    conditions.partOfFortune?.longitude,
+  );
+
   const result: HoraryLilly = {
     school: 'lilly',
     source: HORARY_LILLY_SOURCE,
@@ -246,10 +264,64 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
     courses: [...new Set(significators.map((s) => s.body))].map((id) => courses.get(id)!),
     perfections,
     impediments,
+    rays,
     considerations: considerationsOf(chart, conditions.bodies, signoreAsc, cuspide, courses.get('luna')!),
     warnings,
   };
   return result;
+}
+
+/** I raggi di un pianeta: l'angolo nell'ordine dei segni, il nome e il lato (p. 108). */
+const RAGGI: readonly { angle: number; aspect: AspectId; side?: 'sinistro' | 'destro' }[] = [
+  { angle: 60, aspect: 'sestile', side: 'sinistro' },
+  { angle: 90, aspect: 'quadrato', side: 'sinistro' },
+  { angle: 120, aspect: 'trigono', side: 'sinistro' },
+  { angle: 180, aspect: 'opposizione' },
+  { angle: 240, aspect: 'trigono', side: 'destro' },
+  { angle: 270, aspect: 'quadrato', side: 'destro' },
+  { angle: 300, aspect: 'sestile', side: 'destro' },
+];
+
+/**
+ * I raggi dei sette alle cuspidi (p. 208) e alla Parte di Fortuna (p. 145),
+ * entro la metà dell'orbita del pianeta: né l'una né l'altra ne hanno una
+ * loro. Per ciascun bersaglio dal più stretto. La scelta, con le misure sulle
+ * figure del libro II, è in `docs/decisioni.md`.
+ */
+export function raggiDiLilly(
+  bodies: readonly { id: BodyId; longitude: number; speed: number }[],
+  cusps: readonly { number: number; longitude: number }[],
+  fortune: number | undefined,
+): HoraryRay[] {
+  const verso = (target: number, where: Pick<HoraryRay, 'to' | 'house' | 'page'>): HoraryRay[] =>
+    bodies
+      .flatMap((body) => {
+        const moiety = LILLY_MOIETIES[body.id];
+        if (moiety === undefined) return [];
+        return RAGGI.flatMap(({ angle, aspect, side }): HoraryRay[] => {
+          const longitude = normalize360(body.longitude + angle);
+          const offset = signedDifference(longitude, target);
+          if (Math.abs(offset) > moiety) return [];
+          return [
+            {
+              body: body.id,
+              aspect,
+              ...(side ? { side } : {}),
+              ...where,
+              longitude,
+              offset,
+              moiety,
+              applying: offset * body.speed < 0,
+            },
+          ];
+        });
+      })
+      .sort((x, y) => Math.abs(x.offset) - Math.abs(y.offset));
+
+  return [
+    ...cusps.flatMap((cusp) => verso(cusp.longitude, { to: 'cuspide', house: cusp.number, page: 208 })),
+    ...(fortune === undefined ? [] : verso(fortune, { to: 'parte-di-fortuna', page: 145 })),
+  ];
 }
 
 export interface LillyClassifierInput {

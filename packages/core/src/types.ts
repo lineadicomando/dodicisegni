@@ -2525,6 +2525,31 @@ export interface HoraryConsideration {
 }
 
 /**
+ * Il raggio di un pianeta a una cuspide o alla Parte di Fortuna, entro la metà
+ * dell'orbita del pianeta (p. 208 per la cuspide, p. 145 per la Parte). La
+ * congiunzione non c'è: il corpo su una cuspide ha la regola dei cinque gradi
+ * (p. 33).
+ */
+export interface HoraryRay {
+  body: BodyId;
+  aspect: AspectId;
+  /** Sinistro nell'ordine dei segni, destro contro (p. 108). Assente per l'opposizione. */
+  side?: 'sinistro' | 'destro';
+  to: 'cuspide' | 'parte-di-fortuna';
+  /** La casa della cuspide. Assente per la Parte di Fortuna. */
+  house?: number;
+  /** Dove cade il raggio esatto. */
+  longitude: number;
+  /** Il raggio meno il bersaglio, in gradi: negativo se cade prima, nell'ordine dei segni. */
+  offset: number;
+  /** La metà dell'orbita del pianeta, il limite di `offset`. */
+  moiety: number;
+  /** Se il moto del pianeta chiude lo scarto, tenuto fermo il bersaglio (p. 455). */
+  applying: boolean;
+  page: number;
+}
+
+/**
  * Il tema orario secondo Lilly: la figura dell'istante con le sue condizioni,
  * i significatori della domanda, il loro corso fino al cambio di segno, e ciò
  * che i classificatori della scuola vi trovano. Vedi `oraria-lilly.ts`.
@@ -2546,6 +2571,8 @@ export interface HoraryLilly {
   courses: SignCourse[];
   perfections: HoraryFinding[];
   impediments: HoraryFinding[];
+  /** I raggi alle dodici cuspidi, in ordine di casa, e poi alla Parte di Fortuna. */
+  rays: HoraryRay[];
   considerations: HoraryConsideration[];
   warnings: string[];
 }

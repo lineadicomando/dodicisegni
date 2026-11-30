@@ -415,6 +415,7 @@ export type {
   HoraryLilly,
   HoraryOptions,
   HoraryQuestion,
+  HoraryRay,
   HorarySignificator,
   VoidVerdict,
   Zodiac,

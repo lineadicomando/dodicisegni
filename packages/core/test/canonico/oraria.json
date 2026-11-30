@@ -1,7 +1,7 @@
 {
   "Roma 2026-10-27 22:15, settima casa": {
     "school": "lilly",
-    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, nature dei pianeti nel libro I.",
+    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, nature dei pianeti nel libro I.",
     "readings": [
       "Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).",
       "La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.",
@@ -14,7 +14,9 @@
       "Qualità della perfezione (p. 125): le case «good», «proper» e «friendly» sono quelle a cui la tavola delle fortezze di p. 115 dà punti positivi, cioè tutte tranne la 6, l'8 e la 12; la casa conta con la regola dei cinque gradi (p. 33).",
       "Qualità della perfezione: la congiunzione si giudica nella casa del grado in cui si compie («if this ☌ … be in a Succedant house»), con le cuspidi della figura.",
       "Qualità della perfezione: «have dignity in the Degrees wherein they are» (quadrato) vuol dire non peregrino (p. 112); «essentially well dignified» e «Essentially or Accidentally strong» non hanno una soglia, e non si calcolano.",
-      "Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita."
+      "Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita.",
+      "Raggi alle cuspidi: entro la metà dell'orbita del pianeta («to the degree ascending, within the moyity of his owne Orbs», p. 208). Lì Lilly parla del signore dell'Ascendente, di sestile e trigono e del grado che sorge; gli altri pianeti, il quadrato, l'opposizione e le altre cuspidi vengono dai giudizi del libro II (pp. 155, 162, 181, 187, 436, 453, 455, 473). L'aspetto al solo segno, che p. 208 mette sotto quello al grado, non si elenca: a pp. 162, 393, 400 e 436 Lilly nomina un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.",
+      "Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa."
     ],
     "chart": {
       "input": {
@@ -2982,6 +2984,288 @@
     ],
     "perfections": [],
     "impediments": [],
+    "rays": [
+      {
+        "body": "luna",
+        "aspect": "sestile",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 1,
+        "page": 208,
+        "longitude": 117.6836144612409,
+        "offset": 2.0133834494681224,
+        "moiety": 6.25,
+        "applying": false
+      },
+      {
+        "body": "venere",
+        "aspect": "quadrato",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 1,
+        "page": 208,
+        "longitude": 118.49541336851053,
+        "offset": 2.8251823567377556,
+        "moiety": 4,
+        "applying": true
+      },
+      {
+        "body": "mercurio",
+        "aspect": "quadrato",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 2,
+        "page": 208,
+        "longitude": 140.0679528917974,
+        "offset": 2.5149007578058047,
+        "moiety": 3.5,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 3,
+        "page": 208,
+        "longitude": 154.46736965373043,
+        "offset": -5.071284020551502,
+        "moiety": 8.5,
+        "applying": true
+      },
+      {
+        "body": "saturno",
+        "aspect": "opposizione",
+        "to": "cuspide",
+        "house": 4,
+        "page": 208,
+        "longitude": 189.55411004410584,
+        "offset": 1.3987176288513865,
+        "moiety": 5,
+        "applying": true
+      },
+      {
+        "body": "marte",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 5,
+        "page": 208,
+        "longitude": 226.52265910394993,
+        "offset": -1.3986902392452976,
+        "moiety": 3.75,
+        "applying": true
+      },
+      {
+        "body": "giove",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 5,
+        "page": 208,
+        "longitude": 233.80379761243535,
+        "offset": 5.882448269240115,
+        "moiety": 6,
+        "applying": false
+      },
+      {
+        "body": "venere",
+        "aspect": "sestile",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 268.4954133685105,
+        "offset": 1.1075974860585802,
+        "moiety": 4,
+        "applying": true
+      },
+      {
+        "body": "giove",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 263.80379761243535,
+        "offset": -3.5840182700165997,
+        "moiety": 6,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "sestile",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 274.4673696537304,
+        "offset": 7.079553771278427,
+        "moiety": 8.5,
+        "applying": false
+      },
+      {
+        "body": "luna",
+        "aspect": "trigono",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 7,
+        "page": 208,
+        "longitude": 297.6836144612409,
+        "offset": 2.013383449468108,
+        "moiety": 6.25,
+        "applying": false
+      },
+      {
+        "body": "venere",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 7,
+        "page": 208,
+        "longitude": 298.4954133685105,
+        "offset": 2.8251823567377414,
+        "moiety": 4,
+        "applying": true
+      },
+      {
+        "body": "marte",
+        "aspect": "opposizione",
+        "to": "cuspide",
+        "house": 8,
+        "page": 208,
+        "longitude": 316.52265910394993,
+        "offset": -1.0303930300416937,
+        "moiety": 3.75,
+        "applying": true
+      },
+      {
+        "body": "mercurio",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 8,
+        "page": 208,
+        "longitude": 320.0679528917974,
+        "offset": 2.5149007578057763,
+        "moiety": 3.5,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 9,
+        "page": 208,
+        "longitude": 334.4673696537304,
+        "offset": -5.071284020551559,
+        "moiety": 8.5,
+        "applying": true
+      },
+      {
+        "body": "marte",
+        "aspect": "quadrato",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 11,
+        "page": 208,
+        "longitude": 46.522659103949934,
+        "offset": -1.3986902392452976,
+        "moiety": 3.75,
+        "applying": true
+      },
+      {
+        "body": "mercurio",
+        "aspect": "opposizione",
+        "to": "cuspide",
+        "house": 11,
+        "page": 208,
+        "longitude": 50.067952891797404,
+        "offset": 2.1466035486021795,
+        "moiety": 3.5,
+        "applying": true
+      },
+      {
+        "body": "giove",
+        "aspect": "quadrato",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 11,
+        "page": 208,
+        "longitude": 53.803797612435346,
+        "offset": 5.882448269240122,
+        "moiety": 6,
+        "applying": false
+      },
+      {
+        "body": "venere",
+        "aspect": "trigono",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 88.49541336851053,
+        "offset": 1.1075974860586086,
+        "moiety": 4,
+        "applying": true
+      },
+      {
+        "body": "giove",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 83.80379761243535,
+        "offset": -3.5840182700165997,
+        "moiety": 6,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "trigono",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 94.46736965373037,
+        "offset": 7.079553771278455,
+        "moiety": 8.5,
+        "applying": false
+      },
+      {
+        "body": "mercurio",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "parte-di-fortuna",
+        "page": 145,
+        "longitude": 320.0679528917974,
+        "offset": 1.1814770725140988,
+        "moiety": 3.5,
+        "applying": true
+      },
+      {
+        "body": "marte",
+        "aspect": "opposizione",
+        "to": "parte-di-fortuna",
+        "page": 145,
+        "longitude": 316.52265910394993,
+        "offset": -2.363816715333371,
+        "moiety": 3.75,
+        "applying": true
+      },
+      {
+        "body": "giove",
+        "aspect": "opposizione",
+        "to": "parte-di-fortuna",
+        "page": 145,
+        "longitude": 323.80379761243535,
+        "offset": 4.917321793152041,
+        "moiety": 6,
+        "applying": false
+      }
+    ],
     "considerations": [
       {
         "id": "radicale",
@@ -3060,7 +3344,7 @@
   },
   "Roma 2026-01-21 15:00, settima casa, congiunzione": {
     "school": "lilly",
-    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, nature dei pianeti nel libro I.",
+    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, nature dei pianeti nel libro I.",
     "readings": [
       "Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).",
       "La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.",
@@ -3073,7 +3357,9 @@
       "Qualità della perfezione (p. 125): le case «good», «proper» e «friendly» sono quelle a cui la tavola delle fortezze di p. 115 dà punti positivi, cioè tutte tranne la 6, l'8 e la 12; la casa conta con la regola dei cinque gradi (p. 33).",
       "Qualità della perfezione: la congiunzione si giudica nella casa del grado in cui si compie («if this ☌ … be in a Succedant house»), con le cuspidi della figura.",
       "Qualità della perfezione: «have dignity in the Degrees wherein they are» (quadrato) vuol dire non peregrino (p. 112); «essentially well dignified» e «Essentially or Accidentally strong» non hanno una soglia, e non si calcolano.",
-      "Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita."
+      "Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita.",
+      "Raggi alle cuspidi: entro la metà dell'orbita del pianeta («to the degree ascending, within the moyity of his owne Orbs», p. 208). Lì Lilly parla del signore dell'Ascendente, di sestile e trigono e del grado che sorge; gli altri pianeti, il quadrato, l'opposizione e le altre cuspidi vengono dai giudizi del libro II (pp. 155, 162, 181, 187, 436, 453, 455, 473). L'aspetto al solo segno, che p. 208 mette sotto quello al grado, non si elenca: a pp. 162, 393, 400 e 436 Lilly nomina un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.",
+      "Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa."
     ],
     "chart": {
       "input": {
@@ -5551,6 +5837,253 @@
       }
     ],
     "impediments": [],
+    "rays": [
+      {
+        "body": "luna",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 1,
+        "page": 208,
+        "longitude": 93.88157347225035,
+        "offset": -1.80966924348877,
+        "moiety": 6.25,
+        "applying": true
+      },
+      {
+        "body": "marte",
+        "aspect": "opposizione",
+        "to": "cuspide",
+        "house": 2,
+        "page": 208,
+        "longitude": 118.59529335521808,
+        "offset": 0.3510774136010184,
+        "moiety": 3.75,
+        "applying": false
+      },
+      {
+        "body": "saturno",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 2,
+        "page": 208,
+        "longitude": 117.67325179807631,
+        "offset": -0.5709641435407775,
+        "moiety": 5,
+        "applying": true
+      },
+      {
+        "body": "mercurio",
+        "aspect": "opposizione",
+        "to": "cuspide",
+        "house": 2,
+        "page": 208,
+        "longitude": 121.48762466023567,
+        "offset": 3.2434087186186105,
+        "moiety": 3.5,
+        "applying": false
+      },
+      {
+        "body": "sole",
+        "aspect": "opposizione",
+        "to": "cuspide",
+        "house": 2,
+        "page": 208,
+        "longitude": 121.53767902845465,
+        "offset": 3.2934630868375905,
+        "moiety": 8.5,
+        "applying": false
+      },
+      {
+        "body": "giove",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 5,
+        "page": 208,
+        "longitude": 198.6180003574376,
+        "offset": 0.5750344938718968,
+        "moiety": 6,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 241.5376790284547,
+        "offset": -1.02675049025612,
+        "moiety": 8.5,
+        "applying": true
+      },
+      {
+        "body": "mercurio",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 241.48762466023572,
+        "offset": -1.0768048584751,
+        "moiety": 3.5,
+        "applying": true
+      },
+      {
+        "body": "luna",
+        "aspect": "quadrato",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 243.88157347225035,
+        "offset": 1.317143953539528,
+        "moiety": 6.25,
+        "applying": false
+      },
+      {
+        "body": "venere",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 245.09558584137835,
+        "offset": 2.5311563226675275,
+        "moiety": 4,
+        "applying": false
+      },
+      {
+        "body": "saturno",
+        "aspect": "trigono",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 6,
+        "page": 208,
+        "longitude": 237.6732517980763,
+        "offset": -4.891177720634516,
+        "moiety": 5,
+        "applying": true
+      },
+      {
+        "body": "luna",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 7,
+        "page": 208,
+        "longitude": 273.88157347225035,
+        "offset": -1.80966924348877,
+        "moiety": 6.25,
+        "applying": true
+      },
+      {
+        "body": "saturno",
+        "aspect": "sestile",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 8,
+        "page": 208,
+        "longitude": 297.6732517980763,
+        "offset": -0.5709641435407775,
+        "moiety": 5,
+        "applying": true
+      },
+      {
+        "body": "giove",
+        "aspect": "quadrato",
+        "side": "destro",
+        "to": "cuspide",
+        "house": 11,
+        "page": 208,
+        "longitude": 18.61800035743761,
+        "offset": 0.5750344938719039,
+        "moiety": 6,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 61.53767902845465,
+        "offset": -1.0267504902561768,
+        "moiety": 8.5,
+        "applying": true
+      },
+      {
+        "body": "mercurio",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 61.48762466023567,
+        "offset": -1.0768048584751568,
+        "moiety": 3.5,
+        "applying": true
+      },
+      {
+        "body": "luna",
+        "aspect": "quadrato",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 63.88157347225035,
+        "offset": 1.3171439535395209,
+        "moiety": 6.25,
+        "applying": false
+      },
+      {
+        "body": "venere",
+        "aspect": "trigono",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 65.09558584137835,
+        "offset": 2.5311563226675204,
+        "moiety": 4,
+        "applying": false
+      },
+      {
+        "body": "saturno",
+        "aspect": "sestile",
+        "side": "sinistro",
+        "to": "cuspide",
+        "house": 12,
+        "page": 208,
+        "longitude": 57.67325179807631,
+        "offset": -4.891177720634516,
+        "moiety": 5,
+        "applying": true
+      },
+      {
+        "body": "venere",
+        "aspect": "opposizione",
+        "to": "parte-di-fortuna",
+        "page": 145,
+        "longitude": 125.09558584137835,
+        "offset": -2.939551318156475,
+        "moiety": 4,
+        "applying": true
+      },
+      {
+        "body": "sole",
+        "aspect": "opposizione",
+        "to": "parte-di-fortuna",
+        "page": 145,
+        "longitude": 121.53767902845465,
+        "offset": -6.4974581310801796,
+        "moiety": 8.5,
+        "applying": true
+      }
+    ],
     "considerations": [
       {
         "id": "radicale",
