@@ -68,6 +68,7 @@ porta il nome del file.
 | 55, `55-speculum.md`, non fatta | `c8dff02` |
 | 60, `60-raggi-alle-cuspidi.md` | `a9df22c` |
 | 56, `56-tabelle-strette.md` | `8f77d98` |
+| 54, `54-antiscia-ruota.md` | `f8e40c6` |
 
 ## Le versioni
 

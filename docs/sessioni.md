@@ -32,3 +32,8 @@ vecchie, in `docs/archivio/`:
   nei 360. La voce non aveva misurato i calendari: passaggi 541, incontri del cielo 524,
   e lì allargava anche un `1fr` della griglia. A 1280 Bonatti (561 in una colonna di 510) è
   intera come prima. Lighthouse a 100, tastiera e stampa provate.
+- **30 novembre 2026, voce 54 (0.38.1).** I glifi degli antiscia stanno fra lo zodiaco e il
+  cerchio delle case, coi numeri: posati tutti insieme nell'ordine dei gradi (`posa` in
+  `wheel.ts`), perché spinti uno alla volta le lineette si scavalcavano; su 40 domande mai
+  su un numero o una cuspide, e mai a 15° dal loro grado. La bi-ruota non li ha: lì ci sono i
+  transiti. La tavola di p. 181, il «neer» di p. 187 e i due di p. 164 sono prove.

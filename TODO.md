@@ -11,17 +11,15 @@ si leggono interi: l'elenco è in `CLAUDE.md`.
 
 ## Dove siamo
 
-Al 30 novembre 2026: versione **0.38.0** (tag `v0.38.0`), non ancora pubblicata:
+Al 30 novembre 2026: versione **0.38.1** (tag `v0.38.1`), non ancora pubblicata:
 su https://dodicisegni.it c'è la 0.37.1. `git status -sb` deve dire che `main` è allineato a
 `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
 metà. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
 
-L'ultima sessione ha chiuso le voci 60 (i raggi alle cuspidi) e 56 (le tabelle larghe); quella prima la revisione
-del codice (voce 49) con le voci 55, 57, 58 e
-59: ciò che è stato lasciato com'è o mai provato sta in `docs/esaminato.md`, in fondo.
+L'ultima sessione ha chiuso le voci 60 (i raggi alle cuspidi), 56 (le tabelle larghe) e 54 (gli
+antiscia); quella prima la revisione del codice (voce 49) con le voci 55, 57, 58 e 59: ciò che è stato lasciato com'è o mai provato sta in `docs/esaminato.md`, in fondo.
 
-**Da dove si riprende**: voce 54: la scelta è presa, nel suo file.
-L'allineamento di dodicicase sta nel suo `TODO.md`, voce 20, e ha una sessione sua.
+**Da dove si riprende**: nessuna voce è aperta. L'allineamento di dodicicase sta nel suo `TODO.md`, voce 20, e ha una sessione sua.
 
 ## Le voci
 
@@ -30,4 +28,3 @@ versione*).
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 54. Gli antiscia sulla ruota | `54-antiscia-ruota.md` | bassa | piccola | terza | da cominciare: solo il disegno |
