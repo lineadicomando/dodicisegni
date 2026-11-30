@@ -65,3 +65,16 @@ delle versioni in `docs/storia.md`. In `docs/archivio/` le più vecchie:
   `esaminato.md` e `lavorare.md` divisi in sezioni, le sessioni del 14 e 15
   novembre in archivio. Controllati contro il codice i file, i nomi e i
   conteggi citati.
+- **30 novembre 2026, voce 52.** La figura di Lilly (0.30.1), chiusa. Le tre
+  scelte proposte coi dati e prese dal proprietario (`docs/decisioni.md`,
+  *L'oraria*). Il disegno in `packages/ruota` (`figura.ts`,
+  `figura-svg.ts`): i dodici spazi sono triangoli uguali, il corpo delle
+  voci è uno per tutta la figura e la posta si cerca su una griglia con una
+  formula chiusa. Il segno intercettato si scrive nello spazio (p. 736); i
+  Nodi non portano il ℞. Prove: pp. 35 e 177 cella per cella coi dati
+  stampati, i dieci cartigli, centoventi figure a seme fisso con uno
+  stellium ogni cinque (corpo minimo oltre 10 su 800). Salvate in `texts/` le
+  pp. 736 e 742. Guardate nel browser a 360 punti, nei due temi. A 360 la
+  pagina traboccava già prima, con la ruota: corretta la colonna
+  (`minmax(0, 1fr)`), le tabelle larghe sono la voce 56. A 360 punti le
+  voci della figura sono piccole, circa 7 punti.

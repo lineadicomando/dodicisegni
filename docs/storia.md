@@ -59,6 +59,7 @@ porta il nome del file.
 | 45, `45-interfaccia-corse.md` | `f43c550` |
 | 46, `46-ricerca-localita.md` | `cf47502` |
 | 33, `33-istanza-interna.md` | `77c3678` |
+| 52, `52-figura-lilly.md` | `b837c13` |
 
 ## Le versioni
 

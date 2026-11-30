@@ -1,6 +1,6 @@
 # 53. La linea del corso nell'oraria
 
-**Priorità media, taglia media; dopo la 52.** Chiesta dal proprietario il 30
+**Priorità media, taglia media.** Chiesta dal proprietario il 30
 novembre 2026. Un disegno nel tempo di ciò che `SignCourseTable.svelte` dà
 in righe: a sinistra dell'istante della domanda le separazioni, a destra
 applicazioni, stazioni e cambio di segno, una riga per significatore e una
@@ -9,7 +9,7 @@ separa) e i modi dell'oraria: traslazione, collezione, proibizione,
 frustrazione, refranazione.
 
 **È nostra, non di Lilly**: di suo c'è solo la riga del cartiglio («☽ a …
-ad …», voce 52). La pagina lo dichiara; niente giudizi né colori di buono e
+ad …», voce 52, chiusa: `cartiglioLuna` in `packages/ruota`). La pagina lo dichiara; niente giudizi né colori di buono e
 cattivo.
 
 **I dati ci sono**: `courses` (`SignCourse`: `separations`, `events`,

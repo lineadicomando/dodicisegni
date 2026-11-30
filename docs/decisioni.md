@@ -8,6 +8,26 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 ## L'oraria
 
+- **La figura di Lilly e il suo cartiglio.** Scelto dal proprietario il 30
+  novembre 2026, con la voce 52 (0.30.1). Lilly non scrive la regola del
+  corso della Luna nel cartiglio; la lettura, provata su dieci figure
+  (pp. 35, 177, 200, 219, 240, 286, 385, 399, 437, 439), è: l'ultima
+  separazione nel segno e **fino a due applicazioni**; **«vac»** quando
+  l'aspetto c'è ma fuori dalle orbite di p. 107. Cinque cartigli tornano
+  come stampati; a pp. 219, 240 e 437 il motore scrive un'applicazione in
+  più; a pp. 286 e 399 un «vac» che Lilly non scrive (a p. 399 Lilly ha
+  anche una seconda separazione). Le alternative scartate: «vac» solo senza
+  aspetti nel segno, o dal verdetto della Luna vuota, che non riproducono
+  nessuno dei due «vac» stampati. La seconda applicazione Lilly la scrive
+  quando segue la prima di poche ore, ma una soglia non ha un autore.
+  Che un aspetto sia in orbita lo dice `chart.aspects`, senza una seconda
+  tavola (`cartiglioLuna` in `packages/ruota/src/figura.ts`).
+  La Parte di Fortuna arriva alla sola ruota della pagina, dalle condizioni:
+  nessuna risposta cambia. La figura vale anche per il tema natale con la
+  scuola di Lilly, dove il cartiglio non ha il corso della Luna (pp. 500 e
+  742). La scelta del disegno non sta nell'indirizzo, come lo stile del
+  quadro vedico. Significatori e casa del quesito evidenziati sono nostri.
+
 - **L'oraria: scuole a pacchetti, e Lilly per prima.** Deciso il 18 e il
   27 ottobre 2026 con la voce 17, chiusa il 30. Un substrato neutro, il
   corso di `corso.ts`, con sopra le scuole, ciascuna intera e nominata; una
