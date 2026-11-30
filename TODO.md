@@ -16,8 +16,8 @@ https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a
 `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a
 metà. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
 
-L'ultima sessione (`docs/sessioni.md`) ha chiuso la voce 49, la revisione, con le
-voci 57, 58 e 59.
+L'ultima sessione ha chiuso la revisione del codice (voce 49) con le voci 55, 57, 58 e
+59: ciò che è stato lasciato com'è o mai provato sta in `docs/esaminato.md`, in fondo.
 
 **Da dove si riprende**: voce 56, poi 54: le scelte sono prese, nei loro file. La 60 è
 una ricerca sul testo, prima del codice. L'allineamento di dodicicase sta nel suo

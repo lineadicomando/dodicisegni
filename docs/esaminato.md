@@ -164,8 +164,8 @@ rifiuta di costruire (`lib/cache-policy.ts`).
 **La revisione del 13 novembre 2026: letto e trovato a posto.** Tre letture
 dell'intero progetto (motore, `apps/web`, i pacchetti minori col desktop),
 con prove eseguite sul server compilato in locale e circa settanta chiamate
-ai tool MCP. I difetti sono le voci 35–48 del `TODO.md`; ciò che non è stato
-letto è la voce 49. Questo è ciò che è stato controllato senza trovare
+ai tool MCP. I difetti sono le voci 35-48; ciò che non era stato letto, la voce 49
+(sotto). Questo è ciò che è stato controllato senza trovare
 niente, e non va ricontrollato finché il codice lì non cambia:
 - *i vincoli di `CLAUDE.md`*: nessun `async`, timer o Promise in
   `packages/core/src`, CLI compresa; nessuna scrittura sul contesto in cache
@@ -185,7 +185,7 @@ niente, e non va ricontrollato finché il codice lì non cambia:
 - *MCP*: nessuna scrittura su stdout fuori dal protocollo; ogni gestore
   restituisce `isError`, nessuna eccezione esce; date, ore e fusi malformati
   danno `ChartError` leggibili;
-- *desktop* (letto, non eseguito): server su `127.0.0.1`, `nodeIntegration`,
+- *desktop* (eseguito il 30 novembre): server su `127.0.0.1`, `nodeIntegration`,
   `contextIsolation` e `sandbox` ai default sicuri, `window.open` negato,
   `will-navigate` confinato all'origine interna, solo http(s) verso
   `shell.openExternal`, server chiuso su `will-quit`;
@@ -202,3 +202,30 @@ niente, e non va ricontrollato finché il codice lì non cambia:
 
 Lo farebbe riaprire una modifica alla catena di calcolo, al pool, al service
 worker o a `main.ts` del desktop.
+
+## La revisione chiusa il 30 novembre 2026
+
+Voce 49: ciò che il 13 novembre non era stato letto, riga per riga (0.27.0-0.37.1). I
+difetti sono nelle versioni; il racconto in `docs/archivio/sessioni-voce-49-righe-2-9.md`
+e `sessioni-voce-49-riga-1.md`. La vedica no: è congelata.
+
+**A posto, da non rifare finché il codice lì non cambia**: `ruota` (`glyphs.ts`,
+`types.ts`, i tre PNG di produzione con tutti i glifi); in produzione nessuna data di
+nascita nei log di Caddy e dei container, `/api` fuori dalla cache di Cloudflare, rinvii di
+un salto; GeoNames con risposte HTML, vuote o troncate; il desktop (importazione interrotta,
+fallita, intera, seconda istanza, server che cade, collegamenti esterni); collegamenti
+interni, `id` doppi, esportazione SVG e PNG, ricerca del luogo e ruota da tastiera,
+Lighthouse a 100 di accessibilità su oraria, natale e cielo.
+
+**Lasciato com'è, sapendolo**: `separations` del corso non sta nel testo compatto (c'è
+l'ultima); il JSON di `find_sky_events` dà una lista vuota per ciò che `include` non chiede;
+gli aspetti minori non entrano nel calendario della pagina Cielo; nel testo compatto
+dell'oraria l'avvertenza della figura si legge due volte; la CLI non ha un tetto a
+`--larghezza`; molti export di `core` non li usa nessun pacchetto (sono la libreria);
+`⚺ ⚻ ⚼` mancano in DejaVu Sans, e nessun disegno li usa.
+
+**Mai provati**: gli appunti e il dialogo di salvataggio nel desktop, l'AppImage montata,
+Windows; i rapporti NEL in un browser vero; la certificazione di Cloudflare sul sito del
+Data Privacy Framework. Non guastati per misurare le prove: `mcp`, `lettura`, `cli.ts`, i
+componenti Svelte. Dei 491 guasti provati altrove, quelli rimasti invisibili sono equivalenti,
+irraggiungibili o gusto del disegno.

@@ -104,7 +104,8 @@ Le stesse ragioni stanno spesso anche nei commenti del codice che citano.
 
   **Alla prima domanda risponde la macchina**: il fascicolo canonico,
   `packages/core/test/canonico.test.ts`, scrive in `test/canonico/` le
-  risposte intere del motore su input fissi, con Moshier. Un file che cambia
+  risposte intere del motore su input fissi, con Moshier: istanti, ricerche su un
+  arco e il testo compatto. Un file che cambia
   è un sì; nessun file cambiato, un no, qualunque altra cosa sia cambiata.
   Quando il cambiamento è voluto si riscrivono con `npx vitest run
   test/canonico.test.ts -u` (dentro `packages/core`), e il diff entra nel

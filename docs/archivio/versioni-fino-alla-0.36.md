@@ -1,4 +1,4 @@
-# Le versioni, dalla 0.1.0 alla 0.32.0
+# Le versioni, dalla 0.1.0 alla 0.36.0
 
 Archivio di `docs/storia.md`, *Le versioni*, dove continua. Si cerca per
 numero o per parola.
@@ -49,3 +49,9 @@ numero o per parola.
 | 0.30.3 | la figura di Lilly, il quadro vedico e la linea del corso dentro la pagina non dipingono il fondo: a larghezze dispari lasciavano una riga verticale sul bordo destro. I file scaricati e le rotte lo tengono | — |
 | 0.31.0 | tre correzioni nel Jyotisha: il pada dell'Acquario quando decide «chi dà più anni» (46.163, all'indietro); i nomi di Narasimha Rao nel suo conto dei varga buoni (Airavata, Nagapurusha, Indrasana); gli arudha dei graha contano lo sguardo di tutti e due i co-signori nella regola 2 | 49 |
 | 0.32.0 | l'astrologia vedica è congelata: senza `DODICISEGNI_VEDICA=1` spariscono `/vedica`, le pagine indiane di metodo e glossario, `/api/jyotish`, due tool MCP, la lettura vedica e le opzioni della CLI. Il codice resta; nessun calcolo cambia | 57 |
+| 0.33.0 | un aspetto resta applicativo fino all'esatto (prima diventava separativo nell'ultima mezz'ora); il corso chiesto al minuto di un ingresso sta nel segno in cui il corpo è, e l'aspetto di quel minuto non si perde; la vuota di Lilly conta solo l'applicazione del corpo (p. 108), e guarda i sette e solo loro | 49 |
+| 0.34.0 | la Luna vuota di Lilly guarda l'istante (p. 112, «forthwith», come a p. 439): cambiano il verdetto `lilly` del corso e la considerazione `luna-vuota` dell'oraria; nuovo campo `applyingNow` | 58 |
+| 0.35.0 | il testo compatto dice ciò che taceva: le avvertenze anche senza righe e quelle del tema natale sotto i transiti, i vuoti di corso anche senza ore planetarie, lo zodiaco di ingressi, passaggi, corso ed elezione, lo scarto da Greenwich del corso e, al secondo, dei tempi medi; `find_sky_events` non scrive più vuoto un elenco non chiesto; `natalWarnings` nel JSON MCP di passaggi e transiti attivi | 49 |
+| 0.35.1 | `/privacy` descrive il server com'è: il passaggio da Cloudflare e il trasferimento che comporta, l'ospitalità a Francoforte, nessun registro degli accessi né conteggio delle visite, il solo registro degli errori; il service worker si registra con la build nell'indirizzo | 59 |
+| 0.35.2 | `/privacy` dichiara i rapporti d'errore che Cloudflare chiede ai browser (*Network Error Logging*) | 59 |
+| 0.36.0 | la CLI rifiuta le opzioni che un comando non legge, che prima ignorava (`--oraria 7 --date …` dava la figura di adesso), e quelle vuote; accetta le coordinate negative staccate (`--lon -74`); gli errori d'uso sono una riga e non una traccia. `/metodo`: la Luna vuota dura fino a due giorni e mezzo | 49 |

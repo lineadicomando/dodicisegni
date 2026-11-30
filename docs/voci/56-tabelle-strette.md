@@ -1,6 +1,6 @@
 # 56. Le tabelle larghe sul telefono
 
-**Priorità bassa, taglia piccola; la sola delle tre che corregge qualcosa che si vede.**
+**Priorità bassa, taglia piccola.**
 Trovata il 30 novembre 2026 con la voce 52: su uno schermo stretto alcune tabelle escono
 dal bordo, e l'intera pagina si scorre in orizzontale.
 
@@ -19,24 +19,9 @@ tabella è 320). `/metodo` sta nei 360; le pagine di calcolo no:
 La **distribuzione** non era nella voce, e c'è in ogni tema: con lei il difetto tocca
 tutte le pagine, anche senza una scuola.
 
-## La scelta
-
-**A. Scorre la sola tabella**, in un contenitore con `overflow-x`.
-**B. Meno colonne**, o abbreviate, sotto una certa larghezza.
-**C. Una riga diventa una scheda** (`display: block` sotto i 30rem).
-
-**Scelta dal proprietario il 30 novembre 2026: A per tutte, e in più B per la sola
-distribuzione.**
-
-- **A non toglie dati**, ed è la ragione che decide: in una tabella di dignità ogni
-  colonna è una regola della scuola, e nasconderne una su un telefono mostrerebbe una
-  dottrina a metà a chi non sa che manca. B in generale fa proprio questo.
-- **C** rompe il confronto fra righe, che è ciò per cui una tabella di signori si
-  guarda, e va riscritta per ciascuna delle sette.
-- **La distribuzione** invece ha sette numeri di una cifra: è larga per le parole in
-  testa («cardinale», «mutevole»). Sotto i 38rem, la soglia del menù, le intestazioni si
-  abbreviano alla vista (`fuo`, `ter`, `car`, `mut`…) e restano intere per chi ascolta;
-  nessun dato si perde, e la tabella più frequente non si scorre affatto.
+**La scelta è presa** (`docs/decisioni.md`, *Il sito*): scorre la sola tabella. La
+distribuzione, larga solo per le parole in testa, sotto i 38rem (la soglia del menù)
+abbrevia le intestazioni alla vista (`fuo`, `ter`, `car`, `mut`…), intere per chi ascolta.
 
 ## Come
 

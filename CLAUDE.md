@@ -19,7 +19,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `docs/fonti.md` | come si salvano e si leggono le fonti testuali |
 | `docs/storia.md` | in quale commit si rilegge una voce chiusa; che cosa ha portato ogni versione |
 | `docs/sessioni.md` | il racconto delle ultime sessioni |
-| `docs/archivio/` | sessioni e versioni più vecchie; `vedica.md`, le scelte e gli inciampi del Jyotisha |
+| `docs/archivio/` | sessioni e versioni più vecchie (l'elenco in `sessioni.md`); `vedica.md`, le scelte e gli inciampi del Jyotisha |
 
 ## Mappa
 
@@ -59,7 +59,7 @@ Lo zodiaco siderale di tema, cielo e transiti è un'altra cosa, e resta.
 
 ```sh
 npm test                                   # tutti i workspace (vitest)
-npm run typecheck                          # ricompila ruota, lettura, core e geo, poi controlla il resto
+npm run typecheck                          # ricompila ruota, lettura, core e geo, poi controlla tutto, prove comprese
 npm run lint                               # si guarda intero: vedi docs/lavorare.md
 npm run build
 npm run dev -w @dodicisegni/web         # http://localhost:5173
@@ -121,7 +121,7 @@ Le regole per intero in `docs/vincoli.md`, *La versione*.
   nessun indirizzo dava → **terza**; niente di visibile (commenti, test,
   `docs/`) → **nessuna**. Alla prima domanda risponde il fascicolo canonico
   (`packages/core/test/canonico.test.ts`): un file di `test/canonico/` che
-  cambia è un sì, e si riscrive con `npx vitest run test/canonico.test.ts
+  cambia (JSON o testo compatto) è un sì, e si riscrive con `npx vitest run test/canonico.test.ts
   -u` dentro `packages/core`.
 - **Il cambio viaggia col commit che lo guadagna** (l'ultimo, se la funzione
   è spezzata), con la riga in `docs/storia.md` e il tag annotato

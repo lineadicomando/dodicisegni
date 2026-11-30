@@ -114,6 +114,14 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   diversamente: quelle oltre p. 296 non sono state cercate, tranne il
   cap. LIX.
 
+- **Gli antiscia si disegnano, e il disegno non dice quali «cadono su» qualcosa.** Scelto
+  dal proprietario il 30 novembre 2026 (voce 54). «Same degree» ha tre luoghi (pp. 90, 164,
+  186), ma p. 187 ne usa uno «neer», che col motore sono 3°00' e non ha soglia nel testo; e
+  p. 90 conta anche chi «casteth any Aspect» all'antiscion, p. 92 gli dà una natura: un
+  predicato sul solo grado sarebbe mezza dottrina. Su 400 istanti del 2026 lo stesso grado
+  capita in 120 figure, entro 1° in 223. Un predicato sarebbe una voce sua, da pp. 90-92
+  intere.
+
 ## Le scuole occidentali
 
 - **Le dignità occidentali: due colonne di default, le scuole a richiesta,
@@ -199,6 +207,12 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 ## Il motore e le risposte
 
+- **La CLI rifiuta le opzioni che un comando non legge.** 0.36.0, 30 novembre 2026: ignorate
+  davano la risposta a un'altra domanda (`--oraria 7 --date …` era la figura di adesso). La
+  tavola è in `cli-opzioni.ts`.
+- **Le avvertenze del tema stanno sotto i transiti**, ovunque, precedute da «Tema natale:»
+  (`natalWarnings` nel JSON MCP): chi legge i transiti il tema non ce l'ha davanti. 0.35.0.
+
 - **I transiti attivi non hanno un'interfaccia web, né un punteggio.**
   `find_active_transits`, `/api/transits/active` e `--attivi` servono agli
   agenti e alla riga di comando: la pagina e la tabella Svelte no. E nessun
@@ -262,8 +276,13 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   esporre il server, e `/privacy` dice che vede le richieste in chiaro, dati di
   nascita compresi. I rapporti d'errore NEL restano accesi e si dichiarano
   (prima si era detto di spegnerli): possono portare l'indirizzo coi parametri,
-  anche per una risposta 400, e il testo lo dice. Il testo segue il server com'è, senza registro degli accessi: chi ne attiva uno
-  cambia prima l'informativa.
+  anche per una risposta 400, e il testo lo dice. Il testo segue il server com'è,
+  senza registro degli accessi: chi ne attiva uno cambia prima l'informativa. Il
+  proprietario l'ha riletto lo stesso giorno.
+
+- **Le tabelle larghe scorrono da sole, e nessuna colonna si nasconde.** Scelto dal
+  proprietario il 30 novembre 2026 (voce 56): in una tabella di dignità ogni colonna è una
+  regola della scuola. Solo la distribuzione abbrevia le intestazioni, alla vista.
 
 - **La prosa del sito si rivede con la skill di scrittura italiana anti
   pattern AI, senza «anima» decorativa.** Chiesto dal proprietario il 30

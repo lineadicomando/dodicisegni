@@ -28,7 +28,7 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - per spegnere il server di sviluppo lanciato in sottofondo si usa la porta
   (`fuser -k 5173/tcp`, o `kill $(lsof -ti tcp:5173)`), **mai** `pkill -f`
   con qualcosa del comando: il comando che lo lancia contiene la stessa
-  stringa e chiude anche la shell (è successo ancora il 30 novembre). E prima di
+  stringa e chiude anche la shell (è successo più volte). E prima di
   provare il server compilato (`npm start -w @dodicisegni/web`) va rifatto
   `npm run build`: `apps/web/build` non è nel repo e resta com'era all'ultima
   build, che può essere di settimane prima.
@@ -52,7 +52,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   test/canonico.test.ts -u` dentro `packages/core`, e la versione muove la
   seconda cifra (`CLAUDE.md`, *La versione*), anche quando a cambiare è solo
   il testo di un'avvertenza o di una fonte. È calcolato con Moshier e senza
-  stelle fisse, apposta.
+  stelle fisse, apposta. Dal 30 novembre copre anche le ricerche su un arco
+  (`ricerche.json`) e il testo compatto (`compatto.txt`).
 - i test che leggono le stelle fisse vogliono `packages/core/ephe/sefstars.txt`,
   che `npm run ephe:download -w @dodicisegni/core` scarica (133 KB); senza,
   vengono saltati e non falliscono.
@@ -65,6 +66,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   il 27 novembre alla prova della Luna cosignificatrice (5069 ms), che ora
   ha un tetto suo di 20 secondi: una prova lenta che cade sulla CI si
   rilancia (`gh run rerun <id> --failed`) e, se è un tetto, le si dà il suo.
+- un fallimento per tempo si riconosce dai millisecondi poco sopra 5000: il 30 novembre è
+  toccato anche a `canonico`, `figura` e `mcp`.
 - `vitest` non mostra i `console.log` delle prove che passano: per guardare
   un valore lo si scrive in un file sotto `/tmp`.
 - le prove passano dal controllo dei tipi (`tsconfig.test.json` in `core`, `mcp`,
@@ -87,6 +90,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - la CLI vuole le opzioni lunghe per tutto: `--date`, `--time`, `--lat`,
   `--lon`, `--tz`. Le dignità di una scuola si vedono con `--dignita
   <scuola>` e una nascita con l'ora, perché ci sia la setta.
+- un'opzione nuova della CLI va anche nella tavola di `cli-opzioni.ts`, o il comando la
+  rifiuta; `cli.test.ts` la prova.
 - gli istanti che le ricerche danno (`exact`) sono al minuto: un confronto con
   un istante chiesto non sa rispondere dentro quel minuto, e va deciso con la
   posizione del corpo (`INCERTEZZA` in `corso.ts`).
@@ -104,20 +109,37 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   (`docs/archivio/sessioni-fino-al-14-novembre-2026.md`). I campi legati
   con `bind:value` si cambiano assegnando `.value` e lanciando un evento
   `input` con `bubbles: true`.
+- un istante locale del motore si scrive con `formatLocalInstant`, `formatLocalDay` o
+  `formatWindow` (`lib/format.ts`), mai con `Date`, che lo converte nel fuso del browser.
+- un elenco con la frase come chiave (`{#each x as frase (frase)}`) lascia la pagina vuota
+  se una frase c'è due volte: si rende unico prima, come in `Risultato.svelte`.
+- una richiesta si compone dai parametri di ciò che è a schermo (`mostrati`), fermati prima
+  dell'`await`; una ricerca lunga si ferma (`Corsa.ferma`) quando il quadro cambia.
+- dopo una build, in `localhost` risponde il service worker di prima: si toglie la
+  registrazione e si svuotano le cache, poi si ricarica.
 - il server MCP del browser può riavviarsi fra una chiamata e l'altra, e gli
   id delle pagine cambiano: si riapre la pagina e si rimette l'emulazione.
-- un SVG dentro la pagina non dipinge il fondo (`fondo: false`): a finestre
-  dispari il suo bordo cade a mezzo punto, e il rettangolo opaco lascia lì
-  una colonna semitrasparente, che sullo schermo del proprietario (Wayland)
-  era una riga. Che c'entri lo strato a sé di `.ruota` (appesa) è dedotto.
-  Le schermate DevTools la nascondono (RGB): si vede nel canale alfa di una
-  schermata vera, o come un livello di scarto in quelle della VM
-  (`cmdln-vm-test`, non `omitBackground`) a 1227 o 1229 punti. Il proprietario non
-  la vede più (30 novembre 2026).
+- un SVG dentro la pagina non dipinge il fondo (`fondo: false`): a finestre dispari il
+  rettangolo opaco lasciava al bordo una colonna semitrasparente, che sullo schermo del
+  proprietario (Wayland) era una riga. Non si vede più; le schermate DevTools la nascondono,
+  si vede nel canale alfa di una schermata vera o nella VM (`cmdln-vm-test`).
 - il menù dell'interfaccia va su due righe da tre sotto i 38rem
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
   a 360, 560 e 610 punti, con la voce attiva nella prima riga.
+
+## Il desktop e il server
+
+- il pacchetto **non** si lancia con `--version`: apre l'applicazione, sul profilo vero.
+- si prova senza toccare schermo e profilo: `npx electron-builder --linux dir
+  -c.directories.output=/tmp/…`, l'`app.asar` sostituito da una cartella `app/` con
+  `dist`, `preload.cjs`, `splash.html` e un modulo che risponde ai dialoghi e poi importa
+  `dist/main.js`; `weston --backend=headless`, `--ozone-platform=wayland --no-sandbox`,
+  `XDG_CONFIG_HOME` a parte, `GEONAMES_BASE_URL` su un server locale.
+- Cloudflare tiene per ore i file senza impronta (`/service-worker.js`): per questo la
+  registrazione porta la build nell'indirizzo.
+- l'informativa descrive la configurazione vera del server: se cambia il proxy, i log o
+  Cloudflare si cambia anche `/privacy`.
 
 ## Le superfici di una dottrina
 

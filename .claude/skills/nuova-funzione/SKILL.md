@@ -19,7 +19,8 @@ packages/core/src/<funzione>.ts     il calcolo
   ├── types.ts                      i tipi del risultato
   ├── index.ts                      l'export pubblico
   ├── format.ts                     formatXxxCompact, la resa densa per gli agenti
-  └── cli.ts                        le opzioni di dodicisegni
+  ├── cli.ts                        le opzioni di dodicisegni
+  └── cli-opzioni.ts                la tavola di ciò che ogni comando legge: il resto si rifiuta
 packages/core/test/<funzione>.test.ts   obbligatorio
 
 apps/web/
@@ -69,7 +70,7 @@ che diverge. Il README tiene descrizione, licenza e comandi, e basta.
    nuova muove la terza; se cambia anche una risposta che c'era, la seconda,
    e lo dice il fascicolo canonico (`test/canonico.test.ts` in `core`), che
    allora fallisce. Se la funzione è un'opzione nuova che si chiede per nome,
-   aggiungi un suo caso al fascicolo.
+   aggiungi un suo caso al fascicolo, e il suo `formatXxxCompact` a `compatto()`.
    Poi il tag annotato `v<numero>` su quel commit.
 
 ## I commit
