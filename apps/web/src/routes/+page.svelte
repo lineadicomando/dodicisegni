@@ -321,7 +321,7 @@
             giorno e dell'ora e il corso della Luna: da chi si separa («a») e a chi
             applica («ad»); «vac.» vuol dire fuori dalle orbite di p. 107, una lettura
             nostra. Sottolineati i significatori e in tinta la casa del quesito, che
-            Lilly non segna.
+            Lilly non segna. Scegli un corpo, qui o nelle tabelle, per evidenziarlo.
           </p>
         {:else}
           <p class="suggerimento istruzione">

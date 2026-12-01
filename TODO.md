@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 1° dicembre 2026: versione **0.42.0** (tag `v0.42.0`), pubblicata su
+Al 1° dicembre 2026: versione **0.42.1** (tag `v0.42.1`), pubblicata su
 https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a `origin`, o
 avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e deploy li
 chiede il proprietario (`CLAUDE.local.md`).

@@ -330,7 +330,8 @@
           <p class="suggerimento istruzione">
             La figura di <em>Christian Astrology</em>, p. 33: la cuspide è la linea, e i
             pianeti stanno nella casa della loro longitudine. Le case sono quelle del
-            sistema scelto; Lilly usa Regiomontano.
+            sistema scelto; Lilly usa Regiomontano. Scegli un corpo, qui o nelle tabelle,
+            per evidenziarlo.
           </p>
         {:else if chart.aspects.length > 0}
           <p class="suggerimento istruzione">
