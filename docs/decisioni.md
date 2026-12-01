@@ -8,26 +8,6 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 ## L'oraria
 
-- **La figura di Lilly e il suo cartiglio.** Scelto dal proprietario il 30
-  novembre 2026, con la voce 52 (0.30.1). Lilly non scrive la regola del
-  corso della Luna nel cartiglio; la lettura, provata su dieci figure
-  (pp. 35, 177, 200, 219, 240, 286, 385, 399, 437, 439), è: l'ultima
-  separazione nel segno e **fino a due applicazioni**; **«vac»** quando
-  l'aspetto c'è ma fuori dalle orbite di p. 107. Cinque cartigli tornano
-  come stampati; a pp. 219, 240 e 437 il motore scrive un'applicazione in
-  più; a pp. 286 e 399 un «vac» che Lilly non scrive (a p. 399 Lilly ha
-  anche una seconda separazione). Le alternative scartate: «vac» solo senza
-  aspetti nel segno, o dal verdetto della Luna vuota di allora, che non
-  riproducono nessuno dei due «vac» stampati. La seconda applicazione Lilly la scrive
-  quando segue la prima di poche ore, ma una soglia non ha un autore.
-  Che un aspetto sia in orbita lo dice `chart.aspects`, senza una seconda
-  tavola (`cartiglioLuna` in `packages/ruota/src/figura.ts`).
-  La Parte di Fortuna arriva alla sola ruota della pagina, dalle condizioni:
-  nessuna risposta cambia. La figura vale anche per il tema natale con la
-  scuola di Lilly, dove il cartiglio non ha il corso della Luna (pp. 500 e
-  742). La scelta del disegno non sta nell'indirizzo, come lo stile del
-  quadro vedico. Significatori e casa del quesito evidenziati sono nostri.
-
 - **La Luna vuota di Lilly guarda l'istante.** Scelto dal proprietario il 30
   novembre 2026, con la voce 58 (0.34.0). Di p. 112 («nor doth forthwith,
   during his being in that Signe, apply to any other») vale «forthwith»: è
@@ -40,17 +20,6 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   di chi lascia («totally seperated», p. 110): a p. 439 la vuota non ci sarebbe
   mai. Sulla Luna del 2026 è vuota il 17,1% del tempo (3,4% prima, 24,5% la
   moderna). Il cartiglio non cambia.
-
-- **La linea del corso.** Scelto dal proprietario il 30 novembre 2026, con
-  la voce 53 (0.30.2). Scala per eventi, comune a tutte le linee, perché i
-  modi dipendono dall'ordine fra corpi diversi: un tempo proporzionale
-  schiaccia la Luna (1-2 giorni) contro Saturno (fino a 530), e una scala
-  per riga non lascia confrontare le righe. In verticale, per stare a 360
-  punti con le date. Per corpo tre separazioni, otto eventi futuri e il
-  cambio di segno, senza gli incontri con la Luna sulle linee degli altri;
-  gli eventi dei modi sempre, e il disegno dice quanti ne restano fuori. In
-  `packages/ruota`, con rotta, tool e CLI. È nostra e non di Lilly: perfezioni
-  e impedimenti hanno lo stesso colore.
 
 - **L'oraria: scuole a pacchetti, e Lilly per prima.** Deciso il 18 e il
   27 ottobre 2026 con la voce 17, chiusa il 30. Un substrato neutro, il
@@ -114,14 +83,6 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   diversamente: quelle oltre p. 296 non sono state cercate, tranne il
   cap. LIX.
 
-- **Gli antiscia si disegnano, e il disegno non dice quali «cadono su» qualcosa.** Scelto
-  dal proprietario il 30 novembre 2026 (voce 54). «Same degree» ha tre luoghi (pp. 90, 164,
-  186), ma p. 187 ne usa uno «neer», che col motore sono 3°00' e non ha soglia nel testo; e
-  p. 90 conta anche chi «casteth any Aspect» all'antiscion, p. 92 gli dà una natura: un
-  predicato sul solo grado sarebbe mezza dottrina. Su 400 istanti del 2026 lo stesso grado
-  capita in 120 figure, entro 1° in 223. Un predicato sarebbe una voce sua, da pp. 90-92
-  intere.
-
 - **I raggi alle cuspidi: entro la metà dell'orbita del pianeta, p. 208.** Scelto dal
   proprietario il 30 novembre 2026, con la voce 60 (0.38.0). P. 208 ha due gradi, l'aspetto
   al segno e «more properly to the degree ascending, within the moyity of his owne Orbs»:
@@ -132,6 +93,47 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   436) cadono nel segno. Contati su otto figure, la metà tiene 13 nominati su 17 e 26 taciuti, il
   segno 17 e 93: per questo il solo segno resta fuori. Il partile non è richiesto (p. 455;
   p. 473 lo dice apposta). Le tavole intere: `git show a9df22c:docs/voci/60-raggi-alle-cuspidi.md`.
+
+## I disegni di Lilly
+
+- **La figura di Lilly e il suo cartiglio.** Scelto dal proprietario il 30
+  novembre 2026, con la voce 52 (0.30.1). Lilly non scrive la regola del
+  corso della Luna nel cartiglio; la lettura, provata su dieci figure
+  (pp. 35, 177, 200, 219, 240, 286, 385, 399, 437, 439), è: l'ultima
+  separazione nel segno e **fino a due applicazioni**; **«vac»** quando
+  l'aspetto c'è ma fuori dalle orbite di p. 107. Cinque cartigli tornano
+  come stampati; a pp. 219, 240 e 437 il motore scrive un'applicazione in
+  più; a pp. 286 e 399 un «vac» che Lilly non scrive (a p. 399 Lilly ha
+  anche una seconda separazione). Le alternative scartate: «vac» solo senza
+  aspetti nel segno, o dal verdetto della Luna vuota di allora, che non
+  riproducono nessuno dei due «vac» stampati. La seconda applicazione Lilly la scrive
+  quando segue la prima di poche ore, ma una soglia non ha un autore.
+  Che un aspetto sia in orbita lo dice `chart.aspects`, senza una seconda
+  tavola (`cartiglioLuna` in `packages/ruota/src/figura.ts`).
+  La Parte di Fortuna arriva alla sola ruota della pagina, dalle condizioni:
+  nessuna risposta cambia. La figura vale anche per il tema natale con la
+  scuola di Lilly, dove il cartiglio non ha il corso della Luna (pp. 500 e
+  742). La scelta del disegno non sta nell'indirizzo, come lo stile del
+  quadro vedico. Significatori e casa del quesito evidenziati sono nostri.
+
+- **La linea del corso.** Scelto dal proprietario il 30 novembre 2026, con
+  la voce 53 (0.30.2). Scala per eventi, comune a tutte le linee, perché i
+  modi dipendono dall'ordine fra corpi diversi: un tempo proporzionale
+  schiaccia la Luna (1-2 giorni) contro Saturno (fino a 530), e una scala
+  per riga non lascia confrontare le righe. In verticale, per stare a 360
+  punti con le date. Per corpo tre separazioni, otto eventi futuri e il
+  cambio di segno, senza gli incontri con la Luna sulle linee degli altri;
+  gli eventi dei modi sempre, e il disegno dice quanti ne restano fuori. In
+  `packages/ruota`, con rotta, tool e CLI. È nostra e non di Lilly: perfezioni
+  e impedimenti hanno lo stesso colore.
+
+- **Gli antiscia si disegnano, e il disegno non dice quali «cadono su» qualcosa.** Scelto
+  dal proprietario il 30 novembre 2026 (voce 54). «Same degree» ha tre luoghi (pp. 90, 164,
+  186), ma p. 187 ne usa uno «neer», che col motore sono 3°00' e non ha soglia nel testo; e
+  p. 90 conta anche chi «casteth any Aspect» all'antiscion, p. 92 gli dà una natura: un
+  predicato sul solo grado sarebbe mezza dottrina. Su 400 istanti del 2026 lo stesso grado
+  capita in 120 figure, entro 1° in 223. Un predicato sarebbe una voce sua, da pp. 90-92
+  intere. Nella bi-ruota non ci sono: lì ci sono i transiti.
 
 ## Le scuole occidentali
 

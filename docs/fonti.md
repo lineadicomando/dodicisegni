@@ -79,6 +79,11 @@ Come si è fatta la revisione di Lilly (voce 49), e funziona per le altre:
   (in Lilly la s lunga è una `f`: `Afpeft`, `abfciffion`), poi si rende la
   pagina dal PDF (`pdftoppm -f N -l N -r 200 -jpeg -singlefile`) e la si
   legge; la mappa fra pagina stampata e pagina del PDF è nella `FONTE.md`;
+- una regola si cerca anche con le parole che la misurano, non solo col nome della cosa: quella
+  dei raggi alle cuspidi (p. 208) non dice «cusp» ma «degree ascending» e «moyity». Le
+  varianti dell'OCR di Lilly: `Culp`, `Cufp` per *cusp*, `call`, `calling` per *cast*,
+  `moyity`; si cerca in `ocr.txt` e nel testo di `pdftotext -layout scansione.pdf`, che ne dà
+  di più. Una pagina si legge intera: un ritaglio perde il capo o la fine della riga;
 - una figura di Lilly si ricalcola col motore compilato
   (`packages/core/dist/index.js`, `computeHoraryLilly` e `findSignCourse`)
   in uno script sotto `/tmp`: le conversioni di data e ora sono in

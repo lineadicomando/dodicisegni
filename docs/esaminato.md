@@ -35,8 +35,12 @@ l'equazione del tempo (nel novembre 1645, le 11:45); nel PDF locale la
 pagina stampata N è la PDF N + 34 (verificato fino a p. 482), salvo la numerazione
 disordinata di pp. 182-185; le figure si trovano
 con miniature delle pagine, perché l'OCR non le legge. Sono state cercate e
-lette tutte le figure fra le pagine PDF 200 e 330 (stampate 166-296); il
-libro II continua oltre, e lì non sono state cercate.
+lette tutte le figure fra le pagine PDF 200 e 330 (stampate 166-296); le
+altre del libro II sono quelle elencate sotto, *Le rappresentazioni
+grafiche*, viste a miniatura e in parte lette (voci 52 e 60). Una cuspide si misura
+sul grado **stampato**: l'ora di Lilly e la nostra differiscono di minuti, e col
+motore slitta di gradi (p. 162: Ascendente 11°33' ♋ stampato, 9°21' calcolato);
+i pianeti combaciano entro pochi primi.
 
 **Le tavole di Lilly, rilette il 14 novembre 2026 (voce 49).** Le tavole di
 pp. 104, 115 e 145, i moti medi di pp. 57-80 e le soglie di pp. 113 e 122
@@ -50,8 +54,8 @@ un luogo del libro II in cui Lilly le applica diversamente.
 
 **Le rappresentazioni grafiche in *Christian Astrology*.** Cercate il 30
 novembre 2026 su tutte le 894 pagine del PDF, a miniatura, guardando poi da
-vicino quelle che le voci 52-55 citano: la figura quadrata col cartiglio (52,
-chiusa) e il corso (53, chiusa), gli antiscia (54) e lo speculum (55, chiusa senza farlo).
+vicino quelle che le voci 52-55 citano: la figura quadrata col cartiglio, il
+corso, gli antiscia (fatti) e lo speculum (non fatto, sotto).
 Lasciate: le cornici tonde, stellate e ornate (pp. 177, 196, 385, 399, 437,
 439: stesso contenuto della quadrata); la conta delle testimonianze pro e
 contro (p. 241: pesarle è già giudicare); la tavola per i giorni critici
@@ -61,7 +65,7 @@ traccia linee d'aspetto in nessuna delle figure guardate da vicino. Figure
 viste a miniatura oltre quelle già lette, in pagine del PDF (la stampata è
 N − 34 dove si è controllato): 419, 423, 424, 426, 429, 431, 433, 435, 449,
 451, 453, 455, 470, 471, 473, 476, 486, 489, 501, 502, 504, 505, 507 (libro
-II); 534, 770, 776 (libro III). Se una dottrina nuova le chiede, si parte da
+II; lette poi 419, 426, 433, 470, 471, 473, 486, 489 e 507); 534, 770, 776 (libro III). Se una dottrina nuova le chiede, si parte da
 qui.
 
 **Lo speculum di p. 509.** Voce 55, chiusa dal proprietario il 30 novembre 2026 senza
@@ -165,70 +169,20 @@ aggiungere `name` per zittire l'avviso va ricordato che un browser che ricorda
 date e luoghi di nascita costruisce lo stesso archivio che il service worker si
 rifiuta di costruire (`lib/cache-policy.ts`).
 
-## La revisione del 13 novembre 2026
+## La revisione del codice
 
-**La revisione del 13 novembre 2026: letto e trovato a posto.** Tre letture
-dell'intero progetto (motore, `apps/web`, i pacchetti minori col desktop),
-con prove eseguite sul server compilato in locale e circa settanta chiamate
-ai tool MCP. I difetti sono le voci 35-48; ciò che non era stato letto, la voce 49
-(sotto). Questo è ciò che è stato controllato senza trovare
-niente, e non va ricontrollato finché il codice lì non cambia:
-- *i vincoli di `CLAUDE.md`*: nessun `async`, timer o Promise in
-  `packages/core/src`, CLI compresa; nessuna scrittura sul contesto in cache
-  (`zodiacContext` copia, i chiamanti copiano `warnings`); nel client solo
-  `import type` da `core`; `ruota/png` solo in `lib/server/wheel-response.ts`;
-  nessuna tabella Svelte riceve `NatalChart`; `lettura` senza import né
-  dipendenze; `ruota/src` senza `core`;
-- *SQL e iniezione*: tutto parametrizzato, `%` e `_` del `LIKE`
-  neutralizzati, `limit` chiuso a 50; i due `{@html}` (`Meta.svelte`, JSON-LD
-  con `<` neutralizzato; `QuadroVedico.svelte`, SVG senza stringhe
-  dell'utente); in `ruota` l'unica stringa esterna è `label`, con escape;
-  l'HTML reso dal server non contiene niente della query; nell'importazione
-  nessun nome di voce degli zip diventa un percorso;
-- *service worker e cache*: `/api` escluso, chiave per percorso, il corpo
-  conservato senza dati di nascita; `cache-control: private` sulle risposte
-  con una nascita e `no-store` su «adesso»;
-- *MCP*: nessuna scrittura su stdout fuori dal protocollo; ogni gestore
-  restituisce `isError`, nessuna eccezione esce; date, ore e fusi malformati
-  danno `ChartError` leggibili;
-- *desktop* (eseguito il 30 novembre): server su `127.0.0.1`, `nodeIntegration`,
-  `contextIsolation` e `sandbox` ai default sicuri, `window.open` negato,
-  `will-navigate` confinato all'origine interna, solo http(s) verso
-  `shell.openExternal`, server chiuso su `will-quit`;
-- *il motore ai bordi*: anni 0000, 0001 e 9999, 30 febbraio, `23:60`, l'ora
-  inesistente compreso il giorno saltato di Apia, il navamsa ai gradi tondi,
-  l'arco rovesciato, la terminazione di `bisect`, della sezione aurea e dei
-  cicli delle albe, la cache di `initEphemeris` (una voce sola);
-- *il disegno*: nessun `NaN` in 288 quadri vedici (nove graha in un segno,
-  ogni lagna e stile) né nelle ruote con uno stellium a cavallo di 0°, senza
-  case o senza corpi; i tetti alla larghezza del PNG e all'arco
-  dell'elezione reggono;
-- *`npm audit`*: le due segnalazioni che arrivano in produzione (`hono`)
-  riguardano il trasporto HTTP dell'SDK MCP, che qui non si usa.
-
-Lo farebbe riaprire una modifica alla catena di calcolo, al pool, al service
-worker o a `main.ts` del desktop.
-
-## La revisione chiusa il 30 novembre 2026
-
-Voce 49: ciò che il 13 novembre non era stato letto, riga per riga (0.27.0-0.37.1). I
-difetti sono nelle versioni; il racconto in `docs/archivio/sessioni-voce-49-righe-2-9.md`
-e `sessioni-voce-49-riga-1.md`. La vedica no: è congelata.
-
-**A posto, da non rifare finché il codice lì non cambia**: `ruota` (`glyphs.ts`,
-`types.ts`, i tre PNG di produzione con tutti i glifi); in produzione nessuna data di
-nascita nei log di Caddy e dei container, `/api` fuori dalla cache di Cloudflare, rinvii di
-un salto; GeoNames con risposte HTML, vuote o troncate; il desktop (importazione interrotta,
-fallita, intera, seconda istanza, server che cade, collegamenti esterni); collegamenti
-interni, `id` doppi, esportazione SVG e PNG, ricerca del luogo e ruota da tastiera,
-Lighthouse a 100 di accessibilità su oraria, natale e cielo.
+Fatta il 13 novembre 2026 (voci 35-48) e chiusa il 30 (voce 49); la vedica no, è congelata.
+Che cosa è risultato a posto, e non va rifatto finché il codice lì non cambia (vincoli, SQL,
+cache, MCP, desktop, il motore ai bordi, i disegni, la produzione):
+`docs/archivio/revisione-del-codice.md`. Il racconto: `docs/archivio/sessioni-voce-49-*.md`.
 
 **Lasciato com'è, sapendolo**: `separations` del corso non sta nel testo compatto (c'è
 l'ultima); il JSON di `find_sky_events` dà una lista vuota per ciò che `include` non chiede;
 gli aspetti minori non entrano nel calendario della pagina Cielo; nel testo compatto
 dell'oraria l'avvertenza della figura si legge due volte; la CLI non ha un tetto a
 `--larghezza`; molti export di `core` non li usa nessun pacchetto (sono la libreria);
-`⚺ ⚻ ⚼` mancano in DejaVu Sans, e nessun disegno li usa.
+`⚺ ⚻ ⚼` mancano in DejaVu Sans, e nessun disegno li usa; `/api/transits/wheel` ignora
+`antiscia` invece di rifiutarlo (il tool MCP e la CLI lo rifiutano).
 
 **Mai provati**: gli appunti e il dialogo di salvataggio nel desktop, l'AppImage montata,
 Windows; i rapporti NEL in un browser vero; la certificazione di Cloudflare sul sito del

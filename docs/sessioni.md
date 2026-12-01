@@ -24,16 +24,16 @@ vecchie, in `docs/archivio/`:
   `lavorare.md` e nella skill `nuova-funzione`.
 - **30 novembre 2026, voce 60 (0.38.0).** La prima passata, sulle sole parole «cusp» e
   «behold», faceva cadere la metà dell'orbita in tre casi; la regola è uscita cercando
-  «moyity» e «degree ascending» con le varianti dell'OCR: p. 208. Scelta la (a). Una cuspide
-  si misura sul grado stampato: col motore slitta di gradi (p. 162, da 11°33' a 9°21' ♋). A 360
-  punti la tabella dei raggi sta nei 320.
-- **30 novembre 2026, voce 56 (nessuna versione).** `TabellaLarga.svelte` attorno a dignità,
-  condizioni, distribuzione, aspetti, elezione e calendari. A 360 punti tutte le pagine stanno
-  nei 360. La voce non aveva misurato i calendari: passaggi 541, incontri del cielo 524,
-  e lì allargava anche un `1fr` della griglia. A 1280 Bonatti (561 in una colonna di 510) è
-  intera come prima. Lighthouse a 100, tastiera e stampa provate.
-- **30 novembre 2026, voce 54 (0.38.1).** I glifi degli antiscia stanno fra lo zodiaco e il
-  cerchio delle case, coi numeri: posati tutti insieme nell'ordine dei gradi (`posa` in
-  `wheel.ts`), perché spinti uno alla volta le lineette si scavalcavano; su 40 domande mai
-  su un numero o una cuspide, e mai a 15° dal loro grado. La bi-ruota non li ha: lì ci sono i
-  transiti. La tavola di p. 181, il «neer» di p. 187 e i due di p. 164 sono prove.
+  «moyity»: p. 208. Scelta la (a) fra quattro strade. Le tavole: `docs/decisioni.md`.
+- **30 novembre 2026, voce 56 (nessuna versione).** `TabellaLarga.svelte`. La voce non aveva
+  misurato i calendari (passaggi 541, incontri del cielo 524, più un `1fr` nella griglia). A
+  1280 Bonatti (561 in una colonna di 510) è intera come prima. Lighthouse a 100.
+- **30 novembre 2026, voce 54 (0.38.1).** I glifi degli antiscia si posano tutti insieme,
+  nell'ordine dei gradi (`posa` in `wheel.ts`): spinti uno alla volta le lineette si
+  scavalcavano. Prove: la tavola di p. 181, p. 187, p. 164, e 40 domande a tappeto.
+- **30 novembre 2026, push e deploy.** La 0.38.1 è pubblicata e verificata su tutti e due i
+  domini; col sito si è ricostruito anche il servizio `motore` di dodicicase, che è quindi
+  alla 0.38.1.
+- **1 dicembre 2026, documenti.** Revisione di fine sessione: `CLAUDE.md` e `TODO.md` accorciati,
+  i disegni di Lilly in una sezione loro di `decisioni.md`, la revisione del codice in
+  `docs/archivio/revisione-del-codice.md`.

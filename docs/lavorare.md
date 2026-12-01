@@ -127,10 +127,12 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
   a 360, 560 e 610 punti, con la voce attiva nella prima riga.
-
 - una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`;
   la griglia che la contiene vuole `minmax(0, 1fr)`, perché `1fr` si allarga con lei, e un
   testo `.nascosto` in una cella vuole un antenato `position: relative`, o allarga la pagina.
+- la larghezza di più pagine a 360 punti si misura in una volta con degli `iframe` sulla
+  stessa origine (`documentElement.scrollWidth`): le intestazioni del sito lo permettono. I
+  calendari e le ricerche lunghe compaiono solo dopo il loro pulsante: si preme e si rimisura.
 
 ## Il desktop e il server
 
@@ -173,6 +175,10 @@ Dove è passata la figura di Lilly (voce 52), nell'ordine:
 - i conteggi scritti a mano: `grep -rniE 'tredici tool|quindici'` su
   `*.md`, `seo.ts` e la skill `nuova-funzione`.
 
+Uno strato sulla ruota (gli antiscia, voce 54) sta in `wheel.ts` (posizioni), `svg.ts` (file) e
+`ChartWheel.svelte` (pagina), che condividono solo le posizioni; l'interruttore è un componente
+a parte, e la CLI passa da `scriviDisegno` e da `cli-opzioni.ts`.
+
 ## Chiudere e aprire una voce
 
 Chiudere: togliere la riga dal `TODO.md`, `git rm` del suo file in
@@ -192,5 +198,5 @@ passa in `docs/archivio/`, e l'elenco in testa al file lo dice. Nei documenti
 niente numeri di riga del codice: scadono, il nome del simbolo no.
 
 Aprire: il contrario, col numero dopo l'ultimo (il `TODO.md` dice quale), e
-un file in `docs/voci/<numero>-<nome>.md` che dica priorità, come
+un file in `docs/voci/<numero>-<nome>.md` (la cartella sparisce quando è vuota) che dica priorità, come
 riprodurre, quale cifra muove e come si verifica.

@@ -11,7 +11,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 
 | | |
 |---|---|
-| `docs/voci/<n>-<nome>.md` | una voce aperta per intero |
+| `docs/voci/<n>-<nome>.md` | una voce aperta per intero (nessuna, se la cartella non c'è) |
 | `docs/vincoli.md` | il perché di ogni vincolo e delle regole della versione |
 | `docs/decisioni.md` | le scelte già prese, da non ridiscutere, per ambito |
 | `docs/esaminato.md` | cose cercate o controllate e lasciate stare, per ambito |
@@ -19,7 +19,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `docs/fonti.md` | come si salvano e si leggono le fonti testuali |
 | `docs/storia.md` | in quale commit si rilegge una voce chiusa; che cosa ha portato ogni versione |
 | `docs/sessioni.md` | il racconto delle ultime sessioni |
-| `docs/archivio/` | sessioni e versioni più vecchie (l'elenco in `sessioni.md`); `vedica.md`, le scelte e gli inciampi del Jyotisha |
+| `docs/archivio/` | sessioni e versioni più vecchie (l'elenco in `sessioni.md`); `revisione-del-codice.md`; `vedica.md` |
 
 ## Mappa
 
@@ -112,21 +112,16 @@ Le ragioni, per intero, in `docs/vincoli.md`.
 
 Le regole per intero in `docs/vincoli.md`, *La versione*.
 
-- **Un numero solo**, nel `version` di ogni `package.json` e del lockfile
-  (`apps/web/src/lib/version.test.ts` lo controlla). Si cambia con `npm
-  version <numero> --workspaces --include-workspace-root
-  --no-git-tag-version --allow-same-version`.
-- **Quale cifra**, vince il primo sì: una risposta che c'era cambia (valore,
-  campo, parametro, indirizzo spostato) → **seconda**; arriva qualcosa che
-  nessun indirizzo dava → **terza**; niente di visibile (commenti, test,
-  `docs/`) → **nessuna**. Alla prima domanda risponde il fascicolo canonico
-  (`packages/core/test/canonico.test.ts`): un file di `test/canonico/` che
-  cambia (JSON o testo compatto) è un sì, e si riscrive con `npx vitest run test/canonico.test.ts
-  -u` dentro `packages/core`.
-- **Il cambio viaggia col commit che lo guadagna** (l'ultimo, se la funzione
-  è spezzata), con la riga in `docs/storia.md` e il tag annotato
-  `v<numero>`, messaggio `dodicisegni <numero> — <oggetto del commit>`. Push
-  e deploy solo quando il proprietario li chiede (`CLAUDE.local.md`).
+- **Un numero solo**, in ogni `package.json` e nel lockfile: `npm version <numero>
+  --workspaces --include-workspace-root --no-git-tag-version --allow-same-version`.
+- **Quale cifra**, vince il primo sì: una risposta che c'era cambia (valore, campo,
+  parametro, indirizzo spostato) → **seconda**; arriva qualcosa che nessun indirizzo dava →
+  **terza**; niente di visibile → **nessuna**. Alla prima domanda risponde il fascicolo
+  canonico: un file di `packages/core/test/canonico/` che cambia è un sì, e si riscrive con
+  `npx vitest run test/canonico.test.ts -u` dentro `packages/core`.
+- **Il cambio viaggia col commit che lo guadagna** (l'ultimo, se la funzione è spezzata), con
+  la riga in `docs/storia.md` e il tag annotato `v<numero>`, messaggio `dodicisegni <numero> —
+  <oggetto del commit>`. Push e deploy solo quando il proprietario li chiede.
 
 ## Stile
 
