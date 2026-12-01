@@ -156,6 +156,21 @@ cielo, che porta la scuola anche senza nascita (`/api/sky`, `compute_sky`,
 la pagina Cielo): l'elenco completo, con quello che nessun test controlla,
 sta nel commento in testa a `packages/core/src/dignita-tema.ts`.
 
+### Un campo nuovo dell'oraria
+
+Dove sono passati `rays`, `ascensions` e `beyondSign` (voci 60, 61, 63), nell'ordine:
+
+- `core`: il tipo e il campo di `HoraryLilly` (`types.ts`), l'export in `index.ts`, il calcolo in `oraria-lilly.ts`
+  con una voce in `HORARY_LILLY_READINGS` e le pagine in `HORARY_LILLY_SOURCE`, `formatHoraryCompact`, le prove sulle
+  figure di Lilly, il fascicolo canonico. È lungo: si legge per simbolo;
+- `web`: una tabella `Horary…Table.svelte` messa in `routes/+page.svelte`, il commento di `api/horary/+server.ts`,
+  `metodo/+page.svelte`;
+- `mcp`: la descrizione di `compute_horary` e la sua riga in `server.test.ts`; `lettura`: `oraria.ts` e
+  `lettura.test.ts`.
+
+Una regola si misura prima su un campione (240 domande di Roma del 2026, con uno script che importa
+`packages/core/dist/index.js`) e contro i luoghi della fonte; un luogo che la contraddice la ferma.
+
 ## Le superfici di un disegno
 
 Dove è passata la figura di Lilly (voce 52), nell'ordine:

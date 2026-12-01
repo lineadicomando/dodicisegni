@@ -37,7 +37,8 @@ disordinata di pp. 182-185; le figure si trovano
 con miniature delle pagine, perché l'OCR non le legge. Sono state cercate e
 lette tutte le figure fra le pagine PDF 200 e 330 (stampate 166-296); le
 altre del libro II sono quelle elencate sotto, *Le rappresentazioni
-grafiche*, viste a miniatura e in parte lette (voci 52 e 60). Una cuspide si misura
+grafiche*, lette anch'esse (voci 52, 60 e 63). P. 390 conta «a Semisextile» fra i significatori: il
+motore tiene i cinque aspetti di p. 125. P. 470 stampa nel cartiglio il □ per il △ del testo. Una cuspide si misura
 sul grado **stampato**: l'ora di Lilly e la nostra differiscono di minuti, e col
 motore slitta di gradi (p. 162: Ascendente 11°33' ♋ stampato, 9°21' calcolato);
 i pianeti combaciano entro pochi primi.

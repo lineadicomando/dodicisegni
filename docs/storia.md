@@ -79,15 +79,8 @@ il tag) stanno in `CLAUDE.md`, *La versione*. Se una risposta che c'era è
 cambiata lo dice il fascicolo canonico: un file di `test/canonico/` che
 cambia muove la seconda cifra.
 
-Dalla 0.1.0 alla 0.36.0: `docs/archivio/versioni-fino-alla-0.36.md`.
+Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
-| 0.37.0 | `partOfFortune.formula` nel tema, e nel testo compatto. Sul sito: l'oraria non resta vuota quando un'avvertenza c'è due volte; ore e finestre dei calendari nel fuso chiesto e non in quello del browser; le avvertenze del tema sotto i transiti e quelle delle ricerche; l'ayanamsa nel calendario del cielo; passaggi e calendario del quadro a schermo; case, ayanamsa ed equazione del tempo nelle righe di testa; niente prompt tropicale sotto un tema siderale; `-0°30'` è a Sud | 49 |
-| 0.37.1 | il desktop dice la ragione di un'importazione fallita, cancella i 205 MB scaricati quando è riuscita, e non promette più che senza località si lavori per coordinate; `/privacy` dice che il desktop calcola sul computer | 49 |
-| 0.38.0 | `rays` nell'oraria: i raggi dei sette alle dodici cuspidi (p. 208) e alla Parte di Fortuna (p. 145) entro la metà dell'orbita, con lato, scarto e moto; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura | 60 |
-| 0.38.1 | gli antiscia sulla ruota, spenti se non chiesti: un interruttore su oraria, tema e cielo con Lilly, `antiscia` in `/api/chart/wheel` e in `draw_chart_wheel`, `--antiscia` nella CLI; le tabelle larghe scorrono da sole sul telefono | 54, 56 |
-| 0.39.0 | le ascensioni lunghe e brevi nell'oraria (p. 92): `ascensions`, gli aspetti in orbita fra i significatori, e `ascension` nei raggi e nella perfezione per aspetto; a sud dell'equatore tace con un avviso, anche nella considerazione di p. 122; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura | 61 |
-| 0.40.0 | le letture dell'oraria sulle ascensioni dicono i controesempi di pp. 390 e 416 e il sestile fuori segno di p. 401; il documento di lettura li nomina | 63 |
-| 0.41.0 | il cartiglio della figura di Lilly scrive le separazioni e le applicazioni in orbita anche oltre il segno: tornano 18 cartigli stampati su 28, erano 9 | 63 |
 | 0.42.0 | `beyondSign` nell'oraria, gli aspetti fra significatori già in orbita che si compiono oltre il segno (pp. 250, 401, 471), e le condizioni di p. 446 nella collezione; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura. La pagina richiede di nuovo una risposta conservata da un'altra versione | 63 |

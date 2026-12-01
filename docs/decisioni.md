@@ -8,111 +8,69 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
 
 ## L'oraria
 
-- **La Luna vuota di Lilly guarda l'istante.** Scelto dal proprietario il 30
-  novembre 2026, con la voce 58 (0.34.0). Di p. 112 («nor doth forthwith,
-  during his being in that Signe, apply to any other») vale «forthwith»: è
-  vuota la Luna che adesso non applica a nessuno entro le metà delle orbite,
-  anche se più avanti nel segno lo farà. A p. 439-440 va a essere «vacua
-  cursus» prima di due quadrati dello stesso segno, e la lettura di prima
-  (niente da perfezionare nel segno, niente in orbita all'uscita) la diceva non
-  vuota. P. 385 torna; a p. 399 il verdetto è vuota e Lilly non lo scrive; p.
-  165 non torna con nessuna lettura. Non si chiede che sia fuori dall'orbita
-  di chi lascia («totally seperated», p. 110): a p. 439 la vuota non ci sarebbe
-  mai. Sulla Luna del 2026 è vuota il 17,1% del tempo (3,4% prima, 24,5% la
-  moderna). Il cartiglio non cambia.
+Le letture di dettaglio stanno nel codice (`HORARY_LILLY_READINGS`, `LILLY_CONDITIONS_READINGS`); qui ciò che il
+proprietario ha scelto e che cosa lo farebbe riaprire.
 
-- **L'oraria: scuole a pacchetti, e Lilly per prima.** Deciso il 18 e il
-  27 ottobre 2026 con la voce 17, chiusa il 30. Un substrato neutro, il
-  corso di `corso.ts`, con sopra le scuole, ciascuna intera e nominata; una
-  scuola nuova è un file accanto a `oraria-lilly.ts`. La casa del quesito è
-  un input obbligatorio, anche derivata: il motore non la sceglie. Le
-  considerazioni prima del giudizio sono predicati, mai un rifiuto. Non
-  entrano il sì o il no né la conversione dei gradi in giorni: li fa chi
-  legge, e `ORARIA` dice come li faceva Lilly. Il documento ha un registro
-  attribuito e non è un valore di `SISTEMI`. Il pool dei worker non serve:
-  una domanda costa due decimi di secondo.
+- **Scuole a pacchetti, e Lilly per prima** (18 e 27 ottobre 2026, voce 17). Un substrato neutro, il corso di
+  `corso.ts`, con sopra le scuole, ciascuna intera e nominata: una scuola nuova è un file accanto a
+  `oraria-lilly.ts`. La casa del quesito è un input obbligatorio, anche derivata. Le considerazioni prima del
+  giudizio sono predicati, mai un rifiuto. Non entrano il sì o il no né la conversione dei gradi in giorni: li
+  fa chi legge, e `ORARIA` dice come li faceva Lilly. Quel documento ha un registro attribuito e non è un valore
+  di `SISTEMI`. Niente pool dei worker: una domanda costa due decimi di secondo.
 
-- **Nel corso, chi applica lo dice il moto reale.** Scelto dal proprietario
-  il 30 ottobre 2026, con la voce 17. Ogni incontro del corso porta
-  `approaching`: chi si avvicina all'aspetto un quarto d'ora prima
-  dell'esatto, il corpo, l'altro o tutti e due. Il corso resta neutro; il
-  classificatore di Lilly continua a usare il peso (p. 108), e dalla 0.33.0 lo
-  usa anche la vuota di corso.
+- **La Luna vuota guarda l'istante** (30 novembre 2026, voce 58, 0.34.0). Di p. 112 vale «forthwith»: è vuota la
+  Luna che adesso non applica a nessuno entro le metà delle orbite, anche se più avanti nel segno lo farà, come
+  a p. 439-440. Tornano p. 385 e le dodici figure col cartiglio della voce 63; a p. 399 il verdetto è vuota e Lilly non lo scrive; p. 165
+  non torna con nessuna lettura. Non si chiede che sia fuori dall'orbita di chi lascia («totally seperated», p. 110): a
+  p. 439 la vuota non ci sarebbe mai. Sulla Luna del 2026 è vuota il 17,1% del tempo (la moderna 24,5%).
 
-- **La Luna cosignificatrice non proibisce.** Scelto dal proprietario il 30
-  ottobre 2026, con la voce 17, dopo una misura: su 720 figure di Roma del
-  2026 la Luna faceva il 77% delle proibizioni (643 su 830), e in 50 delle
-  193 figure con una perfezione diretta era l'unico impedimento. Lilly la dà
-  come cosignificatrice di chi chiede (p. 124), e i suoi esempi di
-  proibizione (pp. 110-111) sono di un pianeta che sorpassa il significatore
-  più leggero: il suo incontro col significatore del quesito è la parte del
-  querente. Proibisce solo quando è lei uno dei due significatori; resta
-  traslatrice, come a p. 182. Dopo il cambio, sulle stesse figure, 187
-  proibizioni.
+- **Nel corso, chi applica lo dice il moto reale** (30 ottobre 2026, voce 17): ogni incontro porta
+  `approaching`, chi si avvicina un quarto d'ora prima dell'esatto. Il corso resta neutro; i classificatori di
+  Lilly, e dalla 0.33.0 la vuota, usano il peso (p. 108).
 
-- **La Parte di Fortuna nel conto di Lilly segue la tavola di p. 145.**
-  Scelto dal proprietario il 30 ottobre 2026, con la voce 17. La Parte è
-  quella di p. 144 (Ascendente + Luna − Sole, di giorno e di notte);
-  aspetti coi pianeti entro la loro metà orbita, coi Nodi partili; casa con
-  la regola dei cinque gradi e riga «Not Combust» come stampate, anche dove
-  l'esempio di p. 180 non le segue; combustione con le soglie dei pianeti.
-  Le letture stanno in `LILLY_CONDITIONS_READINGS`.
+- **La Luna cosignificatrice non proibisce** (30 ottobre 2026, voce 17). Su 720 figure di Roma del 2026 faceva
+  643 proibizioni su 830. Lilly la dà come cosignificatrice di chi chiede (p. 124): il suo incontro col
+  significatore del quesito è la parte del querente. Proibisce solo quando è lei uno dei due; resta
+  traslatrice, come a p. 182.
 
-- **Le condizioni di qualità di p. 125 si leggono così.** Scelto dal
-  proprietario il 30 ottobre 2026, con la voce 17. Le case «good», «proper»
-  e «friendly» sono quelle con punti positivi nella tavola di p. 115 (tutte
-  tranne 6, 8 e 12); la congiunzione si giudica nella casa del grado in cui
-  si compie; «have dignity» del quadrato è «non peregrino», mentre
-  «essentially well dignified» e «Essentially or Accidentally strong» non si
-  calcolano e portano i dati. Le letture stanno in `HORARY_LILLY_READINGS`.
+- **La Parte di Fortuna segue la tavola di p. 145** (30 ottobre 2026, voce 17). È quella di p. 144 (Ascendente +
+  Luna − Sole, di giorno e di notte); la casa con la regola dei cinque gradi e la riga «Not Combust» come
+  stampate, anche dove l'esempio di p. 180 non le segue.
 
-- **Il «malevolent Aspect» di p. 125 è il quadrato o l'opposizione di un
-  terzo, e la Luna cosignificatrice non lo porta.** Scelta del proprietario,
-  14 novembre 2026 (voce 51), dopo la lettura dei luoghi del libro. Per
-  sestile e trigono l'oraria di Lilly dà la condizione per valida quando
-  nessun pianeta, tolti i due significatori e la Luna cosignificatrice,
-  perfeziona un quadrato o un'opposizione con uno dei due prima del loro
-  aspetto. L'aspetto malevolo è un tipo di aspetto (pp. 102, 106, 260), non
-  l'aspetto di un malefico; la Luna è esclusa perché nelle figure di pp. 220
-  e 385-387 Lilly non conta i suoi quadrati e le sue opposizioni, o li conta
-  a favore. Fuori, e dichiarato nei `readings`: la congiunzione con Saturno
-  o Marte e l'aspetto solo in orbita. La proibizione resta quella di
-  pp. 110-111. Il capitolo sul pianeta che impedisce (pp. 184-186) è
-  un'altra dottrina, non entrata. La farebbe riaprire una figura del libro
-  II in cui Lilly nomini un terzo che interviene così e la giudichi
-  diversamente: in quelle oltre p. 296, lette il 1° dicembre 2026 (voce 63), non c'è.
+- **Le condizioni di qualità di p. 125** (30 ottobre 2026, voce 17). Case «good», «proper», «friendly»: quelle con
+  punti positivi a p. 115 (non 6, 8, 12). La congiunzione si giudica nella casa del grado in cui si compie.
+  «Have dignity» del quadrato è «non peregrino»; «well dignified» e «strong» non si calcolano.
 
-- **I raggi alle cuspidi: entro la metà dell'orbita del pianeta, p. 208.** Scelto dal
-  proprietario il 30 novembre 2026, con la voce 60 (0.38.0). P. 208 ha due gradi, l'aspetto
-  al segno e «more properly to the degree ascending, within the moyity of his owne Orbs»:
-  si espone il secondo, per i sette, alle dodici cuspidi e alla Fortuna (p. 145), senza la
-  congiunzione. Lì Lilly parla del signore dell'Ascendente, di ✶ e △ e del grado che sorge:
-  il resto è una lettura dagli esempi, dichiarata nei `readings`. Dei diciotto raggi
-  nominati in nove figure quattordici sono entro la metà; i quattro fuori (pp. 162, 393, 400,
-  436) cadono nel segno. Contati su otto figure, la metà tiene 13 nominati su 17 e 26 taciuti, il
-  segno 17 e 93: per questo il solo segno resta fuori. Il partile non è richiesto (p. 455;
-  p. 473 lo dice apposta). Le tavole intere: `git show a9df22c:docs/voci/60-raggi-alle-cuspidi.md`.
+- **Il «malevolent Aspect» di p. 125 è il quadrato o l'opposizione di un terzo** (14 novembre 2026, voce 51), perfezionato
+  con uno dei due prima del loro aspetto; la Luna cosignificatrice non lo porta (pp. 220, 385-387). È un tipo di aspetto
+  (pp. 102, 106, 260), non l'aspetto di un malefico. Fuori: la congiunzione con Saturno o Marte e l'aspetto solo
+  in orbita; il pianeta che impedisce di pp. 184-186 è un'altra dottrina. La riaprirebbe una figura del libro II
+  giudicata diversamente: lette tutte, non c'è.
 
-- **Le ascensioni lunghe e brevi: un dato accanto all'aspetto.** Scelto dal proprietario il 1°
-  dicembre 2026, con la voce 61 (0.39.0). La lista è di p. 92; entrano solo i casi che Lilly nomina
-  (□ e ✶ nei lunghi, □ nei brevi), coi due segni della stessa classe, nei raggi alle cuspidi,
-  fra i significatori in orbita e nella perfezione per aspetto. Non cambiano aspetto, perfezioni
-  e impedimenti: pp. 187, 390, 402, 416 e 473 li contano al contrario. Contano i segni in
-  cui i due stanno, anche fuori segno: p. 401 è così, e una correzione che lo toglieva è caduta (0.40.0). Il △ breve non ha un luogo, e l'equivalente
-  del □ breve Lilly non lo nomina. Dall'equatore in giù si tace con un avviso, per il momento
-  (voce 62); lo stesso nella considerazione di p. 122. Le tavole: `git show
-  eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`. I raggi fuori segno restano segnati (scelta
-  dello stesso giorno, voce 63): erano 76 su 987 nel campione, Lilly non ne dà esempi, e la lettura lo dichiara.
+- **I raggi alle cuspidi: entro la metà dell'orbita del pianeta, p. 208** (30 novembre 2026, voce 60, 0.38.0). P. 208 ha due
+  gradi, l'aspetto al segno e «more properly to the degree ascending, within the moyity of his owne Orbs»: si
+  espone il secondo, per i sette, alle dodici cuspidi e alla Fortuna (p. 145), senza la congiunzione. Dei
+  diciotto raggi nominati in nove figure quattordici sono entro la metà; i quattro fuori (pp. 162, 393, 400,
+  436) cadono nel segno. Su otto figure la metà tiene 13 nominati su 17 e 26 taciuti, il segno 17 e 93. Il
+  partile non è richiesto (p. 455). Tavole: `git show a9df22c:docs/voci/60-raggi-alle-cuspidi.md`.
 
-- **La finestra resta al cambio di segno, e ciò che è già in orbita oltre si elenca a parte.** Scelto dal
-  proprietario il 1° dicembre 2026, con la voce 63 (0.42.0). Lilly non ha una regola generale: chiudono pp. 112,
+- **Le ascensioni lunghe e brevi: un dato accanto all'aspetto** (1° dicembre 2026, voce 61, 0.39.0). La lista è di
+  p. 92; solo i casi che Lilly nomina (□ e ✶ nei lunghi, □ nei brevi) coi due segni della stessa classe, nei
+  raggi alle cuspidi, fra i significatori in orbita e nella perfezione per aspetto. Non cambiano aspetto, perfezioni e impedimenti:
+  pp. 187, 390, 402, 416 e 473 li contano al contrario. Contano i segni in cui i due stanno, anche fuori
+  segno: p. 401 è così, e una correzione che lo toglieva è caduta contro la sua prova (0.40.0). I raggi fuori segno restano
+  segnati (voce 63: 76 su 987, senza esempi in Lilly). Dall'equatore in giù si tace con un avviso (voce 62), anche
+  nella considerazione di p. 122. Tavole: `git show eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`.
+
+- **La finestra resta al cambio di segno, e ciò che è già in orbita oltre si elenca a parte** (1° dicembre 2026,
+  voce 63, 0.42.0). Lilly non ha una regola generale: chiudono pp. 112,
   141, 233 e 446, aprono pp. 250, 401-402 e 471. `beyondSign` porta gli aspetti fra significatori, la Luna
   compresa, che applicano in orbita all'istante e si compiono mentre il più leggero attraversa il segno dopo; non
   sono perfezioni, e ciò che sta in mezzo non si guarda. Una stazione del più leggero lo toglie (p. 111). Su
   240 domande di Roma del 2026: 31, di cui 25 della Luna. La tavola dei luoghi: `git show
   8de916e:docs/voci/63-letture-libro-ii.md`.
 
-- **La collezione porta le condizioni di p. 446, e nessuna la toglie.** Stessa scelta. Chi raccoglie non sia
+- **La collezione porta le condizioni di p. 446, e nessuna la toglie** (stessa voce). Chi raccoglie non sia
   retrogrado, combusto o cadente all'istante, e non esca dal segno prima: sono righe di qualità accanto alla
   definizione di p. 126. Il passo è della decima casa, e l'estensione alle altre è dichiarata; la Luna
   «joyned» che aggiunge non si calcola.
