@@ -80,8 +80,8 @@ sono entrati con la voce 60 (`docs/decisioni.md`).
 
 **I raggi alle cuspidi: che cosa resta da guardare.** Voce 60, 30 novembre 2026. Letti
 sull'OCR e non sull'immagine: le regole di pp. 168, 193, 224, 259, 368 e 394, e i giudizi di pp.
-154, 156-157 e 394. Non misurati: «vitiate the cusp» (p. 200), «□ in signes of long ascensions»
-che vale un △ (p. 181), le figure non cercate oltre p. 296.
+154 e 394 (pp. 156-157 lette il 1° dicembre 2026, voce 61). Non misurati:
+«vitiate the cusp» (p. 200), le figure non cercate oltre p. 296.
 
 ## Le scuole occidentali
 
