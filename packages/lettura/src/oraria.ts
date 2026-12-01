@@ -102,8 +102,8 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    Le righe con «ascensione lunga» o «breve» (p. 92) dicono che per Lilly un
    quadrato fra segni lunghi si può contare come un trigono, un sestile fra
    segni lunghi come un quadrato, e un quadrato fra segni brevi a favore. È un
-   argomento che chiama quando gli serve e altrove no (pp. 187, 402, 473): se lo
-   usi, dillo, e non cambiare il nome dell'aspetto.
+   argomento che chiama quando gli serve e altrove no (pp. 187, 390, 402, 416,
+   473): se lo usi, dillo, e non cambiare il nome dell'aspetto.
 
 5. La risposta. Ricomponi i punti in una risposta alla domanda, nel registro
    attribuito, con le ragioni principali in vista: due o tre, non l'elenco

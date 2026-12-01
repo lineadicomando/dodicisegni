@@ -888,6 +888,13 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
     expect(formatHoraryCompact(h)).toMatch(/cuspide 2 +Sole quadrato.*ascensione lunga, per Lilly come un trigono \(pp\. 157/);
   });
 
+  it('a p. 401 segna un sestile fuori segno, dal Leone al Cancro, come Lilly', () => {
+    const h = oraria('1643-04-27', '18:50', 4);
+    const segno = (id: BodyId) => h.chart.bodies.find((b) => b.id === id)!.sign;
+    expect([segno('luna'), segno('marte')]).toEqual(['leone', 'cancro']);
+    expect(h.ascensions).toMatchObject([{ aspect: 'sestile', ascension: { kind: 'lunga' } }]);
+  });
+
   it('scrive nel testo compatto gli aspetti fra i significatori', () => {
     const testo = formatHoraryCompact(oraria('1643-04-27', '18:50', 4));
     expect(testo).toContain('ASCENSIONI LUNGHE E BREVI (p. 92)');

@@ -34,18 +34,20 @@ sono del motore 0.39.0, Londra; p. 390 è senza data, coi pianeti del 7 marzo 16
 3. **Le ascensioni (0.39.0).** Altri due luoghi in cui Lilly non le conta: p. 416, ♀ □ ♄ in ♑ ♈, brevi,
    «small care» (ma a favore di ♀ come significatrice dell'uomo, «no manner of affliction»); p. 390,
    ☽ □ ♃ in ♎ ♋, lunghi, «with a little difficulty». Vanno fra i controesempi delle letture.
-4. **Le ascensioni fuori segno: un difetto nostro.** `ascensions` e i raggi segnano anche un aspetto
-   in orbita fra segni che non sono i suoi (un □ fra ♋ e ♏), mentre la perfezione lì tace. Su 240
-   domande di Roma del 2026: 12 aspetti su 76 e 76 raggi su 987. Nessuno dei luoghi di Lilly è
-   così, per quanto se ne conoscono i segni.
+4. **Le ascensioni fuori segno: non è un difetto.** `ascensions` e i raggi segnano anche un aspetto in
+   orbita fra segni che non sono i suoi: su 240 domande di Roma del 2026, 12 aspetti su 76 e 76 raggi su
+   987. La prima stesura lo diceva un errore e senza luoghi; ma p. 401 **è** così (☽ ♌ 27:33, ♂ ♋
+   5:14, «equivalent to a □»), e la correzione l'avrebbe tolta: l'ha fermata la sua prova. Per i raggi non
+   c'è un esempio, né a favore né contro.
 
 P. 390 conta anche «a Semisextile» fra i significatori, come speranza: il motore tiene i cinque
 aspetti di p. 125, e il semisestile non è fra quelli.
 
 ## Le proposte
 
-- **(a) Correggere il punto 4** (tacere se i segni non sono quelli dell'aspetto) e aggiungere i
-  controesempi del punto 3. **Consigliata**: seconda cifra.
+- **(a)** I controesempi del punto 3 e p. 401 nelle letture: fatto, 0.40.0. La correzione del punto 4,
+  approvata su una premessa sbagliata, non è entrata. Resta da scegliere se tacere sui soli raggi fuori
+  segno.
 - **(b) Il cartiglio**: misurare su tutti i cartigli letti la regola «in orbita, anche oltre il segno», e
   cambiare solo se ne spiega di più. **Consigliata** la misura; il cambio dopo.
 - **(c) La finestra**: esporre a parte, senza toccare perfezioni e impedimenti, le applicazioni in orbita che

@@ -94,8 +94,10 @@ export const HORARY_LILLY_READINGS: readonly string[] = [
     'segnala quando i due segni sono della stessa classe, per i soli casi che Lilly nomina: il quadrato nei lunghi («we usually ' +
     'repute a △», p. 181; pp. 157, 220, 754, 814), il sestile nei lunghi («equivalent to a □», p. 401; p. 290), il quadrato nei ' +
     'brevi, a favore e senza un equivalente (pp. 196, 201, 355). Del trigono nei brevi non si è trovato un luogo. L\'aspetto, la ' +
-    'perfezione e gli impedimenti non cambiano: a p. 187 un quadrato fra segni lunghi affligge, a p. 402 il sestile di p. 401 ' +
-    'torna sestile, a p. 473 un quadrato fra segni brevi è contro. Il sestile alle cuspidi e le cuspidi diverse dalla prima e ' +
+    'perfezione e gli impedimenti non cambiano: a p. 187 un quadrato fra segni lunghi affligge e a p. 390 porta difficoltà, a ' +
+    'p. 402 il sestile di p. 401 torna sestile, a pp. 416 e 473 un quadrato fra segni brevi è contro. Contano i segni in cui ' +
+    'i due stanno, anche se l\'aspetto in orbita è fuori segno, come a p. 401 (la Luna in Leone, Marte in Cancro); dei raggi ' +
+    'fuori segno Lilly non dà un esempio. Il sestile alle cuspidi e le cuspidi diverse dalla prima e ' +
     'dalla settima sono una lettura.',
 ];
 

@@ -97,7 +97,8 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   dicembre 2026, con la voce 61 (0.39.0). La lista è di p. 92; entrano solo i casi che Lilly nomina
   (□ e ✶ nei lunghi, □ nei brevi), coi due segni della stessa classe, nei raggi alle cuspidi,
   fra i significatori in orbita e nella perfezione per aspetto. Non cambiano aspetto, perfezioni
-  e impedimenti: pp. 187, 402 e 473 li contano al contrario. Il △ breve non ha un luogo, e l'equivalente
+  e impedimenti: pp. 187, 390, 402, 416 e 473 li contano al contrario. Contano i segni in
+  cui i due stanno, anche fuori segno: p. 401 è così, e una correzione che lo toglieva è caduta (0.40.0). Il △ breve non ha un luogo, e l'equivalente
   del □ breve Lilly non lo nomina. Dall'equatore in giù si tace con un avviso, per il momento
   (voce 62); lo stesso nella considerazione di p. 122. Le tavole: `git show
   eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`.
