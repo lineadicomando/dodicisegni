@@ -296,6 +296,12 @@ describe("il documento dell'oraria", () => {
     expect(testo).toContain('non al suo posto');
   });
 
+  it('dice che cosa è un aspetto oltre il segno, e le condizioni della collezione', () => {
+    expect(testo).toContain('Sotto OLTRE IL SEGNO');
+    expect(testo).toContain('Non sono perfezioni');
+    expect(testo).toContain('«Qualità» di p. 446');
+  });
+
   it('dà le ascensioni come un argomento, e lascia all’aspetto il suo nome', () => {
     expect(testo).toContain('«ascensione lunga» o «breve»');
     expect(testo).toContain("non cambiare il nome dell'aspetto");

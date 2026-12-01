@@ -70,6 +70,7 @@ porta il nome del file.
 | 56, `56-tabelle-strette.md` | `8f77d98` |
 | 54, `54-antiscia-ruota.md` | `f8e40c6` |
 | 61, `61-ascensioni-lunghe-e-brevi.md` | `eaff4eb` |
+| 63, `63-letture-libro-ii.md` | `8de916e` |
 
 ## Le versioni
 
@@ -89,3 +90,4 @@ Dalla 0.1.0 alla 0.36.0: `docs/archivio/versioni-fino-alla-0.36.md`.
 | 0.39.0 | le ascensioni lunghe e brevi nell'oraria (p. 92): `ascensions`, gli aspetti in orbita fra i significatori, e `ascension` nei raggi e nella perfezione per aspetto; a sud dell'equatore tace con un avviso, anche nella considerazione di p. 122; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura | 61 |
 | 0.40.0 | le letture dell'oraria sulle ascensioni dicono i controesempi di pp. 390 e 416 e il sestile fuori segno di p. 401; il documento di lettura li nomina | 63 |
 | 0.41.0 | il cartiglio della figura di Lilly scrive le separazioni e le applicazioni in orbita anche oltre il segno: tornano 18 cartigli stampati su 28, erano 9 | 63 |
+| 0.42.0 | `beyondSign` nell'oraria, gli aspetti fra significatori già in orbita che si compiono oltre il segno (pp. 250, 401, 471), e le condizioni di p. 446 nella collezione; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura. La pagina richiede di nuovo una risposta conservata da un'altra versione | 63 |

@@ -101,7 +101,21 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   cui i due stanno, anche fuori segno: p. 401 è così, e una correzione che lo toglieva è caduta (0.40.0). Il △ breve non ha un luogo, e l'equivalente
   del □ breve Lilly non lo nomina. Dall'equatore in giù si tace con un avviso, per il momento
   (voce 62); lo stesso nella considerazione di p. 122. Le tavole: `git show
-  eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`.
+  eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`. I raggi fuori segno restano segnati (scelta
+  dello stesso giorno, voce 63): erano 76 su 987 nel campione, Lilly non ne dà esempi, e la lettura lo dichiara.
+
+- **La finestra resta al cambio di segno, e ciò che è già in orbita oltre si elenca a parte.** Scelto dal
+  proprietario il 1° dicembre 2026, con la voce 63 (0.42.0). Lilly non ha una regola generale: chiudono pp. 112,
+  141, 233 e 446, aprono pp. 250, 401-402 e 471. `beyondSign` porta gli aspetti fra significatori, la Luna
+  compresa, che applicano in orbita all'istante e si compiono mentre il più leggero attraversa il segno dopo; non
+  sono perfezioni, e ciò che sta in mezzo non si guarda. Una stazione del più leggero lo toglie (p. 111). Su
+  240 domande di Roma del 2026: 31, di cui 25 della Luna. La tavola dei luoghi: `git show
+  8de916e:docs/voci/63-letture-libro-ii.md`.
+
+- **La collezione porta le condizioni di p. 446, e nessuna la toglie.** Stessa scelta. Chi raccoglie non sia
+  retrogrado, combusto o cadente all'istante, e non esca dal segno prima: sono righe di qualità accanto alla
+  definizione di p. 126. Il passo è della decima casa, e l'estensione alle altre è dichiarata; la Luna
+  «joyned» che aggiunge non si calcola.
 
 ## I disegni di Lilly
 

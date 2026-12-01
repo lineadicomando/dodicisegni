@@ -117,6 +117,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   dell'`await`; una ricerca lunga si ferma (`Corsa.ferma`) quando il quadro cambia.
 - dopo una build, in `localhost` risponde il service worker di prima: si toglie la
   registrazione e si svuotano le cache, poi si ricarica.
+- una risposta di `/api` con la data resta un giorno nella cache del browser, anche dopo un rilascio: il client
+  la richiede se l'intestazione della versione non è la sua (`chiedi` in `lib/api.ts`); chi chiama `fetch` da sé no.
 - il server MCP del browser può riavviarsi fra una chiamata e l'altra, e gli
   id delle pagine cambiano: si riapre la pagina e si rimette l'emulazione.
 - un SVG dentro la pagina non dipinge il fondo (`fondo: false`): a finestre dispari il

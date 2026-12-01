@@ -65,7 +65,7 @@
           {/if}
           {#if f.quality && f.quality.length > 0}
             <table class="qualita">
-              <caption>Le condizioni di p. 125</caption>
+              <caption>Le condizioni di p. {f.quality[0]?.page}</caption>
               <tbody>
                 {#each f.quality as c (c.id)}
                   <tr>

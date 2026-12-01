@@ -1,13 +1,7 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { apiCongelata, CODICE_CONGELATO, MESSAGGIO_CONGELATO, VEDICA } from '#lib/congelata.js';
 import { rinvio } from '#lib/rinvii.js';
-import { VERSION } from '#lib/version.js';
-
-/**
- * Il nome dell'intestazione con cui ogni risposta di `/api` dice quale
- * versione del motore l'ha prodotta.
- */
-export const VERSION_HEADER = 'X-Dodicisegni-Version';
+import { VERSION, VERSION_HEADER } from '#lib/version.js';
 
 /**
  * Mette la versione su tutte le risposte di `/api`: il JSON, il testo

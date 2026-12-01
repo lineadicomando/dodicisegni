@@ -12,7 +12,8 @@ import type { RequestHandler } from './$types';
  * Il tema orario di una domanda secondo Lilly (Christian Astrology, 1647):
  * la figura dell'istante col Regiomontano e il suo pacchetto, i
  * significatori, i modi della perfezione e degli impedimenti con la pagina
- * del libro, i raggi dei sette alle cuspidi e alla Parte di Fortuna entro la
+ * del libro, gli aspetti fra significatori che applicano in orbita e si compiono
+ * oltre il segno (`beyondSign`, pp. 250, 401, 471), i raggi dei sette alle cuspidi e alla Parte di Fortuna entro la
  * metà dell'orbita (`rays`, p. 208), gli aspetti nei segni di ascensione lunga
  * o breve (`ascensions`, e `ascension` nei raggi e nella perfezione, p. 92; assenti
  * dall'equatore in giù), le considerazioni prima del giudizio, il

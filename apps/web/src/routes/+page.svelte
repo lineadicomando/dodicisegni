@@ -21,6 +21,7 @@
   import HoraryConsiderationList from '#lib/components/HoraryConsiderationList.svelte';
   import HoraryFindingTable from '#lib/components/HoraryFindingTable.svelte';
   import HoraryAscensionTable from '#lib/components/HoraryAscensionTable.svelte';
+  import HoraryBeyondTable from '#lib/components/HoraryBeyondTable.svelte';
   import HoraryRayTable from '#lib/components/HoraryRayTable.svelte';
   import HorarySignificatorTable from '#lib/components/HorarySignificatorTable.svelte';
   import LegendaElementi from '#lib/components/LegendaElementi.svelte';
@@ -354,6 +355,8 @@
           findings={horary.impediments}
           vuoto="Nessuno prima che i significatori cambino segno."
         />
+
+        <HoraryBeyondTable beyond={horary.beyondSign} />
 
         <LineaCorso {horary} {evidenza} nome={['corso', placeLabel, horary.chart.input.date]} />
 

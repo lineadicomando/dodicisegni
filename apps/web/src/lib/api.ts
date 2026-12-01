@@ -38,6 +38,7 @@ import type { BirthInput } from './birth';
 import { refinedCoordinates } from './birth';
 import type { MomentInput } from './moment';
 import { shiftDate } from './moment';
+import { VERSION, VERSION_HEADER } from './version';
 
 /** Errore con un messaggio già presentabile a schermo. */
 export class RequestError extends Error {
@@ -192,7 +193,7 @@ async function requestCompact(
 
   let response: Response;
   try {
-    response = await fetch(`${path}?${compatti}`);
+    response = await chiedi(`${path}?${compatti}`);
   } catch {
     throw new RequestError(`${failure}: server non raggiungibile.`);
   }
@@ -535,6 +536,20 @@ export async function fetchPassages(
 }
 
 /**
+ * Una risposta di un'altra versione si richiede saltando la cache. Le rotte
+ * lasciano tenere al browser un calcolo per un giorno: dopo un rilascio la
+ * pagina nuova riceverebbe la risposta di prima, senza i campi che si aspetta.
+ * Una volta sola: se a essere vecchia è la pagina, la risposta resta diversa.
+ */
+export async function chiedi(url: string, signal?: AbortSignal): Promise<Response> {
+  const opzioni: RequestInit = signal ? { signal } : {};
+  const risposta = await fetch(url, opzioni);
+  const versione = risposta.headers.get(VERSION_HEADER);
+  if (versione === null || versione === VERSION) return risposta;
+  return fetch(url, { ...opzioni, cache: 'reload' });
+}
+
+/**
  * `signal` annulla la richiesta: chi lo passa controlla `signal.aborted` prima
  * di usare l'esito, e l'errore che esce da una richiesta annullata non è un
  * guasto da mostrare (`lib/corsa.ts`).
@@ -542,7 +557,7 @@ export async function fetchPassages(
 async function request<T>(url: string, fallback: string, signal?: AbortSignal): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(url, signal ? { signal } : undefined);
+    response = await chiedi(url, signal);
   } catch {
     throw new RequestError(`${fallback}: server non raggiungibile.`);
   }

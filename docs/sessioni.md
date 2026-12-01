@@ -47,3 +47,6 @@ vecchie, in `docs/archivio/`:
 - **1 dicembre 2026, voce 63 (0.40.0 e 0.41.0).** Lette le ultime figure del libro II. La correzione delle
   ascensioni fuori segno, chiesta su una premessa sbagliata, è caduta contro la prova di p. 401, che è un sestile fuori
   segno. Il cartiglio misurato su 28: interi 18 contro 9. Sul cambio di segno Lilly non ha una regola generale.
+- **1 dicembre 2026, voce 63 chiusa (0.42.0).** Scelte del proprietario: la finestra ferma con `beyondSign` a parte, le
+  condizioni di p. 446 accanto alla collezione, i raggi fuori segno lasciati. Nel browser la pagina cadeva su una risposta
+  tenuta in cache per un giorno da una versione precedente, senza il campo nuovo: ora la richiede (`chiedi` in `lib/api.ts`).

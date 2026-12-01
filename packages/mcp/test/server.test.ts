@@ -419,6 +419,7 @@ describe('superficie MCP', () => {
     expect(horary?.description).toMatch(/LUOGO È OBBLIGATORIO/);
     expect(horary?.description).toMatch(/raggi dei sette alle cuspidi/);
     expect(horary?.description).toMatch(/ascensione lunga o breve/);
+    expect(horary?.description).toMatch(/si compiono oltre il segno/);
     expect(horary?.description).toMatch(/non sostituisce il parere di professionisti/);
     // compute_sky deve rimandare qui, o un modello sceglie il cielo per una domanda.
     expect(tools.find((tool) => tool.name === 'compute_sky')?.description).toMatch(/compute_horary/);

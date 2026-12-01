@@ -23,3 +23,6 @@ export const VERSION: string = version;
 
 /** Se questa copia è prima della 1.0.0, dove una risposta può cambiare da una versione all'altra. */
 export const ALPHA = /^0\./.test(VERSION);
+
+/** L'intestazione con cui ogni risposta di `/api` dice la versione (`hooks.server.ts`). */
+export const VERSION_HEADER = 'X-Dodicisegni-Version';

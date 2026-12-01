@@ -613,7 +613,12 @@
   un tipo di aspetto e non l'aspetto di un malefico; la Luna cosignificatrice
   non conta), se nel quadrato hanno dignità, e nell'opposizione la mutua ricezione per domicilio
   e la Luna. «Ben dignificato» e «forte» non hanno una soglia nel testo, e
-  restano non calcolati con i dati accanto. Le considerazioni prima del
+  restano non calcolati con i dati accanto. Per la collezione riporta se chi
+  raccoglie è retrogrado, combusto, cadente o esce dal segno prima (p. 446).
+  Perfezioni e impedimenti si cercano fino al cambio di segno del
+  significatore più leggero; a parte stanno gli aspetti fra i significatori
+  già in orbita che si compiono nel segno dopo, come quelli su cui Lilly decide
+  a pp. 401-402 e 471. Le considerazioni prima del
   giudizio di pp. 121-123 sono riportate come fatti, mai come un
   rifiuto di calcolare. Il sì o il no, e quando, restano a chi legge. La
   pagina <a href="/">Astrologia oraria</a> fa scegliere la casa da un elenco delle

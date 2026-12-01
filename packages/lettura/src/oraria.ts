@@ -94,6 +94,14 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    Se non c'è nessun modo della perfezione, dillo: è anch'esso una risposta.
    La ricezione fra i significatori, per Lilly, può portare a compimento ciò
    che l'aspetto da solo negherebbe (p. 112).
+   Sotto una collezione, le righe «Qualità» di p. 446 dicono se chi raccoglie è
+   retrogrado, combusto, cadente o esce dal segno prima: il passo è di una
+   domanda della decima casa, e lì Lilly non promette la cosa se una manca.
+   Sotto OLTRE IL SEGNO trovi gli aspetti fra i significatori già in orbita che
+   si compiono dopo il cambio di segno. Non sono perfezioni: Lilly a volte si
+   ferma al segno (pp. 112, 141, 233, 446) e a volte decide su un aspetto che si
+   compie nel segno dopo (pp. 250, 401-402, 471). Se ne usi uno, di' che è una
+   testimonianza di questo genere, e che in mezzo il calcolo non ha guardato.
    Sotto RAGGI ALLE CUSPIDI trovi gli aspetti dei pianeti ai gradi delle case e
    alla Parte di Fortuna, entro la metà dell'orbita del pianeta (p. 208): Lilly
    li usa come testimonianze accanto all'incontro dei significatori, non al suo

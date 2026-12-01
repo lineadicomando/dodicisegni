@@ -1,7 +1,7 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { describe, expect, it } from 'vitest';
-import { handle, VERSION_HEADER } from './hooks.server';
-import { VERSION } from './lib/version';
+import { handle } from './hooks.server';
+import { VERSION, VERSION_HEADER } from './lib/version';
 
 /** Fa passare dall'hook una risposta già pronta, come se l'avesse data la rotta. */
 async function attraverso(percorso: string, risposta: Response): Promise<Response> {
