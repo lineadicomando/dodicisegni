@@ -2384,8 +2384,7 @@ export interface VoidVerdict {
   applyingNow?: { with: BodyId; aspect: AspectId; orb: number };
   /**
    * Per Lilly: l'aspetto che il corpo sta ancora formando quando esce dal
-   * segno, entro le orbite. Non entra nel verdetto; lo usa il cartiglio della
-   * figura quando nel segno non si perfeziona più nulla.
+   * segno, entro le orbite. Non entra nel verdetto.
    */
   applyingAtExit?: { with: BodyId; aspect: AspectId; orb: number };
   note?: string;

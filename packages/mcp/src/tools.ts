@@ -1904,7 +1904,7 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
         'Prende gli stessi parametri di compute_horary: passa gli STESSI che hai usato là. Se là hai ' +
         'omesso date e time, qui scrivi quelli della figura che hai ricevuto, o disegneresti un altro istante. ' +
         'Sottolineati i significatori e in tinta la casa del quesito: evidenziarli è nostro, Lilly non lo fa. ' +
-        "Nel cartiglio «a» è l'ultima separazione della Luna e «ad» le applicazioni, fino a due; «vac.» vuol " +
+        "Nel cartiglio «a» è la separazione della Luna e «ad» le applicazioni in orbita, fino a due, anche oltre il segno; «vac.» vuol " +
         'dire fuori dalle orbite di p. 107, ed è una lettura: Lilly la regola non la scrive. ' +
         'Per la ruota di una nascita c\'è draw_chart_wheel.',
       inputSchema: {

@@ -147,7 +147,22 @@ describe('il corso della Luna nel cartiglio', () => {
     ['p. 177', '1634-07-26', '11:00', ['☽ a ☌ ☿', 'ad ☌ ♀']],
     ['p. 200', '1643-04-21', '16:31', ['☽ a ✶ ♃', 'ad □ ♀']],
     ['p. 385', '1646-06-27', '07:26', ['☽ a vac.', 'ad ☍ ☉']],
+    // Alle 10:38 la Luna del motore è 1°48' avanti a quella stampata: qui l'ora della stampata.
+    ['p. 389', '1646-06-21', '07:35', ['☽ a □ ♃', 'ad △ ☿']],
+    ['p. 395', '1647-06-03', '17:00', ['☽ a ☌ ☉', 'ad ✶ ♂']],
+    ['p. 397', '1638-02-20', '08:45', ['☽ a ☍ ♃', 'ad ✶ ☿']],
+    ['p. 401, applicazioni nel segno dopo', '1643-04-27', '18:50', ['☽ a vac.', 'ad ✶ ♂', 'et △ ☉']],
+    ['p. 415, separazione nel segno prima', '1645-02-16', '21:10', ['☽ a △ ☉', 'ad △ ☿']],
+    // Anche qui la Luna stampata, di un'ora prima.
+    ['p. 417, la seconda nel segno dopo', '1645-04-25', '12:05', ['☽ a ☌ ♄', 'ad ☌ ☿', 'et ☌ ☉']],
+    ['p. 419', '1644-12-13', '14:24', ['☽ a ✶ ♄', 'ad ☍ ☉', 'et ☌ ♂']],
+    ['p. 436', '1643-02-05', '09:27', ['☽ a vac.', 'ad ☍ ♀']],
+    ['p. 437', '1644-08-16', '20:24', ['☽ a △ ♂', 'ad ☍ ☿']],
     ['p. 439', '1647-03-21', '16:45', ['☽ a ☍ ♀', 'ad vac.', 'ad □ ♂', 'et □ ♃']],
+    ['p. 442, separazione nel segno prima', '1647-06-06', '10:45', ['☽ a ✶ ☿', 'ad ☌ ♃']],
+    ['p. 467, vuota', '1647-01-21', '14:59', ['☽ a □ ♄', 'ad vac.']],
+    ['p. 468, separazione nel segno prima', '1647-03-23', '08:03', ['☽ a □ ♃', 'ad ☍ ♄']],
+    ['p. 471, applicazioni nel segno dopo', '1645-10-29', '19:20', ['☽ a △ ☿', 'ad ✶ ♄', 'et △ ♃']],
   ])('%s come Lilly lo stampa', (_, date, time, attese) => {
     expect(righe(date, time)).toEqual(attese);
   });
@@ -155,45 +170,74 @@ describe('il corso della Luna nel cartiglio', () => {
   it.each([
     ['p. 219', '1634-04-10', '18:00', ['☽ a ☌ ♂', 'ad □ ♄', 'et □ ♃']],
     ['p. 240', '1645-04-17', '14:15', ['☽ a □ ♀', 'ad □ ☿', 'et ☍ ♂']],
-    ['p. 437', '1644-08-16', '20:24', ['☽ a △ ♂', 'ad ☍ ☿', 'et ✶ ♄']],
   ])("%s con un'applicazione in più di Lilly", (_, date, time, attese) => {
     expect(righe(date, time)).toEqual(attese);
   });
 
   it.each([
-    ['p. 286, «☽ a △ ☿ ad □ ☉ et ✶ ♄»', '1645-05-18', '18:15', ['☽ a vac.', 'ad □ ☉', 'et ✶ ♄']],
-    ['p. 399, «☽ a ✶ ♂ a ☌ ♃ ad ☌ ♀ et ✶ ☿»', '1644-04-08', '10:12', ['☽ a ☌ ♃', 'ad vac.', 'ad ☌ ♀', 'et ✶ ☿']],
+    ['p. 286, «a △ ☿ ad □ ☉ et ✶ ♄»', '1645-05-18', '18:15', ['☽ a vac.', 'ad □ ☉', 'et ✶ ♄']],
+    ['p. 392, «a □ ♄ ad ✶ ♂»', '1646-09-08', '16:05', ['☽ a vac.', 'ad ✶ ♂', 'et ☌ ☉']],
+    ['p. 399, «a ✶ ♂ a ☌ ♃ ad ☌ ♀ et ✶ ☿»', '1644-04-08', '10:12', ['☽ a ☌ ♃', 'ad vac.', 'ad ☌ ♀', 'et ✶ ☿']],
+    ['p. 455, «a □ ☿ ad △ ♄»', '1643-03-28', '17:55', ['☽ a vac.', 'ad △ ♄', 'et △ ♃']],
+    ['p. 470, «a □ ♃ ad ☍ ☉», e △ nel testo', '1647-06-16', '20:00', ['☽ a vac.', 'ad ☍ ☉']],
+    ['p. 473, «a △ ♄ ad □ ♂»', '1644-05-24', '00:29', ['☽ a vac.', 'ad □ ♂']],
   ])('%s con un «vac» che Lilly non scrive', (_, date, time, attese) => {
     expect(righe(date, time)).toEqual(attese);
   });
 
-  const corso = (parti: Partial<CorsoFigura>): CorsoFigura => ({
-    body: 'luna',
-    separations: [],
-    events: [],
-    voids: [],
-    ...parti,
+  it.each([
+    // Lilly la dice separata da Giove, benché stampi la Luna a 10°00' e Giove a 10°24'.
+    ['p. 452, «a △ ♃ ad △ ♄»', '1642-12-08', '09:23', ['☽ a ✶ ♂', 'ad △ ♃', 'et △ ♄']],
+    ['p. 421, «ad △ ♄ ✶ ♂ et ☌ ☿»', '1634-07-25', '18:15', ['☽ a ☌ ☉', 'ad △ ♄', 'et ✶ ♂']],
+  ])('%s, diverso', (_, date, time, attese) => {
+    expect(righe(date, time)).toEqual(attese);
   });
 
-  it('la Luna vuota per Lilly non applica a nessuno', () => {
+  const LUNA: CorsoFigura = { body: 'luna', events: [] };
+  const aspetto = (
+    to: BodyId,
+    orb: number,
+    applying: boolean,
+    aspect: 'trigono' | 'sestile' = 'trigono',
+  ): { aspect: 'trigono' | 'sestile'; from: BodyId; to: BodyId; orb: number; applying: boolean } => ({
+    aspect,
+    from: 'luna',
+    to,
+    orb,
+    applying,
+  });
+
+  it('senza aspetti in orbita né eventi nel segno, è vuota e non applica a nessuno', () => {
+    expect(cartiglioLuna(LUNA, [])).toEqual({ da: 'vac', vacuaPrima: true, a: [] });
+  });
+
+  it("guarda l'aspetto nei due versi, il più stretto per primo, e separa da applica", () => {
     expect(
-      cartiglioLuna(
-        corso({
-          events: [{ kind: 'ingresso' }],
-          voids: [
-            { school: 'moderno', void: true },
-            { school: 'lilly', void: true },
-          ],
-        }),
-        [],
-      ),
-    ).toEqual({ da: 'vac', vacuaPrima: true, a: [] });
+      cartiglioLuna(LUNA, [
+        aspetto('saturno', 6, false),
+        { ...aspetto('marte', 2, false, 'sestile'), from: 'marte', to: 'luna' },
+        aspetto('giove', 5, true),
+        aspetto('venere', 1, true, 'sestile'),
+        aspetto('sole', 7, true),
+      ]),
+    ).toEqual({
+      da: { aspect: 'sestile', with: 'marte' },
+      vacuaPrima: false,
+      a: [
+        { aspect: 'sestile', with: 'venere' },
+        { aspect: 'trigono', with: 'giove' },
+      ],
+    });
   });
 
-  it("guarda l'aspetto nei due versi, e l'aspetto giusto", () => {
-    const c = corso({ separations: [{ kind: 'aspetto', with: 'marte', aspect: 'trigono' }] });
-    expect(cartiglioLuna(c, [{ aspect: 'trigono', from: 'marte', to: 'luna' }]).da).not.toBe('vac');
-    expect(cartiglioLuna(c, [{ aspect: 'sestile', from: 'luna', to: 'marte' }]).da).toBe('vac');
+  it('lascia fuori i Nodi, i trans-saturniani e gli aspetti fra altri', () => {
+    expect(
+      cartiglioLuna(LUNA, [
+        aspetto('nodo-nord', 1, false),
+        aspetto('urano', 1, true),
+        { ...aspetto('marte', 1, true), from: 'sole' },
+      ]),
+    ).toEqual({ da: 'vac', vacuaPrima: true, a: [] });
   });
 });
 

@@ -48,8 +48,8 @@ aspetti di p. 125, e il semisestile non è fra quelli.
 - **(a)** I controesempi del punto 3 e p. 401 nelle letture: fatto, 0.40.0. La correzione del punto 4,
   approvata su una premessa sbagliata, non è entrata. Resta da scegliere se tacere sui soli raggi fuori
   segno.
-- **(b) Il cartiglio**: misurare su tutti i cartigli letti la regola «in orbita, anche oltre il segno», e
-  cambiare solo se ne spiega di più. **Consigliata** la misura; il cambio dopo.
+- **(b) Il cartiglio**: misurato su 28, la regola «in orbita, anche oltre il segno» ne dà interi 18
+  contro 9: cambiato, 0.41.0 (`docs/decisioni.md`, *I disegni di Lilly*).
 - **(c) La finestra**: esporre a parte, senza toccare perfezioni e impedimenti, le applicazioni in orbita che
   si compiono oltre il segno (p. 471). Prima si cerca nei libri I e II che cosa Lilly dica
   del cambio di segno (p. 111, la refranazione; p. 112, la vuota).

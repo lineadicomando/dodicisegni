@@ -45,6 +45,9 @@ export const CORPI_FIGURA: readonly BodyId[] = [
   'nodo-sud',
 ];
 
+/** I sette: i Nodi non gettano aspetti (p. 511), e nel cartiglio non vanno. */
+const CORPI_PIANETI: readonly BodyId[] = CORPI_FIGURA.filter((id) => id !== 'nodo-nord' && id !== 'nodo-sud');
+
 /** Un evento del corso della Luna, quel poco che il cartiglio ne legge. */
 export type EventoCorso =
   | { kind: 'aspetto'; with: BodyId; aspect: AspectId }
@@ -54,13 +57,7 @@ export type EventoCorso =
 /** Il corso di un corpo nel segno. Un `SignCourse` del motore lo soddisfa. */
 export interface CorsoFigura {
   body: BodyId;
-  separations: readonly EventoCorso[];
   events: readonly EventoCorso[];
-  voids: readonly {
-    school: string;
-    void: boolean;
-    applyingAtExit?: { with: BodyId; aspect: AspectId };
-  }[];
 }
 
 /** Quel che la figura chiede di una carta. `SkyChart` e `NatalChart` lo soddisfano. */
@@ -83,11 +80,14 @@ export interface NatalFigura extends CartaFigura {
   input: CartaFigura['input'] & { latitude: number };
 }
 
+/** Una carta con gli aspetti in orbita, che il cartiglio legge. */
+export interface CartaOraria extends CartaFigura {
+  aspects: readonly { aspect: AspectId; from: NatalPointId; to: NatalPointId; orb: number; applying: boolean }[];
+}
+
 /** Quel che la figura chiede di un tema orario. `HoraryLilly` lo soddisfa. */
 export interface OrariaFigura {
-  chart: CartaFigura & {
-    aspects: readonly { aspect: AspectId; from: NatalPointId; to: NatalPointId }[];
-  };
+  chart: CartaOraria;
   question: { effectiveHouse: number };
   significators: readonly { role: string; body: BodyId }[];
   courses: readonly CorsoFigura[];
@@ -169,52 +169,41 @@ export function gradiFigura(longitude: number): string {
 /**
  * Il corso della Luna del cartiglio: «☽ a ☌ ♂ / ad ☌ ☉ / et □ ♄».
  *
- * Lilly non dice la regola. Confrontata con dieci suoi cartigli (pp. 35, 177,
- * 200, 219, 240, 286, 385, 399, 437, 439), la lettura scelta dal proprietario
- * il 30 novembre 2026 è questa:
+ * Lilly non dice la regola. Confrontata con 28 suoi cartigli (la tavola, col
+ * commit, in `docs/decisioni.md`), la lettura è questa:
  *
- * - **una separazione**, l'ultima perfezionata nel segno (p. 399 ne scrive
- *   due), e **fino a due applicazioni**: la seconda Lilly la scrive in quattro
- *   figure e la omette in tre che l'avrebbero;
- * - **«vac»** quando l'aspetto c'è ma è fuori dalle orbite di p. 107, come a
- *   p. 385 («a vac: ad ☍ ☉») e a p. 439 («ad vac / ad □ ♂ et ♃»). A p. 286 e
- *   a p. 399 la stessa regola scrive un «vac» che Lilly non scrive.
+ * - **una separazione**, la più stretta fra quelle in orbita nell'istante, anche
+ *   se si è compiuta nel segno prima (pp. 415, 442, 468; p. 399 ne scrive
+ *   due). Nessuna in orbita è «vac» (pp. 385, 401, 436);
+ * - **fino a due applicazioni** in orbita, dalla più stretta, anche se si
+ *   compiranno nel segno dopo (pp. 401, 417, 471; p. 421 ne scrive tre). La
+ *   seconda Lilly la omette in alcune figure che l'avrebbero;
+ * - nessuna in orbita è «ad vac», seguito dalle prime due del segno se ci sono
+ *   (p. 439; a p. 467 non ce n'è). A p. 399 Lilly non scrive il «vac».
  *
  * Se un aspetto è in orbita lo dice la carta, che l'elenco degli aspetti lo
- * calcola con le orbite di Lilly: qui non c'è una seconda tavola. Quando la
- * Luna non perfeziona più nulla nel segno, l'applicazione è quella che sta
- * ancora formando all'uscita (p. 385), se c'è.
+ * calcola con le orbite di Lilly: qui non c'è una seconda tavola.
  */
-export function cartiglioLuna(
-  corso: CorsoFigura,
-  aspetti: readonly { aspect: AspectId; from: NatalPointId; to: NatalPointId }[],
-): CartiglioLuna {
-  const inOrbita = ({ aspect, with: altro }: AspettoCartiglio): boolean =>
-    aspetti.some(
-      (a) =>
-        a.aspect === aspect &&
-        ((a.from === corso.body && a.to === altro) || (a.to === corso.body && a.from === altro)),
-    );
-  const dei = (eventi: readonly EventoCorso[]): AspettoCartiglio[] =>
-    eventi.flatMap((e) =>
-      e.kind === 'aspetto' && CORPI_FIGURA.includes(e.with) ? [{ aspect: e.aspect, with: e.with }] : [],
-    );
+export function cartiglioLuna(corso: CorsoFigura, aspetti: CartaOraria['aspects']): CartiglioLuna {
+  const inOrbita = (applying: boolean): AspettoCartiglio[] =>
+    aspetti
+      .flatMap((a) => {
+        if (a.applying !== applying) return [];
+        const altro = a.from === corso.body ? a.to : a.to === corso.body ? a.from : undefined;
+        const corpo = CORPI_PIANETI.find((id) => id === altro);
+        return corpo === undefined ? [] : [{ aspect: a.aspect, with: corpo, orb: a.orb }];
+      })
+      .sort((x, y) => x.orb - y.orb)
+      .map(({ aspect, with: corpo }) => ({ aspect, with: corpo }));
 
-  const ultima = dei(corso.separations).at(-1);
-  let a = dei(corso.events).slice(0, 2);
-  if (a.length === 0) {
-    const lilly = corso.voids.find((v) => v.school === 'lilly');
-    if (lilly?.applyingAtExit) {
-      const { aspect, with: altro } = lilly.applyingAtExit;
-      a = [{ aspect, with: altro }];
-    }
-  }
-
-  const prima = a[0];
+  const applica = inOrbita(true);
+  const nelSegno = corso.events.flatMap((e) =>
+    e.kind === 'aspetto' && CORPI_PIANETI.includes(e.with) ? [{ aspect: e.aspect, with: e.with }] : [],
+  );
   return {
-    da: ultima && inOrbita(ultima) ? ultima : 'vac',
-    vacuaPrima: !prima || !inOrbita(prima),
-    a,
+    da: inOrbita(false)[0] ?? 'vac',
+    vacuaPrima: applica.length === 0,
+    a: (applica.length > 0 ? applica : nelSegno).slice(0, 2),
   };
 }
 

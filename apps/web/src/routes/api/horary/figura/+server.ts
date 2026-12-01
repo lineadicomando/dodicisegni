@@ -15,8 +15,8 @@ import type { RequestHandler } from './$types';
  * interno giorno, ora, signori del giorno e dell'ora e corso della Luna.
  * Evidenziare i significatori e la casa del quesito è nostro, non di Lilly.
  *
- * Il cartiglio scrive l'ultima separazione della Luna e fino a due
- * applicazioni; «vac.» quando l'aspetto è fuori dalle orbite di p. 107. La
+ * Il cartiglio scrive la separazione della Luna e fino a due applicazioni in
+ * orbita (p. 107), anche oltre il segno; «vac.» quando non ce n'è. La
  * regola Lilly non la dice: vedi `cartiglioLuna` in `@dodicisegni/ruota`.
  *
  * Gli stessi parametri di `/api/horary`, più quelli del disegno: `format`
