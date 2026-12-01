@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 1° dicembre 2026: versione **0.38.1** (tag `v0.38.1`), pubblicata su
+Al 1° dicembre 2026: versione **0.39.0** (tag `v0.39.0`), pubblicata su
 https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a `origin`, o
 avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e deploy li
 chiede il proprietario (`CLAUDE.local.md`).
@@ -17,7 +17,8 @@ non ancora letti sull'immagine e le scuole d'oraria non pianificate (*L'oraria d
 che è stato lasciato com'è o mai provato (*La revisione del codice*).
 
 L'allineamento di dodicicase al motore sta nel `TODO.md` di quel progetto, voce 20, e ha una
-sessione sua: il suo servizio `motore` è alla 0.38.1, e nell'oraria ha in più `rays`.
+sessione sua: il suo servizio `motore` è alla 0.39.0, e nell'oraria ha in più `rays` e
+`ascensions`.
 
 ## Le voci
 

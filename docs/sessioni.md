@@ -42,3 +42,5 @@ vecchie, in `docs/archivio/`:
   Scelte del proprietario: il dato accanto all'aspetto e il silenzio a sud, con la ricerca nella
   voce 62. A sud `ascensions` manca invece di essere vuoto: la pagina diceva «nessuna». Un
   indirizzo della pagina senza `timezone` prende il fuso del browser.
+- **1 dicembre 2026, push e deploy.** La 0.39.0 è pubblicata e verificata su tutti e due i domini; col sito
+  si è ricostruito anche il servizio `motore` di dodicicase.
