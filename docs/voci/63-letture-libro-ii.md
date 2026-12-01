@@ -1,6 +1,6 @@
 # 63. Le figure del libro II non ancora lette: che cosa mettono in questione
 
-**Priorità media. Le letture sono fatte; aspetta le scelte del proprietario.** Aperta e letta il
+**Priorità media. Letture fatte; (a) e (b) chiuse il 1° dicembre 2026, la (c) ricercata e da scegliere.** Aperta e letta il
 1° dicembre 2026: tredici figure coi giudizi (pp. 389-398, 415-422, 442-443, 467-472) e le
 pagine della voce 60 lette solo sull'OCR. I passi sono in `texts/`, `trascrizioni.md` di Lilly. I calcoli
 sono del motore 0.39.0, Londra; p. 390 è senza data, coi pianeti del 7 marzo 1645.
@@ -50,9 +50,35 @@ aspetti di p. 125, e il semisestile non è fra quelli.
   segno.
 - **(b) Il cartiglio**: misurato su 28, la regola «in orbita, anche oltre il segno» ne dà interi 18
   contro 9: cambiato, 0.41.0 (`docs/decisioni.md`, *I disegni di Lilly*).
-- **(c) La finestra**: esporre a parte, senza toccare perfezioni e impedimenti, le applicazioni in orbita che
-  si compiono oltre il segno (p. 471). Prima si cerca nei libri I e II che cosa Lilly dica
-  del cambio di segno (p. 111, la refranazione; p. 112, la vuota).
+- **(c) La finestra**: la ricerca è fatta, qui sotto; la scelta è del proprietario.
+
+## (c) Che cosa dice Lilly del cambio di segno
+
+Cercato in tutto il libro II e, del libro I, in pp. 104-126 (definizioni), su un OCR nuovo; i luoghi letti
+sull'immagine. Una regola che chiuda ogni perfezione all'uscita dal segno **non c'è**. Ci sono:
+
+| Pagina | Che cosa dice | Verso |
+|---|---|---|
+| 112 | la vuota: non applica «during his being in that Signe» | chiude |
+| 141 | per la Luna e per il Sole guarda ciò che accade «before she got out of the Signe» | chiude |
+| 233 | vale «the last application she hath before she goe out of the Signe» | chiude |
+| 446 | collezione: chi raccoglie non deve «goe out of that Signe» prima che i due arrivino | chiude |
+| 250 | il male dura finché un significatore esce dal segno; e l'aspetto che trova **entrando** nell'altro conta | apre |
+| 401-402 | ☽ ♌ 27° al ✶ di ♂ ♋: si compie in ♍, «obtaine and take Reading» | apre |
+| 471 | ☽ ♒ 29° al ✶ ♄ e △ ♃: si compiono in ♓, e su quelli decide | apre |
+| 418, 443 | incontri di ☿ uno o due segni dopo: un tempo e un desiderio | solo il tempo |
+
+La nostra finestra resta quella dei luoghi che lo dicono. Ciò che manca è distinto: l'applicazione **già in
+orbita all'istante** che si compie nel segno dopo. Le due figure che ci decidono sopra sono della Luna a
+fine segno, e il motore le ha negli aspetti (`applying`, `applyingNow` della vuota), ma non fra perfezioni e qualità.
+
+**Proposta**: non spostare la finestra; aggiungere un elenco a parte degli aspetti fra significatori (Luna
+compresa) che applicano in orbita e si compiono oltre il segno, con l'istante, il segno e le pp. 250, 401 e 471,
+e nelle letture i luoghi che chiudono. Seconda cifra.
+
+**Trovata accanto**: la collezione di p. 446 vuole chi raccoglie «not Retrograde, Combust or Cadent», e che non esca dal
+segno prima; la nostra (p. 126) non lo guarda, e p. 446 dice «with or with no Reception». Il luogo è della decima casa.
+Proposta: riportarlo come condizioni accanto alla collezione, senza toglierla.
 
 I controesempi delle ascensioni sono cercati nelle figure, non in ogni regola del libro: gli
 aspetti sono glifi e l'OCR non li trova.

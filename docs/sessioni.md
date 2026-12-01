@@ -44,3 +44,6 @@ vecchie, in `docs/archivio/`:
   indirizzo della pagina senza `timezone` prende il fuso del browser.
 - **1 dicembre 2026, push e deploy.** La 0.39.0 è pubblicata e verificata su tutti e due i domini; col sito
   si è ricostruito anche il servizio `motore` di dodicicase.
+- **1 dicembre 2026, voce 63 (0.40.0 e 0.41.0).** Lette le ultime figure del libro II. La correzione delle
+  ascensioni fuori segno, chiesta su una premessa sbagliata, è caduta contro la prova di p. 401, che è un sestile fuori
+  segno. Il cartiglio misurato su 28: interi 18 contro 9. Sul cambio di segno Lilly non ha una regola generale.
