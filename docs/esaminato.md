@@ -65,7 +65,7 @@ traccia linee d'aspetto in nessuna delle figure guardate da vicino. Figure
 viste a miniatura oltre quelle già lette, in pagine del PDF (la stampata è
 N − 34 dove si è controllato): 419, 423, 424, 426, 429, 431, 433, 435, 449,
 451, 453, 455, 470, 471, 473, 476, 486, 489, 501, 502, 504, 505, 507 (libro
-II; lette poi 419, 426, 433, 470, 471, 473, 486, 489 e 507); 534, 770, 776 (libro III). Se una dottrina nuova le chiede, si parte da
+II, tutte lette al 1° dicembre 2026, voce 63); 534, 770, 776 (libro III). Se una dottrina nuova le chiede, si parte da
 qui.
 
 **Lo speculum di p. 509.** Voce 55, chiusa dal proprietario il 30 novembre 2026 senza
@@ -78,10 +78,10 @@ e i destri si tolgono. Lo riaprirebbe una voce sulle direzioni primarie, di cui 
 primo passo. I raggi alle cuspidi, che Lilly usa nell'oraria,
 sono entrati con la voce 60 (`docs/decisioni.md`).
 
-**I raggi alle cuspidi: che cosa resta da guardare.** Voce 60, 30 novembre 2026. Letti
-sull'OCR e non sull'immagine: le regole di pp. 168, 193, 224, 259, 368 e 394, e i giudizi di pp.
-154 e 394 (pp. 156-157 lette il 1° dicembre 2026, voce 61). Non misurati:
-«vitiate the cusp» (p. 200), le figure non cercate oltre p. 296.
+**I raggi alle cuspidi: guardato anche il resto.** Le regole di pp. 168, 193, 224, 259, 368 e 394 e le
+figure oltre p. 296 sono lette sull'immagine (1° dicembre 2026, voci 61 e 63): nessuna dà una
+misura diversa da p. 208. P. 154 non nomina raggi. «Vitiate the cusp» (p. 200) sono corpi entro
+cinque gradi prima della cuspide (p. 33).
 
 ## Le scuole occidentali
 

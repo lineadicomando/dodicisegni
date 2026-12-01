@@ -80,8 +80,7 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   pp. 110-111. Il capitolo sul pianeta che impedisce (pp. 184-186) è
   un'altra dottrina, non entrata. La farebbe riaprire una figura del libro
   II in cui Lilly nomini un terzo che interviene così e la giudichi
-  diversamente: quelle oltre p. 296 non sono state cercate, tranne il
-  cap. LIX.
+  diversamente: in quelle oltre p. 296, lette il 1° dicembre 2026 (voce 63), non c'è.
 
 - **I raggi alle cuspidi: entro la metà dell'orbita del pianeta, p. 208.** Scelto dal
   proprietario il 30 novembre 2026, con la voce 60 (0.38.0). P. 208 ha due gradi, l'aspetto
