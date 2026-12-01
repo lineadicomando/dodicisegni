@@ -410,6 +410,7 @@ export type {
   SignCourseOptions,
   HoraryAscension,
   HoraryAscensionAspect,
+  HoraryBeyondSign,
   HoraryConsideration,
   HoraryEvent,
   HoraryFinding,

@@ -29,8 +29,10 @@ import { computeSky } from './sky.js';
 import type {
   AspectId,
   BodyId,
+  CourseEvent,
   HoraryAscension,
   HoraryAscensionAspect,
+  HoraryBeyondSign,
   HoraryConsideration,
   HoraryEvent,
   HoraryFinding,
@@ -53,12 +55,19 @@ export const HORARY_LILLY_SOURCE =
   'Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, ' +
   'applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, ' +
   'frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, ' +
-  'raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, nature dei pianeti nel libro I.';
+  'raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, aspetti oltre il segno a pp. 250, 401-402 e 471, condizioni di chi raccoglie a p. 446, nature dei pianeti nel libro I.';
 
 /** Le letture fatte dove il testo lascia una scelta. Viaggiano col risultato. */
 export const HORARY_LILLY_READINGS: readonly string[] = [
   'Il più leggero è il più veloce nel moto medio, nell\'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).',
-  'La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.',
+  'La finestra finisce quando il più leggero dei due significatori cambia segno: oltre, perfezioni e impedimenti non si cercano. Lilly ' +
+    'non ha una regola generale: chiudono al segno la vuota di corso (p. 112), la Luna e il Sole di p. 141, l\'ultima ' +
+    'applicazione di p. 233 e chi raccoglie a p. 446; guardano oltre le pp. 250, 401-402 e 471, e per il tempo o ' +
+    'per un\'intenzione le pp. 418 e 443.',
+  'Oltre il segno: si elencano a parte gli aspetti fra significatori, la Luna compresa, che all\'istante applicano in orbita ' +
+    'e si compiono mentre il più leggero attraversa il segno dopo, come la Luna di pp. 401-402 e 471, su cui Lilly decide; p. 250 ' +
+    'conta l\'aspetto trovato passando da un segno all\'altro. Non si elenca se prima il più leggero si ferma. L\'estensione dalla ' +
+    'Luna agli altri significatori è una lettura, e ciò che sta in mezzo prima dell\'aspetto esatto non si guarda.',
   'Proibizione: un terzo pianeta, più leggero del significatore più pesante, perfeziona con lui prima che i due si incontrino ' +
     '(pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with ' +
     'the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si ' +
@@ -69,6 +78,10 @@ export const HORARY_LILLY_READINGS: readonly string[] = [
     'è all\'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa.',
   'Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più ' +
     'pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.',
+  'Qualità della collezione (p. 446): chi raccoglie non sia «Retrograde, Combust or Cadent», né esca dal segno prima che i due ' +
+    'arrivino a lui, «with or with no Reception». Il luogo è dei signori della prima e della decima, e qui vale per ogni casa: è ' +
+    'una lettura. Le condizioni stanno accanto alla collezione di p. 126 e non la tolgono. Retrogrado, combusto e cadente si ' +
+    'guardano all\'istante della domanda; la Luna «joyned» a uno dei due, che lo stesso passo aggiunge, non si calcola.',
   'Le case dell\'Ascendente e del quesito sono rette dal signore tradizionale del segno della cuspide; la figura è eretta col ' +
     'Regiomontano, come le figure del libro II.',
   'Qualità della perfezione (p. 125): le case «good», «proper» e «friendly» sono quelle a cui la tavola delle fortezze di ' +
@@ -279,6 +292,7 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
   const nord = ascensioniNote(place.latitude);
   const condizioniPer = new Map(conditions.bodies.map((body) => [body.id, body]));
   for (const finding of perfections) {
+    if (finding.mode === 'collezione') finding.quality = qualitaDellaCollezione(finding, condizioniPer, courses);
     if (finding.mode !== 'congiunzione' && finding.mode !== 'aspetto') continue;
     finding.quality = qualitaDellaPerfezione({
       finding,
@@ -315,6 +329,7 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
     chart.houses.map(({ number, longitude }) => ({ number, longitude })),
     conditions.partOfFortune?.longitude,
   );
+  const significanti = new Set(significators.map((s) => s.body));
   const ascensions: HoraryAscensionAspect[] = [];
   if (nord) {
     const segnoDi = new Map(chart.bodies.map((body) => [body.id, body.sign]));
@@ -323,13 +338,20 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
       const ascension = ascensioneDiLilly(ray.aspect, segnoDi.get(ray.body)!, cuspide(ray.house));
       if (ascension) ray.ascension = ascension;
     }
-    const significanti = new Set(significators.map((s) => s.body));
     for (const { from, to, aspect, orb, applying } of chart.aspects) {
       if (!significanti.has(from) || !significanti.has(to)) continue;
       const ascension = ascensioneDiLilly(aspect, segnoDi.get(from)!, segnoDi.get(to)!);
       if (ascension) ascensions.push({ from, to, aspect, orb, applying, ascension });
     }
   }
+
+  const beyondSign = chart.aspects
+    .filter((aspect) => aspect.applying && significanti.has(aspect.from) && significanti.has(aspect.to))
+    .flatMap((aspect) => {
+      const oltre = oltreIlSegno(aspect, courses, timezone, options.ephemerisPath);
+      return oltre ? [oltre] : [];
+    })
+    .sort((x, y) => x.exact.localeCompare(y.exact));
 
   const result: HoraryLilly = {
     school: 'lilly',
@@ -342,12 +364,94 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
     courses: [...new Set(significators.map((s) => s.body))].map((id) => courses.get(id)!),
     perfections,
     impediments,
+    beyondSign,
     rays,
     ...(nord ? { ascensions } : {}),
     considerations: considerationsOf(chart, conditions.bodies, signoreAsc, cuspide, courses.get('luna')!, nord),
     warnings,
   };
   return result;
+}
+
+/**
+ * Dove si compie, se oltre il segno, un aspetto che all'istante applica. Il
+ * più leggero dei due è sempre la Luna o il più leggero dei significatori, e
+ * il suo corso arriva fino all'uscita. Una sua stazione prima dell'esatto
+ * interrompe l'applicazione, come nella refranazione (p. 111).
+ */
+function oltreIlSegno(
+  { from, to, aspect, orb }: { from: BodyId; to: BodyId; aspect: AspectId; orb: number },
+  courses: ReadonlyMap<BodyId, SignCourse>,
+  timezone: string,
+  ephemerisPath: string | undefined,
+): HoraryBeyondSign | undefined {
+  const [body, altro] = peso(from) < peso(to) ? [from, to] : [to, from];
+  const interrompe = (e: CourseEvent): boolean =>
+    e.kind === 'stazione' || (e.kind === 'aspetto' && e.with === altro && e.aspect === aspect);
+  const primi = courses.get(body)?.events ?? [];
+  const uscita = primi.find((e) => e.kind === 'ingresso');
+  if (!uscita || primi.some(interrompe)) return undefined;
+
+  // Tre minuti dopo l'ingresso, che è noto al minuto: il corso del segno dopo
+  // riporta comunque ciò che si è compiuto dall'entrata.
+  const dopo = findSignCourse(Date.parse(uscita.exact) / 86_400_000 + 2440587.5 + 3 / 1440, body, {
+    timezone,
+    bodies: [altro],
+    ...(ephemerisPath ? { ephemerisPath } : {}),
+  });
+  const evento = [...dopo.separations, ...dopo.events].find(interrompe);
+  if (evento?.kind !== 'aspetto') return undefined;
+  return {
+    body,
+    with: altro,
+    aspect,
+    orb,
+    sign: dopo.sign,
+    leaves: { exact: uscita.exact, local: uscita.local },
+    exact: evento.exact,
+    local: evento.local,
+    pages: [250, 401, 471],
+  };
+}
+
+/** Le condizioni che p. 446 chiede a chi raccoglie. La lettura è in `HORARY_LILLY_READINGS`. */
+export function qualitaDellaCollezione(
+  finding: HoraryFinding,
+  condizioni: ReadonlyMap<BodyId, LillyBodyConditions>,
+  courses: ReadonlyMap<BodyId, SignCourse>,
+): HoraryConsideration[] {
+  const chi = finding.by && condizioni.get(finding.by);
+  const { exact } = finding;
+  if (!chi || exact === undefined) return [];
+  const uscita = courses.get(chi.id)?.events.find((e) => e.kind === 'ingresso' && e.exact <= exact);
+  return [
+    {
+      id: 'raccoglie-diretto',
+      page: 446,
+      text: 'Chi raccoglie non è retrogrado («not Retrograde»).',
+      holds: chi.motion.direction !== 'retrogrado',
+    },
+    {
+      id: 'raccoglie-non-combusto',
+      page: 446,
+      text: 'Chi raccoglie non è combusto («Combust»).',
+      holds: chi.sun?.state !== 'combusto',
+    },
+    {
+      id: 'raccoglie-non-cadente',
+      page: 446,
+      text: 'Chi raccoglie non è in una casa cadente («or Cadent»).',
+      ...(chi.angularity ? { holds: chi.angularity !== 'cadente' } : {}),
+      ...(chi.house !== undefined ? { detail: `${chi.name} in casa ${chi.house}.` } : {}),
+    },
+    {
+      id: 'raccoglie-nel-segno',
+      page: 446,
+      text: 'Chi raccoglie non esce dal segno prima che i due arrivino a lui («goe out of that Signe wherein he is before»).',
+      holds: uscita === undefined,
+      ...(uscita?.kind === 'ingresso' ? { detail: `${chi.name} entra in ${uscita.sign} prima.` } : {}),
+    },
+  ];
 }
 
 /** I raggi di un pianeta: l'angolo nell'ordine dei segni, il nome e il lato (p. 108). */

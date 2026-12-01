@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ChartError } from '../src/errors.js';
 import { formatHoraryCompact } from '../src/format.js';
-import { ascensioneDellIncontro, ascensioneDiLilly, classifyLilly, computeHoraryLilly, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
+import { ascensioneDellIncontro, ascensioneDiLilly, classifyLilly, computeHoraryLilly, qualitaDellaCollezione, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
 import { computeSky } from '../src/sky.js';
 import type { AspectId, BodyId, CourseEvent, HoraryFinding, HoraryRay, SignCourse } from '../src/types.js';
 
@@ -932,4 +932,73 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
     expect(dettagli(45).some((d) => d.includes('ascensione breve'))).toBe(true);
     expect(dettagli(-45).some((d) => d.includes('ascensione breve'))).toBe(false);
   }, 30_000);
+});
+
+describe('oltre il segno, e le condizioni di chi raccoglie (voce 63)', () => {
+  const erigi = (date: string, time: string, house: number, roma = false) =>
+    computeHoraryLilly(
+      { date, time, timezone: roma ? 'Europe/Rome' : 'Europe/London' },
+      roma ? { latitude: 41.9, longitude: 12.48 } : { latitude: 51.5, longitude: -0.1 },
+      { question: { house } },
+    );
+
+  it('a p. 401 la Luna a fine Leone si compie con Marte in Vergine, e non è una perfezione', () => {
+    const h = erigi('1643-04-27', '18:50', 4);
+    expect(h.beyondSign).toMatchObject([{ body: 'luna', with: 'marte', aspect: 'sestile', sign: 'vergine', pages: [250, 401, 471] }]);
+    const [o] = h.beyondSign;
+    expect(o!.exact > o!.leaves.exact).toBe(true);
+    expect(h.perfections.some((p) => p.exact === o!.exact)).toBe(false);
+    expect(formatHoraryCompact(h)).toMatch(/OLTRE IL SEGNO[^\n]*\nLuna sestile Marte, .* esatto in vergine/);
+  });
+
+  it('a p. 471 la Luna a fine Acquario si compie con Saturno in Pesci', () => {
+    const h = erigi('1645-10-29', '19:20', 7);
+    expect(h.beyondSign).toMatchObject([{ body: 'luna', with: 'saturno', aspect: 'sestile', sign: 'pesci' }]);
+  });
+
+  it('a p. 181 non ne ha, e il testo lo dice', () => {
+    const h = erigi('1634-07-26', '11:06', 2);
+    expect(h.beyondSign).toEqual([]);
+    expect(formatHoraryCompact(h)).toContain('(nessuno fra i significatori)');
+  });
+
+  it('elenca anche il signore che lascia il segno prima di arrivare all\'altro, e all\'istante l\'aspetto è esatto', () => {
+    const h = erigi('2026-03-02', '20:00', 5, true);
+    const o = h.beyondSign.find((x) => x.body === 'venere');
+    expect(o).toMatchObject({ with: 'saturno', aspect: 'congiunzione', sign: 'ariete' });
+    expect(h.perfections.some((p) => p.mode === 'congiunzione')).toBe(false);
+    const { bodies } = computeSky({ date: o!.exact.slice(0, 10), time: o!.exact.slice(11, 16), timezone: 'UTC' });
+    const [v, s] = ['venere', 'saturno'].map((id) => bodies.find((b) => b.id === id)!.longitude);
+    expect(Math.abs(v! - s!)).toBeLessThan(0.01);
+  });
+
+  it('non elenca niente che nasca dopo una stazione del più leggero', () => {
+    // 13 giugno 2026: la figura della refranazione in `ruota/test/corso.test.ts`.
+    const h = erigi('2026-06-13', '13:10', 3, true);
+    const stazione = h.impediments.find((f) => f.mode === 'refranazione')!;
+    expect(h.beyondSign.some((o) => o.body === stazione.by)).toBe(false);
+  });
+
+  it('riporta accanto alla collezione le quattro condizioni di p. 446', () => {
+    const f = erigi('2026-03-10', '20:10', 12, true).perfections.find((p) => p.mode === 'collezione')!;
+    expect(f.page).toBe(126);
+    expect(f.quality?.map((c) => [c.id, c.page, typeof c.holds])).toEqual([
+      ['raccoglie-diretto', 446, 'boolean'],
+      ['raccoglie-non-combusto', 446, 'boolean'],
+      ['raccoglie-non-cadente', 446, 'boolean'],
+      ['raccoglie-nel-segno', 446, 'boolean'],
+    ]);
+  });
+
+  it('dice quale condizione di p. 446 manca, senza togliere la collezione', () => {
+    const condizioni = new Map([
+      ['saturno', { id: 'saturno', name: 'Saturno', house: 12, angularity: 'cadente', motion: { direction: 'retrogrado' }, sun: { state: 'combusto' } }],
+    ]) as unknown as Parameters<typeof qualitaDellaCollezione>[1];
+    const finding = { mode: 'collezione', by: 'saturno', exact: '2026-01-05T00:00Z' } as HoraryFinding;
+    const esiti = (giorno: number) =>
+      qualitaDellaCollezione(finding, condizioni, new Map([['saturno', corso('saturno', [ingresso(giorno)])]]));
+    expect(esiti(3).map((c) => c.holds)).toEqual([false, false, false, false]);
+    expect(esiti(3)[3]?.detail).toContain('entra in toro prima');
+    expect(esiti(9)[3]?.holds).toBe(true);
+  });
 });

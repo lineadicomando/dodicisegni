@@ -1,15 +1,17 @@
 {
   "Roma 2026-10-27 22:15, settima casa": {
     "school": "lilly",
-    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, nature dei pianeti nel libro I.",
+    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, aspetti oltre il segno a pp. 250, 401-402 e 471, condizioni di chi raccoglie a p. 446, nature dei pianeti nel libro I.",
     "readings": [
       "Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).",
-      "La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.",
+      "La finestra finisce quando il più leggero dei due significatori cambia segno: oltre, perfezioni e impedimenti non si cercano. Lilly non ha una regola generale: chiudono al segno la vuota di corso (p. 112), la Luna e il Sole di p. 141, l'ultima applicazione di p. 233 e chi raccoglie a p. 446; guardano oltre le pp. 250, 401-402 e 471, e per il tempo o per un'intenzione le pp. 418 e 443.",
+      "Oltre il segno: si elencano a parte gli aspetti fra significatori, la Luna compresa, che all'istante applicano in orbita e si compiono mentre il più leggero attraversa il segno dopo, come la Luna di pp. 401-402 e 471, su cui Lilly decide; p. 250 conta l'aspetto trovato passando da un segno all'altro. Non si elenca se prima il più leggero si ferma. L'estensione dalla Luna agli altri significatori è una lettura, e ciò che sta in mezzo prima dell'aspetto esatto non si guarda.",
       "Proibizione: un terzo pianeta, più leggero del significatore più pesante, perfeziona con lui prima che i due si incontrino (pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.",
       "Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113).",
       "Refranazione: il più leggero applica in orbita all'istante e si ferma retrogrado prima di perfezionare (p. 111).",
       "Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione è all'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa.",
       "Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.",
+      "Qualità della collezione (p. 446): chi raccoglie non sia «Retrograde, Combust or Cadent», né esca dal segno prima che i due arrivino a lui, «with or with no Reception». Il luogo è dei signori della prima e della decima, e qui vale per ogni casa: è una lettura. Le condizioni stanno accanto alla collezione di p. 126 e non la tolgono. Retrogrado, combusto e cadente si guardano all'istante della domanda; la Luna «joyned» a uno dei due, che lo stesso passo aggiunge, non si calcola.",
       "Le case dell'Ascendente e del quesito sono rette dal signore tradizionale del segno della cuspide; la figura è eretta col Regiomontano, come le figure del libro II.",
       "Qualità della perfezione (p. 125): le case «good», «proper» e «friendly» sono quelle a cui la tavola delle fortezze di p. 115 dà punti positivi, cioè tutte tranne la 6, l'8 e la 12; la casa conta con la regola dei cinque gradi (p. 33).",
       "Qualità della perfezione: la congiunzione si giudica nella casa del grado in cui si compie («if this ☌ … be in a Succedant house»), con le cuspidi della figura.",
@@ -2985,6 +2987,7 @@
     ],
     "perfections": [],
     "impediments": [],
+    "beyondSign": [],
     "rays": [
       {
         "body": "luna",
@@ -3414,15 +3417,17 @@
   },
   "Roma 2026-01-21 15:00, settima casa, congiunzione": {
     "school": "lilly",
-    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, nature dei pianeti nel libro I.",
+    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, aspetti oltre il segno a pp. 250, 401-402 e 471, condizioni di chi raccoglie a p. 446, nature dei pianeti nel libro I.",
     "readings": [
       "Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).",
-      "La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.",
+      "La finestra finisce quando il più leggero dei due significatori cambia segno: oltre, perfezioni e impedimenti non si cercano. Lilly non ha una regola generale: chiudono al segno la vuota di corso (p. 112), la Luna e il Sole di p. 141, l'ultima applicazione di p. 233 e chi raccoglie a p. 446; guardano oltre le pp. 250, 401-402 e 471, e per il tempo o per un'intenzione le pp. 418 e 443.",
+      "Oltre il segno: si elencano a parte gli aspetti fra significatori, la Luna compresa, che all'istante applicano in orbita e si compiono mentre il più leggero attraversa il segno dopo, come la Luna di pp. 401-402 e 471, su cui Lilly decide; p. 250 conta l'aspetto trovato passando da un segno all'altro. Non si elenca se prima il più leggero si ferma. L'estensione dalla Luna agli altri significatori è una lettura, e ciò che sta in mezzo prima dell'aspetto esatto non si guarda.",
       "Proibizione: un terzo pianeta, più leggero del significatore più pesante, perfeziona con lui prima che i due si incontrino (pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.",
       "Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113).",
       "Refranazione: il più leggero applica in orbita all'istante e si ferma retrogrado prima di perfezionare (p. 111).",
       "Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione è all'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa.",
       "Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.",
+      "Qualità della collezione (p. 446): chi raccoglie non sia «Retrograde, Combust or Cadent», né esca dal segno prima che i due arrivino a lui, «with or with no Reception». Il luogo è dei signori della prima e della decima, e qui vale per ogni casa: è una lettura. Le condizioni stanno accanto alla collezione di p. 126 e non la tolgono. Retrogrado, combusto e cadente si guardano all'istante della domanda; la Luna «joyned» a uno dei due, che lo stesso passo aggiunge, non si calcola.",
       "Le case dell'Ascendente e del quesito sono rette dal signore tradizionale del segno della cuspide; la figura è eretta col Regiomontano, come le figure del libro II.",
       "Qualità della perfezione (p. 125): le case «good», «proper» e «friendly» sono quelle a cui la tavola delle fortezze di p. 115 dà punti positivi, cioè tutte tranne la 6, l'8 e la 12; la casa conta con la regola dei cinque gradi (p. 33).",
       "Qualità della perfezione: la congiunzione si giudica nella casa del grado in cui si compie («if this ☌ … be in a Succedant house»), con le cuspidi della figura.",
@@ -5908,6 +5913,7 @@
       }
     ],
     "impediments": [],
+    "beyondSign": [],
     "rays": [
       {
         "body": "luna",

@@ -2499,11 +2499,12 @@ export interface HoraryFinding {
    */
   reception?: { by: BodyId; of: BodyId; dignities: ReceptionDignity[] }[];
   /**
-   * Le condizioni di qualità di p. 125, solo per la congiunzione e
-   * l'aspetto: dove la congiunzione si compie, se i significatori hanno
+   * Le condizioni di qualità. Per la congiunzione e l'aspetto quelle di
+   * p. 125: dove la congiunzione si compie, se i significatori hanno
    * dignità e applicano da case buone, per l'opposizione la mutua ricezione
-   * per domicilio e la Luna. Predicati come le considerazioni: quelli senza
-   * soglia nel testo restano senza `holds`, e `detail` dice i dati.
+   * per domicilio e la Luna. Per la collezione quelle che p. 446 chiede a chi
+   * raccoglie. Predicati come le considerazioni: quelli senza soglia nel
+   * testo restano senza `holds`, e `detail` dice i dati.
    */
   quality?: HoraryConsideration[];
   /** Solo per l'aspetto: l'ascensione dei due segni all'istante esatto, dove Lilly la nomina. */
@@ -2533,6 +2534,29 @@ export interface HoraryAscensionAspect {
   orb: number;
   applying: boolean;
   ascension: HoraryAscension;
+}
+
+/**
+ * Un aspetto fra due significatori che all'istante applica in orbita e si
+ * compie dopo che il più leggero ha cambiato segno. Sta fuori dalla finestra
+ * delle perfezioni, e non è una perfezione né un impedimento.
+ */
+export interface HoraryBeyondSign {
+  /** Il più leggero dei due, quello che cambia segno. */
+  body: BodyId;
+  with: BodyId;
+  aspect: AspectId;
+  /** Lo scarto all'istante della domanda, in gradi. */
+  orb: number;
+  /** Il segno in cui il più leggero sta quando l'aspetto è esatto. */
+  sign: ZodiacSign;
+  /** Quando il più leggero lascia il segno. */
+  leaves: { exact: string; local: string };
+  /** Quando l'aspetto si compie. */
+  exact: string;
+  local: string;
+  /** I luoghi di Lilly che contano un aspetto così. */
+  pages: number[];
 }
 
 /**
@@ -2598,6 +2622,11 @@ export interface HoraryLilly {
   courses: SignCourse[];
   perfections: HoraryFinding[];
   impediments: HoraryFinding[];
+  /**
+   * Gli aspetti fra significatori, la Luna compresa, già in applicazione
+   * all'istante, che si compiono oltre il segno del più leggero.
+   */
+  beyondSign: HoraryBeyondSign[];
   /** I raggi alle dodici cuspidi, in ordine di casa, e poi alla Parte di Fortuna. */
   rays: HoraryRay[];
   /**

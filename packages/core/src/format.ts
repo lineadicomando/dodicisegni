@@ -418,6 +418,15 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
   if (horary.impediments.length === 0) lines.push('(nessuno entro la finestra)');
   lines.push(...horary.impediments.map(riga));
 
+  lines.push('', 'OLTRE IL SEGNO (pp. 250, 401, 471): APPLICANO IN ORBITA E SI COMPIONO DOPO IL CAMBIO DI SEGNO');
+  if (horary.beyondSign.length === 0) lines.push('(nessuno fra i significatori)');
+  for (const o of horary.beyondSign) {
+    lines.push(
+      `${bodyName(o.body)} ${o.aspect} ${bodyName(o.with)}, orbita ${formatDegrees(o.orb)}: ${bodyName(o.body)} ` +
+        `cambia segno ${quando(o.leaves.local)}, esatto in ${o.sign} ${quando(o.local)}`,
+    );
+  }
+
   lines.push('', 'RAGGI ALLE CUSPIDI (p. 208) E ALLA PARTE DI FORTUNA (p. 145)');
   if (horary.rays.length === 0) lines.push("(nessuno entro la metà dell'orbita del pianeta)");
   for (const r of horary.rays) {
