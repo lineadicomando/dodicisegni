@@ -20,6 +20,7 @@
   import DignityTable from '#lib/components/DignityTable.svelte';
   import HoraryConsiderationList from '#lib/components/HoraryConsiderationList.svelte';
   import HoraryFindingTable from '#lib/components/HoraryFindingTable.svelte';
+  import HoraryAscensionTable from '#lib/components/HoraryAscensionTable.svelte';
   import HoraryRayTable from '#lib/components/HoraryRayTable.svelte';
   import HorarySignificatorTable from '#lib/components/HorarySignificatorTable.svelte';
   import LegendaElementi from '#lib/components/LegendaElementi.svelte';
@@ -357,6 +358,8 @@
         <LineaCorso {horary} {evidenza} nome={['corso', placeLabel, horary.chart.input.date]} />
 
         <HoraryRayTable rays={horary.rays} {evidenza} />
+
+        <HoraryAscensionTable ascensions={horary.ascensions} />
 
         <HoraryConsiderationList considerations={horary.considerations} />
 

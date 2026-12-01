@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
   import type { HoraryRay } from '@dodicisegni/core';
+  import { ascensione } from '#lib/ascensione.js';
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatDegrees } from '#lib/format.js';
   import { ASPECT_GLYPH, BODY_GLYPH, BODY_LABEL } from '@dodicisegni/ruota';
@@ -56,6 +57,9 @@
               <span class="glifo-piccolo" title={r.aspect}>{ASPECT_GLYPH[r.aspect]}</span>
               <span class="nascosto">{r.aspect}</span>
               {#if r.side}{r.side}{/if}
+              {#if r.ascension}
+                <span class="tenue" title="Ascensione {ascensione(r.ascension)}">asc. {r.ascension.kind}</span>
+              {/if}
             </td>
             <td class="numerico">{scarto(r)}</td>
             <td class="tenue" title={r.applying ? 'applica' : 'separa'}>{r.applying ? 'appl.' : 'sep.'}</td>

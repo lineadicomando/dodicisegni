@@ -99,6 +99,11 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    li usa come testimonianze accanto all'incontro dei significatori, non al suo
    posto, e ne nomina pochi, quelli che toccano chi chiede, la casa del quesito
    o la Parte. Fai lo stesso, senza elencarli.
+   Le righe con «ascensione lunga» o «breve» (p. 92) dicono che per Lilly un
+   quadrato fra segni lunghi si può contare come un trigono, un sestile fra
+   segni lunghi come un quadrato, e un quadrato fra segni brevi a favore. È un
+   argomento che chiama quando gli serve e altrove no (pp. 187, 402, 473): se lo
+   usi, dillo, e non cambiare il nome dell'aspetto.
 
 5. La risposta. Ricomponi i punti in una risposta alla domanda, nel registro
    attribuito, con le ragioni principali in vista: due o tre, non l'elenco

@@ -10,6 +10,7 @@
 -->
 <script lang="ts">
   import type { HoraryEvent, HoraryFinding, ReceptionDignity } from '@dodicisegni/core';
+  import { ascensione } from '#lib/ascensione.js';
   import { formatLocalInstant } from '#lib/format.js';
   import { BODY_LABEL, SIGN_LABEL } from '@dodicisegni/ruota';
 
@@ -79,6 +80,9 @@
                 {/each}
               </tbody>
             </table>
+          {/if}
+          {#if f.ascension}
+            <p class="tenue">Ascensione {ascensione(f.ascension)}</p>
           {/if}
           {#if f.note}
             <p class="tenue">{f.note}</p>

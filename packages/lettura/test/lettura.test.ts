@@ -296,6 +296,11 @@ describe("il documento dell'oraria", () => {
     expect(testo).toContain('non al suo posto');
   });
 
+  it('dà le ascensioni come un argomento, e lascia all’aspetto il suo nome', () => {
+    expect(testo).toContain('«ascensione lunga» o «breve»');
+    expect(testo).toContain("non cambiare il nome dell'aspetto");
+  });
+
   it('non è uno dei sistemi del tema natale', () => {
     expect(SISTEMI).not.toContain('oraria');
   });

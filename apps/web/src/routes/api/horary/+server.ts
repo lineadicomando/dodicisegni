@@ -13,7 +13,9 @@ import type { RequestHandler } from './$types';
  * la figura dell'istante col Regiomontano e il suo pacchetto, i
  * significatori, i modi della perfezione e degli impedimenti con la pagina
  * del libro, i raggi dei sette alle cuspidi e alla Parte di Fortuna entro la
- * metà dell'orbita (`rays`, p. 208), le considerazioni prima del giudizio, il
+ * metà dell'orbita (`rays`, p. 208), gli aspetti nei segni di ascensione lunga
+ * o breve (`ascensions`, e `ascension` nei raggi e nella perfezione, p. 92; assenti
+ * dall'equatore in giù), le considerazioni prima del giudizio, il
  * corso dei significatori fino al cambio di segno. Non dice se la cosa avverrà.
  *
  * - `house` (obbligatorio): la casa del quesito, 1-12. La sceglie chi chiede,
