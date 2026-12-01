@@ -37,3 +37,8 @@ vecchie, in `docs/archivio/`:
 - **1 dicembre 2026, documenti.** Revisione di fine sessione: `CLAUDE.md` e `TODO.md` accorciati,
   i disegni di Lilly in una sezione loro di `decisioni.md`, la revisione del codice in
   `docs/archivio/revisione-del-codice.md`.
+- **1 dicembre 2026, voce 61 (0.39.0).** La ricerca sull'OCR locale dava cinque luoghi; un OCR nuovo
+  di tutto il libro e la lettura sull'immagine ne danno una dozzina, coi controesempi (pp. 187, 402, 473).
+  Scelte del proprietario: il dato accanto all'aspetto e il silenzio a sud, con la ricerca nella
+  voce 62. A sud `ascensions` manca invece di essere vuoto: la pagina diceva «nessuna». Un
+  indirizzo della pagina senza `timezone` prende il fuso del browser.

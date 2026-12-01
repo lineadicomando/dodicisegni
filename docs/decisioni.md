@@ -94,6 +94,15 @@ docs/decisioni.md` dà le righe. I commenti del codice rimandano qui con
   segno 17 e 93: per questo il solo segno resta fuori. Il partile non è richiesto (p. 455;
   p. 473 lo dice apposta). Le tavole intere: `git show a9df22c:docs/voci/60-raggi-alle-cuspidi.md`.
 
+- **Le ascensioni lunghe e brevi: un dato accanto all'aspetto.** Scelto dal proprietario il 1°
+  dicembre 2026, con la voce 61 (0.39.0). La lista è di p. 92; entrano solo i casi che Lilly nomina
+  (□ e ✶ nei lunghi, □ nei brevi), coi due segni della stessa classe, nei raggi alle cuspidi,
+  fra i significatori in orbita e nella perfezione per aspetto. Non cambiano aspetto, perfezioni
+  e impedimenti: pp. 187, 402 e 473 li contano al contrario. Il △ breve non ha un luogo, e l'equivalente
+  del □ breve Lilly non lo nomina. Dall'equatore in giù si tace con un avviso, per il momento
+  (voce 62); lo stesso nella considerazione di p. 122. Le tavole: `git show
+  eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`.
+
 ## I disegni di Lilly
 
 - **La figura di Lilly e il suo cartiglio.** Scelto dal proprietario il 30

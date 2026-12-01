@@ -69,6 +69,7 @@ porta il nome del file.
 | 60, `60-raggi-alle-cuspidi.md` | `a9df22c` |
 | 56, `56-tabelle-strette.md` | `8f77d98` |
 | 54, `54-antiscia-ruota.md` | `f8e40c6` |
+| 61, `61-ascensioni-lunghe-e-brevi.md` | `eaff4eb` |
 
 ## Le versioni
 

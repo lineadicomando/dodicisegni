@@ -5,7 +5,7 @@
 
 P. 92 di Lilly divide i segni in lunghi (♋-♐) e brevi (♑-♊) col tempo che restano
 all'Ascendente: vero a nord, rovesciato a sud, e di latitudini australi Lilly non parla
-(`docs/voci/61-ascensioni-lunghe-e-brevi.md`). Rovesciare la lista oggi sarebbe una regola senza
+(`git show eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`). Rovesciare la lista oggi sarebbe una regola senza
 un autore.
 
 **Da cercare**, con le regole di `docs/fonti.md` (si salva prima di citare):
