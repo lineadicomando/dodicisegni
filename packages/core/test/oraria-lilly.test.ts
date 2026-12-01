@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { ChartError } from '../src/errors.js';
 import { formatHoraryCompact } from '../src/format.js';
-import { classifyLilly, computeHoraryLilly, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
+import { ascensioneDellIncontro, ascensioneDiLilly, classifyLilly, computeHoraryLilly, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
 import { computeSky } from '../src/sky.js';
-import type { AspectId, BodyId, CourseEvent, HoraryRay, SignCourse } from '../src/types.js';
+import type { AspectId, BodyId, CourseEvent, HoraryFinding, HoraryRay, SignCourse } from '../src/types.js';
 
 /**
  * Gli esempi del libro I danno le posizioni e lasciano al lettore il moto: un
@@ -830,4 +830,99 @@ describe('i raggi alle cuspidi e alla Parte di Fortuna (p. 208)', () => {
     expect(testo).toMatch(/cuspide 2 +Sole quadrato sinistro, scarto -4°\d\d' entro 8°30', applica/);
     expect(testo).toMatch(/Parte di Fortuna Sole quadrato sinistro, scarto \+2°\d\d'/);
   });
+});
+
+describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
+  const LONDRA = { latitude: 51.5074, longitude: -0.1278 };
+  const oraria = (date: string, time: string, house: number, latitude = LONDRA.latitude) =>
+    computeHoraryLilly({ date, time, timezone: 'Europe/London' }, { ...LONDRA, latitude }, { question: { house } });
+
+  it('nomina solo i casi di Lilly, e solo fra segni della stessa classe', () => {
+    expect(ascensioneDiLilly('quadrato', 'cancro', 'bilancia')).toMatchObject({ kind: 'lunga', equivalent: 'trigono' });
+    expect(ascensioneDiLilly('sestile', 'vergine', 'cancro')).toMatchObject({ kind: 'lunga', equivalent: 'quadrato' });
+    const breve = ascensioneDiLilly('quadrato', 'gemelli', 'pesci');
+    expect(breve).toEqual({ kind: 'breve', pages: [196, 201, 355] });
+    expect(ascensioneDiLilly('trigono', 'capricorno', 'toro')).toBeUndefined();
+    expect(ascensioneDiLilly('sestile', 'pesci', 'toro')).toBeUndefined();
+    expect(ascensioneDiLilly('trigono', 'cancro', 'scorpione')).toBeUndefined();
+    expect(ascensioneDiLilly('quadrato', 'ariete', 'cancro')).toBeUndefined();
+    // Il capo della divisione: lunghi dal Cancro al Sagittario.
+    expect(ascensioneDiLilly('sestile', 'bilancia', 'sagittario')?.kind).toBe('lunga');
+    expect(ascensioneDiLilly('quadrato', 'sagittario', 'pesci')).toBeUndefined();
+  });
+
+  // [pagina, data gregoriana, ora, casa, i due, aspetto, che cosa ne esce]
+  const CASI: [string, string, string, number, BodyId, BodyId, AspectId, object][] = [
+    ['201', '1643-04-21', '16:31', 3, 'luna', 'venere', 'quadrato', { kind: 'breve' }],
+    ['220', '1634-04-10', '18:00', 4, 'luna', 'saturno', 'quadrato', { kind: 'lunga', equivalent: 'trigono' }],
+    ['290', '1645-07-26', '07:22', 6, 'luna', 'mercurio', 'sestile', { kind: 'lunga', equivalent: 'quadrato' }],
+    ['401', '1643-04-27', '18:50', 4, 'luna', 'marte', 'sestile', { kind: 'lunga', equivalent: 'quadrato' }],
+  ];
+  it.each(CASI)('p. %s', (pagina, date, time, house, uno, altro, aspect, atteso) => {
+    const h = oraria(date, time, house);
+    const fra = (a: { from: BodyId; to: BodyId }): boolean => [a.from, a.to].includes(uno) && [a.from, a.to].includes(altro);
+    expect(h.chart.aspects.find(fra)).toMatchObject({ aspect });
+    const trovato = h.ascensions?.find(fra);
+    expect(trovato).toMatchObject({ aspect, ascension: atteso });
+    expect(trovato?.ascension.pages).toContain(Number(pagina));
+  });
+
+  it('a p. 157 il quadrato di Mercurio a Giove è fra segni lunghi, ma Giove non è un significatore', () => {
+    // «both of them being in Signes of long ascensions»; «☿ wants ten degrees of the □».
+    const h = oraria('1638-07-30', '11:45', 11);
+    const segno = (id: BodyId) => h.chart.bodies.find((b) => b.id === id)!.sign;
+    expect([segno('mercurio'), segno('giove')]).toEqual(['cancro', 'bilancia']);
+    expect(ascensioneDiLilly('quadrato', segno('mercurio'), segno('giove'))).toMatchObject({ equivalent: 'trigono' });
+    expect(h.ascensions?.some((x) => x.from === 'giove' || x.to === 'giove')).toBe(false);
+  });
+
+  it('a p. 181 e p. 187 segna il quadrato di Giove all\'Ascendente e quello del Sole alla seconda', () => {
+    // Il primo Lilly lo dice un trigono, il secondo affligge: il dato è lo stesso.
+    const h = oraria('1634-07-26', '11:06', 2);
+    for (const [body, house] of [['giove', 1], ['sole', 2]] as const) {
+      const raggio = h.rays.find((r) => r.body === body && r.house === house);
+      expect(raggio).toMatchObject({ aspect: 'quadrato', ascension: { kind: 'lunga', equivalent: 'trigono' } });
+    }
+    // Della Parte di Fortuna Lilly non lo dice mai.
+    expect(h.rays.find((r) => r.body === 'sole' && r.house === undefined)?.ascension).toBeUndefined();
+    expect(formatHoraryCompact(h)).toMatch(/cuspide 2 +Sole quadrato.*ascensione lunga, per Lilly come un trigono \(pp\. 157/);
+  });
+
+  it('scrive nel testo compatto gli aspetti fra i significatori', () => {
+    const testo = formatHoraryCompact(oraria('1643-04-27', '18:50', 4));
+    expect(testo).toContain('ASCENSIONI LUNGHE E BREVI (p. 92)');
+    expect(testo).toMatch(/Luna sestile Marte|Marte sestile Luna/);
+    expect(testo).toContain('come un quadrato (pp. 290, 401)');
+  });
+
+  it('legge la perfezione coi segni dell\'istante esatto, e tace se non tornano', () => {
+    const finding = { mode: 'aspetto', aspect: 'sestile', exact: '2026-01-05T00:00Z' } as HoraryFinding;
+    const uno = { ...corso('marte', []), sign: 'cancro' as const };
+    const entra = (giorno: number): SignCourse => {
+      const e = ingresso(giorno);
+      return { ...corso('luna', [{ ...e, kind: 'ingresso', sign: 'vergine', from: 'leone', retrograde: false }]), sign: 'leone' };
+    };
+    expect(ascensioneDellIncontro(finding, entra(3), uno)).toMatchObject({ kind: 'lunga', equivalent: 'quadrato' });
+    expect(ascensioneDellIncontro(finding, entra(9), uno)).toBeUndefined();
+    expect(ascensioneDellIncontro({ ...finding, mode: 'traslazione' }, entra(3), uno)).toBeUndefined();
+  });
+
+  it('dall\'equatore in giù tace, lo avvisa, e non nomina la brevità nella considerazione di p. 122', () => {
+    const nord = oraria('1643-04-21', '16:31', 3);
+    expect(nord.warnings.join()).not.toContain('ascensioni');
+    for (const latitude of [0, -33.9]) {
+      const h = oraria('1643-04-21', '16:31', 3, latitude);
+      expect(h.ascensions).toBeUndefined();
+      expect(formatHoraryCompact(h)).toContain('(non segnalate:');
+      expect(h.rays.every((r) => r.ascension === undefined)).toBe(true);
+      expect([...h.perfections, ...h.impediments].every((f) => f.ascension === undefined)).toBe(true);
+      expect(h.warnings.filter((w) => w.includes("a nord dell'equatore"))).toHaveLength(1);
+    }
+    // Lo stesso istante con l'Ascendente in un segno breve, a nord e a sud.
+    const ore = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
+    const dettagli = (latitude: number): string[] =>
+      ore.map((ora) => oraria('2026-05-01', ora, 7, latitude).considerations.find((c) => c.id === 'ascendente-presto')?.detail ?? '');
+    expect(dettagli(45).some((d) => d.includes('ascensione breve'))).toBe(true);
+    expect(dettagli(-45).some((d) => d.includes('ascensione breve'))).toBe(false);
+  }, 30_000);
 });

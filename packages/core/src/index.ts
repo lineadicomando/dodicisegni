@@ -408,6 +408,8 @@ export type {
   CourseEvent,
   SignCourse,
   SignCourseOptions,
+  HoraryAscension,
+  HoraryAscensionAspect,
   HoraryConsideration,
   HoraryEvent,
   HoraryFinding,

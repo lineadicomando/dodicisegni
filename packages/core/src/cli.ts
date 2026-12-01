@@ -279,8 +279,8 @@ Oraria
                         --lat, --lon e l'ora (--on, --at, --tz; se omessi,
                         adesso). Dà i significatori, la perfezione e i suoi
                         impedimenti con la pagina, i raggi alle cuspidi e alla
-                        Parte di Fortuna, le considerazioni prima del
-                        giudizio, la figura col conto di Lilly e il corso dei
+                        Parte di Fortuna, le ascensioni lunghe e brevi, le
+                        considerazioni prima del giudizio, la figura col conto di Lilly e il corso dei
                         significatori. Non dice se la cosa avverrà. Con --svg
                         e --png ne salva anche la figura quadrata, col cartiglio,
                         i significatori e la casa del quesito evidenziati

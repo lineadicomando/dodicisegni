@@ -1127,7 +1127,7 @@ AVVERTENZE
 ════════
 
 TEMA ORARIO (LILLY) — casa 7, cuspide in capricorno
-Fonte: Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, nature dei pianeti nel libro I.
+Fonte: Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, nature dei pianeti nel libro I.
 Lettura: Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).
 Lettura: La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.
 Lettura: Proibizione: un terzo pianeta, più leggero del significatore più pesante, perfeziona con lui prima che i due si incontrino (pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.
@@ -1142,6 +1142,7 @@ Lettura: Qualità della perfezione: «have dignity in the Degrees wherein they a
 Lettura: Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita.
 Lettura: Raggi alle cuspidi: entro la metà dell'orbita del pianeta («to the degree ascending, within the moyity of his owne Orbs», p. 208). Lì Lilly parla del signore dell'Ascendente, di sestile e trigono e del grado che sorge; gli altri pianeti, il quadrato, l'opposizione e le altre cuspidi vengono dai giudizi del libro II (pp. 155, 162, 181, 187, 436, 453, 455, 473). L'aspetto al solo segno, che p. 208 mette sotto quello al grado, non si elenca: a pp. 162, 393, 400 e 436 Lilly nomina un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.
 Lettura: Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa.
+Lettura: Ascensioni: i segni lunghi e brevi sono quelli di p. 92, e la lista vale a nord dell'equatore: più a sud il dato si tace. Si segnala quando i due segni sono della stessa classe, per i soli casi che Lilly nomina: il quadrato nei lunghi («we usually repute a △», p. 181; pp. 157, 220, 754, 814), il sestile nei lunghi («equivalent to a □», p. 401; p. 290), il quadrato nei brevi, a favore e senza un equivalente (pp. 196, 201, 355). Del trigono nei brevi non si è trovato un luogo. L'aspetto, la perfezione e gli impedimenti non cambiano: a p. 187 un quadrato fra segni lunghi affligge, a p. 402 il sestile di p. 401 torna sestile, a p. 473 un quadrato fra segni brevi è contro. Il sestile alle cuspidi e le cuspidi diverse dalla prima e dalla settima sono una lettura.
 
 SIGNIFICATORI
 querente        Luna       signore della 1, 3°53' Pes, in casa 9
@@ -1163,7 +1164,7 @@ cuspide 2        Marte opposizione, scarto +0°21' entro 3°45', separa
 cuspide 2        Saturno trigono sinistro, scarto -0°34' entro 5°00', applica
 cuspide 2        Mercurio opposizione, scarto +3°15' entro 3°30', separa
 cuspide 2        Sole opposizione, scarto +3°18' entro 8°30', separa
-cuspide 5        Giove quadrato sinistro, scarto +0°35' entro 6°00', applica
+cuspide 5        Giove quadrato sinistro, scarto +0°35' entro 6°00', applica; ascensione lunga, per Lilly come un trigono (pp. 157, 181, 220, 754, 814)
 cuspide 6        Sole sestile destro, scarto -1°02' entro 8°30', applica
 cuspide 6        Mercurio sestile destro, scarto -1°05' entro 3°30', applica
 cuspide 6        Luna quadrato destro, scarto +1°19' entro 6°15', separa
@@ -1174,11 +1175,14 @@ cuspide 8        Saturno sestile destro, scarto -0°34' entro 5°00', applica
 cuspide 11       Giove quadrato destro, scarto +0°35' entro 6°00', applica
 cuspide 12       Sole trigono sinistro, scarto -1°02' entro 8°30', applica
 cuspide 12       Mercurio trigono sinistro, scarto -1°05' entro 3°30', applica
-cuspide 12       Luna quadrato sinistro, scarto +1°19' entro 6°15', separa
+cuspide 12       Luna quadrato sinistro, scarto +1°19' entro 6°15', separa; ascensione breve (pp. 196, 201, 355)
 cuspide 12       Venere trigono sinistro, scarto +2°32' entro 4°00', separa
 cuspide 12       Saturno sestile sinistro, scarto -4°53' entro 5°00', applica
 Parte di Fortuna Venere opposizione, scarto -2°56' entro 4°00', applica
 Parte di Fortuna Sole opposizione, scarto -6°30' entro 8°30', applica
+
+ASCENSIONI LUNGHE E BREVI (p. 92), NEGLI ASPETTI IN ORBITA FRA I SIGNIFICATORI
+(nessuna di quelle che Lilly nomina)
 
 CONSIDERAZIONI PRIMA DEL GIUDIZIO
 no            p. 121 La figura è radicale quando il signore dell'ora e quello dell'Ascendente sono della stessa triplicità, lo stesso pianeta, o della stessa natura. Ora di Saturno, Ascendente cancro di Luna: nessuna delle tre.

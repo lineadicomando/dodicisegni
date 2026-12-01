@@ -1,7 +1,7 @@
 {
   "Roma 2026-10-27 22:15, settima casa": {
     "school": "lilly",
-    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, nature dei pianeti nel libro I.",
+    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, nature dei pianeti nel libro I.",
     "readings": [
       "Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).",
       "La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.",
@@ -16,7 +16,8 @@
       "Qualità della perfezione: «have dignity in the Degrees wherein they are» (quadrato) vuol dire non peregrino (p. 112); «essentially well dignified» e «Essentially or Accidentally strong» non hanno una soglia, e non si calcolano.",
       "Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita.",
       "Raggi alle cuspidi: entro la metà dell'orbita del pianeta («to the degree ascending, within the moyity of his owne Orbs», p. 208). Lì Lilly parla del signore dell'Ascendente, di sestile e trigono e del grado che sorge; gli altri pianeti, il quadrato, l'opposizione e le altre cuspidi vengono dai giudizi del libro II (pp. 155, 162, 181, 187, 436, 453, 455, 473). L'aspetto al solo segno, che p. 208 mette sotto quello al grado, non si elenca: a pp. 162, 393, 400 e 436 Lilly nomina un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.",
-      "Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa."
+      "Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa.",
+      "Ascensioni: i segni lunghi e brevi sono quelli di p. 92, e la lista vale a nord dell'equatore: più a sud il dato si tace. Si segnala quando i due segni sono della stessa classe, per i soli casi che Lilly nomina: il quadrato nei lunghi («we usually repute a △», p. 181; pp. 157, 220, 754, 814), il sestile nei lunghi («equivalent to a □», p. 401; p. 290), il quadrato nei brevi, a favore e senza un equivalente (pp. 196, 201, 355). Del trigono nei brevi non si è trovato un luogo. L'aspetto, la perfezione e gli impedimenti non cambiano: a p. 187 un quadrato fra segni lunghi affligge, a p. 402 il sestile di p. 401 torna sestile, a p. 473 un quadrato fra segni brevi è contro. Il sestile alle cuspidi e le cuspidi diverse dalla prima e dalla settima sono una lettura."
     ],
     "chart": {
       "input": {
@@ -3007,7 +3008,18 @@
         "longitude": 118.49541336851053,
         "offset": 2.8251823567377556,
         "moiety": 4,
-        "applying": true
+        "applying": true,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "trigono",
+          "pages": [
+            157,
+            181,
+            220,
+            754,
+            814
+          ]
+        }
       },
       {
         "body": "mercurio",
@@ -3019,7 +3031,18 @@
         "longitude": 140.0679528917974,
         "offset": 2.5149007578058047,
         "moiety": 3.5,
-        "applying": true
+        "applying": true,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "trigono",
+          "pages": [
+            157,
+            181,
+            220,
+            754,
+            814
+          ]
+        }
       },
       {
         "body": "sole",
@@ -3031,7 +3054,15 @@
         "longitude": 154.46736965373043,
         "offset": -5.071284020551502,
         "moiety": 8.5,
-        "applying": true
+        "applying": true,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "quadrato",
+          "pages": [
+            290,
+            401
+          ]
+        }
       },
       {
         "body": "saturno",
@@ -3054,7 +3085,18 @@
         "longitude": 226.52265910394993,
         "offset": -1.3986902392452976,
         "moiety": 3.75,
-        "applying": true
+        "applying": true,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "trigono",
+          "pages": [
+            157,
+            181,
+            220,
+            754,
+            814
+          ]
+        }
       },
       {
         "body": "giove",
@@ -3066,7 +3108,18 @@
         "longitude": 233.80379761243535,
         "offset": 5.882448269240115,
         "moiety": 6,
-        "applying": false
+        "applying": false,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "trigono",
+          "pages": [
+            157,
+            181,
+            220,
+            754,
+            814
+          ]
+        }
       },
       {
         "body": "venere",
@@ -3078,7 +3131,15 @@
         "longitude": 268.4954133685105,
         "offset": 1.1075974860585802,
         "moiety": 4,
-        "applying": true
+        "applying": true,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "quadrato",
+          "pages": [
+            290,
+            401
+          ]
+        }
       },
       {
         "body": "giove",
@@ -3102,7 +3163,15 @@
         "longitude": 274.4673696537304,
         "offset": 7.079553771278427,
         "moiety": 8.5,
-        "applying": false
+        "applying": false,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "quadrato",
+          "pages": [
+            290,
+            401
+          ]
+        }
       },
       {
         "body": "luna",
@@ -3266,6 +3335,7 @@
         "applying": false
       }
     ],
+    "ascensions": [],
     "considerations": [
       {
         "id": "radicale",
@@ -3344,7 +3414,7 @@
   },
   "Roma 2026-01-21 15:00, settima casa, congiunzione": {
     "school": "lilly",
-    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, nature dei pianeti nel libro I.",
+    "source": "Lilly, Christian Astrology (1647): significatori a pp. 123-124, modi della perfezione a pp. 125-126, applicazione a p. 108, separazione e proibizione a pp. 110-111, refranazione e traslazione a p. 111, frustrazione a pp. 112-113, considerazioni prima del giudizio a pp. 121-123, raggi alle cuspidi a p. 208 e alla Parte di Fortuna a p. 145, segni di ascensione lunga e breve a p. 92, nature dei pianeti nel libro I.",
     "readings": [
       "Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: «ever the lighter to the more ponderous» (p. 108).",
       "La finestra finisce quando il più leggero dei due significatori cambia segno: fin lì si guardano tutti; oltre, il motore non guarda.",
@@ -3359,7 +3429,8 @@
       "Qualità della perfezione: «have dignity in the Degrees wherein they are» (quadrato) vuol dire non peregrino (p. 112); «essentially well dignified» e «Essentially or Accidentally strong» non hanno una soglia, e non si calcolano.",
       "Qualità della perfezione, sestile e trigono: «no malevolent Aspect to intervene» (p. 125) vuol dire che nessun altro pianeta perfeziona un quadrato o un'opposizione con uno dei due significatori prima del loro aspetto. L'aspetto malevolo è un tipo di aspetto e non l'aspetto di un malefico (pp. 102, 106, 260). La Luna cosignificatrice non conta: nelle figure di pp. 220 e 385-387 porta quadrati e opposizioni ai significatori, e Lilly non li conta o li conta a favore. La congiunzione con Saturno o Marte resta fuori, perché è l'afflizione di un pianeta e non di un aspetto (p. 102); conta l'aspetto esatto, non quello solo in orbita.",
       "Raggi alle cuspidi: entro la metà dell'orbita del pianeta («to the degree ascending, within the moyity of his owne Orbs», p. 208). Lì Lilly parla del signore dell'Ascendente, di sestile e trigono e del grado che sorge; gli altri pianeti, il quadrato, l'opposizione e le altre cuspidi vengono dai giudizi del libro II (pp. 155, 162, 181, 187, 436, 453, 455, 473). L'aspetto al solo segno, che p. 208 mette sotto quello al grado, non si elenca: a pp. 162, 393, 400 e 436 Lilly nomina un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.",
-      "Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa."
+      "Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ogni quattro minuti circa.",
+      "Ascensioni: i segni lunghi e brevi sono quelli di p. 92, e la lista vale a nord dell'equatore: più a sud il dato si tace. Si segnala quando i due segni sono della stessa classe, per i soli casi che Lilly nomina: il quadrato nei lunghi («we usually repute a △», p. 181; pp. 157, 220, 754, 814), il sestile nei lunghi («equivalent to a □», p. 401; p. 290), il quadrato nei brevi, a favore e senza un equivalente (pp. 196, 201, 355). Del trigono nei brevi non si è trovato un luogo. L'aspetto, la perfezione e gli impedimenti non cambiano: a p. 187 un quadrato fra segni lunghi affligge, a p. 402 il sestile di p. 401 torna sestile, a p. 473 un quadrato fra segni brevi è contro. Il sestile alle cuspidi e le cuspidi diverse dalla prima e dalla settima sono una lettura."
     ],
     "chart": {
       "input": {
@@ -5905,7 +5976,18 @@
         "longitude": 198.6180003574376,
         "offset": 0.5750344938718968,
         "moiety": 6,
-        "applying": true
+        "applying": true,
+        "ascension": {
+          "kind": "lunga",
+          "equivalent": "trigono",
+          "pages": [
+            157,
+            181,
+            220,
+            754,
+            814
+          ]
+        }
       },
       {
         "body": "sole",
@@ -6037,7 +6119,15 @@
         "longitude": 63.88157347225035,
         "offset": 1.3171439535395209,
         "moiety": 6.25,
-        "applying": false
+        "applying": false,
+        "ascension": {
+          "kind": "breve",
+          "pages": [
+            196,
+            201,
+            355
+          ]
+        }
       },
       {
         "body": "venere",
@@ -6084,6 +6174,7 @@
         "applying": true
       }
     ],
+    "ascensions": [],
     "considerations": [
       {
         "id": "radicale",

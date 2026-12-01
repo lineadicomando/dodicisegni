@@ -2507,7 +2507,33 @@ export interface HoraryFinding {
    * soglia nel testo restano senza `holds`, e `detail` dice i dati.
    */
   quality?: HoraryConsideration[];
+  /** Solo per l'aspetto: l'ascensione dei due segni all'istante esatto, dove Lilly la nomina. */
+  ascension?: HoraryAscension;
   note?: string;
+}
+
+/**
+ * I due segni di un aspetto della stessa ascensione, lunga o breve (p. 92),
+ * nei soli casi che Lilly nomina: il quadrato e il sestile nei lunghi, il
+ * quadrato nei brevi. È un dato accanto all'aspetto, che resta quello che è:
+ * Lilly stesso non lo conta sempre (pp. 187, 402, 473).
+ */
+export interface HoraryAscension {
+  kind: 'lunga' | 'breve';
+  /** L'aspetto a cui Lilly lo dice equivalente. Assente nei brevi: non lo nomina. */
+  equivalent?: AspectId;
+  /** Le pagine dei luoghi, libro II e III. */
+  pages: number[];
+}
+
+/** Un aspetto fra due significatori, in orbita all'istante, con la sua ascensione. */
+export interface HoraryAscensionAspect {
+  from: BodyId;
+  to: BodyId;
+  aspect: AspectId;
+  orb: number;
+  applying: boolean;
+  ascension: HoraryAscension;
 }
 
 /**
@@ -2547,6 +2573,8 @@ export interface HoraryRay {
   /** Se il moto del pianeta chiude lo scarto, tenuto fermo il bersaglio (p. 455). */
   applying: boolean;
   page: number;
+  /** L'ascensione del segno del pianeta e di quello della cuspide, dove Lilly la nomina. */
+  ascension?: HoraryAscension;
 }
 
 /**
@@ -2573,6 +2601,12 @@ export interface HoraryLilly {
   impediments: HoraryFinding[];
   /** I raggi alle dodici cuspidi, in ordine di casa, e poi alla Parte di Fortuna. */
   rays: HoraryRay[];
+  /**
+   * Gli aspetti in orbita fra i significatori, la Luna compresa, coi due segni
+   * della stessa ascensione. Assente dall'equatore in giù, dove non si segnala:
+   * lo dice un avviso.
+   */
+  ascensions?: HoraryAscensionAspect[];
   considerations: HoraryConsideration[];
   warnings: string[];
 }

@@ -50,6 +50,7 @@ import type {
   WesternDignities,
   SignCourse,
   VoidVerdict,
+  HoraryAscension,
   HoraryFinding,
   HoraryLilly,
   LillyConditions,
@@ -405,6 +406,7 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
       `${f.mode}${quale ? ` (${quale})` : ''}, p. ${f.page}. ${f.definition}\n  Eventi: ${eventi}` +
       (ricezioni ? `\n  Ricezione: ${ricezioni}` : '') +
       qualita.join('') +
+      (f.ascension ? `\n  Ascensione ${ascensione(f.ascension)}` : '') +
       (f.note ? `\n  ${f.note}` : '')
     );
   };
@@ -423,7 +425,18 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
       `${(r.house === undefined ? 'Parte di Fortuna' : `cuspide ${r.house}`).padEnd(16)} ` +
         `${bodyName(r.body)} ${r.aspect}${r.side ? ` ${r.side}` : ''}, scarto ` +
         `${r.offset < 0 ? '-' : '+'}${formatDegrees(r.offset)} entro ${formatDegrees(r.moiety)}, ` +
-        (r.applying ? 'applica' : 'separa'),
+        (r.applying ? 'applica' : 'separa') +
+        (r.ascension ? `; ascensione ${ascensione(r.ascension)}` : ''),
+    );
+  }
+
+  lines.push('', 'ASCENSIONI LUNGHE E BREVI (p. 92), NEGLI ASPETTI IN ORBITA FRA I SIGNIFICATORI');
+  if (!horary.ascensions) lines.push("(non segnalate: la lista di p. 92 vale a nord dell'equatore)");
+  else if (horary.ascensions.length === 0) lines.push('(nessuna di quelle che Lilly nomina)');
+  for (const a of horary.ascensions ?? []) {
+    lines.push(
+      `${bodyName(a.from)} ${a.aspect} ${bodyName(a.to)}, orbita ${formatDegrees(a.orb)}, ` +
+        `${a.applying ? 'applica' : 'separa'}; ascensione ${ascensione(a.ascension)}`,
     );
   }
 
@@ -437,6 +450,11 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
   lines.push('', formatSkyCompact(horary.chart));
   for (const course of horary.courses) lines.push('', formatSignCourseCompact(course));
   return lines.join('\n');
+}
+
+/** L'ascensione dei due segni di un aspetto, con l'equivalente che Lilly nomina e le pagine. */
+function ascensione({ kind, equivalent, pages }: HoraryAscension): string {
+  return `${kind}${equivalent ? `, per Lilly come un ${equivalent}` : ''} (pp. ${pages.join(', ')})`;
 }
 
 /** Chi si avvicina all'aspetto, a parole: uno, l'altro, o tutti e due. */
