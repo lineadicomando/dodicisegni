@@ -26,4 +26,4 @@ della collezione, e un cartiglio della figura diverso (0.41.0).
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 62. Le ascensioni nell'emisfero sud | `62-ascensioni-a-sud.md` | bassa | da vedere | — | ricerca di fonti, da cominciare |
+| 62. Le ascensioni nell'emisfero sud | `62-ascensioni-a-sud.md` | bassa | da vedere | — | ricerca di fonti, cominciata: fonti scaricate, da leggere sulle immagini |

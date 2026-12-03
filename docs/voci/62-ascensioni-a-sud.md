@@ -1,6 +1,6 @@
 # 62. Le ascensioni lunghe e brevi nell'emisfero sud
 
-**Priorità bassa. Ricerca di fonti, da cominciare.** Chiesta dal proprietario il 1° dicembre
+**Priorità bassa. Ricerca di fonti, cominciata il 3 dicembre 2026.** Chiesta dal proprietario il 1° dicembre
 2026, scegliendo per la 61 di tacere il dato a sud «per il momento».
 
 P. 92 di Lilly divide i segni in lunghi (♋-♐) e brevi (♑-♊) col tempo che restano
@@ -21,3 +21,49 @@ un autore.
 
 **Cifra**: nessuna per la ricerca; la seconda se cambia la risposta a sud. **Verifica**: il passo
 letto sull'immagine o sull'edizione, e un esempio svolto della fonte se c'è.
+
+## Dove è arrivata la ricerca (3 dicembre 2026)
+
+Le fonti libere sono scaricate in `texts/occidentale/` con la loro scheda. Letto sull'immagine:
+
+- **Tolomeo, *Almagesto* II.1** (trad. Manitius, p. 58): l'abitato sta quasi tutto in uno dei
+  due quarti nord, e le proprietà dei paralleli, con le tavole delle ascensioni (II.6-8), sono
+  date per i paralleli a nord dell'equatore. La divisione nasce quindi per un emisfero solo.
+- **Clavius, commento a Sacrobosco** (1607, p. 466): ♋-♐ sorgono «recte», ♑-♊ «oblique»,
+  «quod intellige in maiori parte sphaerae obliquae versus Septentrionem». Due eccezioni:
+  oltre il circolo polare, e sotto i 10° di latitudine, dove ♍ e ♎ sorgono storti e ♊ e ♑
+  dritti (tavola per 6°, p. 467). Il criterio di Clavius è il tempo del sorgere contro i 30°
+  del segno, non contro la sfera retta.
+- **al-Biruni** §377-378 (trad. Wright, pp. 20-22): «short or crooked» i segni la cui
+  ascensione obliqua è minore di quella nella sfera retta, «long or direct» quelli in cui è
+  maggiore. È il criterio di Lilly p. 754 («a △ in the Æquator»): a ogni latitudine nord dà
+  ♑-♊ brevi, e a sud rovescerebbe la lista da sé. La lista è data senza latitudine, e il sud
+  non è nominato. Il §377 dice invece che i segni equidistanti da un equinozio (♈-♓, ♉-♒…)
+  hanno ascensioni uguali «in all places»: quel legame non dipende dall'emisfero. Ricorda anche
+  che per Abu Ma'shar il □ fra segni che si accordano così (♉-♒, ♌-♏; ♉-♌, ♏-♒) perde la sua
+  inimicizia: non è il △ breve che vale un □, ma è della stessa famiglia. Il rimando al §242
+  (le ascensioni, nella parte astronomica) resta da leggere: la riproduzione di archive.org
+  comincia dal §347, e l'edizione Luzac intera su HathiTrust è solo in ricerca.
+
+Trovato solo nell'OCR, da leggere sull'immagine:
+
+- **Sacrobosco** (nel volume di Clavius, p. 473) nomina i circoli «ex parte Australi, vel
+  Septentrionali» per la durata del giorno; il commento di p. 474 ripete le due eccezioni.
+- **Abu Ma'shar**, *Introductorium* (1489): nei luoghi australi gli effetti passano «per
+  signa australia», come nei boreali per i boreali. È un principio di simmetria, ma non per le
+  ascensioni.
+- **al-Qabisi** (1521): la lista dei dritti e degli storti; il commento rimanda alla sfera.
+  Niente sul sud.
+- **Morin**, *Astrologia Gallica* (1661): erige una «figura Australis» (case e direzioni con
+  ascensioni australi). È calcolo delle case, non la dottrina dei segni.
+
+Che cosa ne viene per la scelta. I due criteri che un autore formula, Biruni-Lilly (contro la
+sfera retta) e Clavius (contro i 30° del segno), rovesciano entrambi la lista a sud, perché
+sono quantità calcolabili. Ma non coincidono vicino all'equatore: sotto i 10° di latitudine,
+in entrambi gli emisferi, danno segni diversi per ♊, ♑, ♍ e ♎. Nessuno dei testi trovati dice
+che a sud si rovescia la lista: lo si ricava dal criterio, e sceglierlo spetta al proprietario.
+
+Non trovati: il △ breve che vale un □ e l'equivalente del □ breve. Restano da vedere l'*Almagesto*
+II.6-8 sulle immagini, Bonatti tratt. II (l'OCR gotico non trova i segni dritti e storti),
+Manilius III e Gemino 7 (le ascensioni secondo il clima), e Sacrobosco nell'edizione Thorndike
+(1949, solo in prestito).
