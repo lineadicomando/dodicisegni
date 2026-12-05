@@ -72,6 +72,7 @@ porta il nome del file.
 | 61, `61-ascensioni-lunghe-e-brevi.md` | `eaff4eb` |
 | 63, `63-letture-libro-ii.md` | `8de916e` |
 | 64, `64-fondo-della-ruota.md` | `e5d8e17` |
+| 62, `62-ascensioni-a-sud.md` | `0f21cf7` |
 
 ## Le versioni
 

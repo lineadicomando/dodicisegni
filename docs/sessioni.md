@@ -35,3 +35,7 @@ vecchie, in `docs/archivio/`:
   *Almagesto* II.6-7 e due passi di Abu Ma'shar. Le ascensioni lunghe e brevi hanno tre criteri con un autore (contro
   la sfera retta, contro i 30° del segno, per semicerchio); tutti si rovesciano a sud per geometria, nessun testo
   trovato lo scrive. La voce resta aperta.
+- **5 dicembre 2026, chiusa la voce 62**: il proprietario sceglie per le ascensioni a sud il segno contro la sfera
+  retta (al-Biruni §378, Lilly p. 754). Gli altri testi da leggere (Bonatti, Manilius, Gemino, Thorndike) lasciati:
+  difficilmente nominano il sud, e il criterio è una quantità che si calcola a ogni latitudine, come le case. Aperta la
+  65 per applicarlo.
