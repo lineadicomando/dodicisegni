@@ -1,31 +1,28 @@
-# 68. Le progressioni
+# 68. Le direzioni e le progressioni
 
-**Priorità media. Aperta il 5 dicembre 2026**, su richiesta del proprietario per
-dodicicase (la sua voce 10).
+**Priorità media. Aperta il 5 dicembre 2026** per dodicicase (la sua voce 10). Tre strumenti
+nominati, scelti dal proprietario il 5 dicembre 2026; la fonte è letta solo per il terzo.
 
-Da fare: le progressioni secondarie (un giorno per un anno) di un tema natale a una data, e
-gli aspetti dei progressi ai natali. Prima di scrivere codice:
+1. **Le direzioni primarie di Lilly** (libro III: gli effetti da p. 650 circa, la misura del
+   tempo pp. 708-710). Il primo passo è lo speculum di p. 509 (`docs/esaminato.md`, *Lo speculum
+   di p. 509*): i Nodi e la ⊗ non gettano raggi, i termini cominciano al grado intero, gli
+   aspetti sinistri si aggiungono e i destri si tolgono (pp. 510-511). Da leggere prima del
+   codice: il metodo e la misura del tempo.
+2. **Le progressioni secondarie** (un giorno per un anno) con la loro fonte primaria, Placido
+   (*Primum Mobile*, 1657), da cercare e scaricare. Da dichiarare: come si progrediscono gli
+   angoli (arco solare, ascensione retta…), le orbite degli aspetti progressi, con un autore.
+3. **Le profezioni dirette di Lilly** (pp. 718-725, lette): i cinque luoghi ilegiaci della
+   figura profezionale (voce 67) diretti ai promittori, 1° = 12 g 4 h 12 m, 30° = 365 g 5 h
+   49 m (p. 721); la distanza promittore − significatore, mai oltre 30° (p. 720); i giorni si
+   contano dall'inizio dell'anno profezionale. Promittori: corpi, aspetti destri e sinistri,
+   antiscia e contrantiscia, termini, cuspidi, stelle. Caso di prova, l'Ascendente 6°37' ♑ del
+   25° anno del Mercante (p. 723), in giorni: antiscio ♃ 8°5' ♑ 18; △ destro ♄ 9°2' 29;
+   contrantiscio ☽ 28°16' 264; ☍ ♂ 0°54' ♒ 295; △ destro ☽ 1°44' ♒ 306; △ sinistro ☿ 3°34' ♒
+   328; termini di ♄ 0°0' ♒ 284. Da p. 725: ☉ ☌ ♀ 3; ☽ △ ☿ 22, △ ☉ 59, △ ♀ 63, ☍ ♃ 246; MC
+   △ ♂ 198, ☍ ☽ 208, ✶ ☿ 230, ✶ ☉ 267, ✶ ♀ 271. Non tornano, e si dichiarano: i termini di ♃
+   (80: Lilly entra con 37' invece di 23', p. 724), di ♂ (151) e di ♄ (224) che tornano solo
+   coi termini a 19° e 25°; ☉ □ ♂ 292 (il conto dà 295,6), ☉ ✶ ♃ 182 (186,3).
 
-- la dottrina con un autore fuori dal repo: le progressioni secondarie non sono di Lilly,
-  che usa le direzioni primarie (`docs/esaminato.md` ne parla per la rettificazione, pp.
-  509-511); da cercare la fonte primaria e da chiedere al proprietario se la voce sono le
-  secondarie, le direzioni primarie di Lilly, o tutte e due come strumenti nominati;
-- le scelte che si dichiarano: come si progrediscono gli angoli (il Medio Cielo per arco
-  solare, in ascensione retta o altro), con nome e fonte, mai una sola convenzione taciuta;
-- le orbite degli aspetti progressi, con un autore.
-
-**Superfici**: la skill `nuova-funzione`. **Cifra**: la terza. **Verifica**: un tema
-progresso confrontato con un programma indipendente che dichiari la stessa convenzione.
-
-## Le scelte del proprietario (5 dicembre 2026)
-
-- **Tutte e due, come strumenti nominati**: le direzioni primarie di Lilly (libro III, gli
-  effetti da p. 650 circa, la misura del tempo pp. 708-710; il primo passo è lo speculum di
-  p. 509, `docs/esaminato.md`) e le progressioni secondarie, con la loro fonte primaria
-  (Placido, *Primum Mobile*, 1657, da cercare e scaricare).
-- **Le profezioni dirette di Lilly entrano qui** (5 dicembre 2026), non nella 67: i cinque
-  luoghi ilegiaci della figura profezionale diretti ai promittori, 1° = 12 g 4 h 12 m (pp.
-  718-725). Il caso di prova e le righe che tornano sono nella voce 67, *Le profezioni dirette
-  di Lilly*; le trascrizioni in `texts/.../lilly-christian-astrology-1647/trascrizioni.md`.
-  Condivide con le primarie i promittori (corpi, aspetti destri e sinistri, antiscia, termini
-  al grado intero, cuspidi, stelle: pp. 509-511 e 723-725).
+**Superfici**: la skill `nuova-funzione`, una funzione per strumento. **Cifra**: la terza.
+**Verifica**: le direzioni e le profezioni dirette sugli esempi di Lilly; le secondarie contro
+un programma indipendente che dichiari la stessa convenzione.

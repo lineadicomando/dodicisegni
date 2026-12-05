@@ -39,3 +39,10 @@ vecchie, in `docs/archivio/`:
   non cambia (nessun caso oltre i 66°), la cifra la muovono il testo compatto e le descrizioni. Le prove dell'oraria
   cadevano per tempo sotto carico: `core`, `ruota` e `mcp` hanno ora un `vitest.config.js` con 20 s di default.
 - **5 dicembre 2026, pubblicata la 0.44.0**: in rete l'oraria a 80° dice «a questa latitudine»; `motore` alla 0.44.0.
+- **5-6 dicembre 2026, voci 66-73, nessuna versione.** Esaminate le richieste di dodicicase (voci 66-70) e prese le
+  scelte del proprietario (`docs/decisioni.md`, *Le tecniche del tema natale*). Lette sull'immagine: Lilly pp. 715-725
+  (profezioni e profezioni dirette, la tavola del Mercante) e 734-741 (rivoluzioni, ritorni, transiti); Valente IV.11 e
+  IV.28-29 su Kroll; Morin XXIII.4, 5 e 9 dalle immagini di archive.org. Trovate in Lilly due sviste stampate (p. 724,
+  37' per 23'; l'OCR del Medio Cielo, 14°37' per 14°39'). Le mensili di Valente (Kroll guasto, serve Pingree) e la
+  rivoluzione siderale (nessun autore) sono uscite nelle voci 72 e 73; le profezioni dirette sono passate alla 68. La 66
+  e la 67 sono pronte per il codice.

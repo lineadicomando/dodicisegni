@@ -75,8 +75,8 @@ motore non calcola; da solo è una tavola di consultazione di posizioni, cuspidi
 antiscia che il tema ha già, e una tabella composta nella pagina metterebbe i raggi fuori
 dal motore e dalle prove. I fatti letti sull'immagine: i Nodi e la Fortuna non gettano raggi
 (p. 511), i termini cominciano al grado intero (p. 510), gli aspetti sinistri si aggiungono
-e i destri si tolgono. Lo riaprirebbe una voce sulle direzioni primarie, di cui sarebbe il
-primo passo. I raggi alle cuspidi, che Lilly usa nell'oraria,
+e i destri si tolgono. Lo riapre la voce 68 (le direzioni primarie), di cui è il primo
+passo. I raggi alle cuspidi, che Lilly usa nell'oraria,
 sono entrati con la voce 60 (`docs/decisioni.md`).
 
 **I raggi alle cuspidi: guardato anche il resto.** Le regole di pp. 168, 193, 224, 259, 368 e 394 e le

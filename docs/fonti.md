@@ -94,6 +94,10 @@ Come si è fatta la revisione di Lilly (voce 49), e funziona per le altre:
 - una trascrizione che dice «coincide con…» o una lettura fatta sull'HTML
   (LacusCurtius) non è una lettura dell'immagine: nelle revisioni di
   Tolomeo e di Valente erano proprio quelle le parti da rifare;
+- una scansione locale troppo piccola (Morin) si sostituisce con l'immagine di archive.org,
+  `archive.org/download/<id>/page/nN_w2000.jpg`, salvata in `pagine/` col numero stampato; le
+  pagine a due colonne si tagliano con un margine (`-crop 62%x100%+0+0`, e `-gravity NorthEast`
+  per la destra), o la colonna perde l'inizio delle righe;
 - le foto di Pingree (Valente) sono doppie pagine a bassa risoluzione:
   `magick foto.png -crop 50%x100% +repage -resize 170% metà-%d.png`, o ϛ̄
   (6) e ζ (7) non si distinguono.

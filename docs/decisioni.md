@@ -178,6 +178,22 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   c'erano prima (8/7/5 con +2° ai luminari; 2/1,5/1 nei transiti) sono
   uscite: erano un ibrido di Leo e Astrolog.
 
+## Le tecniche del tema natale
+
+Scelte dal proprietario il 5 dicembre 2026 per le voci 66-73, chieste da dodicicase: strumenti
+accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pagine, nelle voci.
+
+- **Rivoluzioni** (66): tropicali; il luogo in due convenzioni nominate, di nascita (l'uso
+  comune) e dove il nativo si trova (Morin); le lunari con Morin dichiarato; la ⊗ di Lilly
+  accanto a quella dei corpi della rivoluzione. La siderale aspetta un autore (73).
+- **Profezioni** (67): Lilly (30° per anno dal grado, l'anno dal ritorno del Sole, le mensili in
+  tredici parti, due signori dell'anno da 15° del segno) e Valente per segni interi; le mensili
+  di Valente aspettano Pingree (72).
+- **Direzioni** (68): le primarie di Lilly, le secondarie con la loro fonte, e le profezioni
+  dirette di Lilly, tutte e tre nominate.
+- **Sinastria** (69) tolemaica e moderna; **compositi** (70) dei punti medi e di Davison: due
+  scuole, due funzioni.
+
 ## Il Jyotisha
 
 - **L'astrologia vedica è congelata.** Scelto dal proprietario il 30 novembre
