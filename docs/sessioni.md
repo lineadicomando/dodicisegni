@@ -26,3 +26,5 @@ vecchie, in `docs/archivio/`:
   la ruota lo prende adesso, e il colore passa dalla palette (`disegnoDi` in `lib/server/wheel.ts`). Il
   quadro vedico lo rifiuta. La voce assegnava la seconda cifra, ma un parametro nuovo che non cambia
   nessuna risposta muove la terza.
+- **5 dicembre 2026, 0.42.4**, fuori dalle voci: l'indirizzo di contatto nel piè di pagina, da `CONTACT_EMAIL` nel
+  `.env`. Provato con la build: senza la variabile nessun `mailto:`, con un valore sbagliato la build si ferma.

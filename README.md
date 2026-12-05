@@ -146,7 +146,7 @@ Dove viva il dataset lo decide `GEONAMES_DATA` in `.env` (l'esempio è in
 
 ## Prima di mettere in rete
 
-Tre cose che il codice non può indovinare da solo, e che una copia pubblicata
+Quattro cose che il codice non può indovinare da solo, e che una copia pubblicata
 deve sistemare.
 
 **`ORIGIN`.** Senza, `adapter-node` ricava l'indirizzo pubblico dalla
@@ -171,6 +171,11 @@ l'indirizzo del **proprio** sorgente. L'AGPL, articolo 13, obbliga a offrirlo a
 chi usa il programma attraverso la rete, e l'obbligo riguarda il codice che sta
 girando: puntare al repository di qualcun altro non lo assolve. Lo stesso
 indirizzo è il recapito che l'informativa privacy indica.
+
+**`CONTACT_EMAIL`**, l'indirizzo di posta del piè di pagina: di chi gestisce
+l'istanza, quindi non sta nel codice. Si scrive nel `.env` della radice e si
+legge alla build, sia con `npm run build` sia con Docker. Senza, il piè di
+pagina non mostra nessun contatto.
 
 **L'informativa.** `/privacy` descrive l'istanza di https://dodicisegni.it: il
 passaggio da Cloudflare, l'ospitalità in Germania, nessun registro degli

@@ -1,7 +1,27 @@
 import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, loadEnv } from 'vite';
+
+/**
+ * L'indirizzo di contatto del piè di pagina, da `CONTACT_EMAIL`.
+ *
+ * Non sta nel codice perché è di chi gestisce l'istanza, non del programma:
+ * una copia messa in rete da altri non deve mostrare il nostro. Si legge alla
+ * build, come la vedica, dall'ambiente o dal `.env` della radice, lo stesso che
+ * usa docker compose: così basta una riga sola sia con `npm run build` sia con
+ * l'immagine. Assente o vuoto, il piè di pagina non ne scrive nessuno; scritto
+ * male, la build si ferma, invece di pubblicare un `mailto:` rotto.
+ */
+function contactEmail(mode: string): string {
+  const radice = fileURLToPath(new URL('../..', import.meta.url));
+  const valore = (process.env['CONTACT_EMAIL'] ?? loadEnv(mode, radice, 'CONTACT_')['CONTACT_EMAIL'] ?? '').trim();
+  if (valore !== '' && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(valore)) {
+    throw new Error(`CONTACT_EMAIL non è un indirizzo di posta: "${valore}".`);
+  }
+  return valore;
+}
 
 /**
  * I pacchetti del monorepo sono collegati via symlink, quindi Vite li tratta
@@ -21,13 +41,16 @@ import { defineConfig } from 'vite';
  * server. Quello che il browser non deve mai vedere è `ruota/png`, e a
  * tenerlo fuori è il fatto che lo importi solo `lib/server`.
  */
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   /*
    * La vedica è congelata, e si accende con `DODICISEGNI_VEDICA=1`. Alla build
    * e non all'avvio perché lo deve sapere anche il client: menù, testi, pagine.
    * La regola è quella di `vedicaAccesa` in `core`. Vedi `lib/congelata.ts`.
    */
-  define: { __DODICISEGNI_VEDICA__: JSON.stringify(process.env['DODICISEGNI_VEDICA'] === '1') },
+  define: {
+    __DODICISEGNI_VEDICA__: JSON.stringify(process.env['DODICISEGNI_VEDICA'] === '1'),
+    __DODICISEGNI_CONTATTO__: JSON.stringify(contactEmail(mode)),
+  },
   plugins: [
     sveltekit({
       preprocess: vitePreprocess(),
@@ -60,4 +83,4 @@ export default defineConfig({
       '@dodicisegni/ruota',
     ],
   },
-});
+}));

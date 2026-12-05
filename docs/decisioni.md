@@ -359,6 +359,13 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   rifluirebbe la prosa dei commenti, che è mandata a capo a mano. Deciso il
   27 ottobre 2026, con la voce 9.
 
+- **Il contatto del piè di pagina sta nel `.env`, non nel codice.** Chiesto dal proprietario il
+  5 dicembre 2026 (0.42.4): `CONTACT_EMAIL`, letto alla build da `vite.config.ts`, dall'ambiente
+  o dal `.env` della radice, lo stesso di docker compose, che lo passa come argomento della
+  build. È di chi gestisce l'istanza, come `REPOSITORY_URL`: senza, il piè di pagina non ne
+  scrive nessuno, e un valore che non è un indirizzo ferma la build. Sul server va nel `.env`
+  di `/srv/dodicisegni`, accanto a `ORIGIN`.
+
 - **Il fondo di un disegno lo può scegliere chi lo mostra.** Voce 64 (0.42.3), chiesta dal
   proprietario per dodicicase il 5 dicembre 2026. `background=none` toglie il rettangolo,
   `background=<esadecimale>` lo dipinge di quel colore; senza, resta quello del tema. Vale

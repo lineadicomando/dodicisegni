@@ -7,7 +7,7 @@
   import ColorSchemeToggle from '#lib/components/ColorSchemeToggle.svelte';
   import Marchio from '#lib/components/Marchio.svelte';
   import { isActive, SECTIONS } from '#lib/navigation.js';
-  import { REPOSITORY_URL } from '#lib/project.js';
+  import { CONTACT_EMAIL, REPOSITORY_URL } from '#lib/project.js';
   import { ALPHA, VERSION } from '#lib/version.js';
   import { onMount } from 'svelte';
   import '../app.css';
@@ -121,6 +121,9 @@
       <a href="/metodo">Metodo</a> ·
       <a href="/glossario">Glossario</a> ·
       <a href="/privacy">Privacy e cookie</a> ·
+      {#if CONTACT_EMAIL}
+        <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> ·
+      {/if}
       {#if REPOSITORY_URL}
         <a href={REPOSITORY_URL} target="_blank" rel="noopener">codice sorgente</a>
       {:else}

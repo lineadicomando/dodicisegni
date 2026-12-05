@@ -7,10 +7,11 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 5 dicembre 2026: versione **0.42.3** (tag `v0.42.3`), non ancora pubblicata; su
+Al 5 dicembre 2026: versione **0.42.4** (tag `v0.42.4`), non ancora pubblicata; su
 https://dodicisegni.it c'è la 0.42.2. `git status -sb` deve dire che `main` è allineato a `origin`, o
 avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e deploy li
-chiede il proprietario (`CLAUDE.local.md`).
+chiede il proprietario (`CLAUDE.local.md`). Prima del deploy della 0.42.4, il `.env` del server vuole
+la riga `CONTACT_EMAIL`, altrimenti il piè di pagina resta senza contatto.
 
 Chiusa la 64 (il fondo dei disegni scelto da chi li chiede, per dodicicase: `background`). Resta
 la 62, una ricerca di fonti; altro materiale sta in

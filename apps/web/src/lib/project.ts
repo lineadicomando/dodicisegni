@@ -17,6 +17,19 @@ import { VEDICA } from '#lib/congelata.js';
  */
 export const REPOSITORY_URL = 'https://github.com/lineadicomando/dodicisegni';
 
+/** Scritto alla build da `vite.config.ts`, da `CONTACT_EMAIL`. */
+declare const __DODICISEGNI_CONTATTO__: string | undefined;
+
+/**
+ * L'indirizzo di posta di chi gestisce l'istanza, nel piè di pagina.
+ *
+ * Viene dal `.env` e non sta qui per la stessa ragione per cui chi pubblica
+ * una copia deve cambiare `REPOSITORY_URL`: è suo, non del programma. Vuoto,
+ * il piè di pagina non scrive nessun contatto.
+ */
+export const CONTACT_EMAIL: string =
+  typeof __DODICISEGNI_CONTATTO__ === 'string' ? __DODICISEGNI_CONTATTO__ : '';
+
 /**
  * Come il sito si chiama, per esteso e in breve.
  *

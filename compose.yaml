@@ -17,6 +17,8 @@ x-runtime: &runtime
       # L'astrologia vedica è congelata: `1` la accende, per il sito alla build
       # e per CLI e server MCP all'avvio (sotto, in `environment`).
       DODICISEGNI_VEDICA: ${DODICISEGNI_VEDICA:-}
+      # L'indirizzo di contatto del piè di pagina, anche questo alla build.
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
   image: dodicisegni:latest
   environment:
     GEONAMES_DB_PATH: /data/geonames.db

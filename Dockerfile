@@ -64,6 +64,10 @@ ARG ORIGIN
 # build. Vuoto o assente, è spenta.
 ARG DODICISEGNI_VEDICA
 
+# L'indirizzo di contatto del piè di pagina, scritto nel sito alla build. Vuoto,
+# il piè di pagina non ne mostra nessuno.
+ARG CONTACT_EMAIL
+
 RUN npm run build -w @dodicisegni/ruota -w @dodicisegni/lettura -w @dodicisegni/core -w @dodicisegni/geo \
   && npm run build -w @dodicisegni/mcp \
   && npm run build -w @dodicisegni/web
