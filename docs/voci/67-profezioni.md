@@ -58,3 +58,34 @@ Pingree in `texts/`), con le mensili se le dà.
   compleanno civile dell'esempio), e la risposta lo dichiara.
 - **I due signori dell'anno**: soglia a 15° del segno che sorge nella figura profezionale;
   sotto, un signore solo (il signore del segno), oltre, due (quello del segno e del seguente).
+
+## Che cosa dice Valente (letto sull'immagine il 5 dicembre 2026)
+
+*Anthologiae*, ed. Kroll, pp. 174 e 204 (trascrizioni in `texts/.../valente-anthologiae-kroll-1908/`),
+confrontate con Riley.
+
+- **L'anno** (IV.11, p. 174): gli anni correnti, tolte le dozzine; il resto si conta dal
+  segno di partenza compreso (35° anno: resto 11, Vergine → Cancro). È lo stesso segno degli
+  anni compiuti di Lilly. Per segni interi, **da ogni punto a ogni punto**: dall'oroscopo, dal
+  Sole, dalla Luna, dai pianeti, dagli angoli e dai lotti (Fortuna, Demone, Eros, Ananke); se il
+  segno è vuoto, l'anno passa al suo signore. Il caso di prova: l'esempio del 35° anno, coi
+  passaggi Ascendente e Marte → Saturno, Luna → Marte, Venere → Luna.
+- **Il mese e il giorno** (IV.28-29, p. 204) sono un testo citato («as I, Hermes, have
+  prescribed», Riley), non di Valente. Il mese: la distanza del Sole di transito dal Sole natale,
+  contata dal segno dell'anno; la variante notturna con la Luna c'è in Riley (Pingree) e non in
+  Kroll. Il giorno: anni compiuti × 5¼ più i giorni dal compleanno, mod 12, dal segno del mese;
+  il testo di Kroll è guasto. **Servono le pagine di Pingree** (IV.11 pp. 164-165, IV.28-29
+  pp. 194-195), che su archive.org non si presta: da fotografare, come le pp. 12-19.
+- **Da chiedere**: se le mensili di Valente entrano col testo ermetico citato, nominato come
+  tale, o se la scuola Valente si ferma all'anno.
+
+## Le profezioni dirette di Lilly (pp. 723-725)
+
+Il caso di prova numerico: l'Ascendente profetto del 25° anno (6°37' ♑), dal 19 settembre
+1640, ai suoi promittori, in giorni (1° = 12 g 4 h 12 m). Sette righe di p. 723 tornano entro
+un giorno; le tre dei termini no (♃: Lilly entra con 37' invece di 23', p. 724; ♂ e ♄ tornano
+solo coi termini al grado intero, 19° e 25°). Da p. 725, coerenti: ☉ ☌ ♀ 3; ☽ △ ☿ 22, △ ☉ 59,
+△ ♀ 63, ☍ ♃ 246; MC △ ♂ 198, ☍ ☽ 208, ✶ ☿ 230, ✶ ☉ 267, ✶ ♀ 271. Non tornano: ☉ □ ♂ 292, ☉ ✶
+♃ 182. Nelle prove le righe coerenti; le altre si dichiarano. La direzione delle profezioni
+(i promittori: corpi, aspetti destri e sinistri, antiscia, termini, cuspidi, stelle) è un
+pezzo a sé, vicino alle direzioni primarie (voce 68): da chiedere se entra con la 67.

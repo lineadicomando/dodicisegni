@@ -54,3 +54,21 @@ Pp. 734-736, trascritte in `texts/.../lilly-christian-astrology-1647/trascrizion
 
 - **La ⊗ di Lilly accanto** a quella calcolata coi corpi della rivoluzione, ciascuna col suo
   nome e la sua regola (p. 736).
+
+## Che cosa dice Morin (letto sull'immagine il 5 dicembre 2026)
+
+*Astrologia Gallica*, libro XXIII; trascrizioni in `texts/.../morin-astrologia-gallica-1661/`.
+
+- **I due luoghi hanno un autore ciascuno** (cap. IV, p. 600): «Neoterici traditione duntaxat,
+  Revolutionis figuram erigunt semper ad latitudinem loci natalitii; ego autem ad latitudinem
+  loci in quo reperitur Natus, ipso Revolutionis momento». Il luogo di nascita è l'uso comune
+  (e quello dell'esempio di Lilly); il luogo dove il nativo si trova è Morin.
+- **Le due correzioni del tempo** (cap. V, p. 602) sono l'equazione del tempo e la differenza
+  dei meridiani: un calcolo in UT le contiene. Morin lavora sull'anno tropico e non corregge
+  per la precessione: la rivoluzione siderale non è sua, e va nominata a parte.
+- **La rivoluzione lunare** (cap. IX, p. 634): la Luna torna al suo luogo radicale «in
+  Ecliptica, non habita ratione ejus latitudinis radicalis» (la sola longitudine); la figura si
+  erige come la solare, «ad locum in quo est natus initio revolutionis». Vale per ☉ e ☽ soli
+  (fine del cap. VIII): niente ritorni degli altri pianeti come figure.
+- **Da chiedere**: chi è l'autore della rivoluzione siderale (il ritorno al Sole natale
+  siderale). Morin no, Lilly no: è una scuola moderna (Fagan, Bradley), da cercare con la fonte.
