@@ -62,6 +62,9 @@ npm start -w @dodicisegni/web           # http://localhost:3000, dopo build
 npm run dist -w @dodicisegni/desktop    # AppImage in apps/desktop/release, dopo build
 ```
 
+Un server lanciato in sottofondo si spegne per porta (`fuser -k 5173/tcp`), **mai** con
+`pkill -f`, che chiude anche la shell.
+
 `npm run geo:import -w @dodicisegni/geo` scarica **~215 MB**: solo se la
 ricerca delle località non funziona. `npm run ephe:download -w
 @dodicisegni/core` (~2 MB) è opzionale: senza, il motore usa Moshier.

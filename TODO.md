@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 5 dicembre 2026: versione **0.44.0** (tag `v0.44.0`), da pubblicare; in rete la 0.43.0 su
+Al 5 dicembre 2026: versione **0.44.0** (tag `v0.44.0`), pubblicata su
 https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a `origin`, o
 avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e deploy li
 chiede il proprietario (`CLAUDE.local.md`).
@@ -20,10 +20,11 @@ L'oraria resta in primo piano; ogni voce comincia dalla fonte e dalle scelte da 
 proprietario. Altrimenti: `docs/esaminato.md`, *L'oraria di Lilly e le altre* (le scuole
 d'oraria non pianificate) e *La revisione del codice*.
 
-**dodicicase** si allinea al motore in una sessione sua: l'oraria entra nel suo pannello
-con la voce 23 del suo `TODO.md`. Il servizio `motore` gira la 0.43.0 (ogni deploy lo ricostruisce); dodicicase non conosce
-ancora, nell'oraria, `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della
-collezione, il cartiglio della figura della 0.41.0 e le ascensioni a sud della 0.43.0.
+**dodicicase** si allinea al motore in una sessione sua: l'oraria entra nel suo pannello con
+la voce 23 del suo `TODO.md`. Il servizio `motore` gira la 0.44.0 (ogni deploy lo
+ricostruisce); dodicicase non conosce ancora, nell'oraria, `rays`, `ascensions`, `ascension`,
+`beyondSign`, la `quality` della collezione, il cartiglio della figura della 0.41.0 e le
+ascensioni a sud della 0.43.0 (con la 0.44.0 `ascensions` manca anche oltre i 78°30').
 
 ## Le voci
 

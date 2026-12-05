@@ -38,3 +38,4 @@ vecchie, in `docs/archivio/`:
   il riquadro del corpo scelto spariva dopo un ricalcolo con lo stesso SVG (visto nel browser prima e dopo). Il canonico
   non cambia (nessun caso oltre i 66°), la cifra la muovono il testo compatto e le descrizioni. Le prove dell'oraria
   cadevano per tempo sotto carico: `core`, `ruota` e `mcp` hanno ora un `vitest.config.js` con 20 s di default.
+- **5 dicembre 2026, pubblicata la 0.44.0**: in rete l'oraria a 80° dice «a questa latitudine»; `motore` alla 0.44.0.

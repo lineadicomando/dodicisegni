@@ -57,21 +57,14 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - i test che leggono le stelle fisse vogliono `packages/core/ephe/sefstars.txt`,
   che `npm run ephe:download -w @dodicisegni/core` scarica (133 KB); senza,
   vengono saltati e non falliscono.
-- `npm test` con la macchina carica (un `pdftoppm`, una build) fa scadere
-  le prove lente oltre i 5 secondi, in `oraria-lilly.test.ts`,
-  `server.test.ts` di `mcp` e `rotte-compatte.test.ts`, e in quest'ultimo
-  il worker del pool interrotto a metà di una `calc_ut` muore con `FATAL
-  ERROR … napi_throw` e SIGABRT. Non è un guasto del pool: si rilancia la
-  suite da sola, e passa (15 novembre 2026). Sulla CI di GitHub è successo
-  il 27 novembre alla prova della Luna cosignificatrice (5069 ms), che ora
-  ha un tetto suo di 20 secondi: una prova lenta che cade sulla CI si
-  rilancia (`gh run rerun <id> --failed`) e, se è un tetto, le si dà il suo.
-- un fallimento per tempo si riconosce dai millisecondi poco sopra 5000: il 30 novembre è
-  toccato anche a `canonico`, `figura` e `mcp`.
-- dal 5 dicembre 2026 (voce 71) `core`, `ruota` e `mcp` hanno un `vitest.config.js` con 20
-  secondi di default, perché ogni prova che calcola un'oraria (un paio di secondi a macchina
-  libera, quattro volte tanto sotto carico) ci stava a filo; le più lunghe hanno il tetto loro.
-  `apps/web` resta ai 5 secondi.
+- **le prove lente e la macchina carica** (un `pdftoppm`, una build, altri agenti): `core`,
+  `ruota` e `mcp` hanno un `vitest.config.js` con 20 secondi di default (voce 71), perché
+  un'oraria costa un paio di secondi e quattro volte tanto sotto carico; le più lunghe hanno
+  il tetto loro. `apps/web` resta ai 5 secondi, e in `rotte-compatte.test.ts` il worker del
+  pool interrotto a metà di una `calc_ut` muore con `FATAL ERROR … napi_throw` e SIGABRT:
+  non è un guasto del pool, si rilancia la suite a macchina libera e passa. Un fallimento
+  per tempo si riconosce dai millisecondi poco sopra il tetto; sulla CI si rilancia
+  (`gh run rerun <id> --failed`) e, se è un tetto, la prova prende il suo.
 - `vitest` non mostra i `console.log` delle prove che passano: per guardare
   un valore lo si scrive in un file sotto `/tmp`.
 - le prove passano dal controllo dei tipi (`tsconfig.test.json` in `core`, `mcp`,
