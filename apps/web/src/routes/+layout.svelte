@@ -151,14 +151,15 @@
    * restano scoperti, ed è là che l'effetto si guarda: è la ragione per cui il
    * velo può permettersi di essere fitto.
    *
-   * Più fitto sul chiaro che sullo scuro, e non per simmetria mancata. Sul
-   * fondo scuro il cielo è più buio della pagina, quindi il testo chiaro sopra
-   * ci guadagna e il velo serve solo a non far scintillare le stelle dietro una
-   * tabella. Sul fondo chiaro il cielo è inchiostro su carta e va nella stessa
-   * direzione del testo: là il velo è l'unica cosa che tiene le due cose
-   * distinte, e i cinque punti in più li spende per il caso peggiore — una
-   * stella esattamente dietro una riga in `--testo-tenue`, che è il testo con
-   * meno margine di tutta la pagina.
+   * Sul fondo scuro il cielo è più buio della pagina, quindi il testo chiaro
+   * sopra ci guadagna e il velo serve solo a non far scintillare le stelle
+   * dietro una tabella. Sul fondo chiaro il cielo è inchiostro su carta e va
+   * nella stessa direzione del testo: la stella ha proprio il colore di
+   * `--testo-tenue`, e là il velo è l'unica cosa che tiene le due cose
+   * distinte. Fino alla 0.42.1 era al 91%, e sotto il guscio chiaro le stelle
+   * non si vedevano quasi: il 9% di un inchiostro su carta è poco, il 14% di
+   * una luce sul nero no. All'80% passano più o meno quanto sullo scuro, e il
+   * contrasto perso lo restituiscono due colori più scuri, sotto.
    *
    * Nessun `backdrop-filter`, per quanto sfocare lo sfondo sarebbe la cosa
    * ovvia da fare qui: un filtro sullo sfondo rende l'elemento il blocco
@@ -171,20 +172,29 @@
    * dal fondo della pagina e vanno *verso lo scuro* in tutti e due i casi —
    * notte sul fondo scuro, carta più calda su quello chiaro — e quel che
    * traspare può solo scurire un fondo su cui il testo è già misurato. Il caso
-   * peggiore è `--testo-tenue` sul fondo chiaro, esattamente sopra la stella
-   * più luminosa che il cielo metta sotto il guscio: da 5,07:1 scende a 4,57:1,
-   * che resta sopra il minimo di 4,5. È il numero più stretto della pagina, e
-   * il velo al 91% è quello che glielo tiene: abbassarlo lo porta sotto.
+   * peggiore è sul fondo chiaro, esattamente sopra la stella più scura che il
+   * cielo metta sotto il guscio (una stella della polvere a piena luce, sul
+   * colore più carico della sfumatura). Con `--testo-tenue` e `--accento` di
+   * tutta la pagina, al velo dell'80%, scenderebbero a 3,99:1 e 4,10:1; da qui
+   * i due valori più scuri, solo nel chiaro e solo a cielo acceso, che sul
+   * fondo pieno stanno a 5,80:1 e 5,93:1 e sopra quella stella a 4,56:1 e
+   * 4,66:1, sopra il minimo di 4,5. Il velo e quei due colori si muovono
+   * insieme: abbassarlo ancora, o tornare ai colori della pagina, porta il
+   * testo sotto.
    */
   .guscio.velato {
     background: light-dark(
-      color-mix(in srgb, var(--sfondo) 91%, transparent),
+      color-mix(in srgb, var(--sfondo) 80%, transparent),
       color-mix(in srgb, var(--sfondo) 86%, transparent)
     );
     /* Un foglio arriva in fondo. Senza, il velo finisce dove finisce il piè di
        pagina e lascia una riga netta in mezzo allo schermo: non sembra un
        foglio posato sulla notte, ma un riquadro rimasto aperto. */
     min-height: 100dvh;
+    /* Il contrasto che il velo dell'80% toglie sul chiaro: vedi sopra. Sullo
+       scuro restano i valori di `app.css`. */
+    --testo-tenue: light-dark(#666158, #9d968a);
+    --accento: light-dark(#a63e26, #d9704f);
   }
 
   header {

@@ -85,3 +85,4 @@ Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`.
 |---|---|---|
 | 0.42.0 | `beyondSign` nell'oraria, gli aspetti fra significatori già in orbita che si compiono oltre il segno (pp. 250, 401, 471), e le condizioni di p. 446 nella collezione; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura. La pagina richiede di nuovo una risposta conservata da un'altra versione | 63 |
 | 0.42.1 | nella pagina i corpi della figura di Lilly si scelgono come nella ruota, con clic, tocco o tastiera; la scelta fra ruota e figura è fatta di due pulsanti centrati sotto il disegno (pubblicati col numero 0.42.0). Nessuna risposta cambia | — |
+| 0.42.2 | col cielo stellato acceso, sul fondo chiaro le stelle si vedono anche sotto il guscio: velo all'80% invece del 91%, e `--testo-tenue` e `--accento` un poco più scuri finché il cielo è acceso, perché il testo resti sopra 4,5:1. Nessuna risposta cambia | — |
