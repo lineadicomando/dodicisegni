@@ -1,4 +1,4 @@
-# Sessioni del 30 novembre e del 1° dicembre 2026: voci 54-56, 60, 61 e 63, dalla 0.38.0 alla 0.42.0
+# Sessioni del 30 novembre e del 1° dicembre 2026: voci 54-56, 60, 61 e 63, dalla 0.38.0 alla 0.42.1
 
 - **30 novembre 2026, voci 54, 55 e 56.** Le scelte, argomentate nei file delle voci e
   confermate dal proprietario: gli antiscia solo disegnati, le tabelle larghe che
@@ -37,3 +37,10 @@
 - **1 dicembre 2026, voce 63 chiusa (0.42.0).** Scelte del proprietario: la finestra ferma con `beyondSign` a parte, le
   condizioni di p. 446 accanto alla collezione, i raggi fuori segno lasciati. Nel browser la pagina cadeva su una risposta
   tenuta in cache per un giorno da una versione precedente, senza il campo nuovo: ora la richiede (`chiedi` in `lib/api.ts`).
+- **1 dicembre 2026, pubblicata la 0.42.0** e verificata (12segni.it rinvia a dodicisegni.it); col sito si è
+  ricostruito il servizio `motore` di dodicicase. Revisione dei documenti: sessioni e versioni archiviate, accorciata
+  la sezione dell'oraria in `decisioni.md`, aggiunte a `lavorare.md` le superfici di un campo dell'oraria.
+- **1 dicembre 2026, 0.42.1**, fuori dalle voci: due pulsanti al posto dei radio fra ruota e figura, e i corpi della
+  figura selezionabili. La figura non isola aspetti perché Lilly non vi tira linee. Il tocco sceglie la voce più
+  vicina (`lib/bersaglio.ts`): a 360 punti le voci sono alte 9. Attenuati a 0,8 e non a 0,7, che sul fondo chiaro
+  scendeva a 2,77:1. Uscita senza numero la prima parte: un cambiamento della sola pagina muove la terza cifra.

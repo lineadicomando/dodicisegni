@@ -54,22 +54,18 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   436) cadono nel segno. Su otto figure la metà tiene 13 nominati su 17 e 26 taciuti, il segno 17 e 93. Il
   partile non è richiesto (p. 455). Tavole: `git show a9df22c:docs/voci/60-raggi-alle-cuspidi.md`.
 
-- **Le ascensioni lunghe e brevi: un dato accanto all'aspetto** (1° dicembre 2026, voce 61, 0.39.0). La lista è di
-  p. 92; solo i casi che Lilly nomina (□ e ✶ nei lunghi, □ nei brevi) coi due segni della stessa classe, nei
-  raggi alle cuspidi, fra i significatori in orbita e nella perfezione per aspetto. Non cambiano aspetto, perfezioni e impedimenti:
-  pp. 187, 390, 402, 416 e 473 li contano al contrario. Contano i segni in cui i due stanno, anche fuori
-  segno: p. 401 è così, e una correzione che lo toglieva è caduta contro la sua prova (0.40.0). I raggi fuori segno restano
-  segnati (voce 63: 76 su 987, senza esempi in Lilly). Le classi si calcolano a ogni latitudine (voce 65, sotto), anche
-  nella considerazione di p. 122. Tavole: `git show eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`.
-- **Le ascensioni a sud: il segno contro la sfera retta** (5 dicembre 2026, voce 62, scelta del proprietario). Un
-  segno è breve se sorge con meno tempi che nella sfera retta, lungo se con più: al-Biruni §378 (trad. Wright,
-  pp. 20-22) e Lilly p. 754 («a △ in the Æquator»), con la geometria di Tolomeo, *Almagesto* II.7. A nord dà la
-  lista di p. 92; a sud la rovescia per calcolo, e nessun testo trovato lo scrive: il dato lo dice. All'equatore
-  nessun segno è lungo o breve; oltre i circoli polari il criterio non si applica ai segni che non sorgono. Scartati
-  il criterio di Clavius (il segno contro i suoi 30°, p. 466: sotto i 10° stacca ♊, ♑, ♍ e ♎) e quello per
-  semicerchio (Sacrobosco p. 473, Clavius p. 474), che a ogni latitudine coincide col primo ma non è di Lilly.
-  Fonti lette: `git show 0f21cf7:docs/voci/62-ascensioni-a-sud.md`. Applicata nella 0.43.0 (voce 65): l'avviso dice il rovescio a sud, il
-  silenzio all'equatore e i segni senza classe oltre i circoli polari.
+- **Le ascensioni lunghe e brevi: un dato accanto all'aspetto** (voce 61, 0.39.0; a ogni latitudine con le voci
+  62 e 65, 0.43.0). Solo i casi che Lilly nomina (□ e ✶ nei lunghi, □ nei brevi) coi due segni della stessa classe, nei raggi
+  alle cuspidi, fra i significatori in orbita, nella perfezione per aspetto e nella considerazione di p. 122. Non
+  cambiano aspetto, perfezioni e impedimenti: pp. 187, 390, 402, 416 e 473 li contano al contrario. Contano i segni
+  in cui i due stanno, anche fuori segno (p. 401; una correzione che lo toglieva è caduta, 0.40.0); i raggi fuori
+  segno restano segnati (voce 63: 76 su 987, senza esempi in Lilly). **La classe** (scelta del proprietario, 5
+  dicembre 2026): il segno contro la sfera retta, breve se sorge con meno tempi, lungo se con più (al-Biruni §378,
+  Lilly p. 754 «a △ in the Æquator»; geometria di Tolomeo, *Almagesto* II.7). A nord è la lista di p. 92, a sud il
+  rovescio, che nessun testo scrive e l'avviso dice; all'equatore nessuna classe, oltre i circoli polari nessuna per
+  i segni che non sorgono interi. Scartati Clavius (il segno contro i suoi 30°, p. 466: sotto i 10° stacca ♊, ♑, ♍,
+  ♎) e il semicerchio (Sacrobosco p. 473, Clavius p. 474), che coincide col primo ma non è di Lilly. Tavole e fonti:
+  `git show eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`, `git show 0f21cf7:docs/voci/62-ascensioni-a-sud.md`.
 
 - **La finestra resta al cambio di segno, e ciò che è già in orbita oltre si elenca a parte** (1° dicembre 2026,
   voce 63, 0.42.0). Lilly non ha una regola generale: chiudono pp. 112,
@@ -388,7 +384,7 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
 
 - **`ruota` e `lettura` restano AGPL, come tutto il repo.** Scelta del
   proprietario, 14 novembre 2026 (voce 34). La doppia licenza serviva a
-  dodicicase, che è fermo. Se si riapre, la condizione che la rendeva
+  dodicicase, allora fermo. Se si riapre la questione, la condizione che la rendeva
   possibile va ricontrollata: un solo autore su quei pacchetti
   (`git shortlog -sne HEAD -- packages/ruota packages/lettura`).
 

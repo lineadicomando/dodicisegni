@@ -89,7 +89,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `DODICISEGNI_VEDICA=1` (il sito alla build, `npm run dev` compreso);
 - la CLI vuole le opzioni lunghe per tutto: `--date`, `--time`, `--lat`,
   `--lon`, `--tz`. Le dignità di una scuola si vedono con `--dignita
-  <scuola>` e una nascita con l'ora, perché ci sia la setta.
+  <scuola>` e una nascita con l'ora, perché ci sia la setta. Con `--oraria` l'istante
+  è `--on` e `--at`: `--date` e `--time` li rifiuta.
+- le rotte `/api` vogliono `latitude`, `longitude` e `timezone` per esteso (o
+  `locationId`), e il JSON è avvolto: `{ horary: … }`, `{ sky: … }`.
 - un'opzione nuova della CLI va anche nella tavola di `cli-opzioni.ts`, o il comando la
   rifiuta; `cli.test.ts` la prova.
 - gli istanti che le ricerche danno (`exact`) sono al minuto: un confronto con
@@ -144,6 +147,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `dist`, `preload.cjs`, `splash.html` e un modulo che risponde ai dialoghi e poi importa
   `dist/main.js`; `weston --backend=headless`, `--ozone-platform=wayland --no-sandbox`,
   `XDG_CONFIG_HOME` a parte, `GEONAMES_BASE_URL` su un server locale.
+- un deploy ricostruisce anche il servizio `motore` (l'istanza interna per dodicicase),
+  con la stessa immagine: la versione che gira la dice l'header `x-dodicisegni-version`.
 - Cloudflare tiene per ore i file senza impronta (`/service-worker.js`): per questo la
   registrazione porta la build nell'indirizzo.
 - l'informativa descrive la configurazione vera del server: se cambia il proxy, i log o

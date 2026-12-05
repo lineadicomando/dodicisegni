@@ -42,18 +42,13 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 
 ## La vedica è congelata
 
-Dalla 0.32.0: il progetto è occidentale, e prima di tutto Lilly. Il codice
-Jyotisha resta, compilato e provato, dietro `DODICISEGNI_VEDICA=1`, spento di
-fabbrica (`packages/core/src/congelata.ts`, `apps/web/src/lib/congelata.ts`).
-Le regole (per intero in `docs/decisioni.md`, *Il Jyotisha*):
-
-- niente funzioni nuove, niente revisioni, niente scelte di dottrina da
-  chiedere al proprietario; si tocca solo se non compila o non passa le prove;
-- una funzione nuova non ci passa, e non la nomina: `congelata.test.ts` (in
-  `core`, `mcp` e `web`) cade se da spento ne spunta il nome;
-- per riaccenderla non basta l'interruttore: prima si riprende la revisione.
-
-Lo zodiaco siderale di tema, cielo e transiti è un'altra cosa, e resta.
+Dalla 0.32.0 il progetto è occidentale, e prima di tutto Lilly. Il Jyotisha resta,
+compilato e provato, dietro `DODICISEGNI_VEDICA=1`, spento di fabbrica
+(`packages/core/src/congelata.ts`, `apps/web/src/lib/congelata.ts`). Si tocca solo se
+non compila o non passa le prove: niente funzioni nuove, revisioni o domande di dottrina,
+e `congelata.test.ts` (in `core`, `mcp` e `web`) cade se da spento ne spunta il nome. Per
+riaccenderla prima si riprende la revisione (`docs/decisioni.md`, *Il Jyotisha*). Lo
+zodiaco siderale di tema, cielo e transiti è un'altra cosa, e resta.
 
 ## Comandi
 
