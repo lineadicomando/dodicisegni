@@ -68,6 +68,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   rilancia (`gh run rerun <id> --failed`) e, se è un tetto, le si dà il suo.
 - un fallimento per tempo si riconosce dai millisecondi poco sopra 5000: il 30 novembre è
   toccato anche a `canonico`, `figura` e `mcp`.
+- dal 5 dicembre 2026 (voce 71) `core`, `ruota` e `mcp` hanno un `vitest.config.js` con 20
+  secondi di default, perché ogni prova che calcola un'oraria (un paio di secondi a macchina
+  libera, quattro volte tanto sotto carico) ci stava a filo; le più lunghe hanno il tetto loro.
+  `apps/web` resta ai 5 secondi.
 - `vitest` non mostra i `console.log` delle prove che passano: per guardare
   un valore lo si scrive in un file sotto `/tmp`.
 - le prove passano dal controllo dei tipi (`tsconfig.test.json` in `core`, `mcp`,

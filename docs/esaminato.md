@@ -172,7 +172,8 @@ rifiuta di costruire (`lib/cache-policy.ts`).
 
 ## La revisione del codice
 
-Fatta il 13 novembre 2026 (voci 35-48) e chiusa il 30 (voce 49); la vedica no, è congelata.
+Fatta il 13 novembre 2026 (voci 35-48) e chiusa il 30 (voce 49); la vedica no, è congelata. Il
+codice cambiato dopo, fino alla 0.43.0, riletto il 5 dicembre (voce 71, 0.44.0).
 Che cosa è risultato a posto, e non va rifatto finché il codice lì non cambia (vincoli, SQL,
 cache, MCP, desktop, il motore ai bordi, i disegni, la produzione):
 `docs/archivio/revisione-del-codice.md`. Il racconto: `docs/archivio/sessioni-voce-49-*.md`.

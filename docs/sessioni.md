@@ -30,3 +30,11 @@ vecchie, in `docs/archivio/`:
   latitudine come le case. La 65 lo applica (`classiDiAscensione`): a nord la stessa lista fino al circolo polare (provato
   a 0,2°, 6°, 23,5°, 51,5° e 66°, senza l'eccezione di Clavius), a 70° tacciono i segni attorno ai solstizi. Il fascicolo
   canonico cambia solo nel testo della lettura. Pubblicata; il deploy porta alla 0.43.0 anche `motore`.
+- **5 dicembre 2026, voce 71, 0.44.0.** Revisione del codice cambiato da `107737f` (chiusura della 49), in tre letture
+  parallele: motore, `apps/web`, `ruota` con `mcp` e `lettura`. Nessun vincolo violato. Corretti: oltre i 78°30' (nessun
+  segno sorge intero) l'oraria diceva «all'equatore», perché leggeva l'assenza di `ascensions` come equatore; a −70°
+  l'avviso del sud nominava i dodici segni; p. 208 per la Parte di Fortuna nella descrizione MCP e nella lettura; «ad
+  vac.» descritto come applicazioni in orbita; `dignitySchool=` vuoto rifiutato dagli antiscia; nella figura della pagina
+  il riquadro del corpo scelto spariva dopo un ricalcolo con lo stesso SVG (visto nel browser prima e dopo). Il canonico
+  non cambia (nessun caso oltre i 66°), la cifra la muovono il testo compatto e le descrizioni. Le prove dell'oraria
+  cadevano per tempo sotto carico: `core`, `ruota` e `mcp` hanno ora un `vitest.config.js` con 20 s di default.

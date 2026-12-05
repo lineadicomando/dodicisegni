@@ -57,3 +57,13 @@ un salto; GeoNames con risposte HTML, vuote o troncate; il desktop (importazione
 fallita, intera, seconda istanza, server che cade, collegamenti esterni); collegamenti
 interni, `id` doppi, esportazione SVG e PNG, ricerca del luogo e ruota da tastiera,
 Lighthouse a 100 di accessibilità su oraria, natale e cielo.
+
+## La revisione del 5 dicembre 2026 (voce 71)
+
+Del codice cambiato da `107737f` alla 0.43.0, **a posto**: i raggi e il loro verso, le classi di
+ascensione a ±45°, a 70° e vicino allo 0, `beyondSign` e le condizioni di p. 446 (84 figure del 2024
+a 45°, −34° e 0°: nessun `NaN`, nessun aspetto oltre il segno compiuto prima dell'uscita); 140 disegni
+con antiscia e fondo, da −60° a 70°, senza `NaN` né gruppi aperti; la posa dei glifi su 3000 carte
+sintetiche attraverso 0°/360°; `background` validato e senza iniezione; `tipi.test.ts` sui campi
+nuovi; i vincoli degli import, `cache-control`, `TabellaLarga`, `SceltaDisegno` e `CONTACT_EMAIL`. I
+difetti sono nella 0.44.0.
