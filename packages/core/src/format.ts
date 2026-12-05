@@ -440,7 +440,7 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
   }
 
   lines.push('', 'ASCENSIONI LUNGHE E BREVI (p. 92), NEGLI ASPETTI IN ORBITA FRA I SIGNIFICATORI');
-  if (!horary.ascensions) lines.push("(non segnalate: la lista di p. 92 vale a nord dell'equatore)");
+  if (!horary.ascensions) lines.push("(non segnalate: all'equatore nessun segno è lungo o breve)");
   else if (horary.ascensions.length === 0) lines.push('(nessuna di quelle che Lilly nomina)');
   for (const a of horary.ascensions ?? []) {
     lines.push(

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ChartError } from '../src/errors.js';
 import { formatHoraryCompact } from '../src/format.js';
-import { ascensioneDellIncontro, ascensioneDiLilly, classifyLilly, computeHoraryLilly, qualitaDellaCollezione, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
+import { ascensioneDellIncontro, ascensioneDiLilly, classiDiAscensione, classifyLilly, computeHoraryLilly, qualitaDellaCollezione, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
 import { computeSky } from '../src/sky.js';
-import type { AspectId, BodyId, CourseEvent, HoraryFinding, HoraryRay, SignCourse } from '../src/types.js';
+import { ZODIAC_SIGNS } from '../src/constants.js';
+import type { AspectId, BodyId, CourseEvent, HoraryFinding, HoraryRay, SignCourse, ZodiacSign } from '../src/types.js';
 
 /**
  * Gli esempi del libro I danno le posizioni e lasciano al lettore il moto: un
@@ -837,18 +838,39 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
   const oraria = (date: string, time: string, house: number, latitude = LONDRA.latitude) =>
     computeHoraryLilly({ date, time, timezone: 'Europe/London' }, { ...LONDRA, latitude }, { question: { house } });
 
+  // Le classi di Londra nel 1647: la lista di p. 92.
+  const NORD = classiDiAscensione(LONDRA.latitude, 2322500);
+  const asc = (aspect: AspectId, one: ZodiacSign, other: ZodiacSign) => ascensioneDiLilly(aspect, one, other, NORD);
+
   it('nomina solo i casi di Lilly, e solo fra segni della stessa classe', () => {
-    expect(ascensioneDiLilly('quadrato', 'cancro', 'bilancia')).toMatchObject({ kind: 'lunga', equivalent: 'trigono' });
-    expect(ascensioneDiLilly('sestile', 'vergine', 'cancro')).toMatchObject({ kind: 'lunga', equivalent: 'quadrato' });
-    const breve = ascensioneDiLilly('quadrato', 'gemelli', 'pesci');
+    expect(asc('quadrato', 'cancro', 'bilancia')).toMatchObject({ kind: 'lunga', equivalent: 'trigono' });
+    expect(asc('sestile', 'vergine', 'cancro')).toMatchObject({ kind: 'lunga', equivalent: 'quadrato' });
+    const breve = asc('quadrato', 'gemelli', 'pesci');
     expect(breve).toEqual({ kind: 'breve', pages: [196, 201, 355] });
-    expect(ascensioneDiLilly('trigono', 'capricorno', 'toro')).toBeUndefined();
-    expect(ascensioneDiLilly('sestile', 'pesci', 'toro')).toBeUndefined();
-    expect(ascensioneDiLilly('trigono', 'cancro', 'scorpione')).toBeUndefined();
-    expect(ascensioneDiLilly('quadrato', 'ariete', 'cancro')).toBeUndefined();
+    expect(asc('trigono', 'capricorno', 'toro')).toBeUndefined();
+    expect(asc('sestile', 'pesci', 'toro')).toBeUndefined();
+    expect(asc('trigono', 'cancro', 'scorpione')).toBeUndefined();
+    expect(asc('quadrato', 'ariete', 'cancro')).toBeUndefined();
     // Il capo della divisione: lunghi dal Cancro al Sagittario.
-    expect(ascensioneDiLilly('sestile', 'bilancia', 'sagittario')?.kind).toBe('lunga');
-    expect(ascensioneDiLilly('quadrato', 'sagittario', 'pesci')).toBeUndefined();
+    expect(asc('sestile', 'bilancia', 'sagittario')?.kind).toBe('lunga');
+    expect(asc('quadrato', 'sagittario', 'pesci')).toBeUndefined();
+  });
+
+  it('calcola le classi col segno contro la sfera retta: la lista di p. 92 a nord, il rovescio a sud', () => {
+    const LUNGHI: ZodiacSign[] = ['cancro', 'leone', 'vergine', 'bilancia', 'scorpione', 'sagittario'];
+    const lista = (lunga: 'lunga' | 'breve') =>
+      Object.fromEntries(ZODIAC_SIGNS.map((s) => [s, LUNGHI.includes(s) ? lunga : lunga === 'lunga' ? 'breve' : 'lunga']));
+    const oggi = 2461380; // dicembre 2026
+    // Vicino all'equatore il criterio non ha l'eccezione di Clavius (p. 466): ♊ e ♑ restano brevi.
+    for (const latitude of [0.2, 6, 23.5, 51.5, 66]) {
+      expect(classiDiAscensione(latitude, oggi)).toEqual(lista('lunga'));
+      expect(classiDiAscensione(-latitude, oggi)).toEqual(lista('breve'));
+    }
+    expect(classiDiAscensione(0, oggi)).toEqual({});
+    // A 70° i segni attorno ai solstizi non sorgono interi; l'Ariete sì (δ ≤ 11,5°).
+    const polare = classiDiAscensione(70, oggi);
+    expect(Object.keys(polare)).toEqual(['ariete', 'vergine', 'bilancia', 'pesci']);
+    expect(polare).toMatchObject({ ariete: 'breve', vergine: 'lunga' });
   });
 
   // [pagina, data gregoriana, ora, casa, i due, aspetto, che cosa ne esce]
@@ -872,7 +894,7 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
     const h = oraria('1638-07-30', '11:45', 11);
     const segno = (id: BodyId) => h.chart.bodies.find((b) => b.id === id)!.sign;
     expect([segno('mercurio'), segno('giove')]).toEqual(['cancro', 'bilancia']);
-    expect(ascensioneDiLilly('quadrato', segno('mercurio'), segno('giove'))).toMatchObject({ equivalent: 'trigono' });
+    expect(asc('quadrato', segno('mercurio'), segno('giove'))).toMatchObject({ equivalent: 'trigono' });
     expect(h.ascensions?.some((x) => x.from === 'giove' || x.to === 'giove')).toBe(false);
   });
 
@@ -909,29 +931,46 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
       const e = ingresso(giorno);
       return { ...corso('luna', [{ ...e, kind: 'ingresso', sign: 'vergine', from: 'leone', retrograde: false }]), sign: 'leone' };
     };
-    expect(ascensioneDellIncontro(finding, entra(3), uno)).toMatchObject({ kind: 'lunga', equivalent: 'quadrato' });
-    expect(ascensioneDellIncontro(finding, entra(9), uno)).toBeUndefined();
-    expect(ascensioneDellIncontro({ ...finding, mode: 'traslazione' }, entra(3), uno)).toBeUndefined();
+    expect(ascensioneDellIncontro(finding, entra(3), uno, NORD)).toMatchObject({ kind: 'lunga', equivalent: 'quadrato' });
+    expect(ascensioneDellIncontro(finding, entra(9), uno, NORD)).toBeUndefined();
+    expect(ascensioneDellIncontro({ ...finding, mode: 'traslazione' }, entra(3), uno, NORD)).toBeUndefined();
   });
 
-  it('dall\'equatore in giù tace, lo avvisa, e non nomina la brevità nella considerazione di p. 122', () => {
+  it('all\'equatore tace e lo avvisa; a sud rovescia la lista e lo avvisa', () => {
     const nord = oraria('1643-04-21', '16:31', 3);
     expect(nord.warnings.join()).not.toContain('ascensioni');
-    for (const latitude of [0, -33.9]) {
-      const h = oraria('1643-04-21', '16:31', 3, latitude);
-      expect(h.ascensions).toBeUndefined();
-      expect(formatHoraryCompact(h)).toContain('(non segnalate:');
-      expect(h.rays.every((r) => r.ascension === undefined)).toBe(true);
-      expect([...h.perfections, ...h.impediments].every((f) => f.ascension === undefined)).toBe(true);
-      expect(h.warnings.filter((w) => w.includes("a nord dell'equatore"))).toHaveLength(1);
-    }
-    // Lo stesso istante con l'Ascendente in un segno breve, a nord e a sud.
+    expect(nord.warnings.join()).not.toContain('sfera retta');
+    const equatore = oraria('1643-04-21', '16:31', 3, 0);
+    expect(equatore.ascensions).toBeUndefined();
+    expect(formatHoraryCompact(equatore)).toContain('(non segnalate:');
+    expect(equatore.rays.every((r) => r.ascension === undefined)).toBe(true);
+    expect([...equatore.perfections, ...equatore.impediments].every((f) => f.ascension === undefined)).toBe(true);
+    expect(equatore.warnings.filter((w) => w.includes("all'equatore"))).toHaveLength(1);
+    const sud = oraria('1643-04-21', '16:31', 3, -33.9);
+    expect(sud.ascensions).toBeDefined();
+    expect(sud.warnings.filter((w) => w.includes('rovescio della lista'))).toHaveLength(1);
+    // Ogni ascensione a sud lega due segni della classe rovesciata.
+    const SUD = classiDiAscensione(-33.9, sud.chart.time.julianDayUT);
+    const segno = (id: BodyId) => sud.chart.bodies.find((b) => b.id === id)!.sign;
+    for (const a of sud.ascensions!) expect([SUD[segno(a.from)], SUD[segno(a.to)]]).toEqual([a.ascension.kind, a.ascension.kind]);
+    // Lo stesso istante con l'Ascendente in un segno breve, a nord e a sud: a sud breve è il Cancro.
     const ore = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
-    const dettagli = (latitude: number): string[] =>
-      ore.map((ora) => oraria('2026-05-01', ora, 7, latitude).considerations.find((c) => c.id === 'ascendente-presto')?.detail ?? '');
-    expect(dettagli(45).some((d) => d.includes('ascensione breve'))).toBe(true);
-    expect(dettagli(-45).some((d) => d.includes('ascensione breve'))).toBe(false);
+    const brevi = (latitude: number): ZodiacSign[] =>
+      ore.flatMap((ora) => {
+        const h = oraria('2026-05-01', ora, 7, latitude);
+        const detail = h.considerations.find((c) => c.id === 'ascendente-presto')?.detail ?? '';
+        return detail.includes('ascensione breve') ? [h.chart.houses.find((c) => c.number === 1)!.sign] : [];
+      });
+    expect(brevi(45).length).toBeGreaterThan(0);
+    expect(brevi(45).every((s) => NORD[s] === 'breve')).toBe(true);
+    expect(brevi(-45).length).toBeGreaterThan(0);
+    expect(brevi(-45).every((s) => NORD[s] === 'lunga')).toBe(true);
   }, 30_000);
+
+  it('oltre il circolo polare tace i segni che non sorgono interi, e lo avvisa', () => {
+    const h = oraria('2026-05-01', '12:00', 7, 70);
+    expect(h.warnings.filter((w) => w.includes('circolo polare') && w.includes('cancro'))).toHaveLength(1);
+  });
 });
 
 describe('oltre il segno, e le condizioni di chi raccoglie (voce 63)', () => {

@@ -103,7 +103,9 @@ export const HORARY_LILLY_READINGS: readonly string[] = [
     'un raggio che è fuori dalla metà ma nel segno. Il raggio che cade nel segno accanto, entro la metà, si elenca.',
   'Raggi: «applica» guarda il moto del pianeta con la cuspide ferma, come a p. 455; la cuspide in realtà corre di un grado ' +
     'ogni quattro minuti circa.',
-  'Ascensioni: i segni lunghi e brevi sono quelli di p. 92, e la lista vale a nord dell\'equatore: più a sud il dato si tace. Si ' +
+  'Ascensioni: lungo è il segno che sorge con più tempi dell\'equatore che nella sfera retta, breve quello che ne vuole meno ' +
+    '(al-Biruni §378; Lilly p. 754, «a △ in the Æquator»). A nord è la lista di p. 92, a sud il suo rovescio, che nessun ' +
+    'testo scrive; all\'equatore nessun segno ha classe, e oltre i circoli polari non ne ha quello che non sorge intero. Si ' +
     'segnala quando i due segni sono della stessa classe, per i soli casi che Lilly nomina: il quadrato nei lunghi («we usually ' +
     'repute a △», p. 181; pp. 157, 220, 754, 814), il sestile nei lunghi («equivalent to a □», p. 401; p. 290), il quadrato nei ' +
     'brevi, a favore e senza un equivalente (pp. 196, 201, 355). Del trigono nei brevi non si è trovato un luogo. L\'aspetto, la ' +
@@ -131,20 +133,59 @@ const NATURA: Readonly<Partial<Record<BodyId, readonly [string, string]>>> = {
 
 const SETTE: readonly BodyId[] = ['sole', 'luna', 'mercurio', 'venere', 'marte', 'giove', 'saturno'];
 
-/** I segni di ascensione breve: p. 92, e p. 122 per i primi gradi. Gli altri sei sono i lunghi. */
-const ASCENSIONE_BREVE: readonly ZodiacSign[] = ['capricorno', 'acquario', 'pesci', 'ariete', 'toro', 'gemelli'];
+/** La classe dell'ascensione di ciascun segno: quelli che non ne hanno una mancano. */
+export type ClassiDiAscensione = Partial<Record<ZodiacSign, HoraryAscension['kind']>>;
 
-/** La lista di p. 92 vale dove i segni lunghi restano di più all'Ascendente: a nord. */
-const ascensioniNote = (latitude: number): boolean => latitude > 0;
+/**
+ * I segni lunghi e brevi alla latitudine di chi chiede, col criterio del segno
+ * contro la sfera retta: breve il segno che sorge con meno tempi dell'equatore
+ * che nella sfera retta, lungo quello che ne vuole di più (al-Biruni, §378,
+ * trad. Wright pp. 20-22; Lilly p. 754, «a △ in the Æquator»; la geometria è
+ * di Tolomeo, *Almagesto* II.7). A nord dà la lista di p. 92, lunghi dal Cancro
+ * al Sagittario; a sud la rovescia, e questo lo dà il criterio, non un testo.
+ * All'equatore ogni segno sorge come nella sfera retta e nessuno ha classe;
+ * oltre i circoli polari non ne ha il segno che non sorge intero.
+ *
+ * L'ascensione obliqua di un arco è la sua ascensione retta meno la crescita
+ * della differenza ascensionale asin(tan φ tan δ). L'obliquità è la media della
+ * IAU 1980, come in `stati.ts`: conta solo vicino ai circoli polari.
+ */
+export function classiDiAscensione(latitude: number, julianDayUT: number): ClassiDiAscensione {
+  const rad = Math.PI / 180;
+  const eps = (23.439291 - 0.0130042 * ((julianDayUT - 2451545) / 36525)) * rad;
+  const tanPhi = Math.tan(latitude * rad);
+  const classi: ClassiDiAscensione = {};
+  if (latitude === 0) return classi;
+  const retta = (lambda: number): number => normalize360(Math.atan2(Math.sin(lambda * rad) * Math.cos(eps), Math.cos(lambda * rad)) / rad);
+  const differenza = (lambda: number): number | undefined => {
+    const x = tanPhi * Math.tan(Math.asin(Math.sin(eps) * Math.sin(lambda * rad)));
+    return Math.abs(x) < 1 ? Math.asin(x) / rad : undefined;
+  };
+  ZODIAC_SIGNS.forEach((sign, i) => {
+    const [inizio, fine] = [i * 30, i * 30 + 30];
+    // La declinazione è monotona dentro un segno: bastano i due capi.
+    const [d0, d1] = [differenza(inizio), differenza(fine)];
+    if (d0 === undefined || d1 === undefined) return;
+    const arcoRetto = normalize360(retta(fine) - retta(inizio));
+    const arcoObliquo = arcoRetto - (d1 - d0);
+    if (arcoObliquo !== arcoRetto) classi[sign] = arcoObliquo < arcoRetto ? 'breve' : 'lunga';
+  });
+  return classi;
+}
 
 /**
  * L'ascensione comune di due segni, per i soli aspetti di cui Lilly la dice.
  * Non cambia l'aspetto: i luoghi e i controesempi sono in `HORARY_LILLY_READINGS`.
  */
-export function ascensioneDiLilly(aspect: AspectId, one: ZodiacSign, other: ZodiacSign): HoraryAscension | undefined {
-  const breve = ASCENSIONE_BREVE.includes(one);
-  if (breve !== ASCENSIONE_BREVE.includes(other)) return undefined;
-  if (breve) return aspect === 'quadrato' ? { kind: 'breve', pages: [196, 201, 355] } : undefined;
+export function ascensioneDiLilly(
+  aspect: AspectId,
+  one: ZodiacSign,
+  other: ZodiacSign,
+  classi: ClassiDiAscensione,
+): HoraryAscension | undefined {
+  const classe = classi[one];
+  if (classe === undefined || classe !== classi[other]) return undefined;
+  if (classe === 'breve') return aspect === 'quadrato' ? { kind: 'breve', pages: [196, 201, 355] } : undefined;
   if (aspect === 'quadrato') return { kind: 'lunga', equivalent: 'trigono', pages: [157, 181, 220, 754, 814] };
   if (aspect === 'sestile') return { kind: 'lunga', equivalent: 'quadrato', pages: [290, 401] };
   return undefined;
@@ -160,6 +201,7 @@ export function ascensioneDellIncontro(
   finding: HoraryFinding,
   one: SignCourse,
   other: SignCourse,
+  classi: ClassiDiAscensione,
 ): HoraryAscension | undefined {
   const { aspect, exact } = finding;
   if (finding.mode !== 'aspetto' || aspect === undefined || exact === undefined) return undefined;
@@ -172,7 +214,32 @@ export function ascensioneDellIncontro(
   const passi = Math.abs(ZODIAC_SIGNS.indexOf(a) - ZODIAC_SIGNS.indexOf(b));
   const attesi: Partial<Record<AspectId, number>> = { sestile: 2, quadrato: 3 };
   if (Math.min(passi, 12 - passi) !== attesi[aspect]) return undefined;
-  return ascensioneDiLilly(aspect, a, b);
+  return ascensioneDiLilly(aspect, a, b, classi);
+}
+
+/** Gli avvisi sulle ascensioni: all'equatore, a sud, oltre i circoli polari. */
+function avvisiDelleAscensioni(latitude: number, classi: ClassiDiAscensione): string[] {
+  if (latitude === 0) {
+    return [
+      'Le ascensioni lunghe e brevi dei segni non sono segnalate: all\'equatore ogni segno sorge coi tempi della sfera ' +
+        'retta, e per il criterio di al-Biruni (§378) e di Lilly (p. 754) nessuno è lungo o breve.',
+    ];
+  }
+  const avvisi: string[] = [];
+  if (latitude < 0) {
+    avvisi.push(
+      'A sud dell\'equatore i segni lunghi e brevi sono il rovescio della lista di Lilly (p. 92): lunghi dal Capricorno ' +
+        'ai Gemelli, brevi dal Cancro al Sagittario. Li dà il criterio del segno contro la sfera retta (al-Biruni §378, ' +
+        'Lilly p. 754), che si calcola a ogni latitudine; nessun testo trovato lo dice del sud.',
+    );
+  }
+  const senza = ZODIAC_SIGNS.filter((sign) => classi[sign] === undefined);
+  if (senza.length > 0) {
+    avvisi.push(
+      `Oltre il circolo polare non sorgono interi, e non sono né lunghi né brevi: ${senza.join(', ')}.`,
+    );
+  }
+  return avvisi;
 }
 
 /**
@@ -289,7 +356,8 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
         inOrbAtStart: inOrbita,
         ...(signoreAsc !== 'luna' && signoreQuesito !== 'luna' ? { cosignificator: 'luna' as const } : {}),
       });
-  const nord = ascensioniNote(place.latitude);
+  const classi = classiDiAscensione(place.latitude, chart.time.julianDayUT);
+  const conAscensioni = Object.keys(classi).length > 0;
   const condizioniPer = new Map(conditions.bodies.map((body) => [body.id, body]));
   for (const finding of perfections) {
     if (finding.mode === 'collezione') finding.quality = qualitaDellaCollezione(finding, condizioniPer, courses);
@@ -306,16 +374,10 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
       ...(signoreAsc !== 'luna' && signoreQuesito !== 'luna' ? { cosignificator: 'luna' as const } : {}),
       ephemerisPath: options.ephemerisPath,
     });
-    if (!nord) continue;
-    const ascension = ascensioneDellIncontro(finding, courses.get(signoreAsc)!, courses.get(signoreQuesito)!);
+    const ascension = ascensioneDellIncontro(finding, courses.get(signoreAsc)!, courses.get(signoreQuesito)!, classi);
     if (ascension) finding.ascension = ascension;
   }
-  if (!nord) {
-    warnings.push(
-      'Le ascensioni lunghe e brevi dei segni non sono segnalate: la lista di Lilly (p. 92) vale a nord dell\'equatore, ' +
-        'e del sud non parla.',
-    );
-  }
+  warnings.push(...avvisiDelleAscensioni(place.latitude, classi));
 
   if (sameSignificator) {
     warnings.push(
@@ -331,18 +393,16 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
   );
   const significanti = new Set(significators.map((s) => s.body));
   const ascensions: HoraryAscensionAspect[] = [];
-  if (nord) {
-    const segnoDi = new Map(chart.bodies.map((body) => [body.id, body.sign]));
-    for (const ray of rays) {
-      if (ray.house === undefined) continue;
-      const ascension = ascensioneDiLilly(ray.aspect, segnoDi.get(ray.body)!, cuspide(ray.house));
-      if (ascension) ray.ascension = ascension;
-    }
-    for (const { from, to, aspect, orb, applying } of chart.aspects) {
-      if (!significanti.has(from) || !significanti.has(to)) continue;
-      const ascension = ascensioneDiLilly(aspect, segnoDi.get(from)!, segnoDi.get(to)!);
-      if (ascension) ascensions.push({ from, to, aspect, orb, applying, ascension });
-    }
+  const segnoDi = new Map(chart.bodies.map((body) => [body.id, body.sign]));
+  for (const ray of rays) {
+    if (ray.house === undefined) continue;
+    const ascension = ascensioneDiLilly(ray.aspect, segnoDi.get(ray.body)!, cuspide(ray.house), classi);
+    if (ascension) ray.ascension = ascension;
+  }
+  for (const { from, to, aspect, orb, applying } of chart.aspects) {
+    if (!significanti.has(from) || !significanti.has(to)) continue;
+    const ascension = ascensioneDiLilly(aspect, segnoDi.get(from)!, segnoDi.get(to)!, classi);
+    if (ascension) ascensions.push({ from, to, aspect, orb, applying, ascension });
   }
 
   const beyondSign = chart.aspects
@@ -366,8 +426,8 @@ export function computeHoraryLilly(moment: SkyMoment, place: Place, options: Hor
     impediments,
     beyondSign,
     rays,
-    ...(nord ? { ascensions } : {}),
-    considerations: considerationsOf(chart, conditions.bodies, signoreAsc, cuspide, courses.get('luna')!, nord),
+    ...(conAscensioni ? { ascensions } : {}),
+    considerations: considerationsOf(chart, conditions.bodies, signoreAsc, cuspide, courses.get('luna')!, classi),
     warnings,
   };
   return result;
@@ -877,7 +937,7 @@ function considerationsOf(
   signoreAsc: BodyId,
   cuspide: (numero: number) => ZodiacSign,
   luna: SignCourse,
-  nord: boolean,
+  classi: ClassiDiAscensione,
 ): HoraryConsideration[] {
   const conditions = chart.dignities!.lilly!.conditions;
   const di = (id: BodyId): LillyBodyConditions | undefined => bodies.find((body) => body.id === id);
@@ -928,7 +988,7 @@ function considerationsOf(
       page: 122,
       text: "Ascendono 0, 1 o 2 gradi di un segno, soprattutto nei segni di ascensione breve.",
       holds: conditions.ascendant.early,
-      detail: `${segnoAsc} a ${grado.toFixed(2)}°${nord && ASCENSIONE_BREVE.includes(segnoAsc) ? ', segno di ascensione breve' : ''}.`,
+      detail: `${segnoAsc} a ${grado.toFixed(2)}°${classi[segnoAsc] === 'breve' ? ', segno di ascensione breve' : ''}.`,
     });
     out.push({
       id: 'ascendente-tardi',

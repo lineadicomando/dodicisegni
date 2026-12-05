@@ -9,7 +9,7 @@
   import { BODY_LABEL } from '@dodicisegni/ruota';
 
   interface Props {
-    /** Assente a sud dell'equatore, dove non si segnalano. */
+    /** Assente all'equatore, dove nessun segno è lungo o breve. */
     ascensions: HoraryAscensionAspect[] | undefined;
   }
 
@@ -19,7 +19,7 @@
 <section>
   <h3 class="titolo-sezione">Ascensioni lunghe e brevi</h3>
   {#if !ascensions}
-    <p class="tenue">Non segnalate: la lista di Lilly vale a nord dell'equatore.</p>
+    <p class="tenue">Non segnalate: all'equatore nessun segno è lungo o breve.</p>
   {:else if ascensions.length === 0}
     <p class="tenue">Nessuna di quelle che Lilly nomina, fra gli aspetti in orbita dei significatori.</p>
   {:else}
@@ -34,7 +34,8 @@
   {/if}
   <p class="fonti">
     Lilly, p. 92: lunghi dal Cancro al Sagittario, brevi dal Capricorno ai Gemelli, a nord
-    dell'equatore. L'aspetto resta quello che è: Lilly non lo conta sempre, e i luoghi contrari
+    dell'equatore. A sud la lista si rovescia: lungo è il segno che sorge più lento che nella
+    sfera retta (al-Biruni, Lilly p. 754), e del sud nessun testo parla. L'aspetto resta quello che è: Lilly non lo conta sempre, e i luoghi contrari
     stanno sotto, in «Fonte e letture».
   </p>
 </section>

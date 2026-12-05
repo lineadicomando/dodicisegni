@@ -15,8 +15,8 @@ import type { RequestHandler } from './$types';
  * del libro, gli aspetti fra significatori che applicano in orbita e si compiono
  * oltre il segno (`beyondSign`, pp. 250, 401, 471), i raggi dei sette alle cuspidi e alla Parte di Fortuna entro la
  * metà dell'orbita (`rays`, p. 208), gli aspetti nei segni di ascensione lunga
- * o breve (`ascensions`, e `ascension` nei raggi e nella perfezione, p. 92; assenti
- * dall'equatore in giù), le considerazioni prima del giudizio, il
+ * o breve (`ascensions`, e `ascension` nei raggi e nella perfezione, p. 92, a sud
+ * rovesciata col criterio di p. 754; assenti all'equatore), le considerazioni prima del giudizio, il
  * corso dei significatori fino al cambio di segno. Non dice se la cosa avverrà.
  *
  * - `house` (obbligatorio): la casa del quesito, 1-12. La sceglie chi chiede,

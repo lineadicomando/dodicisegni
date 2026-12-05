@@ -2513,8 +2513,10 @@ export interface HoraryFinding {
 }
 
 /**
- * I due segni di un aspetto della stessa ascensione, lunga o breve (p. 92),
- * nei soli casi che Lilly nomina: il quadrato e il sestile nei lunghi, il
+ * I due segni di un aspetto della stessa ascensione, lunga o breve, nei soli
+ * casi che Lilly nomina. La classe è quella del segno contro la sfera retta
+ * alla latitudine di chi chiede (al-Biruni §378, Lilly p. 754): a nord la lista
+ * di p. 92, a sud il suo rovescio. Nei soli casi che Lilly nomina: il quadrato e il sestile nei lunghi, il
  * quadrato nei brevi. È un dato accanto all'aspetto, che resta quello che è:
  * Lilly stesso non lo conta sempre (pp. 187, 402, 473).
  */
@@ -2631,8 +2633,8 @@ export interface HoraryLilly {
   rays: HoraryRay[];
   /**
    * Gli aspetti in orbita fra i significatori, la Luna compresa, coi due segni
-   * della stessa ascensione. Assente dall'equatore in giù, dove non si segnala:
-   * lo dice un avviso.
+   * della stessa ascensione. Assente all'equatore, dove nessun segno è lungo o
+   * breve: lo dice un avviso, come dice il rovescio a sud.
    */
   ascensions?: HoraryAscensionAspect[];
   considerations: HoraryConsideration[];

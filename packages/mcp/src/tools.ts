@@ -1086,7 +1086,8 @@ export function registerComputeHorary(server: McpServer, context: ToolContext = 
         'frustrazione, refranazione) con la pagina del libro e, per congiunzione e aspetto, le condizioni ' +
         'di qualità di p. 125 e per la collezione quelle di p. 446 (righe «Qualità»), aspetti fra significatori già in ' +
         'orbita che si compiono oltre il segno (a parte, e non fra le perfezioni), raggi dei sette alle cuspidi e alla Parte di Fortuna (p. 208), ' +
-        'aspetti nei segni di ascensione lunga o breve (p. 92), accanto all\'aspetto e mai al suo posto, ' +
+        'aspetti nei segni di ascensione lunga o breve (p. 92; a sud la lista rovesciata, calcolata col criterio di p. 754, ' +
+        'e lo dice un avviso), accanto all\'aspetto e mai al suo posto, ' +
         'considerazioni prima del giudizio, ' +
         'la figura col conto delle fortezze, il corso dei significatori. USA QUESTO TOOL quando ' +
         'chi scrive pone una domanda da giudicare con l\'astrologia oraria: «otterrò il lavoro?», ' +
