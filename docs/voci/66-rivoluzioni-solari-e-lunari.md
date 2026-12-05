@@ -20,3 +20,37 @@ che il tema già porta. Prima di scrivere codice:
 serve). **Cifra**: la terza, un indirizzo nuovo. **Verifica**: l'istante della rivoluzione
 confrontato con un'effemeride indipendente al secondo; il Sole della figura alla longitudine
 natale; un caso di nascita senza ora che dice che cosa manca.
+
+## Le scelte del proprietario (5 dicembre 2026)
+
+- **Il luogo**: entrambi, ciascuno col suo nome: il luogo di nascita e il luogo in cui chi
+  chiede si trova (o risiede) al ritorno. Nessun default taciuto: la risposta dice quale.
+- **Le rivoluzioni lunari entrano, con Morin** (*Astrologia Gallica*, 1661, in `texts/`,
+  finora solo OCR): dichiarato come autore della convenzione lunare, che Lilly non tratta.
+  Da trovare il libro e la pagina e leggerli sull'immagine.
+- **Tropicale e siderale**, tutti e due nominati: il ritorno siderale si calcola con
+  l'ayanamsa che il motore già espone, e dà un istante diverso dal tropicale.
+
+## Che cosa dice Lilly (letto sull'immagine il 5 dicembre 2026)
+
+Pp. 734-736, trascritte in `texts/.../lilly-christian-astrology-1647/trascrizioni.md`.
+
+- Cap. CLXXII, p. 734: il ritorno del Sole «to that very poynt wherein at the Radix … he
+  was»; un minuto di Sole ne dà 24 di tempo. Il ritorno dei pianeti a p. 738, i transiti a
+  p. 741 (da leggere).
+- **Il luogo** (p. 735): l'istante trovato per Francoforte (l'effemeride di Origano) è ridotto
+  «to our Meridian» perché «we dwell more Westward», con la tavola delle case per 53°, la
+  latitudine della natività (p. 500). Nell'esempio nascita e dimora coincidono: Lilly non
+  sceglie, e le due convenzioni nominate scelte dal proprietario non tradiscono il testo.
+- **Il caso di prova**: il 31° anno del Mercante, sabato 19 settembre 1646 (giuliano), 9h 1m
+  P.M. medio, 9h 17m apparente (cartiglio di p. 736); MC 23° ♒, Asc 0°32' ♋. Ricalcolato a
+  mano: 0°54' ♋ e 23°24' ♒ con 21h 43m. Lilly usa Origano: al secondo si confronta con
+  un'effemeride moderna, non con lui.
+- **La ⊗ della rivoluzione** (p. 736): Asc della rivoluzione + ☽ radix − ☉ radix, con la Luna
+  del **radix**; col Mercante ≈ 25°39' ♒, in decima come nella figura. Si dichiara accanto a
+  quella calcolata coi corpi della rivoluzione, o al suo posto: da chiedere.
+
+## Le scelte del proprietario sulla lettura (5 dicembre 2026)
+
+- **La ⊗ di Lilly accanto** a quella calcolata coi corpi della rivoluzione, ciascuna col suo
+  nome e la sua regola (p. 736).

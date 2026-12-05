@@ -14,3 +14,9 @@ tradizione. Prima di scrivere codice:
 
 **Superfici**: la skill `nuova-funzione`. **Cifra**: la terza. **Verifica**: un composito
 confrontato con un programma indipendente che dichiari la stessa convenzione.
+
+## Le scelte del proprietario (5 dicembre 2026)
+
+- **Tutti e due, due funzioni con due nomi**: il composito dei punti medi (Townley 1973,
+  Hand 1975) e il tema di Davison (Davison 1977). Fonti moderne sotto diritti: si salvano in
+  `texts/` come protette, ne esce solo il valore con la pagina.

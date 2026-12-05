@@ -19,3 +19,8 @@ Prima di scrivere codice:
 (`docs/lavorare.md`, *Le superfici di un disegno*). **Cifra**: la terza. **Verifica**: gli
 aspetti fra i due temi confrontati con un programma indipendente; un tema senza ora che dice
 quali case mancano.
+
+## Le scelte del proprietario (5 dicembre 2026)
+
+- **Tutte e due le scuole**, intere e nominate: la tolemaica (*Tetrabiblos* IV.5, ed. Robbins
+  già in `texts/`) e la moderna (tutti i corpi), ciascuna con le sue orbite e un autore.

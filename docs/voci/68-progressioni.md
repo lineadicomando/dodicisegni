@@ -16,3 +16,10 @@ gli aspetti dei progressi ai natali. Prima di scrivere codice:
 
 **Superfici**: la skill `nuova-funzione`. **Cifra**: la terza. **Verifica**: un tema
 progresso confrontato con un programma indipendente che dichiari la stessa convenzione.
+
+## Le scelte del proprietario (5 dicembre 2026)
+
+- **Tutte e due, come strumenti nominati**: le direzioni primarie di Lilly (libro III, gli
+  effetti da p. 650 circa, la misura del tempo pp. 708-710; il primo passo è lo speculum di
+  p. 509, `docs/esaminato.md`) e le progressioni secondarie, con la loro fonte primaria
+  (Placido, *Primum Mobile*, 1657, da cercare e scaricare).
