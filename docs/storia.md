@@ -73,6 +73,7 @@ porta il nome del file.
 | 63, `63-letture-libro-ii.md` | `8de916e` |
 | 64, `64-fondo-della-ruota.md` | `e5d8e17` |
 | 62, `62-ascensioni-a-sud.md` | `0f21cf7` |
+| 65, `65-ascensioni-a-sud-calcolate.md` | `aafa845` |
 
 ## Le versioni
 

@@ -59,7 +59,7 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   raggi alle cuspidi, fra i significatori in orbita e nella perfezione per aspetto. Non cambiano aspetto, perfezioni e impedimenti:
   pp. 187, 390, 402, 416 e 473 li contano al contrario. Contano i segni in cui i due stanno, anche fuori
   segno: p. 401 è così, e una correzione che lo toglieva è caduta contro la sua prova (0.40.0). I raggi fuori segno restano
-  segnati (voce 63: 76 su 987, senza esempi in Lilly). Dall'equatore in giù si tace con un avviso (voce 62), anche
+  segnati (voce 63: 76 su 987, senza esempi in Lilly). Le classi si calcolano a ogni latitudine (voce 65, sotto), anche
   nella considerazione di p. 122. Tavole: `git show eaff4eb:docs/voci/61-ascensioni-lunghe-e-brevi.md`.
 - **Le ascensioni a sud: il segno contro la sfera retta** (5 dicembre 2026, voce 62, scelta del proprietario). Un
   segno è breve se sorge con meno tempi che nella sfera retta, lungo se con più: al-Biruni §378 (trad. Wright,
@@ -68,7 +68,8 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   nessun segno è lungo o breve; oltre i circoli polari il criterio non si applica ai segni che non sorgono. Scartati
   il criterio di Clavius (il segno contro i suoi 30°, p. 466: sotto i 10° stacca ♊, ♑, ♍ e ♎) e quello per
   semicerchio (Sacrobosco p. 473, Clavius p. 474), che a ogni latitudine coincide col primo ma non è di Lilly.
-  Fonti lette: `git show 0f21cf7:docs/voci/62-ascensioni-a-sud.md`. L'applicazione è la voce 65.
+  Fonti lette: `git show 0f21cf7:docs/voci/62-ascensioni-a-sud.md`. Applicata nella 0.43.0 (voce 65): l'avviso dice il rovescio a sud, il
+  silenzio all'equatore e i segni senza classe oltre i circoli polari.
 
 - **La finestra resta al cambio di segno, e ciò che è già in orbita oltre si elenca a parte** (1° dicembre 2026,
   voce 63, 0.42.0). Lilly non ha una regola generale: chiudono pp. 112,

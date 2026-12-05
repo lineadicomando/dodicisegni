@@ -39,3 +39,7 @@ vecchie, in `docs/archivio/`:
   retta (al-Biruni §378, Lilly p. 754). Gli altri testi da leggere (Bonatti, Manilius, Gemino, Thorndike) lasciati:
   difficilmente nominano il sud, e il criterio è una quantità che si calcola a ogni latitudine, come le case. Aperta la
   65 per applicarlo.
+- **5 dicembre 2026, 0.43.0, voce 65**: `classiDiAscensione` sostituisce la lista fissa di p. 92. A nord la lista è la
+  stessa a ogni latitudine fino al circolo polare (provato a 0,2°, 6°, 23,5°, 51,5° e 66°): il criterio non ha
+  l'eccezione di Clavius sotto i 10°. Oltre il circolo polare tacciono i segni che non sorgono interi (a 70° restano
+  Ariete, Vergine, Bilancia e Pesci). Il fascicolo canonico cambia solo nel testo della lettura.
