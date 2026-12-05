@@ -76,8 +76,9 @@ confrontate con Riley.
   Kroll. Il giorno: anni compiuti × 5¼ più i giorni dal compleanno, mod 12, dal segno del mese;
   il testo di Kroll è guasto. **Servono le pagine di Pingree** (IV.11 pp. 164-165, IV.28-29
   pp. 194-195), che su archive.org non si presta: da fotografare, come le pp. 12-19.
-- **Da chiedere**: se le mensili di Valente entrano col testo ermetico citato, nominato come
-  tale, o se la scuola Valente si ferma all'anno.
+- **Le mensili e le diurne di Valente sono escluse** (5 dicembre 2026) finché non si leggono
+  le pagine di Pingree: voce 72. La scuola Valente della 67 si ferma all'anno; le mensili di
+  Lilly (p. 716) restano.
 
 ## Le profezioni dirette di Lilly (pp. 723-725)
 
@@ -88,4 +89,5 @@ solo coi termini al grado intero, 19° e 25°). Da p. 725, coerenti: ☉ ☌ ♀
 △ ♀ 63, ☍ ♃ 246; MC △ ♂ 198, ☍ ☽ 208, ✶ ☿ 230, ✶ ☉ 267, ✶ ♀ 271. Non tornano: ☉ □ ♂ 292, ☉ ✶
 ♃ 182. Nelle prove le righe coerenti; le altre si dichiarano. La direzione delle profezioni
 (i promittori: corpi, aspetti destri e sinistri, antiscia, termini, cuspidi, stelle) è un
-pezzo a sé, vicino alle direzioni primarie (voce 68): da chiedere se entra con la 67.
+pezzo a sé, vicino alle direzioni primarie: **va con la voce 68** (5 dicembre 2026). La 67
+calcola la figura profezionale e il signore dell'anno, non la direzione dei suoi luoghi.

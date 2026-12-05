@@ -23,3 +23,9 @@ progresso confrontato con un programma indipendente che dichiari la stessa conve
   effetti da p. 650 circa, la misura del tempo pp. 708-710; il primo passo è lo speculum di
   p. 509, `docs/esaminato.md`) e le progressioni secondarie, con la loro fonte primaria
   (Placido, *Primum Mobile*, 1657, da cercare e scaricare).
+- **Le profezioni dirette di Lilly entrano qui** (5 dicembre 2026), non nella 67: i cinque
+  luoghi ilegiaci della figura profezionale diretti ai promittori, 1° = 12 g 4 h 12 m (pp.
+  718-725). Il caso di prova e le righe che tornano sono nella voce 67, *Le profezioni dirette
+  di Lilly*; le trascrizioni in `texts/.../lilly-christian-astrology-1647/trascrizioni.md`.
+  Condivide con le primarie i promittori (corpi, aspetti destri e sinistri, antiscia, termini
+  al grado intero, cuspidi, stelle: pp. 509-511 e 723-725).

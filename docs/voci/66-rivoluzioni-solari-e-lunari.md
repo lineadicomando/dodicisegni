@@ -28,8 +28,8 @@ natale; un caso di nascita senza ora che dice che cosa manca.
 - **Le rivoluzioni lunari entrano, con Morin** (*Astrologia Gallica*, 1661, in `texts/`,
   finora solo OCR): dichiarato come autore della convenzione lunare, che Lilly non tratta.
   Da trovare il libro e la pagina e leggerli sull'immagine.
-- **Tropicale e siderale**, tutti e due nominati: il ritorno siderale si calcola con
-  l'ayanamsa che il motore già espone, e dà un istante diverso dal tropicale.
+- **Tropicale e siderale**, tutti e due nominati. Il siderale è passato alla voce 73 (in
+  attesa di un autore): la 66 fa il tropicale, di Lilly e di Morin.
 
 ## Che cosa dice Lilly (letto sull'immagine il 5 dicembre 2026)
 
@@ -70,5 +70,4 @@ Pp. 734-736, trascritte in `texts/.../lilly-christian-astrology-1647/trascrizion
   Ecliptica, non habita ratione ejus latitudinis radicalis» (la sola longitudine); la figura si
   erige come la solare, «ad locum in quo est natus initio revolutionis». Vale per ☉ e ☽ soli
   (fine del cap. VIII): niente ritorni degli altri pianeti come figure.
-- **Da chiedere**: chi è l'autore della rivoluzione siderale (il ritorno al Sole natale
-  siderale). Morin no, Lilly no: è una scuola moderna (Fagan, Bradley), da cercare con la fonte.
+- La rivoluzione siderale non è di Morin né di Lilly: voce 73.
