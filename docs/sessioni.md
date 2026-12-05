@@ -28,3 +28,6 @@ vecchie, in `docs/archivio/`:
   nessuna risposta muove la terza.
 - **5 dicembre 2026, 0.42.4**, fuori dalle voci: l'indirizzo di contatto nel piè di pagina, da `CONTACT_EMAIL` nel
   `.env`. Provato con la build: senza la variabile nessun `mailto:`, con un valore sbagliato la build si ferma.
+- **5 dicembre 2026, pubblicate la 0.42.3 e la 0.42.4**, con `CONTACT_EMAIL` aggiunto al `.env` del server. Cloudflare
+  offusca l'indirizzo nell'HTML (`/cdn-cgi/l/email-protection`) e il suo script lo ricompone: nel browser il link è
+  `mailto:` giusto, chi non ha JavaScript legge «[email protected]».
