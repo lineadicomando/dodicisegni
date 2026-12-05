@@ -9,7 +9,7 @@
   import { BODY_LABEL } from '@dodicisegni/ruota';
 
   interface Props {
-    /** Assente all'equatore, dove nessun segno è lungo o breve. */
+    /** Assente dove nessun segno è lungo o breve: all'equatore e oltre i 78°30' circa. */
     ascensions: HoraryAscensionAspect[] | undefined;
   }
 
@@ -19,7 +19,7 @@
 <section>
   <h3 class="titolo-sezione">Ascensioni lunghe e brevi</h3>
   {#if !ascensions}
-    <p class="tenue">Non segnalate: all'equatore nessun segno è lungo o breve.</p>
+    <p class="tenue">Non segnalate: a questa latitudine nessun segno è lungo o breve (vedi gli avvisi).</p>
   {:else if ascensions.length === 0}
     <p class="tenue">Nessuna di quelle che Lilly nomina, fra gli aspetti in orbita dei significatori.</p>
   {:else}

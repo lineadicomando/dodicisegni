@@ -226,14 +226,21 @@ function avvisiDelleAscensioni(latitude: number, classi: ClassiDiAscensione): st
     ];
   }
   const avvisi: string[] = [];
-  if (latitude < 0) {
+  const senza = ZODIAC_SIGNS.filter((sign) => classi[sign] === undefined);
+  if (latitude < 0 && senza.length < ZODIAC_SIGNS.length) {
+    // Oltre il circolo polare la lista intera direbbe segni che qui non hanno classe.
+    const della = (kind: HoraryAscension['kind']): string =>
+      ZODIAC_SIGNS.filter((sign) => classi[sign] === kind).join(', ') || 'nessuno';
+    const quali =
+      senza.length === 0
+        ? 'lunghi dal Capricorno ai Gemelli, brevi dal Cancro al Sagittario'
+        : `qui lunghi ${della('lunga')}, brevi ${della('breve')}`;
     avvisi.push(
-      'A sud dell\'equatore i segni lunghi e brevi sono il rovescio della lista di Lilly (p. 92): lunghi dal Capricorno ' +
-        'ai Gemelli, brevi dal Cancro al Sagittario. Li dà il criterio del segno contro la sfera retta (al-Biruni §378, ' +
-        'Lilly p. 754), che si calcola a ogni latitudine; nessun testo trovato lo dice del sud.',
+      `A sud dell'equatore i segni lunghi e brevi sono il rovescio della lista di Lilly (p. 92): ${quali}. ` +
+        'Li dà il criterio del segno contro la sfera retta (al-Biruni §378, Lilly p. 754), che si calcola a ogni ' +
+        'latitudine; nessun testo trovato lo dice del sud.',
     );
   }
-  const senza = ZODIAC_SIGNS.filter((sign) => classi[sign] === undefined);
   if (senza.length > 0) {
     avvisi.push(
       `Oltre il circolo polare non sorgono interi, e non sono né lunghi né brevi: ${senza.join(', ')}.`,

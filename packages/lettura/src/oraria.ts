@@ -102,8 +102,9 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    ferma al segno (pp. 112, 141, 233, 446) e a volte decide su un aspetto che si
    compie nel segno dopo (pp. 250, 401-402, 471). Se ne usi uno, di' che è una
    testimonianza di questo genere, e che in mezzo il calcolo non ha guardato.
-   Sotto RAGGI ALLE CUSPIDI trovi gli aspetti dei pianeti ai gradi delle case e
-   alla Parte di Fortuna, entro la metà dell'orbita del pianeta (p. 208): Lilly
+   Sotto RAGGI ALLE CUSPIDI trovi gli aspetti dei pianeti ai gradi delle case
+   (p. 208) e alla Parte di Fortuna (p. 145), entro la metà dell'orbita del
+   pianeta: Lilly
    li usa come testimonianze accanto all'incontro dei significatori, non al suo
    posto, e ne nomina pochi, quelli che toccano chi chiede, la casa del quesito
    o la Parte. Fai lo stesso, senza elencarli.

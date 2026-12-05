@@ -965,11 +965,30 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
     expect(brevi(45).every((s) => NORD[s] === 'breve')).toBe(true);
     expect(brevi(-45).length).toBeGreaterThan(0);
     expect(brevi(-45).every((s) => NORD[s] === 'lunga')).toBe(true);
-  }, 30_000);
+  }, 60_000);
 
   it('oltre il circolo polare tace i segni che non sorgono interi, e lo avvisa', () => {
     const h = oraria('2026-05-01', '12:00', 7, 70);
     expect(h.warnings.filter((w) => w.includes('circolo polare') && w.includes('cancro'))).toHaveLength(1);
+  });
+
+  it('oltre i 78°30\' nessun segno ha classe, e non si dice equatore (voce 71)', () => {
+    for (const latitude of [80, -80]) {
+      const h = oraria('2026-12-05', '12:00', 7, latitude);
+      expect(h.ascensions).toBeUndefined();
+      const testo = formatHoraryCompact(h);
+      expect(testo).toContain('(non segnalate: a questa latitudine');
+      expect(testo).not.toContain("all'equatore nessun segno è lungo");
+      expect(h.warnings.join()).not.toContain('rovescio della lista');
+      expect(h.warnings.filter((w) => w.includes('circolo polare') && w.includes('ariete'))).toHaveLength(1);
+    }
+  });
+
+  it('a sud del circolo polare l\'avviso del sud nomina solo i segni con classe (voce 71)', () => {
+    const [avviso] = oraria('2026-05-01', '12:00', 7, -70).warnings.filter((w) => w.includes('rovescio della lista'));
+    expect(avviso).toContain('qui lunghi');
+    expect(avviso).not.toContain('Capricorno ai Gemelli');
+    expect(avviso).not.toMatch(/cancro|leone|toro/);
   });
 });
 

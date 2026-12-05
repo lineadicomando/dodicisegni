@@ -48,7 +48,9 @@
   }
 
   const SVG = 'http://www.w3.org/2000/svg';
-  let pulsanti: Pulsante[] = [];
+  // Stato, perché l'effetto delle classi si rifaccia coi pulsanti: una figura
+  // nuova può dare lo stesso SVG, e allora `svg` non cambia ma i fondi sì.
+  let pulsanti = $state.raw<Pulsante[]>([]);
 
   /** Veste da pulsante le voci del disegno appena inserito. */
   function vesti(disegno: SVGSVGElement): Pulsante[] {
@@ -98,7 +100,9 @@
     void svg;
     const disegno = contenitore?.querySelector('svg');
     if (!disegno) return;
-    pulsanti = vesti(disegno);
+    // Si legge `vestiti`, non lo stato: l'effetto non dipende da ciò che scrive.
+    const vestiti = vesti(disegno);
+    pulsanti = vestiti;
     const ascolto = new AbortController();
     const { signal } = ascolto;
 
@@ -123,7 +127,7 @@
       { signal },
     );
     disegno.addEventListener('pointerleave', () => evidenza.sorvola(null), { signal });
-    for (const { id, testo, fondo } of pulsanti) {
+    for (const { id, testo, fondo } of vestiti) {
       testo.addEventListener(
         'keydown',
         (event) => {
@@ -145,7 +149,7 @@
     return () => {
       ascolto.abort();
       // Una figura nuova può dare lo stesso disegno, che allora resta in pagina.
-      for (const { fondo, titolo } of pulsanti) {
+      for (const { fondo, titolo } of vestiti) {
         fondo.remove();
         titolo.remove();
       }
@@ -156,7 +160,6 @@
   });
 
   $effect(() => {
-    void svg;
     const { attivo, fissato } = evidenza;
     // Un trans-saturniano scelto nelle tabelle qui non c'è: non attenua nessuno.
     const presente = pulsanti.some(({ id }) => id === attivo);

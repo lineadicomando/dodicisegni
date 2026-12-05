@@ -1085,7 +1085,7 @@ export function registerComputeHorary(server: McpServer, context: ToolContext = 
         '(congiunzione, aspetto, traslazione, collezione) e impedimenti (proibizione, ' +
         'frustrazione, refranazione) con la pagina del libro e, per congiunzione e aspetto, le condizioni ' +
         'di qualità di p. 125 e per la collezione quelle di p. 446 (righe «Qualità»), aspetti fra significatori già in ' +
-        'orbita che si compiono oltre il segno (a parte, e non fra le perfezioni), raggi dei sette alle cuspidi e alla Parte di Fortuna (p. 208), ' +
+        'orbita che si compiono oltre il segno (a parte, e non fra le perfezioni), raggi dei sette alle cuspidi (p. 208) e alla Parte di Fortuna (p. 145), ' +
         'aspetti nei segni di ascensione lunga o breve (p. 92; a sud la lista rovesciata, calcolata col criterio di p. 754, ' +
         'e lo dice un avviso), accanto all\'aspetto e mai al suo posto, ' +
         'considerazioni prima del giudizio, ' +
@@ -1907,7 +1907,8 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
         'omesso date e time, qui scrivi quelli della figura che hai ricevuto, o disegneresti un altro istante. ' +
         'Sottolineati i significatori e in tinta la casa del quesito: evidenziarli è nostro, Lilly non lo fa. ' +
         "Nel cartiglio «a» è la separazione della Luna e «ad» le applicazioni in orbita, fino a due, anche oltre il segno; «vac.» vuol " +
-        'dire fuori dalle orbite di p. 107, ed è una lettura: Lilly la regola non la scrive. ' +
+        'dire fuori dalle orbite di p. 107, ed è una lettura: Lilly la regola non la scrive. Dopo «ad vac.» vengono i primi ' +
+        'due aspetti che la Luna compie nel segno, che all\'istante NON sono in orbita (p. 439). ' +
         'Per la ruota di una nascita c\'è draw_chart_wheel.',
       inputSchema: {
         ...HORARY_SCHEMA,

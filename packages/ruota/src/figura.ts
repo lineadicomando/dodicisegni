@@ -101,11 +101,11 @@ export interface AspettoCartiglio {
 
 /** Il corso della Luna come il cartiglio lo scrive. Vedi `cartiglioLuna`. */
 export interface CartiglioLuna {
-  /** L'ultima separazione, o `vac`. */
+  /** La separazione più stretta fra quelle in orbita, o `vac`. */
   da: AspettoCartiglio | 'vac';
   /** Se davanti alle applicazioni va scritto «ad vac». */
   vacuaPrima: boolean;
-  /** Le applicazioni, fino a due. */
+  /** Le applicazioni in orbita, fino a due; con `vacuaPrima`, le prime due del segno. */
   a: readonly AspettoCartiglio[];
 }
 

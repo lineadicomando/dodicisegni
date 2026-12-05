@@ -10,6 +10,7 @@ describe('gli antiscia nelle rotte di disegno', () => {
     expect(leggi('antiscia=false')).toBe(false);
     expect(leggi('antiscia=true')).toBe(true);
     expect(leggi('antiscia=true&dignitySchool=lilly&zodiac=tropicale')).toBe(true);
+    expect(leggi('antiscia=true&dignitySchool=')).toBe(true);
   });
 
   it.each(['antiscia=si', 'antiscia=', 'antiscia=true&dignitySchool=bonatti', 'antiscia=true&zodiac=siderale'])(

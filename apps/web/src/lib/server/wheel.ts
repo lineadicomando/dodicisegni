@@ -108,7 +108,8 @@ export function readAntiscia(parameters: URLSearchParams): boolean {
     });
   }
   const scuola = parameters.get('dignitySchool');
-  if (scuola !== null && scuola !== 'lilly') {
+  // Vuota è assente, come in `readChartOptions`.
+  if (scuola && scuola !== 'lilly') {
     throw error(400, `Gli antiscia sono della scuola di Lilly: togli "dignitySchool=${scuola}".`, {
       code: 'ANTISCIA_NON_VALIDI',
     });

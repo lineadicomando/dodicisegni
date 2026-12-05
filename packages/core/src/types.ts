@@ -2633,8 +2633,9 @@ export interface HoraryLilly {
   rays: HoraryRay[];
   /**
    * Gli aspetti in orbita fra i significatori, la Luna compresa, coi due segni
-   * della stessa ascensione. Assente all'equatore, dove nessun segno è lungo o
-   * breve: lo dice un avviso, come dice il rovescio a sud.
+   * della stessa ascensione. Assente dove nessun segno è lungo o breve:
+   * all'equatore e oltre i 78°30' circa, dove nessun segno sorge intero. Lo dice
+   * un avviso, come dice il rovescio a sud.
    */
   ascensions?: HoraryAscensionAspect[];
   considerations: HoraryConsideration[];

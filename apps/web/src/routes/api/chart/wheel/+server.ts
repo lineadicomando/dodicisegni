@@ -28,8 +28,9 @@ import type { RequestHandler } from './$types';
  * o `scuro`), `width` (solo col PNG, fra 200 e 4000) e `background`, per chi
  * mostra la ruota su una pagina sua. Senza, il fondo è quello del tema;
  * `background=11141b` (il `#` si omette) lo dipinge di quel colore, e
- * `background=none` lo toglie: il file è trasparente e il contrasto dei glifi
- * passa a chi lo mostra. Cambia solo il fondo, i colori restano quelli del
+ * `background=none` lo toglie: il file è trasparente, salvo i tasselli che
+ * staccano etichette e glifi dalle linee, che restano del colore del tema, e il
+ * contrasto dei glifi passa a chi lo mostra. Cambia solo il fondo, i colori restano quelli del
  * tema, scelti per stare sopra 4,5:1 sul suo fondo: un colore lontano si
  * accetta, ma può spegnerli. Un valore diverso è `FONDO_NON_VALIDO`.
  */
