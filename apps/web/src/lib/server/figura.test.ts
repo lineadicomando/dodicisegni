@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GET as natale } from '../../routes/api/chart/figura/+server';
+import { GET as ruota } from '../../routes/api/chart/wheel/+server';
 import { GET as corso } from '../../routes/api/horary/corso/+server';
 import { GET as oraria } from '../../routes/api/horary/figura/+server';
 
@@ -42,6 +43,7 @@ describe('le rotte della figura di Lilly', () => {
     [natale, `${NATO}&dignitySchool=tolomeo`, 'SCUOLA_DIGNITA_NON_VALIDA'],
     [natale, `${NATO}&zodiac=siderale`, 'ZODIACO_NON_TROPICALE'],
     [natale, `${NATO}&theme=dark`, 'TEMA_NON_VALIDO'],
+    [natale, `${NATO}&background=nero`, 'FONDO_NON_VALIDO'],
     [oraria, `date=2026-10-27&house=7&${LUOGO}`, 'ORA_NON_VALIDA'],
     [oraria, `date=2026-10-27&time=22:15&${LUOGO}`, 'CASA_NON_VALIDA'],
   ])('rifiuta dicendo perché (%#)', async (rotta, query, code) => {
@@ -62,6 +64,37 @@ describe('la rotta della linea del corso', () => {
     await expect(chiama(corso, `date=2026-10-27&time=22:15&${LUOGO}`)).rejects.toMatchObject({
       status: 400,
       body: { code: 'CASA_NON_VALIDA' },
+    });
+  });
+});
+
+describe('il fondo scelto da chi mostra il disegno', () => {
+  const RETTANGOLO = /<rect x="-?\d+" y="-?\d+" width="\d+" height="\d+" fill="([^"]+)"\/>/;
+
+  it.each([
+    ['la ruota', ruota, NATO],
+    ['la figura natale', natale, NATO],
+    ["la figura dell'oraria", oraria, DOMANDA],
+    ['il corso', corso, DOMANDA],
+  ] as const)('%s: del tema, di un colore, o nessuno', async (_, rotta, query) => {
+    const tema = await (await chiama(rotta, `${query}&theme=scuro`)).text();
+    expect(tema.match(RETTANGOLO)?.[1]).toBe('#1a1917');
+
+    const colore = await (await chiama(rotta, `${query}&theme=scuro&background=11141B`)).text();
+    expect(colore.match(RETTANGOLO)?.[1]).toBe('#11141b');
+    expect(colore).not.toContain('#1a1917');
+
+    const nessuno = await (await chiama(rotta, `${query}&theme=scuro&background=none`)).text();
+    expect(nessuno.match(RETTANGOLO)).toBeNull();
+
+    const png = new Uint8Array(await (await chiama(rotta, `${query}&background=none&format=png&width=400`)).arrayBuffer());
+    expect([...png.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+  });
+
+  it('rifiuta un fondo non valido anche sulla ruota', async () => {
+    await expect(chiama(ruota, `${NATO}&background=%2311`)).rejects.toMatchObject({
+      status: 400,
+      body: { code: 'FONDO_NON_VALIDO' },
     });
   });
 });

@@ -15,7 +15,7 @@ import type { RequestHandler } from './$types';
  * interni al tema, che sovrapposte renderebbero illeggibili entrambe le trame.
  *
  * Accetta gli stessi parametri di `/api/transits` per il calcolo e quelli di
- * `/api/chart/wheel` per il disegno.
+ * `/api/chart/wheel` per il disegno, `background` compreso.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {
   try {

@@ -12,7 +12,8 @@
  * - i colori sono **scritti**, non ereditati da `var()`, perché fuori dal
  *   documento non esiste nessuna custom property da risolvere;
  * - sotto tutto c'è un rettangolo di fondo, perché un file trasparente perde i
- *   glifi scuri su qualunque fondo scuro;
+ *   glifi scuri su qualunque fondo scuro (chi lo vuole trasparente lo chiede
+ *   con `fondo: false`, e il contrasto diventa affar suo);
  * - non ci sono i bersagli del tocco, né i gruppi cliccabili: in un file non
  *   c'è nessun dito.
  */
@@ -92,6 +93,13 @@ export interface OpzioniDisegno {
    * spazio: negli altri casi non disegna niente.
    */
   antiscia?: boolean;
+  /**
+   * Se dipingere il fondo. Default: sì, che un file trasparente perde i glifi.
+   *
+   * Senza, il disegno si posa su ciò che gli sta sotto: i tasselli che
+   * staccano un segno dalle linee restano del colore `sfondo` della palette.
+   */
+  fondo?: boolean;
 }
 
 /**
@@ -107,6 +115,7 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
     label: etichetta = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     aspettiMinori = true,
     antiscia = false,
+    fondo = true,
   } = opzioni;
 
   const R = radiiFor(transits !== null);
@@ -122,11 +131,13 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
 
   const pezzi: string[] = [];
 
-  pezzi.push(
-    `<rect x="${-PADDING}" y="${-PADDING}" width="${SIZE + PADDING * 2}" height="${
-      SIZE + PADDING * 2
-    }" fill="${palette.sfondo}"/>`,
-  );
+  if (fondo) {
+    pezzi.push(
+      `<rect x="${-PADDING}" y="${-PADDING}" width="${SIZE + PADDING * 2}" height="${
+        SIZE + PADDING * 2
+      }" fill="${palette.sfondo}"/>`,
+    );
+  }
 
   // Settori dei segni, colorati per elemento
   for (const [index, sign] of ZODIAC_ORDER.entries()) {

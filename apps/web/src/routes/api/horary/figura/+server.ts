@@ -20,7 +20,8 @@ import type { RequestHandler } from './$types';
  * regola Lilly non la dice: vedi `cartiglioLuna` in `@dodicisegni/ruota`.
  *
  * Gli stessi parametri di `/api/horary`, più quelli del disegno: `format`
- * (`svg`, default, o `png`), `theme` e `width`. Un disegno non porta le
+ * (`svg`, default, o `png`), `theme`, `width` e `background`, come sulla
+ * ruota (`/api/chart/wheel`). Un disegno non porta le
  * avvertenze del calcolo né le considerazioni prima del giudizio: chi lo
  * mostra dovrebbe aver chiesto anche `/api/horary`.
  */

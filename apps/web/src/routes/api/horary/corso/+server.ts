@@ -20,7 +20,8 @@ import type { RequestHandler } from './$types';
  * Tutto il corso è in `/api/horary`.
  *
  * Gli stessi parametri di `/api/horary`, più `format` (`svg`, default, o
- * `png`), `theme` e `width`; l'altezza segue il numero di righe. Il disegno non
+ * `png`), `theme`, `width` e `background`, come sulla ruota
+ * (`/api/chart/wheel`); l'altezza segue il numero di righe. Il disegno non
  * porta le avvertenze del calcolo né le considerazioni prima del giudizio.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {

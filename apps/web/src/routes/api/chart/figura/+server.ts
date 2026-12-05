@@ -19,8 +19,8 @@ import type { RequestHandler } from './$types';
  * Gli stessi parametri di `/api/chart`, con la scuola di Lilly: `dignitySchool`
  * si può omettere, un'altra scuola è un errore, e così lo zodiaco siderale.
  * Senza `houseSystem` le case sono quelle di Regiomontano, le sue. `time` è
- * obbligatorio: senza non ci sono case. In più `format`, `theme` e `width`,
- * come sulla ruota.
+ * obbligatorio: senza non ci sono case. In più `format`, `theme`, `width` e
+ * `background`, come sulla ruota (`/api/chart/wheel`).
  *
  * Un disegno non porta le avvertenze del calcolo: chi lo mostra dovrebbe aver
  * chiesto anche `/api/chart`.

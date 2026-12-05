@@ -23,6 +23,15 @@ import type { RequestHandler } from './$types';
  * contrantiscia (vuoti) dei sette, col loro asse (Lilly, pp. 90-92), e calcola
  * con la sua scuola: con un'altra, o nel siderale, è `ANTISCIA_NON_VALIDI`. Il
  * disegno è nostro, e non dice quali cadono su qualcosa.
+ *
+ * Il disegno: `format` (`svg`, default, o `png`), `theme` (`chiaro`, default,
+ * o `scuro`), `width` (solo col PNG, fra 200 e 4000) e `background`, per chi
+ * mostra la ruota su una pagina sua. Senza, il fondo è quello del tema;
+ * `background=11141b` (il `#` si omette) lo dipinge di quel colore, e
+ * `background=none` lo toglie: il file è trasparente e il contrasto dei glifi
+ * passa a chi lo mostra. Cambia solo il fondo, i colori restano quelli del
+ * tema, scelti per stare sopra 4,5:1 sul suo fondo: un colore lontano si
+ * accetta, ma può spegnerli. Un valore diverso è `FONDO_NON_VALIDO`.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {
   try {

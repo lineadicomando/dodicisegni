@@ -11,7 +11,8 @@ import {
   type WheelChart,
 } from '@dodicisegni/ruota';
 import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
-import type { WheelOptions } from './wheel';
+import { error } from '@sveltejs/kit';
+import { disegnoDi, type WheelOptions } from './wheel';
 
 /**
  * Il disegno come risposta HTTP.
@@ -23,10 +24,11 @@ import type { WheelOptions } from './wheel';
  */
 export function disegnoResponse(
   chart: WheelChart,
-  { formato, palette, larghezza }: WheelOptions,
+  opzioni: WheelOptions,
   extra: OpzioniDisegno = {},
 ): Response {
-  const disegno: OpzioniDisegno = { ...extra, palette };
+  const { formato, larghezza } = opzioni;
+  const disegno: OpzioniDisegno = { ...extra, ...disegnoDi(opzioni) };
 
   if (formato === 'png') {
     const png = ruotaPng(chart, { ...disegno, ...(larghezza ? { larghezza } : {}) });
@@ -51,9 +53,14 @@ export function disegnoResponse(
  */
 export function quadroResponse(
   chart: SquareChart,
-  { formato, palette, larghezza }: WheelOptions,
+  { formato, palette, larghezza, fondo }: WheelOptions,
   extra: Omit<OpzioniQuadro, 'palette'> = {},
 ): Response {
+  // La vedica è congelata (`congelata.ts`): il fondo scelto è venuto dopo, e
+  // al quadro non arriva.
+  if (fondo !== 'tema') {
+    throw error(400, 'Il parametro "background" non vale per il quadro.', { code: 'FONDO_NON_VALIDO' });
+  }
   const disegno: OpzioniQuadro = { ...extra, palette };
 
   if (formato === 'png') {
@@ -69,29 +76,33 @@ export function quadroResponse(
 }
 
 /** La figura di Lilly come risposta HTTP, accanto agli altri disegni per la stessa ragione. */
-export function figuraResponse(figura: Figura, { formato, palette, larghezza }: WheelOptions): Response {
+export function figuraResponse(figura: Figura, opzioni: WheelOptions): Response {
+  const { formato, larghezza } = opzioni;
+  const disegno = disegnoDi(opzioni);
   if (formato === 'png') {
-    const png = figuraPng(figura, { palette, ...(larghezza ? { larghezza } : {}) });
+    const png = figuraPng(figura, { ...disegno, ...(larghezza ? { larghezza } : {}) });
     return new Response(new Uint8Array(png), {
       headers: { 'content-type': 'image/png' },
     });
   }
 
-  return new Response(figuraSvg(figura, { palette }), {
+  return new Response(figuraSvg(figura, disegno), {
     headers: { 'content-type': 'image/svg+xml; charset=utf-8' },
   });
 }
 
 /** La linea del corso come risposta HTTP. L'altezza non è quella della larghezza. */
-export function corsoResponse(linea: LineaCorso, { formato, palette, larghezza }: WheelOptions): Response {
+export function corsoResponse(linea: LineaCorso, opzioni: WheelOptions): Response {
+  const { formato, larghezza } = opzioni;
+  const disegno = disegnoDi(opzioni);
   if (formato === 'png') {
-    const png = corsoPng(linea, { palette, ...(larghezza ? { larghezza } : {}) });
+    const png = corsoPng(linea, { ...disegno, ...(larghezza ? { larghezza } : {}) });
     return new Response(new Uint8Array(png), {
       headers: { 'content-type': 'image/png' },
     });
   }
 
-  return new Response(corsoSvg(linea, { palette }), {
+  return new Response(corsoSvg(linea, disegno), {
     headers: { 'content-type': 'image/svg+xml; charset=utf-8' },
   });
 }

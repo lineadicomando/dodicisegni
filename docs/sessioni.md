@@ -21,3 +21,8 @@ vecchie, in `docs/archivio/`:
   figura selezionabili. La figura non isola aspetti perché Lilly non vi tira linee. Il tocco sceglie la voce più
   vicina (`lib/bersaglio.ts`): a 360 punti le voci sono alte 9. Attenuati a 0,8 e non a 0,7, che sul fondo chiaro
   scendeva a 2,77:1. Uscita senza numero la prima parte: un cambiamento della sola pagina muove la terza cifra.
+- **5 dicembre 2026, 0.42.3, voce 64**: il fondo dei disegni scelto da chi li chiede, per dodicicase
+  (`background=none` o un esadecimale). La figura, il corso e il quadro avevano già `fondo` per la pagina;
+  la ruota lo prende adesso, e il colore passa dalla palette (`disegnoDi` in `lib/server/wheel.ts`). Il
+  quadro vedico lo rifiuta. La voce assegnava la seconda cifra, ma un parametro nuovo che non cambia
+  nessuna risposta muove la terza.

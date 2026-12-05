@@ -7,12 +7,12 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 1° dicembre 2026: versione **0.42.1** (tag `v0.42.1`), pubblicata su
-https://dodicisegni.it. `git status -sb` deve dire che `main` è allineato a `origin`, o
+Al 5 dicembre 2026: versione **0.42.3** (tag `v0.42.3`), non ancora pubblicata; su
+https://dodicisegni.it c'è la 0.42.2. `git status -sb` deve dire che `main` è allineato a `origin`, o
 avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e deploy li
 chiede il proprietario (`CLAUDE.local.md`).
 
-**Da fare per prima la 64** (5 dicembre 2026): il fondo della ruota scelto da chi la chiede, per dodicicase. Poi
+Chiusa la 64 (il fondo dei disegni scelto da chi li chiede, per dodicicase: `background`). Resta
 la 62, una ricerca di fonti; altro materiale sta in
 `docs/esaminato.md` (le scuole d'oraria non pianificate, *L'oraria di Lilly*; ciò che è stato lasciato
 com'è o mai provato, *La revisione del codice*). Le figure del libro II di Lilly sono tutte lette.
@@ -27,5 +27,4 @@ della collezione, e un cartiglio della figura diverso (0.41.0).
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 64. Il fondo della ruota scelto da chi la chiede | `64-fondo-della-ruota.md` | **alta** | piccola | seconda | da fare, chiesta per dodicicase |
 | 62. Le ascensioni nell'emisfero sud | `62-ascensioni-a-sud.md` | bassa | da vedere | — | ricerca di fonti, cominciata: fonti scaricate, da leggere sulle immagini |

@@ -359,6 +359,17 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   rifluirebbe la prosa dei commenti, che è mandata a capo a mano. Deciso il
   27 ottobre 2026, con la voce 9.
 
+- **Il fondo di un disegno lo può scegliere chi lo mostra.** Voce 64 (0.42.3), chiesta dal
+  proprietario per dodicicase il 5 dicembre 2026. `background=none` toglie il rettangolo,
+  `background=<esadecimale>` lo dipinge di quel colore; senza, resta quello del tema. Vale
+  per la ruota, la bi-ruota, le due figure di Lilly e il corso, e non per il quadro vedico,
+  che è congelato e lo rifiuta (`FONDO_NON_VALIDO`). Cambia solo il fondo, coi tasselli che
+  staccano un segno dalle linee: i colori dei glifi restano quelli del tema. Un colore
+  lontano dal tema si accetta, e la rotta dice che può spegnere i glifi; un controllo del
+  contrasto deciderebbe per chi mostra il disegno. Senza fondo, i tasselli restano del
+  colore `sfondo` del tema. La CLI e i tool MCP non hanno il parametro: un agente e un file
+  salvato non hanno una pagina sotto.
+
 - **`ruota` e `lettura` restano AGPL, come tutto il repo.** Scelta del
   proprietario, 14 novembre 2026 (voce 34). La doppia licenza serviva a
   dodicicase, che è fermo. Se si riapre, la condizione che la rendeva

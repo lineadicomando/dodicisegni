@@ -99,6 +99,15 @@ describe('ruotaSvg', () => {
     expect(ruotaSvg(chart(), { palette: CHIARA })).toContain(`fill="${CHIARA.sfondo}"`);
   });
 
+  it('senza fondo non dipinge il rettangolo, e il resto non cambia', () => {
+    const pieno = ruotaSvg(chart());
+    const vuoto = ruotaSvg(chart(), { fondo: false });
+
+    expect(pieno).toMatch(/<rect x="-\d+" y="-\d+"/);
+    expect(vuoto).not.toContain('<rect');
+    expect(pieno.replace(/<rect [^>]*\/>\n/, '')).toBe(vuoto);
+  });
+
   it('non porta con sé i bersagli del tocco', () => {
     // In un file non c'è nessun dito, e `transparent` non sopravvivrebbe.
     const svg = ruotaSvg(chart());
