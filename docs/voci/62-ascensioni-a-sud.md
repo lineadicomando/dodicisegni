@@ -67,3 +67,37 @@ Non trovati: il △ breve che vale un □ e l'equivalente del □ breve. Restano
 II.6-8 sulle immagini, Bonatti tratt. II (l'OCR gotico non trova i segni dritti e storti),
 Manilius III e Gemino 7 (le ascensioni secondo il clima), e Sacrobosco nell'edizione Thorndike
 (1949, solo in prestito).
+
+## Il 5 dicembre 2026: letti sull'immagine i passi che c'erano solo nell'OCR
+
+- **Sacrobosco** (nel volume di Clavius, p. 473): ♋-♐ «rectè oriri» perché le loro sei
+  ascensioni «simul iunctae» superano quelle di ♑-♊. È un terzo criterio, **per semicerchio**.
+  I circoli «ex parte Australi, vel Septentrionali» compaiono nella regola sulla durata dei
+  giorni (il giorno è più lungo quando di giorno sorgono più segni dritti); quali segni siano
+  dritti a sud non lo dice.
+- **Clavius, p. 474**: ripete le due eccezioni (oltre 66½°, sotto i 10°), e sotto i 10° rimette
+  in piedi la regola se la si intende per archi, ♋-♐ contro ♑-♊: «quod quidem est
+  verissimum». Il sud non è nominato. La tavola a 6° di p. 467 si ricalcola (ε = 23°30',
+  scarto massimo 1').
+- **Tolomeo, *Almagesto* II.6-7** (pp. 69, 80-82): i paralleli vanno dall'equatore al polo
+  nord; i due teoremi di II.7 (archi equidistanti da un equinozio sorgono con archi uguali, da
+  un solstizio sommano quanto nella sfera retta) sono la geometria sotto il criterio di
+  Biruni e Lilly, e non nominano l'altro emisfero.
+- **Abu Ma'shar** (PDF pp. 61 e 64): «in borealibus mundi partibus per signa borealia: in
+  australibus per australia» parla delle stagioni, non delle ascensioni. Il luogo dei segni
+  dritti e storti non si trova nell'OCR gotico.
+
+Il quadro per la scelta, quindi: **tre criteri** con un autore, tutti calcolabili e tutti
+rovesciati a sud dalla geometria, nessuno detto a sud da un testo:
+
+| Criterio | Autore | Sotto i 10° di latitudine |
+|---|---|---|
+| il segno contro la sfera retta | al-Biruni §378, Lilly p. 754 (geometria: Tolomeo II.7) | ♑-♊ brevi, come più su |
+| il segno contro i suoi 30° | Clavius p. 466 | ♊ e ♑ dritti, ♍ e ♎ storti |
+| il semicerchio, sei segni insieme | Sacrobosco p. 473, Clavius p. 474 | come più su («verissimum») |
+
+Il primo e il terzo danno la stessa lista a ogni latitudine fuori dai circoli polari; il
+secondo se ne stacca solo vicino all'equatore. Restano da vedere, se si vuole un autore che
+nomini il sud: Bonatti tratt. II, Manilius III, Gemino 7, le tavole di *Almagesto* II.8, e
+Sacrobosco nell'edizione Thorndike (1949, solo in prestito). Non trovati ancora: il △ breve
+che vale un □ e l'equivalente del □ breve.

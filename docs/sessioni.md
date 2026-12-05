@@ -31,3 +31,7 @@ vecchie, in `docs/archivio/`:
 - **5 dicembre 2026, pubblicate la 0.42.3 e la 0.42.4**, con `CONTACT_EMAIL` aggiunto al `.env` del server. Cloudflare
   offusca l'indirizzo nell'HTML (`/cdn-cgi/l/email-protection`) e il suo script lo ricompone: nel browser il link è
   `mailto:` giusto, chi non ha JavaScript legge «[email protected]».
+- **5 dicembre 2026, voce 62**, nessuna versione: letti sull'immagine Sacrobosco e Clavius (pp. 467, 473-474),
+  *Almagesto* II.6-7 e due passi di Abu Ma'shar. Le ascensioni lunghe e brevi hanno tre criteri con un autore (contro
+  la sfera retta, contro i 30° del segno, per semicerchio); tutti si rovesciano a sud per geometria, nessun testo
+  trovato lo scrive. La voce resta aperta.
