@@ -7,19 +7,18 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 6 dicembre 2026: versione **0.47.0** (tag `v0.47.0`), pubblicata su https://dodicisegni.it
-(anche il servizio `motore`). `git status -sb` deve dire che `main` è
+Al 6 dicembre 2026: versione **0.47.1** (tag `v0.47.1`), **non ancora pubblicata**: in rete c'è la
+0.47.0 (anche il servizio `motore`). `git status -sb` deve dire che `main` è
 allineato a `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e
 deploy li chiede il proprietario (`CLAUDE.local.md`).
 
-Le ultime chiuse: 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria e sezione Relazioni,
+Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria e sezione Relazioni,
 0.46.2), 68 (direzioni primarie, profezioni dirette, Placido: 0.44.3-0.46.0), 67 (profezioni, 0.44.2),
 66 (rivoluzioni, 0.44.1).
 
 **Da dove si riprende**: il prompt per un'AI fuori dal natale e dall'oraria: la 75 (rivoluzioni,
 chiede le pagine di Lilly sul giudizio dell'anno), la 76 (relazioni), la 77 (transiti, con un autore da
-leggere: Hand o Lilly). Le altre aspettano libri: la 70 il *Synastry* intero di Davison per il suo tema
-(in prestito su archive.org, `synastry00rona`), la 72 Pingree, la 73 Bradley. Poi l'allineamento di
+leggere: Hand o Lilly). Le altre aspettano libri: la 72 Pingree, la 73 Bradley. Poi l'allineamento di
 dodicicase.
 
 **dodicicase** si allinea in una sessione sua (l'oraria nel suo pannello è la voce 23 del suo
@@ -27,7 +26,8 @@ dodicicase.
 0.41.0: nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il
 cartiglio della figura, le ascensioni a sud e oltre i 78°30'; e le rotte nuove `/api/returns`,
 `/api/profections` (con `directions=true`), `/api/directions`, `/api/placidus`, `/api/composite`,
-`/api/synastry`; dalla 0.47.0 Discendente e Fondo Cielo fra i punti di Valente in `/api/profections`.
+`/api/synastry`, `/api/davison`; dalla 0.47.0 Discendente e Fondo Cielo fra i punti di Valente in
+`/api/profections`.
 
 ## Le voci
 
@@ -38,6 +38,5 @@ cartiglio della figura, le ascensioni a sud e oltre i 78°30'; e le rotte nuove 
 | 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |
 | 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | dopo la 75; prima si legge l'autore (Hand o Lilly) |
-| 70. Il tema di Davison | `70-compositi.md` | bassa | piccola | terza | il composito di Hand è fatto (0.46.1); aspetta il libro intero di Davison |
 | 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | aspetta le pagine di Pingree e le formule dei lotti |
 | 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | aspetta Bradley (in prestito) |

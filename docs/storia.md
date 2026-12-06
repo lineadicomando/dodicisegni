@@ -80,6 +80,7 @@ porta il nome del file.
 | 68, `68-progressioni.md` | `587277a` |
 | 69, `69-sinastria.md` | `1da17c5` |
 | 74, `74-quattro-angoli-di-valente.md` | `8f1f42c` |
+| 70, `70-compositi.md` | `86368ec` |
 
 ## Le versioni
 

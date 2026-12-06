@@ -6,7 +6,9 @@ documenti che giudicano. La regola è in `docs/decisioni.md`, *Il sito, la lingu
 `/relazioni` non ha `StrumentiLettura`. Le tavole ci sono: `formatSynastryCompact` (Tolomeo e Davison
 in due sezioni) e `formatCompositeCompact` (Hand), servite da `/api/synastry` e `/api/composite` con
 `format=compact`. Gli autori sono tre, e il motore ne segue i testi (`docs/decisioni.md`, *Le
-tecniche del tema natale*, *Relazioni*).
+tecniche del tema natale*, *Relazioni*). Dalla 0.47.1 c'è anche il tema di relazione di Davison
+(`formatDavisonCompact`, `/api/davison`), una figura intera, con le sue pagine di lettura nel cap. 10:
+il documento deve dire come si legge accanto alla sinastria e al composito.
 
 ## Da fare
 

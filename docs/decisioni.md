@@ -211,7 +211,13 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   Robbins), senza presumere il marito; Davison con le sue orbite, predefinite 3°, +2° coi luminari,
   1°30' ai suoi minori, che chi consulta cambia e la risposta dichiara; nessun punteggio di
   compatibilità. Il composito è di Hand, con la sua preferenza su Mercurio e Venere e le case alla
-  latitudine geocentrica della residenza (Koch di default); il tema di Davison aspetta il libro (70).
+  latitudine geocentrica della residenza (Koch di default). Il tema di Davison (`davison.ts`) è quello del
+  suo *Synastry* (1983, cap. 9) e basta: istante medio, coordinate in media aritmetica, ora corretta sul
+  punto medio dei Medi Cieli natali (il più vicino al Medio Cielo dell'istante medio), Placido, ora in
+  tempo medio locale; con un'ora ignota niente correzione né case. Le altre varianti dichiarate da
+  Astrodienst (senza correzione, punto medio sferico, luogo di riferimento) non hanno un autore e non
+  entrano. La prova sta sulle ruote del libro, non sull'«1.44 a.m. L.M.T.» di p. 248, che è l'ora prima
+  della correzione.
 
 ## Il Jyotisha
 
