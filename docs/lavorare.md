@@ -65,6 +65,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   non è un guasto del pool, si rilancia la suite a macchina libera e passa. Un fallimento
   per tempo si riconosce dai millisecondi poco sopra il tetto; sulla CI si rilancia
   (`gh run rerun <id> --failed`) e, se è un tetto, la prova prende il suo.
+- una pagina nuova sotto `apps/web/src/routes` non la vede `congelata.test.ts` finché resta la
+  cache dei moduli di vitest (`node_modules/.vitest-cache`, nella radice): l'`import.meta.glob`
+  delle pagine vi resta com'era, e la prova dice che manca una pagina della sitemap. Si sposta
+  la cartella e si rilancia (6 dicembre 2026, `/rivoluzioni`).
 - `vitest` non mostra i `console.log` delle prove che passano: per guardare
   un valore lo si scrive in un file sotto `/tmp`.
 - le prove passano dal controllo dei tipi (`tsconfig.test.json` in `core`, `mcp`,
@@ -125,10 +129,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   rettangolo opaco lasciava al bordo una colonna semitrasparente, che sullo schermo del
   proprietario (Wayland) era una riga. Non si vede più; le schermate DevTools la nascondono,
   si vede nel canale alfa di una schermata vera o nella VM (`cmdln-vm-test`).
-- il menù dell'interfaccia va su due righe da tre sotto i 38rem
+- il menù dell'interfaccia va su due righe da tre sotto i 39rem
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
-  a 360, 560 e 610 punti, con la voce attiva nella prima riga.
+  a 360, 560, 610 e 620 punti, con la voce attiva nella prima riga.
 - una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`;
   la griglia che la contiene vuole `minmax(0, 1fr)`, perché `1fr` si allarga con lei, e un
   testo `.nascosto` in una cella vuole un antenato `position: relative`, o allarga la pagina.

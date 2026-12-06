@@ -15,6 +15,7 @@ import {
   HORA_CONVENTIONS,
   computeNatalChart,
   computeHoraryLilly,
+  computeReturn,
   computeSky,
   computeTransits,
   currentMoment,
@@ -28,6 +29,7 @@ import {
   formatChartCompact,
   formatElectionCompact,
   formatPassagesCompact,
+  formatReturnCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
   formatSkyCompact,
@@ -52,6 +54,7 @@ import {
   type ElectionOptions,
   type HouseSystem,
   type PassageOptions,
+  type ReturnRequest,
   type PassageRange,
   type Place,
   type SkyEventOptions,
@@ -790,6 +793,200 @@ export function registerComputeTransits(server: McpServer, context: ToolContext 
           (place.label ? `Luogo di nascita: ${place.label}\n` : '') +
           (daDove.label ? `Luogo del transito: ${daDove.label}\n` : '');
         return ok(header + formatTransitsCompact(chart, transits));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputeReturn(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_return',
+    {
+      title: 'Calcola una rivoluzione solare o lunare',
+      description:
+        "Calcola la rivoluzione: l'istante, al secondo, in cui il Sole (kind=solare, Lilly, " +
+        'Christian Astrology 1647, cap. CLXXII) o la Luna (kind=lunare, Morin, Astrologia ' +
+        'Gallica 1661, XXIII.9) tornano alla longitudine che avevano alla nascita, nello ' +
+        'zodiaco tropicale, e la figura eretta in quell\'istante: corpi, case, assi, aspetti, ' +
+        'Parte di Fortuna, e le dignità se chiedi una scuola. Vuole i dati di nascita come ' +
+        'compute_natal_chart. La solare si chiede per anno (year), la lunare come primo ritorno ' +
+        "da un giorno (from): OMETTILI per l'anno corrente o per oggi, la data la mette il " +
+        'server. La figura si erige nel luogo di nascita (l\'uso comune, e l\'esempio di Lilly) ' +
+        'oppure, se indichi return_location_id o le coordinate, dove il nativo si trova al ' +
+        'ritorno (Morin, XXIII.4): la risposta dice quale. Non riempire il luogo del ritorno col ' +
+        'luogo di nascita, e non indovinarlo: indicalo solo se chi chiede dice dove sarà. La ' +
+        'solare porta anche la Parte di Fortuna di Lilly (Ascendente della rivoluzione + Luna ' +
+        'radicale − Sole radicale, p. 736), i corpi radicali nelle case della rivoluzione e ' +
+        "l'Ascendente della rivoluzione nelle case del radix (p. 737), e per ciascuno dei sette " +
+        "l'arco dal proprio luogo radicale e dal luogo radicale più vicino (cap. CLXXIII): Lilly " +
+        'non dà orbite, e quando un pianeta sia «sul» luogo non lo dice il server. Senza ora di ' +
+        "nascita l'istante è incerto di circa dodici ore e la figura non ha case: dillo, non " +
+        'leggere case o assi che non ci sono. La rivoluzione siderale non è calcolata. Il ' +
+        'risultato è astronomico: non dire che cosa porterà l\'anno o il mese.',
+      inputSchema: {
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .describe('Data di nascita locale, formato YYYY-MM-DD.'),
+        ...CLOCK_SCHEMA,
+        time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+          .optional()
+          .describe(
+            "Ora di nascita locale, formato HH:mm. Ometti se ignota: l'istante del ritorno resta " +
+              'incerto e la figura senza case.',
+          ),
+        location_id: z
+          .number()
+          .int()
+          .optional()
+          .describe('Luogo di nascita, identificatore GeoNames da search_location. Alternativo alla terna di coordinate.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Longitudine di nascita, positiva a Est.'),
+        timezone: z
+          .string()
+          .optional()
+          .describe('Fuso orario IANA della nascita. Obbligatorio se non usi location_id.'),
+        kind: z
+          .enum(['solare', 'lunare'])
+          .describe('solare: il ritorno del Sole, uno all\'anno. lunare: il ritorno della Luna, uno al mese.'),
+        year: z
+          .number()
+          .int()
+          .optional()
+          .describe(
+            "Con la solare: l'anno del ritorno, quello in cui cade il compleanno, dopo l'anno di " +
+              "nascita. OMETTILO per l'anno corrente. Con la lunare non va dato.",
+          ),
+        from: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe(
+            'Con la lunare: il giorno YYYY-MM-DD dalla cui mezzanotte si cerca il primo ritorno, ' +
+              'nel fuso del luogo della figura. OMETTILO per oggi. Con la solare non va dato.',
+          ),
+        return_location_id: z
+          .number()
+          .int()
+          .optional()
+          .describe(
+            'Dove il nativo si trova al ritorno, da search_location (Morin). FACOLTATIVO: senza, ' +
+              'la figura si erige nel luogo di nascita.',
+          ),
+        return_latitude: z
+          .number()
+          .min(-90)
+          .max(90)
+          .optional()
+          .describe('Alternativa a return_location_id, con return_longitude e return_timezone.'),
+        return_longitude: z
+          .number()
+          .min(-180)
+          .max(180)
+          .optional()
+          .describe('Alternativa a return_location_id, con return_latitude e return_timezone.'),
+        return_timezone: z
+          .string()
+          .optional()
+          .describe('Fuso IANA del luogo del ritorno, con le sue coordinate. Con return_location_id non serve.'),
+        house_system: z
+          .enum(HOUSE_SYSTEMS)
+          .optional()
+          .describe('Sistema di domificazione della figura. Default: placidus. Lilly usa regiomontano.'),
+        minor_aspects: z.boolean().optional().describe(MINOR_ASPECTS_TEXT),
+        ...ORB_CONVENTION_SCHEMA,
+        dignity_school: z
+          .enum(DIGNITY_SCHOOLS)
+          .optional()
+          .describe(
+            'Aggiunge alla figura le dignità di una scuola nominata, come in compute_natal_chart ' +
+              '(lilly, tolomeo, bonatti, valente). Non sceglierla tu: solo se chi scrive la chiede.',
+          ),
+        format: z
+          .enum(['compact', 'json'])
+          .optional()
+          .describe(
+            'compact (default): tabella densa. json: tema e rivoluzione completi, da usare solo ' +
+              'se devi elaborare i valori numerici.',
+          ),
+      },
+    },
+    async (args) => {
+      try {
+        const place = resolvePlace(args, context);
+        if ('error' in place) return fail(place.error);
+
+        if (args.kind === 'solare' && args.from !== undefined) {
+          return fail('from vale per la rivoluzione lunare: la solare si chiede con year, o senza per l\'anno corrente.');
+        }
+        if (args.kind === 'lunare' && args.year !== undefined) {
+          return fail('year vale per la rivoluzione solare: la lunare si cerca da un giorno con from, o senza per oggi.');
+        }
+
+        const birth: BirthData = {
+          date: args.date,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          timezone: place.timezone,
+        };
+        if (args.time !== undefined) birth.time = args.time;
+        if (args.clock !== undefined) birth.clock = args.clock;
+
+        const options: ChartOptions = { minorAspects: args.minor_aspects ?? false };
+        if (args.house_system) options.houseSystem = args.house_system;
+        if (args.orb_convention) options.orbConvention = args.orb_convention;
+        if (args.dignity_school) options.dignitySchool = args.dignity_school;
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+
+        const chart = computeNatalChart(birth, options);
+
+        const dove = resolveObservation(
+          {
+            location_id: args.return_location_id,
+            latitude: args.return_latitude,
+            longitude: args.return_longitude,
+          },
+          context,
+          'la figura si erige nel luogo di nascita',
+          'return_',
+        );
+        if ('error' in dove) return fail(dove.error);
+        if (!dove.place && args.return_timezone !== undefined) {
+          return fail('return_timezone va con return_latitude e return_longitude: da solo non dice dove.');
+        }
+
+        const request: ReturnRequest = { kind: args.kind };
+        if (dove.place) {
+          const timezone = dove.timezone ?? args.return_timezone;
+          if (timezone === undefined) {
+            return fail(
+              'Il luogo del ritorno vuole il suo fuso: aggiungi return_timezone alle coordinate, ' +
+                'oppure usa return_location_id.',
+            );
+          }
+          request.place = { ...dove.place, timezone };
+        }
+        const timezone = request.place?.timezone ?? place.timezone;
+        if (args.kind === 'solare') {
+          request.year = args.year ?? Number(currentMoment(timezone).date.slice(0, 4));
+        } else {
+          request.from = args.from ?? currentMoment(timezone).date;
+        }
+
+        const ret = computeReturn(chart, request, options);
+
+        if (args.format === 'json') {
+          return ok(JSON.stringify({ chart, return: ret }, null, 2));
+        }
+
+        const header =
+          (place.label ? `Luogo di nascita: ${place.label}\n` : '') +
+          (dove.label ? `Luogo del ritorno: ${dove.label}\n` : '');
+        return ok(header + formatReturnCompact(chart, ret));
       } catch (error) {
         return fail(describeError(error));
       }

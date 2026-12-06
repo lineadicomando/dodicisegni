@@ -1,0 +1,430 @@
+<script lang="ts">
+  import type { HouseSystem, NatalChart, NatalOrbConvention, ReturnChart, ReturnKind } from '@dodicisegni/core';
+  import type { Location } from '@dodicisegni/geo';
+  import { figuraNatale } from '@dodicisegni/ruota';
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { fetchLocation, fetchReturns, RequestError, returnParameters, type ReturnInput } from '#lib/api.js';
+  import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
+  import { Evidenza } from '#lib/evidenza.svelte.js';
+  import { formatSignDegree } from '#lib/format.js';
+  import { houseSystemOrDefault } from '#lib/house-systems.js';
+  import { nowMoment, shiftDate } from '#lib/moment.js';
+  import { orbConventionOrDefault } from '#lib/orbite.js';
+  import { orologioLetto } from '#lib/orologi.js';
+  import { dignitySchoolOrNone, type DignitySchoolChoice } from '#lib/scuole-dignita.js';
+  import { avvertenzeColTema } from '#lib/avvertenze.js';
+  import { birthStore } from '#lib/birth-store.svelte.js';
+  import AngleTable from '#lib/components/AngleTable.svelte';
+  import AspectTable from '#lib/components/AspectTable.svelte';
+  import BirthForm from '#lib/components/BirthForm.svelte';
+  import BodyTable from '#lib/components/BodyTable.svelte';
+  import CampiMancanti from '#lib/components/CampiMancanti.svelte';
+  import ChartSettings from '#lib/components/ChartSettings.svelte';
+  import ChartWheel from '#lib/components/ChartWheel.svelte';
+  import DignityTable from '#lib/components/DignityTable.svelte';
+  import FiguraLilly from '#lib/components/FiguraLilly.svelte';
+  import LegendaElementi from '#lib/components/LegendaElementi.svelte';
+  import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
+  import LocationSearch from '#lib/components/LocationSearch.svelte';
+  import Meta from '#lib/components/Meta.svelte';
+  import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
+  import ReturnLillyTable from '#lib/components/ReturnLillyTable.svelte';
+  import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
+  import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
+  import { SIGN_GLYPH, SIGN_LABEL, signOfLongitude } from '@dodicisegni/ruota';
+
+  // La stessa nascita del tema e dei transiti: si scrive una volta sola.
+  const birth = $derived(birthStore.value);
+
+  const oggi = nowMoment();
+  let kind = $state<ReturnKind>('solare');
+  let year = $state(oggi.date.slice(0, 4));
+  let from = $state(oggi.date);
+  /**
+   * Il luogo dove il nativo si trova al ritorno (Morin), che può non esserci.
+   * Vuoto, la figura si erige nel luogo di nascita: non lo eredita, come il
+   * luogo dei transiti, perché compilato sembrerebbe una scelta già fatta.
+   */
+  let returnLocation = $state<Location | null>(null);
+
+  let houseSystem = $state<HouseSystem>('placidus');
+  let minorAspects = $state(false);
+  let dignitySchool = $state<DignitySchoolChoice>('');
+  let orbConvention = $state<NatalOrbConvention>('greene');
+  // Tropicale e basta: la rivoluzione siderale non ha ancora un autore, e il
+  // menù dello zodiaco non compare.
+  const opzioniTema = $derived({
+    houseSystem,
+    minorAspects,
+    orbConvention,
+    ...(dignitySchool ? { dignitySchool } : {}),
+  });
+  const richiesta = $derived<ReturnInput>({ kind, year, from });
+
+  let chart = $state<NatalChart | null>(null);
+  let ret = $state<ReturnChart | null>(null);
+  let placeLabel = $state<string | null>(null);
+  let returnPlaceLabel = $state<string | null>(null);
+  let loading = $state(false);
+  let errorMessage = $state<string | null>(null);
+  const evidenza = new Evidenza();
+  let disegno = $state<SVGSVGElement | null>(null);
+  let aperto = $state(true);
+
+  let quale = $state<'ruota' | 'figura'>('ruota');
+  const conFigura = $derived(ret?.chart.dignities?.lilly !== undefined && ret.chart.houses.length === 12);
+  const figura = $derived(ret && conFigura && quale === 'figura' ? figuraNatale(ret.chart) : null);
+
+  const completa = $derived(kind === 'solare' ? /^\d{4}$/.test(year) : /^\d{4}-\d{2}-\d{2}$/.test(from));
+  const canSubmit = $derived(isComplete(birth) && completa);
+  const mancanti = $derived([
+    ...missingBirthFields(birth),
+    ...(completa ? [] : [kind === 'solare' ? "l'anno della rivoluzione" : 'il giorno da cui cercarla']),
+  ]);
+
+  /** Vedi la pagina dei transiti: le risposte non tornano nell'ordine in cui sono partite. */
+  let ultima = 0;
+  let mostrati = $state<URLSearchParams | null>(null);
+
+  function condizioni(natale: NatalChart, rivoluzione: ReturnChart): string {
+    const figura = rivoluzione.chart;
+    const ora = figura.time.timeKnown ? ` alle ${figura.input.time}` : ' (istante incerto)';
+    const ut = figura.time.utc.replace('T', ' ').replace('Z', '');
+    const nascita = natale.time.timeKnown
+      ? ` alle ${natale.input.time} (${orologioLetto(natale.time, natale.input.timezone)})`
+      : ' (ora ignota)';
+    const domificazione = figura.houses.length > 0 ? ` · case ${figura.houseSystem}` : '';
+    const dove =
+      rivoluzione.place.convention === 'presenza'
+        ? ` · eretta dove il nativo si trova${returnPlaceLabel ? `, ${returnPlaceLabel}` : ''}`
+        : ' · eretta nel luogo di nascita';
+    return (
+      `Rivoluzione ${rivoluzione.kind} del ${figura.input.date}${ora} · ${figura.input.timezone} · UT ${ut}` +
+      ` · su nascita del ${natale.input.date}${nascita}${domificazione}${dove}` +
+      ` · effemeridi ${figura.ephemerisMode}`
+    );
+  }
+
+  onMount(() => {
+    void (async () => {
+      const parametri = page.url.searchParams;
+      if (!parametri.get('date')) return;
+
+      const id = Number(parametri.get('locationId'));
+      const luogo = Number.isInteger(id) && id > 0 ? await fetchLocation(id) : null;
+      if (!luogo) return;
+
+      birthStore.value = birthFromParameters(parametri, luogo);
+      houseSystem = houseSystemOrDefault(parametri.get('houseSystem'));
+      minorAspects = parametri.get('minorAspects') === 'true';
+      dignitySchool = dignitySchoolOrNone(parametri.get('dignitySchool'));
+      orbConvention = orbConventionOrDefault(parametri.get('orbConvention'));
+
+      if (parametri.get('kind') === 'lunare') kind = 'lunare';
+      year = parametri.get('year') ?? year;
+      from = parametri.get('from') ?? from;
+
+      const presenza = Number(parametri.get('returnLocationId'));
+      if (Number.isInteger(presenza) && presenza > 0) returnLocation = await fetchLocation(presenza);
+
+      if (await calcola()) aperto = false;
+    })();
+  });
+
+  async function submit(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    if (await calcola()) aperto = false;
+  }
+
+  async function calcola(): Promise<boolean> {
+    if (!canSubmit) return false;
+
+    const numero = ++ultima;
+    loading = true;
+    errorMessage = null;
+
+    try {
+      const parametri = returnParameters(birth, opzioniTema, richiesta, returnLocation);
+      const body = await fetchReturns(parametri);
+      if (numero !== ultima) return false;
+      mostrati = parametri;
+      chart = body.chart;
+      ret = body.return;
+      placeLabel = body.place?.label ?? null;
+      returnPlaceLabel = body.returnPlace?.label ?? null;
+      return true;
+    } catch (cause) {
+      if (numero !== ultima) return false;
+      errorMessage =
+        cause instanceof RequestError ? cause.message : 'Calcolo della rivoluzione non riuscito.';
+      chart = null;
+      ret = null;
+      return false;
+    } finally {
+      if (numero === ultima) loading = false;
+    }
+  }
+
+  /**
+   * Il ritorno prima o dopo quello a schermo. La solare cambia anno; la
+   * lunare riparte dal giorno dopo il ritorno, o da trenta giorni prima, che
+   * è più di un mese siderale e meno di due.
+   */
+  function passo(verso: 1 | -1): void {
+    if (kind === 'solare') {
+      year = String(Number(year) + verso);
+    } else {
+      const giorno = ret?.kind === 'lunare' ? ret.chart.input.date : from;
+      from = shiftDate(giorno, 'day', verso === 1 ? 1 : -30);
+    }
+    void calcola();
+  }
+</script>
+
+<Meta
+  titolo="Rivoluzioni"
+  descrizione="La rivoluzione solare di un anno e la lunare di un mese: la figura dell'istante in cui il Sole o la Luna tornano al loro luogo di nascita."
+/>
+
+<h1 class="nascosto">Rivoluzioni</h1>
+
+<div class="cappello">
+  <p>
+    La rivoluzione è la figura dell'istante in cui il Sole torna al grado e al minuto che
+    aveva alla nascita: una all'anno, intorno al compleanno. La lunare è quella del ritorno
+    della Luna, una al mese. Servono data, ora e luogo di nascita.
+  </p>
+  <p>
+    La solare è di Lilly, <em>Christian Astrology</em> (1647); la lunare di Morin,
+    <em>Astrologia Gallica</em> (1661). La figura si erige nel luogo di nascita, oppure dove
+    il nativo si trova al ritorno, come vuole Morin: si sceglie qui sotto.
+    <a href="/metodo#rivoluzioni">Come si calcolano</a>.
+  </p>
+</div>
+
+{#snippet scelta(compatta: boolean)}
+  <div class="scelta-ritorno" class:compatta>
+    <fieldset class="senza-cornice tipo">
+      <legend class:nascosto={compatta}>Rivoluzione</legend>
+      <label><input type="radio" name="tipo-{compatta ? 'striscia' : 'modulo'}" bind:group={kind} value="solare" /> solare</label>
+      <label><input type="radio" name="tipo-{compatta ? 'striscia' : 'modulo'}" bind:group={kind} value="lunare" /> lunare</label>
+    </fieldset>
+
+    <div class="campo">
+      {#if kind === 'solare'}
+        <label for="anno-{compatta}" class:nascosto={compatta}>Anno</label>
+        <input id="anno-{compatta}" type="number" min="1" max="9999" step="1" bind:value={year} inputmode="numeric" />
+      {:else}
+        <label for="da-{compatta}" class:nascosto={compatta}>Il primo ritorno dal</label>
+        <input id="da-{compatta}" type="date" bind:value={from} />
+      {/if}
+    </div>
+
+    <div class="passo">
+      <button type="button" class="freccia" aria-label="Il ritorno precedente" onclick={() => passo(-1)}>‹</button>
+      <button type="button" class="freccia" aria-label="Il ritorno seguente" onclick={() => passo(1)}>›</button>
+    </div>
+  </div>
+{/snippet}
+
+<ModuloPieghevole
+  bind:aperto
+  etichetta="Nascita e opzioni"
+  chiudibile={chart !== null && ret !== null}
+  onsubmit={submit}
+>
+  {#snippet striscia()}
+    {@render scelta(!aperto)}
+  {/snippet}
+
+  {#snippet dettagli()}
+    <div class="luogo-ritorno">
+      <LocationSearch
+        selected={returnLocation}
+        onselect={(location) => (returnLocation = location)}
+        label="Dove si trova il nativo al ritorno (facoltativo)"
+        id="luogo-ritorno"
+      />
+      <p class="nota">
+        {#if returnLocation === null}
+          Senza, la figura si erige nel luogo di nascita. L'istante non cambia: cambiano assi
+          e case.
+        {:else}
+          La figura si erige a {returnLocation.name}, come vuole Morin, e l'ora si legge
+          sul suo orologio.
+        {/if}
+      </p>
+    </div>
+
+    <section class="fascia" aria-labelledby="titolo-nascita">
+      <h2 class="titolo-fascia" id="titolo-nascita">Nascita</h2>
+      <BirthForm bind:value={birthStore.value} />
+    </section>
+
+    <div class="fascia">
+      <ChartSettings
+        bind:houseSystem
+        bind:minorAspects
+        bind:dignitySchool
+        bind:orbConvention
+        housesDisabled={birth.timeUnknown}
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="invia"
+      disabled={!canSubmit || loading}
+      aria-describedby={mancanti.length > 0 ? 'mancanti-rivoluzione' : undefined}
+    >
+      {loading ? 'Calcolo…' : 'Calcola la rivoluzione'}
+    </button>
+    <CampiMancanti campi={mancanti} id="mancanti-rivoluzione" />
+  {/snippet}
+</ModuloPieghevole>
+
+{#if errorMessage}
+  <p class="errore" role="alert">{errorMessage}</p>
+{/if}
+
+{#if chart && ret}
+  {@const figuraRitorno = ret.chart}
+  <Risultato
+    titolo={`Rivoluzione ${ret.kind}${placeLabel ? ` · ${placeLabel}` : ''}`}
+    meta={condizioni(chart, ret)}
+    avvertenze={avvertenzeColTema([...ret.warnings, ...figuraRitorno.warnings], chart.warnings)}
+  >
+    <p class="ritorno">
+      {ret.kind === 'solare' ? 'Il Sole' : 'La Luna'} torna a
+      {formatSignDegree(ret.natalLongitude % 30)}
+      <span class="glifo-piccolo">{SIGN_GLYPH[signOfLongitude(ret.natalLongitude)]}</span>
+      {SIGN_LABEL[signOfLongitude(ret.natalLongitude)]}.
+    </p>
+    <p class="suggerimento fonti">{ret.source}. Luogo: {ret.place.source}.</p>
+
+    <div class="griglia">
+      <div class="ruota">
+        {#if figura}
+          <FiguraLilly {figura} titolo="Figura della rivoluzione, come la stampa Lilly" {evidenza} bind:elemento={disegno} />
+        {:else}
+          <ChartWheel chart={figuraRitorno} {evidenza} bind:elemento={disegno} />
+        {/if}
+        {#if conFigura}
+          <SceltaDisegno bind:disegno={quale} />
+        {/if}
+        <LegendaElementi />
+        <StrumentiDisegno
+          svg={disegno}
+          {evidenza}
+          nome={['rivoluzione', ret.kind, placeLabel, figuraRitorno.input.date]}
+          link={() => mostrati ?? returnParameters(birth, opzioniTema, richiesta, returnLocation)}
+        />
+      </div>
+
+      <div class="tabelle">
+        <BodyTable
+          bodies={figuraRitorno.bodies}
+          partOfFortune={figuraRitorno.partOfFortune}
+          title="Corpi della rivoluzione"
+          {evidenza}
+        />
+
+        {#if figuraRitorno.angles}
+          <AngleTable angles={figuraRitorno.angles} houses={figuraRitorno.houses} />
+        {/if}
+
+        <ReturnLillyTable
+          fortune={ret.lillyPartOfFortune}
+          overlay={ret.houseOverlay}
+          returns={ret.planetReturns}
+          {evidenza}
+        />
+
+        <AspectTable aspects={figuraRitorno.aspects} {evidenza} orbite={figuraRitorno.orbConvention} />
+
+        {#if figuraRitorno.dignities}
+          <DignityTable
+            dignities={figuraRitorno.dignities}
+            houses={figuraRitorno.houses}
+            sect={figuraRitorno.sect}
+            {evidenza}
+          />
+        {/if}
+        {#if figuraRitorno.dignities?.lilly}
+          <LillyConditionsTable conditions={figuraRitorno.dignities.lilly.conditions} {evidenza} />
+        {/if}
+      </div>
+    </div>
+  </Risultato>
+{/if}
+
+<style>
+  .luogo-ritorno {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 0.5rem 1.25rem;
+    align-items: end;
+  }
+
+  .luogo-ritorno .nota {
+    margin: 0;
+    padding-bottom: 0.15rem;
+  }
+
+  .scelta-ritorno {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: flex-end;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .tipo {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .tipo legend {
+    float: left;
+    margin-right: 0.5rem;
+  }
+
+  .tipo label {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-weight: normal;
+  }
+
+  .campo input[type='number'] {
+    width: 6rem;
+  }
+
+  .passo {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .freccia {
+    min-width: 2.5rem;
+    min-height: 2.4rem;
+    padding: 0 0.6rem;
+    background: none;
+    color: var(--accento);
+    border: 1px solid var(--linea-forte);
+    border-radius: var(--raggio);
+    cursor: pointer;
+  }
+
+  .ritorno {
+    margin: 0 0 0.25rem;
+  }
+
+  .fonti {
+    margin: 0 0 1.5rem;
+  }
+</style>

@@ -17,6 +17,7 @@ export const sezioni = (vedica: boolean): readonly Section[] => [
   { href: '/', label: 'Astrologia oraria' },
   { href: '/natale', label: 'Tema natale' },
   { href: '/transiti', label: 'Transiti' },
+  { href: '/rivoluzioni', label: 'Rivoluzioni' },
   { href: '/elezione', label: 'Elezione' },
   { href: '/cielo', label: 'Cielo' },
   ...(vedica ? [{ href: '/vedica', label: 'Vedica' }] : []),

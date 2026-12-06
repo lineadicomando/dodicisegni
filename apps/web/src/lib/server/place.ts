@@ -35,6 +35,13 @@ export const LUOGO_TRANSITO: PlaceFields = {
   longitude: 'transitLongitude',
 };
 
+/** Il luogo dove il nativo si trova al ritorno: `/api/returns` (Morin). */
+export const LUOGO_RITORNO: PlaceFields = {
+  locationId: 'returnLocationId',
+  latitude: 'returnLatitude',
+  longitude: 'returnLongitude',
+};
+
 export interface ResolvedPlace {
   latitude: number;
   longitude: number;

@@ -1,0 +1,124 @@
+import {
+  computeNatalChart,
+  computeReturn,
+  currentMoment,
+  formatReturnCompact,
+  type ReturnRequest,
+} from '@dodicisegni/core';
+import { error } from '@sveltejs/kit';
+import { placeLabel, readBirth, readChartOptions } from '#lib/server/birth.js';
+import { toHttpError } from '#lib/server/errors.js';
+import { readFormat, testo } from '#lib/server/formato.js';
+import { isHttpError, LUOGO_RITORNO, resolveOptionalPlace } from '#lib/server/place.js';
+import type { RequestHandler } from './$types';
+
+/**
+ * `GET /api/returns?date=1968-03-12&time=14:30&locationId=3172394&kind=solare&year=2027`
+ *
+ * La rivoluzione: l'istante in cui il Sole (`kind=solare`, Lilly, *Christian
+ * Astrology*, cap. CLXXII) o la Luna (`kind=lunare`, Morin, *Astrologia
+ * Gallica* XXIII.9) tornano alla longitudine natale tropicale, al secondo, e
+ * la figura eretta in quell'istante. I parametri della nascita e delle opzioni
+ * sono quelli di `/api/chart`, `dignitySchool` compreso; `zodiac=siderale` è
+ * un `ZODIACO_NON_TROPICALE`: la rivoluzione siderale non ha ancora un autore.
+ *
+ * - `kind`: `solare` oppure `lunare`, obbligatorio.
+ * - `year`: con la solare, l'anno del ritorno, dopo quello di nascita. Omesso,
+ *   l'anno corrente.
+ * - `from`: con la lunare, il giorno `YYYY-MM-DD` dalla cui mezzanotte (nel
+ *   fuso della figura) si cerca il primo ritorno. Omesso, oggi.
+ * - il luogo dove il nativo si trova al ritorno, la convenzione di Morin
+ *   (XXIII.4): `returnLocationId`, oppure `returnLatitude`, `returnLongitude`
+ *   e `returnTimezone` insieme. Omesso, la figura è eretta nel luogo di
+ *   nascita; `return.place.convention` dice quale dei due, con la fonte.
+ *
+ * Senza l'ora di nascita l'istante è incerto di circa dodici ore: la figura
+ * ha i corpi e nessuna casa, e le avvertenze lo dicono. La solare porta anche
+ * la Parte di Fortuna di Lilly, il radix nelle case della rivoluzione e gli
+ * archi dei sette dai luoghi radicali; la lunare no, perché è di Morin.
+ *
+ * Risponde con il tema natale **e** la rivoluzione. Con `format=compact` la
+ * tabella di testo che il server MCP dà ai suoi agenti, `text/plain`.
+ */
+export const GET: RequestHandler = ({ url, setHeaders }) => {
+  try {
+    const parameters = url.searchParams;
+    const formato = readFormat(parameters);
+    const { birth, place } = readBirth(parameters);
+    const options = readChartOptions(parameters);
+    const chart = computeNatalChart(birth, options);
+
+    const kind = parameters.get('kind');
+    if (kind !== 'solare' && kind !== 'lunare') {
+      throw error(400, 'Parametro "kind" mancante o non valido: attesi "solare" oppure "lunare".', {
+        code: 'RIVOLUZIONE_NON_VALIDA',
+      });
+    }
+
+    const returnPlace = resolveOptionalPlace(parameters, LUOGO_RITORNO);
+    const returnTimezone = parameters.get('returnTimezone');
+    if (returnTimezone && !returnPlace) {
+      throw error(400, '"returnTimezone" vuole anche "returnLatitude" e "returnLongitude".', {
+        code: 'LUOGO_INCOMPLETO',
+      });
+    }
+    const request: ReturnRequest = { kind };
+    if (returnPlace) {
+      const timezone = returnPlace.timezone ?? returnTimezone;
+      if (!timezone) {
+        throw error(
+          400,
+          'Il luogo del ritorno vuole il suo fuso: "returnTimezone" accanto alle coordinate, oppure "returnLocationId".',
+          { code: 'LUOGO_INCOMPLETO' },
+        );
+      }
+      request.place = { latitude: returnPlace.latitude, longitude: returnPlace.longitude, timezone };
+    }
+    const timezone = request.place?.timezone ?? birth.timezone;
+
+    const year = parameters.get('year');
+    const from = parameters.get('from');
+    if (kind === 'solare') {
+      if (from) {
+        throw error(400, '"from" vale per la rivoluzione lunare: la solare si chiede con "year".', {
+          code: 'PARAMETRO_NON_VALIDO',
+        });
+      }
+      if (year !== null && !/^\d{1,4}$/.test(year)) {
+        throw error(400, `Anno "${year}" non valido: atteso un numero, es. 2027.`, { code: 'DATA_NON_VALIDA' });
+      }
+      request.year = Number(year ?? currentMoment(timezone).date.slice(0, 4));
+    } else {
+      if (year) {
+        throw error(400, '"year" vale per la rivoluzione solare: la lunare si cerca da un giorno, con "from".', {
+          code: 'PARAMETRO_NON_VALIDO',
+        });
+      }
+      request.from = from ?? currentMoment(timezone).date;
+    }
+
+    const ret = computeReturn(chart, request, options);
+
+    // Come i transiti: un anno o un giorno indicati danno una risposta che è
+    // funzione dei parametri; «adesso» cambia a mezzanotte.
+    const explicit = kind === 'solare' ? year !== null : from !== null;
+    setHeaders({ 'cache-control': explicit ? 'private, max-age=86400' : 'no-store' });
+
+    if (formato === 'compact') {
+      return testo(
+        formatReturnCompact(chart, ret),
+        place.label && `Luogo di nascita: ${place.label}`,
+        returnPlace?.label && `Luogo del ritorno: ${returnPlace.label}`,
+      );
+    }
+    return Response.json({
+      chart,
+      return: ret,
+      place: placeLabel(place),
+      returnPlace: placeLabel(returnPlace),
+    });
+  } catch (cause) {
+    if (isHttpError(cause)) throw cause;
+    toHttpError(cause);
+  }
+};

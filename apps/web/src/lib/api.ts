@@ -22,6 +22,8 @@ import type {
   OrbConventionInfo,
   PassageRange,
   PlanetaryHour,
+  ReturnChart,
+  ReturnKind,
   SignIngress,
   SkyChart,
   SkyPassage,
@@ -495,6 +497,43 @@ export function transitParameters(
 
 export async function fetchTransits(parameters: URLSearchParams): Promise<TransitsResponse> {
   return request<TransitsResponse>(`/api/transits?${parameters}`, 'Calcolo dei transiti non riuscito');
+}
+
+export interface ReturnsResponse extends ChartResponse {
+  return: ReturnChart;
+  returnPlace?: { label: string; refined: boolean };
+}
+
+/** Che rivoluzione chiedere: la solare di un anno, o la lunare che segue un giorno. */
+export interface ReturnInput {
+  kind: ReturnKind;
+  /** Con la solare. */
+  year: string;
+  /** Con la lunare, `YYYY-MM-DD`. */
+  from: string;
+}
+
+/**
+ * Compone i parametri di `/api/returns`: quelli del tema, il tipo, l'anno o il
+ * giorno, e il luogo dove il nativo si trova, se è stato scelto. Senza, la
+ * figura si erige nel luogo di nascita, e la risposta lo dice.
+ */
+export function returnParameters(
+  birth: BirthInput,
+  options: ChartOptionsInput,
+  request: ReturnInput,
+  location?: Location | null,
+): URLSearchParams {
+  const parameters = chartParameters(birth, options);
+  parameters.set('kind', request.kind);
+  if (request.kind === 'solare') parameters.set('year', request.year);
+  else parameters.set('from', request.from);
+  if (location) parameters.set('returnLocationId', String(location.id));
+  return parameters;
+}
+
+export async function fetchReturns(parameters: URLSearchParams): Promise<ReturnsResponse> {
+  return request<ReturnsResponse>(`/api/returns?${parameters}`, 'Calcolo della rivoluzione non riuscito');
 }
 
 export interface PassagesResponse extends ChartResponse {

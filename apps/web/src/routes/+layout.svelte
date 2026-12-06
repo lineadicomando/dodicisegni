@@ -334,11 +334,12 @@
      c'è.
 
      La soglia è la larghezza a cui voci e pulsanti smettono di stare in una
-     riga: misurata, sei voci e pulsanti chiedono circa 551 punti di testata,
-     cioè una finestra di 606. Era 34rem finché la prima voce era «Oraria»;
-     con «Astrologia oraria» fra 34 e 38 i pulsanti scendevano da soli sotto
-     il menù. Una voce che si allunga va rimisurata qui. */
-  @media (max-width: 38rem) {
+     riga. Era 34rem finché la prima voce era «Oraria»; con «Astrologia
+     oraria» fra 34 e 38 i pulsanti scendevano da soli sotto il menù. Con
+     «Rivoluzioni» (6 dicembre 2026) stanno in riga da 617 punti di finestra
+     in su: 39rem, 624 punti, ne lascia qualcuno di margine. Una voce che si
+     allunga va rimisurata qui. */
+  @media (max-width: 39rem) {
     header {
       position: relative;
     }

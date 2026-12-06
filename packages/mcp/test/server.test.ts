@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i quindici tool con descrizione e schema', async () => {
+  it('espone i sedici tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -136,7 +136,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('find_sign_course');
     expect(names).toContain('draw_horary_figure');
     expect(names).toContain('draw_horary_course');
-    expect(names).toHaveLength(15);
+    expect(names).toContain('compute_return');
+    expect(names).toHaveLength(16);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -996,6 +997,61 @@ describe('draw_chart_wheel', () => {
   });
 });
 
+describe('compute_return', () => {
+  const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
+
+  it('calcola la solare di un anno nel luogo di nascita, con le aggiunte di Lilly', async () => {
+    const result = await client.callTool({ name: 'compute_return', arguments: { ...NASCITA, kind: 'solare', year: 2027 } });
+    const text = textOf(result);
+
+    expect(result.isError).toBeFalsy();
+    expect(text).toContain('Luogo di nascita: Roma, Lazio, Italia');
+    expect(text).toMatch(/RIVOLUZIONE SOLARE — 2027-03-1\d/);
+    expect(text).toContain('Luogo: nascita');
+    expect(text).toContain('FORTUNA DI LILLY');
+    expect(text).toContain('CLXXIII');
+  });
+
+  it('erige la lunare dove il nativo si trova', async () => {
+    const result = await client.callTool({
+      name: 'compute_return',
+      arguments: { ...NASCITA, kind: 'lunare', from: '2027-01-01', return_location_id: ROMA_ID, format: 'json' },
+    });
+    const corpo = JSON.parse(textOf(result)) as { return: { place: { convention: string }; chart: { input: { date: string } } } };
+
+    expect(corpo.return.place.convention).toBe('presenza');
+    expect(corpo.return.chart.input.date >= '2027-01-01').toBe(true);
+  });
+
+  it('senza year prende l\'anno corrente', async () => {
+    const result = await client.callTool({ name: 'compute_return', arguments: { ...NASCITA, kind: 'solare', format: 'json' } });
+    const corpo = JSON.parse(textOf(result)) as { return: { request: { year: number } } };
+    expect(Math.abs(corpo.return.request.year - new Date().getUTCFullYear())).toBeLessThanOrEqual(1);
+  });
+
+  it.each([
+    [{ kind: 'solare', from: '2027-01-01' }, /from vale per la rivoluzione lunare/],
+    [{ kind: 'lunare', year: 2027 }, /year vale per la rivoluzione solare/],
+    [{ kind: 'solare', return_latitude: 45, return_longitude: 9 }, /return_timezone/],
+    [{ kind: 'solare', return_latitude: 45 }, /return_latitude e return_longitude/],
+    [{ kind: 'solare', return_timezone: 'Europe/Rome' }, /return_timezone va con/],
+    [{ kind: 'solare', year: 1900 }, /anno/],
+  ])('rifiuta %j dicendo perché', async (argomenti, perche) => {
+    const result = await client.callTool({ name: 'compute_return', arguments: { ...NASCITA, ...argomenti } });
+    expect(result.isError).toBe(true);
+    expect(textOf(result)).toMatch(perche);
+  });
+
+  it('la descrizione dice di omettere le date, di non inventare il luogo e di non predire', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'compute_return')?.description ?? '';
+    expect(testo).toMatch(/OMETTILI/);
+    expect(testo).toMatch(/non indovinarlo/);
+    expect(testo).toMatch(/non dire che cosa porterà/);
+    expect(testo).toMatch(/siderale non è calcolata/);
+  });
+});
+
 describe('compute_transits', () => {
   const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
 
@@ -1755,7 +1811,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
         return properties.time?.description?.startsWith('Ora di nascita');
       });
 
-      expect(conNascita.length).toBe(7);
+      expect(conNascita.length).toBe(8);
       for (const tool of conNascita) {
         const clock = (tool.inputSchema.properties as Record<string, { enum?: string[] }>).clock;
         expect(clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);

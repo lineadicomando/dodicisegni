@@ -1,5 +1,6 @@
 import {
   computeNatalChart,
+  computeReturn,
   computeSky,
   computeTransits,
   findActiveTransits,
@@ -11,6 +12,7 @@ import {
   formatActiveTransitsCompact,
   formatElectionCompact,
   formatPassagesCompact,
+  formatReturnCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -22,6 +24,7 @@ import { GET as chart } from '../../routes/api/chart/+server';
 import { GET as election } from '../../routes/api/election/+server';
 import { GET as horary } from '../../routes/api/horary/+server';
 import { GET as jyotish } from '../../routes/api/jyotish/+server';
+import { GET as returns } from '../../routes/api/returns/+server';
 import { GET as sky } from '../../routes/api/sky/+server';
 import { GET as calendar } from '../../routes/api/sky/calendar/+server';
 import { GET as course } from '../../routes/api/sky/course/+server';
@@ -89,6 +92,18 @@ describe('format=compact sulle rotte di calcolo', () => {
       },
     ],
     [
+      '/api/returns',
+      returns,
+      `${NATO}&kind=solare&year=2026`,
+      () => formatReturnCompact(tema, computeReturn(tema, { kind: 'solare', year: 2026 }, { minorAspects: false })),
+    ],
+    [
+      '/api/returns, lunare',
+      returns,
+      `${NATO}&kind=lunare&from=2026-07-01`,
+      () => formatReturnCompact(tema, computeReturn(tema, { kind: 'lunare', from: '2026-07-01' }, { minorAspects: false })),
+    ],
+    [
       '/api/sky',
       sky,
       'date=2026-07-15&time=12:00&timezone=Europe/Rome',
@@ -150,6 +165,7 @@ describe('un formato sconosciuto', () => {
     ['/api/horary', horary, 'house=10&date=2026-07-15&time=12:00&timezone=Europe/Rome&latitude=45.0703&longitude=7.6869'],
     ['/api/sky/course', course, 'date=2026-07-15&time=12:00'],
     ['/api/transits', transits, NATO],
+    ['/api/returns', returns, `${NATO}&kind=solare`],
     ['/api/transits/active', active, `${NATO}&${QUANDO}`],
     ['/api/transits/passages', passages, `${NATO}&${QUANDO}`],
     ['/api/sky', sky, 'date=2026-07-15&time=12:00'],

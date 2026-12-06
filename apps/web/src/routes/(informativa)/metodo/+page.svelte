@@ -414,6 +414,45 @@
   </ul>
 {/if}
 
+<h2 id="rivoluzioni">Le rivoluzioni</h2>
+
+<p>
+  La rivoluzione solare è la figura dell'istante in cui il Sole torna alla longitudine
+  che aveva alla nascita: Lilly, <em>Christian Astrology</em> (1647), cap. CLXXII. Il
+  sito trova quell'istante al secondo, con le stesse effemeridi del tema, e ci erige
+  una figura completa. La lunare, il ritorno della Luna, non è di Lilly ma di Morin
+  (<em>Astrologia Gallica</em>, 1661, XXIII.9), e si conta in longitudine, senza la
+  latitudine della Luna natale, come dice lui.
+</p>
+
+<ul>
+  <li>
+    <strong>Il luogo ha due convenzioni.</strong> L'uso comune, e l'esempio di Lilly,
+    erigono la figura nel luogo di nascita; Morin dove il nativo si trova al ritorno.
+    L'istante è lo stesso, cambiano assi e case. Il sito non sceglie: senza un luogo
+    del ritorno usa quello di nascita, e il risultato dice quale dei due.
+  </li>
+  <li>
+    <strong>Due Parti di Fortuna.</strong> Quella della figura, coi luminari della
+    rivoluzione, e quella di Lilly (p. 736): Ascendente della rivoluzione più Luna
+    radicale meno Sole radicale.
+  </li>
+  <li>
+    <strong>Senza orbite.</strong> Lilly dice che cosa significa un pianeta della
+    rivoluzione sul luogo radicale di un altro (cap. CLXXIII), ma non da quanto lontano
+    valga: il sito dà gli archi, e la soglia resta a chi legge.
+  </li>
+  <li>
+    <strong>Solo tropicale.</strong> Lilly e Morin lavorano sull'anno tropico. La
+    rivoluzione siderale è di una scuola moderna, e aspetta che se ne legga la fonte.
+  </li>
+</ul>
+
+<p>
+  Senza ora di nascita il Sole radicale è quello di mezzogiorno, e il ritorno può
+  cadere dodici ore prima o dopo: la figura ha i corpi e nessuna casa.
+</p>
+
 <h2 id="elezione">L'elezione: le ore planetarie</h2>
 
 <p>
