@@ -170,6 +170,16 @@ aggiungere `name` per zittire l'avviso va ricordato che un browser che ricorda
 date e luoghi di nascita costruisce lo stesso archivio che il service worker si
 rifiuta di costruire (`lib/cache-policy.ts`).
 
+**Il prompt per un'AI in Elezione e Cielo.** Esaminato il 6 dicembre 2026,
+aprendo le voci 75-77. Le due rotte hanno la tavola compatta, ma non c'è
+niente da leggere. L'elezione è un calendario di ore planetarie: un prompt
+avrebbe senso solo come «scegli l'ora per fare X», e il modello userebbe
+regole di elezione che il motore non calcola. Il cielo non ha né una persona
+né una domanda, e ne uscirebbe un oroscopo del giorno. La CLI rifiuta già
+`--lettura` con `--sky`, `--events` ed `--elezione`. Si riapre se il motore
+calcola le regole di elezione di un autore (Lilly, Bonatti): allora c'è un
+giudizio da attribuire.
+
 ## La revisione del codice
 
 Fatta il 13 novembre 2026 (voci 35-48) e chiusa il 30 (voce 49); la vedica no, è congelata. Il

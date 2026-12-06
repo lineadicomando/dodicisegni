@@ -430,4 +430,33 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   chiedono di ricordarla in una riga quando la domanda o la lettura toccano
   quei temi; l'oraria le giudica come le altre. Lo dicono anche le
   descrizioni di `compute_horary` e `lettura_oraria`. Restano i divieti di
-  diagnosi, di previsioni datate e di numeri fortunati.
+  diagnosi, di previsioni datate e di numeri fortunati. Il divieto delle
+  previsioni datate è superato dalla regola che segue (6 dicembre 2026).
+
+- **Il registro attribuito dell'oraria diventa la regola di ogni lettura che
+  giudica.** Scelto dal proprietario il 6 dicembre 2026, aprendo le voci
+  75-77 (il prompt per un'AI nelle rivoluzioni, nelle relazioni e nei
+  transiti). Le previsioni si giocano su due fronti, tenuti distinti nella
+  lettura:
+  - **descrittivo**: le dinamiche fra le configurazioni, in linguaggio
+    simbolico e mai deterministico, come oggi nel tema natale; per il tempo,
+    la formula delle dasha: si nomina quando cambia la stagione, non che
+    cosa porterà. Niente «energie»: suggeriscono un meccanismo fisico, e un
+    modello lo prende alla lettera;
+  - **attribuito**: il giudizio previsionale si dà solo come quello di una
+    scuola che il motore calcola, con l'autore e la pagina («secondo Lilly
+    questa rivoluzione indica…»), come nell'oraria (voce 17). **Serve un
+    autore fuori dal repo**: «secondo l'astrologia moderna» o «tradizionale»
+    non è un'attribuzione, e dove il motore non segue un testo il giudizio
+    attribuito non c'è.
+
+  Le date si citano solo se la tavola le porta (passaggi esatti, direzioni,
+  familiarità, ritorni): il modello non ne calcola. Ogni documento porta
+  l'avviso del footer al posto dei divieti; restano quelli di diagnosi, di
+  giorni e numeri fortunati e di pronostici sul gioco, che nessuna scuola
+  calcolata fonda. Il documento del tema natale non cambia: un tema natale
+  non ha date da prevedere. Elezione e Cielo restano senza prompt
+  (`docs/esaminato.md`, *Le dipendenze e l'interfaccia*). Un prompt con i
+  dati di un'altra persona (le relazioni) ha una riga accanto al pulsante:
+  il sito non li trattiene, e chi copia ne fa quello che vuole e ne
+  risponde. I transiti si leggono con un autore, non solo descrittivi.
