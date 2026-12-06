@@ -1,0 +1,348 @@
+{
+  "Napoli 1968 e Roma 1975, residenza a Roma": {
+    "source": "Robert Hand, Planets in Composite (Para Research, 1975): il punto medio più vicino e i due oltre i 150° (p. 12), Mercurio e Venere (p. 12), il Medio Cielo composito come cuspide della decima e le case alla latitudine geocentrica della residenza (p. 15), l'Ascendente medio come punto a sé (p. 15)",
+    "note": "Hand calcola i suoi esempi con le case di Koch e dice che si può usare qualunque sistema (p. 15). Non dà orbite (p. 32): quelle degli aspetti sono la convenzione chiesta al motore. L'obliquità è la media IAU 1980 al punto medio delle due nascite, che Hand non specifica.",
+    "bodies": [
+      {
+        "id": "sole",
+        "name": "Sole",
+        "longitude": 54.449892798655355,
+        "sign": "toro",
+        "signDegree": 24.449892798655355,
+        "separation": 124.80907391243926,
+        "house": 10
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "longitude": 202.01440077462536,
+        "sign": "bilancia",
+        "signDegree": 22.014400774625358,
+        "separation": 118.25705460077907,
+        "house": 4
+      },
+      {
+        "id": "mercurio",
+        "name": "Mercurio",
+        "longitude": 33.92540883670972,
+        "sign": "toro",
+        "signDegree": 3.925408836709721,
+        "separation": 138.81441782759737,
+        "house": 10
+      },
+      {
+        "id": "venere",
+        "name": "Venere",
+        "longitude": 241.56718611564608,
+        "sign": "sagittario",
+        "signDegree": 1.5671861156460807,
+        "separation": 169.46982206597198,
+        "farther": {
+          "longitude": 61.56718611564611,
+          "sign": "gemelli",
+          "signDegree": 1.567186115646109
+        },
+        "house": 4
+      },
+      {
+        "id": "marte",
+        "name": "Marte",
+        "longitude": 30.891635000033695,
+        "sign": "toro",
+        "signDegree": 0.8916350000336948,
+        "separation": 24.734193884827537,
+        "house": 10
+      },
+      {
+        "id": "giove",
+        "name": "Giove",
+        "longitude": 85.94301796033541,
+        "sign": "gemelli",
+        "signDegree": 25.94301796033541,
+        "separation": 124.59766849185743,
+        "house": 11
+      },
+      {
+        "id": "saturno",
+        "name": "Saturno",
+        "longitude": 62.765273660857225,
+        "sign": "gemelli",
+        "signDegree": 2.7652736608572255,
+        "separation": 100.65836287243184,
+        "house": 10
+      },
+      {
+        "id": "urano",
+        "name": "Urano",
+        "longitude": 192.91816630299934,
+        "sign": "bilancia",
+        "signDegree": 12.918166302999339,
+        "separation": 31.027719675076554,
+        "house": 3
+      },
+      {
+        "id": "nettuno",
+        "name": "Nettuno",
+        "longitude": 242.88387812421996,
+        "sign": "sagittario",
+        "signDegree": 2.8838781242199616,
+        "separation": 12.817106384996094,
+        "house": 4
+      },
+      {
+        "id": "plutone",
+        "name": "Plutone",
+        "longitude": 179.1545484846086,
+        "sign": "vergine",
+        "signDegree": 29.154548484608597,
+        "separation": 15.249974003135065,
+        "house": 3
+      },
+      {
+        "id": "nodo-nord",
+        "name": "Nodo Nord",
+        "longitude": 309.10006963845103,
+        "sign": "acquario",
+        "signDegree": 9.100069638451032,
+        "separation": 142.2076901244356,
+        "house": 7
+      },
+      {
+        "id": "nodo-sud",
+        "name": "Nodo Sud",
+        "longitude": 129.10006963845103,
+        "sign": "leone",
+        "signDegree": 9.100069638451032,
+        "separation": 142.20769012443563,
+        "house": 1
+      }
+    ],
+    "houses": [
+      {
+        "number": 1,
+        "longitude": 125.62149141646142,
+        "sign": "leone",
+        "signDegree": 5.621491416461424
+      },
+      {
+        "number": 2,
+        "longitude": 150.89315678627256,
+        "sign": "vergine",
+        "signDegree": 0.8931567862725558
+      },
+      {
+        "number": 3,
+        "longitude": 176.36773702853918,
+        "sign": "vergine",
+        "signDegree": 26.36773702853918
+      },
+      {
+        "number": 4,
+        "longitude": 201.9089773979764,
+        "sign": "bilancia",
+        "signDegree": 21.9089773979764
+      },
+      {
+        "number": 5,
+        "longitude": 247.55845057607004,
+        "sign": "sagittario",
+        "signDegree": 7.558450576070044
+      },
+      {
+        "number": 6,
+        "longitude": 279.2435228728028,
+        "sign": "capricorno",
+        "signDegree": 9.243522872802828
+      },
+      {
+        "number": 7,
+        "longitude": 305.6214914164614,
+        "sign": "acquario",
+        "signDegree": 5.621491416461424
+      },
+      {
+        "number": 8,
+        "longitude": 330.8931567862726,
+        "sign": "pesci",
+        "signDegree": 0.8931567862725842
+      },
+      {
+        "number": 9,
+        "longitude": 356.3677370285392,
+        "sign": "pesci",
+        "signDegree": 26.36773702853918
+      },
+      {
+        "number": 10,
+        "longitude": 21.9089773979764,
+        "sign": "ariete",
+        "signDegree": 21.9089773979764
+      },
+      {
+        "number": 11,
+        "longitude": 67.55845057607004,
+        "sign": "gemelli",
+        "signDegree": 7.558450576070044
+      },
+      {
+        "number": 12,
+        "longitude": 99.24352287280283,
+        "sign": "cancro",
+        "signDegree": 9.243522872802828
+      }
+    ],
+    "obliquity": 23.44294895603163,
+    "aspects": [
+      {
+        "aspect": "opposizione",
+        "angle": 180,
+        "from": "saturno",
+        "to": "nettuno",
+        "orb": 0.11860446336274322
+      },
+      {
+        "aspect": "opposizione",
+        "angle": 180,
+        "from": "venere",
+        "to": "saturno",
+        "orb": 1.1980875452111377
+      },
+      {
+        "aspect": "congiunzione",
+        "angle": 0,
+        "from": "venere",
+        "to": "nettuno",
+        "orb": 1.316692008573881
+      },
+      {
+        "aspect": "sestile",
+        "angle": 60,
+        "from": "venere",
+        "to": "plutone",
+        "orb": 2.4126376310374837
+      },
+      {
+        "aspect": "congiunzione",
+        "angle": 0,
+        "from": "mercurio",
+        "to": "marte",
+        "orb": 3.0337738366760263
+      },
+      {
+        "aspect": "quadrato",
+        "angle": 90,
+        "from": "giove",
+        "to": "plutone",
+        "orb": 3.2115305242731864
+      },
+      {
+        "aspect": "trigono",
+        "angle": 120,
+        "from": "saturno",
+        "to": "plutone",
+        "orb": 3.6107251762486214
+      },
+      {
+        "aspect": "sestile",
+        "angle": 60,
+        "from": "nettuno",
+        "to": "plutone",
+        "orb": 3.7293296396113647
+      },
+      {
+        "aspect": "trigono",
+        "angle": 120,
+        "from": "urano",
+        "to": "nodo-nord",
+        "orb": 3.8180966645483068
+      },
+      {
+        "aspect": "trigono",
+        "angle": 120,
+        "from": "luna",
+        "to": "giove",
+        "orb": 3.9286171857100527
+      },
+      {
+        "aspect": "trigono",
+        "angle": 120,
+        "from": "sole",
+        "to": "plutone",
+        "orb": 4.704655685953242
+      },
+      {
+        "aspect": "sestile",
+        "angle": 60,
+        "from": "marte",
+        "to": "giove",
+        "orb": 4.948617039698284
+      },
+      {
+        "aspect": "opposizione",
+        "angle": 180,
+        "from": "sole",
+        "to": "venere",
+        "orb": 7.117293316990725
+      },
+      {
+        "aspect": "congiunzione",
+        "angle": 0,
+        "from": "sole",
+        "to": "saturno",
+        "orb": 8.31538086220187
+      },
+      {
+        "aspect": "opposizione",
+        "angle": 180,
+        "from": "sole",
+        "to": "nettuno",
+        "orb": 8.433985325564606
+      },
+      {
+        "aspect": "opposizione",
+        "angle": 180,
+        "from": "luna",
+        "to": "marte",
+        "orb": 8.87723422540833
+      },
+      {
+        "aspect": "congiunzione",
+        "angle": 0,
+        "from": "luna",
+        "to": "urano",
+        "orb": 9.096234471626019
+      }
+    ],
+    "orbConvention": {
+      "id": "greene",
+      "name": "Liz Greene (predefinita di Astrodienst)",
+      "source": "astro.com, «A Brief Introduction to Astrology: Aspects», tavola delle orbite 2.AT/2.GW/2.GR; FAQ fq_fh_setup_e.htm per i punti senza orbita. Copia del 27 ottobre 2026.",
+      "rule": "Per aspetto, uguale per tutti i pianeti e Chirone: 10° a congiunzione, opposizione, quadrato e trigono, 6° al sestile, 3° a semisestile, quinconce, semiquadrato e sesquiquadrato, 2° a quintile e biquintile. Nodi, Lilith, assi e Parte di Fortuna non hanno orbita: con un pianeta vale metà della sua, fra loro nessun aspetto."
+    },
+    "warnings": [
+      "Un'opposizione fra Sole, Mercurio e Venere nel composito «should be treated like a conjunction, not a true opposition» (Hand, p. 12)."
+    ],
+    "midheaven": {
+      "id": "medio-cielo",
+      "name": "Medio Cielo",
+      "longitude": 21.9089773979764,
+      "sign": "ariete",
+      "signDegree": 21.9089773979764,
+      "separation": 14.325470837930084
+    },
+    "ascendant": {
+      "id": "ascendente",
+      "name": "Ascendente",
+      "longitude": 125.49596916465194,
+      "sign": "leone",
+      "signDegree": 5.495969164651939,
+      "separation": 10.014398356128936,
+      "house": 12
+    },
+    "residence": {
+      "latitude": 41.9028,
+      "geocentricLatitude": 41.711569533701905
+    },
+    "houseSystem": "koch"
+  }
+}

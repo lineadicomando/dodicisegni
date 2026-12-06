@@ -1,0 +1,52 @@
+COMPOSITO (HAND)
+Primo tema: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Secondo tema: 1975-07-20 06:15 (Europe/Rome, UTC+02:00) — 41.9028N 12.4964E
+Fonte: Robert Hand, Planets in Composite (Para Research, 1975): il punto medio più vicino e i due oltre i 150° (p. 12), Mercurio e Venere (p. 12), il Medio Cielo composito come cuspide della decima e le case alla latitudine geocentrica della residenza (p. 15), l'Ascendente medio come punto a sé (p. 15)
+Case: koch alla residenza 41°54' (geocentrica 41°43') | obliquità 23°27'
+
+PUNTI MEDI
+Sole        24°27' Tor  casa 10  (distanza 124°49')
+Luna        22°01' Bil  casa  4  (distanza 118°15')
+Mercurio    3°56' Tor   casa 10  (distanza 138°49')
+Venere      1°34' Sag   casa  4  (distanza 169°28')  | più lontano 1°34' Gem
+Marte       0°53' Tor   casa 10  (distanza 24°44')
+Giove       25°57' Gem  casa 11  (distanza 124°36')
+Saturno     2°46' Gem   casa 10  (distanza 100°40')
+Urano       12°55' Bil  casa  3  (distanza 31°02')
+Nettuno     2°53' Sag   casa  4  (distanza 12°49')
+Plutone     29°09' Ver  casa  3  (distanza 15°15')
+Nodo Nord   9°06' Acq   casa  7  (distanza 142°12')
+Nodo Sud    9°06' Leo   casa  1  (distanza 142°12')
+Medio Cielo 21°55' Ari           (distanza 14°20')
+Ascendente  5°30' Leo   casa 12  (distanza 10°01')  (punto a sé, non la cuspide della prima)
+
+CUSPIDI
+ 1. 5°37' Leo    2. 0°54' Ver    3. 26°22' Ver 
+ 4. 21°55' Bil   5. 7°34' Sag    6. 9°15' Cap  
+ 7. 5°37' Acq    8. 0°54' Pes    9. 26°22' Pes 
+10. 21°55' Ari  11. 7°34' Gem   12. 9°15' Can  
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Saturno     opposizione     Nettuno       0°07'
+Venere      opposizione     Saturno       1°12'
+Venere      congiunzione    Nettuno       1°19'
+Venere      sestile         Plutone       2°25'
+Mercurio    congiunzione    Marte         3°02'
+Giove       quadrato        Plutone       3°13'
+Saturno     trigono         Plutone       3°37'
+Nettuno     sestile         Plutone       3°44'
+Urano       trigono         Nodo Nord     3°49'
+Luna        trigono         Giove         3°56'
+Sole        trigono         Plutone       4°42'
+Marte       sestile         Giove         4°57'
+Sole        opposizione     Venere        7°07'
+Sole        congiunzione    Saturno       8°19'
+Sole        opposizione     Nettuno       8°26'
+Luna        opposizione     Marte         8°53'
+Luna        congiunzione    Urano         9°06'
+
+Nota: Hand calcola i suoi esempi con le case di Koch e dice che si può usare qualunque sistema (p. 15). Non dà orbite (p. 32): quelle degli aspetti sono la convenzione chiesta al motore. L'obliquità è la media IAU 1980 al punto medio delle due nascite, che Hand non specifica.
+
+AVVERTENZE
+- Un'opposizione fra Sole, Mercurio e Venere nel composito «should be treated like a conjunction, not a true opposition» (Hand, p. 12).

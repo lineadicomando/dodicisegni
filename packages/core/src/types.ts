@@ -3010,3 +3010,47 @@ export interface PlacidusProgression {
   familiarities: PlacidusFamiliarity[];
   warnings: string[];
 }
+
+/** Un punto del composito: il punto medio più vicino dei due natali, e il più lontano quando conta. */
+export interface CompositePoint {
+  id: BodyId | 'medio-cielo' | 'ascendente';
+  name: string;
+  /** Il punto medio più vicino (Hand, p. 12). */
+  longitude: number;
+  sign: ZodiacSign;
+  signDegree: number;
+  /** La casa del composito, dal Medio Cielo più vicino. */
+  house?: number;
+  /** L'arco più corto fra i due natali. */
+  separation: number;
+  /**
+   * Il punto medio più lontano, che si considera anch'esso quando i due natali
+   * distano più di 150° (p. 12), e per Mercurio e Venere quando i due Soli lo
+   * fanno (p. 12, la preferenza di Hand).
+   */
+  farther?: { longitude: number; sign: ZodiacSign; signDegree: number };
+}
+
+/** Il composito dei punti medi di Hand, *Planets in Composite* (1975). */
+export interface CompositeChart {
+  source: string;
+  note: string;
+  bodies: CompositePoint[];
+  /** Il Medio Cielo composito: cuspide della decima. */
+  midheaven?: CompositePoint;
+  /** L'Ascendente composito, punto medio degli Ascendenti: un punto a sé, non la cuspide della prima. */
+  ascendant?: CompositePoint;
+  /** Il luogo delle case: la residenza della coppia, con la latitudine geocentrica usata. */
+  residence?: { latitude: number; geocentricLatitude: number };
+  houseSystem?: HouseSystem;
+  /** Le cuspidi dal Medio Cielo più vicino; vuote senza luogo o senza ore di nascita. */
+  houses: House[];
+  /** Le cuspidi dal Medio Cielo più lontano, quando i due Medi Cieli distano più di 150° (p. 15). */
+  housesFarther?: House[];
+  /** L'obliquità usata per le case, in gradi. */
+  obliquity: number;
+  /** Gli aspetti fra i punti medi più vicini, con la convenzione delle orbite dichiarata; senza verso. */
+  aspects: Array<Omit<Aspect, 'applying'>>;
+  orbConvention: OrbConventionInfo;
+  warnings: string[];
+}

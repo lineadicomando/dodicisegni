@@ -61,6 +61,7 @@ import type {
   Zodiac,
   ZodiacOptions,
   ReturnChart,
+  CompositeChart,
   PlacidusFamiliarity,
   PlacidusProgression,
   PlacidusSecondary,
@@ -285,6 +286,37 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
 /** Anni con un decimale: il dettaglio in giorni sta nella data accanto. */
 function anni(valore: number): string {
   return valore.toFixed(1).padStart(5);
+}
+
+/** Il composito di Hand: i punti medi, il più lontano accanto quando conta, le case e gli aspetti. */
+export function formatCompositeCompact(a: NatalChart, b: NatalChart, composite: CompositeChart): string {
+  const riga = (p: CompositeChart['bodies'][number]): string =>
+    `${p.name.padEnd(11)} ${formatZodiacal(p.longitude).padEnd(11)}${p.house !== undefined ? ` casa ${String(p.house).padStart(2)}` : '        '}` +
+    `  (distanza ${formatDegrees(p.separation)})` +
+    (p.farther ? `  | più lontano ${formatZodiacal(p.farther.longitude)}` : '');
+  const lines = [
+    'COMPOSITO (HAND)',
+    birthLine(a).replace('Tema natale', 'Primo tema'),
+    birthLine(b).replace('Tema natale', 'Secondo tema'),
+    `Fonte: ${composite.source}`,
+    composite.residence
+      ? `Case: ${composite.houseSystem} alla residenza ${formatDegrees(composite.residence.latitude)} (geocentrica ${formatDegrees(composite.residence.geocentricLatitude)}) | obliquità ${formatDegrees(composite.obliquity)}`
+      : 'Case: nessuna (manca la residenza della coppia)',
+    '',
+    'PUNTI MEDI',
+    ...composite.bodies.map(riga),
+  ];
+  if (composite.midheaven) lines.push(riga(composite.midheaven));
+  if (composite.ascendant) lines.push(`${riga(composite.ascendant)}  (punto a sé, non la cuspide della prima)`);
+  if (composite.houses.length > 0) lines.push('', 'CUSPIDI', ...cuspLines(composite.houses));
+  if (composite.housesFarther) lines.push('', 'CUSPIDI DAL MEDIO CIELO PIÙ LONTANO', ...cuspLines(composite.housesFarther));
+  lines.push('', 'ASPETTI', orbLine(composite.orbConvention));
+  for (const x of composite.aspects) {
+    lines.push(`${bodyName(x.from).padEnd(11)} ${x.aspect.padEnd(15)} ${bodyName(x.to).padEnd(11)} ${formatDegrees(x.orb).padStart(7)}`);
+  }
+  lines.push('', `Nota: ${composite.note}`);
+  lines.push(...warningLines(composite.warnings));
+  return lines.join('\n');
 }
 
 const NOMI_SIGNIFICATORI: Record<PlacidusFamiliarity['significator'], string> = {

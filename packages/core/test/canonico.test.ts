@@ -12,6 +12,7 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatCompositeCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
   formatSignCourseCompact,
@@ -29,6 +30,7 @@ import { computeHoraryLilly } from '../src/oraria-lilly.js';
 import { computeReturn } from '../src/rivoluzioni.js';
 import { computeProfections } from '../src/profezioni.js';
 import { computePrimaryDirections } from '../src/direzioni.js';
+import { computeComposite } from '../src/composito.js';
 import { computePlacidusProgression, computePlacidusSecondary } from '../src/placido.js';
 import { computeJyotisha } from '../src/jyotisha.js';
 import { computePanchanga } from '../src/panchanga.js';
@@ -184,6 +186,13 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
   profezioni: () => profezioni(),
   // Le dirette in un file loro: un'opzione chiesta per nome aggiunge un file.
+  composito: () => ({
+    'Napoli 1968 e Roma 1975, residenza a Roma': computeComposite(
+      computeNatalChart(NAPOLI, E),
+      computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E),
+      { residence: { latitude: ROMA.latitude } },
+    ),
+  }),
   direzioni: () => ({
     'Napoli 1968, archi fino a 40°': computePrimaryDirections(computeNatalChart(NAPOLI, E), { ...E, maxArc: 40 }),
   }),
@@ -353,6 +362,13 @@ describe('il fascicolo canonico', () => {
       formatPlacidusProgressionCompact(natale, computePlacidusProgression(natale, momento, E)),
     ].join('\n\n════════\n\n');
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/placido.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto del composito', async () => {
+    const a = computeNatalChart(NAPOLI, E);
+    const b = computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E);
+    const testo = formatCompositeCompact(a, b, computeComposite(a, b, { residence: { latitude: ROMA.latitude } }));
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/composito.txt');
   });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {

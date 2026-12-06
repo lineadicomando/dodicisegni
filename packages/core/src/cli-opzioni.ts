@@ -31,6 +31,16 @@ const COMANDI = {
     'presenza-tz',
   ],
   '--direzioni': [...TEMA, 'direzioni', 'arco'],
+  '--composito': [
+    ...TEMA,
+    'composito',
+    'partner-date',
+    'partner-time',
+    'partner-lat',
+    'partner-lon',
+    'partner-tz',
+    'residenza-lat',
+  ],
   '--secondarie': [...TEMA, 'secondarie', 'on', 'at'],
   '--progressioni': [...TEMA, 'progressioni', 'on', 'at'],
   '--profezioni': [...TEMA, 'profezioni', 'dirette', 'on', 'at'],
@@ -95,6 +105,9 @@ const COORDINATE: ReadonlySet<string> = new Set([
   '--transit-lon',
   '--presenza-lat',
   '--presenza-lon',
+  '--partner-lat',
+  '--partner-lon',
+  '--residenza-lat',
 ]);
 
 /**

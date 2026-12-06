@@ -40,6 +40,7 @@ export {
   LILLY_PRIMARY_DIRECTIONS_SOURCE,
 } from './direzioni.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
+export { computeComposite, geocentricLatitude, HAND_COMPOSITE_NOTE, HAND_COMPOSITE_SOURCE } from './composito.js';
 export {
   computePlacidusProgression,
   computePlacidusSecondary,
@@ -291,6 +292,7 @@ export {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatCompositeCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
   formatSkyCompact,
@@ -426,6 +428,8 @@ export type {
   PrimaryDirection,
   PrimaryDirections,
   PlacidusFamiliarity,
+  CompositeChart,
+  CompositePoint,
   PlacidusProgression,
   PlacidusSecondary,
   PlacidusSignificator,

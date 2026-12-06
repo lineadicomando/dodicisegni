@@ -205,6 +205,28 @@ describe('le direzioni', () => {
   });
 });
 
+describe('il composito', () => {
+  const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
+
+  it('dà i punti medi e le case alla residenza', async () => {
+    const { out, codice } = await cli(...NASCITA, '--composito', ...PARTNER, '--residenza-lat', '41.9');
+    expect(codice).toBe(0);
+    expect(out).toMatch(/^COMPOSITO \(HAND\)/);
+    expect(out).toContain('Case: koch');
+    expect(out).toContain('CUSPIDI');
+  });
+
+  it.each([
+    [['--composito'], 'mancano'],
+    [['--partner-date', '1975-07-20'], 'richiede --composito'],
+    [['--composito', ...PARTNER, '--direzioni'], 'quadro a sé'],
+  ])('rifiuta %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+});
+
 describe('Placido', () => {
   it('dà le secondarie e le progressioni a un giorno', async () => {
     const sec = await cli(...NASCITA, '--secondarie', '--on', '2026-12-06');

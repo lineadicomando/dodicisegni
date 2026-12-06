@@ -37,6 +37,7 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatCompositeCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
   formatHoraryCompact,
@@ -69,6 +70,7 @@ import { computeReturn } from './rivoluzioni.js';
 import { computeProfections } from './profezioni.js';
 import { computePrimaryDirections } from './direzioni.js';
 import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
+import { computeComposite } from './composito.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
 import { VERSION } from './version.js';
@@ -331,6 +333,17 @@ Profezioni
                         718-725), i cinque luoghi ilegiaci diretti ai
                         promittori dell'anno, coi giorni dal ritorno del Sole
 
+Composito
+  --composito           Il composito dei punti medi di Hand (Planets in
+                        Composite, 1975): il punto medio più vicino di ogni
+                        coppia, il più lontano accanto oltre i 150°, le case
+                        dal Medio Cielo composito. Vuole la seconda nascita
+  --partner-date, --partner-time, --partner-lat, --partner-lon, --partner-tz
+                        La seconda nascita, come la prima
+  --residenza-lat <gradi>
+                        La latitudine di dove la coppia vive: dà le case (Koch
+                        se --houses non dice altro). Senza, niente case
+
 Direzioni
   --direzioni           Le direzioni primarie di Lilly (Christian Astrology,
                         1647, pp. 509-515 e 708-714): l'Ascendente per
@@ -539,6 +552,13 @@ function main(argv: string[]): number {
       dirette: { type: 'boolean', default: false },
       direzioni: { type: 'boolean', default: false },
       secondarie: { type: 'boolean', default: false },
+      composito: { type: 'boolean', default: false },
+      'partner-date': { type: 'string' },
+      'partner-time': { type: 'string' },
+      'partner-lat': { type: 'string' },
+      'partner-lon': { type: 'string' },
+      'partner-tz': { type: 'string' },
+      'residenza-lat': { type: 'string' },
       progressioni: { type: 'boolean', default: false },
       arco: { type: 'string' },
       anno: { type: 'string' },
@@ -837,6 +857,22 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
+  if (values.composito) {
+    const altri = values.transits || values.passages || values.attivi || values.rivoluzione !== undefined ||
+      values.profezioni || values.direzioni || values.secondarie || values.progressioni;
+    if (altri) {
+      process.stderr.write('--composito è un quadro a sé: non si combina con altri.\n');
+      return 2;
+    }
+  } else {
+    const orfane = (['partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz', 'residenza-lat'] as const).filter(
+      (key) => values[key],
+    );
+    if (orfane.length > 0) {
+      process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --composito.\n`);
+      return 2;
+    }
+  }
   const quadriPlacido = (['secondarie', 'progressioni'] as const).filter((key) => values[key]);
   if (quadriPlacido.length > 0) {
     const altri = values.transits || values.passages || values.attivi || values.rivoluzione !== undefined ||
@@ -896,7 +932,9 @@ function main(argv: string[]): number {
   }
   if (
     rifiuta(
-      values.secondarie
+      values.composito
+        ? '--composito'
+        : values.secondarie
         ? '--secondarie'
         : values.progressioni
         ? '--progressioni'
@@ -960,6 +998,35 @@ function main(argv: string[]): number {
   const chart = computeNatalChart(birth, options);
 
   if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
+
+  if (values.composito) {
+    const mancanti = (['partner-date', 'partner-lat', 'partner-lon', 'partner-tz'] as const).filter((key) => !values[key]);
+    if (mancanti.length > 0) {
+      process.stderr.write(`--composito vuole la seconda nascita: mancano ${mancanti.map((m) => `--${m}`).join(', ')}.\n`);
+      return 2;
+    }
+    const partner: BirthData = {
+      date: values['partner-date'] as string,
+      latitude: Number(values['partner-lat']),
+      longitude: Number(values['partner-lon']),
+      timezone: values['partner-tz'] as string,
+    };
+    if (values['partner-time']) partner.time = values['partner-time'];
+    const secondo = computeNatalChart(partner, options);
+    const residenza = values['residenza-lat'] === undefined ? undefined : Number(values['residenza-lat']);
+    const composite = computeComposite(chart, secondo, {
+      ...(residenza !== undefined ? { residence: { latitude: residenza } } : {}),
+      ...(values.houses ? { houseSystem: values.houses as HouseSystem } : {}),
+      ...(options.orbConvention ? { orbConvention: options.orbConvention } : {}),
+      minorAspects: values.minor,
+    });
+    process.stdout.write(
+      values.json
+        ? `${JSON.stringify({ charts: [chart, secondo], composite }, null, 2)}\n`
+        : `${formatCompositeCompact(chart, secondo, composite)}\n`,
+    );
+    return 0;
+  }
 
   if (values.secondarie || values.progressioni) {
     const moment: TransitMoment = values.on
