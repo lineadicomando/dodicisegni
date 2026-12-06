@@ -5,6 +5,8 @@
     HouseSystem,
     NatalChart,
     NatalOrbConvention,
+    PlacidusProgression,
+    PlacidusSecondary,
     PrimaryDirections,
     Zodiac,
   } from '@dodicisegni/core';
@@ -17,11 +19,16 @@
     fetchChart,
     fetchChartCompact,
     fetchDirections,
+    fetchPlacidusProgression,
+    fetchPlacidusSecondary,
+    placidusParameters,
     fetchLocation,
     RequestError,
   } from '#lib/api.js';
   import { Corsa } from '#lib/corsa.js';
   import PrimaryDirectionsTable from '#lib/components/PrimaryDirectionsTable.svelte';
+  import PlacidusTable from '#lib/components/PlacidusTable.svelte';
+  import { nowMoment } from '#lib/moment.js';
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { houseSystemOrDefault } from '#lib/house-systems.js';
@@ -165,6 +172,37 @@
     direzioni = null;
     direzioniError = null;
     loadingDirezioni = false;
+    corsaPlacido.ferma();
+    placido = null;
+    placidoError = null;
+    loadingPlacido = false;
+  }
+
+  /** Le secondarie e le progressioni di Placido al giorno di oggi: un'altra richiesta a parte. */
+  let placido = $state<{ secondary: PlacidusSecondary; progression: PlacidusProgression } | null>(null);
+  let loadingPlacido = $state(false);
+  let placidoError = $state<string | null>(null);
+  const corsaPlacido = new Corsa();
+
+  async function caricaPlacido(): Promise<void> {
+    if (!mostrati) return;
+    const segnale = corsaPlacido.parti();
+    loadingPlacido = true;
+    placidoError = null;
+    const oggi = nowMoment().date;
+    try {
+      const [s, p] = await Promise.all([
+        fetchPlacidusSecondary(placidusParameters(mostrati, 'secondary', oggi), segnale),
+        fetchPlacidusProgression(placidusParameters(mostrati, 'progression', oggi), segnale),
+      ]);
+      if (segnale.aborted) return;
+      placido = { secondary: s.secondary, progression: p.progression };
+    } catch (cause) {
+      if (segnale.aborted) return;
+      placidoError = cause instanceof RequestError ? cause.message : 'Calcolo di Placido non riuscito.';
+    } finally {
+      if (!segnale.aborted) loadingPlacido = false;
+    }
   }
 
   async function caricaDirezioni(): Promise<void> {
@@ -451,6 +489,31 @@
         {/if}
         {#if direzioniError}
           <p class="errore" role="alert">{direzioniError}</p>
+        {/if}
+      </section>
+    {/if}
+
+    {#if chart.zodiac === 'tropicale'}
+      <section class="direzioni">
+        {#if placido}
+          <PlacidusTable
+            familiarities={placido.secondary.familiarities}
+            titolo="Direzioni secondarie di Placido, entro un anno da oggi"
+            id="titolo-secondarie"
+          />
+          <PlacidusTable
+            familiarities={placido.progression.familiarities}
+            titolo="Progressioni di Placido, entro un anno da oggi"
+            id="titolo-progressioni"
+          />
+          <p class="suggerimento">{placido.secondary.source}. {placido.progression.source}. {placido.secondary.note}</p>
+        {:else}
+          <button type="button" class="secondario" onclick={caricaPlacido} disabled={loadingPlacido}>
+            {loadingPlacido ? 'Calcolo…' : 'Le secondarie e le progressioni di Placido'}
+          </button>
+        {/if}
+        {#if placidoError}
+          <p class="errore" role="alert">{placidoError}</p>
         {/if}
       </section>
     {/if}

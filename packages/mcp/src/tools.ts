@@ -18,6 +18,8 @@ import {
   computeReturn,
   computeProfections,
   computePrimaryDirections,
+  computePlacidusProgression,
+  computePlacidusSecondary,
   computeSky,
   computeTransits,
   currentMoment,
@@ -34,6 +36,8 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPlacidusProgressionCompact,
+  formatPlacidusSecondaryCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
   formatSkyCompact,
@@ -1119,9 +1123,10 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
         'per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per ascensioni rette (p. 709, da ' +
         'Tolomeo), ai promittori dello speculum (pp. 509-515: i sette con gli aspetti tolemaici destri e ' +
         'sinistri, antiscia e contrantiscia, l\'inizio dei termini, le cuspidi; senza latitudine). Ogni ' +
-        "direzione ha l'arco in gradi d'equatore e gli anni dalla nascita in TRE misure che Lilly riferisce e " +
+        "direzione ha l'arco in gradi d'equatore e gli anni dalla nascita nelle TRE misure che Lilly riferisce e " +
         'che divergono: Tolomeo (1° l\'anno), Naibod (59\'8", quella che Lilly preferisce) e Magini (il moto ' +
-        'del Sole del giorno di nascita); riportale come misure distinte, non sceglierne una in silenzio. Sole e ' +
+        'del Sole del giorno di nascita), più quella di Placido (i giorni che il Sole impiega a crescere ' +
+        "dell'arco in ascensione retta); riportale come misure distinte, non sceglierne una in silenzio. Sole e " +
         'Luna non si dirigono, perché Lilly non ne insegna il metodo. Vuole i dati di nascita CON l\'ora: ' +
         "senza, è un errore, e non va inventata. Un errore di pochi minuti sull'ora sposta le direzioni di " +
         'anni (Lilly, p. 652): dillo. Lilly usa le direzioni per il tempo di ciò che il tema promette, non per ' +
@@ -1189,6 +1194,106 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
         if (args.format === 'json') return ok(JSON.stringify({ chart, directions }, null, 2));
         const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';
         return ok(header + formatPrimaryDirectionsCompact(chart, directions));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputePlacidus(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_placidus',
+    {
+      title: 'Calcola le direzioni secondarie o le progressioni di Placido',
+      description:
+        'Placido de Titi, Tabulae primi mobilis (1657), a un giorno della vita. kind=secondary: la direzione ' +
+        'secondaria (canone XXXIX), la figura di un giorno dopo la nascita per anno di vita, coi cardini del ' +
+        "cielo di quell'istante nel luogo di nascita (pp. 66-67). kind=progression: le progressioni (canone XL), " +
+        'i sette alla lunazione degli anni compiuti e la Luna avanzata di 32°30\' per mese. NON sono le ' +
+        'progressioni secondarie dei programmi moderni, che progrediscono gli angoli per arco solare: qui i ' +
+        'cardini sono quelli del cielo dell\'istante, e fanno un giro in un anno di vita. Entrambe danno le ' +
+        'familiarità (aspetti tolemaici e paralleli di declinazione) dei luminari, e nelle secondarie dei ' +
+        'cardini, coi sette del natale e della figura mobile: l\'arco dall\'esatto e il giorno della vita in cui ' +
+        "si compie, SENZA orbita, perché Placido non ne dà: non inventarne una. OMETTI at_date per adesso: la " +
+        'data corrente la mette il server. Vuole i dati di nascita come compute_natal_chart; senza ora le ' +
+        'secondarie non hanno cardini. Non dire che cosa accadrà.',
+      inputSchema: {
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .describe('Data di nascita locale, formato YYYY-MM-DD.'),
+        ...CLOCK_SCHEMA,
+        time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+          .optional()
+          .describe('Ora di nascita locale, formato HH:mm. Ometti se ignota: le secondarie restano senza cardini.'),
+        location_id: z
+          .number()
+          .int()
+          .optional()
+          .describe('Luogo di nascita, identificatore GeoNames da search_location. Alternativo alla terna di coordinate.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Longitudine di nascita, positiva a Est.'),
+        timezone: z
+          .string()
+          .optional()
+          .describe('Fuso orario IANA della nascita. Obbligatorio se non usi location_id.'),
+        kind: z.enum(['secondary', 'progression']).describe('secondary: un giorno per anno. progression: una lunazione per anno.'),
+        at_date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe('Il giorno della vita, YYYY-MM-DD nel fuso di nascita. OMETTILO per adesso.'),
+        at_time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+          .optional()
+          .describe("Ora del giorno chiesto, HH:mm. Nelle secondarie conta: i cardini fanno un grado ogni giorno e mezzo di vita."),
+        house_system: z
+          .enum(HOUSE_SYSTEMS)
+          .optional()
+          .describe('Sistema di case della figura secondaria. Default: placidus.'),
+        format: z
+          .enum(['compact', 'json'])
+          .optional()
+          .describe('compact (default): tabella densa. json: tema e risultato completi.'),
+      },
+    },
+    async (args) => {
+      try {
+        const place = resolvePlace(args, context);
+        if ('error' in place) return fail(place.error);
+
+        const birth: BirthData = {
+          date: args.date,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          timezone: place.timezone,
+        };
+        if (args.time !== undefined) birth.time = args.time;
+        if (args.clock !== undefined) birth.clock = args.clock;
+
+        const options: ChartOptions = {};
+        if (args.house_system) options.houseSystem = args.house_system;
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        const chart = computeNatalChart(birth, options);
+        const moment = transitMoment({ transit_date: args.at_date, transit_time: args.at_time }, place.timezone);
+        const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';
+
+        if (args.kind === 'secondary') {
+          const secondary = computePlacidusSecondary(chart, moment, options);
+          if (args.format === 'json') return ok(JSON.stringify({ chart, secondary }, null, 2));
+          return ok(header + formatPlacidusSecondaryCompact(chart, secondary));
+        }
+        const progression = computePlacidusProgression(
+          chart,
+          moment,
+          context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {},
+        );
+        if (args.format === 'json') return ok(JSON.stringify({ chart, progression }, null, 2));
+        return ok(header + formatPlacidusProgressionCompact(chart, progression));
       } catch (error) {
         return fail(describeError(error));
       }

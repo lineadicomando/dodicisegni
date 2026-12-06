@@ -3,6 +3,8 @@ import {
   computeReturn,
   computeProfections,
   computePrimaryDirections,
+  computePlacidusSecondary,
+  computePlacidusProgression,
   computeSky,
   computeTransits,
   findActiveTransits,
@@ -17,6 +19,8 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPlacidusSecondaryCompact,
+  formatPlacidusProgressionCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -31,6 +35,7 @@ import { GET as jyotish } from '../../routes/api/jyotish/+server';
 import { GET as returns } from '../../routes/api/returns/+server';
 import { GET as profections } from '../../routes/api/profections/+server';
 import { GET as directions } from '../../routes/api/directions/+server';
+import { GET as placidus } from '../../routes/api/placidus/+server';
 import { GET as sky } from '../../routes/api/sky/+server';
 import { GET as calendar } from '../../routes/api/sky/calendar/+server';
 import { GET as course } from '../../routes/api/sky/course/+server';
@@ -126,6 +131,26 @@ describe('format=compact sulle rotte di calcolo', () => {
       () => formatPrimaryDirectionsCompact(tema, computePrimaryDirections(tema, { maxArc: 40 })),
     ],
     [
+      '/api/placidus, secondarie',
+      placidus,
+      `${NATO}&kind=secondary&atDate=2026-07-15&atTime=12:00`,
+      () =>
+        formatPlacidusSecondaryCompact(
+          tema,
+          computePlacidusSecondary(tema, { date: '2026-07-15', time: '12:00', timezone: 'Europe/Rome' }, { minorAspects: false }),
+        ),
+    ],
+    [
+      '/api/placidus, progressioni',
+      placidus,
+      `${NATO}&kind=progression&atDate=2026-07-15&atTime=12:00`,
+      () =>
+        formatPlacidusProgressionCompact(
+          tema,
+          computePlacidusProgression(tema, { date: '2026-07-15', time: '12:00', timezone: 'Europe/Rome' }),
+        ),
+    ],
+    [
       '/api/sky',
       sky,
       'date=2026-07-15&time=12:00&timezone=Europe/Rome',
@@ -190,6 +215,7 @@ describe('un formato sconosciuto', () => {
     ['/api/returns', returns, `${NATO}&kind=solare`],
     ['/api/profections', profections, NATO],
     ['/api/directions', directions, NATO],
+    ['/api/placidus', placidus, `${NATO}&kind=secondary`],
     ['/api/transits/active', active, `${NATO}&${QUANDO}`],
     ['/api/transits/passages', passages, `${NATO}&${QUANDO}`],
     ['/api/sky', sky, 'date=2026-07-15&time=12:00'],

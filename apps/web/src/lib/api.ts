@@ -25,6 +25,8 @@ import type {
   ReturnChart,
   Profections,
   PrimaryDirections,
+  PlacidusProgression,
+  PlacidusSecondary,
   ReturnKind,
   SignIngress,
   SkyChart,
@@ -578,6 +580,33 @@ export function directionParameters(tema: URLSearchParams, maxArc: number): URLS
 
 export async function fetchDirections(parameters: URLSearchParams, signal?: AbortSignal): Promise<DirectionsResponse> {
   return request<DirectionsResponse>(`/api/directions?${parameters}`, 'Calcolo delle direzioni non riuscito', signal);
+}
+
+export interface PlacidusSecondaryResponse extends ChartResponse {
+  secondary: PlacidusSecondary;
+}
+
+export interface PlacidusProgressionResponse extends ChartResponse {
+  progression: PlacidusProgression;
+}
+
+/** I parametri di `/api/placidus`: quelli del tema a schermo, il tipo e il giorno della vita. */
+export function placidusParameters(tema: URLSearchParams, kind: 'secondary' | 'progression', date: string): URLSearchParams {
+  const parameters = new URLSearchParams(tema);
+  parameters.set('kind', kind);
+  parameters.set('atDate', date);
+  return parameters;
+}
+
+export async function fetchPlacidusSecondary(parameters: URLSearchParams, signal?: AbortSignal): Promise<PlacidusSecondaryResponse> {
+  return request<PlacidusSecondaryResponse>(`/api/placidus?${parameters}`, 'Calcolo delle secondarie non riuscito', signal);
+}
+
+export async function fetchPlacidusProgression(
+  parameters: URLSearchParams,
+  signal?: AbortSignal,
+): Promise<PlacidusProgressionResponse> {
+  return request<PlacidusProgressionResponse>(`/api/placidus?${parameters}`, 'Calcolo delle progressioni non riuscito', signal);
 }
 
 export interface PassagesResponse extends ChartResponse {

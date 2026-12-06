@@ -55,6 +55,18 @@ const PROFEZIONE: MomentFields = {
   },
 };
 
+/** In Placido l'istante è un giorno della vita, accanto alla nascita. */
+const VITA: MomentFields = {
+  date: 'atDate',
+  time: 'atTime',
+  timezone: 'atTimezone',
+  codes: {
+    date: 'DATA_NON_VALIDA',
+    time: 'ORA_NON_VALIDA',
+    timezone: 'FUSO_ORARIO_NON_VALIDO',
+  },
+};
+
 /**
  * Nel cielo la data è una sola, quindi non ha bisogno di qualificarsi. I
  * codici sono gli stessi che userebbe il motore: chi chiama ramifica allo
@@ -93,6 +105,11 @@ export function resolveProfectionMoment(
   now: Date = new Date(),
 ): RequestedMoment {
   return resolveMoment(parameters, PROFEZIONE, birthTimezone, now);
+}
+
+/** Il giorno della vita delle secondarie e delle progressioni, nel fuso di nascita se non si dice altro. */
+export function resolveLifeMoment(parameters: URLSearchParams, birthTimezone: string, now: Date = new Date()): RequestedMoment {
+  return resolveMoment(parameters, VITA, birthTimezone, now);
 }
 
 /**

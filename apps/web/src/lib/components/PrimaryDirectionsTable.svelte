@@ -39,12 +39,13 @@
           <th class="numerico">Tolomeo</th>
           <th class="numerico">Naibod</th>
           <th class="numerico">Magini</th>
+          <th class="numerico">Placido</th>
           <th>Data</th>
         </tr>
       </thead>
       {#each gruppi as { significator, titolo, voci } (significator)}
         <tbody>
-          <tr class="gruppo"><th colspan="6" scope="rowgroup">{titolo}</th></tr>
+          <tr class="gruppo"><th colspan="7" scope="rowgroup">{titolo}</th></tr>
           {#each voci as voce, i (i)}
             <tr>
               <td>{formatDegrees(voce.arc)}</td>
@@ -55,6 +56,7 @@
               <td class="numerico">{anni(voce.years.ptolemy)}</td>
               <td class="numerico">{anni(voce.years.naibod)}</td>
               <td class="numerico">{anni(voce.years.maginus)}</td>
+              <td class="numerico">{anni(voce.years.placidus)}</td>
               <td>{formatLocalDay(voce.dates.naibod)}</td>
             </tr>
           {/each}

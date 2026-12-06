@@ -486,6 +486,26 @@
   lo dice Lilly stesso, ed è per questo che la sua rettificazione viene prima (p. 652).
 </p>
 
+<h2 id="placido">Placido: la misura del tempo, le secondarie, le progressioni</h2>
+
+<p>
+  Accanto a Lilly c'è Placido de Titi, <em>Tabulae primi mobilis</em> (Padova 1657), in tre
+  cose sue. Per le direzioni primarie, una quarta misura del tempo: l'arco si aggiunge
+  all'ascensione retta del Sole di nascita, e i giorni che il Sole impiega ad arrivarci
+  sono gli anni (p. 66 degli esempi). Poi la <strong>direzione secondaria</strong> (canone
+  XXXIX): il cielo di un giorno dopo la nascita vale per un anno di vita, e i cardini sono
+  quelli di quell'istante, nel luogo di nascita; fanno un giro in un anno, ed è per questo
+  che non somigliano alle secondarie dei programmi moderni, che li muovono di un grado
+  l'anno. Infine le sue <strong>progressioni</strong> (canone XL): una lunazione per anno, e
+  32°30' di Luna per mese.
+</p>
+
+<p>
+  Placido guarda le «familiarità» dei luminari e dei cardini, per aspetto e per parallelo
+  di declinazione, e non dà orbite. Il sito dà l'arco che manca all'esatto e il giorno della
+  vita in cui si compie, senza soglia; nella pagina mostra quelle che cadono entro un anno.
+</p>
+
 <h2 id="elezione">L'elezione: le ore planetarie</h2>
 
 <p>

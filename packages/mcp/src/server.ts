@@ -16,6 +16,7 @@ import {
   registerComputeReturn,
   registerComputeProfections,
   registerComputePrimaryDirections,
+  registerComputePlacidus,
   registerComputeSky,
   registerComputeTransits,
   registerDrawChartWheel,
@@ -54,7 +55,8 @@ export function createServer(context: ToolContext = {}): McpServer {
         'find_transit_passages; per sapere che cosa è attivo in un periodo, anche senza un ' +
         "istante esatto dentro, c'è find_active_transits. Per la rivoluzione solare di un anno " +
         "o la lunare di un mese c'è compute_return, per le profezioni dell'anno compute_profections, per le " +
-        'direzioni primarie di Lilly compute_primary_directions: ' +
+        'direzioni primarie di Lilly compute_primary_directions, per le secondarie e le progressioni di Placido ' +
+        'compute_placidus: ' +
         'vogliono la nascita come compute_natal_chart. ' +
         'Senza una nascita non esistono transiti ma solo il cielo: ' +
         'per quello c\'è compute_sky, che non chiede né data di nascita né luogo, e ' +
@@ -96,6 +98,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerComputeReturn(server, context);
   registerComputeProfections(server, context);
   registerComputePrimaryDirections(server, context);
+  registerComputePlacidus(server, context);
   registerFindTransitPassages(server, context);
   registerFindActiveTransits(server, context);
   registerFindSkyEvents(server, context);

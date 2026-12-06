@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i diciotto tool con descrizione e schema', async () => {
+  it('espone i diciannove tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -139,7 +139,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('compute_return');
     expect(names).toContain('compute_profections');
     expect(names).toContain('compute_primary_directions');
-    expect(names).toHaveLength(18);
+    expect(names).toContain('compute_placidus');
+    expect(names).toHaveLength(19);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1054,6 +1055,26 @@ describe('compute_return', () => {
   });
 });
 
+describe('compute_placidus', () => {
+  const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
+
+  it('dà le secondarie e le progressioni a un giorno della vita', async () => {
+    const s = await client.callTool({ name: 'compute_placidus', arguments: { ...NASCITA, kind: 'secondary', at_date: '2026-12-06' } });
+    expect(s.isError).toBeFalsy();
+    expect(textOf(s)).toContain('DIREZIONI SECONDARIE (PLACIDO)');
+    const p = await client.callTool({ name: 'compute_placidus', arguments: { ...NASCITA, kind: 'progression', at_date: '2026-12-06' } });
+    expect(textOf(p)).toContain('PROGRESSIONI (PLACIDO)');
+  });
+
+  it('la descrizione dice che non sono le secondarie moderne e di non inventare orbite', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'compute_placidus')?.description ?? '';
+    expect(testo).toMatch(/NON sono le/);
+    expect(testo).toMatch(/non inventarne una/);
+    expect(testo).toMatch(/OMETTI at_date/);
+  });
+});
+
 describe('compute_primary_directions', () => {
   const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
 
@@ -1874,7 +1895,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
         return properties.time?.description?.startsWith('Ora di nascita');
       });
 
-      expect(conNascita.length).toBe(10);
+      expect(conNascita.length).toBe(11);
       for (const tool of conNascita) {
         const clock = (tool.inputSchema.properties as Record<string, { enum?: string[] }>).clock;
         expect(clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);
