@@ -29,6 +29,9 @@ ritorni del cap. CLXXIII) e `formatProfectionsCompact`, servite da `/api/returns
 4. **Le superfici** (skill `nuova-funzione`): il pulsante in `/rivoluzioni` con `fetchReturnsCompact`
    (e `fetchProfectionsCompact`) in `lib/api.ts`; `--lettura` con `--rivoluzione` nella CLI; un
    prompt MCP `lettura_rivoluzione` in `packages/mcp/src/prompts.ts`; il README.
+5. **I documenti del progetto.** «Un documento per sistema, più l'oraria» (`CLAUDE.md`, *Mappa* e
+   *Vincoli*; `docs/vincoli.md`; il commento di `lettura.ts`) diventa «un documento per sistema o
+   per tecnica»; i prompt MCP in `CLAUDE.md` passano da due a tre.
 
 **Cifra**: la **terza** (un prompt e un pulsante che nessun indirizzo dava). Il fascicolo canonico
 non dovrebbe cambiare. **Verifica**: le prove del documento; il prompt incollato in un modello su
