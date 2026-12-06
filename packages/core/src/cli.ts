@@ -35,6 +35,7 @@ import {
   formatActiveTransitsCompact,
   formatPassagesCompact,
   formatReturnCompact,
+  formatProfectionsCompact,
   formatHoraryCompact,
   formatSignCourseCompact,
   formatSkyCompact,
@@ -62,6 +63,7 @@ import { computeHoraryLilly } from './oraria-lilly.js';
 import { NATAL_ORB_CONVENTIONS } from './orbite.js';
 import { computeSky } from './sky.js';
 import { computeReturn } from './rivoluzioni.js';
+import { computeProfections } from './profezioni.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
 import { VERSION } from './version.js';
@@ -312,6 +314,15 @@ Rivoluzioni
                         XXIII.4): tutti e tre. Se omessi, la figura è eretta
                         nel luogo di nascita, e la risposta dice quale dei due
 
+Profezioni
+  --profezioni          Le profezioni annue e mensili di Lilly (Christian
+                        Astrology, 1647, capp. CLXVI-CLXVII: un segno per anno
+                        dal grado del radix, l'anno dal ritorno del Sole, il
+                        mese un tredicesimo dell'anno, il signore dell'anno) e
+                        quelle per segni interi di Valente (Anthologiae IV.11),
+                        in due sezioni. Vogliono i dati di nascita; l'istante
+                        con --on e --at nel fuso di nascita, se omessi adesso
+
 ${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --elezione            Ore planetarie, Ascendente e vuoti di corso della Luna
                         in un luogo. Nessuna nascita, ma --lat e --lon sono
@@ -498,6 +509,7 @@ function main(argv: string[]): number {
       'transit-lat': { type: 'string' },
       'transit-lon': { type: 'string' },
       rivoluzione: { type: 'string' },
+      profezioni: { type: 'boolean', default: false },
       anno: { type: 'string' },
       'presenza-lat': { type: 'string' },
       'presenza-lon': { type: 'string' },
@@ -794,6 +806,14 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
+  if (values.profezioni) {
+    if (values.transits || values.passages || values.attivi || values.rivoluzione !== undefined) {
+      process.stderr.write(
+        '--profezioni è un quadro a sé: non si combina con --transits, --passages, --attivi o --rivoluzione.\n',
+      );
+      return 2;
+    }
+  }
   if (values.rivoluzione !== undefined) {
     if (values.transits || values.passages || values.attivi) {
       process.stderr.write('--rivoluzione è una figura a sé: non si combina con --transits, --passages o --attivi.\n');
@@ -806,7 +826,7 @@ function main(argv: string[]): number {
       return 2;
     }
   }
-  if (!values.transits && !values.passages && !values.attivi && values.rivoluzione === undefined) {
+  if (!values.transits && !values.passages && !values.attivi && values.rivoluzione === undefined && !values.profezioni) {
     const orphans = (['on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'] as const).filter(
       (key) => values[key],
     );
@@ -819,9 +839,11 @@ function main(argv: string[]): number {
   }
   if (
     rifiuta(
-      values.rivoluzione !== undefined
-        ? '--rivoluzione'
-        : values.attivi
+      values.profezioni
+        ? '--profezioni'
+        : values.rivoluzione !== undefined
+          ? '--rivoluzione'
+          : values.attivi
           ? '--attivi'
           : values.passages
             ? '--passages'
@@ -875,6 +897,20 @@ function main(argv: string[]): number {
   const chart = computeNatalChart(birth, options);
 
   if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
+
+  if (values.profezioni) {
+    // L'istante si legge nel fuso di nascita; senza --on, adesso.
+    const moment: TransitMoment = values.on
+      ? { date: values.on, timezone: birth.timezone, ...(values.at ? { time: values.at } : {}) }
+      : currentMoment(birth.timezone);
+    const profezioni = computeProfections(chart, moment, values.ephe ? { ephemerisPath: values.ephe } : {});
+    process.stdout.write(
+      values.json
+        ? `${JSON.stringify({ chart, profections: profezioni }, null, 2)}\n`
+        : `${formatProfectionsCompact(chart, profezioni)}\n`,
+    );
+    return 0;
+  }
 
   if (values.attivi) {
     const range = passageRange(values, birth.timezone);

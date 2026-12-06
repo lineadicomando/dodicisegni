@@ -30,6 +30,7 @@ const COMANDI = {
     'presenza-lon',
     'presenza-tz',
   ],
+  '--profezioni': [...TEMA, 'profezioni', 'on', 'at'],
   '--attivi': [...TEMA, ...ARCO, 'attivi', 'transit-tz'],
   '--sky': [...ISTANTE, ...DISEGNO, 'sky', 'lat', 'lon', 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'dignita', 'antiscia'],
   '--sky --passages': [...ARCO, 'sky', 'passages', 'tz', 'minor'],

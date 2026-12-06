@@ -196,9 +196,23 @@ function solarReturn(
       `La rivoluzione solare vuole un anno intero dopo quello di nascita (${birthYear}), al più 9999.`,
     );
   }
-  // Un anno tropico per anno compiuto: il Sole è a meno di un grado dal suo
-  // luogo, e la ricerca non può prendere il ritorno di un altro anno.
-  return converge('sole', target, natal.time.julianDayUT + (year - birthYear) * TROPICAL_YEAR, context);
+  return solarReturnAfter(natal, target, year - birthYear, context);
+}
+
+/**
+ * Il ritorno del Sole dopo `years` anni compiuti: un anno tropico per anno, e
+ * il Sole è a meno di un grado dal suo luogo, sicché la ricerca non può
+ * prendere il ritorno di un altro anno. Con zero, la nascita. Lo usano anche
+ * le profezioni di Lilly, il cui anno comincia qui (p. 716).
+ */
+export function solarReturnAfter(
+  natal: NatalChart,
+  target: number,
+  years: number,
+  context: EphemerisContext,
+): number {
+  if (years === 0) return natal.time.julianDayUT;
+  return converge('sole', target, natal.time.julianDayUT + years * TROPICAL_YEAR, context);
 }
 
 /** Il primo ritorno della Luna dalla mezzanotte di `from`, nel fuso della figura. */

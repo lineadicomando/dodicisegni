@@ -2795,3 +2795,74 @@ export interface ReturnChart {
   planetReturns?: { source: string; planets: PlanetReturn[] };
   warnings: string[];
 }
+
+/** Un luogo che si profetta: un corpo, un asse o la Parte di Fortuna. */
+export type ProfectionPointId = BodyId | 'ascendente' | 'medio-cielo' | 'fortuna';
+
+/** Un luogo profetto secondo Lilly: grado e minuto del radix, il segno avanzato. */
+export interface ProfectedPoint {
+  id: ProfectionPointId;
+  name: string;
+  /** La longitudine radicale. */
+  radix: number;
+  /** La longitudine profetta: il radix più trenta gradi per anno compiuto. */
+  longitude: number;
+  sign: ZodiacSign;
+  signDegree: number;
+  /** Il segno del mese profezionale in corso: un segno avanti per mese. */
+  monthSign: ZodiacSign;
+  /** Uno dei cinque luoghi ilegiaci di Lilly (p. 718). */
+  hylegiacal: boolean;
+}
+
+/** La figura profezionale di Lilly per l'anno in corso, col mese. */
+export interface LillyProfection {
+  source: string;
+  /** Il sistema delle cuspidi radicali profette; assente senza ora di nascita. */
+  houseSystem: HouseSystem | undefined;
+  /** Il mese profezionale, 1-13: un tredicesimo dell'anno solare (p. 716). */
+  month: { index: number; start: string; end: string };
+  points: ProfectedPoint[];
+  /** Le cuspidi del radix col segno avanzato. Vuote senza ora di nascita. */
+  cusps: Array<{ house: number; longitude: number; sign: ZodiacSign; signDegree: number }>;
+  /** Il signore dell'anno (p. 720). Assente senza Ascendente. */
+  lordOfYear?: { lords: BodyId[]; ascendantDegree: number; rule: string };
+}
+
+/** Un punto profetto per segni interi secondo Valente. */
+export interface ValensProfectedPoint {
+  id: ProfectionPointId;
+  name: string;
+  radixSign: ZodiacSign;
+  /** Il segno d'arrivo. */
+  sign: ZodiacSign;
+  /** A chi passa l'anno: i pianeti nel segno d'arrivo, o il suo signore se è vuoto. */
+  receivers: BodyId[];
+  /** `true` se il segno d'arrivo è vuoto e l'anno passa al signore. */
+  empty: boolean;
+}
+
+export interface ValensProfection {
+  source: string;
+  /** Che cosa manca e perché: i lotti, e l'istante d'inizio dell'anno. */
+  note: string;
+  /** L'anno corrente, gli anni compiuti più uno, come lo conta Valente. */
+  currentYear: number;
+  points: ValensProfectedPoint[];
+}
+
+/**
+ * Le profezioni di un istante su un tema: Lilly e Valente accanto, ciascuno
+ * coi suoi luoghi e le sue regole. Nessun giudizio sull'anno.
+ */
+export interface Profections {
+  input: LocalMoment;
+  time: ResolvedTime;
+  /** Gli anni compiuti: i ritorni del Sole già passati all'istante. */
+  yearsCompleted: number;
+  /** L'anno solare in corso, da un ritorno del Sole al seguente, nel fuso dell'istante. */
+  year: { start: string; end: string };
+  lilly: LillyProfection;
+  valens: ValensProfection;
+  warnings: string[];
+}

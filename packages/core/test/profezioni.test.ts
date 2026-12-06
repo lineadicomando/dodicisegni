@@ -1,0 +1,242 @@
+import { describe, expect, it } from 'vitest';
+import { computeNatalChart } from '../src/chart.js';
+import { ChartError } from '../src/errors.js';
+import { degreeInSign, signOf } from '../src/math.js';
+import { computeProfections, valensProfection } from '../src/profezioni.js';
+import { computeReturn } from '../src/rivoluzioni.js';
+import type { BirthData, BodyId, NatalChart, ProfectionPointId } from '../src/types.js';
+
+/** Gradi e primi in un segno (0 = Ariete), in longitudine. */
+const at = (sign: number, degrees: number, minutes: number): number => sign * 30 + degrees + minutes / 60;
+
+const MERCANTE: BirthData = {
+  date: '1616-09-29',
+  time: '14:24:30',
+  clock: 'tempo-vero-locale',
+  latitude: 53,
+  longitude: -0.1,
+  timezone: 'Europe/London',
+};
+
+/**
+ * Il radix del Mercante coi valori che Lilly stampa a p. 717: Asc 6°37' ♑,
+ * MC 14°39' ♏, ☉ 6°37' ♎, ♀ 6°54' ♎, ☿ 3°34' ♎, ☽ 1°44' ♊, ♄ 9°2' ♉, ♃
+ * 21°55' ♐, ♂ 0°54' ♌. Il calcolo moderno li sposta di qualche primo, e la
+ * tavola si prova coi suoi.
+ */
+function mercanteDiLilly(): NatalChart {
+  const moderno = computeNatalChart(MERCANTE, { houseSystem: 'regiomontano' });
+  const stampati: Partial<Record<BodyId, number>> = {
+    sole: at(6, 6, 37),
+    venere: at(6, 6, 54),
+    mercurio: at(6, 3, 34),
+    luna: at(2, 1, 44),
+    saturno: at(1, 9, 2),
+    giove: at(8, 21, 55),
+    marte: at(4, 0, 54),
+  };
+  const ascendente = at(9, 6, 37);
+  const medioCielo = at(7, 14, 39);
+  return {
+    ...moderno,
+    bodies: moderno.bodies.map((body) => {
+      const longitude = stampati[body.id];
+      return longitude === undefined ? body : { ...body, longitude, sign: signOf(longitude), signDegree: degreeInSign(longitude) };
+    }),
+    angles: { ...moderno.angles!, ascendant: ascendente, midheaven: medioCielo },
+  };
+}
+
+function segni(punti: ReadonlyArray<{ id: ProfectionPointId; sign: string }>): Record<string, string> {
+  return Object.fromEntries(punti.map((p) => [p.id, p.sign]));
+}
+
+describe('le profezioni di Lilly', () => {
+  const radix = mercanteDiLilly();
+
+  it('danno al 25° anno, 24 compiuti, l\'Ascendente in Capricorno (p. 718)', () => {
+    // «our Native's entrance into his five and twentieth yeer of age was the
+    // ninteenth of September, 1640»: il 29 gregoriano. Un giorno di primavera dopo.
+    const p = computeProfections(radix, { date: '1641-04-01', timezone: 'Europe/London' });
+    expect(p.yearsCompleted).toBe(24);
+    expect(segni(p.lilly.points)['ascendente']).toBe('capricorno');
+    expect(p.lilly.lordOfYear?.lords).toEqual(['saturno']);
+  });
+
+  it('danno al 26° anno la figura che Lilly descrive (p. 718)', () => {
+    const p = computeProfections(radix, { date: '1642-04-01', timezone: 'Europe/London' });
+    const punti = Object.fromEntries(p.lilly.points.map((punto) => [punto.id, punto]));
+
+    expect(p.yearsCompleted).toBe(25);
+    // «6. degr. 37. min. ♒ for the cusp of the ascendant, and 14.39. of ♐ for the cusp of the mid-heaven»
+    expect(punti['ascendente']!.longitude).toBeCloseTo(at(10, 6, 37), 9);
+    expect(punti['medio-cielo']!.longitude).toBeCloseTo(at(8, 14, 39), 9);
+    // «☉ ♀ and ☿ divolved to the Signe ♏, the ☽ to ♋, ⊗ to ♎, ♄ to ♊, ♃ to ♑, and ♂ to ♍»
+    expect(segni(p.lilly.points)).toMatchObject({
+      sole: 'scorpione',
+      venere: 'scorpione',
+      mercurio: 'scorpione',
+      luna: 'cancro',
+      fortuna: 'bilancia',
+      saturno: 'gemelli',
+      giove: 'capricorno',
+      marte: 'vergine',
+    });
+    // La Parte di Fortuna radicale di p. 717, 1°44' ♍.
+    expect(punti['fortuna']!.radix).toBeCloseTo(at(5, 1, 44), 9);
+  });
+
+  it('tornano uguali ogni dodici anni, e la riga 0 è il radix (p. 717)', () => {
+    const zero = computeProfections(radix, { date: '1617-01-01', timezone: 'Europe/London' });
+    const dodici = computeProfections(radix, { date: '1629-01-01', timezone: 'Europe/London' });
+    expect(zero.yearsCompleted).toBe(0);
+    expect(dodici.yearsCompleted).toBe(12);
+    // Riga 0: ♑ ♏ ♎ ♊ ♍ ♉ ♐ ♌.
+    expect(segni(zero.lilly.points)).toMatchObject({
+      ascendente: 'capricorno',
+      'medio-cielo': 'scorpione',
+      sole: 'bilancia',
+      luna: 'gemelli',
+      fortuna: 'vergine',
+      saturno: 'toro',
+      giove: 'sagittario',
+      marte: 'leone',
+    });
+    expect(segni(dodici.lilly.points)).toEqual(segni(zero.lilly.points));
+  });
+
+  it('cominciano l\'anno al ritorno del Sole, non al compleanno civile', () => {
+    const natal = computeNatalChart({ date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' });
+    const ritorno = computeReturn(natal, { kind: 'solare', year: 2027 }).chart.time;
+    // Il ritorno del 2027 cade la sera del 12 marzo: a mezzogiorno gli anni sono ancora 58.
+    expect(ritorno.local.slice(0, 10)).toBe('2027-03-12');
+    const prima = computeProfections(natal, { date: '2027-03-12', time: '12:00', timezone: 'Europe/Rome' });
+    const dopo = computeProfections(natal, { date: '2027-03-12', time: '23:30', timezone: 'Europe/Rome' });
+    expect(prima.yearsCompleted).toBe(58);
+    expect(dopo.yearsCompleted).toBe(59);
+    expect(Date.parse(dopo.year.start)).toBe(Math.round(Date.parse(ritorno.utc) / 60_000) * 60_000);
+  });
+
+  it('dividono l\'anno solare in tredici mesi, un segno per mese dal segno dell\'anno', () => {
+    const natal = computeNatalChart({ date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' });
+    const p = computeProfections(natal, { date: '2026-12-06', timezone: 'Europe/Rome' });
+    const giorni = (Date.parse(p.lilly.month.end) - Date.parse(p.lilly.month.start)) / 86_400_000;
+    const anno = (Date.parse(p.year.end) - Date.parse(p.year.start)) / 86_400_000;
+
+    expect(giorni).toBeCloseTo(anno / 13, 2);
+    const k = p.lilly.month.index;
+    expect(k).toBeGreaterThanOrEqual(1);
+    expect(k).toBeLessThanOrEqual(13);
+    for (const punto of p.lilly.points) {
+      expect(signOf(punto.longitude + 30 * (k - 1))).toBe(punto.monthSign);
+    }
+    // Il primo mese ha il segno dell'anno: l'anno è cominciato il 12 marzo 2026.
+    const primo = computeProfections(natal, { date: '2026-03-20', timezone: 'Europe/Rome' });
+    expect(primo.lilly.month.index).toBe(1);
+    for (const punto of primo.lilly.points) expect(punto.monthSign).toBe(punto.sign);
+    // Il tredicesimo ha di nuovo il segno dell'anno; il primo dell'anno dopo uno avanti.
+    const tredicesimo = computeProfections(natal, { date: '2027-03-05', timezone: 'Europe/Rome' });
+    expect(tredicesimo.lilly.month.index).toBe(13);
+    for (const punto of tredicesimo.lilly.points) expect(punto.monthSign).toBe(punto.sign);
+  });
+
+  it('danno due signori quando sorge la metà del segno (p. 720)', () => {
+    const p = computeProfections(
+      { ...radix, angles: { ...radix.angles!, ascendant: at(9, 20, 0) } },
+      { date: '1641-04-01', timezone: 'Europe/London' },
+    );
+    // 20° del Capricorno, 24 anni compiuti: Capricorno, e poi Acquario.
+    expect(p.lilly.lordOfYear?.lords).toEqual(['saturno']);
+    const leone = computeProfections(
+      { ...radix, angles: { ...radix.angles!, ascendant: at(4, 20, 0) } },
+      { date: '1641-04-01', timezone: 'Europe/London' },
+    );
+    // 20° del Leone avanzato di 24 anni: Leone, poi Vergine: il Sole e Mercurio.
+    expect(leone.lilly.lordOfYear?.lords).toEqual(['sole', 'mercurio']);
+    expect(leone.lilly.lordOfYear?.rule).toContain('p. 720');
+    // A 15° esatti la metà del segno sorge già: due signori (scelta del proprietario).
+    const meta = computeProfections(
+      { ...radix, angles: { ...radix.angles!, ascendant: at(4, 15, 0) } },
+      { date: '1641-04-01', timezone: 'Europe/London' },
+    );
+    expect(meta.lilly.lordOfYear?.lords).toEqual(['sole', 'mercurio']);
+    const prima = computeProfections(
+      { ...radix, angles: { ...radix.angles!, ascendant: at(4, 14, 59) } },
+      { date: '1641-04-01', timezone: 'Europe/London' },
+    );
+    expect(prima.lilly.lordOfYear?.lords).toEqual(['sole']);
+  });
+
+  it('mettono le cuspidi radicali col segno avanzato', () => {
+    const p = computeProfections(radix, { date: '1642-04-01', timezone: 'Europe/London' });
+    expect(p.lilly.cusps).toHaveLength(12);
+    expect(p.lilly.houseSystem).toBe('regiomontano');
+    for (const cuspide of p.lilly.cusps) {
+      const radicale = radix.houses[cuspide.house - 1]!;
+      expect(cuspide.signDegree).toBeCloseTo(radicale.signDegree, 9);
+      expect(signOf(cuspide.longitude)).toBe(signOf(radicale.longitude + 25 * 30));
+    }
+  });
+});
+
+describe('le profezioni di Valente', () => {
+  it('rifanno l\'esempio di IV.11 (p. 174): il 35° anno', () => {
+    // ☉ ☿ ♒, ☽ ♏, ♄ ♋, ♃ ♎, ♀ ♑, ♂ e l'oroscopo ♍.
+    const base = computeNatalChart({ date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' });
+    const segno: Partial<Record<BodyId, number>> = { sole: 10, mercurio: 10, luna: 7, saturno: 3, giove: 6, venere: 9, marte: 5 };
+    const natal: NatalChart = {
+      ...base,
+      bodies: base.bodies.map((body) => {
+        const s = segno[body.id];
+        if (s === undefined) return body;
+        const longitude = s * 30 + 15;
+        return { ...body, longitude, sign: signOf(longitude), signDegree: 15 };
+      }),
+      angles: { ...base.angles!, ascendant: 5 * 30 + 10 },
+    };
+
+    const v = valensProfection(natal, 34);
+    const da = Object.fromEntries(v.points.map((p) => [p.id, p]));
+
+    expect(v.currentYear).toBe(35);
+    // «ἀπὸ τοῦ ὡροσκόπου καὶ Ἄρεος ἐπὶ Κρόνον ἐν Καρκίνῳ»
+    expect(da['ascendente']).toMatchObject({ sign: 'cancro', receivers: ['saturno'], empty: false });
+    expect(da['marte']).toMatchObject({ sign: 'cancro', receivers: ['saturno'] });
+    // «ἀπὸ Σελήνης ἐπὶ Ἄρεα … καὶ ἀπὸ Ἀφροδίτης ἐπὶ Σελήνην»
+    expect(da['luna']).toMatchObject({ sign: 'vergine', receivers: ['marte'] });
+    expect(da['venere']).toMatchObject({ sign: 'scorpione', receivers: ['luna'] });
+    // Un segno d'arrivo vuoto passa al suo signore: il Sole dall'Acquario va nel Sagittario.
+    expect(da['sole']).toMatchObject({ sign: 'sagittario', receivers: ['giove'], empty: true });
+    expect(v.source).toContain('IV.11');
+    expect(v.note).toContain('Demone');
+  });
+});
+
+describe('i limiti', () => {
+  const natal = computeNatalChart({ date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' });
+
+  it('senza ora di nascita profettano i corpi e dicono che cosa manca', () => {
+    const senza = computeNatalChart({ date: '1968-03-12', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' });
+    const p = computeProfections(senza, { date: '2026-12-06', timezone: 'Europe/Rome' });
+    expect(p.lilly.points.map((x) => x.id)).not.toContain('ascendente');
+    expect(p.lilly.points.map((x) => x.id)).not.toContain('fortuna');
+    expect(p.lilly.points.map((x) => x.id)).toContain('sole');
+    expect(p.lilly.cusps).toHaveLength(0);
+    expect(p.lilly.lordOfYear).toBeUndefined();
+    expect(p.valens.points.map((x) => x.id)).not.toContain('ascendente');
+    expect(p.warnings.join(' ')).toMatch(/signore dell'anno/);
+  });
+
+  it('rifiutano un istante prima della nascita e lo zodiaco siderale', () => {
+    expect(() => computeProfections(natal, { date: '1960-01-01', timezone: 'Europe/Rome' })).toThrow(ChartError);
+    const siderale = computeNatalChart({ date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' }, { zodiac: 'siderale' });
+    expect(() => computeProfections(siderale, { date: '2026-12-06', timezone: 'Europe/Rome' })).toThrow(/tropicale/);
+  });
+
+  it('nell\'anno della nascita contano zero anni', () => {
+    const p = computeProfections(natal, { date: '1968-06-01', timezone: 'Europe/Rome' });
+    expect(p.yearsCompleted).toBe(0);
+    expect(p.valens.currentYear).toBe(1);
+    for (const punto of p.lilly.points) expect(punto.longitude).toBeCloseTo(punto.radix, 9);
+  });
+});

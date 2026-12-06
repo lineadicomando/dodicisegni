@@ -1,0 +1,496 @@
+{
+  "Napoli 1968, al 2026-12-06": {
+    "input": {
+      "date": "2026-12-06",
+      "time": "12:00",
+      "timezone": "Europe/Rome"
+    },
+    "time": {
+      "julianDayUT": 2461380.9583333335,
+      "utc": "2026-12-06T11:00:00Z",
+      "local": "2026-12-06T12:00:00+01:00",
+      "offsetMinutes": 60,
+      "timeKnown": true
+    },
+    "yearsCompleted": 58,
+    "year": {
+      "start": "2026-03-12T16:07+01:00",
+      "end": "2027-03-12T21:42+01:00"
+    },
+    "lilly": {
+      "source": "Lilly, Christian Astrology (1647), capp. CLXVI-CLXVII, pp. 715-720: un segno per anno, grado e minuto del radix (p. 716), gli anni compiuti (p. 718), l'anno dal ritorno del Sole (p. 716), le mensili in tredici parti (p. 716), il signore dell'anno (p. 720), i luoghi ilegiaci (p. 718)",
+      "houseSystem": "placidus",
+      "month": {
+        "index": 10,
+        "start": "2026-11-20T12:36+01:00",
+        "end": "2026-12-18T14:52+01:00"
+      },
+      "points": [
+        {
+          "id": "ascendente",
+          "name": "Ascendente",
+          "radix": 130.5031683427164,
+          "longitude": 70.50316834271644,
+          "sign": "gemelli",
+          "signDegree": 10.503168342716435,
+          "monthSign": "pesci",
+          "hylegiacal": true
+        },
+        {
+          "id": "medio-cielo",
+          "name": "Medio Cielo",
+          "radix": 29.071712816941442,
+          "longitude": 329.0717128169415,
+          "sign": "acquario",
+          "signDegree": 29.0717128169415,
+          "monthSign": "scorpione",
+          "hylegiacal": true
+        },
+        {
+          "id": "sole",
+          "name": "Sole",
+          "radix": 352.0453558424357,
+          "longitude": 292.0453558424356,
+          "sign": "capricorno",
+          "signDegree": 22.045355842435583,
+          "monthSign": "bilancia",
+          "hylegiacal": true
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "radix": 142.8858734742358,
+          "longitude": 82.88587347423572,
+          "sign": "gemelli",
+          "signDegree": 22.885873474235723,
+          "monthSign": "pesci",
+          "hylegiacal": true
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "radix": 324.51819992291104,
+          "longitude": 264.5181999229112,
+          "sign": "sagittario",
+          "signDegree": 24.518199922911208,
+          "monthSign": "vergine",
+          "hylegiacal": false
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "radix": 326.3020971486321,
+          "longitude": 266.30209714863213,
+          "sign": "sagittario",
+          "signDegree": 26.30209714863213,
+          "monthSign": "vergine",
+          "hylegiacal": false
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "radix": 18.524538057619925,
+          "longitude": 318.52453805762,
+          "sign": "acquario",
+          "signDegree": 18.52453805762002,
+          "monthSign": "scorpione",
+          "hylegiacal": false
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "radix": 148.24185220626413,
+          "longitude": 88.24185220626418,
+          "sign": "gemelli",
+          "signDegree": 28.241852206264184,
+          "monthSign": "pesci",
+          "hylegiacal": false
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "radix": 12.436092224641307,
+          "longitude": 312.43609222464124,
+          "sign": "acquario",
+          "signDegree": 12.436092224641243,
+          "monthSign": "scorpione",
+          "hylegiacal": false
+        },
+        {
+          "id": "fortuna",
+          "name": "Fortuna",
+          "radix": 281.3436859745165,
+          "longitude": 221.34368597451657,
+          "sign": "scorpione",
+          "signDegree": 11.343685974516575,
+          "monthSign": "leone",
+          "hylegiacal": true
+        }
+      ],
+      "cusps": [
+        {
+          "house": 1,
+          "longitude": 70.50316834271644,
+          "sign": "gemelli",
+          "signDegree": 10.503168342716435
+        },
+        {
+          "house": 2,
+          "longitude": 91.43165810872074,
+          "sign": "cancro",
+          "signDegree": 1.4316581087207396
+        },
+        {
+          "house": 3,
+          "longitude": 117.11656354715365,
+          "sign": "cancro",
+          "signDegree": 27.116563547153646
+        },
+        {
+          "house": 4,
+          "longitude": 149.0717128169415,
+          "sign": "leone",
+          "signDegree": 29.0717128169415
+        },
+        {
+          "house": 5,
+          "longitude": 185.4809230439198,
+          "sign": "bilancia",
+          "signDegree": 5.480923043919802
+        },
+        {
+          "house": 6,
+          "longitude": 220.4837222975898,
+          "sign": "scorpione",
+          "signDegree": 10.483722297589793
+        },
+        {
+          "house": 7,
+          "longitude": 250.50316834271644,
+          "sign": "sagittario",
+          "signDegree": 10.503168342716435
+        },
+        {
+          "house": 8,
+          "longitude": 271.4316581087205,
+          "sign": "capricorno",
+          "signDegree": 1.4316581087205122
+        },
+        {
+          "house": 9,
+          "longitude": 297.1165635471534,
+          "sign": "capricorno",
+          "signDegree": 27.11656354715342
+        },
+        {
+          "house": 10,
+          "longitude": 329.0717128169415,
+          "sign": "acquario",
+          "signDegree": 29.0717128169415
+        },
+        {
+          "house": 11,
+          "longitude": 5.480923043919802,
+          "sign": "ariete",
+          "signDegree": 5.480923043919802
+        },
+        {
+          "house": 12,
+          "longitude": 40.48372229758979,
+          "sign": "toro",
+          "signDegree": 10.483722297589793
+        }
+      ],
+      "lordOfYear": {
+        "lords": [
+          "mercurio"
+        ],
+        "ascendantDegree": 10.503168342716435,
+        "rule": "il signore del segno dell'Ascendente profetto; da 15° del segno in su anche quello del segno seguente («if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104"
+      }
+    },
+    "valens": {
+      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
+      "note": "Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
+      "currentYear": 59,
+      "points": [
+        {
+          "id": "ascendente",
+          "name": "Ascendente",
+          "radixSign": "leone",
+          "sign": "gemelli",
+          "receivers": [
+            "mercurio"
+          ],
+          "empty": true
+        },
+        {
+          "id": "medio-cielo",
+          "name": "Medio Cielo",
+          "radixSign": "ariete",
+          "sign": "acquario",
+          "receivers": [
+            "mercurio",
+            "venere"
+          ],
+          "empty": false
+        },
+        {
+          "id": "sole",
+          "name": "Sole",
+          "radixSign": "pesci",
+          "sign": "capricorno",
+          "receivers": [
+            "saturno"
+          ],
+          "empty": true
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "radixSign": "leone",
+          "sign": "gemelli",
+          "receivers": [
+            "mercurio"
+          ],
+          "empty": true
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "radixSign": "acquario",
+          "sign": "sagittario",
+          "receivers": [
+            "giove"
+          ],
+          "empty": true
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "radixSign": "acquario",
+          "sign": "sagittario",
+          "receivers": [
+            "giove"
+          ],
+          "empty": true
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "radixSign": "ariete",
+          "sign": "acquario",
+          "receivers": [
+            "mercurio",
+            "venere"
+          ],
+          "empty": false
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "radixSign": "leone",
+          "sign": "gemelli",
+          "receivers": [
+            "mercurio"
+          ],
+          "empty": true
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "radixSign": "ariete",
+          "sign": "acquario",
+          "receivers": [
+            "mercurio",
+            "venere"
+          ],
+          "empty": false
+        }
+      ]
+    },
+    "warnings": []
+  },
+  "Napoli 1968, ora ignota, al 2026-12-06": {
+    "input": {
+      "date": "2026-12-06",
+      "time": "12:00",
+      "timezone": "Europe/Rome"
+    },
+    "time": {
+      "julianDayUT": 2461380.9583333335,
+      "utc": "2026-12-06T11:00:00Z",
+      "local": "2026-12-06T12:00:00+01:00",
+      "offsetMinutes": 60,
+      "timeKnown": true
+    },
+    "yearsCompleted": 58,
+    "year": {
+      "start": "2026-03-12T13:37+01:00",
+      "end": "2027-03-12T19:12+01:00"
+    },
+    "lilly": {
+      "source": "Lilly, Christian Astrology (1647), capp. CLXVI-CLXVII, pp. 715-720: un segno per anno, grado e minuto del radix (p. 716), gli anni compiuti (p. 718), l'anno dal ritorno del Sole (p. 716), le mensili in tredici parti (p. 716), il signore dell'anno (p. 720), i luoghi ilegiaci (p. 718)",
+      "month": {
+        "index": 10,
+        "start": "2026-11-20T10:06+01:00",
+        "end": "2026-12-18T12:23+01:00"
+      },
+      "points": [
+        {
+          "id": "sole",
+          "name": "Sole",
+          "radix": 351.9414789056108,
+          "longitude": 291.9414789056109,
+          "sign": "capricorno",
+          "signDegree": 21.941478905610893,
+          "monthSign": "bilancia",
+          "hylegiacal": true
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "radix": 141.45872680583506,
+          "longitude": 81.45872680583511,
+          "sign": "gemelli",
+          "signDegree": 21.458726805835113,
+          "monthSign": "pesci",
+          "hylegiacal": true
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "radix": 324.4163996956767,
+          "longitude": 264.4163996956768,
+          "sign": "sagittario",
+          "signDegree": 24.416399695676773,
+          "monthSign": "vergine",
+          "hylegiacal": false
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "radix": 326.17374966516974,
+          "longitude": 266.1737496651699,
+          "sign": "sagittario",
+          "signDegree": 26.173749665169908,
+          "monthSign": "vergine",
+          "hylegiacal": false
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "radix": 18.446432719256798,
+          "longitude": 318.4464327192568,
+          "sign": "acquario",
+          "signDegree": 18.44643271925679,
+          "monthSign": "scorpione",
+          "hylegiacal": false
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "radix": 148.2534455380518,
+          "longitude": 88.25344553805189,
+          "sign": "gemelli",
+          "signDegree": 28.253445538051892,
+          "monthSign": "pesci",
+          "hylegiacal": false
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "radix": 12.423510767533989,
+          "longitude": 312.423510767534,
+          "sign": "acquario",
+          "signDegree": 12.423510767534026,
+          "monthSign": "scorpione",
+          "hylegiacal": false
+        }
+      ],
+      "cusps": []
+    },
+    "valens": {
+      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
+      "note": "Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
+      "currentYear": 59,
+      "points": [
+        {
+          "id": "sole",
+          "name": "Sole",
+          "radixSign": "pesci",
+          "sign": "capricorno",
+          "receivers": [
+            "saturno"
+          ],
+          "empty": true
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "radixSign": "leone",
+          "sign": "gemelli",
+          "receivers": [
+            "mercurio"
+          ],
+          "empty": true
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "radixSign": "acquario",
+          "sign": "sagittario",
+          "receivers": [
+            "giove"
+          ],
+          "empty": true
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "radixSign": "acquario",
+          "sign": "sagittario",
+          "receivers": [
+            "giove"
+          ],
+          "empty": true
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "radixSign": "ariete",
+          "sign": "acquario",
+          "receivers": [
+            "mercurio",
+            "venere"
+          ],
+          "empty": false
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "radixSign": "leone",
+          "sign": "gemelli",
+          "receivers": [
+            "mercurio"
+          ],
+          "empty": true
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "radixSign": "ariete",
+          "sign": "acquario",
+          "receivers": [
+            "mercurio",
+            "venere"
+          ],
+          "empty": false
+        }
+      ]
+    },
+    "warnings": [
+      "Ora di nascita ignota: il ritorno del Sole che apre l'anno può scostarsi di dodici ore, e senza Ascendente non ci sono cuspidi, Medio Cielo, Parte di Fortuna né signore dell'anno."
+    ]
+  }
+}

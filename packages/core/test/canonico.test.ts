@@ -10,6 +10,7 @@ import {
   formatHoraryCompact,
   formatPassagesCompact,
   formatReturnCompact,
+  formatProfectionsCompact,
   formatSignCourseCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
@@ -23,6 +24,7 @@ import { resolveTime } from '../src/time.js';
 import { initEphemeris, resetEphemerisCache } from '../src/ephemeris.js';
 import { computeHoraryLilly } from '../src/oraria-lilly.js';
 import { computeReturn } from '../src/rivoluzioni.js';
+import { computeProfections } from '../src/profezioni.js';
 import { computeJyotisha } from '../src/jyotisha.js';
 import { computePanchanga } from '../src/panchanga.js';
 import { computeSky } from '../src/sky.js';
@@ -174,6 +176,8 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   // La solare nel luogo di nascita, con le aggiunte di Lilly; la lunare di
   // Morin dove il nativo si trova; la solare senza ora, senza case.
   rivoluzioni: () => rivoluzioni(),
+  // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
+  profezioni: () => profezioni(),
   oraria: () => ({
     'Roma 2026-10-27 22:15, settima casa': computeHoraryLilly(
       { date: '2026-10-27', time: '22:15', timezone: 'Europe/Rome' },
@@ -225,6 +229,21 @@ function rivoluzioni() {
     'solare 2026, ora ignota': computeReturn(
       computeNatalChart({ ...NAPOLI, time: undefined }, E),
       { kind: 'solare', year: 2026 },
+      E,
+    ),
+  };
+}
+
+function profezioni() {
+  return {
+    'Napoli 1968, al 2026-12-06': computeProfections(
+      computeNatalChart(NAPOLI, E),
+      { date: '2026-12-06', time: '12:00', timezone: 'Europe/Rome' },
+      E,
+    ),
+    'Napoli 1968, ora ignota, al 2026-12-06': computeProfections(
+      computeNatalChart({ ...NAPOLI, time: undefined }, E),
+      { date: '2026-12-06', time: '12:00', timezone: 'Europe/Rome' },
       E,
     ),
   };
@@ -289,6 +308,11 @@ describe('il fascicolo canonico', () => {
       formatReturnCompact(natale, r['lunare dal 2026-10-20, a Roma']),
     ].join('\n\n════════\n\n');
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/rivoluzioni.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto delle profezioni', async () => {
+    const testo = formatProfectionsCompact(computeNatalChart(NAPOLI, E), profezioni()['Napoli 1968, al 2026-12-06']);
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/profezioni.txt');
   });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {

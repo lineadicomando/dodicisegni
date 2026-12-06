@@ -1,0 +1,38 @@
+PROFEZIONI — 2026-12-06 12:00 (Europe/Rome, UTC+01:00)
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Anni compiuti: 58 | anno solare dal 2026-03-12 16:07 al 2027-03-12 21:42 (dal ritorno del Sole)
+
+LILLY
+Fonte: Lilly, Christian Astrology (1647), capp. CLXVI-CLXVII, pp. 715-720: un segno per anno, grado e minuto del radix (p. 716), gli anni compiuti (p. 718), l'anno dal ritorno del Sole (p. 716), le mensili in tredici parti (p. 716), il signore dell'anno (p. 720), i luoghi ilegiaci (p. 718)
+Mese profezionale 10 di 13: dal 2026-11-20 12:36 al 2026-12-18 14:52
+Signore dell'anno: Mercurio (Ascendente profetto a 10°30' del segno; il signore del segno dell'Ascendente profetto; da 15° del segno in su anche quello del segno seguente («if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104)
+Luogo          radix       profetto    mese
+Ascendente *   10°30' Leo  10°30' Gem  Pes
+Medio Cielo *  29°04' Ari  29°04' Acq  Sco
+Sole *         22°03' Pes  22°03' Cap  Bil
+Luna *         22°53' Leo  22°53' Gem  Pes
+Mercurio       24°31' Acq  24°31' Sag  Ver
+Venere         26°18' Acq  26°18' Sag  Ver
+Marte          18°31' Ari  18°31' Acq  Sco
+Giove          28°15' Leo  28°15' Gem  Pes
+Saturno        12°26' Ari  12°26' Acq  Sco
+Fortuna *      11°21' Cap  11°21' Sco  Leo
+* luogo ilegiaco (p. 718)
+Cuspidi profette (placidus): 1. 10°30' Gem  2. 1°26' Can  3. 27°07' Can  4. 29°04' Leo  5. 5°29' Bil  6. 10°29' Sco  7. 10°30' Sag  8. 1°26' Cap  9. 27°07' Cap  10. 29°04' Acq  11. 5°29' Ari  12. 10°29' Tor
+
+VALENTE
+Fonte: Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)
+Anno corrente: 59
+Ascendente     Leo → Gem  vuoto, al signore Mercurio
+Medio Cielo    Ari → Acq  a Mercurio, Venere
+Sole           Pes → Cap  vuoto, al signore Saturno
+Luna           Leo → Gem  vuoto, al signore Mercurio
+Mercurio       Acq → Sag  vuoto, al signore Giove
+Venere         Acq → Sag  vuoto, al signore Giove
+Marte          Ari → Acq  a Mercurio, Venere
+Giove          Leo → Gem  vuoto, al signore Mercurio
+Saturno        Ari → Acq  a Mercurio, Venere
+Nota: Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.
+
+AVVERTENZE
+- Tema natale: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

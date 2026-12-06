@@ -61,6 +61,7 @@ import type {
   Zodiac,
   ZodiacOptions,
   ReturnChart,
+  Profections,
   GrahaStates,
   GrahaArudhas,
 } from './types.js';
@@ -274,6 +275,62 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
   }
 
   lines.push(...warningLines([...ret.warnings, ...chart.warnings], natal.warnings));
+  return lines.join('\n');
+}
+
+/**
+ * Rende le profezioni: Lilly e Valente in due sezioni, mai fuse, ciascuna con
+ * la sua fonte. Gli istanti dell'anno e del mese nel fuso dell'istante chiesto.
+ */
+export function formatProfectionsCompact(natal: NatalChart, profections: Profections): string {
+  const { input, time, lilly, valens } = profections;
+  const quando = time.timeKnown
+    ? `${input.date} ${input.time} (${clockLabel(input.timezone, time)})`
+    : `${input.date} (mezzogiorno locale)`;
+  const lines = [
+    `PROFEZIONI — ${quando}`,
+    birthLine(natal),
+    `Anni compiuti: ${profections.yearsCompleted} | anno solare dal ${istanteLocale(profections.year.start)} al ${istanteLocale(profections.year.end)} (dal ritorno del Sole)`,
+    '',
+    'LILLY',
+    `Fonte: ${lilly.source}`,
+    `Mese profezionale ${lilly.month.index} di 13: dal ${istanteLocale(lilly.month.start)} al ${istanteLocale(lilly.month.end)}`,
+  ];
+  if (lilly.lordOfYear) {
+    lines.push(
+      `Signore dell'anno: ${lilly.lordOfYear.lords.map(bodyName).join(' e ')} ` +
+        `(Ascendente profetto a ${formatDegrees(lilly.lordOfYear.ascendantDegree)} del segno; ${lilly.lordOfYear.rule})`,
+    );
+  }
+  lines.push(`${'Luogo'.padEnd(14)} ${'radix'.padEnd(11)} ${'profetto'.padEnd(11)} mese`);
+  for (const point of lilly.points) {
+    lines.push(
+      `${`${point.name}${point.hylegiacal ? ' *' : ''}`.padEnd(14)} ${formatZodiacal(point.radix).padEnd(11)} ` +
+        `${formatZodiacal(point.longitude).padEnd(11)} ${SIGN_ABBR[point.monthSign]}`,
+    );
+  }
+  lines.push('* luogo ilegiaco (p. 718)');
+  if (lilly.cusps.length > 0) {
+    lines.push(
+      `Cuspidi profette (${lilly.houseSystem ?? ''}): ` +
+        lilly.cusps.map((cusp) => `${cusp.house}. ${formatZodiacal(cusp.longitude)}`).join('  '),
+    );
+  }
+
+  lines.push(
+    '',
+    'VALENTE',
+    `Fonte: ${valens.source}`,
+    `Anno corrente: ${valens.currentYear}`,
+    ...valens.points.map(
+      (point) =>
+        `${point.name.padEnd(14)} ${SIGN_ABBR[point.radixSign]} → ${SIGN_ABBR[point.sign]}  ` +
+        `${point.empty ? `vuoto, al signore ${bodyName(point.receivers[0] as BodyId)}` : `a ${point.receivers.map(bodyName).join(', ')}`}`,
+    ),
+    `Nota: ${valens.note}`,
+  );
+
+  lines.push(...warningLines(profections.warnings, natal.warnings));
   return lines.join('\n');
 }
 
@@ -533,6 +590,11 @@ function chiSiAvvicina(approaching: readonly ('body' | 'other')[], lui: string, 
 }
 
 /** Lo scarto da Greenwich scritto in un istante ISO, per esempio `UTC+01:00`. */
+/** Un istante locale del motore, `2026-03-12T16:07+01:00`, reso `2026-03-12 16:07`. */
+function istanteLocale(iso: string): string {
+  return iso.slice(0, 16).replace('T', ' ');
+}
+
 function scartoIso(iso: string): string {
   const scarto = /[+-]\d{2}:\d{2}$/.exec(iso)?.[0] ?? '+00:00';
   return `UTC${scarto}`;

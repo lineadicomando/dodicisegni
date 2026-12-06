@@ -26,6 +26,13 @@ export {
   SOLAR_RETURN_SOURCE,
 } from './rivoluzioni.js';
 export {
+  computeProfections,
+  LILLY_LORD_OF_YEAR_RULE,
+  LILLY_PROFECTION_SOURCE,
+  VALENS_PROFECTION_NOTE,
+  VALENS_PROFECTION_SOURCE,
+} from './profezioni.js';
+export {
   classifyLilly,
   computeHoraryLilly,
   HORARY_LILLY_READINGS,
@@ -266,6 +273,7 @@ export {
   formatHoraryCompact,
   formatSignCourseCompact,
   formatReturnCompact,
+  formatProfectionsCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -392,6 +400,12 @@ export type {
   ReturnPlace,
   ReturnPlaceConvention,
   ReturnRequest,
+  LillyProfection,
+  ProfectedPoint,
+  ProfectionPointId,
+  Profections,
+  ValensProfection,
+  ValensProfectedPoint,
   TransitingBody,
   TransitingPointId,
   TransitMoment,

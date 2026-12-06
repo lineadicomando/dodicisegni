@@ -152,6 +152,30 @@ describe('le rivoluzioni', () => {
   });
 });
 
+describe('le profezioni', () => {
+  it('dicono Lilly e Valente in due sezioni, all\'istante chiesto', async () => {
+    const { out, codice } = await cli(...NASCITA, '--profezioni', '--on', '2027-01-01', '--at', '12:00');
+    expect(codice).toBe(0);
+    expect(out).toMatch(/^PROFEZIONI — 2027-01-01 12:00/);
+    expect(out).toContain('Anni compiuti: 58');
+    expect(out).toContain('\nLILLY\n');
+    expect(out).toContain('\nVALENTE\n');
+    expect(out).toContain("Signore dell'anno");
+    const json = await cli(...NASCITA, '--profezioni', '--json');
+    expect(JSON.parse(json.out)).toHaveProperty('profections.lilly');
+  });
+
+  it.each([
+    [['--profezioni', '--rivoluzione', 'solare'], 'quadro a sé'],
+    [['--profezioni', '--transits'], 'quadro a sé'],
+    [['--profezioni', '--dignita', 'lilly'], '--dignita'],
+  ])('rifiutano %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+});
+
 describe('gli argomenti', () => {
   it('una coordinata negativa si scrive anche staccata', async () => {
     const { out, codice } = await cli('--date', '1968-03-12', '--time', '14:30', '--lat', '-33.9', '--lon', '-74', '--tz', 'America/New_York');
