@@ -23,10 +23,12 @@ disegnare la sinastria con **metà delle orbite natali** e di dare nella griglia
 il motore usa già la tavola di Greene come «predefinita di Astrodienst». Da scegliere col proprietario.
 
 
-**Davison, 6 dicembre 2026**: la copia scaricata da Scribd è una traduzione automatica in bulgaro e
-non si cita; vi si legge (p. 56 del PDF) una regola approssimata, «circa due o tre gradi» ai maggiori e
-uno o due in più coi luminari, da confermare sull'originale inglese (in prestito, `synastry00rona`).
-Il proprietario ha scelto di aspettare Davison.
+**Davison, letto il 6 dicembre 2026** (`texts/occidentale/davison-synastry-1977`, copia inglese da
+Scribd, senza numeri di pagina): cap. 6 (p. 56 del PDF), «not to allow more than about two or three
+degrees of orb for the conjunction, sextile, square, trine and opposition adding perhaps a degree or two
+more if the luminaries are involved. All other aspects should be within about a degree and a half». È
+una regola approssimata, con due intervalli: per farne un'orbita del motore serve scegliere un valore
+dentro ciascuno (2° o 3°; uno o due in più coi luminari), e la scelta è del proprietario.
 
 
 **Superfici**: la skill `nuova-funzione`; un disegno probabile, la bi-ruota dei due temi

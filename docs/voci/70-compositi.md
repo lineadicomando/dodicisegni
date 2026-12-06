@@ -29,7 +29,10 @@ parte (p. 12), da scegliere col proprietario; le case dal Medio Cielo composito 
 geocentrica della residenza della coppia, «any house system», negli esempi Koch (p. 15); l'Ascendente
 medio come punto a sé. **Caso di prova**: l'esempio svolto di pp. 14-15 (le posizioni delle due persone e
 il composito al primo) e la cuspide I 17°27' ♋ per MC 27°20' ♓ a 41°36' (pp. 16-17). Il composito di Hand è
-pronto per il codice; il tema di Davison aspetta Davison in inglese.
+pronto per il codice. Il tema di Davison aspetta il suo metodo: la copia inglese di *Synastry* da Scribd
+(`texts/occidentale/davison-synastry-1977`) lo annuncia nel cap. 4 ma si ferma prima dei capitoli che lo
+spiegano; il libro intero è in prestito (`synastry00rona`). Le pagine di Hand si citano dalla copia di
+Internet Archive (p. stampata = p. del PDF − 14).
 
 
 **Superfici**: la skill `nuova-funzione`. **Cifra**: la terza. **Verifica**: un composito
