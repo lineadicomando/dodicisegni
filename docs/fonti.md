@@ -46,6 +46,11 @@ ricerca che l'ha trovato.
   Una copia va guardata prima di fidarsene: una delle due di Davison era una traduzione automatica,
   l'altra incompleta. La ricerca pubblica di Scribd risponde solo dal browser (da `curl` dà una
   verifica anti-robot); nell'account del proprietario non si entra.
+- **Un libro solo in prestito** su archive.org il proprietario lo fotografa a schermate (due pagine
+  per schermata) in `in_entrata/`. Si riuniscono in `scansione.pdf` senza perdita, in ordine di ora,
+  dopo aver tolto i doppioni (due schermate vicine quasi identiche) e verificato l'ordine sui numeri
+  delle testatine letti con l'OCR. La scheda dice la formula fra pagina del PDF e pagina stampata. Il
+  precedente è `occidentale/davison-synastry-1983`.
 - **Una scansione porta sempre il suo testo**: l'OCR quando c'è, convertito
   in `.txt` quando la fonte è HTML, perché si possa cercare con `grep`.
 

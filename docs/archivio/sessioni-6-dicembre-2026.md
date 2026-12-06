@@ -1,6 +1,6 @@
 # Le sessioni del 6 dicembre 2026
 
-Voci 66-70, dalla 0.44.1 alla 0.46.2, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73. Archiviate da
+Voci 66-70 e 74, dalla 0.44.1 alla 0.47.0, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73. Archiviate da
 `docs/sessioni.md` il 6 dicembre 2026.
 
 - **6 dicembre 2026, voce 66, 0.44.1.** Le rivoluzioni (`rivoluzioni.ts`): l'istante col metodo di Newton fino al
@@ -56,3 +56,9 @@ Voci 66-70, dalla 0.44.1 alla 0.46.2, l'apertura delle 75-77 e la ricerca delle 
   delle previsioni datate (`docs/decisioni.md`, *Il sito, la lingua e il progetto*): voci 75 (rivoluzioni),
   76 (relazioni, con una riga sui dati della seconda persona) e 77 (transiti, con un autore). Elezione e Cielo
   restano senza prompt (`docs/esaminato.md`).
+- **6 dicembre 2026, voce 74, 0.47.0.** Letta sull'immagine la p. 175 di Kroll (IV.11, rr. 11-14: «τὰ δ'
+  κέντρα χρηματίζειν καὶ ἀπολύειν ἀπ' αὐτῶν τοὺς ἐνιαυτούς») e trascritta. `valensProfection` aggiunge
+  Discendente e Fondo Cielo, i segni opposti ad Ascendente e Medio Cielo; senza ora di nascita mancano tutti e
+  quattro. Nell'esempio di IV.11 il Discendente nei Pesci va nel Capricorno, a Venere. Il canonico
+  `profezioni` cambia: seconda cifra. Le rr. 34-37 (dall'oroscopo per la vita, dal Sole per la gloria) non
+  entrano: il motore dà tutti i punti.

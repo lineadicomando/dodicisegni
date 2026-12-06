@@ -7,27 +7,25 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 6 dicembre 2026: versione **0.47.1** (tag `v0.47.1`), **non ancora pubblicata**: in rete c'è la
-0.47.0 (anche il servizio `motore`). `git status -sb` deve dire che `main` è
-allineato a `origin`, o avanti dei soli commit della sessione; altro è lavoro lasciato a metà. Push e
-deploy li chiede il proprietario (`CLAUDE.local.md`).
+Al 6 dicembre 2026: **0.47.1** (tag `v0.47.1`), su `origin` ma **non ancora in rete**: lì c'è la 0.47.0,
+anche nel servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb`
+deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
-Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria e sezione Relazioni,
-0.46.2), 68 (direzioni primarie, profezioni dirette, Placido: 0.44.3-0.46.0), 67 (profezioni, 0.44.2),
-66 (rivoluzioni, 0.44.1).
+Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69
+(sinastria e sezione Relazioni, 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0).
 
-**Da dove si riprende**: il prompt per un'AI fuori dal natale e dall'oraria: la 75 (rivoluzioni,
-chiede le pagine di Lilly sul giudizio dell'anno), la 76 (relazioni), la 77 (transiti, con un autore da
-leggere: Hand o Lilly). Le altre aspettano libri: la 72 Pingree, la 73 Bradley. Poi l'allineamento di
-dodicicase.
+**Da dove si riprende**: i prompt per un'AI fuori dal natale e dall'oraria. La 75 (rivoluzioni) chiede
+le pagine di Lilly sul giudizio dell'anno, la 76 (relazioni) il cap. 10 di Davison, la 77 (transiti) un
+autore da leggere, Hand o Lilly. La 72 (Pingree) e la 73 (Bradley) aspettano libri solo in prestito su
+archive.org: il proprietario può fotografarli a schermate come il Davison (`docs/fonti.md`). Poi
+l'allineamento di dodicicase.
 
 **dodicicase** si allinea in una sessione sua (l'oraria nel suo pannello è la voce 23 del suo
-`TODO.md`). Il servizio `motore` è ricostruito a ogni deploy. Dodicicase non conosce niente dalla
-0.41.0: nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il
-cartiglio della figura, le ascensioni a sud e oltre i 78°30'; e le rotte nuove `/api/returns`,
-`/api/profections` (con `directions=true`), `/api/directions`, `/api/placidus`, `/api/composite`,
-`/api/synastry`, `/api/davison`; dalla 0.47.0 Discendente e Fondo Cielo fra i punti di Valente in
-`/api/profections`.
+`TODO.md`); il servizio `motore` si ricostruisce a ogni deploy. Non conosce niente dalla 0.41.0:
+nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il cartiglio
+della figura, le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profections` (con
+`directions=true` e, dalla 0.47.0, Discendente e Fondo Cielo fra i punti di Valente), `/api/directions`,
+`/api/placidus`, `/api/composite`, `/api/synastry`, `/api/davison`.
 
 ## Le voci
 

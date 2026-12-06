@@ -7,7 +7,7 @@ documenti che giudicano. La regola è in `docs/decisioni.md`, *Il sito, la lingu
 in due sezioni) e `formatCompositeCompact` (Hand), servite da `/api/synastry` e `/api/composite` con
 `format=compact`. Gli autori sono tre, e il motore ne segue i testi (`docs/decisioni.md`, *Le
 tecniche del tema natale*, *Relazioni*). Dalla 0.47.1 c'è anche il tema di relazione di Davison
-(`formatDavisonCompact`, `/api/davison`), una figura intera, con le sue pagine di lettura nel cap. 10:
+(`formatDavisonCompact`, `/api/davison`), una figura intera, che Davison legge nel cap. 10 (pp. 249-313, `texts/occidentale/davison-synastry-1983`):
 il documento deve dire come si legge accanto alla sinastria e al composito.
 
 ## Da fare

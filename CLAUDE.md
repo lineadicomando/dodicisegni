@@ -25,7 +25,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 
 | | |
 |---|---|
-| `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP. Le tecniche del tema un modulo ciascuna: `rivoluzioni`, `profezioni`, `direzioni` (con `promittori`), `placido`, `sinastria`, `composito` |
+| `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP. Le tecniche del tema un modulo ciascuna: `rivoluzioni`, `profezioni`, `direzioni` (con `promittori`), `placido`, `sinastria`, `composito`, `davison` |
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni, SVG e PNG: la ruota (`wheel`, `svg`), il quadro vedico (`quadro`), la figura di Lilly (`figura`) e la linea del corso (`corso`). Non dipende da `core` |
 | `packages/lettura` | il tema più le istruzioni per leggerlo: un documento per sistema, più l'oraria. Non dipende da `core` |
