@@ -322,6 +322,9 @@ Profezioni
                         quelle per segni interi di Valente (Anthologiae IV.11),
                         in due sezioni. Vogliono i dati di nascita; l'istante
                         con --on e --at nel fuso di nascita, se omessi adesso
+  --dirette             Con --profezioni: le profezioni dirette di Lilly (pp.
+                        718-725), i cinque luoghi ilegiaci diretti ai
+                        promittori dell'anno, coi giorni dal ritorno del Sole
 
 ${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --elezione            Ore planetarie, Ascendente e vuoti di corso della Luna
@@ -510,6 +513,7 @@ function main(argv: string[]): number {
       'transit-lon': { type: 'string' },
       rivoluzione: { type: 'string' },
       profezioni: { type: 'boolean', default: false },
+      dirette: { type: 'boolean', default: false },
       anno: { type: 'string' },
       'presenza-lat': { type: 'string' },
       'presenza-lon': { type: 'string' },
@@ -903,7 +907,10 @@ function main(argv: string[]): number {
     const moment: TransitMoment = values.on
       ? { date: values.on, timezone: birth.timezone, ...(values.at ? { time: values.at } : {}) }
       : currentMoment(birth.timezone);
-    const profezioni = computeProfections(chart, moment, values.ephe ? { ephemerisPath: values.ephe } : {});
+    const profezioni = computeProfections(chart, moment, {
+      ...(values.ephe ? { ephemerisPath: values.ephe } : {}),
+      directions: values.dirette,
+    });
     process.stdout.write(
       values.json
         ? `${JSON.stringify({ chart, profections: profezioni }, null, 2)}\n`

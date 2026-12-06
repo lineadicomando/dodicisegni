@@ -26,6 +26,14 @@ describe('/api/profections', () => {
     expect(intestazioni['cache-control']).toBe('private, max-age=86400');
   });
 
+  it('con directions=true aggiunge le dirette di Lilly', async () => {
+    const { risposta } = chiama(`${NATO}&profectionDate=2026-07-15&directions=true`);
+    const { profections } = (await risposta.json()) as { profections: Profections };
+    expect(profections.lilly.directions?.list.length).toBeGreaterThan(10);
+    const senza = (await chiama(`${NATO}&profectionDate=2026-07-15`).risposta.json()) as { profections: Profections };
+    expect(senza.profections.lilly.directions).toBeUndefined();
+  });
+
   it('senza istante calcola adesso e non si fa conservare', () => {
     expect(chiama(NATO).intestazioni['cache-control']).toBe('no-store');
   });
@@ -36,6 +44,7 @@ describe('/api/profections', () => {
     ['&profectionTimezone=Europe/Milano', 'FUSO_PROFEZIONE_NON_VALIDO'],
     ['&profectionDate=1980-01-01', 'DATA_NON_VALIDA'],
     ['&zodiac=siderale', 'ZODIACO_NON_TROPICALE'],
+    ['&directions=si', 'PARAMETRO_NON_VALIDO'],
   ])('rifiuta %s con %s', (query, code) => {
     let sollevato: unknown;
     try {

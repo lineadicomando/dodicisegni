@@ -27,6 +27,8 @@ export {
 } from './rivoluzioni.js';
 export {
   computeProfections,
+  LILLY_DIRECTIONS_NOTE,
+  LILLY_DIRECTIONS_SOURCE,
   LILLY_LORD_OF_YEAR_RULE,
   LILLY_PROFECTION_SOURCE,
   VALENS_PROFECTION_NOTE,
@@ -143,6 +145,7 @@ export {
   lillyReceptionsOf,
   lillyRulersAt,
   lillyTermRuler,
+  lillyTerms,
   lillyTriplicityRuler,
   type LillyDignity,
   type LillyPlanet,
@@ -402,6 +405,9 @@ export type {
   ReturnRequest,
   LillyProfection,
   ProfectedPoint,
+  DirectedProfection,
+  DirectionPromittor,
+  LillyDirections,
   ProfectionPointId,
   Profections,
   ValensProfection,

@@ -178,6 +178,14 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   rivoluzioni: () => rivoluzioni(),
   // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
   profezioni: () => profezioni(),
+  // Le dirette in un file loro: un'opzione chiesta per nome aggiunge un file.
+  'profezioni-dirette': () => ({
+    'Napoli 1968, al 2026-12-06': computeProfections(
+      computeNatalChart(NAPOLI, E),
+      { date: '2026-12-06', time: '12:00', timezone: 'Europe/Rome' },
+      { ...E, directions: true },
+    ).lilly.directions,
+  }),
   oraria: () => ({
     'Roma 2026-10-27 22:15, settima casa': computeHoraryLilly(
       { date: '2026-10-27', time: '22:15', timezone: 'Europe/Rome' },

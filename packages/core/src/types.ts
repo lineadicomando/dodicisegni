@@ -2827,6 +2827,45 @@ export interface LillyProfection {
   cusps: Array<{ house: number; longitude: number; sign: ZodiacSign; signDegree: number }>;
   /** Il signore dell'anno (p. 720). Assente senza Ascendente. */
   lordOfYear?: { lords: BodyId[]; ascendantDegree: number; rule: string };
+  /** Le profezioni dirette (pp. 720-725), solo se chieste. */
+  directions?: LillyDirections;
+}
+
+/** Che cosa incontra un luogo profetto diretto. */
+export interface DirectionPromittor {
+  kind: 'corpo' | 'aspetto' | 'antiscion' | 'contrantiscion' | 'termine' | 'cuspide';
+  /** Il pianeta, per corpi, aspetti, antiscia e termini. */
+  body?: BodyId;
+  /** Per gli aspetti. */
+  aspect?: 'sestile' | 'quadrato' | 'trigono' | 'opposizione';
+  /** Per gli aspetti fuori dall'opposizione: destro si toglie, sinistro si aggiunge (pp. 510-511). */
+  side?: 'destro' | 'sinistro';
+  /** Per le cuspidi. */
+  house?: number;
+  /** Il promittore detto per esteso, es. «trigono destro di Saturno». */
+  label: string;
+}
+
+/** Un luogo ilegiaco profetto che raggiunge un promittore nell'anno. */
+export interface DirectedProfection {
+  significator: ProfectionPointId;
+  promittor: DirectionPromittor;
+  /** Il luogo del promittore nella figura profezionale. */
+  longitude: number;
+  /** La distanza promittore − significatore, in [0, 30). */
+  arc: number;
+  /** I giorni dall'inizio dell'anno profezionale: 30° fanno 365 g 5 h 49 m (p. 721). */
+  days: number;
+  /** L'istante, nel fuso dell'istante chiesto. */
+  date: string;
+}
+
+export interface LillyDirections {
+  source: string;
+  /** Ciò che non c'è e perché. */
+  note: string;
+  /** In ordine di significatore e di giorni. */
+  list: DirectedProfection[];
 }
 
 /** Un punto profetto per segni interi secondo Valente. */

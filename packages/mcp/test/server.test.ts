@@ -1066,6 +1066,14 @@ describe('compute_profections', () => {
     expect(text).toContain('\nVALENTE\n');
   });
 
+  it('con directions aggiunge le dirette di Lilly', async () => {
+    const result = await client.callTool({
+      name: 'compute_profections',
+      arguments: { ...NASCITA, at_date: '2027-01-01', directions: true },
+    });
+    expect(textOf(result)).toContain('PROFEZIONI DIRETTE (LILLY)');
+  });
+
   it('senza at_date prende adesso', async () => {
     const result = await client.callTool({ name: 'compute_profections', arguments: { ...NASCITA, format: 'json' } });
     const { profections } = JSON.parse(textOf(result)) as { profections: { input: { date: string } } };

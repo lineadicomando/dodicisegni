@@ -1,4 +1,5 @@
 import { computeNatalChart, computeProfections, formatProfectionsCompact } from '@dodicisegni/core';
+import { error } from '@sveltejs/kit';
 import { placeLabel, readBirth, readChartOptions } from '#lib/server/birth.js';
 import { toHttpError } from '#lib/server/errors.js';
 import { readFormat, testo } from '#lib/server/formato.js';
@@ -27,6 +28,12 @@ import type { RequestHandler } from './$types';
  * adesso. Senza l'ora di nascita restano i corpi: niente Ascendente, Medio
  * Cielo, cuspidi, Parte di Fortuna né signore dell'anno.
  *
+ * Con `directions=true` si aggiungono le profezioni dirette di Lilly (pp.
+ * 718-725): i cinque luoghi ilegiaci diretti ai promittori che incontrano
+ * nell'anno (i sette coi loro aspetti destri e sinistri, antiscia,
+ * contrantiscia, l'inizio dei termini, le cuspidi), coi giorni dal ritorno del
+ * Sole e la data. Le stelle fisse no: la risposta lo dice.
+ *
  * Risponde col tema **e** le profezioni; `format=compact` dà la tabella di
  * testo del server MCP.
  */
@@ -37,7 +44,11 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const { birth, place } = readBirth(parameters);
     const chart = computeNatalChart(birth, readChartOptions(parameters));
     const { moment, explicit } = resolveProfectionMoment(parameters, birth.timezone);
-    const profections = computeProfections(chart, moment);
+    const directions = parameters.get('directions');
+    if (directions !== null && directions !== 'true' && directions !== 'false') {
+      throw error(400, '"directions" vuole true oppure false.', { code: 'PARAMETRO_NON_VALIDO' });
+    }
+    const profections = computeProfections(chart, moment, { directions: directions === 'true' });
 
     setHeaders({ 'cache-control': explicit ? 'private, max-age=86400' : 'no-store' });
     if (formato === 'compact') {

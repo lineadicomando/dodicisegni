@@ -1,0 +1,753 @@
+{
+  "Napoli 1968, al 2026-12-06": {
+    "source": "Lilly, Christian Astrology (1647), pp. 718-725: i cinque luoghi ilegiaci della figura profezionale diretti ai promittori; la distanza promittore − significatore, mai oltre 30° (p. 720); 30° = 365 g 5 h 49 m, 1° = 12 g 4 h 12 m (p. 721); aspetti sinistri aggiunti e destri tolti (pp. 510-511); i giorni dall'inizio dell'anno profezionale, cioè dal ritorno del Sole (p. 716)",
+    "note": "I promittori sono i sette, coi loro aspetti tolemaici destri e sinistri, antiscia e contrantiscia, l'inizio dei termini (al grado intero dove finisce il termine prima, come per Marte e Saturno a p. 723) e le cuspidi della figura profezionale. Non ci sono le stelle fisse, che Lilly usa a p. 725 senza dire se si profettino, né Nodi e Parte di Fortuna, che non gettano raggi (pp. 510-511).",
+    "list": [
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "saturno",
+          "aspect": "trigono",
+          "side": "sinistro",
+          "label": "trigono sinistro di Saturno"
+        },
+        "longitude": 72.43609222464124,
+        "arc": 1.9329238819248076,
+        "days": 23.532856082742377,
+        "date": "2026-04-05T05:54+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "termine",
+          "body": "venere",
+          "label": "termine di Venere in gemelli"
+        },
+        "longitude": 74,
+        "arc": 3.4968316572835647,
+        "days": 42.573035030477634,
+        "date": "2026-04-24T06:52+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "marte",
+          "aspect": "trigono",
+          "side": "sinistro",
+          "label": "trigono sinistro di Marte"
+        },
+        "longitude": 78.52453805762002,
+        "arc": 8.021369714903585,
+        "days": 97.65813380055151,
+        "date": "2026-06-18T08:55+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "termine",
+          "body": "saturno",
+          "label": "termine di Saturno in gemelli"
+        },
+        "longitude": 81,
+        "arc": 10.496831657283565,
+        "days": 127.79625262307022,
+        "date": "2026-07-18T12:14+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "corpo",
+          "body": "luna",
+          "label": "Luna"
+        },
+        "longitude": 82.88587347423572,
+        "arc": 12.382705131519288,
+        "days": 150.75628197262589,
+        "date": "2026-08-10T11:16+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "mercurio",
+          "aspect": "opposizione",
+          "label": "opposizione di Mercurio"
+        },
+        "longitude": 84.51819992291121,
+        "arc": 14.015031580194773,
+        "days": 170.62944084657084,
+        "date": "2026-08-30T08:13+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "termine",
+          "body": "marte",
+          "label": "termine di Marte in gemelli"
+        },
+        "longitude": 85,
+        "arc": 14.496831657283565,
+        "days": 176.4952341045517,
+        "date": "2026-09-05T05:00+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "opposizione",
+          "label": "opposizione di Venere"
+        },
+        "longitude": 86.30209714863213,
+        "arc": 15.798928805915693,
+        "days": 192.34793533663318,
+        "date": "2026-09-21T01:28+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "corpo",
+          "body": "giove",
+          "label": "Giove"
+        },
+        "longitude": 88.24185220626418,
+        "arc": 17.73868386354775,
+        "days": 215.96395924419156,
+        "date": "2026-10-14T16:15+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "termine",
+          "body": "marte",
+          "label": "termine di Marte in cancro"
+        },
+        "longitude": 90,
+        "arc": 19.496831657283565,
+        "days": 237.36896095640355,
+        "date": "2026-11-05T00:58+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "cuspide",
+          "house": 2,
+          "label": "cuspide della casa 2"
+        },
+        "longitude": 91.43165810872074,
+        "arc": 20.928489766004304,
+        "days": 254.7990338875046,
+        "date": "2026-11-22T11:18+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "giove",
+          "label": "antiscion di Giove"
+        },
+        "longitude": 91.75814779373582,
+        "arc": 21.25497945101938,
+        "days": 258.7739626686155,
+        "date": "2026-11-26T10:41+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "contrantiscion",
+          "body": "venere",
+          "label": "contrantiscion di Venere"
+        },
+        "longitude": 93.69790285136787,
+        "arc": 23.194734508651436,
+        "days": 282.3899865761739,
+        "date": "2026-12-20T01:29+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "contrantiscion",
+          "body": "mercurio",
+          "label": "contrantiscion di Mercurio"
+        },
+        "longitude": 95.48180007708879,
+        "arc": 24.978631734372357,
+        "days": 304.10848106623627,
+        "date": "2027-01-10T18:43+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "termine",
+          "body": "giove",
+          "label": "termine di Giove in cancro"
+        },
+        "longitude": 96,
+        "arc": 25.496831657283565,
+        "days": 310.4174331786258,
+        "date": "2027-01-17T02:08+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "luna",
+          "label": "antiscion di Luna"
+        },
+        "longitude": 97.11412652576428,
+        "arc": 26.610958183047842,
+        "days": 323.98163994018125,
+        "date": "2027-01-30T15:41+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "termine",
+          "body": "venere",
+          "label": "termine di Venere in pesci"
+        },
+        "longitude": 330,
+        "arc": 0.9282871830585009,
+        "days": 11.301660084315637,
+        "date": "2026-03-23T23:21+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "termine",
+          "body": "giove",
+          "label": "termine di Giove in pesci"
+        },
+        "longitude": 338,
+        "arc": 8.9282871830585,
+        "days": 108.6996230472786,
+        "date": "2026-06-29T09:54+02:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "termine",
+          "body": "mercurio",
+          "label": "termine di Mercurio in pesci"
+        },
+        "longitude": 344,
+        "arc": 14.9282871830585,
+        "days": 181.74809526950082,
+        "date": "2026-09-10T11:04+02:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "termine",
+          "body": "marte",
+          "label": "termine di Marte in pesci"
+        },
+        "longitude": 350,
+        "arc": 20.9282871830585,
+        "days": 254.79656749172304,
+        "date": "2026-11-22T11:14+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "sole",
+          "aspect": "sestile",
+          "side": "sinistro",
+          "label": "sestile sinistro di Sole"
+        },
+        "longitude": 352.0453558424356,
+        "arc": 22.973643025494084,
+        "days": 279.6982540651756,
+        "date": "2026-12-17T08:52+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "luna",
+          "aspect": "quadrato",
+          "side": "destro",
+          "label": "quadrato destro di Luna"
+        },
+        "longitude": 352.8858734742357,
+        "arc": 23.814160657294224,
+        "days": 289.93134221164905,
+        "date": "2026-12-27T14:28+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "mercurio",
+          "aspect": "quadrato",
+          "side": "sinistro",
+          "label": "quadrato sinistro di Mercurio"
+        },
+        "longitude": 354.5181999229112,
+        "arc": 25.44648710596971,
+        "days": 309.80450108559404,
+        "date": "2027-01-16T11:25+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "termine",
+          "body": "saturno",
+          "label": "termine di Saturno in pesci"
+        },
+        "longitude": 356,
+        "arc": 26.9282871830585,
+        "days": 327.84503971394525,
+        "date": "2027-02-03T12:24+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "quadrato",
+          "side": "sinistro",
+          "label": "quadrato sinistro di Venere"
+        },
+        "longitude": 356.30209714863213,
+        "arc": 27.23038433169063,
+        "days": 331.52299557565635,
+        "date": "2027-02-07T04:40+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "giove",
+          "aspect": "quadrato",
+          "side": "destro",
+          "label": "quadrato destro di Giove"
+        },
+        "longitude": 358.2418522062642,
+        "arc": 29.170139389322685,
+        "days": 355.1390194832147,
+        "date": "2027-03-02T19:27+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "termine",
+          "body": "saturno",
+          "label": "termine di Saturno in capricorno"
+        },
+        "longitude": 295,
+        "arc": 2.9546441575644167,
+        "days": 35.97204027839924,
+        "date": "2026-04-17T16:27+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "cuspide",
+          "house": 9,
+          "label": "cuspide della casa 9"
+        },
+        "longitude": 297.1165635471534,
+        "arc": 5.071207704717835,
+        "days": 61.740662525200015,
+        "date": "2026-05-13T10:53+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "termine",
+          "body": "saturno",
+          "label": "termine di Saturno in acquario"
+        },
+        "longitude": 300,
+        "arc": 7.954644157564417,
+        "days": 96.8457671302511,
+        "date": "2026-06-17T13:25+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "termine",
+          "body": "mercurio",
+          "label": "termine di Mercurio in acquario"
+        },
+        "longitude": 306,
+        "arc": 13.954644157564417,
+        "days": 169.8942393524733,
+        "date": "2026-08-29T14:35+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "termine",
+          "body": "venere",
+          "label": "termine di Venere in acquario"
+        },
+        "longitude": 312,
+        "arc": 19.954644157564417,
+        "days": 242.94271157469552,
+        "date": "2026-11-10T14:44+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "corpo",
+          "body": "saturno",
+          "label": "Saturno"
+        },
+        "longitude": 312.43609222464124,
+        "arc": 20.39073638220566,
+        "days": 248.252023367701,
+        "date": "2026-11-15T22:10+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "corpo",
+          "body": "marte",
+          "label": "Marte"
+        },
+        "longitude": 318.52453805762,
+        "arc": 26.479182215184437,
+        "days": 322.37730108551017,
+        "date": "2027-01-29T01:10+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "kind": "termine",
+          "body": "giove",
+          "label": "termine di Giove in acquario"
+        },
+        "longitude": 320,
+        "arc": 27.954644157564417,
+        "days": 340.3406745376585,
+        "date": "2027-02-16T00:18+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "mercurio",
+          "aspect": "opposizione",
+          "label": "opposizione di Mercurio"
+        },
+        "longitude": 84.51819992291121,
+        "arc": 1.6323264486754852,
+        "days": 19.87315887394497,
+        "date": "2026-04-01T14:04+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "termine",
+          "body": "marte",
+          "label": "termine di Marte in gemelli"
+        },
+        "longitude": 85,
+        "arc": 2.114126525764277,
+        "days": 25.73895213192583,
+        "date": "2026-04-07T10:51+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "opposizione",
+          "label": "opposizione di Venere"
+        },
+        "longitude": 86.30209714863213,
+        "arc": 3.416223674396406,
+        "days": 41.5916533640073,
+        "date": "2026-04-23T07:19+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "corpo",
+          "body": "giove",
+          "label": "Giove"
+        },
+        "longitude": 88.24185220626418,
+        "arc": 5.355978732028461,
+        "days": 65.20767727156569,
+        "date": "2026-05-16T22:06+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "termine",
+          "body": "marte",
+          "label": "termine di Marte in cancro"
+        },
+        "longitude": 90,
+        "arc": 7.114126525764277,
+        "days": 86.61267898377768,
+        "date": "2026-06-07T07:49+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "cuspide",
+          "house": 2,
+          "label": "cuspide della casa 2"
+        },
+        "longitude": 91.43165810872074,
+        "arc": 8.545784634485017,
+        "days": 104.04275191487869,
+        "date": "2026-06-24T18:09+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "giove",
+          "label": "antiscion di Giove"
+        },
+        "longitude": 91.75814779373582,
+        "arc": 8.872274319500093,
+        "days": 108.01768069598968,
+        "date": "2026-06-28T17:32+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "contrantiscion",
+          "body": "venere",
+          "label": "contrantiscion di Venere"
+        },
+        "longitude": 93.69790285136787,
+        "arc": 10.812029377132149,
+        "days": 131.63370460354807,
+        "date": "2026-07-22T08:19+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "contrantiscion",
+          "body": "mercurio",
+          "label": "contrantiscion di Mercurio"
+        },
+        "longitude": 95.48180007708879,
+        "arc": 12.59592660285307,
+        "days": 153.3521990936104,
+        "date": "2026-08-13T01:34+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "termine",
+          "body": "giove",
+          "label": "termine di Giove in cancro"
+        },
+        "longitude": 96,
+        "arc": 13.114126525764277,
+        "days": 159.6611512059999,
+        "date": "2026-08-19T08:59+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "luna",
+          "label": "antiscion di Luna"
+        },
+        "longitude": 97.11412652576428,
+        "arc": 14.228253051528554,
+        "days": 173.22535796755537,
+        "date": "2026-09-01T22:31+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "termine",
+          "body": "mercurio",
+          "label": "termine di Mercurio in cancro"
+        },
+        "longitude": 103,
+        "arc": 20.114126525764277,
+        "days": 244.8843687985925,
+        "date": "2026-11-12T13:20+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "termine",
+          "body": "venere",
+          "label": "termine di Venere in cancro"
+        },
+        "longitude": 110,
+        "arc": 27.114126525764277,
+        "days": 330.10758639118507,
+        "date": "2027-02-05T18:42+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "sole",
+          "aspect": "opposizione",
+          "label": "opposizione di Sole"
+        },
+        "longitude": 112.04535584243558,
+        "arc": 29.15948236819986,
+        "days": 355.00927296463766,
+        "date": "2027-03-02T16:20+01:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "marte",
+          "label": "antiscion di Marte"
+        },
+        "longitude": 221.47546194237998,
+        "arc": 0.13177596786340473,
+        "days": 1.6043388546710613,
+        "date": "2026-03-14T06:37+01:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "saturno",
+          "aspect": "quadrato",
+          "side": "destro",
+          "label": "quadrato destro di Saturno"
+        },
+        "longitude": 222.43609222464124,
+        "arc": 1.092406250124668,
+        "days": 13.299767936268958,
+        "date": "2026-03-25T23:19+01:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "termine",
+          "body": "venere",
+          "label": "termine di Venere in scorpione"
+        },
+        "longitude": 224,
+        "arc": 2.656314025483425,
+        "days": 32.33994688400421,
+        "date": "2026-04-14T01:16+02:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "saturno",
+          "label": "antiscion di Saturno"
+        },
+        "longitude": 227.56390777535876,
+        "arc": 6.220221800842182,
+        "days": 75.72961657248021,
+        "date": "2026-05-27T10:38+02:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "marte",
+          "aspect": "quadrato",
+          "side": "destro",
+          "label": "quadrato destro di Marte"
+        },
+        "longitude": 228.52453805762002,
+        "arc": 7.180852083103446,
+        "days": 87.4250456540781,
+        "date": "2026-06-08T03:19+02:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "termine",
+          "body": "mercurio",
+          "label": "termine di Mercurio in scorpione"
+        },
+        "longitude": 231,
+        "arc": 9.656314025483425,
+        "days": 117.56316447659681,
+        "date": "2026-07-08T06:38+02:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "aspetto",
+          "body": "sole",
+          "aspect": "sestile",
+          "side": "destro",
+          "label": "sestile destro di Sole"
+        },
+        "longitude": 232.04535584243558,
+        "arc": 10.701669867919009,
+        "days": 130.29010567967904,
+        "date": "2026-07-21T00:05+02:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "termine",
+          "body": "saturno",
+          "label": "termine di Saturno in scorpione"
+        },
+        "longitude": 237,
+        "arc": 15.656314025483425,
+        "days": 190.611636698819,
+        "date": "2026-09-19T07:48+02:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "termine",
+          "body": "giove",
+          "label": "termine di Giove in sagittario"
+        },
+        "longitude": 240,
+        "arc": 18.656314025483425,
+        "days": 227.1358728099301,
+        "date": "2026-10-25T19:23+01:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "antiscion",
+          "body": "sole",
+          "label": "antiscion di Sole"
+        },
+        "longitude": 247.95464415756442,
+        "arc": 26.610958183047842,
+        "days": 323.98163994018125,
+        "date": "2027-01-30T15:41+01:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "termine",
+          "body": "venere",
+          "label": "termine di Venere in sagittario"
+        },
+        "longitude": 248,
+        "arc": 26.656314025483425,
+        "days": 324.5338357728931,
+        "date": "2027-01-31T04:56+01:00"
+      },
+      {
+        "significator": "fortuna",
+        "promittor": {
+          "kind": "cuspide",
+          "house": 7,
+          "label": "cuspide della casa 7"
+        },
+        "longitude": 250.50316834271644,
+        "arc": 29.15948236819986,
+        "days": 355.00927296463766,
+        "date": "2027-03-02T16:20+01:00"
+      }
+    ]
+  }
+}

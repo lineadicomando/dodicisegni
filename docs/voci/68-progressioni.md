@@ -11,7 +11,7 @@ nominati, scelti dal proprietario il 5 dicembre 2026; la fonte è letta solo per
 2. **Le progressioni secondarie** (un giorno per un anno) con la loro fonte primaria, Placido
    (*Primum Mobile*, 1657), da cercare e scaricare. Da dichiarare: come si progrediscono gli
    angoli (arco solare, ascensione retta…), le orbite degli aspetti progressi, con un autore.
-3. **Le profezioni dirette di Lilly** (pp. 718-725, lette): i cinque luoghi ilegiaci della
+3. **Fatto il 6 dicembre 2026, 0.44.3** (`lillyDirections` in `profezioni.ts`, provato sulle tavole di pp. 723 e 725). **Le profezioni dirette di Lilly** (pp. 718-725, lette): i cinque luoghi ilegiaci della
    figura profezionale (voce 67) diretti ai promittori, 1° = 12 g 4 h 12 m, 30° = 365 g 5 h
    49 m (p. 721); la distanza promittore − significatore, mai oltre 30° (p. 720); i giorni si
    contano dall'inizio dell'anno profezionale. Promittori: corpi, aspetti destri e sinistri,

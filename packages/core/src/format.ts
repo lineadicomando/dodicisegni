@@ -317,6 +317,23 @@ export function formatProfectionsCompact(natal: NatalChart, profections: Profect
     );
   }
 
+  if (lilly.directions) {
+    lines.push('', `PROFEZIONI DIRETTE (LILLY) — ${lilly.directions.source}`);
+    let corrente = '';
+    for (const d of lilly.directions.list) {
+      if (d.significator !== corrente) {
+        corrente = d.significator;
+        const punto = lilly.points.find((p) => p.id === d.significator);
+        lines.push(`${punto?.name ?? d.significator} da ${punto ? formatZodiacal(punto.longitude) : ''}`);
+      }
+      lines.push(
+        `  ${String(Math.round(d.days)).padStart(3)} g  ${istanteLocale(d.date).slice(0, 10)}  ` +
+          `${d.promittor.label} (${formatZodiacal(d.longitude)}, arco ${formatDegrees(d.arc)})`,
+      );
+    }
+    lines.push(`Nota: ${lilly.directions.note}`);
+  }
+
   lines.push(
     '',
     'VALENTE',

@@ -169,6 +169,11 @@ export function lillyTriplicityRuler(sign: ZodiacSign, sect: Sect | undefined): 
   return reggenti.diurna === reggenti.notturna ? reggenti.diurna : undefined;
 }
 
+/** I termini di un segno, in ordine: il signore e il grado dove il tratto finisce. */
+export function lillyTerms(sign: ZodiacSign): Array<[LillyPlanet, number]> {
+  return TERMINI[sign].map(([pianeta, fine]) => [pianeta, fine]);
+}
+
 /** Il signore del termine in cui cade una longitudine. */
 export function lillyTermRuler(longitude: number): LillyPlanet {
   const grado = degreeInSign(longitude);

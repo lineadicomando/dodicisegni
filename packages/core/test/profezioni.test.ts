@@ -179,6 +179,71 @@ describe('le profezioni di Lilly', () => {
   });
 });
 
+describe('le profezioni dirette di Lilly', () => {
+  const radix = mercanteDiLilly();
+  const dirette = computeProfections(radix, { date: '1641-04-01', timezone: 'Europe/London' }, { directions: true })
+    .lilly.directions!;
+  const giorni = (significatore: ProfectionPointId, etichetta: string): number => {
+    const trovata = dirette.list.find((d) => d.significator === significatore && d.promittor.label === etichetta);
+    if (!trovata) throw new Error(`${significatore}: ${etichetta} assente`);
+    return trovata.days;
+  };
+
+  it('rifanno la tavola dell\'Ascendente del 25° anno (p. 723)', () => {
+    // Lilly arrotonda al giorno: «I take for them one day … eighteen».
+    const tavola: Array<[string, number]> = [
+      ['antiscion di Giove', 18],
+      ['trigono destro di Saturno', 29],
+      ['termine di Marte in capricorno', 151],
+      ['termine di Saturno in capricorno', 224],
+      ['contrantiscion di Luna', 264],
+      ['termine di Saturno in acquario', 284],
+      ['opposizione di Marte', 295],
+      ['trigono destro di Luna', 306],
+      ['trigono sinistro di Mercurio', 328],
+    ];
+    for (const [etichetta, attesi] of tavola) {
+      expect(Math.abs(giorni('ascendente', etichetta) - attesi), etichetta).toBeLessThan(1);
+    }
+    // Il termine di Giove: Lilly scrive 13°0' e sottrae 37' invece di 23' (p. 724), e stampa 80.
+    // Al grado intero dove finisce il termine di Mercurio, 12°, sono 65 giorni e mezzo.
+    expect(giorni('ascendente', 'termine di Giove in capricorno')).toBeCloseTo((5 + 23 / 60) * (365.24236 / 30), 1);
+  });
+
+  it('rifanno le tavole del Sole, della Luna e del Medio Cielo (p. 725)', () => {
+    const tavola: Array<[ProfectionPointId, string, number]> = [
+      ['sole', 'Venere', 3],
+      ['luna', 'trigono destro di Mercurio', 22],
+      ['luna', 'trigono destro di Sole', 59],
+      ['luna', 'trigono destro di Venere', 63],
+      ['luna', 'opposizione di Giove', 246],
+      ['medio-cielo', 'trigono sinistro di Marte', 198],
+      ['medio-cielo', 'opposizione di Luna', 208],
+      ['medio-cielo', 'sestile sinistro di Mercurio', 230],
+      ['medio-cielo', 'sestile sinistro di Sole', 267],
+      ['medio-cielo', 'sestile sinistro di Venere', 271],
+    ];
+    for (const [significatore, etichetta, attesi] of tavola) {
+      expect(Math.abs(giorni(significatore, etichetta) - attesi), `${significatore} ${etichetta}`).toBeLessThan(1);
+    }
+    // Due righe che non tornano col conto di Lilly stesso: ☉ □ ♂ 292 e ☉ ✶ ♃ 182.
+    expect(giorni('sole', 'quadrato sinistro di Marte')).toBeCloseTo(295.6, 0);
+    expect(giorni('sole', 'sestile destro di Giove')).toBeCloseTo(186.3, 0);
+  });
+
+  it('non vanno oltre un segno, e contano dal ritorno del Sole', () => {
+    const p = computeProfections(radix, { date: '1641-04-01', timezone: 'Europe/London' }, { directions: true });
+    for (const d of p.lilly.directions!.list) {
+      expect(d.arc).toBeGreaterThanOrEqual(0);
+      expect(d.arc).toBeLessThan(30);
+      expect(Date.parse(d.date)).toBeGreaterThanOrEqual(Date.parse(p.year.start));
+    }
+    expect(p.lilly.directions!.note).toContain('stelle');
+    // Senza la richiesta non ci sono.
+    expect(computeProfections(radix, { date: '1641-04-01', timezone: 'Europe/London' }).lilly.directions).toBeUndefined();
+  });
+});
+
 describe('le profezioni di Valente', () => {
   it('rifanno l\'esempio di IV.11 (p. 174): il 35° anno', () => {
     // ☉ ☿ ♒, ☽ ♏, ♄ ♋, ♃ ♎, ♀ ♑, ♂ e l'oroscopo ♍.

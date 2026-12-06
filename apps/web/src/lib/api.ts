@@ -549,6 +549,7 @@ export function profectionParameters(quadro: URLSearchParams, date: string): URL
   const parameters = new URLSearchParams(quadro);
   for (const nome of ['kind', 'year', 'from', 'returnLocationId']) parameters.delete(nome);
   parameters.set('profectionDate', date);
+  parameters.set('directions', 'true');
   return parameters;
 }
 

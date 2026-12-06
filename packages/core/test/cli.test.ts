@@ -161,6 +161,9 @@ describe('le profezioni', () => {
     expect(out).toContain('\nLILLY\n');
     expect(out).toContain('\nVALENTE\n');
     expect(out).toContain("Signore dell'anno");
+    const dirette = await cli(...NASCITA, '--profezioni', '--dirette', '--on', '2027-01-01');
+    expect(dirette.out).toContain('PROFEZIONI DIRETTE (LILLY)');
+    expect((await cli(...NASCITA, '--dirette')).err).toContain('--dirette');
     const json = await cli(...NASCITA, '--profezioni', '--json');
     expect(JSON.parse(json.out)).toHaveProperty('profections.lilly');
   });

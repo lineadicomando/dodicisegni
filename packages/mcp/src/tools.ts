@@ -1054,6 +1054,15 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
           .enum(HOUSE_SYSTEMS)
           .optional()
           .describe('Il sistema delle cuspidi radicali che si profettano. Default: placidus; Lilly usa regiomontano.'),
+        directions: z
+          .boolean()
+          .optional()
+          .describe(
+            "Aggiunge le profezioni dirette di Lilly (pp. 718-725): i cinque luoghi ilegiaci diretti ai " +
+              "promittori che incontrano nell'anno, coi giorni dal ritorno del Sole (30° = 365 g 5 h 49 m). " +
+              'Chiedile solo se servono: sono decine di righe. Lilly le usa per trovare mese e giorno di ' +
+              "un effetto già indicato dalle direzioni del tema (p. 719), non per predire da sole.",
+          ),
         format: z
           .enum(['compact', 'json'])
           .optional()
@@ -1083,11 +1092,10 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
           { transit_date: args.at_date, transit_time: args.at_time },
           place.timezone,
         );
-        const profections = computeProfections(
-          chart,
-          moment,
-          context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {},
-        );
+        const profections = computeProfections(chart, moment, {
+          ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+          directions: args.directions ?? false,
+        });
 
         if (args.format === 'json') return ok(JSON.stringify({ chart, profections }, null, 2));
         const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';

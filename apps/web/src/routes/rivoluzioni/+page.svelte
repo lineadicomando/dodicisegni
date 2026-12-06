@@ -47,6 +47,7 @@
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import ReturnLillyTable from '#lib/components/ReturnLillyTable.svelte';
   import ProfectionsTable from '#lib/components/ProfectionsTable.svelte';
+  import DirectionsTable from '#lib/components/DirectionsTable.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
   import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
@@ -417,6 +418,9 @@
       <section class="profezioni">
         {#if profezioni}
           <ProfectionsTable profections={profezioni} />
+          {#if profezioni.lilly.directions}
+            <DirectionsTable directions={profezioni.lilly.directions} points={profezioni.lilly.points} />
+          {/if}
           {#each profezioni.warnings as voce, i (i)}
             <p class="suggerimento">{voce}</p>
           {/each}
