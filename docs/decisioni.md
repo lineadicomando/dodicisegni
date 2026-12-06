@@ -195,7 +195,14 @@ accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pa
   soglia, perché Lilly non dà orbite; senza ora di nascita l'istante e i corpi, nessuna casa.
 - **Profezioni** (67): Lilly (30° per anno dal grado, l'anno dal ritorno del Sole, le mensili in
   tredici parti, due signori dell'anno da 15° del segno) e Valente per segni interi; le mensili
-  di Valente aspettano Pingree (72).
+  di Valente aspettano Pingree (72). Fatte il 6 dicembre (0.44.2): gli anni compiuti sono i
+  ritorni del Sole passati all'istante chiesto, e valgono anche per Valente, che non dice
+  l'istante d'inizio (lo dichiara la risposta); il mese di Lilly è un tredicesimo dell'anno
+  misurato fra i due ritorni, e il tredicesimo ha lo stesso segno del primo; le cuspidi sono
+  quelle del sistema chiesto; la ⊗ di Lilly è Asc + Luna − Sole di giorno e di notte (p. 144);
+  in Valente si profettano oroscopo, Medio Cielo e i sette, e i lotti no finché non se ne leggono
+  le formule (72). Sul sito le profezioni stanno sotto la rivoluzione solare, non in una
+  sezione loro: una settima voce non starebbe nel menù su due righe da tre.
 - **Direzioni** (68): le primarie di Lilly, le secondarie con la loro fonte, e le profezioni
   dirette di Lilly, tutte e tre nominate.
 - **Sinastria** (69) tolemaica e moderna; **compositi** (70) dei punti medi e di Davison: due

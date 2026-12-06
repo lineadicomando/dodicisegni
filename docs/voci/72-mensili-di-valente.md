@@ -13,5 +13,11 @@ dal compleanno, mod 12) è guasto. Servono le pagine di Pingree, IV.11 pp. 164-1
 pp. 194-195, da fotografare (su archive.org il libro non si presta). Le trascrizioni di Kroll
 sono in `texts/.../valente-anthologiae-kroll-1908/trascrizioni.md`.
 
+**Anche i lotti** (aggiunta il 6 dicembre 2026, chiudendo la 67): Valente conta l'anno anche
+dalla Fortuna, dal Demone, da Eros e da Ananke (IV.11, p. 174), ma le loro formule non sono fra
+le pagine lette, e la 67 non li profetta (`VALENS_PROFECTION_NOTE`). Vanno lette in Valente (le
+formule dei lotti stanno nel libro IV, cap. 25 di Pingree, o in II.3 per la Fortuna) e aggiunte
+ai punti di `valensProfection`.
+
 **Superfici**: quelle della 67, un campo in più. **Cifra**: la terza. **Verifica**: un esempio
 svolto, se Pingree o un altro testo ne dà uno; altrimenti il conto rifatto a mano su un tema.

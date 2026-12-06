@@ -56,3 +56,10 @@ vecchie, in `docs/archivio/`:
   stesso ritorno a meno di un minuto. Il canonico ha due file nuovi e nessuno cambiato. Sezione `/rivoluzioni`, la sesta:
   il menù sta in riga da 617 punti, e la soglia passa a 39rem. `congelata.test.ts` non vedeva la pagina nuova per la
   cache dei moduli di vitest (`docs/lavorare.md`).
+- **6 dicembre 2026, voce 67, 0.44.2.** Le profezioni (`profezioni.ts`), Lilly e Valente accanto. Provate coi valori
+  stampati del Mercante (riga 0, 24 e 25 anni compiuti, pp. 717-718), coi due signori a 15°00' e non a 14°59', e
+  sull'esempio di IV.11 (il 35° anno: oroscopo e ♂ a ♄, ☽ a ♂, ♀ alla ☽). La nota della voce diceva che il tredicesimo
+  mese torna al segno dell'anno seguente: contando un segno per mese dal primo, il tredicesimo ha lo stesso segno del
+  primo, ed è il primo dell'anno dopo a stare un segno avanti; il codice fa così, e la prova lo dice. I lotti di
+  Valente oltre gli angoli e i sette non entrano: le formule non sono lette (aggiunto alla 72). Sul sito, un pulsante
+  sotto la rivoluzione solare.
