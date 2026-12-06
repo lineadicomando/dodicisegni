@@ -75,6 +75,7 @@ porta il nome del file.
 | 62, `62-ascensioni-a-sud.md` | `0f21cf7` |
 | 65, `65-ascensioni-a-sud-calcolate.md` | `aafa845` |
 | 71, `71-revisione-0-43.md` | `4789aa9` |
+| 66, `66-rivoluzioni-solari-e-lunari.md` | `1ce5c16` |
 
 ## Le versioni
 

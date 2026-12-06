@@ -46,3 +46,13 @@ vecchie, in `docs/archivio/`:
   37' per 23'; l'OCR del Medio Cielo, 14°37' per 14°39'). Le mensili di Valente (Kroll guasto, serve Pingree) e la
   rivoluzione siderale (nessun autore) sono uscite nelle voci 72 e 73; le profezioni dirette sono passate alla 68. La 66
   e la 67 sono pronte per il codice.
+- **6 dicembre 2026, voce 66, 0.44.1.** Le rivoluzioni (`rivoluzioni.ts`): l'istante col metodo di Newton fino al
+  millisecondo, la figura da `computeChartAt`, che `computeNatalChart` ora avvolge e che prende un istante già risolto
+  (ripassare dall'ora da parete lo spostava nell'ora ripetuta dell'autunno). Misurato sul Mercante: il Sole radicale
+  moderno è 6°43' ♎, quello di Origano che Lilly usa 6°37', e il ritorno moderno cade alle 20:39 UT contro le 21:01 di
+  Lilly; con il suo istante la figura ha Asc 29°12' ♊ e MC 21°32' ♒ contro 0°32' ♋ e 23° ♒, perché Lilly entra nella
+  tavola delle case a 21h 41m di tempo siderale e il calcolo moderno dà 21h 35m 40s. La voce chiedeva «a meno di un
+  grado»: le prove tengono due gradi, con la ragione scritta. L'effemeride indipendente è Moshier contro i file del JPL:
+  stesso ritorno a meno di un minuto. Il canonico ha due file nuovi e nessuno cambiato. Sezione `/rivoluzioni`, la sesta:
+  il menù sta in riga da 617 punti, e la soglia passa a 39rem. `congelata.test.ts` non vedeva la pagina nuova per la
+  cache dei moduli di vitest (`docs/lavorare.md`).

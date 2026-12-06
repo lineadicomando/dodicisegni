@@ -186,6 +186,13 @@ accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pa
 - **Rivoluzioni** (66): tropicali; il luogo in due convenzioni nominate, di nascita (l'uso
   comune) e dove il nativo si trova (Morin); le lunari con Morin dichiarato; la ⊗ di Lilly
   accanto a quella dei corpi della rivoluzione. La siderale aspetta un autore (73).
+  Fatte il 6 dicembre (0.44.1): senza un luogo del ritorno la figura è quella di nascita, e la
+  risposta lo dice con la fonte; la solare si chiede per anno (il ritorno intorno al
+  compleanno, un anno tropico per anno compiuto), la lunare come primo ritorno dalla
+  mezzanotte di un giorno nel fuso della figura; le aggiunte di Lilly (⊗ di p. 736, case
+  incrociate di p. 737, ritorni del cap. CLXXIII) solo alla solare, perché la lunare è di Morin;
+  i ritorni dei pianeti come archi dal proprio luogo e dal luogo radicale più vicino, senza
+  soglia, perché Lilly non dà orbite; senza ora di nascita l'istante e i corpi, nessuna casa.
 - **Profezioni** (67): Lilly (30° per anno dal grado, l'anno dal ritorno del Sole, le mensili in
   tredici parti, due signori dell'anno da 15° del segno) e Valente per segni interi; le mensili
   di Valente aspettano Pingree (72).
