@@ -23,6 +23,7 @@ import type {
   PassageRange,
   PlanetaryHour,
   ReturnChart,
+  Profections,
   ReturnKind,
   SignIngress,
   SkyChart,
@@ -534,6 +535,32 @@ export function returnParameters(
 
 export async function fetchReturns(parameters: URLSearchParams): Promise<ReturnsResponse> {
   return request<ReturnsResponse>(`/api/returns?${parameters}`, 'Calcolo della rivoluzione non riuscito');
+}
+
+export interface ProfectionsResponse extends ChartResponse {
+  profections: Profections;
+}
+
+/**
+ * I parametri di `/api/profections`: quelli del tema e il giorno. Si compongono
+ * da quelli della rivoluzione a schermo, così il tema è lo stesso.
+ */
+export function profectionParameters(quadro: URLSearchParams, date: string): URLSearchParams {
+  const parameters = new URLSearchParams(quadro);
+  for (const nome of ['kind', 'year', 'from', 'returnLocationId']) parameters.delete(nome);
+  parameters.set('profectionDate', date);
+  return parameters;
+}
+
+export async function fetchProfections(
+  parameters: URLSearchParams,
+  signal?: AbortSignal,
+): Promise<ProfectionsResponse> {
+  return request<ProfectionsResponse>(
+    `/api/profections?${parameters}`,
+    'Calcolo delle profezioni non riuscito',
+    signal,
+  );
 }
 
 export interface PassagesResponse extends ChartResponse {

@@ -1,10 +1,26 @@
 <script lang="ts">
-  import type { HouseSystem, NatalChart, NatalOrbConvention, ReturnChart, ReturnKind } from '@dodicisegni/core';
+  import type {
+    HouseSystem,
+    NatalChart,
+    NatalOrbConvention,
+    Profections,
+    ReturnChart,
+    ReturnKind,
+  } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
   import { figuraNatale } from '@dodicisegni/ruota';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { fetchLocation, fetchReturns, RequestError, returnParameters, type ReturnInput } from '#lib/api.js';
+  import {
+    fetchLocation,
+    fetchProfections,
+    fetchReturns,
+    profectionParameters,
+    RequestError,
+    returnParameters,
+    type ReturnInput,
+  } from '#lib/api.js';
+  import { Corsa } from '#lib/corsa.js';
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatSignDegree } from '#lib/format.js';
@@ -30,6 +46,7 @@
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import ReturnLillyTable from '#lib/components/ReturnLillyTable.svelte';
+  import ProfectionsTable from '#lib/components/ProfectionsTable.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
   import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
@@ -154,6 +171,7 @@
       ret = body.return;
       placeLabel = body.place?.label ?? null;
       returnPlaceLabel = body.returnPlace?.label ?? null;
+      dimenticaProfezioni();
       return true;
     } catch (cause) {
       if (numero !== ultima) return false;
@@ -165,6 +183,43 @@
     } finally {
       if (numero === ultima) loading = false;
     }
+  }
+
+  /**
+   * Le profezioni dell'anno che la rivoluzione solare a schermo apre: il
+   * giorno dopo il ritorno, perché l'anno profezionale di Lilly comincia lì
+   * (p. 716) e un giorno basta a starci dentro. Una seconda richiesta, come
+   * il calendario dei transiti: non tutti la vogliono.
+   */
+  let profezioni = $state<Profections | null>(null);
+  let loadingProfezioni = $state(false);
+  let profezioniError = $state<string | null>(null);
+  const corsaProfezioni = new Corsa();
+
+  async function caricaProfezioni(): Promise<void> {
+    if (!mostrati || ret?.kind !== 'solare') return;
+    const segnale = corsaProfezioni.parti();
+    loadingProfezioni = true;
+    profezioniError = null;
+    try {
+      const giorno = shiftDate(ret.chart.input.date, 'day', 1);
+      const body = await fetchProfections(profectionParameters(mostrati, giorno), segnale);
+      if (segnale.aborted) return;
+      profezioni = body.profections;
+    } catch (cause) {
+      if (segnale.aborted) return;
+      profezioniError =
+        cause instanceof RequestError ? cause.message : 'Calcolo delle profezioni non riuscito.';
+    } finally {
+      if (!segnale.aborted) loadingProfezioni = false;
+    }
+  }
+
+  function dimenticaProfezioni(): void {
+    corsaProfezioni.ferma();
+    profezioni = null;
+    profezioniError = null;
+    loadingProfezioni = false;
   }
 
   /**
@@ -357,6 +412,24 @@
         {/if}
       </div>
     </div>
+
+    {#if ret.kind === 'solare'}
+      <section class="profezioni">
+        {#if profezioni}
+          <ProfectionsTable profections={profezioni} />
+          {#each profezioni.warnings as voce, i (i)}
+            <p class="suggerimento">{voce}</p>
+          {/each}
+        {:else}
+          <button type="button" class="secondario" onclick={caricaProfezioni} disabled={loadingProfezioni}>
+            {loadingProfezioni ? 'Calcolo…' : "Le profezioni dell'anno che questa rivoluzione apre"}
+          </button>
+        {/if}
+        {#if profezioniError}
+          <p class="errore" role="alert">{profezioniError}</p>
+        {/if}
+      </section>
+    {/if}
   </Risultato>
 {/if}
 
@@ -422,6 +495,13 @@
 
   .ritorno {
     margin: 0 0 0.25rem;
+  }
+
+  .profezioni {
+    display: block;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--linea);
   }
 
   .fonti {

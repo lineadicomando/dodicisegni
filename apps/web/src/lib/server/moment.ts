@@ -43,6 +43,18 @@ const TRANSITO: MomentFields = {
   },
 };
 
+/** Nelle profezioni l'istante sta accanto alla nascita, e ha il suo prefisso. */
+const PROFEZIONE: MomentFields = {
+  date: 'profectionDate',
+  time: 'profectionTime',
+  timezone: 'profectionTimezone',
+  codes: {
+    date: 'DATA_PROFEZIONE_NON_VALIDA',
+    time: 'ORA_PROFEZIONE_NON_VALIDA',
+    timezone: 'FUSO_PROFEZIONE_NON_VALIDO',
+  },
+};
+
 /**
  * Nel cielo la data è una sola, quindi non ha bisogno di qualificarsi. I
  * codici sono gli stessi che userebbe il motore: chi chiama ramifica allo
@@ -72,6 +84,15 @@ export function resolveTransitMoment(
   now: Date = new Date(),
 ): RequestedMoment {
   return resolveMoment(parameters, TRANSITO, birthTimezone, now);
+}
+
+/** L'istante delle profezioni: come quello del transito, nel fuso di nascita se non si dice altro. */
+export function resolveProfectionMoment(
+  parameters: URLSearchParams,
+  birthTimezone: string,
+  now: Date = new Date(),
+): RequestedMoment {
+  return resolveMoment(parameters, PROFEZIONE, birthTimezone, now);
 }
 
 /**

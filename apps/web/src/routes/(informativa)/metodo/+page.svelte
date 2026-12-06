@@ -453,6 +453,18 @@
   cadere dodici ore prima o dopo: la figura ha i corpi e nessuna casa.
 </p>
 
+<p id="profezioni">
+  Sotto la rivoluzione solare ci sono le <strong>profezioni</strong> dell'anno che
+  apre, in due scuole tenute separate. Per Lilly (capp. CLXVI-CLXVII) ogni luogo del
+  tema tiene grado e minuto e avanza di un segno l'anno; l'anno comincia proprio al
+  ritorno del Sole (p. 716), il mese è un tredicesimo dell'anno solare, e il signore
+  dell'anno è quello del segno che sorge nella figura profezionale: due, quando sorge
+  la metà del segno (p. 720), che qui vuol dire da 15° in su. Per Valente
+  (<em>Anthologiae</em> IV.11) si conta per segni interi, e l'anno passa ai pianeti
+  del segno d'arrivo o, se è vuoto, al suo signore. Lilly stesso avverte che le
+  profezioni da sole valgono poco (p. 719).
+</p>
+
 <h2 id="elezione">L'elezione: le ore planetarie</h2>
 
 <p>

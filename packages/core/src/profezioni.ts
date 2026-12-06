@@ -9,7 +9,6 @@ import { julianDayToISO } from './roots.js';
 import { solarReturnAfter } from './rivoluzioni.js';
 import { resolveTime } from './time.js';
 import type {
-  BodyId,
   LillyProfection,
   LocalMoment,
   NatalChart,

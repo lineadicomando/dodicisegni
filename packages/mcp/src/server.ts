@@ -14,6 +14,7 @@ import {
   registerComputeNatalChart,
   registerComputeHorary,
   registerComputeReturn,
+  registerComputeProfections,
   registerComputeSky,
   registerComputeTransits,
   registerDrawChartWheel,
@@ -51,7 +52,8 @@ export function createServer(context: ToolContext = {}): McpServer {
         'di nascita. Per sapere quando un transito diventa esatto, e quante volte, c\'è ' +
         'find_transit_passages; per sapere che cosa è attivo in un periodo, anche senza un ' +
         "istante esatto dentro, c'è find_active_transits. Per la rivoluzione solare di un anno " +
-        "o la lunare di un mese c'è compute_return, che vuole la nascita come compute_natal_chart. " +
+        "o la lunare di un mese c'è compute_return, e per le profezioni dell'anno compute_profections: " +
+        'vogliono la nascita come compute_natal_chart. ' +
         'Senza una nascita non esistono transiti ma solo il cielo: ' +
         'per quello c\'è compute_sky, che non chiede né data di nascita né luogo, e ' +
         'find_sky_events per gli incontri, gli ingressi e le stazioni di un periodo. ' +
@@ -90,6 +92,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerComputeHorary(server, context);
   registerComputeTransits(server, context);
   registerComputeReturn(server, context);
+  registerComputeProfections(server, context);
   registerFindTransitPassages(server, context);
   registerFindActiveTransits(server, context);
   registerFindSkyEvents(server, context);

@@ -8,7 +8,7 @@ import { error } from '@sveltejs/kit';
  * predefinito, come nel disegno: chi scrive `format=testo` deve sapere di aver
  * sbagliato, non ricevere del JSON e credere che il parametro non esista.
  *
- * Sta qui e non nelle rotte perché lo leggono tutte e undici quelle che
+ * Sta qui e non nelle rotte perché lo leggono tutte e dodici quelle che
  * calcolano, e una copia per rotta aveva già prodotto due regole: due
  * rifiutavano `format=xml`, due lo servivano in JSON.
  */

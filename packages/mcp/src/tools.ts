@@ -16,6 +16,7 @@ import {
   computeNatalChart,
   computeHoraryLilly,
   computeReturn,
+  computeProfections,
   computeSky,
   computeTransits,
   currentMoment,
@@ -30,6 +31,7 @@ import {
   formatElectionCompact,
   formatPassagesCompact,
   formatReturnCompact,
+  formatProfectionsCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
   formatSkyCompact,
@@ -987,6 +989,109 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
           (place.label ? `Luogo di nascita: ${place.label}\n` : '') +
           (dove.label ? `Luogo del ritorno: ${dove.label}\n` : '');
         return ok(header + formatReturnCompact(chart, ret));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputeProfections(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_profections',
+    {
+      title: 'Calcola le profezioni annue e mensili',
+      description:
+        'Calcola le profezioni a un istante, in due scuole accanto e mai mescolate. LILLY ' +
+        '(Christian Astrology 1647, capp. CLXVI-CLXVII): ogni luogo del tema tiene grado e minuto ' +
+        "del radix e avanza di un segno per anno compiuto; l'anno comincia al ritorno del Sole, non " +
+        'al compleanno civile (p. 716); il mese profezionale è un tredicesimo dell\'anno solare, un ' +
+        "segno per mese; il signore dell'anno è il signore del segno dell'Ascendente profetto, e da " +
+        "15° del segno in su anche quello del segno seguente (p. 720); i luoghi ilegiaci (Ascendente, " +
+        'Medio Cielo, Sole, Luna, Parte di Fortuna) sono segnati. VALENTE (Anthologiae IV.11): per ' +
+        "segni interi da ogni punto, e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
+        'se è vuoto; i suoi lotti non sono calcolati. Vuole i dati di nascita come ' +
+        "compute_natal_chart. OMETTI at_date per adesso: la data corrente la mette il server. Senza ora " +
+        "di nascita restano i corpi: niente Ascendente, cuspidi, Parte di Fortuna né signore dell'anno. " +
+        "Lilly stesso dice che le profezioni senza direzioni valgono poco (p. 719): non dire che cosa " +
+        "porterà l'anno, e non fondere le due scuole in un verdetto solo.",
+      inputSchema: {
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .describe('Data di nascita locale, formato YYYY-MM-DD.'),
+        ...CLOCK_SCHEMA,
+        time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+          .optional()
+          .describe("Ora di nascita locale, formato HH:mm. Ometti se ignota: si perdono Ascendente e cuspidi."),
+        location_id: z
+          .number()
+          .int()
+          .optional()
+          .describe('Luogo di nascita, identificatore GeoNames da search_location. Alternativo alla terna di coordinate.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Longitudine di nascita, positiva a Est.'),
+        timezone: z
+          .string()
+          .optional()
+          .describe('Fuso orario IANA della nascita. Obbligatorio se non usi location_id.'),
+        at_date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe(
+            "Il giorno di cui si vogliono le profezioni, YYYY-MM-DD, nel fuso di nascita. OMETTILO per " +
+              'adesso, invece di scrivere una data che credi corrente.',
+          ),
+        at_time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+          .optional()
+          .describe("Ora del giorno chiesto, HH:mm. Conta solo a ridosso del ritorno del Sole o di un cambio di mese."),
+        house_system: z
+          .enum(HOUSE_SYSTEMS)
+          .optional()
+          .describe('Il sistema delle cuspidi radicali che si profettano. Default: placidus; Lilly usa regiomontano.'),
+        format: z
+          .enum(['compact', 'json'])
+          .optional()
+          .describe('compact (default): tabella densa. json: tema e profezioni completi.'),
+      },
+    },
+    async (args) => {
+      try {
+        const place = resolvePlace(args, context);
+        if ('error' in place) return fail(place.error);
+
+        const birth: BirthData = {
+          date: args.date,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          timezone: place.timezone,
+        };
+        if (args.time !== undefined) birth.time = args.time;
+        if (args.clock !== undefined) birth.clock = args.clock;
+
+        const options: ChartOptions = {};
+        if (args.house_system) options.houseSystem = args.house_system;
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        const chart = computeNatalChart(birth, options);
+
+        const moment = transitMoment(
+          { transit_date: args.at_date, transit_time: args.at_time },
+          place.timezone,
+        );
+        const profections = computeProfections(
+          chart,
+          moment,
+          context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {},
+        );
+
+        if (args.format === 'json') return ok(JSON.stringify({ chart, profections }, null, 2));
+        const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';
+        return ok(header + formatProfectionsCompact(chart, profections));
       } catch (error) {
         return fail(describeError(error));
       }

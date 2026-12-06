@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i sedici tool con descrizione e schema', async () => {
+  it('espone i diciassette tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -137,7 +137,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('draw_horary_figure');
     expect(names).toContain('draw_horary_course');
     expect(names).toContain('compute_return');
-    expect(names).toHaveLength(16);
+    expect(names).toContain('compute_profections');
+    expect(names).toHaveLength(17);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1052,6 +1053,34 @@ describe('compute_return', () => {
   });
 });
 
+describe('compute_profections', () => {
+  const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
+
+  it('dà Lilly e Valente a un giorno indicato', async () => {
+    const result = await client.callTool({ name: 'compute_profections', arguments: { ...NASCITA, at_date: '2027-01-01' } });
+    const text = textOf(result);
+    expect(result.isError).toBeFalsy();
+    expect(text).toContain('PROFEZIONI — 2027-01-01');
+    expect(text).toContain('Anni compiuti: 58');
+    expect(text).toContain('\nLILLY\n');
+    expect(text).toContain('\nVALENTE\n');
+  });
+
+  it('senza at_date prende adesso', async () => {
+    const result = await client.callTool({ name: 'compute_profections', arguments: { ...NASCITA, format: 'json' } });
+    const { profections } = JSON.parse(textOf(result)) as { profections: { input: { date: string } } };
+    expect(Math.abs(Date.parse(profections.input.date) - Date.now())).toBeLessThan(2 * 86_400_000);
+  });
+
+  it('la descrizione dice di omettere la data e di non predire', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'compute_profections')?.description ?? '';
+    expect(testo).toMatch(/OMETTI at_date/);
+    expect(testo).toMatch(/non dire che cosa porterà/);
+    expect(testo).toMatch(/ritorno del Sole/);
+  });
+});
+
 describe('compute_transits', () => {
   const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
 
@@ -1811,7 +1840,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
         return properties.time?.description?.startsWith('Ora di nascita');
       });
 
-      expect(conNascita.length).toBe(8);
+      expect(conNascita.length).toBe(9);
       for (const tool of conNascita) {
         const clock = (tool.inputSchema.properties as Record<string, { enum?: string[] }>).clock;
         expect(clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);
