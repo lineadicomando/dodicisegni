@@ -31,6 +31,18 @@ const COMANDI = {
     'presenza-tz',
   ],
   '--direzioni': [...TEMA, 'direzioni', 'arco'],
+  '--sinastria': [
+    ...TEMA,
+    'sinastria',
+    'partner-date',
+    'partner-time',
+    'partner-lat',
+    'partner-lon',
+    'partner-tz',
+    'orbita-maggiori',
+    'orbita-luminari',
+    'orbita-minori',
+  ],
   '--composito': [
     ...TEMA,
     'composito',

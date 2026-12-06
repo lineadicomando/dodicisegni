@@ -13,6 +13,7 @@ import {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
+  formatSynastryCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
   formatSignCourseCompact,
@@ -31,6 +32,7 @@ import { computeReturn } from '../src/rivoluzioni.js';
 import { computeProfections } from '../src/profezioni.js';
 import { computePrimaryDirections } from '../src/direzioni.js';
 import { computeComposite } from '../src/composito.js';
+import { computeSynastry } from '../src/sinastria.js';
 import { computePlacidusProgression, computePlacidusSecondary } from '../src/placido.js';
 import { computeJyotisha } from '../src/jyotisha.js';
 import { computePanchanga } from '../src/panchanga.js';
@@ -186,6 +188,13 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
   profezioni: () => profezioni(),
   // Le dirette in un file loro: un'opzione chiesta per nome aggiunge un file.
+  sinastria: () => ({
+    'Napoli 1968 e Roma 1975, coi minori': computeSynastry(
+      computeNatalChart(NAPOLI, E),
+      computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E),
+      { minorAspects: true },
+    ),
+  }),
   composito: () => ({
     'Napoli 1968 e Roma 1975, residenza a Roma': computeComposite(
       computeNatalChart(NAPOLI, E),
@@ -369,6 +378,14 @@ describe('il fascicolo canonico', () => {
     const b = computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E);
     const testo = formatCompositeCompact(a, b, computeComposite(a, b, { residence: { latitude: ROMA.latitude } }));
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/composito.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto della sinastria', async () => {
+    const a = computeNatalChart(NAPOLI, E);
+    const b = computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E);
+    await expect(`${formatSynastryCompact(a, b, computeSynastry(a, b, { minorAspects: true }))}\n`).toMatchFileSnapshot(
+      './canonico/sinastria.txt',
+    );
   });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {

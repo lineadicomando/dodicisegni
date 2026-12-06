@@ -3054,3 +3054,63 @@ export interface CompositeChart {
   orbConvention: OrbConventionInfo;
   warnings: string[];
 }
+
+/** Di quale dei due temi è un punto della sinastria. */
+export type SynastrySide = 'primo' | 'secondo';
+
+/** Una relazione di segno fra due luminari dei due temi (Tolomeo, IV.5). */
+export interface PtolemaicLuminaryPair {
+  from: { side: SynastrySide; id: 'sole' | 'luna' };
+  to: { side: SynastrySide; id: 'sole' | 'luna' };
+  /** Quanti segni li separano, contando il più corto: 0-6. */
+  signs: number;
+  relation: 'stesso segno' | 'disgiunti' | 'sestile' | 'quadrato' | 'trigono' | 'opposizione';
+  /** Armonico (trigono, sestile), disarmonico (quadrato, opposizione), disgiunto, o nessuno dei tre. */
+  quality: 'armonico' | 'disarmonico' | 'disgiunto' | 'nessuna';
+  /** `true` per le coppie in scambio, Sole di uno con Luna dell'altro. */
+  exchange: boolean;
+}
+
+/** Un pianeta che guarda per segno un luminare (Tolomeo, IV.5, «regard the luminaries»). */
+export interface PtolemaicTestimony {
+  luminary: { side: SynastrySide; id: 'sole' | 'luna' };
+  planet: { side: SynastrySide; id: BodyId };
+  relation: PtolemaicLuminaryPair['relation'];
+}
+
+/** Un aspetto fra un punto del primo tema e uno del secondo. */
+export interface SynastryAspect {
+  from: { side: 'primo'; id: BodyId | 'ascendente' | 'medio-cielo' };
+  to: { side: 'secondo'; id: BodyId | 'ascendente' | 'medio-cielo' };
+  aspect: AspectId;
+  orb: number;
+  /** L'orbita ammessa per questa coppia. */
+  allowed: number;
+}
+
+/** Le orbite della sinastria di Davison, coi valori usati e se sono quelli del testo. */
+export interface DavisonOrbs {
+  major: number;
+  luminaryBonus: number;
+  minor: number;
+  /** `true` se ogni valore sta dentro gli intervalli di Davison (2-3°, +1-2°, 1°30'). */
+  withinDavison: boolean;
+  source: string;
+}
+
+export interface Synastry {
+  ptolemy: {
+    source: string;
+    note: string;
+    luminaries: PtolemaicLuminaryPair[];
+    testimonies: PtolemaicTestimony[];
+  };
+  davison: {
+    source: string;
+    orbs: DavisonOrbs;
+    aspects: SynastryAspect[];
+    /** I corpi di ciascuno nelle case dell'altro; vuoto per chi non ha l'ora. */
+    overlays: Array<{ side: SynastrySide; id: BodyId; houseOfOther: number }>;
+  };
+  warnings: string[];
+}

@@ -62,6 +62,7 @@ import type {
   ZodiacOptions,
   ReturnChart,
   CompositeChart,
+  Synastry,
   PlacidusFamiliarity,
   PlacidusProgression,
   PlacidusSecondary,
@@ -286,6 +287,49 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
 /** Anni con un decimale: il dettaglio in giorni sta nella data accanto. */
 function anni(valore: number): string {
   return valore.toFixed(1).padStart(5);
+}
+
+/** La sinastria: Tolomeo e Davison in due sezioni, mai fuse. */
+export function formatSynastryCompact(a: NatalChart, b: NatalChart, synastry: Synastry): string {
+  const lato = (side: string): string => (side === 'primo' ? 'I' : 'II');
+  const punto = (id: string): string => (id === 'ascendente' ? 'Ascendente' : id === 'medio-cielo' ? 'Medio Cielo' : bodyName(id as BodyId));
+  const { ptolemy, davison } = synastry;
+  const lines = [
+    'SINASTRIA',
+    birthLine(a).replace('Tema natale', 'Primo tema (I)'),
+    birthLine(b).replace('Tema natale', 'Secondo tema (II)'),
+    '',
+    'TOLOMEO (per segno)',
+    `Fonte: ${ptolemy.source}`,
+    ...ptolemy.luminaries.map(
+      (p) =>
+        `${`${punto(p.from.id)} ${lato(p.from.side)}`.padEnd(10)} – ${`${punto(p.to.id)} ${lato(p.to.side)}`.padEnd(10)} ` +
+        `${p.relation.padEnd(13)} ${p.quality}${p.exchange ? '  (in scambio)' : ''}`,
+    ),
+    `Testimoni (pianeti che guardano i luminari per segno): ${ptolemy.testimonies
+      .map((t) => `${punto(t.planet.id)} ${lato(t.planet.side)} ${t.relation} ${punto(t.luminary.id)} ${lato(t.luminary.side)}`)
+      .join('; ') || 'nessuno'}`,
+    `Nota: ${ptolemy.note}`,
+    '',
+    'DAVISON',
+    `Fonte: ${davison.source}`,
+    `Orbite: maggiori ${formatDegrees(davison.orbs.major)}, coi luminari +${formatDegrees(davison.orbs.luminaryBonus)}, ` +
+      `minori ${formatDegrees(davison.orbs.minor)}${davison.orbs.withinDavison ? ' (dentro Davison)' : ' (scelte da chi consulta, fuori da Davison)'}`,
+    ...davison.aspects.map(
+      (x) =>
+        `${`${punto(x.from.id)} I`.padEnd(14)} ${x.aspect.padEnd(14)} ${`${punto(x.to.id)} II`.padEnd(14)} ` +
+        `${formatDegrees(x.orb).padStart(7)} / ${formatDegrees(x.allowed)}`,
+    ),
+  ];
+  if (davison.overlays.length > 0) {
+    lines.push(
+      '',
+      "NELLE CASE DELL'ALTRO",
+      ...davison.overlays.map((o) => `${`${punto(o.id)} ${lato(o.side)}`.padEnd(14)} casa ${o.houseOfOther} di ${o.side === 'primo' ? 'II' : 'I'}`),
+    );
+  }
+  lines.push(...warningLines(synastry.warnings));
+  return lines.join('\n');
 }
 
 /** Il composito di Hand: i punti medi, il più lontano accanto quando conta, le case e gli aspetti. */

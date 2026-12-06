@@ -38,6 +38,7 @@ import {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
+  formatSynastryCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
   formatHoraryCompact,
@@ -71,6 +72,7 @@ import { computeProfections } from './profezioni.js';
 import { computePrimaryDirections } from './direzioni.js';
 import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
 import { computeComposite } from './composito.js';
+import { computeSynastry } from './sinastria.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
 import { VERSION } from './version.js';
@@ -333,6 +335,16 @@ Profezioni
                         718-725), i cinque luoghi ilegiaci diretti ai
                         promittori dell'anno, coi giorni dal ritorno del Sole
 
+Sinastria
+  --sinastria           Due temi a confronto, in due scuole: Tolomeo
+                        (Tetrabiblos IV.5), i luminari per segno, e Davison
+                        (Synastry, 1977), gli aspetti fra i due temi e i corpi
+                        di ciascuno nelle case dell'altro. Vuole la seconda
+                        nascita (--partner-*), come --composito
+  --orbita-maggiori <gradi>, --orbita-luminari <gradi>, --orbita-minori <gradi>
+                        Le orbite di Davison: 3, +2 coi luminari, 1,5 i minori
+                        (con --minor). Si cambiano, e la risposta lo dice
+
 Composito
   --composito           Il composito dei punti medi di Hand (Planets in
                         Composite, 1975): il punto medio più vicino di ogni
@@ -553,6 +565,10 @@ function main(argv: string[]): number {
       direzioni: { type: 'boolean', default: false },
       secondarie: { type: 'boolean', default: false },
       composito: { type: 'boolean', default: false },
+      sinastria: { type: 'boolean', default: false },
+      'orbita-maggiori': { type: 'string' },
+      'orbita-luminari': { type: 'string' },
+      'orbita-minori': { type: 'string' },
       'partner-date': { type: 'string' },
       'partner-time': { type: 'string' },
       'partner-lat': { type: 'string' },
@@ -857,19 +873,33 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
-  if (values.composito) {
+  if (values.composito && values.sinastria) {
+    process.stderr.write('--composito e --sinastria sono due quadri: chiedine uno.\n');
+    return 2;
+  }
+  if (values.composito || values.sinastria) {
     const altri = values.transits || values.passages || values.attivi || values.rivoluzione !== undefined ||
       values.profezioni || values.direzioni || values.secondarie || values.progressioni;
     if (altri) {
-      process.stderr.write('--composito è un quadro a sé: non si combina con altri.\n');
+      process.stderr.write(`--${values.composito ? 'composito' : 'sinastria'} è un quadro a sé: non si combina con altri.\n`);
       return 2;
     }
   } else {
-    const orfane = (['partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz', 'residenza-lat'] as const).filter(
+    const orfane = ([
+      'partner-date',
+      'partner-time',
+      'partner-lat',
+      'partner-lon',
+      'partner-tz',
+      'residenza-lat',
+      'orbita-maggiori',
+      'orbita-luminari',
+      'orbita-minori',
+    ] as const).filter(
       (key) => values[key],
     );
     if (orfane.length > 0) {
-      process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --composito.\n`);
+      process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --composito o --sinastria.\n`);
       return 2;
     }
   }
@@ -932,7 +962,9 @@ function main(argv: string[]): number {
   }
   if (
     rifiuta(
-      values.composito
+      values.sinastria
+        ? '--sinastria'
+        : values.composito
         ? '--composito'
         : values.secondarie
         ? '--secondarie'
@@ -999,10 +1031,10 @@ function main(argv: string[]): number {
 
   if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
 
-  if (values.composito) {
+  if (values.composito || values.sinastria) {
     const mancanti = (['partner-date', 'partner-lat', 'partner-lon', 'partner-tz'] as const).filter((key) => !values[key]);
     if (mancanti.length > 0) {
-      process.stderr.write(`--composito vuole la seconda nascita: mancano ${mancanti.map((m) => `--${m}`).join(', ')}.\n`);
+      process.stderr.write(`--${values.composito ? 'composito' : 'sinastria'} vuole la seconda nascita: mancano ${mancanti.map((m) => `--${m}`).join(', ')}.\n`);
       return 2;
     }
     const partner: BirthData = {
@@ -1013,6 +1045,30 @@ function main(argv: string[]): number {
     };
     if (values['partner-time']) partner.time = values['partner-time'];
     const secondo = computeNatalChart(partner, options);
+    if (values.sinastria) {
+      const orbite: Record<string, number> = {};
+      for (const [chiave, nome] of [
+        ['major', 'orbita-maggiori'],
+        ['luminaryBonus', 'orbita-luminari'],
+        ['minor', 'orbita-minori'],
+      ] as const) {
+        const grezzo = values[nome];
+        if (grezzo === undefined) continue;
+        const numero = Number(grezzo);
+        if (!Number.isFinite(numero)) {
+          process.stderr.write(`--${nome} "${grezzo}" non è un numero di gradi.\n`);
+          return 2;
+        }
+        orbite[chiave] = numero;
+      }
+      const synastry = computeSynastry(chart, secondo, { orbs: orbite, minorAspects: values.minor });
+      process.stdout.write(
+        values.json
+          ? `${JSON.stringify({ charts: [chart, secondo], synastry }, null, 2)}\n`
+          : `${formatSynastryCompact(chart, secondo, synastry)}\n`,
+      );
+      return 0;
+    }
     const residenza = values['residenza-lat'] === undefined ? undefined : Number(values['residenza-lat']);
     const composite = computeComposite(chart, secondo, {
       ...(residenza !== undefined ? { residence: { latitude: residenza } } : {}),

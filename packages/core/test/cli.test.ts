@@ -205,6 +205,29 @@ describe('le direzioni', () => {
   });
 });
 
+describe('la sinastria', () => {
+  const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
+
+  it('dà Tolomeo e Davison, e accetta le orbite di chi consulta', async () => {
+    const { out, codice } = await cli(...NASCITA, '--sinastria', ...PARTNER, '--orbita-luminari', '1');
+    expect(codice).toBe(0);
+    expect(out).toMatch(/^SINASTRIA/);
+    expect(out).toContain('TOLOMEO (per segno)');
+    expect(out).toContain("coi luminari +1°00'");
+    expect(out).toContain('(dentro Davison)');
+  });
+
+  it.each([
+    [['--sinastria', '--composito', ...PARTNER], 'due quadri'],
+    [['--orbita-maggiori', '4'], 'richiede --composito o --sinastria'],
+    [['--sinastria', ...PARTNER, '--orbita-minori', 'poco'], 'non è un numero'],
+  ])('rifiuta %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+});
+
 describe('il composito', () => {
   const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
 

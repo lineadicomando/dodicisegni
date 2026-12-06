@@ -1,0 +1,1089 @@
+{
+  "Napoli 1968 e Roma 1975, coi minori": {
+    "ptolemy": {
+      "source": "Tolomeo, Tetrabiblos IV.5, ed. Robbins (Loeb 1940), pp. 397-399, con la nota 1 di Robbins dal commentatore anonimo: i luminari dei due temi, Sole con Sole, Luna con Luna e in scambio, per segno",
+      "note": "Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la Luna del marito in quell'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici che guardano i luminari sono dati per segno, senza leggerli.",
+      "luminaries": [
+        {
+          "from": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "signs": 4,
+          "relation": "trigono",
+          "quality": "armonico",
+          "exchange": false
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "signs": 4,
+          "relation": "trigono",
+          "quality": "armonico",
+          "exchange": false
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "signs": 3,
+          "relation": "quadrato",
+          "quality": "disarmonico",
+          "exchange": true
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "signs": 1,
+          "relation": "disgiunti",
+          "quality": "disgiunto",
+          "exchange": true
+        }
+      ],
+      "testimonies": [
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "relation": "sestile"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "venere"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "mercurio"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "relation": "stesso segno"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "relation": "stesso segno"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "relation": "sestile"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "venere"
+          },
+          "relation": "sestile"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "mercurio"
+          },
+          "relation": "stesso segno"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "relation": "sestile"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "relation": "sestile"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "luminary": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "venere"
+          },
+          "relation": "quadrato"
+        }
+      ]
+    },
+    "davison": {
+      "source": "Ronald C. Davison, Synastry (1977), cap. 6: «not to allow more than about two or three degrees of orb for the conjunction, sextile, square, trine and opposition adding perhaps a degree or two more if the luminaries are involved. All other aspects should be within about a degree and a half»; i minori sono semisestile, semiquadrato, sesquiquadrato e quinconce",
+      "orbs": {
+        "major": 3,
+        "luminaryBonus": 2,
+        "minor": 1.5,
+        "withinDavison": true,
+        "source": "Ronald C. Davison, Synastry (1977), cap. 6: «not to allow more than about two or three degrees of orb for the conjunction, sextile, square, trine and opposition adding perhaps a degree or two more if the luminaries are involved. All other aspects should be within about a degree and a half»; i minori sono semisestile, semiquadrato, sesquiquadrato e quinconce"
+      },
+      "aspects": [
+        {
+          "from": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "mercurio"
+          },
+          "aspect": "semiquadrato",
+          "orb": 0.0907655442442632,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "urano"
+          },
+          "aspect": "sestile",
+          "orb": 0.1901739342734743,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "semisestile",
+          "orb": 0.20858162283734316,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-nord"
+          },
+          "aspect": "quadrato",
+          "orb": 0.24562763003089572,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "quadrato",
+          "orb": 0.24562763003092414,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nettuno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "aspect": "trigono",
+          "orb": 0.3791048231530709,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "plutone"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "quadrato",
+          "orb": 0.3866334080261993,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "urano"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "aspect": "sestile",
+          "orb": 0.5498767105860765,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "aspect": "quinconce",
+          "orb": 0.552332606242885,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "semiquadrato",
+          "orb": 0.5601323515918963,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-nord"
+          },
+          "aspect": "sesquiquadrato",
+          "orb": 0.5601323515919319,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "urano"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "trigono",
+          "orb": 0.5919181107721556,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "urano"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-nord"
+          },
+          "aspect": "sestile",
+          "orb": 0.591918110772184,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "medio-cielo"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "urano"
+          },
+          "aspect": "opposizione",
+          "orb": 0.6396866764038407,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "aspect": "trigono",
+          "orb": 0.7583102401708857,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "aspect": "semisestile",
+          "orb": 0.8226397178061546,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "urano"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "aspect": "sesquiquadrato",
+          "orb": 0.854425476986421,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "aspect": "sestile",
+          "orb": 0.8740162085043721,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "mercurio"
+          },
+          "aspect": "quadrato",
+          "orb": 0.8965255258670766,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "quadrato",
+          "orb": 0.9024277674208179,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nodo-nord"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "trigono",
+          "orb": 0.9390133743460467,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nodo-sud"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "sestile",
+          "orb": 0.9390133743460467,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "urano"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "urano"
+          },
+          "aspect": "semisestile",
+          "orb": 1.027719675076554,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "trigono",
+          "orb": 1.04909925463744,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "medio-cielo"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-nord"
+          },
+          "aspect": "quinconce",
+          "orb": 1.0754882407082107,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "medio-cielo"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "semisestile",
+          "orb": 1.0754882407082391,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "plutone"
+          },
+          "aspect": "semiquadrato",
+          "orb": 1.1063379880596642,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nettuno"
+          },
+          "aspect": "trigono",
+          "orb": 1.2107370259984123,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "aspect": "semisestile",
+          "orb": 1.3874224513891562,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "medio-cielo"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "aspect": "quadrato",
+          "orb": 1.417057169646057,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "quinconce",
+          "orb": 1.4237448258379004,
+          "allowed": 1.5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nettuno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "opposizione",
+          "orb": 1.520899644511303,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nettuno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-nord"
+          },
+          "aspect": "congiunzione",
+          "orb": 1.5208996445113314,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "plutone"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "sestile",
+          "orb": 1.5648936140320728,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "quadrato",
+          "orb": 1.6941274276011313,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-nord"
+          },
+          "aspect": "quadrato",
+          "orb": 1.6941274276011598,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "luna"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "trigono",
+          "orb": 1.742945399220929,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "urano"
+          },
+          "aspect": "trigono",
+          "orb": 2.1299289919055298,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "medio-cielo"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "aspect": "quadrato",
+          "orb": 2.217283062066471,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "medio-cielo"
+          },
+          "aspect": "congiunzione",
+          "orb": 2.3101497543700624,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "trigono",
+          "orb": 2.618390017394944,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "aspect": "sestile",
+          "orb": 2.6579134342254065,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "aspect": "quadrato",
+          "orb": 2.7555635997310617,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nodo-sud"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "quadrato",
+          "orb": 2.890540396404319,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nodo-nord"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "quadrato",
+          "orb": 2.890540396404333,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "luna"
+          },
+          "aspect": "sestile",
+          "orb": 3.3752718478961583,
+          "allowed": 5
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "sole"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "sole"
+          },
+          "aspect": "trigono",
+          "orb": 4.80907391243926,
+          "allowed": 5
+        }
+      ],
+      "overlays": [
+        {
+          "side": "primo",
+          "id": "sole",
+          "houseOfOther": 9
+        },
+        {
+          "side": "primo",
+          "id": "luna",
+          "houseOfOther": 2
+        },
+        {
+          "side": "primo",
+          "id": "mercurio",
+          "houseOfOther": 8
+        },
+        {
+          "side": "primo",
+          "id": "venere",
+          "houseOfOther": 8
+        },
+        {
+          "side": "primo",
+          "id": "marte",
+          "houseOfOther": 10
+        },
+        {
+          "side": "primo",
+          "id": "giove",
+          "houseOfOther": 2
+        },
+        {
+          "side": "primo",
+          "id": "saturno",
+          "houseOfOther": 9
+        },
+        {
+          "side": "primo",
+          "id": "urano",
+          "houseOfOther": 3
+        },
+        {
+          "side": "primo",
+          "id": "nettuno",
+          "houseOfOther": 5
+        },
+        {
+          "side": "primo",
+          "id": "plutone",
+          "houseOfOther": 3
+        },
+        {
+          "side": "primo",
+          "id": "nodo-nord",
+          "houseOfOther": 10
+        },
+        {
+          "side": "primo",
+          "id": "nodo-sud",
+          "houseOfOther": 4
+        },
+        {
+          "side": "secondo",
+          "id": "sole",
+          "houseOfOther": 12
+        },
+        {
+          "side": "secondo",
+          "id": "luna",
+          "houseOfOther": 5
+        },
+        {
+          "side": "secondo",
+          "id": "mercurio",
+          "houseOfOther": 12
+        },
+        {
+          "side": "secondo",
+          "id": "venere",
+          "houseOfOther": 2
+        },
+        {
+          "side": "secondo",
+          "id": "marte",
+          "houseOfOther": 10
+        },
+        {
+          "side": "secondo",
+          "id": "giove",
+          "houseOfOther": 9
+        },
+        {
+          "side": "secondo",
+          "id": "saturno",
+          "houseOfOther": 12
+        },
+        {
+          "side": "secondo",
+          "id": "urano",
+          "houseOfOther": 3
+        },
+        {
+          "side": "secondo",
+          "id": "nettuno",
+          "houseOfOther": 5
+        },
+        {
+          "side": "secondo",
+          "id": "plutone",
+          "houseOfOther": 3
+        },
+        {
+          "side": "secondo",
+          "id": "nodo-nord",
+          "houseOfOther": 4
+        },
+        {
+          "side": "secondo",
+          "id": "nodo-sud",
+          "houseOfOther": 10
+        }
+      ]
+    },
+    "warnings": []
+  }
+}

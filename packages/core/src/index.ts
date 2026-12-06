@@ -40,6 +40,13 @@ export {
   LILLY_PRIMARY_DIRECTIONS_SOURCE,
 } from './direzioni.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
+export {
+  computeSynastry,
+  DAVISON_DEFAULT_ORBS,
+  DAVISON_SYNASTRY_SOURCE,
+  PTOLEMY_SYNASTRY_NOTE,
+  PTOLEMY_SYNASTRY_SOURCE,
+} from './sinastria.js';
 export { computeComposite, geocentricLatitude, HAND_COMPOSITE_NOTE, HAND_COMPOSITE_SOURCE } from './composito.js';
 export {
   computePlacidusProgression,
@@ -293,6 +300,7 @@ export {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
+  formatSynastryCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
   formatSkyCompact,
@@ -429,6 +437,12 @@ export type {
   PrimaryDirections,
   PlacidusFamiliarity,
   CompositeChart,
+  Synastry,
+  SynastryAspect,
+  SynastrySide,
+  PtolemaicLuminaryPair,
+  PtolemaicTestimony,
+  DavisonOrbs,
   CompositePoint,
   PlacidusProgression,
   PlacidusSecondary,
