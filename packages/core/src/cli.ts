@@ -36,6 +36,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatPrimaryDirectionsCompact,
   formatHoraryCompact,
   formatSignCourseCompact,
   formatSkyCompact,
@@ -64,6 +65,7 @@ import { NATAL_ORB_CONVENTIONS } from './orbite.js';
 import { computeSky } from './sky.js';
 import { computeReturn } from './rivoluzioni.js';
 import { computeProfections } from './profezioni.js';
+import { computePrimaryDirections } from './direzioni.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
 import { VERSION } from './version.js';
@@ -326,6 +328,15 @@ Profezioni
                         718-725), i cinque luoghi ilegiaci diretti ai
                         promittori dell'anno, coi giorni dal ritorno del Sole
 
+Direzioni
+  --direzioni           Le direzioni primarie di Lilly (Christian Astrology,
+                        1647, pp. 509-515 e 708-714): l'Ascendente per
+                        ascensioni oblique, il Medio Cielo per ascensioni
+                        rette, ai promittori dello speculum, con gli anni
+                        nelle misure di Tolomeo, Naibod e Magini. Vogliono
+                        l'ora di nascita; Sole e Luna non si dirigono
+  --arco <gradi>        Con --direzioni: fin dove dirigere. Default 90
+
 ${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --elezione            Ore planetarie, Ascendente e vuoti di corso della Luna
                         in un luogo. Nessuna nascita, ma --lat e --lon sono
@@ -514,6 +525,8 @@ function main(argv: string[]): number {
       rivoluzione: { type: 'string' },
       profezioni: { type: 'boolean', default: false },
       dirette: { type: 'boolean', default: false },
+      direzioni: { type: 'boolean', default: false },
+      arco: { type: 'string' },
       anno: { type: 'string' },
       'presenza-lat': { type: 'string' },
       'presenza-lon': { type: 'string' },
@@ -810,6 +823,15 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
+  if (values.direzioni) {
+    if (values.transits || values.passages || values.attivi || values.rivoluzione !== undefined || values.profezioni) {
+      process.stderr.write('--direzioni è un elenco a sé: non si combina con altri quadri.\n');
+      return 2;
+    }
+  } else if (values.arco !== undefined) {
+    process.stderr.write('--arco vale con --direzioni.\n');
+    return 2;
+  }
   if (values.profezioni) {
     if (values.transits || values.passages || values.attivi || values.rivoluzione !== undefined) {
       process.stderr.write(
@@ -843,7 +865,9 @@ function main(argv: string[]): number {
   }
   if (
     rifiuta(
-      values.profezioni
+      values.direzioni
+        ? '--direzioni'
+        : values.profezioni
         ? '--profezioni'
         : values.rivoluzione !== undefined
           ? '--rivoluzione'
@@ -901,6 +925,24 @@ function main(argv: string[]): number {
   const chart = computeNatalChart(birth, options);
 
   if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
+
+  if (values.direzioni) {
+    const arco = values.arco === undefined ? undefined : Number(values.arco);
+    if (arco !== undefined && !Number.isFinite(arco)) {
+      process.stderr.write(`--arco "${values.arco}" non è un numero di gradi.\n`);
+      return 2;
+    }
+    const direzioni = computePrimaryDirections(chart, {
+      ...(arco !== undefined ? { maxArc: arco } : {}),
+      ...(values.ephe ? { ephemerisPath: values.ephe } : {}),
+    });
+    process.stdout.write(
+      values.json
+        ? `${JSON.stringify({ chart, directions: direzioni }, null, 2)}\n`
+        : `${formatPrimaryDirectionsCompact(chart, direzioni)}\n`,
+    );
+    return 0;
+  }
 
   if (values.profezioni) {
     // L'istante si legge nel fuso di nascita; senza --on, adesso.

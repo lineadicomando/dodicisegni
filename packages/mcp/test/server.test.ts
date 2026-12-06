@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i diciassette tool con descrizione e schema', async () => {
+  it('espone i diciotto tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -138,7 +138,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('draw_horary_course');
     expect(names).toContain('compute_return');
     expect(names).toContain('compute_profections');
-    expect(names).toHaveLength(17);
+    expect(names).toContain('compute_primary_directions');
+    expect(names).toHaveLength(18);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1053,6 +1054,31 @@ describe('compute_return', () => {
   });
 });
 
+describe('compute_primary_directions', () => {
+  const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
+
+  it('dirige i due angoli con le tre misure', async () => {
+    const result = await client.callTool({ name: 'compute_primary_directions', arguments: { ...NASCITA, max_arc: 30 } });
+    const text = textOf(result);
+    expect(result.isError).toBeFalsy();
+    expect(text).toContain('DIREZIONI PRIMARIE (LILLY)');
+    expect(text).toContain('MEDIO CIELO (ascensioni rette)');
+  });
+
+  it('senza ora non si chiama', async () => {
+    const result = await client.callTool({ name: 'compute_primary_directions', arguments: { date: '1968-03-12', location_id: ROMA_ID } });
+    expect(result.isError).toBe(true);
+  });
+
+  it('la descrizione dice le tre misure e di non predire', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'compute_primary_directions')?.description ?? '';
+    expect(testo).toMatch(/TRE misure/);
+    expect(testo).toMatch(/non dire che cosa accadrà/);
+    expect(testo).toMatch(/non va inventata/);
+  });
+});
+
 describe('compute_profections', () => {
   const NASCITA = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID };
 
@@ -1848,7 +1874,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
         return properties.time?.description?.startsWith('Ora di nascita');
       });
 
-      expect(conNascita.length).toBe(9);
+      expect(conNascita.length).toBe(10);
       for (const tool of conNascita) {
         const clock = (tool.inputSchema.properties as Record<string, { enum?: string[] }>).clock;
         expect(clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);

@@ -1,16 +1,27 @@
 <script lang="ts">
   import { orologioLetto } from '#lib/orologi.js';
-  import type { AyanamsaId, HouseSystem, NatalChart, NatalOrbConvention, Zodiac } from '@dodicisegni/core';
+  import type {
+    AyanamsaId,
+    HouseSystem,
+    NatalChart,
+    NatalOrbConvention,
+    PrimaryDirections,
+    Zodiac,
+  } from '@dodicisegni/core';
   import { figuraNatale } from '@dodicisegni/ruota';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import {
     chartParameters,
+    directionParameters,
     fetchChart,
     fetchChartCompact,
+    fetchDirections,
     fetchLocation,
     RequestError,
   } from '#lib/api.js';
+  import { Corsa } from '#lib/corsa.js';
+  import PrimaryDirectionsTable from '#lib/components/PrimaryDirectionsTable.svelte';
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { houseSystemOrDefault } from '#lib/house-systems.js';
@@ -125,6 +136,7 @@
       if (richiesta !== ultima) return false;
       mostrati = parametri;
       chart = body.chart;
+      dimenticaDirezioni();
       placeLabel = body.place?.label ?? null;
       return true;
     } catch (cause) {
@@ -134,6 +146,41 @@
       return false;
     } finally {
       if (richiesta === ultima) loading = false;
+    }
+  }
+
+  /**
+   * Le direzioni primarie di Lilly del tema a schermo: una seconda richiesta,
+   * come il calendario dei transiti, perché non tutti la vogliono. Solo nel
+   * tropicale e con l'ora, che dà gli angoli da dirigere.
+   */
+  const ARCO_DIREZIONI = 90;
+  let direzioni = $state<PrimaryDirections | null>(null);
+  let loadingDirezioni = $state(false);
+  let direzioniError = $state<string | null>(null);
+  const corsaDirezioni = new Corsa();
+
+  function dimenticaDirezioni(): void {
+    corsaDirezioni.ferma();
+    direzioni = null;
+    direzioniError = null;
+    loadingDirezioni = false;
+  }
+
+  async function caricaDirezioni(): Promise<void> {
+    if (!mostrati) return;
+    const segnale = corsaDirezioni.parti();
+    loadingDirezioni = true;
+    direzioniError = null;
+    try {
+      const body = await fetchDirections(directionParameters(mostrati, ARCO_DIREZIONI), segnale);
+      if (segnale.aborted) return;
+      direzioni = body.directions;
+    } catch (cause) {
+      if (segnale.aborted) return;
+      direzioniError = cause instanceof RequestError ? cause.message : 'Calcolo delle direzioni non riuscito.';
+    } finally {
+      if (!segnale.aborted) loadingDirezioni = false;
     }
   }
 
@@ -392,5 +439,29 @@
         {/if}
       </div>
     </div>
+
+    {#if chart.zodiac === 'tropicale' && chart.angles}
+      <section class="direzioni">
+        {#if direzioni}
+          <PrimaryDirectionsTable directions={direzioni} />
+        {:else}
+          <button type="button" class="secondario" onclick={caricaDirezioni} disabled={loadingDirezioni}>
+            {loadingDirezioni ? 'Calcolo…' : 'Le direzioni primarie di Lilly'}
+          </button>
+        {/if}
+        {#if direzioniError}
+          <p class="errore" role="alert">{direzioniError}</p>
+        {/if}
+      </section>
+    {/if}
   </Risultato>
 {/if}
+
+<style>
+  .direzioni {
+    display: block;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--linea);
+  }
+</style>

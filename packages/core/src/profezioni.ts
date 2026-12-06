@@ -1,6 +1,7 @@
 import { NATAL_POINT_NAMES } from './constants.js';
 import { domicileLord } from './dignita.js';
-import { LILLY_PLANETS, lillyTerms } from './dignita-lilly.js';
+import { LILLY_PLANETS } from './dignita-lilly.js';
+import { LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { VALENS_PLANETS } from './dignita-valente.js';
 import { ChartError } from './errors.js';
 import { initEphemeris } from './ephemeris.js';
@@ -11,7 +12,6 @@ import { resolveTime } from './time.js';
 import type {
   BodyId,
   DirectedProfection,
-  DirectionPromittor,
   LillyDirections,
   LillyProfection,
   LocalMoment,
@@ -215,21 +215,13 @@ export const LILLY_DIRECTIONS_SOURCE =
   '1° = 12 g 4 h 12 m (p. 721); aspetti sinistri aggiunti e destri tolti (pp. 510-511); i giorni dall\'inizio ' +
   "dell'anno profezionale, cioè dal ritorno del Sole (p. 716)";
 export const LILLY_DIRECTIONS_NOTE =
-  'I promittori sono i sette, coi loro aspetti tolemaici destri e sinistri, antiscia e contrantiscia, ' +
-  "l'inizio dei termini (al grado intero dove finisce il termine prima, come per Marte e Saturno a p. 723) e " +
-  'le cuspidi della figura profezionale. Non ci sono le stelle fisse, che Lilly usa a p. 725 senza dire se si ' +
-  'profettino, né Nodi e Parte di Fortuna, che non gettano raggi (pp. 510-511).';
+  `Promittori: ${LILLY_PROMITTORS_RULE}; i corpi e le cuspidi sono quelli della figura profezionale, i termini ` +
+  'stanno nello zodiaco. Non ci sono le stelle fisse, che Lilly usa a p. 725 senza dire se si profettino. A p. ' +
+  '723 i giorni dei termini di Giove, Marte e Saturno non tornano coi gradi che Lilly stesso stampa (13°, 20°, ' +
+  '26° del Capricorno): qui valgono i gradi.';
 
 /** 30° di direzione in giorni: 365 g 5 h 49 m (p. 721). */
 const DAYS_PER_30 = 365 + 5 / 24 + 49 / 1440;
-
-const DIRECTION_ASPECTS = [
-  ['sestile', 60],
-  ['quadrato', 90],
-  ['trigono', 120],
-] as const;
-
-const NOMI_ASPETTI = { sestile: 'sestile', quadrato: 'quadrato', trigono: 'trigono', opposizione: 'opposizione' };
 
 /**
  * Le profezioni dirette di Lilly: ogni luogo ilegiaco profetto avanza di 30°
@@ -243,48 +235,10 @@ function lillyDirections(
   start: number,
   timezone: string,
 ): LillyDirections {
-  const planets = points.filter((point) => (LILLY_PLANETS as readonly string[]).includes(point.id));
-  const nome = (id: string): string => planets.find((p) => p.id === id)?.name ?? id;
-
-  const promittors: Array<{ promittor: DirectionPromittor; longitude: number }> = [];
-  for (const planet of planets) {
-    const body = planet.id as BodyId;
-    const lon = planet.longitude;
-    promittors.push({ promittor: { kind: 'corpo', body, label: nome(body) }, longitude: lon });
-    for (const [aspect, angle] of DIRECTION_ASPECTS) {
-      promittors.push({
-        promittor: { kind: 'aspetto', body, aspect, side: 'sinistro', label: `${NOMI_ASPETTI[aspect]} sinistro di ${nome(body)}` },
-        longitude: normalize360(lon + angle),
-      });
-      promittors.push({
-        promittor: { kind: 'aspetto', body, aspect, side: 'destro', label: `${NOMI_ASPETTI[aspect]} destro di ${nome(body)}` },
-        longitude: normalize360(lon - angle),
-      });
-    }
-    promittors.push({
-      promittor: { kind: 'aspetto', body, aspect: 'opposizione', label: `opposizione di ${nome(body)}` },
-      longitude: normalize360(lon + 180),
-    });
-    const antiscion = normalize360(180 - lon);
-    promittors.push({ promittor: { kind: 'antiscion', body, label: `antiscion di ${nome(body)}` }, longitude: antiscion });
-    promittors.push({
-      promittor: { kind: 'contrantiscion', body, label: `contrantiscion di ${nome(body)}` },
-      longitude: normalize360(antiscion + 180),
-    });
-  }
-  for (const sign of ZODIAC_SIGNS) {
-    let inizio = 0;
-    for (const [ruler, fine] of lillyTerms(sign)) {
-      promittors.push({
-        promittor: { kind: 'termine', body: ruler, label: `termine di ${nome(ruler)} in ${sign}` },
-        longitude: ZODIAC_SIGNS.indexOf(sign) * 30 + inizio,
-      });
-      inizio = fine;
-    }
-  }
-  for (const cusp of cusps) {
-    promittors.push({ promittor: { kind: 'cuspide', house: cusp.house, label: `cuspide della casa ${cusp.house}` }, longitude: cusp.longitude });
-  }
+  const planets = points
+    .filter((point) => (LILLY_PLANETS as readonly string[]).includes(point.id))
+    .map((point) => ({ id: point.id as BodyId, name: point.name, longitude: point.longitude }));
+  const promittors = lillyPromittors(planets, cusps);
 
   const list: DirectedProfection[] = [];
   for (const significator of points.filter((point) => point.hylegiacal)) {

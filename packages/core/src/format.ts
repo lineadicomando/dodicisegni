@@ -61,6 +61,7 @@ import type {
   Zodiac,
   ZodiacOptions,
   ReturnChart,
+  PrimaryDirections,
   Profections,
   GrahaStates,
   GrahaArudhas,
@@ -275,6 +276,41 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
   }
 
   lines.push(...warningLines([...ret.warnings, ...chart.warnings], natal.warnings));
+  return lines.join('\n');
+}
+
+/** Anni con un decimale: il dettaglio in giorni sta nella data accanto. */
+function anni(valore: number): string {
+  return valore.toFixed(1).padStart(5);
+}
+
+/**
+ * Rende le direzioni primarie di Lilly: per ciascun angolo i promittori in
+ * ordine d'arco, con le tre misure del tempo e le date di Naibod.
+ */
+export function formatPrimaryDirectionsCompact(natal: NatalChart, directions: PrimaryDirections): string {
+  const lines = [
+    'DIREZIONI PRIMARIE (LILLY)',
+    birthLine(natal),
+    `Fonte: ${directions.source}`,
+    `AR del Medio Cielo ${formatDegrees(directions.rightAscensionMC)} | AO dell'Ascendente ` +
+      `${formatDegrees(directions.obliqueAscensionAscendant)} | obliquità ${formatDegrees(directions.obliquity)} | ` +
+      `Magini ${formatDegrees(directions.maginusKey, true)} per anno | archi fino a ${directions.maxArc}°`,
+    `Anni: Tolomeo (1° l'anno) | Naibod (59'8") | Magini; la data è quella di Naibod`,
+  ];
+  let corrente = '';
+  for (const d of directions.list) {
+    if (d.significator !== corrente) {
+      corrente = d.significator;
+      lines.push('', d.significator === 'medio-cielo' ? 'MEDIO CIELO (ascensioni rette)' : 'ASCENDENTE (ascensioni oblique)');
+    }
+    lines.push(
+      `${formatDegrees(d.arc).padStart(7)}  ${anni(d.years.ptolemy)} ${anni(d.years.naibod)} ${anni(d.years.maginus)}  ` +
+        `${istanteLocale(d.dates.naibod).slice(0, 10)}  ${d.promittor.label} (${formatZodiacal(d.longitude)})`,
+    );
+  }
+  lines.push('', `Nota: ${directions.note}`);
+  lines.push(...warningLines(directions.warnings, natal.warnings));
   return lines.join('\n');
 }
 

@@ -203,6 +203,14 @@ accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pa
   in Valente si profettano oroscopo, Medio Cielo e i sette, e i lotti no finché non se ne leggono
   le formule (72). Sul sito le profezioni stanno sotto la rivoluzione solare, non in una
   sezione loro: una settima voce non starebbe nel menù su due righe da tre.
+- **Direzioni** (68), fatte il 6 dicembre (0.45.0) per due strumenti su tre. Le primarie di Lilly
+  sono quelle che lui insegna: Ascendente per ascensioni oblique sotto la latitudine di nascita,
+  Medio Cielo per ascensioni rette (p. 709); Sole e Luna no, perché Lilly manda ad Argoli
+  (pp. 651-652). Solo dirette, fino a 90° di default. Il tempo nelle tre misure accanto (Tolomeo,
+  Naibod, Magini), mai una sola. Promittori zodiacali, senza latitudine, gli aspetti tolemaici e
+  non quelli di Keplero, e i termini al grado che segue la fine del termine prima (pp. 510, 515,
+  709): una regola sola per direzioni e profezioni dirette, diversa da quella delle dignità.
+  Obliquità media IAU 1980, come nelle ascensioni dell'oraria. Le date in anni di 365¼ giorni.
 - **Direzioni** (68): le primarie di Lilly, le secondarie con la loro fonte, e le profezioni
   dirette di Lilly, tutte e tre nominate.
 - **Sinastria** (69) tolemaica e moderna; **compositi** (70) dei punti medi e di Davison: due

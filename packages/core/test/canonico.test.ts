@@ -11,6 +11,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatPrimaryDirectionsCompact,
   formatSignCourseCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
@@ -25,6 +26,7 @@ import { initEphemeris, resetEphemerisCache } from '../src/ephemeris.js';
 import { computeHoraryLilly } from '../src/oraria-lilly.js';
 import { computeReturn } from '../src/rivoluzioni.js';
 import { computeProfections } from '../src/profezioni.js';
+import { computePrimaryDirections } from '../src/direzioni.js';
 import { computeJyotisha } from '../src/jyotisha.js';
 import { computePanchanga } from '../src/panchanga.js';
 import { computeSky } from '../src/sky.js';
@@ -179,6 +181,9 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
   profezioni: () => profezioni(),
   // Le dirette in un file loro: un'opzione chiesta per nome aggiunge un file.
+  direzioni: () => ({
+    'Napoli 1968, archi fino a 40°': computePrimaryDirections(computeNatalChart(NAPOLI, E), { ...E, maxArc: 40 }),
+  }),
   'profezioni-dirette': () => ({
     'Napoli 1968, al 2026-12-06': computeProfections(
       computeNatalChart(NAPOLI, E),
@@ -321,6 +326,12 @@ describe('il fascicolo canonico', () => {
   it('dà le risposte del fascicolo: il testo compatto delle profezioni', async () => {
     const testo = formatProfectionsCompact(computeNatalChart(NAPOLI, E), profezioni()['Napoli 1968, al 2026-12-06']);
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/profezioni.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto delle direzioni', async () => {
+    const natale = computeNatalChart(NAPOLI, E);
+    const testo = formatPrimaryDirectionsCompact(natale, computePrimaryDirections(natale, { ...E, maxArc: 40 }));
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/direzioni.txt');
   });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {

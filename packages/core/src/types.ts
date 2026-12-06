@@ -2905,3 +2905,47 @@ export interface Profections {
   valens: ValensProfection;
   warnings: string[];
 }
+
+/** Gli anni di un arco di direzione nelle tre misure che Lilly riferisce (pp. 708-714). */
+export interface DirectionTimes {
+  /** Tolomeo: un grado d'equatore per anno (p. 709). */
+  ptolemy: number;
+  /** Naibod: 59'8" d'equatore per anno (pp. 712-714). */
+  naibod: number;
+  /** Magini: il moto del Sole in ascensione retta nel giorno della nascita, per anno (p. 710). */
+  maginus: number;
+}
+
+/** Una direzione primaria: un angolo che raggiunge un promittore. */
+export interface PrimaryDirection {
+  significator: 'ascendente' | 'medio-cielo';
+  promittor: DirectionPromittor;
+  /** La longitudine del promittore, senza latitudine. */
+  longitude: number;
+  /** L'ascensione del promittore: retta per il Medio Cielo, obliqua per l'Ascendente. */
+  ascension: number;
+  /** L'arco di direzione, in gradi d'equatore. */
+  arc: number;
+  /** Gli anni dalla nascita, nelle tre misure. */
+  years: DirectionTimes;
+  /** Il giorno, nel fuso di nascita, nelle tre misure: anni giuliani di 365¼ giorni. */
+  dates: { ptolemy: string; naibod: string; maginus: string };
+}
+
+export interface PrimaryDirections {
+  source: string;
+  /** Che cosa non c'è e perché. */
+  note: string;
+  /** L'obliquità usata, in gradi. */
+  obliquity: number;
+  /** L'ascensione retta del Medio Cielo e l'ascensione obliqua dell'Ascendente. */
+  rightAscensionMC: number;
+  obliqueAscensionAscendant: number;
+  /** La misura di Magini per questo tema: gradi d'equatore per anno. */
+  maginusKey: number;
+  /** Fin dove si dirige, in gradi d'arco. */
+  maxArc: number;
+  /** In ordine di significatore e d'arco. */
+  list: PrimaryDirection[];
+  warnings: string[];
+}

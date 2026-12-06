@@ -179,6 +179,32 @@ describe('le profezioni', () => {
   });
 });
 
+describe('le direzioni', () => {
+  it('dirigono i due angoli con le tre misure', async () => {
+    const { out, codice } = await cli(...NASCITA, '--direzioni', '--arco', '30');
+    expect(codice).toBe(0);
+    expect(out).toMatch(/^DIREZIONI PRIMARIE \(LILLY\)/);
+    expect(out).toContain('MEDIO CIELO (ascensioni rette)');
+    expect(out).toContain('ASCENDENTE (ascensioni oblique)');
+  });
+
+  it.each([
+    [['--direzioni', '--profezioni'], 'elenco a sé'],
+    [['--arco', '30'], '--arco vale con --direzioni'],
+    [['--direzioni', '--arco', 'tanti'], 'non è un numero'],
+  ])('rifiutano %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+
+  it('senza ora sono un errore del motore', async () => {
+    const { err, codice } = await cli('--date', '1968-03-12', '--lat', '40.85', '--lon', '14.27', '--tz', 'Europe/Rome', '--direzioni');
+    expect(codice).toBe(1);
+    expect(err).toContain('ora di nascita');
+  });
+});
+
 describe('gli argomenti', () => {
   it('una coordinata negativa si scrive anche staccata', async () => {
     const { out, codice } = await cli('--date', '1968-03-12', '--time', '14:30', '--lat', '-33.9', '--lon', '-74', '--tz', 'America/New_York');

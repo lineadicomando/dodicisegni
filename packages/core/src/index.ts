@@ -35,6 +35,12 @@ export {
   VALENS_PROFECTION_SOURCE,
 } from './profezioni.js';
 export {
+  computePrimaryDirections,
+  LILLY_PRIMARY_DIRECTIONS_NOTE,
+  LILLY_PRIMARY_DIRECTIONS_SOURCE,
+} from './direzioni.js';
+export { LILLY_PROMITTORS_RULE } from './promittori.js';
+export {
   classifyLilly,
   computeHoraryLilly,
   HORARY_LILLY_READINGS,
@@ -277,6 +283,7 @@ export {
   formatSignCourseCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatPrimaryDirectionsCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -406,6 +413,9 @@ export type {
   LillyProfection,
   ProfectedPoint,
   DirectedProfection,
+  DirectionTimes,
+  PrimaryDirection,
+  PrimaryDirections,
   DirectionPromittor,
   LillyDirections,
   ProfectionPointId,

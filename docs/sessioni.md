@@ -63,3 +63,12 @@ vecchie, in `docs/archivio/`:
   primo, ed è il primo dell'anno dopo a stare un segno avanti; il codice fa così, e la prova lo dice. I lotti di
   Valente oltre gli angoli e i sette non entrano: le formule non sono lette (aggiunto alla 72). Sul sito, un pulsante
   sotto la rivoluzione solare.
+- **6 dicembre 2026, voce 68 (strumenti 1 e 3), 0.44.3 e 0.45.0.** Le profezioni dirette di Lilly, provate sulle tavole
+  di pp. 723 e 725; poi le direzioni primarie, lette sull'immagine (pp. 509-511, 515, 651-652, 708-714, trascritte).
+  Il ricalcolo delle ascensioni di Lilly ha deciso i termini: 15°0' ♏ dà l'AR 222°31' di p. 515, 20°0' ♑ l'AO 324°5' di
+  p. 709, quindi il termine sta al grado dopo la fine del precedente; nelle profezioni dirette della 0.44.3 li avevo
+  messi a 19° e 25° per far tornare i giorni di p. 723, e sono passati alla regola di Lilly (il fascicolo canonico
+  cambia, da qui la 0.45.0). Misurato: archi del Medio Cielo e dell'Ascendente entro due primi da Lilly, Magini
+  moderno 54'26" contro la tavola (54'25"), Naibod sull'esempio di p. 714. Due sviste di Lilly a p. 712 (i minuti della
+  riga della tavola presi per il resto) e la Bilancia di p. 510 col termine di Mercurio, che la tavola di p. 104 dà a
+  Venere. Le secondarie (strumento 2) aspettano Placido e le scelte del proprietario.

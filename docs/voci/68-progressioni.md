@@ -3,7 +3,7 @@
 **Priorità media. Aperta il 5 dicembre 2026** per dodicicase (la sua voce 10). Tre strumenti
 nominati, scelti dal proprietario il 5 dicembre 2026; la fonte è letta solo per il terzo.
 
-1. **Le direzioni primarie di Lilly** (libro III: gli effetti da p. 650 circa, la misura del
+1. **Fatto il 6 dicembre 2026, 0.45.0** (`direzioni.ts`, `promittori.ts`; trascrizioni di pp. 509-515, 651-652 e 708-714, e le scelte in `docs/decisioni.md`). **Le direzioni primarie di Lilly** (libro III: gli effetti da p. 650 circa, la misura del
    tempo pp. 708-710). Il primo passo è lo speculum di p. 509 (`docs/esaminato.md`, *Lo speculum
    di p. 509*): i Nodi e la ⊗ non gettano raggi, i termini cominciano al grado intero, gli
    aspetti sinistri si aggiungono e i destri si tolgono (pp. 510-511). Da leggere prima del
@@ -22,6 +22,8 @@ nominati, scelti dal proprietario il 5 dicembre 2026; la fonte è letta solo per
    △ ♂ 198, ☍ ☽ 208, ✶ ☿ 230, ✶ ☉ 267, ✶ ♀ 271. Non tornano, e si dichiarano: i termini di ♃
    (80: Lilly entra con 37' invece di 23', p. 724), di ♂ (151) e di ♄ (224) che tornano solo
    coi termini a 19° e 25°; ☉ □ ♂ 292 (il conto dà 295,6), ☉ ✶ ♃ 182 (186,3).
+
+**Resta lo strumento 2**: Placido da scaricare e leggere, e le scelte del proprietario su come si progrediscono gli angoli e su quali orbite (con un autore).
 
 **Superfici**: la skill `nuova-funzione`, una funzione per strumento. **Cifra**: la terza.
 **Verifica**: le direzioni e le profezioni dirette sugli esempi di Lilly; le secondarie contro

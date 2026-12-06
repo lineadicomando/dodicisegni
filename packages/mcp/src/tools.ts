@@ -17,6 +17,7 @@ import {
   computeHoraryLilly,
   computeReturn,
   computeProfections,
+  computePrimaryDirections,
   computeSky,
   computeTransits,
   currentMoment,
@@ -32,6 +33,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatPrimaryDirectionsCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
   formatSkyCompact,
@@ -1100,6 +1102,93 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
         if (args.format === 'json') return ok(JSON.stringify({ chart, profections }, null, 2));
         const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';
         return ok(header + formatProfectionsCompact(chart, profections));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputePrimaryDirections(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_primary_directions',
+    {
+      title: 'Calcola le direzioni primarie di Lilly',
+      description:
+        'Calcola le direzioni primarie come le insegna Lilly (Christian Astrology 1647): l\'Ascendente ' +
+        'per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per ascensioni rette (p. 709, da ' +
+        'Tolomeo), ai promittori dello speculum (pp. 509-515: i sette con gli aspetti tolemaici destri e ' +
+        'sinistri, antiscia e contrantiscia, l\'inizio dei termini, le cuspidi; senza latitudine). Ogni ' +
+        "direzione ha l'arco in gradi d'equatore e gli anni dalla nascita in TRE misure che Lilly riferisce e " +
+        'che divergono: Tolomeo (1° l\'anno), Naibod (59\'8", quella che Lilly preferisce) e Magini (il moto ' +
+        'del Sole del giorno di nascita); riportale come misure distinte, non sceglierne una in silenzio. Sole e ' +
+        'Luna non si dirigono, perché Lilly non ne insegna il metodo. Vuole i dati di nascita CON l\'ora: ' +
+        "senza, è un errore, e non va inventata. Un errore di pochi minuti sull'ora sposta le direzioni di " +
+        'anni (Lilly, p. 652): dillo. Lilly usa le direzioni per il tempo di ciò che il tema promette, non per ' +
+        'predire un evento: non dire che cosa accadrà.',
+      inputSchema: {
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .describe('Data di nascita locale, formato YYYY-MM-DD.'),
+        ...CLOCK_SCHEMA,
+        time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+          .describe("Ora di nascita locale, formato HH:mm. Obbligatoria: si dirigono gli angoli."),
+        location_id: z
+          .number()
+          .int()
+          .optional()
+          .describe('Luogo di nascita, identificatore GeoNames da search_location. Alternativo alla terna di coordinate.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Longitudine di nascita, positiva a Est.'),
+        timezone: z
+          .string()
+          .optional()
+          .describe('Fuso orario IANA della nascita. Obbligatorio se non usi location_id.'),
+        max_arc: z
+          .number()
+          .min(1)
+          .max(180)
+          .optional()
+          .describe("Fin dove dirigere, in gradi d'equatore (circa un anno per grado). Default 90."),
+        house_system: z
+          .enum(HOUSE_SYSTEMS)
+          .optional()
+          .describe('Il sistema delle cuspidi usate come promittori. Default: placidus; Lilly usa regiomontano.'),
+        format: z
+          .enum(['compact', 'json'])
+          .optional()
+          .describe('compact (default): tabella densa. json: tema e direzioni completi.'),
+      },
+    },
+    async (args) => {
+      try {
+        const place = resolvePlace(args, context);
+        if ('error' in place) return fail(place.error);
+
+        const birth: BirthData = {
+          date: args.date,
+          time: args.time,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          timezone: place.timezone,
+        };
+        if (args.clock !== undefined) birth.clock = args.clock;
+
+        const options: ChartOptions = {};
+        if (args.house_system) options.houseSystem = args.house_system;
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        const chart = computeNatalChart(birth, options);
+        const directions = computePrimaryDirections(chart, {
+          ...(args.max_arc !== undefined ? { maxArc: args.max_arc } : {}),
+          ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+        });
+
+        if (args.format === 'json') return ok(JSON.stringify({ chart, directions }, null, 2));
+        const header = place.label ? `Luogo di nascita: ${place.label}\n` : '';
+        return ok(header + formatPrimaryDirectionsCompact(chart, directions));
       } catch (error) {
         return fail(describeError(error));
       }

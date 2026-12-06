@@ -24,6 +24,7 @@ import type {
   PlanetaryHour,
   ReturnChart,
   Profections,
+  PrimaryDirections,
   ReturnKind,
   SignIngress,
   SkyChart,
@@ -562,6 +563,21 @@ export async function fetchProfections(
     'Calcolo delle profezioni non riuscito',
     signal,
   );
+}
+
+export interface DirectionsResponse extends ChartResponse {
+  directions: PrimaryDirections;
+}
+
+/** I parametri di `/api/directions`: quelli del tema a schermo, e l'arco. */
+export function directionParameters(tema: URLSearchParams, maxArc: number): URLSearchParams {
+  const parameters = new URLSearchParams(tema);
+  parameters.set('maxArc', String(maxArc));
+  return parameters;
+}
+
+export async function fetchDirections(parameters: URLSearchParams, signal?: AbortSignal): Promise<DirectionsResponse> {
+  return request<DirectionsResponse>(`/api/directions?${parameters}`, 'Calcolo delle direzioni non riuscito', signal);
 }
 
 export interface PassagesResponse extends ChartResponse {

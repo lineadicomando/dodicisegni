@@ -465,6 +465,27 @@
   profezioni da sole valgono poco (p. 719).
 </p>
 
+<h2 id="direzioni">Le direzioni primarie</h2>
+
+<p>
+  Sotto il tema natale, a richiesta, ci sono le direzioni primarie di Lilly. Lilly stesso
+  ne insegna poco: per il metodo intero manda ad Argoli e agli altri autori (pp. 651-652),
+  e dà solo quello che attribuisce a Tolomeo, l'Ascendente diretto per ascensioni oblique
+  del luogo di nascita e il Medio Cielo per ascensioni rette (p. 709). Il sito fa questo e
+  basta: Sole e Luna, che vorrebbero il circolo di posizione di Regiomontano, non si
+  dirigono. I promittori sono quelli del suo speculum (pp. 509-515), senza latitudine, e i
+  termini cominciano al grado che Lilly scrive: Venere nello Scorpione a 15°, dopo il
+  termine di Giove che finisce a 14.
+</p>
+
+<p>
+  L'arco si fa anni in tre modi, e Lilly li riferisce tutti: un grado per anno, come
+  Tolomeo; il moto del Sole del giorno di nascita, come Magini; 59'8" per anno, come
+  Naibod, che è la misura che Lilly preferisce quando ha tempo (p. 712). Il sito li dà
+  tutti e tre. Un errore di pochi minuti sull'ora di nascita sposta le direzioni di anni:
+  lo dice Lilly stesso, ed è per questo che la sua rettificazione viene prima (p. 652).
+</p>
+
 <h2 id="elezione">L'elezione: le ore planetarie</h2>
 
 <p>

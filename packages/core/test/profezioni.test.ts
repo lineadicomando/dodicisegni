@@ -194,8 +194,6 @@ describe('le profezioni dirette di Lilly', () => {
     const tavola: Array<[string, number]> = [
       ['antiscion di Giove', 18],
       ['trigono destro di Saturno', 29],
-      ['termine di Marte in capricorno', 151],
-      ['termine di Saturno in capricorno', 224],
       ['contrantiscion di Luna', 264],
       ['termine di Saturno in acquario', 284],
       ['opposizione di Marte', 295],
@@ -205,9 +203,13 @@ describe('le profezioni dirette di Lilly', () => {
     for (const [etichetta, attesi] of tavola) {
       expect(Math.abs(giorni('ascendente', etichetta) - attesi), etichetta).toBeLessThan(1);
     }
-    // Il termine di Giove: Lilly scrive 13°0' e sottrae 37' invece di 23' (p. 724), e stampa 80.
-    // Al grado intero dove finisce il termine di Mercurio, 12°, sono 65 giorni e mezzo.
-    expect(giorni('ascendente', 'termine di Giove in capricorno')).toBeCloseTo((5 + 23 / 60) * (365.24236 / 30), 1);
+    // I termini al grado che Lilly stampa, 13°, 20° e 26° del Capricorno (la regola di pp. 510 e
+    // 515): i suoi giorni, 80, 151 e 224, non tornano con quei gradi. Per Giove sottrae 37'
+    // invece di 23' (p. 724); per Marte e Saturno conta da 19° e 25°.
+    const anno = 365.24236 / 30;
+    expect(giorni('ascendente', 'termine di Giove in capricorno')).toBeCloseTo((6 + 23 / 60) * anno, 1);
+    expect(giorni('ascendente', 'termine di Marte in capricorno')).toBeCloseTo((13 + 23 / 60) * anno, 1);
+    expect(giorni('ascendente', 'termine di Saturno in capricorno')).toBeCloseTo((19 + 23 / 60) * anno, 1);
   });
 
   it('rifanno le tavole del Sole, della Luna e del Medio Cielo (p. 725)', () => {

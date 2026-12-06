@@ -2,6 +2,7 @@ import {
   computeNatalChart,
   computeReturn,
   computeProfections,
+  computePrimaryDirections,
   computeSky,
   computeTransits,
   findActiveTransits,
@@ -15,6 +16,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatPrimaryDirectionsCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -28,6 +30,7 @@ import { GET as horary } from '../../routes/api/horary/+server';
 import { GET as jyotish } from '../../routes/api/jyotish/+server';
 import { GET as returns } from '../../routes/api/returns/+server';
 import { GET as profections } from '../../routes/api/profections/+server';
+import { GET as directions } from '../../routes/api/directions/+server';
 import { GET as sky } from '../../routes/api/sky/+server';
 import { GET as calendar } from '../../routes/api/sky/calendar/+server';
 import { GET as course } from '../../routes/api/sky/course/+server';
@@ -117,6 +120,12 @@ describe('format=compact sulle rotte di calcolo', () => {
         ),
     ],
     [
+      '/api/directions',
+      directions,
+      `${NATO}&maxArc=40`,
+      () => formatPrimaryDirectionsCompact(tema, computePrimaryDirections(tema, { maxArc: 40 })),
+    ],
+    [
       '/api/sky',
       sky,
       'date=2026-07-15&time=12:00&timezone=Europe/Rome',
@@ -180,6 +189,7 @@ describe('un formato sconosciuto', () => {
     ['/api/transits', transits, NATO],
     ['/api/returns', returns, `${NATO}&kind=solare`],
     ['/api/profections', profections, NATO],
+    ['/api/directions', directions, NATO],
     ['/api/transits/active', active, `${NATO}&${QUANDO}`],
     ['/api/transits/passages', passages, `${NATO}&${QUANDO}`],
     ['/api/sky', sky, 'date=2026-07-15&time=12:00'],
