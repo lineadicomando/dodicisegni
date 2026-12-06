@@ -132,7 +132,12 @@
           <label for="orbita-minori">Orbita dei minori</label>
           <input id="orbita-minori" type="number" min="0" max="15" step="0.5" bind:value={orbs.minor} />
         </div>
-        <label class="casella"><input type="checkbox" bind:checked={minorAspects} /> Aspetti minori di Davison</label>
+        <div class="casella">
+          <label class="interruttore">
+            <input type="checkbox" bind:checked={minorAspects} />
+            <span>Aspetti minori di Davison</span>
+          </label>
+        </div>
       </div>
       <p class="nota">
         Davison: «about two or three degrees» ai maggiori, «a degree or two more» coi luminari, un
@@ -175,11 +180,9 @@
     width: 6rem;
   }
 
+  /* La casella non ha etichetta sopra: scende all'altezza dei campi accanto. */
   .casella {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-    font-weight: normal;
+    padding-bottom: 0.6rem;
   }
 
   .nota {
