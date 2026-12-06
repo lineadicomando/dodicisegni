@@ -16,6 +16,12 @@ vecchie, in `docs/archivio/`:
 | `sessioni-5-dicembre-2026.md` | voci 62, 64, 65 e 71, dalla 0.42.3 alla 0.44.0, e l'apertura delle 66-73 |
 | `sessioni-6-dicembre-2026.md` | voci 66-70, dalla 0.44.1 alla 0.46.2 |
 
+- **6 dicembre 2026, voce 74, 0.47.0.** Letta sull'immagine la p. 175 di Kroll (IV.11, rr. 11-14: «τὰ δ'
+  κέντρα χρηματίζειν καὶ ἀπολύειν ἀπ' αὐτῶν τοὺς ἐνιαυτούς») e trascritta. `valensProfection` aggiunge
+  Discendente e Fondo Cielo, i segni opposti ad Ascendente e Medio Cielo; senza ora di nascita mancano tutti e
+  quattro. Nell'esempio di IV.11 il Discendente nei Pesci va nel Capricorno, a Venere. Il canonico
+  `profezioni` cambia: seconda cifra. Le rr. 34-37 (dall'oroscopo per la vita, dal Sole per la gloria) non
+  entrano: il motore dà tutti i punti.
 - **6 dicembre 2026, apertura delle voci 75-77, nessuna versione.** Dopo la 0.46.2, `abd9c91` allinea la casella
   degli aspetti minori in Relazioni. Il prompt per un'AI (`StrumentiLettura`) c'era solo in oraria, natale
   (tropicale) e vedica; le tavole compatte e `format=compact` ci sono già per tutte le sezioni, e manca solo il

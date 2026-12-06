@@ -39,8 +39,10 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   la metà (p. 720): sotto 15° del segno uno, da 15° due, del segno e del
  *   seguente (scelta del proprietario). I luoghi ilegiaci sono Ascendente,
  *   Medio Cielo, Sole, Luna e Parte di Fortuna (p. 718).
- * - **Valente** (*Anthologiae* IV.11, ed. Kroll, p. 174): per segni interi, da
- *   ogni punto; gli anni correnti tolte le dozzine, il resto contato col segno
+ * - **Valente** (*Anthologiae* IV.11, ed. Kroll, pp. 174-175): per segni interi, da
+ *   ogni pianeta e dai quattro angoli («τὰ δ' κέντρα χρηματίζειν καὶ ἀπολύειν
+ *   ἀπ' αὐτῶν τοὺς ἐνιαυτούς», p. 175, rr. 11-12): Discendente e Fondo Cielo
+ *   sono i segni opposti all'Ascendente e al Medio Cielo; gli anni correnti tolte le dozzine, il resto contato col segno
  *   di partenza compreso, cioè gli anni compiuti di Lilly; l'anno passa a chi
  *   sta nel segno d'arrivo, e se è vuoto al suo signore.
  *
@@ -55,8 +57,9 @@ export const LILLY_LORD_OF_YEAR_RULE =
   'il signore del segno dell\'Ascendente profetto; da 15° del segno in su anche quello del segno seguente ' +
   '(«if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104';
 export const VALENS_PROFECTION_SOURCE =
-  'Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine ' +
-  'contati col segno di partenza; l\'anno a chi sta nel segno d\'arrivo, o al suo signore (domicili I.2)';
+  'Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai ' +
+  'quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l\'anno a chi sta nel ' +
+  'segno d\'arrivo, o al suo signore (domicili I.2)';
 export const VALENS_PROFECTION_NOTE =
   'Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro ' +
   'formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, ' +
@@ -274,6 +277,8 @@ export function valensProfection(natal: NatalChart, years: number): ValensProfec
   if (natal.angles) {
     starts.push({ id: 'ascendente', sign: signOf(natal.angles.ascendant) });
     starts.push({ id: 'medio-cielo', sign: signOf(natal.angles.midheaven) });
+    starts.push({ id: 'discendente', sign: signOf(natal.angles.ascendant + 180) });
+    starts.push({ id: 'fondo-cielo', sign: signOf(natal.angles.midheaven + 180) });
   }
   const planets = VALENS_PLANETS.flatMap((id) => {
     const body = natal.bodies.find((b) => b.id === id);
@@ -303,6 +308,8 @@ export function valensProfection(natal: NatalChart, years: number): ValensProfec
 }
 
 function pointName(natal: NatalChart, id: ProfectionPointId): string {
-  if (id === 'ascendente' || id === 'medio-cielo' || id === 'fortuna') return NATAL_POINT_NAMES[id];
+  if (id === 'ascendente' || id === 'medio-cielo' || id === 'discendente' || id === 'fondo-cielo' || id === 'fortuna') {
+    return NATAL_POINT_NAMES[id];
+  }
   return natal.bodies.find((body) => body.id === id)?.name ?? id;
 }

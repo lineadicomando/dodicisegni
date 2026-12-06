@@ -19,8 +19,9 @@ import type { RequestHandler } from './$types';
  *   e da 15° del segno anche quello del seguente (p. 720). Le cuspidi sono
  *   quelle del sistema di case chiesto (`houseSystem`; Lilly usa
  *   `regiomontano`).
- * - **Valente** (*Anthologiae* IV.11): per segni interi da ogni punto, e a chi
- *   passa l'anno. I lotti non sono profetti: la risposta lo dice.
+ * - **Valente** (*Anthologiae* IV.11): per segni interi dai pianeti e dai
+ *   quattro angoli (p. 175), e a chi passa l'anno. I lotti non sono
+ *   profetti: la risposta lo dice.
  *
  * I parametri della nascita sono quelli di `/api/chart`; `zodiac=siderale` è
  * un `ZODIACO_NON_TROPICALE`. L'istante: `profectionDate`, `profectionTime`,

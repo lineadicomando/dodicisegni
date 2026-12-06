@@ -460,7 +460,8 @@
   ritorno del Sole (p. 716), il mese è un tredicesimo dell'anno solare, e il signore
   dell'anno è quello del segno che sorge nella figura profezionale: due, quando sorge
   la metà del segno (p. 720), che qui vuol dire da 15° in su. Per Valente
-  (<em>Anthologiae</em> IV.11) si conta per segni interi, e l'anno passa ai pianeti
+  (<em>Anthologiae</em> IV.11) si conta per segni interi, dai pianeti e dai quattro
+  angoli (p. 175), e l'anno passa ai pianeti
   del segno d'arrivo o, se è vuoto, al suo signore. Lilly stesso avverte che le
   profezioni da sole valgono poco (p. 719).
 </p>

@@ -21,10 +21,12 @@ Fortuna *      11°21' Cap  11°21' Sco  Leo
 Cuspidi profette (placidus): 1. 10°30' Gem  2. 1°26' Can  3. 27°07' Can  4. 29°04' Leo  5. 5°29' Bil  6. 10°29' Sco  7. 10°30' Sag  8. 1°26' Cap  9. 27°07' Cap  10. 29°04' Acq  11. 5°29' Ari  12. 10°29' Tor
 
 VALENTE
-Fonte: Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)
+Fonte: Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)
 Anno corrente: 59
 Ascendente     Leo → Gem  vuoto, al signore Mercurio
 Medio Cielo    Ari → Acq  a Mercurio, Venere
+Discendente    Acq → Sag  vuoto, al signore Giove
+Fondo Cielo    Bil → Leo  a Luna, Giove
 Sole           Pes → Cap  vuoto, al signore Saturno
 Luna           Leo → Gem  vuoto, al signore Mercurio
 Mercurio       Acq → Sag  vuoto, al signore Giove

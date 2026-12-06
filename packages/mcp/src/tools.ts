@@ -1019,7 +1019,7 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
         "segno per mese; il signore dell'anno è il signore del segno dell'Ascendente profetto, e da " +
         "15° del segno in su anche quello del segno seguente (p. 720); i luoghi ilegiaci (Ascendente, " +
         'Medio Cielo, Sole, Luna, Parte di Fortuna) sono segnati. VALENTE (Anthologiae IV.11): per ' +
-        "segni interi da ogni punto, e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
+        "segni interi dai pianeti e dai quattro angoli (p. 175), e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
         'se è vuoto; i suoi lotti non sono calcolati. Vuole i dati di nascita come ' +
         "compute_natal_chart. OMETTI at_date per adesso: la data corrente la mette il server. Senza ora " +
         "di nascita restano i corpi: niente Ascendente, cuspidi, Parte di Fortuna né signore dell'anno. " +

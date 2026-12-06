@@ -210,7 +210,7 @@
       }
     },
     "valens": {
-      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
+      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
       "note": "Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
       "currentYear": 59,
       "points": [
@@ -232,6 +232,27 @@
           "receivers": [
             "mercurio",
             "venere"
+          ],
+          "empty": false
+        },
+        {
+          "id": "discendente",
+          "name": "Discendente",
+          "radixSign": "acquario",
+          "sign": "sagittario",
+          "receivers": [
+            "giove"
+          ],
+          "empty": true
+        },
+        {
+          "id": "fondo-cielo",
+          "name": "Fondo Cielo",
+          "radixSign": "bilancia",
+          "sign": "leone",
+          "receivers": [
+            "luna",
+            "giove"
           ],
           "empty": false
         },
@@ -411,7 +432,7 @@
       "cusps": []
     },
     "valens": {
-      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), p. 174: per segni interi, gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
+      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
       "note": "Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
       "currentYear": 59,
       "points": [

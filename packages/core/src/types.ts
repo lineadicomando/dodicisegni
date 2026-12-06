@@ -2796,8 +2796,8 @@ export interface ReturnChart {
   warnings: string[];
 }
 
-/** Un luogo che si profetta: un corpo, un asse o la Parte di Fortuna. */
-export type ProfectionPointId = BodyId | 'ascendente' | 'medio-cielo' | 'fortuna';
+/** Un luogo che si profetta: un corpo, un angolo o la Parte di Fortuna. */
+export type ProfectionPointId = BodyId | 'ascendente' | 'medio-cielo' | 'discendente' | 'fondo-cielo' | 'fortuna';
 
 /** Un luogo profetto secondo Lilly: grado e minuto del radix, il segno avanzato. */
 export interface ProfectedPoint {

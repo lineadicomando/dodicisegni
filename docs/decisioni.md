@@ -191,7 +191,10 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
 - **Profezioni** (`profezioni.ts`): Lilly e Valente accanto. Gli anni sono i ritorni del Sole passati
   (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
   ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno; ⊗ di Lilly
-  Asc + ☽ − ☉ sempre (p. 144). In Valente niente lotti finché non se ne leggono le formule (72).
+  Asc + ☽ − ☉ sempre (p. 144). In Valente niente lotti finché non se ne leggono le formule (72); gli
+  angoli sono quattro (IV.11, p. 175), Discendente e Fondo Cielo i segni opposti ad Ascendente e Medio
+  Cielo (il Medio Cielo per grado, come prima); la scelta del punto secondo la domanda (rr. 34-37) non
+  si fa: si danno tutti.
   Sul sito stanno sotto la rivoluzione solare.
 - **Direzioni** (`direzioni.ts`, `promittori.ts`, `placido.ts`): le primarie di Lilly come lui le
   insegna, Ascendente per ascensioni oblique e Medio Cielo per rette (p. 709); Sole e Luna no (pp.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeNatalChart } from '../src/chart.js';
 import { ChartError } from '../src/errors.js';
+import { ZODIAC_SIGNS } from '../src/constants.js';
 import { degreeInSign, signOf } from '../src/math.js';
 import { computeProfections, valensProfection } from '../src/profezioni.js';
 import { computeReturn } from '../src/rivoluzioni.js';
@@ -274,7 +275,16 @@ describe('le profezioni di Valente', () => {
     expect(da['venere']).toMatchObject({ sign: 'scorpione', receivers: ['luna'] });
     // Un segno d'arrivo vuoto passa al suo signore: il Sole dall'Acquario va nel Sagittario.
     expect(da['sole']).toMatchObject({ sign: 'sagittario', receivers: ['giove'], empty: true });
+    // «τὰ δ' κέντρα … ἀπολύειν ἀπ' αὐτῶν τοὺς ἐνιαυτούς» (p. 175): il Discendente nei Pesci va
+    // nel Capricorno, da Venere; il Fondo Cielo, opposto al Medio Cielo, avanza come lui.
+    expect(da['discendente']).toMatchObject({ radixSign: 'pesci', sign: 'capricorno', receivers: ['venere'] });
+    const mc = da['medio-cielo']!;
+    const ic = da['fondo-cielo']!;
+    expect(ZODIAC_SIGNS.indexOf(ic.radixSign)).toBe((ZODIAC_SIGNS.indexOf(mc.radixSign) + 6) % 12);
+    expect(ZODIAC_SIGNS.indexOf(ic.sign)).toBe((ZODIAC_SIGNS.indexOf(mc.sign) + 6) % 12);
+    expect(v.points.map((p) => p.id).slice(0, 4)).toEqual(['ascendente', 'medio-cielo', 'discendente', 'fondo-cielo']);
     expect(v.source).toContain('IV.11');
+    expect(v.source).toContain('quattro angoli');
     expect(v.note).toContain('Demone');
   });
 });
@@ -291,6 +301,7 @@ describe('i limiti', () => {
     expect(p.lilly.cusps).toHaveLength(0);
     expect(p.lilly.lordOfYear).toBeUndefined();
     expect(p.valens.points.map((x) => x.id)).not.toContain('ascendente');
+    expect(p.valens.points.map((x) => x.id)).not.toContain('fondo-cielo');
     expect(p.warnings.join(' ')).toMatch(/signore dell'anno/);
   });
 
