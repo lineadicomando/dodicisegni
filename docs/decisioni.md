@@ -222,8 +222,9 @@ accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pa
   dirette di Lilly, tutte e tre nominate.
 - **Sinastria** (69) tolemaica e moderna; **compositi** (70) dei punti medi e di Davison: due
   scuole, due funzioni. Per la sinastria moderna le orbite di Davison (*Synastry*, cap. 6): scelte dal
-  proprietario il 6 dicembre, 3° per i cinque aspetti maggiori e uno o due gradi in più coi luminari
-  (il valore dentro quest'ultimo intervallo è da fissare). Il composito è di Hand (0.46.1), con la sua
+  proprietario il 6 dicembre, predefiniti 3° per i cinque aspetti maggiori, +2° coi luminari (5°) e
+  1°30' per i minori, tutti parametri che l'astrologo rifinisce; la risposta dichiara i valori usati
+  e se sono di Davison o cambiati. Il composito è di Hand (0.46.1), con la sua
   preferenza su Mercurio e Venere (tutte e due le serie di punti medi quando i Soli sono quasi
   opposti); Davison aspetta il libro intero. La pagina del composito verrà con la sinastria: tutte e
   due vogliono due nascite, e una settima sezione non sta nel menù.

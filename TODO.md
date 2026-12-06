@@ -16,7 +16,7 @@ Le ultime chiuse: 68 (direzioni di Lilly, profezioni dirette, Placido: 0.44.3-0.
 (profezioni, 0.44.2), 66 (rivoluzioni, 0.44.1). Aperte per dodicicase (la sua voce 10) la 69 e la
 70.
 
-**Da dove si riprende**: la 69, con le orbite di Davison scelte (manca il valore coi luminari) e
+**Da dove si riprende**: la 69, con le orbite di Davison scelte (predefinite e parametri) e
 *Tetrabiblos* IV.5 da leggere per la tolemaica, e la pagina con due nascite, che porterà anche il
 composito di Hand della 70 (fatto, 0.46.1); il tema di Davison aspetta il libro intero. In attesa di
 fonti, a bassa priorità: la 72 (Pingree, che su Scribd forse c'è, e i quattro angoli di Valente)
