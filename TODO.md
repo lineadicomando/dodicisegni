@@ -16,9 +16,9 @@ Le ultime chiuse: 67 (profezioni, 0.44.2), 66 (rivoluzioni, 0.44.1), 71 (revisio
 0.44.0). Della 68 sono fatti due strumenti su tre: le profezioni dirette (0.44.3) e le direzioni
 primarie di Lilly (0.45.0). Aperte per dodicicase (la sua voce 10) la 68, la 69 e la 70.
 
-**Da dove si riprende: le secondarie della 68**, che vogliono Placido (*Primum Mobile*, 1657) da
-scaricare e leggere, e due scelte del proprietario (come si progrediscono gli angoli; le orbite,
-con un autore); poi la 69 (le orbite fra due temi con un autore per la scuola moderna) e la 70
+**Da dove si riprende: le secondarie della 68**: Placido è scaricato e letto (i cardini sono quelli
+dell'istante), resta da scegliere col proprietario che cosa fare senza orbite e se entrano anche le sue
+progressioni lunari; poi la 69 (le orbite fra due temi con un autore per la scuola moderna) e la 70
 (fonti moderne sotto diritti). In attesa di fonti, a bassa priorità: la 72 (Pingree, e le
 formule dei lotti di Valente) e la 73 (un autore per la siderale).
 

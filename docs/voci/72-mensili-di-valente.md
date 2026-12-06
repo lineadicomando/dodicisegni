@@ -19,5 +19,19 @@ le pagine lette, e la 67 non li profetta (`VALENS_PROFECTION_NOTE`). Vanno lette
 formule dei lotti stanno nel libro IV, cap. 25 di Pingree, o in II.3 per la Fortuna) e aggiunte
 ai punti di `valensProfection`.
 
+**Le formule dei lotti, lette in Kroll il 6 dicembre 2026** (trascrizioni in
+`texts/.../valente-anthologiae-kroll-1908`): la Fortuna di Valente (III.14, p. 155) di giorno dal Sole
+alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal Sole alla Luna dopo che è
+tramontata (non la regola di setta del motore); il Demone (II.22, p. 87) di giorno dalla Luna al Sole,
+di notte il contrario; Eros (IV.25, p. 202) di giorno dalla Fortuna al Demone, di notte il contrario;
+Ananke (p. 202) dal Demone alla Fortuna, di notte il contrario; tutti contati dall'oroscopo. Kroll
+stampa Eros e Ananke nel testo, Riley (da Pingree) come **note marginali**: va letto l'apparato di
+Pingree (in prestito, `vettiivalentisan0000vett`) prima di attribuirle a Valente.
+
+**E i quattro angoli**: IV.11 continua (Kroll p. 175, Riley) dicendo che è «più scientifico» contare
+dai quattro angoli; la 67 profetta Ascendente e Medio Cielo, non Discendente e Fondo Cielo. Da
+aggiungere, e cambia una risposta (seconda cifra).
+
+
 **Superfici**: quelle della 67, un campo in più. **Cifra**: la terza. **Verifica**: un esempio
 svolto, se Pingree o un altro testo ne dà uno; altrimenti il conto rifatto a mano su un tema.

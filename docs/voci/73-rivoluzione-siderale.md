@@ -11,5 +11,13 @@ precessione, *Astrologia Gallica* XXIII.5, p. 602). È una scuola moderna, attri
 Bradley: va trovata la fonte primaria, scaricata in `texts/` e letta, con la regola per
 l'ayanamsa e per la Luna. La vedica è congelata: questa voce non la tocca.
 
+**Le fonti, cercate il 6 dicembre 2026**: Bradley, *Solar and Lunar Returns: How They Affect
+You According to the Sidereal Zodiac* (Llewellyn, 1950) è la fonte primaria; su archive.org solo in
+prestito (`bwb_Y0-BWZ-972`, `bwb_P9-EAH-717`). Fagan, *Zodiacs Old and New* (1951), in prestito
+(`zodiacsoldnew0000unse`). Fagan scrisse sui ritorni siderali nel *Bulletin* dell'AFA (1947), non
+trovato. Vanno lette in prestito: la regola dell'ayanamsa (Fagan-Bradley, che il motore ha già) e
+quella della Luna.
+
+
 **Superfici**: quelle della 66, un parametro dello zodiaco. **Cifra**: la terza. **Verifica**:
 l'istante confrontato con un programma che dichiari la stessa ayanamsa.

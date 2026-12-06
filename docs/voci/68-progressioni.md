@@ -25,6 +25,23 @@ nominati, scelti dal proprietario il 5 dicembre 2026; la fonte è letta solo per
 
 **Resta lo strumento 2**: Placido da scaricare e leggere, e le scelte del proprietario su come si progrediscono gli angoli e su quali orbite (con un autore).
 
+**Le fonti per lo strumento 2, trovate il 6 dicembre 2026** (`texts/occidentale/placido-tabulae-primi-mobilis-1657`,
+lette sull'immagine e trascritte):
+
+- Placido, *Tabulae primi mobilis* (Padova 1657), canone XXXIX, «De Directione secundaria» (p. 53 dei
+  canoni): i moti dei giorni dopo la nascita come nelle effemeridi, un giorno per un anno; contano le
+  «familiaritates» (aspetti e paralleli di declinazione) coi luminari e coi cardini. Nessuna orbita.
+- L'esempio di pp. 66-67 risponde alla prima domanda: l'istante è la nascita più un giorno per anno,
+  due ore per mese e quattro minuti per giorno, e **i cardini sono quelli del cielo di quell'istante**
+  nel luogo di nascita («ponitur in Horoscopo gr. 5. m. 45. ♈. & in Culmine gr. 3. ♑»). Non l'arco
+  solare né l'ascensione retta del Sole: quelli sono di altri autori.
+- Le «progressioni» di Placido (canone XL) sono un'altra cosa: una lunazione per anno, la Luna alla
+  stessa distanza dal Sole della nascita, 2°30' per mese. Se entrano, sono un terzo strumento nominato.
+- Le orbite: Placido non ne dà. Come per i ritorni di Lilly, si possono dare gli istanti e gli archi
+  senza soglia; un'orbita vorrebbe un autore (da scegliere col proprietario).
+- Placido misura il tempo delle primarie con l'arco aggiunto all'ascensione retta del Sole (p. 66):
+  una quarta misura, sua, accanto alle tre di Lilly, se il proprietario la vuole.
+
 **Superfici**: la skill `nuova-funzione`, una funzione per strumento. **Cifra**: la terza.
 **Verifica**: le direzioni e le profezioni dirette sugli esempi di Lilly; le secondarie contro
 un programma indipendente che dichiari la stessa convenzione.

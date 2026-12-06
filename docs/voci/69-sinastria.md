@@ -15,6 +15,14 @@ Prima di scrivere codice:
 - l'interfaccia: due nascite in un indirizzo (dati personali di due persone: la pagina non
   li conserva, come oggi).
 
+**Le fonti, cercate il 6 dicembre 2026**: la tolemaica ha *Tetrabiblos* IV.5 in `texts/`
+(Robbins e Ashmand). Per le orbite moderne nessun autore libero: Davison, *Synastry* (1977; in
+prestito su archive.org, `synastry00rona`) è da leggere per vedere se ne dà; Astrodienst dichiara di
+disegnare la sinastria con **metà delle orbite natali** e di dare nella griglia le orbite intere
+(`texts/occidentale/sinastria-orbite-2026`): è una convenzione di un servizio, non di un autore, e
+il motore usa già la tavola di Greene come «predefinita di Astrodienst». Da scegliere col proprietario.
+
+
 **Superfici**: la skill `nuova-funzione`; un disegno probabile, la bi-ruota dei due temi
 (`docs/lavorare.md`, *Le superfici di un disegno*). **Cifra**: la terza. **Verifica**: gli
 aspetti fra i due temi confrontati con un programma indipendente; un tema senza ora che dice

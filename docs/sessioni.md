@@ -72,3 +72,10 @@ vecchie, in `docs/archivio/`:
   moderno 54'26" contro la tavola (54'25"), Naibod sull'esempio di p. 714. Due sviste di Lilly a p. 712 (i minuti della
   riga della tavola presi per il resto) e la Bilancia di p. 510 col termine di Mercurio, che la tavola di p. 104 dà a
   Venere. Le secondarie (strumento 2) aspettano Placido e le scelte del proprietario.
+- **6 dicembre 2026, ricerca delle fonti per le voci 68-73, nessuna versione.** Scaricato Placido, *Tabulae primi
+  mobilis* (1657, archive.org): per le secondarie i cardini sono quelli del cielo all'istante (pp. 66-67), e le sue
+  «progressioni» sono una lunazione per anno. Lette in Kroll le formule dei lotti di Valente: Eros e Ananke sono
+  note marginali secondo Riley/Pingree, e la Fortuna di Valente ha una regola notturna sua. Salvate le FAQ di
+  Astrodienst su sinastria, compositi e Davison (convenzioni dichiarate da un servizio). Non libere, in prestito su
+  archive.org: Hand, Davison, Bradley, Fagan, Pingree; Townley non trovato. Un caricamento non autorizzato di Pingree
+  non è stato scaricato. Trovato che la 67 profetta due angoli invece dei quattro di Valente (in voce 72).

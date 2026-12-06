@@ -12,6 +12,16 @@ tradizione. Prima di scrivere codice:
   case del composito: convenzioni con un autore, da dichiarare;
 - se entrano tutti e due, composito e Davison, sono due funzioni con due nomi.
 
+**Le fonti, cercate il 6 dicembre 2026**: Hand, *Planets in Composite* (in prestito,
+`planetsincomposi00hand`) e Davison, *Synastry* (`synastry00rona`) sono da leggere in prestito;
+Townley 1973 non si trova. Astrodienst (`texts/occidentale/sinastria-orbite-2026`) dichiara le
+convenzioni che usa: due metodi per le case del composito (punti medi delle cuspidi, oppure MC medio e
+case dal luogo di riferimento con l'obliquità media), Mercurio e Venere opposti al Sole lasciati così
+(metodo standard) o riportati di 180° (metodo Huber), e quattro varianti del tema di Davison (non
+corretto, corretto sul MC del composito, punto medio sferico del luogo, luogo di riferimento). Ciascuna
+è una scelta da nominare col suo autore, primario se lo si legge.
+
+
 **Superfici**: la skill `nuova-funzione`. **Cifra**: la terza. **Verifica**: un composito
 confrontato con un programma indipendente che dichiari la stessa convenzione.
 
