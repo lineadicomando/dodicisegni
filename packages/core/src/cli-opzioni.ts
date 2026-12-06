@@ -31,6 +31,8 @@ const COMANDI = {
     'presenza-tz',
   ],
   '--direzioni': [...TEMA, 'direzioni', 'arco'],
+  '--secondarie': [...TEMA, 'secondarie', 'on', 'at'],
+  '--progressioni': [...TEMA, 'progressioni', 'on', 'at'],
   '--profezioni': [...TEMA, 'profezioni', 'dirette', 'on', 'at'],
   '--attivi': [...TEMA, ...ARCO, 'attivi', 'transit-tz'],
   '--sky': [...ISTANTE, ...DISEGNO, 'sky', 'lat', 'lon', 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'dignita', 'antiscia'],

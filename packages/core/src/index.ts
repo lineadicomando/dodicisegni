@@ -41,6 +41,13 @@ export {
 } from './direzioni.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
 export {
+  computePlacidusProgression,
+  computePlacidusSecondary,
+  PLACIDUS_FAMILIARITY_NOTE,
+  PLACIDUS_PROGRESSION_SOURCE,
+  PLACIDUS_SECONDARY_SOURCE,
+} from './placido.js';
+export {
   classifyLilly,
   computeHoraryLilly,
   HORARY_LILLY_READINGS,
@@ -284,6 +291,8 @@ export {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPlacidusSecondaryCompact,
+  formatPlacidusProgressionCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -416,6 +425,10 @@ export type {
   DirectionTimes,
   PrimaryDirection,
   PrimaryDirections,
+  PlacidusFamiliarity,
+  PlacidusProgression,
+  PlacidusSecondary,
+  PlacidusSignificator,
   DirectionPromittor,
   LillyDirections,
   ProfectionPointId,

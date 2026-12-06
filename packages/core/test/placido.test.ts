@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest';
+import { computeNatalChart } from '../src/chart.js';
+import { initEphemeris } from '../src/ephemeris.js';
+import { ChartError } from '../src/errors.js';
+import { normalize360, signedDifference } from '../src/math.js';
+import { computePlacidusProgression, computePlacidusSecondary, placidusYears } from '../src/placido.js';
+import type { BirthData } from '../src/types.js';
+
+const at = (sign: number, degrees: number, minutes: number): number => sign * 30 + degrees + minutes / 60;
+
+/**
+ * Filippo III di Spagna, l'esempio III di Placido (*Tabulae primi mobilis*,
+ * pp. 66-67): 14 aprile 1578 giuliano, 14h 14m 47s P.M. contate dal
+ * mezzogiorno, cioè le 2h 14m 47s del 15, il 25 gregoriano; Madrid.
+ */
+const FILIPPO: BirthData = {
+  date: '1578-04-25',
+  time: '02:14:47',
+  clock: 'tempo-vero-locale',
+  latitude: 40.4167,
+  longitude: -3.7,
+  timezone: 'Europe/Madrid',
+};
+const natal = computeNatalChart(FILIPPO, { houseSystem: 'regiomontano' });
+
+const ra = (lon: number): number => {
+  const eps = (23.5 * Math.PI) / 180;
+  const l = (lon * Math.PI) / 180;
+  return normalize360((Math.atan2(Math.sin(l) * Math.cos(eps), Math.cos(l)) * 180) / Math.PI);
+};
+
+describe('la misura del tempo di Placido', () => {
+  it('dà all\'arco di 42°14\' i 43 giorni del Sole, cioè 43 anni (p. 66)', () => {
+    // «Hunc Arcum … iungo cum Ascensione recta Solis … ad quam Sol à die natalis peruenit diebus 43.»
+    const anni = placidusYears(natal, 42 + 14 / 60, initEphemeris());
+    expect(anni).toBeGreaterThan(42.5);
+    expect(anni).toBeLessThan(43.2);
+  });
+});
+
+describe('le direzioni secondarie di Placido', () => {
+  // 42 anni, 11 mesi e 7 giorni: «addo dies 42. pro tot Annis horas 22. pro mensib. 11. & minuta 28. pro 7. diebus».
+  const sec = computePlacidusSecondary(natal, { date: '1621-04-01', time: '02:14', timezone: 'Europe/Madrid' });
+
+  it('erigono la figura un giorno dopo la nascita per anno, vicino all\'istante di Placido', () => {
+    // «fiunt Directiones secundariæ die 27. Maij 1578. cum hor. 13. m. 15. P.M.»: il 28 maggio alle 1h 15m
+    // giuliano, il 7 giugno gregoriano. L'ora della nascita e l'equazione del tempo lo spostano di mezz'ora.
+    const placido = Date.UTC(1578, 5, 7, 1, 15) + 3.7 * 4 * 60_000;
+    expect(Math.abs(Date.parse(sec.chart.time.utc) - placido)).toBeLessThan(60 * 60_000);
+    expect(sec.chart.time.julianDayUT - natal.time.julianDayUT).toBeCloseTo(sec.age, 9);
+    // Il Sole del giorno: 15°40' ♊ nella tavola di p. 66.
+    expect(Math.abs(signedDifference(sec.chart.bodies.find((b) => b.id === 'sole')!.longitude, at(2, 15, 40)))).toBeLessThan(0.1);
+  });
+
+  it('hanno i cardini del cielo di quell\'istante (p. 67)', () => {
+    // Placido: Medio Cielo natale AR 253°9', secondario 3° ♑: l'AR cresce di 20°7'. Il Medio Cielo moderno
+    // della nascita non è il suo, e si confronta di quanto avanza.
+    const suo = ra(at(9, 3, 0)) - (253 + 9 / 60);
+    const nostro = normalize360(ra(sec.chart.angles!.midheaven) - ra(natal.angles!.midheaven));
+    expect(Math.abs(nostro - suo)).toBeLessThan(1);
+    expect(sec.chart.houses).toHaveLength(12);
+  });
+
+  it('danno le familiarità dei luminari e dei cardini senza soglia, con l\'istante', () => {
+    const significatori = new Set(sec.familiarities.map((f) => f.significator));
+    expect(significatori).toEqual(new Set(['sole', 'luna', 'ascendente', 'medio-cielo']));
+    for (const f of sec.familiarities) {
+      if (f.aspect !== 'parallelo') expect(Math.abs(f.arc)).toBeLessThanOrEqual(30);
+      if (f.yearsToExact !== undefined) expect(f.date).toBeDefined();
+    }
+    // Un cardine fa un giro in un anno di vita: una familiarità coi cardini si compie entro l'anno.
+    const coiCardini = sec.familiarities.filter((f) => f.significator === 'medio-cielo' && f.aspect !== 'parallelo');
+    for (const f of coiCardini) expect(Math.abs(f.yearsToExact!)).toBeLessThan(0.2);
+    expect(sec.source).toContain('XXXIX');
+  });
+});
+
+describe('le progressioni di Placido', () => {
+  it('mettono l\'anno 43 alla lunazione del 5 ottobre 1581, con la Luna a 21° ♑ (p. 67)', () => {
+    // «Progressiones pro Annis 43. expletis contingunt die 5. Octob. 1581. dum ☽ haberet p. 21. ♑»: il 15 gregoriano.
+    const p = computePlacidusProgression(natal, { date: '1621-05-01', timezone: 'Europe/Madrid' });
+    expect(p.lunation.index).toBe(43);
+    expect(Math.abs(Date.parse(p.lunation.utc) - Date.UTC(1581, 9, 15))).toBeLessThan(1.5 * 86_400_000);
+    const luna = p.bodies.find((b) => b.id === 'luna')!;
+    expect(Math.abs(signedDifference(luna.longitude - p.moonAdvance, at(9, 21, 0)))).toBeLessThan(1.5);
+  });
+
+  it('avanzano la Luna di 32°30\' per mese: a 42 anni e 11 mesi è dove Placido la mette (p. 67)', () => {
+    // «oportet autem detrahere gr. 24. itaut ☽ ponatur in gr. 27. ♐»
+    const p = computePlacidusProgression(natal, { date: '1621-04-01', time: '02:14', timezone: 'Europe/Madrid' });
+    expect(p.lunation.index).toBe(42);
+    expect(p.moonAdvance).toBeCloseTo(390 * (p.age - 42), 6);
+    const luna = p.bodies.find((b) => b.id === 'luna')!;
+    expect(Math.abs(signedDifference(luna.longitude, at(8, 27, 0)))).toBeLessThan(2);
+  });
+
+  it('danno le familiarità dei soli luminari', () => {
+    const p = computePlacidusProgression(natal, { date: '1621-04-01', timezone: 'Europe/Madrid' });
+    expect(new Set(p.familiarities.map((f) => f.significator))).toEqual(new Set(['sole', 'luna']));
+    // Nell'anno si muove solo la Luna: il Sole non ha istanti coi pianeti della figura, che stanno fermi.
+    const soleMobile = p.familiarities.filter((f) => f.significator === 'sole' && f.promittor.of === 'mobile' && f.promittor.body !== 'luna');
+    for (const f of soleMobile) expect(f.yearsToExact).toBeUndefined();
+  });
+});
+
+describe('i limiti', () => {
+  it('rifiutano un istante prima della nascita e lo zodiaco siderale', () => {
+    expect(() => computePlacidusSecondary(natal, { date: '1570-01-01', timezone: 'Europe/Madrid' })).toThrow(ChartError);
+    const siderale = computeNatalChart(FILIPPO, { zodiac: 'siderale' });
+    expect(() => computePlacidusProgression(siderale, { date: '1600-01-01', timezone: 'Europe/Madrid' })).toThrow(/tropicali/);
+  });
+
+  it('senza ora la secondaria non ha cardini', () => {
+    const senza = computeNatalChart({ ...FILIPPO, time: undefined, clock: undefined });
+    const sec = computePlacidusSecondary(senza, { date: '1600-01-01', timezone: 'Europe/Madrid' });
+    expect(sec.chart.angles).toBeUndefined();
+    expect(new Set(sec.familiarities.map((f) => f.significator))).toEqual(new Set(['sole', 'luna']));
+    expect(sec.warnings.join(' ')).toMatch(/cardini/);
+  });
+});

@@ -1,0 +1,2077 @@
+{
+  "secondarie, Napoli 1968, al 2026-12-06": {
+    "source": "Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XXXIX, p. 53, e l'esempio di pp. 66-67: un giorno dopo la nascita per un anno di vita, la frazione d'anno come frazione di giorno; i cardini del cielo di quell'istante nel luogo di nascita",
+    "note": "Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.",
+    "age": 58.736083674598184,
+    "chart": {
+      "input": {
+        "date": "1968-05-10",
+        "time": "08:09:58",
+        "timezone": "Europe/Rome",
+        "latitude": 40.8518,
+        "longitude": 14.2681
+      },
+      "time": {
+        "julianDayUT": 2439986.7985836747,
+        "utc": "1968-05-10T07:09:58Z",
+        "local": "1968-05-10T08:09:58+01:00",
+        "offsetMinutes": 60,
+        "timeKnown": true
+      },
+      "houseSystem": "placidus",
+      "ephemerisMode": "moshier",
+      "zodiac": "tropicale",
+      "bodies": [
+        {
+          "id": "sole",
+          "name": "Sole",
+          "longitude": 49.683371042001376,
+          "latitude": -0.00005593619134802505,
+          "distance": 1.0099532412237193,
+          "speed": 0.965749886660168,
+          "retrograde": false,
+          "sign": "toro",
+          "signDegree": 19.683371042001376,
+          "house": 11
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "longitude": 198.01327083482042,
+          "latitude": 0.040631257634439887,
+          "distance": 0.0024227105832724215,
+          "speed": 14.745604029824024,
+          "retrograde": false,
+          "sign": "bilancia",
+          "signDegree": 18.013270834820418,
+          "house": 4
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "longitude": 66.27000653037805,
+          "latitude": 2.019933208985022,
+          "distance": 1.1213529359100445,
+          "speed": 1.7939126247233868,
+          "retrograde": false,
+          "sign": "gemelli",
+          "signDegree": 6.270006530378055,
+          "house": 12
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "longitude": 38.61417004005392,
+          "latitude": -1.1680855588929326,
+          "distance": 1.6890800281073959,
+          "speed": 1.2285318610141367,
+          "retrograde": false,
+          "sign": "toro",
+          "signDegree": 8.61417004005392,
+          "house": 11
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "longitude": 61.199472224359845,
+          "latitude": 0.3764456993389145,
+          "distance": 2.49493597514898,
+          "speed": 0.7026904958968136,
+          "retrograde": false,
+          "sign": "gemelli",
+          "signDegree": 1.1994722243598446,
+          "house": 11
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "longitude": 146.3411781126374,
+          "latitude": 1.1389274850377442,
+          "distance": 5.188912250731225,
+          "speed": 0.05490380848026656,
+          "retrograde": false,
+          "sign": "leone",
+          "signDegree": 26.341178112637408,
+          "house": 3
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "longitude": 19.66847978758707,
+          "latitude": -2.2630191975985223,
+          "distance": 10.24038688169008,
+          "speed": 0.1149214118279485,
+          "retrograde": false,
+          "sign": "ariete",
+          "signDegree": 19.66847978758707,
+          "house": 10
+        },
+        {
+          "id": "urano",
+          "name": "Urano",
+          "longitude": 175.29946873840697,
+          "latitude": 0.7754912450687131,
+          "distance": 17.688166628010656,
+          "speed": -0.019420137134066203,
+          "retrograde": true,
+          "sign": "vergine",
+          "signDegree": 25.299468738406972,
+          "house": 4
+        },
+        {
+          "id": "nettuno",
+          "name": "Nettuno",
+          "longitude": 235.3181863177364,
+          "latitude": 1.781502276390276,
+          "distance": 29.319185503109573,
+          "speed": -0.026968045990645756,
+          "retrograde": true,
+          "sign": "scorpione",
+          "signDegree": 25.318186317736405,
+          "house": 5
+        },
+        {
+          "id": "plutone",
+          "name": "Plutone",
+          "longitude": 170.2855022054249,
+          "latitude": 15.488538637245254,
+          "distance": 31.48911510450466,
+          "speed": -0.010702661095863406,
+          "retrograde": true,
+          "sign": "vergine",
+          "signDegree": 20.285502205424905,
+          "house": 4
+        },
+        {
+          "id": "nodo-nord",
+          "name": "Nodo Nord",
+          "longitude": 17.093279955336136,
+          "latitude": 0,
+          "distance": 0.0025695552897999903,
+          "speed": -0.052976172888486724,
+          "retrograde": true,
+          "sign": "ariete",
+          "signDegree": 17.093279955336136,
+          "house": 10
+        },
+        {
+          "id": "nodo-sud",
+          "name": "Nodo Sud",
+          "longitude": 197.09327995533613,
+          "latitude": 0,
+          "distance": 0.0025695552897999903,
+          "speed": -0.052976172888486724,
+          "retrograde": true,
+          "sign": "bilancia",
+          "signDegree": 17.09327995533613,
+          "house": 4
+        }
+      ],
+      "houses": [
+        {
+          "number": 1,
+          "longitude": 100.54583453509144,
+          "sign": "cancro",
+          "signDegree": 10.545834535091444
+        },
+        {
+          "number": 2,
+          "longitude": 120.0519344554528,
+          "sign": "leone",
+          "signDegree": 0.05193445545279474
+        },
+        {
+          "number": 3,
+          "longitude": 141.7638402071146,
+          "sign": "leone",
+          "signDegree": 21.76384020711461
+        },
+        {
+          "number": 4,
+          "longitude": 169.01936484842975,
+          "sign": "vergine",
+          "signDegree": 19.019364848429746
+        },
+        {
+          "number": 5,
+          "longitude": 204.4872353994752,
+          "sign": "bilancia",
+          "signDegree": 24.487235399475196
+        },
+        {
+          "number": 6,
+          "longitude": 244.86044488921416,
+          "sign": "sagittario",
+          "signDegree": 4.860444889214165
+        },
+        {
+          "number": 7,
+          "longitude": 280.54583453509144,
+          "sign": "capricorno",
+          "signDegree": 10.545834535091444
+        },
+        {
+          "number": 8,
+          "longitude": 300.0519344554528,
+          "sign": "acquario",
+          "signDegree": 0.05193445545279474
+        },
+        {
+          "number": 9,
+          "longitude": 321.76384020711464,
+          "sign": "acquario",
+          "signDegree": 21.76384020711464
+        },
+        {
+          "number": 10,
+          "longitude": 349.01936484842975,
+          "sign": "pesci",
+          "signDegree": 19.019364848429746
+        },
+        {
+          "number": 11,
+          "longitude": 24.487235399475185,
+          "sign": "ariete",
+          "signDegree": 24.487235399475185
+        },
+        {
+          "number": 12,
+          "longitude": 64.86044488921416,
+          "sign": "gemelli",
+          "signDegree": 4.860444889214165
+        }
+      ],
+      "siderealTime": {
+        "hours": 23.32710083604257,
+        "formatted": "23:19:38"
+      },
+      "orbConvention": {
+        "id": "greene",
+        "name": "Liz Greene (predefinita di Astrodienst)",
+        "source": "astro.com, «A Brief Introduction to Astrology: Aspects», tavola delle orbite 2.AT/2.GW/2.GR; FAQ fq_fh_setup_e.htm per i punti senza orbita. Copia del 27 ottobre 2026.",
+        "rule": "Per aspetto, uguale per tutti i pianeti e Chirone: 10° a congiunzione, opposizione, quadrato e trigono, 6° al sestile, 3° a semisestile, quinconce, semiquadrato e sesquiquadrato, 2° a quintile e biquintile. Nodi, Lilith, assi e Parte di Fortuna non hanno orbita: con un pianeta vale metà della sua, fra loro nessun aspetto."
+      },
+      "aspects": [
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "urano",
+          "to": "nettuno",
+          "orb": 0.018717579329432965,
+          "applying": true
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "sole",
+          "to": "plutone",
+          "orb": 0.602131163423536,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "luna",
+          "to": "nodo-nord",
+          "orb": 0.9199908794842884,
+          "applying": false
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "luna",
+          "to": "nodo-sud",
+          "orb": 0.9199908794842884,
+          "applying": false
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "giove",
+          "to": "nettuno",
+          "orb": 1.022991794901003,
+          "applying": false
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "luna",
+          "to": "saturno",
+          "orb": 1.6552089527666567,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "saturno",
+          "to": "nodo-nord",
+          "orb": 2.5751998322509344,
+          "applying": false
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "saturno",
+          "to": "nodo-sud",
+          "orb": 2.575199832250945,
+          "applying": false
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "marte",
+          "to": "giove",
+          "orb": 4.858294111722444,
+          "applying": false
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "urano",
+          "to": "plutone",
+          "orb": 5.013966532982067,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "nettuno",
+          "to": "plutone",
+          "orb": 5.0326841123115,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "mercurio",
+          "to": "marte",
+          "orb": 5.07053430601821,
+          "applying": false
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "sole",
+          "to": "urano",
+          "orb": 5.616097696405603,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "sole",
+          "to": "nettuno",
+          "orb": 5.634815275735036,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "marte",
+          "to": "nettuno",
+          "orb": 5.881285906623447,
+          "applying": false
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "marte",
+          "to": "urano",
+          "orb": 5.90000348595288,
+          "applying": false
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "sole",
+          "to": "giove",
+          "orb": 6.657807070636039,
+          "applying": true
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "giove",
+          "to": "saturno",
+          "orb": 6.672698325050334,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "mercurio",
+          "to": "giove",
+          "orb": 9.928828417740647,
+          "applying": false
+        }
+      ],
+      "distribution": {
+        "planets": {
+          "elements": {
+            "fuoco": 2,
+            "terra": 4,
+            "aria": 3,
+            "acqua": 1
+          },
+          "modalities": {
+            "cardinale": 2,
+            "fisso": 4,
+            "mutevole": 4
+          },
+          "counted": [
+            "sole",
+            "luna",
+            "mercurio",
+            "venere",
+            "marte",
+            "giove",
+            "saturno",
+            "urano",
+            "nettuno",
+            "plutone"
+          ]
+        },
+        "points": {
+          "elements": {
+            "fuoco": 2,
+            "terra": 0,
+            "aria": 1,
+            "acqua": 0
+          },
+          "modalities": {
+            "cardinale": 2,
+            "fisso": 0,
+            "mutevole": 1
+          },
+          "counted": [
+            "nodo-nord",
+            "nodo-sud",
+            "fortuna"
+          ]
+        },
+        "angles": {
+          "elements": {
+            "fuoco": 0,
+            "terra": 0,
+            "aria": 0,
+            "acqua": 2
+          },
+          "modalities": {
+            "cardinale": 1,
+            "fisso": 0,
+            "mutevole": 1
+          },
+          "counted": [
+            "ascendente",
+            "medio-cielo"
+          ]
+        }
+      },
+      "warnings": [
+        "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+      ],
+      "angles": {
+        "ascendant": 100.54583453509144,
+        "midheaven": 349.01936484842975,
+        "descendant": 280.54583453509144,
+        "imumCoeli": 169.01936484842975,
+        "vertex": 237.7622311773737
+      },
+      "sect": "diurna",
+      "partOfFortune": {
+        "longitude": 248.87573432791052,
+        "sign": "sagittario",
+        "signDegree": 8.875734327910521,
+        "formula": "settore",
+        "house": 6
+      },
+      "dignities": {
+        "sources": {
+          "domicili": {
+            "tradizionale": "i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).",
+            "moderno": "Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore."
+          },
+          "esilio": "il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).",
+          "esaltazione": "Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto."
+        },
+        "signLords": {
+          "ariete": {
+            "tradizionale": "marte",
+            "moderno": "marte"
+          },
+          "toro": {
+            "tradizionale": "venere",
+            "moderno": "venere"
+          },
+          "gemelli": {
+            "tradizionale": "mercurio",
+            "moderno": "mercurio"
+          },
+          "cancro": {
+            "tradizionale": "luna",
+            "moderno": "luna"
+          },
+          "leone": {
+            "tradizionale": "sole",
+            "moderno": "sole"
+          },
+          "vergine": {
+            "tradizionale": "mercurio",
+            "moderno": "mercurio"
+          },
+          "bilancia": {
+            "tradizionale": "venere",
+            "moderno": "venere"
+          },
+          "scorpione": {
+            "tradizionale": "marte",
+            "moderno": "plutone"
+          },
+          "sagittario": {
+            "tradizionale": "giove",
+            "moderno": "giove"
+          },
+          "capricorno": {
+            "tradizionale": "saturno",
+            "moderno": "saturno"
+          },
+          "acquario": {
+            "tradizionale": "saturno",
+            "moderno": "urano"
+          },
+          "pesci": {
+            "tradizionale": "giove",
+            "moderno": "nettuno"
+          }
+        },
+        "bodies": [
+          {
+            "id": "sole",
+            "name": "Sole",
+            "sign": "toro",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "luna",
+            "name": "Luna",
+            "sign": "bilancia",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "mercurio",
+            "name": "Mercurio",
+            "sign": "gemelli",
+            "dignities": {
+              "tradizionale": [
+                "domicilio"
+              ],
+              "moderno": [
+                "domicilio"
+              ]
+            }
+          },
+          {
+            "id": "venere",
+            "name": "Venere",
+            "sign": "toro",
+            "dignities": {
+              "tradizionale": [
+                "domicilio"
+              ],
+              "moderno": [
+                "domicilio"
+              ]
+            }
+          },
+          {
+            "id": "marte",
+            "name": "Marte",
+            "sign": "gemelli",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "giove",
+            "name": "Giove",
+            "sign": "leone",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "saturno",
+            "name": "Saturno",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [
+                "caduta"
+              ],
+              "moderno": []
+            }
+          },
+          {
+            "id": "urano",
+            "name": "Urano",
+            "sign": "vergine",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nettuno",
+            "name": "Nettuno",
+            "sign": "scorpione",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "plutone",
+            "name": "Plutone",
+            "sign": "vergine",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nodo-nord",
+            "name": "Nodo Nord",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nodo-sud",
+            "name": "Nodo Sud",
+            "sign": "bilancia",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          }
+        ],
+        "receptions": {
+          "source": "Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.",
+          "counted": [
+            "domicilio",
+            "esaltazione"
+          ],
+          "single": [
+            {
+              "receiver": "sole",
+              "received": "giove",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "sole",
+              "received": "saturno",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "luna",
+              "received": "sole",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "luna",
+              "received": "venere",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "mercurio",
+              "received": "marte",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "venere",
+              "received": "sole",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "venere",
+              "received": "luna",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "saturno",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "saturno",
+              "received": "luna",
+              "by": [
+                "esaltazione"
+              ]
+            }
+          ],
+          "mutual": [
+            {
+              "bodies": [
+                "luna",
+                "venere"
+              ],
+              "firstReceives": [
+                "esaltazione"
+              ],
+              "secondReceives": [
+                "domicilio"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "familiarities": [
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": 3.2025024322344393,
+        "yearsToExact": 3.3160724443898117,
+        "date": "2030-03-31T17:04+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -0.32554290648612394,
+        "yearsToExact": 1.2480128885883777,
+        "date": "2028-03-06T07:51+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -4.83482888090964,
+        "yearsToExact": 5.006285917109418,
+        "date": "2031-12-09T00:10+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -6.618726106630675,
+        "yearsToExact": 6.853445305513155,
+        "date": "2033-10-13T17:01+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -28.84116701561855,
+        "yearsToExact": 29.863958335805027,
+        "date": "2056-10-17T02:52+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 10.641251535192064,
+        "yearsToExact": -40.794681137359156,
+        "date": "1986-02-19T13:28+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": 8.55848116426273,
+        "yearsToExact": 8.861989695614156,
+        "date": "2035-10-17T07:32+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 4.400240000525267,
+        "yearsToExact": -16.868916889674995,
+        "date": "2010-01-23T06:14+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -22.75272118263993,
+        "yearsToExact": 23.55959857853812,
+        "date": "2050-06-28T12:02+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 14.805636061554855,
+        "yearsToExact": -56.759414075443615,
+        "date": "1970-03-04T13:37+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "trigono",
+        "arc": 28.32989979281905,
+        "yearsToExact": -2.055861460758902,
+        "date": "2024-11-15T14:42+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "congiunzione",
+        "arc": 16.586635488376658,
+        "yearsToExact": -20.028853568065028,
+        "date": "2006-11-26T02:49+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -5.689451673795038,
+        "yearsToExact": -38.23444045214757,
+        "date": "1988-09-11T17:04+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "congiunzione",
+        "arc": 11.069201001947455,
+        "yearsToExact": 42.123268106307485,
+        "date": "2069-01-19T16:40+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 4.389403251534395,
+        "yearsToExact": 28.132199392307005,
+        "date": "2055-01-23T13:35+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "congiunzione",
+        "arc": 11.516101182358454,
+        "yearsToExact": 43.77735062104315,
+        "date": "2070-09-15T21:03+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -3.113337300933992,
+        "yearsToExact": 28.977480868052826,
+        "date": "2055-11-28T07:10+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": 6.657807070636068,
+        "yearsToExact": 7.309472346591264,
+        "date": "2034-03-29T06:28+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 3.849170956051683,
+        "yearsToExact": -13.657155515705341,
+        "date": "2013-04-10T08:56+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -29.985108745585695,
+        "yearsToExact": 35.24219758052568,
+        "date": "2062-03-04T10:30+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 12.059296146432722,
+        "yearsToExact": -54.96228407562265,
+        "date": "1971-12-20T22:55+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -25.96791499238472,
+        "yearsToExact": -1.7610363463569818,
+        "date": "2025-03-03T07:05+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 3.8732244684856267,
+        "yearsToExact": -0.5640764874312714,
+        "date": "2026-05-14T12:25+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": 6.50492908809062,
+        "yearsToExact": 0.4411373249628144,
+        "date": "2027-05-16T15:56+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -6.986550887599947,
+        "yearsToExact": 1.0174853319250206,
+        "date": "2027-12-13T03:05+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": 8.288826313811654,
+        "yearsToExact": 0.5621138397727787,
+        "date": "2027-06-29T20:23+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -6.58931126375867,
+        "yearsToExact": 0.9596333965393815,
+        "date": "2027-11-21T23:58+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -0.5112672227995176,
+        "yearsToExact": 0.034672023622804554,
+        "date": "2026-12-19T03:56+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -10.22858137144371,
+        "yearsToExact": 0.6936599866436998,
+        "date": "2027-08-16T21:30+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -5.577178610179118,
+        "yearsToExact": -0.3782211334845482,
+        "date": "2026-07-21T09:35+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "trigono",
+        "arc": 28.32989979281905,
+        "yearsToExact": -2.055861460752796,
+        "date": "2024-11-15T14:42+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "trigono",
+        "arc": 11.743264304442363,
+        "yearsToExact": -0.9066809545504542,
+        "date": "2026-01-09T08:12+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "opposizione",
+        "arc": -20.600899205233503,
+        "yearsToExact": 1.5240415880881666,
+        "date": "2028-06-15T04:28+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "trigono",
+        "arc": 16.813798610460566,
+        "yearsToExact": -1.197297647783757,
+        "date": "2025-09-25T05:43+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -8.32790727781699,
+        "yearsToExact": 0.5668748743346863,
+        "date": "2027-07-01T14:07+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "opposizione",
+        "arc": -1.6552089527666567,
+        "yearsToExact": 0.11313110017653416,
+        "date": "2027-01-16T19:41+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": -11.50170460904394,
+        "yearsToExact": 0.03730076133050232,
+        "date": "2026-12-20T02:58+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -17.65777775915592,
+        "yearsToExact": -0.057265299032574324,
+        "date": "2026-11-15T14:01+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 5.040303974210801,
+        "yearsToExact": 0.2046080158527626,
+        "date": "2027-02-19T05:33+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": 16.02545131048072,
+        "yearsToExact": -0.05197156029166314,
+        "date": "2026-11-17T12:26+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": 14.241554084759684,
+        "yearsToExact": -0.04618626785749266,
+        "date": "2026-11-19T15:08+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -7.980886824228179,
+        "yearsToExact": 0.025882524786992565,
+        "date": "2026-12-15T22:53+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 16.00709841588899,
+        "yearsToExact": 0.6497982389935967,
+        "date": "2027-07-31T21:01+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -12.301799027127629,
+        "yearsToExact": -0.03989551853781914,
+        "date": "2026-11-21T22:17+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 9.766086881222192,
+        "yearsToExact": 0.3964482439227177,
+        "date": "2027-04-30T08:11+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -1.8924409912495719,
+        "yearsToExact": 0.00613730678591282,
+        "date": "2026-12-08T17:48+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 20.171482942251778,
+        "yearsToExact": 0.8188488477558968,
+        "date": "2027-10-01T14:53+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -9.139719808609634,
+        "yearsToExact": 0.029733820187410404,
+        "date": "2026-12-17T08:38+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 5.365846880696925,
+        "yearsToExact": 0.21554086544810194,
+        "date": "2027-02-23T05:23+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": 7.46961960142869,
+        "yearsToExact": 0.025441086454572884,
+        "date": "2026-12-15T19:01+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -25.726355296986313,
+        "yearsToExact": 0.08392043391546311,
+        "date": "2027-01-06T03:38+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -0.32360479309811296,
+        "yearsToExact": -0.012921653758884356,
+        "date": "2026-12-01T18:44+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": 1.9294811933378213,
+        "yearsToExact": -0.006282461168659356,
+        "date": "2026-12-04T04:56+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 9.75525013223132,
+        "yearsToExact": 0.3894182650362358,
+        "date": "2027-04-27T18:34+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -20.655820990968103,
+        "yearsToExact": 0.06714115042555312,
+        "date": "2026-12-31T00:33+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 2.2525095797629326,
+        "yearsToExact": 0.09087331240899058,
+        "date": "2027-01-08T16:35+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -14.202473120754348,
+        "yearsToExact": -0.04606772866560504,
+        "date": "2026-11-19T16:11+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 9.215017836748608,
+        "yearsToExact": 0.3743970101881433,
+        "date": "2027-04-22T06:54+02:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": -9.124828554195332,
+        "yearsToExact": 0.029603433923930257,
+        "date": "2026-12-17T07:30+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 17.425143027129646,
+        "yearsToExact": 0.7061749715718204,
+        "date": "2027-08-21T11:12+02:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 3.0259909940060083,
+        "yearsToExact": 0.007733962662560097,
+        "date": "2026-12-09T07:48+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 1.1899440409555657,
+        "yearsToExact": 0.007761674947695673,
+        "date": "2026-12-09T08:02+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -26.13349137419388,
+        "yearsToExact": -0.06679314212458311,
+        "date": "2026-11-12T02:30+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 24.50116492551865,
+        "yearsToExact": -0.06262116942797882,
+        "date": "2026-11-13T15:04+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -9.669831315130008,
+        "yearsToExact": -0.06307362773699515,
+        "date": "2026-11-13T11:07+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 22.717267699797617,
+        "yearsToExact": -0.058061805383307234,
+        "date": "2026-11-15T07:02+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -9.272591691288731,
+        "yearsToExact": -0.06048254384524767,
+        "date": "2026-11-14T09:49+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 29.505173209190218,
+        "yearsToExact": 0.07541063684731922,
+        "date": "2027-01-03T01:02+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -20.77751264216556,
+        "yearsToExact": -0.053104092944653285,
+        "date": "2026-11-17T02:30+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 23.41672737621161,
+        "yearsToExact": 0.05984951560189933,
+        "date": "2026-12-28T08:38+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": 0.6640061935717085,
+        "yearsToExact": 0.0017012959545554486,
+        "date": "2026-12-07T02:55+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "opposizione",
+        "arc": -28.99390598639073,
+        "yearsToExact": 0.07700612485870438,
+        "date": "2027-01-03T15:01+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -2.683280427530061,
+        "yearsToExact": -0.016752002048267503,
+        "date": "2026-11-30T09:09+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": -12.749358318051634,
+        "yearsToExact": -0.03273546714253796,
+        "date": "2026-11-24T13:03+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -10.405194808375768,
+        "yearsToExact": -0.026677827438988753,
+        "date": "2026-11-26T18:09+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": 12.180107375930163,
+        "yearsToExact": 0.031186471275425592,
+        "date": "2026-12-17T21:22+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "opposizione",
+        "arc": -22.67818673579228,
+        "yearsToExact": -0.05797005539975469,
+        "date": "2026-11-15T07:51+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -29.350885060842643,
+        "yearsToExact": -0.07503834077823607,
+        "date": "2026-11-09T02:14+01:00"
+      }
+    ],
+    "warnings": []
+  },
+  "progressioni, Napoli 1968, al 2026-12-06": {
+    "source": "Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XL, pp. 53-54: una lunazione dopo la nascita per anno, con la Luna alla distanza natale dal Sole, e 32°30' di Luna per mese",
+    "note": "Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.",
+    "age": 58.736083674598184,
+    "lunation": {
+      "index": 58,
+      "utc": "1972-11-18T21:54Z",
+      "local": "1972-11-18T22:54+01:00"
+    },
+    "bodies": [
+      {
+        "id": "sole",
+        "name": "Sole",
+        "longitude": 236.6711110750718,
+        "sign": "scorpione",
+        "signDegree": 26.671111075071792
+      },
+      {
+        "id": "luna",
+        "name": "Luna",
+        "longitude": 314.58426179986577,
+        "sign": "acquario",
+        "signDegree": 14.584261799865772
+      },
+      {
+        "id": "mercurio",
+        "name": "Mercurio",
+        "longitude": 251.6892973842352,
+        "sign": "sagittario",
+        "signDegree": 11.689297384235203
+      },
+      {
+        "id": "venere",
+        "name": "Venere",
+        "longitude": 203.0697121742529,
+        "sign": "bilancia",
+        "signDegree": 23.069712174252913
+      },
+      {
+        "id": "marte",
+        "name": "Marte",
+        "longitude": 211.97478419915385,
+        "sign": "scorpione",
+        "signDegree": 1.974784199153845
+      },
+      {
+        "id": "giove",
+        "name": "Giove",
+        "longitude": 278.32459331569373,
+        "sign": "capricorno",
+        "signDegree": 8.324593315693733
+      },
+      {
+        "id": "saturno",
+        "name": "Saturno",
+        "longitude": 78.69892446058579,
+        "sign": "gemelli",
+        "signDegree": 18.698924460585786
+      }
+    ],
+    "moonAdvance": 287.07263309329187,
+    "familiarities": [
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": 3.785237600835984
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -2.1529111521607547
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 5.399178311401117
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -0.3690139264397203
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 5.796417935242394
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": 21.853426982548143
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": -1.5707411311923352
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "trigono",
+        "arc": 15.764981149569508
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": -12.08684927520602,
+        "yearsToExact": 0.030991921217448152,
+        "date": "2026-12-17T19:40+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 7.783929182824632,
+        "yearsToExact": -0.07024957334381261,
+        "date": "2026-11-10T20:12+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "congiunzione",
+        "arc": 15.018186309163411
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -4.1801396983927255
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -26.39860109918112
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 12.160162901661437
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "congiunzione",
+        "arc": 24.696326875917947
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 7.860364282399656
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -18.34651775937806
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -3.875572574755992
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "opposizione",
+        "arc": -22.02781338551398
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -22.538905957430075,
+        "yearsToExact": -0.05779206655559451,
+        "date": "2026-11-15T09:24+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 8.475024484662057,
+        "yearsToExact": 0.0764866740359942,
+        "date": "2027-01-03T10:28+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 9.933938123045266,
+        "yearsToExact": 0.02547163621209101,
+        "date": "2026-12-15T19:17+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -2.384750871423515,
+        "yearsToExact": -0.021522257887242855,
+        "date": "2026-11-28T15:20+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "congiunzione",
+        "arc": 11.7178353487663,
+        "yearsToExact": 0.03004573166250592,
+        "date": "2026-12-17T11:23+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -1.9875112475822387,
+        "yearsToExact": -0.017937190059071816,
+        "date": "2026-11-29T22:46+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": 3.9402762577541353,
+        "yearsToExact": 0.01010327245544444,
+        "date": "2026-12-10T04:34+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -13.657590406398356,
+        "yearsToExact": 0.03501946257934608,
+        "date": "2026-12-19T06:58+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -2.148169575224472,
+        "yearsToExact": -0.005508127115777334,
+        "date": "2026-12-04T11:43+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": -12.08684927520602,
+        "yearsToExact": 0.030991921217448152,
+        "date": "2026-12-17T19:40+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -7.783929182824632,
+        "yearsToExact": -0.07024957334381261,
+        "date": "2026-11-10T20:12+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": 2.894964415630568,
+        "yearsToExact": -0.007422985680857603,
+        "date": "2026-12-03T18:56+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -11.964068881217358,
+        "yearsToExact": -0.10797512600911342,
+        "date": "2026-10-28T01:31+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "trigono",
+        "arc": -8.485450374387142,
+        "yearsToExact": 0.021757565061808856,
+        "date": "2026-12-14T10:43+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 4.3762337188368035,
+        "yearsToExact": 0.03949529143705958,
+        "date": "2026-12-20T22:12+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": 12.609477600711926,
+        "yearsToExact": -0.032331993846905986,
+        "date": "2026-11-24T16:35+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 0.07643509957502381,
+        "yearsToExact": 0.0006898229682619953,
+        "date": "2026-12-06T18:03+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -23.74033151582796,
+        "yearsToExact": 0.060872644910358625,
+        "date": "2026-12-28T17:36+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -11.659501757580625,
+        "yearsToExact": -0.10522642288148955,
+        "date": "2026-10-29T01:36+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "trigono",
+        "arc": 4.1146626607200005,
+        "yearsToExact": 0.010550417078418995,
+        "date": "2026-12-10T08:29+01:00"
+      }
+    ],
+    "warnings": []
+  }
+}

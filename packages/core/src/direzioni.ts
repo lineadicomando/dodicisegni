@@ -2,6 +2,7 @@ import { LILLY_PLANETS } from './dignita-lilly.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris } from './ephemeris.js';
 import { normalize360 } from './math.js';
+import { placidusYears } from './placido.js';
 import { LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { julianDayToISO } from './roots.js';
 import type { NatalChart, PrimaryDirection, PrimaryDirections } from './types.js';
@@ -28,7 +29,8 @@ export const LILLY_PRIMARY_DIRECTIONS_SOURCE =
   'Lilly, Christian Astrology (1647): l\'Ascendente per ascensioni oblique sotto la latitudine di nascita, il ' +
   'Medio Cielo per ascensioni rette, l\'arco come ascensione del promittore meno quella dell\'angolo (p. 709, ' +
   'da Tolomeo; l\'esempio del Medio Cielo a p. 515); le misure del tempo di Tolomeo (p. 709), Magini (p. 710) ' +
-  'e Naibod (pp. 712-714)';
+  'e Naibod (pp. 712-714); e, chiesta dal proprietario accanto a quelle di Lilly, la misura di Placido (Tabulae ' +
+  'primi mobilis, 1657, p. 66: l\'arco aggiunto all\'ascensione retta del Sole, i giorni del Sole per anni)';
 export const LILLY_PRIMARY_DIRECTIONS_NOTE =
   `Promittori: ${LILLY_PROMITTORS_RULE}. Solo le direzioni dirette, coi promittori che seguono l'angolo. ` +
   'Sole, Luna e Parte di Fortuna non sono diretti: vogliono il circolo di posizione, che Lilly non insegna ' +
@@ -114,7 +116,12 @@ export function computePrimaryDirections(
       }
       const arc = normalize360(ascension - base);
       if (arc > maxArc) continue;
-      const years = { ptolemy: arc, naibod: arc / NAIBOD, maginus: arc / maginusKey };
+      const years = {
+        ptolemy: arc,
+        naibod: arc / NAIBOD,
+        maginus: arc / maginusKey,
+        placidus: placidusYears(natal, arc, context),
+      };
       const data = (anni: number): string => julianDayToISO(jd + anni * 365.25, natal.input.timezone);
       list.push({
         significator,
@@ -123,7 +130,12 @@ export function computePrimaryDirections(
         ascension,
         arc,
         years,
-        dates: { ptolemy: data(years.ptolemy), naibod: data(years.naibod), maginus: data(years.maginus) },
+        dates: {
+          ptolemy: data(years.ptolemy),
+          naibod: data(years.naibod),
+          maginus: data(years.maginus),
+          placidus: data(years.placidus),
+        },
       });
     }
   }

@@ -37,6 +37,8 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPlacidusSecondaryCompact,
+  formatPlacidusProgressionCompact,
   formatHoraryCompact,
   formatSignCourseCompact,
   formatSkyCompact,
@@ -66,6 +68,7 @@ import { computeSky } from './sky.js';
 import { computeReturn } from './rivoluzioni.js';
 import { computeProfections } from './profezioni.js';
 import { computePrimaryDirections } from './direzioni.js';
+import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
 import { VERSION } from './version.js';
@@ -336,6 +339,15 @@ Direzioni
                         nelle misure di Tolomeo, Naibod e Magini. Vogliono
                         l'ora di nascita; Sole e Luna non si dirigono
   --arco <gradi>        Con --direzioni: fin dove dirigere. Default 90
+  --secondarie          Le direzioni secondarie di Placido (Tabulae primi
+                        mobilis, 1657, canone XXXIX): la figura del giorno
+                        dopo la nascita che vale per l'anno di vita, coi suoi
+                        cardini, e le familiarità dei luminari e dei cardini
+                        coi sette, archi e istanti senza soglia
+  --progressioni        Le progressioni di Placido (canone XL): una lunazione
+                        per anno, la Luna avanzata di 32°30' per mese, e le
+                        familiarità dei luminari. Tutte e due con --on e --at
+                        nel fuso di nascita; se omessi, adesso
 
 ${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --elezione            Ore planetarie, Ascendente e vuoti di corso della Luna
@@ -526,6 +538,8 @@ function main(argv: string[]): number {
       profezioni: { type: 'boolean', default: false },
       dirette: { type: 'boolean', default: false },
       direzioni: { type: 'boolean', default: false },
+      secondarie: { type: 'boolean', default: false },
+      progressioni: { type: 'boolean', default: false },
       arco: { type: 'string' },
       anno: { type: 'string' },
       'presenza-lat': { type: 'string' },
@@ -823,6 +837,15 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
+  const quadriPlacido = (['secondarie', 'progressioni'] as const).filter((key) => values[key]);
+  if (quadriPlacido.length > 0) {
+    const altri = values.transits || values.passages || values.attivi || values.rivoluzione !== undefined ||
+      values.profezioni || values.direzioni || quadriPlacido.length > 1;
+    if (altri) {
+      process.stderr.write(`--${quadriPlacido[0]} è un quadro a sé: chiedine uno.\n`);
+      return 2;
+    }
+  }
   if (values.direzioni) {
     if (values.transits || values.passages || values.attivi || values.rivoluzione !== undefined || values.profezioni) {
       process.stderr.write('--direzioni è un elenco a sé: non si combina con altri quadri.\n');
@@ -852,7 +875,15 @@ function main(argv: string[]): number {
       return 2;
     }
   }
-  if (!values.transits && !values.passages && !values.attivi && values.rivoluzione === undefined && !values.profezioni) {
+  if (
+    !values.transits &&
+    !values.passages &&
+    !values.attivi &&
+    values.rivoluzione === undefined &&
+    !values.profezioni &&
+    !values.secondarie &&
+    !values.progressioni
+  ) {
     const orphans = (['on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'] as const).filter(
       (key) => values[key],
     );
@@ -865,7 +896,11 @@ function main(argv: string[]): number {
   }
   if (
     rifiuta(
-      values.direzioni
+      values.secondarie
+        ? '--secondarie'
+        : values.progressioni
+        ? '--progressioni'
+        : values.direzioni
         ? '--direzioni'
         : values.profezioni
         ? '--profezioni'
@@ -925,6 +960,26 @@ function main(argv: string[]): number {
   const chart = computeNatalChart(birth, options);
 
   if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
+
+  if (values.secondarie || values.progressioni) {
+    const moment: TransitMoment = values.on
+      ? { date: values.on, timezone: birth.timezone, ...(values.at ? { time: values.at } : {}) }
+      : currentMoment(birth.timezone);
+    if (values.secondarie) {
+      const sec = computePlacidusSecondary(chart, moment, options);
+      process.stdout.write(
+        values.json ? `${JSON.stringify({ chart, secondary: sec }, null, 2)}\n` : `${formatPlacidusSecondaryCompact(chart, sec)}\n`,
+      );
+    } else {
+      const prog = computePlacidusProgression(chart, moment, values.ephe ? { ephemerisPath: values.ephe } : {});
+      process.stdout.write(
+        values.json
+          ? `${JSON.stringify({ chart, progression: prog }, null, 2)}\n`
+          : `${formatPlacidusProgressionCompact(chart, prog)}\n`,
+      );
+    }
+    return 0;
+  }
 
   if (values.direzioni) {
     const arco = values.arco === undefined ? undefined : Number(values.arco);

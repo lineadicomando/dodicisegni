@@ -1,0 +1,227 @@
+DIREZIONI SECONDARIE (PLACIDO) — 58.74 anni di vita
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Fonte: Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XXXIX, p. 53, e l'esempio di pp. 66-67: un giorno dopo la nascita per un anno di vita, la frazione d'anno come frazione di giorno; i cardini del cielo di quell'istante nel luogo di nascita
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1968-05-10T07:09:58Z
+Tempo siderale locale: 23:19:38 | Settore: diurna
+
+CORPI
+Sole        19°41' Tor    casa 11
+Luna        18°01' Bil    casa  4
+Mercurio    6°16' Gem     casa 12
+Venere      8°37' Tor     casa 11
+Marte       1°12' Gem     casa 11
+Giove       26°20' Leo    casa  3
+Saturno     19°40' Ari    casa 10
+Urano       25°18' Ver  R casa  4
+Nettuno     25°19' Sco  R casa  5
+Plutone     20°17' Ver  R casa  4
+Nodo Nord   17°06' Ari  R casa 10
+Nodo Sud    17°06' Bil  R casa  4
+Fortuna     8°53' Sag     casa 6  (formula: settore)
+
+ASSI
+ASC 10°33' Can   MC  19°01' Pes
+DSC 10°33' Cap   IC  19°01' Ver
+
+CUSPIDI
+ 1. 10°33' Can   2. 0°03' Leo    3. 21°46' Leo 
+ 4. 19°01' Ver   5. 24°29' Bil   6. 4°52' Sag  
+ 7. 10°33' Cap   8. 0°03' Acq    9. 21°46' Acq 
+10. 19°01' Pes  11. 24°29' Ari  12. 4°52' Gem  
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Urano       sestile         Nettuno       0°01'  applicativo
+Sole        trigono         Plutone       0°36'  applicativo
+Luna        opposizione     Nodo Nord     0°55'  separativo
+Luna        congiunzione    Nodo Sud      0°55'  separativo
+Giove       quadrato        Nettuno       1°01'  separativo
+Luna        opposizione     Saturno       1°39'  applicativo
+Saturno     congiunzione    Nodo Nord     2°35'  separativo
+Saturno     opposizione     Nodo Sud      2°35'  separativo
+Marte       quadrato        Giove         4°51'  separativo
+Urano       congiunzione    Plutone       5°01'  applicativo
+Nettuno     sestile         Plutone       5°02'  applicativo
+Mercurio    congiunzione    Marte         5°04'  separativo
+Sole        trigono         Urano         5°37'  applicativo
+Sole        opposizione     Nettuno       5°38'  applicativo
+Marte       opposizione     Nettuno       5°53'  separativo
+Marte       trigono         Urano         5°54'  separativo
+Sole        quadrato        Giove         6°39'  applicativo
+Giove       trigono         Saturno       6°40'  applicativo
+Mercurio    quadrato        Giove         9°56'  separativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 2  terra 4  aria 3  acqua 1      | cardinale 2  fisso 4  mutevole 4
+Punti    fuoco 2  terra 0  aria 1  acqua 0      | cardinale 2  fisso 0  mutevole 1
+Assi     fuoco 0  terra 0  aria 0  acqua 2      | cardinale 1  fisso 0  mutevole 1
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      11
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   12
+Can   Luna       Luna       1
+Leo   Sole       Sole       2 3
+Ver   Mercurio   Mercurio   4
+Bil   Venere     Venere     5
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      6
+Cap   Saturno    Saturno    7
+Acq   Saturno    Urano      8 9
+Pes   Giove      Nettuno    10
+Tradiz. — domicilio Mercurio, Venere; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Mercurio, Venere; esilio —
+Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.
+Mutue — Luna e Venere (esaltazione / domicilio)
+Semplici — Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Luna riceve Sole (esaltazione); Luna riceve Venere (esaltazione); Mercurio riceve Marte (domicilio); Venere riceve Sole (domicilio); Venere riceve Luna (domicilio); Marte riceve Saturno (domicilio); Saturno riceve Luna (esaltazione)
+
+FAMILIARITÀ (arco = distanza dall'esatto; anni all'esatto e giorno della vita, al moto dell'istante)
+Medio Cielo  sestile      Sole      mobile    +0°40'  +0.00 a  2026-12-07
+Ascendente   quadrato     Saturno   natale    -1°54'  +0.01 a  2026-12-08
+Ascendente   sestile      Venere    mobile    +1°56'  -0.01 a  2026-12-04
+Medio Cielo  congiunzione Sole      natale    +3°02'  +0.01 a  2026-12-09
+Medio Cielo  parallelo    Sole      natale    +1°11'  +0.01 a  2026-12-09
+Ascendente   parallelo    Mercurio  mobile    -0°19'  -0.01 a  2026-12-01
+Medio Cielo  parallelo    Luna      mobile    -2°41'  -0.02 a  2026-11-30
+Ascendente   quadrato     Luna      mobile    +7°28'  +0.03 a  2026-12-15
+Ascendente   quadrato     Marte     natale    -7°59'  +0.03 a  2026-12-15
+Medio Cielo  sestile      Venere    mobile   -10°24'  -0.03 a  2026-11-26
+Ascendente   quadrato     Saturno   mobile    -9°07'  +0.03 a  2026-12-17
+Ascendente   sestile      Sole      mobile    -9°08'  +0.03 a  2026-12-17
+Medio Cielo  sestile      Marte     mobile   +12°11'  +0.03 a  2026-12-17
+Medio Cielo  quadrato     Mercurio  mobile   -12°45'  -0.03 a  2026-11-24
+Luna         opposizione  Marte     natale    -0°31'  +0.03 a  2026-12-19
+Ascendente   trigono      Sole      natale   -11°30'  +0.04 a  2026-12-20
+Ascendente   sestile      Giove     natale   -12°18'  -0.04 a  2026-11-21
+Ascendente   sestile      Giove     mobile   -14°12'  -0.05 a  2026-11-19
+Ascendente   trigono      Venere    natale   +14°14'  -0.05 a  2026-11-19
+Ascendente   trigono      Mercurio  natale   +16°02'  -0.05 a  2026-11-17
+Medio Cielo  opposizione  Giove     natale   -20°47'  -0.05 a  2026-11-17
+Ascendente   sestile      Luna      natale   -17°39'  -0.06 a  2026-11-15
+Medio Cielo  opposizione  Giove     mobile   -22°41'  -0.06 a  2026-11-15
+Medio Cielo  congiunzione Venere    natale   +22°43'  -0.06 a  2026-11-15
+Medio Cielo  congiunzione Saturno   natale   +23°25'  +0.06 a  2026-12-28
+Medio Cielo  parallelo    Venere    natale    -9°16'  -0.06 a  2026-11-14
+Medio Cielo  congiunzione Mercurio  natale   +24°30'  -0.06 a  2026-11-13
+Medio Cielo  parallelo    Mercurio  natale    -9°40'  -0.06 a  2026-11-13
+Medio Cielo  opposizione  Luna      natale   -26°08'  -0.07 a  2026-11-12
+Ascendente   sestile      Marte     mobile   -20°39'  +0.07 a  2026-12-31
+Medio Cielo  sestile      Saturno   mobile   -29°21'  -0.08 a  2026-11-09
+Medio Cielo  congiunzione Marte     natale   +29°30'  +0.08 a  2027-01-03
+Medio Cielo  opposizione  Luna      mobile   -29°00'  +0.08 a  2027-01-03
+Ascendente   sestile      Mercurio  mobile   -25°44'  +0.08 a  2027-01-06
+Ascendente   parallelo    Marte     mobile    +2°15'  +0.09 a  2027-01-08
+Luna         opposizione  Saturno   mobile    -1°39'  +0.11 a  2027-01-16
+Ascendente   parallelo    Luna      natale    +5°02'  +0.20 a  2027-02-19
+Ascendente   parallelo    Sole      mobile    +5°22'  +0.22 a  2027-02-23
+Ascendente   parallelo    Giove     mobile    +9°13'  +0.37 a  2027-04-22
+Luna         opposizione  Saturno   natale    -5°35'  -0.38 a  2026-07-21
+Ascendente   parallelo    Venere    mobile    +9°45'  +0.39 a  2027-04-27
+Ascendente   parallelo    Giove     natale    +9°46'  +0.40 a  2027-04-30
+Luna         trigono      Mercurio  natale    +6°30'  +0.44 a  2027-05-16
+Luna         trigono      Venere    natale    +8°17'  +0.56 a  2027-06-29
+Luna         parallelo    Sole      natale    +3°52'  -0.56 a  2026-05-14
+Luna         sestile      Giove     mobile    -8°20'  +0.57 a  2027-07-01
+Ascendente   parallelo    Marte     natale   +16°00'  +0.65 a  2027-07-31
+Luna         sestile      Giove     natale   -10°14'  +0.69 a  2027-08-16
+Ascendente   parallelo    Saturno   mobile   +17°26'  +0.71 a  2027-08-21
+Ascendente   parallelo    Saturno   natale   +20°10'  +0.82 a  2027-10-01
+Luna         trigono      Mercurio  mobile   +11°45'  -0.91 a  2026-01-09
+Luna         parallelo    Venere    natale    -6°35'  +0.96 a  2027-11-21
+Luna         parallelo    Mercurio  natale    -6°59'  +1.02 a  2027-12-13
+Luna         trigono      Marte     mobile   +16°49'  -1.20 a  2025-09-25
+Sole         parallelo    Luna      natale    -0°20'  +1.25 a  2028-03-06
+Luna         opposizione  Venere    mobile   -20°36'  +1.52 a  2028-06-15
+Luna         opposizione  Sole      natale   -25°58'  -1.76 a  2025-03-03
+Luna         trigono      Sole      mobile   +28°20'  -2.06 a  2024-11-15
+Sole         trigono      Luna      mobile   +28°20'  -2.06 a  2024-11-15
+Sole         quadrato     Luna      natale    +3°12'  +3.32 a  2030-03-31
+Sole         quadrato     Mercurio  natale    -4°50'  +5.01 a  2031-12-09
+Sole         quadrato     Venere    natale    -6°37'  +6.85 a  2033-10-13
+Sole         quadrato     Giove     mobile    +6°39'  +7.31 a  2034-03-29
+Sole         quadrato     Giove     natale    +8°34'  +8.86 a  2035-10-17
+Sole         parallelo    Giove     mobile    +3°51'  -13.66 a  2013-04-10
+Sole         parallelo    Giove     natale    +4°24'  -16.87 a  2010-01-23
+Sole         congiunzione Mercurio  mobile   +16°35'  -20.03 a  2006-11-26
+Sole         sestile      Saturno   natale   -22°45'  +23.56 a  2050-06-28
+Sole         parallelo    Venere    mobile    +4°23'  +28.13 a  2055-01-23
+Sole         parallelo    Marte     mobile    -3°07'  +28.98 a  2055-11-28
+Sole         sestile      Marte     natale   -28°50'  +29.86 a  2056-10-17
+Sole         sestile      Saturno   mobile   -29°59'  +35.24 a  2062-03-04
+Sole         parallelo    Mercurio  mobile    -5°41'  -38.23 a  1988-09-11
+Sole         parallelo    Marte     natale   +10°38'  -40.79 a  1986-02-19
+Sole         congiunzione Venere    mobile   +11°04'  +42.12 a  2069-01-19
+Sole         congiunzione Marte     mobile   +11°31'  +43.78 a  2070-09-15
+Sole         parallelo    Saturno   mobile   +12°04'  -54.96 a  1971-12-20
+Sole         parallelo    Saturno   natale   +14°48'  -56.76 a  1970-03-04
+Nota: Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+PROGRESSIONI (PLACIDO) — 58.74 anni di vita
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Fonte: Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XL, pp. 53-54: una lunazione dopo la nascita per anno, con la Luna alla distanza natale dal Sole, e 32°30' di Luna per mese
+Lunazione 58: 1972-11-18 22:54 | Luna avanzata di 287°04'
+
+CORPI
+Sole        26°40' Sco
+Luna        14°35' Acq
+Mercurio    11°41' Sag
+Venere      23°04' Bil
+Marte       1°58' Sco
+Giove       8°19' Cap
+Saturno     18°42' Gem
+
+FAMILIARITÀ DEI LUMINARI
+Luna         parallelo    Marte     mobile    +0°05'  +0.00 a  2026-12-06
+Luna         sestile      Saturno   natale    -2°09'  -0.01 a  2026-12-04
+Luna         sestile      Mercurio  mobile    +2°54'  -0.01 a  2026-12-03
+Luna         sestile      Marte     natale    +3°56'  +0.01 a  2026-12-10
+Luna         trigono      Saturno   mobile    +4°07'  +0.01 a  2026-12-10
+Luna         parallelo    Venere    natale    -1°59'  -0.02 a  2026-11-29
+Luna         parallelo    Mercurio  natale    -2°23'  -0.02 a  2026-11-28
+Luna         trigono      Venere    mobile    -8°29'  +0.02 a  2026-12-14
+Luna         congiunzione Mercurio  natale    +9°56'  +0.03 a  2026-12-15
+Luna         congiunzione Venere    natale   +11°43'  +0.03 a  2026-12-17
+Sole         quadrato     Luna      mobile   -12°05'  +0.03 a  2026-12-17
+Luna         quadrato     Sole      mobile   -12°05'  +0.03 a  2026-12-17
+Luna         quadrato     Marte     mobile   +12°37'  -0.03 a  2026-11-24
+Luna         opposizione  Giove     natale   -13°39'  +0.04 a  2026-12-19
+Luna         parallelo    Venere    mobile    +4°23'  +0.04 a  2026-12-20
+Luna         sestile      Sole      natale   -22°32'  -0.06 a  2026-11-15
+Luna         sestile      Giove     mobile   -23°44'  +0.06 a  2026-12-28
+Sole         parallelo    Luna      mobile    +7°47'  -0.07 a  2026-11-10
+Luna         parallelo    Sole      mobile    -7°47'  -0.07 a  2026-11-10
+Luna         parallelo    Sole      natale    +8°29'  +0.08 a  2027-01-03
+Luna         parallelo    Giove     mobile   -11°40'  -0.11 a  2026-10-29
+Luna         parallelo    Mercurio  mobile   -11°58'  -0.11 a  2026-10-28
+Sole         quadrato     Luna      natale    +3°47'  fermo             
+Sole         quadrato     Mercurio  natale    -2°09'  fermo             
+Sole         parallelo    Mercurio  natale    +5°24'  fermo             
+Sole         quadrato     Venere    natale    -0°22'  fermo             
+Sole         parallelo    Venere    natale    +5°48'  fermo             
+Sole         trigono      Marte     natale   +21°51'  fermo             
+Sole         quadrato     Giove     natale    -1°34'  fermo             
+Sole         trigono      Saturno   natale   +15°46'  fermo             
+Sole         congiunzione Mercurio  mobile   +15°01'  fermo             
+Sole         parallelo    Mercurio  mobile    -4°11'  fermo             
+Sole         sestile      Venere    mobile   -26°24'  fermo             
+Sole         parallelo    Venere    mobile   +12°10'  fermo             
+Sole         congiunzione Marte     mobile   +24°42'  fermo             
+Sole         parallelo    Marte     mobile    +7°52'  fermo             
+Sole         sestile      Giove     mobile   -18°21'  fermo             
+Sole         parallelo    Giove     mobile    -3°53'  fermo             
+Sole         opposizione  Saturno   mobile   -22°02'  fermo             
+Nota: Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.
+
+AVVERTENZE
+- Tema natale: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

@@ -2914,6 +2914,12 @@ export interface DirectionTimes {
   naibod: number;
   /** Magini: il moto del Sole in ascensione retta nel giorno della nascita, per anno (p. 710). */
   maginus: number;
+  /**
+   * Placido: i giorni che il Sole impiega dopo la nascita a crescere in
+   * ascensione retta quanto l'arco, un giorno per anno (*Tabulae primi
+   * mobilis*, 1657, p. 66 degli esempi).
+   */
+  placidus: number;
 }
 
 /** Una direzione primaria: un angolo che raggiunge un promittore. */
@@ -2929,7 +2935,7 @@ export interface PrimaryDirection {
   /** Gli anni dalla nascita, nelle tre misure. */
   years: DirectionTimes;
   /** Il giorno, nel fuso di nascita, nelle tre misure: anni giuliani di 365¼ giorni. */
-  dates: { ptolemy: string; naibod: string; maginus: string };
+  dates: { ptolemy: string; naibod: string; maginus: string; placidus: string };
 }
 
 export interface PrimaryDirections {
@@ -2947,5 +2953,60 @@ export interface PrimaryDirections {
   maxArc: number;
   /** In ordine di significatore e d'arco. */
   list: PrimaryDirection[];
+  warnings: string[];
+}
+
+/** Un punto che si muove nelle secondarie o nelle progressioni di Placido. */
+export type PlacidusSignificator = 'sole' | 'luna' | 'ascendente' | 'medio-cielo';
+
+/**
+ * Una «familiaritas» di Placido: un significatore mobile e un pianeta, natale
+ * o della figura mobile, per aspetto tolemaico o per parallelo di
+ * declinazione. Placido non dà orbite: c'è l'arco, e l'istante della vita in
+ * cui si compie al moto di quel momento.
+ */
+export interface PlacidusFamiliarity {
+  significator: PlacidusSignificator;
+  /** Il pianeta, e se è quello del natale o quello della figura mobile. */
+  promittor: { body: BodyId; of: 'natale' | 'mobile' };
+  aspect: 'congiunzione' | 'sestile' | 'quadrato' | 'trigono' | 'opposizione' | 'parallelo';
+  /**
+   * La distanza dall'esatto, in gradi: separazione meno angolo dell'aspetto,
+   * o differenza delle declinazioni per il parallelo (sempre ≥ 0 se si è oltre).
+   */
+  arc: number;
+  /**
+   * Gli anni di vita che mancano all'esatto (negativi se è passato), al moto
+   * dell'istante; assenti se il moto relativo è fermo.
+   */
+  yearsToExact?: number;
+  /** Il giorno della vita in cui è esatta, nel fuso di nascita. */
+  date?: string;
+}
+
+/** Le direzioni secondarie di Placido a un giorno della vita. */
+export interface PlacidusSecondary {
+  source: string;
+  note: string;
+  /** Gli anni di vita compiuti all'istante chiesto, con la frazione. */
+  age: number;
+  /** La figura dell'istante delle direzioni secondarie, coi suoi cardini. */
+  chart: NatalChart;
+  familiarities: PlacidusFamiliarity[];
+  warnings: string[];
+}
+
+/** Le progressioni di Placido (una lunazione per anno) a un giorno della vita. */
+export interface PlacidusProgression {
+  source: string;
+  note: string;
+  age: number;
+  /** La lunazione degli anni compiuti: l'istante in cui la Luna torna alla distanza natale dal Sole. */
+  lunation: { index: number; utc: string; local: string };
+  /** I sette come stanno alla lunazione, la Luna avanzata di 32°30' per mese. */
+  bodies: Array<{ id: BodyId; name: string; longitude: number; sign: ZodiacSign; signDegree: number }>;
+  /** I gradi aggiunti alla Luna per i mesi oltre la lunazione. */
+  moonAdvance: number;
+  familiarities: PlacidusFamiliarity[];
   warnings: string[];
 }

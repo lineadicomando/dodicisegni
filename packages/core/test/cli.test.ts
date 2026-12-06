@@ -205,6 +205,28 @@ describe('le direzioni', () => {
   });
 });
 
+describe('Placido', () => {
+  it('dà le secondarie e le progressioni a un giorno', async () => {
+    const sec = await cli(...NASCITA, '--secondarie', '--on', '2026-12-06');
+    expect(sec.codice).toBe(0);
+    expect(sec.out).toMatch(/^DIREZIONI SECONDARIE \(PLACIDO\)/);
+    expect(sec.out).toContain('FAMILIARITÀ');
+    const prog = await cli(...NASCITA, '--progressioni', '--on', '2026-12-06');
+    expect(prog.codice).toBe(0);
+    expect(prog.out).toMatch(/^PROGRESSIONI \(PLACIDO\)/);
+  });
+
+  it.each([
+    [['--secondarie', '--progressioni'], 'quadro a sé'],
+    [['--secondarie', '--direzioni'], 'quadro a sé'],
+    [['--progressioni', '--dignita', 'lilly'], '--dignita'],
+  ])('rifiuta %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+});
+
 describe('gli argomenti', () => {
   it('una coordinata negativa si scrive anche staccata', async () => {
     const { out, codice } = await cli('--date', '1968-03-12', '--time', '14:30', '--lat', '-33.9', '--lon', '-74', '--tz', 'America/New_York');

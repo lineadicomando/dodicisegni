@@ -61,6 +61,9 @@ import type {
   Zodiac,
   ZodiacOptions,
   ReturnChart,
+  PlacidusFamiliarity,
+  PlacidusProgression,
+  PlacidusSecondary,
   PrimaryDirections,
   Profections,
   GrahaStates,
@@ -284,6 +287,68 @@ function anni(valore: number): string {
   return valore.toFixed(1).padStart(5);
 }
 
+const NOMI_SIGNIFICATORI: Record<PlacidusFamiliarity['significator'], string> = {
+  sole: 'Sole',
+  luna: 'Luna',
+  ascendente: 'Ascendente',
+  'medio-cielo': 'Medio Cielo',
+};
+
+/** Le familiarità di Placido, una per riga, in ordine di anni all'esatto. */
+function familiaritaLines(list: readonly PlacidusFamiliarity[]): string[] {
+  const ordinate = [...list].sort(
+    (a, b) => Math.abs(a.yearsToExact ?? Infinity) - Math.abs(b.yearsToExact ?? Infinity),
+  );
+  return ordinate.map((f) => {
+    const quando =
+      f.yearsToExact === undefined
+        ? 'fermo'.padEnd(18)
+        : `${(f.yearsToExact >= 0 ? '+' : '') + f.yearsToExact.toFixed(2)} a  ${istanteLocale(f.date ?? '').slice(0, 10)}`;
+    const arco = `${f.arc < 0 ? '-' : '+'}${formatDegrees(Math.abs(f.arc))}`;
+    return (
+      `${NOMI_SIGNIFICATORI[f.significator].padEnd(12)} ${f.aspect.padEnd(12)} ${bodyName(f.promittor.body).padEnd(9)} ` +
+      `${f.promittor.of.padEnd(7)} ${arco.padStart(8)}  ${quando}`
+    );
+  });
+}
+
+/** Le direzioni secondarie di Placido: la figura dell'istante, poi le familiarità. */
+export function formatPlacidusSecondaryCompact(natal: NatalChart, secondary: PlacidusSecondary): string {
+  const lines = [
+    `DIREZIONI SECONDARIE (PLACIDO) — ${secondary.age.toFixed(2)} anni di vita`,
+    birthLine(natal),
+    `Fonte: ${secondary.source}`,
+  ];
+  lines.push(...formatChartCompact({ ...secondary.chart, warnings: [] }).split('\n').slice(1));
+  lines.push(
+    '',
+    'FAMILIARITÀ (arco = distanza dall\'esatto; anni all\'esatto e giorno della vita, al moto dell\'istante)',
+    ...familiaritaLines(secondary.familiarities),
+    `Nota: ${secondary.note}`,
+  );
+  lines.push(...warningLines([...secondary.warnings, ...secondary.chart.warnings], natal.warnings));
+  return lines.join('\n');
+}
+
+/** Le progressioni di Placido: la lunazione dell'anno, i sette, le familiarità dei luminari. */
+export function formatPlacidusProgressionCompact(natal: NatalChart, progression: PlacidusProgression): string {
+  const lines = [
+    `PROGRESSIONI (PLACIDO) — ${progression.age.toFixed(2)} anni di vita`,
+    birthLine(natal),
+    `Fonte: ${progression.source}`,
+    `Lunazione ${progression.lunation.index}: ${istanteLocale(progression.lunation.local)} | Luna avanzata di ${formatDegrees(progression.moonAdvance)}`,
+    '',
+    'CORPI',
+    ...progression.bodies.map((b) => `${b.name.padEnd(11)} ${formatZodiacal(b.longitude)}`),
+    '',
+    'FAMILIARITÀ DEI LUMINARI',
+    ...familiaritaLines(progression.familiarities),
+    `Nota: ${progression.note}`,
+  ];
+  lines.push(...warningLines(progression.warnings, natal.warnings));
+  return lines.join('\n');
+}
+
 /**
  * Rende le direzioni primarie di Lilly: per ciascun angolo i promittori in
  * ordine d'arco, con le tre misure del tempo e le date di Naibod.
@@ -296,7 +361,7 @@ export function formatPrimaryDirectionsCompact(natal: NatalChart, directions: Pr
     `AR del Medio Cielo ${formatDegrees(directions.rightAscensionMC)} | AO dell'Ascendente ` +
       `${formatDegrees(directions.obliqueAscensionAscendant)} | obliquità ${formatDegrees(directions.obliquity)} | ` +
       `Magini ${formatDegrees(directions.maginusKey, true)} per anno | archi fino a ${directions.maxArc}°`,
-    `Anni: Tolomeo (1° l'anno) | Naibod (59'8") | Magini; la data è quella di Naibod`,
+    `Anni: Tolomeo (1° l'anno) | Naibod (59'8") | Magini | Placido (i giorni del Sole); la data è quella di Naibod`,
   ];
   let corrente = '';
   for (const d of directions.list) {
@@ -305,7 +370,7 @@ export function formatPrimaryDirectionsCompact(natal: NatalChart, directions: Pr
       lines.push('', d.significator === 'medio-cielo' ? 'MEDIO CIELO (ascensioni rette)' : 'ASCENDENTE (ascensioni oblique)');
     }
     lines.push(
-      `${formatDegrees(d.arc).padStart(7)}  ${anni(d.years.ptolemy)} ${anni(d.years.naibod)} ${anni(d.years.maginus)}  ` +
+      `${formatDegrees(d.arc).padStart(7)}  ${anni(d.years.ptolemy)} ${anni(d.years.naibod)} ${anni(d.years.maginus)} ${anni(d.years.placidus)}  ` +
         `${istanteLocale(d.dates.naibod).slice(0, 10)}  ${d.promittor.label} (${formatZodiacal(d.longitude)})`,
     );
   }

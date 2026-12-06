@@ -1,6 +1,6 @@
 {
   "Napoli 1968, archi fino a 40°": {
-    "source": "Lilly, Christian Astrology (1647): l'Ascendente per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per ascensioni rette, l'arco come ascensione del promittore meno quella dell'angolo (p. 709, da Tolomeo; l'esempio del Medio Cielo a p. 515); le misure del tempo di Tolomeo (p. 709), Magini (p. 710) e Naibod (pp. 712-714)",
+    "source": "Lilly, Christian Astrology (1647): l'Ascendente per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per ascensioni rette, l'arco come ascensione del promittore meno quella dell'angolo (p. 709, da Tolomeo; l'esempio del Medio Cielo a p. 515); le misure del tempo di Tolomeo (p. 709), Magini (p. 710) e Naibod (pp. 712-714); e, chiesta dal proprietario accanto a quelle di Lilly, la misura di Placido (Tabulae primi mobilis, 1657, p. 66: l'arco aggiunto all'ascensione retta del Sole, i giorni del Sole per anni)",
     "note": "Promittori: i promittori dello speculum (pp. 509-511): i sette con gli aspetti tolemaici, i sinistri aggiunti e i destri tolti, l'opposizione, antiscia e contrantiscia; l'inizio dei termini di p. 104 al grado che segue la fine del termine prima, come Lilly li scrive e li calcola (pp. 510, 515, 709); le cuspidi; tutti senza latitudine. Né Nodi né Parte di Fortuna, che non gettano raggi (p. 511), né gli aspetti di Keplero. Solo le direzioni dirette, coi promittori che seguono l'angolo. Sole, Luna e Parte di Fortuna non sono diretti: vogliono il circolo di posizione, che Lilly non insegna (pp. 651-652). L'obliquità è la media IAU 1980 della nascita. Le date contano anni giuliani di 365 giorni e un quarto dalla nascita.",
     "obliquity": 23.44342704322074,
     "rightAscensionMC": 27.0240764978267,
@@ -21,12 +21,14 @@
         "years": {
           "ptolemy": 0.8857314977522996,
           "naibod": 0.8987129064003041,
-          "maginus": 0.9658512286944038
+          "maginus": 0.9658512286944038,
+          "placidus": 0.9658299748377865
         },
         "dates": {
           "ptolemy": "1969-01-30T02:49+01:00",
           "naibod": "1969-02-03T20:37+01:00",
-          "maginus": "1969-02-28T09:09+01:00"
+          "maginus": "1969-02-28T09:09+01:00",
+          "placidus": "1969-02-28T08:58+01:00"
         }
       },
       {
@@ -42,12 +44,14 @@
         "years": {
           "ptolemy": 2.568937570149213,
           "naibod": 2.606588289892099,
-          "maginus": 2.801313394481676
+          "maginus": 2.801313394481676,
+          "placidus": 2.804391366078263
         },
         "dates": {
           "ptolemy": "1970-10-06T21:48+01:00",
           "naibod": "1970-10-20T15:51+01:00",
-          "maginus": "1970-12-30T18:49+01:00"
+          "maginus": "1970-12-30T18:49+01:00",
+          "placidus": "1970-12-31T21:48+01:00"
         }
       },
       {
@@ -63,12 +67,14 @@
         "years": {
           "ptolemy": 4.4349189752258305,
           "naibod": 4.499917787715048,
-          "maginus": 4.836084018974217
+          "maginus": 4.836084018974217,
+          "placidus": 4.84665354898442
         },
         "dates": {
           "ptolemy": "1972-08-18T12:00+02:00",
           "naibod": "1972-09-11T05:47+02:00",
-          "maginus": "1973-01-11T23:37+01:00"
+          "maginus": "1973-01-11T23:37+01:00",
+          "placidus": "1973-01-15T20:16+01:00"
         }
       },
       {
@@ -84,12 +90,14 @@
         "years": {
           "ptolemy": 6.159546480088235,
           "naibod": 6.249821682163936,
-          "maginus": 6.7167144344428
+          "maginus": 6.7167144344428,
+          "placidus": 6.737156407567126
         },
         "dates": {
           "ptolemy": "1974-05-10T09:05+01:00",
           "naibod": "1974-06-12T09:26+02:00",
-          "maginus": "1974-11-29T21:13+01:00"
+          "maginus": "1974-11-29T21:13+01:00",
+          "placidus": "1974-12-07T08:25+01:00"
         }
       },
       {
@@ -105,12 +113,14 @@
         "years": {
           "ptolemy": 7.745084643358279,
           "naibod": 7.85859772155857,
-          "maginus": 8.445674042430573
+          "maginus": 8.445674042430573,
+          "placidus": 8.477064871261517
         },
         "dates": {
           "ptolemy": "1975-12-10T11:55+01:00",
           "naibod": "1976-01-20T22:58+01:00",
-          "maginus": "1976-08-22T10:17+02:00"
+          "maginus": "1976-08-22T10:17+02:00",
+          "placidus": "1976-09-02T21:27+02:00"
         }
       },
       {
@@ -126,12 +136,14 @@
         "years": {
           "ptolemy": 9.586023075874724,
           "naibod": 9.726517213401637,
-          "maginus": 10.453136407164054
+          "maginus": 10.453136407164054,
+          "placidus": 10.498852771567215
         },
         "dates": {
           "ptolemy": "1977-10-12T21:35+01:00",
           "naibod": "1977-12-03T05:09+01:00",
-          "maginus": "1978-08-25T15:42+02:00"
+          "maginus": "1978-08-25T15:42+02:00",
+          "placidus": "1978-09-11T08:27+02:00"
         }
       },
       {
@@ -147,12 +159,14 @@
         "years": {
           "ptolemy": 16.5086511730899,
           "naibod": 16.75060434699088,
-          "maginus": 18.00195777171659
+          "maginus": 18.00195777171659,
+          "placidus": 18.10577508014275
         },
         "dates": {
           "ptolemy": "1984-09-14T10:20+02:00",
           "naibod": "1984-12-11T18:18+01:00",
-          "maginus": "1986-03-13T19:40+01:00"
+          "maginus": "1986-03-13T19:40+01:00",
+          "placidus": "1986-04-20T18:43+02:00"
         }
       },
       {
@@ -170,12 +184,14 @@
         "years": {
           "ptolemy": 22.604997143503784,
           "naibod": 22.936299243690424,
-          "maginus": 24.649754830997743
+          "maginus": 24.649754830997743,
+          "placidus": 24.78946570351406
         },
         "dates": {
           "ptolemy": "1990-10-20T01:54+01:00",
           "naibod": "1991-02-18T02:06+01:00",
-          "maginus": "1992-11-04T22:15+01:00"
+          "maginus": "1992-11-04T22:15+01:00",
+          "placidus": "1992-12-25T22:57+01:00"
         }
       },
       {
@@ -193,12 +209,14 @@
         "years": {
           "ptolemy": 23.461367865101234,
           "naibod": 23.8052210581636,
-          "maginus": 25.583589425083865
+          "maginus": 25.583589425083865,
+          "placidus": 25.72581568319911
         },
         "dates": {
           "ptolemy": "1991-08-28T21:51+02:00",
           "naibod": "1992-01-01T11:04+01:00",
-          "maginus": "1993-10-12T00:15+01:00"
+          "maginus": "1993-10-12T00:15+01:00",
+          "placidus": "1993-12-02T23:00+01:00"
         }
       },
       {
@@ -214,12 +232,14 @@
         "years": {
           "ptolemy": 23.577811359494692,
           "naibod": 23.92337116521446,
-          "maginus": 25.710565932545546
+          "maginus": 25.710565932545546,
+          "placidus": 25.853073305445346
         },
         "dates": {
           "ptolemy": "1991-10-10T09:36+01:00",
           "naibod": "1992-02-13T14:46+01:00",
-          "maginus": "1993-11-27T09:19+01:00"
+          "maginus": "1993-11-27T09:19+01:00",
+          "placidus": "1994-01-18T10:32+01:00"
         }
       },
       {
@@ -237,12 +257,14 @@
         "years": {
           "ptolemy": 25.130560147111776,
           "naibod": 25.498877263134837,
-          "maginus": 27.403770169020735
+          "maginus": 27.403770169020735,
+          "placidus": 27.548524415775972
         },
         "dates": {
           "ptolemy": "1993-04-29T13:59+02:00",
           "naibod": "1993-09-11T02:39+02:00",
-          "maginus": "1995-08-07T20:57+02:00"
+          "maginus": "1995-08-07T20:57+02:00",
+          "placidus": "1995-09-29T16:52+01:00"
         }
       },
       {
@@ -260,12 +282,14 @@
         "years": {
           "ptolemy": 26.96385333491966,
           "naibod": 27.35903946045963,
-          "maginus": 29.402895730768012
+          "maginus": 29.402895730768012,
+          "placidus": 29.546324069498688
         },
         "dates": {
           "ptolemy": "1995-02-28T03:38+01:00",
           "naibod": "1995-07-22T12:50+02:00",
-          "maginus": "1997-08-07T01:17+02:00"
+          "maginus": "1997-08-07T01:17+02:00",
+          "placidus": "1997-09-28T10:35+02:00"
         }
       },
       {
@@ -281,12 +305,14 @@
         "years": {
           "ptolemy": 27.683644075621263,
           "naibod": 28.08937955812755,
-          "maginus": 30.187795864808315
+          "maginus": 30.187795864808315,
+          "placidus": 30.329381713309235
         },
         "dates": {
           "ptolemy": "1995-11-18T01:19+01:00",
           "naibod": "1996-04-14T07:00+02:00",
-          "maginus": "1998-05-20T17:43+02:00"
+          "maginus": "1998-05-20T17:43+02:00",
+          "placidus": "1998-07-11T10:52+02:00"
         }
       },
       {
@@ -304,12 +330,14 @@
         "years": {
           "ptolemy": 28.96796809160715,
           "naibod": 29.392526812228226,
-          "maginus": 31.588294697727324
+          "maginus": 31.588294697727324,
+          "placidus": 31.724534382380178
         },
         "dates": {
           "ptolemy": "1997-03-01T03:42+01:00",
           "naibod": "1997-08-03T06:23+02:00",
-          "maginus": "1999-10-14T06:29+02:00"
+          "maginus": "1999-10-14T06:29+02:00",
+          "placidus": "1999-12-02T23:46+01:00"
         }
       },
       {
@@ -325,12 +353,14 @@
         "years": {
           "ptolemy": 30.79385594319802,
           "naibod": 31.245175139659775,
-          "maginus": 33.57934506614316
+          "maginus": 33.57934506614316,
+          "placidus": 33.702985601683736
         },
         "dates": {
           "ptolemy": "1998-12-28T01:26+01:00",
           "naibod": "1999-06-10T22:42+02:00",
-          "maginus": "2001-10-10T12:02+02:00"
+          "maginus": "2001-10-10T12:02+02:00",
+          "placidus": "2001-11-24T14:52+01:00"
         }
       },
       {
@@ -346,12 +376,14 @@
         "years": {
           "ptolemy": 36.540829757914494,
           "naibod": 37.07637743193128,
-          "maginus": 39.846167160992906
+          "maginus": 39.846167160992906,
+          "placidus": 39.88577243383951
         },
         "dates": {
           "ptolemy": "2004-09-26T04:25+02:00",
           "naibod": "2005-04-09T19:01+02:00",
-          "maginus": "2008-01-16T10:00+01:00"
+          "maginus": "2008-01-16T10:00+01:00",
+          "placidus": "2008-01-30T21:11+01:00"
         }
       },
       {
@@ -367,12 +399,14 @@
         "years": {
           "ptolemy": 39.2082888811139,
           "naibod": 39.782931220972394,
-          "maginus": 42.75491397441462
+          "maginus": 42.75491397441462,
+          "placidus": 42.7302046171014
         },
         "dates": {
           "ptolemy": "2007-05-28T11:22+02:00",
           "naibod": "2007-12-24T07:41+01:00",
-          "maginus": "2010-12-13T20:05+01:00"
+          "maginus": "2010-12-13T20:05+01:00",
+          "placidus": "2010-12-04T19:28+01:00"
         }
       },
       {
@@ -390,12 +424,14 @@
         "years": {
           "ptolemy": 2.4730300651972215,
           "naibod": 2.50927515070744,
-          "maginus": 2.696730479982229
+          "maginus": 2.696730479982229,
+          "placidus": 2.6995307625833678
         },
         "dates": {
           "ptolemy": "1970-09-01T22:05+02:00",
           "naibod": "1970-09-15T03:48+02:00",
-          "maginus": "1970-11-22T14:02+01:00"
+          "maginus": "1970-11-22T14:02+01:00",
+          "placidus": "1970-11-23T14:35+01:00"
         }
       },
       {
@@ -411,12 +447,14 @@
         "years": {
           "ptolemy": 4.47501605059,
           "naibod": 4.54060253160203,
-          "maginus": 4.879808115504389
+          "maginus": 4.879808115504389,
+          "placidus": 4.890578216815954
         },
         "dates": {
           "ptolemy": "1972-09-02T03:29+02:00",
           "naibod": "1972-09-26T02:25+02:00",
-          "maginus": "1973-01-27T22:54+01:00"
+          "maginus": "1973-01-27T22:54+01:00",
+          "placidus": "1973-01-31T21:19+01:00"
         }
       },
       {
@@ -434,12 +472,14 @@
         "years": {
           "ptolemy": 10.271553663929524,
           "naibod": 10.422095036681592,
-          "maginus": 11.200677352089885
+          "maginus": 11.200677352089885,
+          "placidus": 11.252042302849315
         },
         "dates": {
           "ptolemy": "1978-06-20T07:56+02:00",
           "naibod": "1978-08-14T07:35+02:00",
-          "maginus": "1979-05-25T15:38+01:00"
+          "maginus": "1979-05-25T15:38+01:00",
+          "placidus": "1979-06-13T10:54+02:00"
         }
       },
       {
@@ -455,12 +495,14 @@
         "years": {
           "ptolemy": 12.162153644700268,
           "naibod": 12.340403923596664,
-          "maginus": 13.26229345023129
+          "maginus": 13.26229345023129,
+          "placidus": 13.32973667700084
         },
         "dates": {
           "ptolemy": "1980-05-10T20:56+02:00",
           "naibod": "1980-07-14T23:29+02:00",
-          "maginus": "1981-06-16T16:46+02:00"
+          "maginus": "1981-06-16T16:46+02:00",
+          "placidus": "1981-07-11T07:58+02:00"
         }
       },
       {
@@ -476,12 +518,14 @@
         "years": {
           "ptolemy": 15.858866454802993,
           "naibod": 16.091296290104502,
-          "maginus": 17.29339612505856
+          "maginus": 17.29339612505856,
+          "placidus": 17.3920689317176
         },
         "dates": {
           "ptolemy": "1984-01-21T01:19+01:00",
           "naibod": "1984-04-14T23:48+02:00",
-          "maginus": "1985-06-28T01:25+02:00"
+          "maginus": "1985-06-28T01:25+02:00",
+          "placidus": "1985-08-03T02:23+02:00"
         }
       },
       {
@@ -498,12 +542,14 @@
         "years": {
           "ptolemy": 17.948637631576233,
           "naibod": 18.211695454812414,
-          "maginus": 19.57219964948854
+          "maginus": 19.57219964948854,
+          "placidus": 19.686744978358288
         },
         "dates": {
           "ptolemy": "1986-02-22T08:15+01:00",
           "naibod": "1986-05-29T11:13+02:00",
-          "maginus": "1987-10-08T08:24+01:00"
+          "maginus": "1987-10-08T08:24+01:00",
+          "placidus": "1987-11-19T04:30+01:00"
         }
       },
       {
@@ -519,12 +565,14 @@
         "years": {
           "ptolemy": 19.844677392218173,
           "naibod": 20.135523847797472,
-          "maginus": 21.639747588245022
+          "maginus": 21.639747588245022,
+          "placidus": 21.76658024195772
         },
         "dates": {
           "ptolemy": "1988-01-15T20:57+01:00",
           "naibod": "1988-05-01T03:30+02:00",
-          "maginus": "1989-11-01T12:32+01:00"
+          "maginus": "1989-11-01T12:32+01:00",
+          "placidus": "1989-12-17T20:21+01:00"
         }
       },
       {
@@ -541,12 +589,14 @@
         "years": {
           "ptolemy": 20.231091183195915,
           "naibod": 20.52760097505786,
-          "maginus": 22.06111482622563
+          "maginus": 22.06111482622563,
+          "placidus": 22.190141397372905
         },
         "dates": {
           "ptolemy": "1988-06-05T01:15+02:00",
           "naibod": "1988-09-21T08:27+02:00",
-          "maginus": "1990-04-04T11:14+02:00"
+          "maginus": "1990-04-04T11:14+02:00",
+          "placidus": "1990-05-21T14:17+02:00"
         }
       },
       {
@@ -562,12 +612,14 @@
         "years": {
           "ptolemy": 22.71103012927621,
           "naibod": 23.043886264203596,
-          "maginus": 24.765379136840227
+          "maginus": 24.765379136840227,
+          "placidus": 24.905443120551247
         },
         "dates": {
           "ptolemy": "1990-11-27T19:23+01:00",
           "naibod": "1991-03-29T09:12+01:00",
-          "maginus": "1992-12-17T03:49+01:00"
+          "maginus": "1992-12-17T03:49+01:00",
+          "placidus": "1993-02-06T07:37+01:00"
         }
       },
       {
@@ -583,12 +635,14 @@
         "years": {
           "ptolemy": 24.956816368598325,
           "naibod": 25.32258707073111,
-          "maginus": 27.2143102227717
+          "maginus": 27.2143102227717,
+          "placidus": 27.358957952092876
         },
         "dates": {
           "ptolemy": "1993-02-25T01:57+01:00",
           "naibod": "1993-07-08T17:18+02:00",
-          "maginus": "1995-05-30T16:09+02:00"
+          "maginus": "1995-05-30T16:09+02:00",
+          "placidus": "1995-07-22T12:08+02:00"
         }
       },
       {
@@ -604,12 +658,14 @@
         "years": {
           "ptolemy": 26.78405384607403,
           "naibod": 27.17660480435922,
-          "maginus": 29.206832298835344
+          "maginus": 29.206832298835344,
+          "placidus": 29.350599084770778
         },
         "dates": {
           "ptolemy": "1994-12-24T11:31+01:00",
           "naibod": "1995-05-16T21:37+02:00",
-          "maginus": "1997-05-27T10:36+02:00"
+          "maginus": "1997-05-27T10:36+02:00",
+          "placidus": "1997-07-18T22:51+02:00"
         }
       },
       {
@@ -625,12 +681,14 @@
         "years": {
           "ptolemy": 35.14852163052505,
           "naibod": 35.6636634357075,
-          "maginus": 38.32791640557451
+          "maginus": 38.32791640557451,
+          "placidus": 38.39450046820722
         },
         "dates": {
           "ptolemy": "2003-05-06T15:26+02:00",
           "naibod": "2003-11-10T18:10+01:00",
-          "maginus": "2006-07-10T22:01+02:00"
+          "maginus": "2006-07-10T22:01+02:00",
+          "placidus": "2006-08-04T05:41+02:00"
         }
       },
       {
@@ -646,12 +704,14 @@
         "years": {
           "ptolemy": 39.561676405305704,
           "naibod": 40.14149804371492,
-          "maginus": 43.14026752152465
+          "maginus": 43.14026752152465,
+          "placidus": 43.10575925801074
         },
         "dates": {
           "ptolemy": "2007-10-04T13:09+02:00",
           "naibod": "2008-05-03T07:52+02:00",
-          "maginus": "2011-05-03T15:05+02:00"
+          "maginus": "2011-05-03T15:05+02:00",
+          "placidus": "2011-04-21T00:35+02:00"
         }
       }
     ],

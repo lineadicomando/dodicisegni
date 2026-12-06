@@ -12,6 +12,8 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPlacidusSecondaryCompact,
+  formatPlacidusProgressionCompact,
   formatSignCourseCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
@@ -27,6 +29,7 @@ import { computeHoraryLilly } from '../src/oraria-lilly.js';
 import { computeReturn } from '../src/rivoluzioni.js';
 import { computeProfections } from '../src/profezioni.js';
 import { computePrimaryDirections } from '../src/direzioni.js';
+import { computePlacidusProgression, computePlacidusSecondary } from '../src/placido.js';
 import { computeJyotisha } from '../src/jyotisha.js';
 import { computePanchanga } from '../src/panchanga.js';
 import { computeSky } from '../src/sky.js';
@@ -184,6 +187,14 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   direzioni: () => ({
     'Napoli 1968, archi fino a 40°': computePrimaryDirections(computeNatalChart(NAPOLI, E), { ...E, maxArc: 40 }),
   }),
+  placido: () => {
+    const natale = computeNatalChart(NAPOLI, E);
+    const momento = { date: '2026-12-06', time: '12:00', timezone: 'Europe/Rome' };
+    return {
+      'secondarie, Napoli 1968, al 2026-12-06': computePlacidusSecondary(natale, momento, E),
+      'progressioni, Napoli 1968, al 2026-12-06': computePlacidusProgression(natale, momento, E),
+    };
+  },
   'profezioni-dirette': () => ({
     'Napoli 1968, al 2026-12-06': computeProfections(
       computeNatalChart(NAPOLI, E),
@@ -332,6 +343,16 @@ describe('il fascicolo canonico', () => {
     const natale = computeNatalChart(NAPOLI, E);
     const testo = formatPrimaryDirectionsCompact(natale, computePrimaryDirections(natale, { ...E, maxArc: 40 }));
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/direzioni.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto di Placido', async () => {
+    const natale = computeNatalChart(NAPOLI, E);
+    const momento = { date: '2026-12-06', time: '12:00', timezone: 'Europe/Rome' };
+    const testo = [
+      formatPlacidusSecondaryCompact(natale, computePlacidusSecondary(natale, momento, E)),
+      formatPlacidusProgressionCompact(natale, computePlacidusProgression(natale, momento, E)),
+    ].join('\n\n════════\n\n');
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/placido.txt');
   });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {
