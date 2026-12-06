@@ -2,8 +2,9 @@
   <img src="graphics/marchio.svg" alt="dodicisegni" width="246">
 </p>
 
-Astrologia oraria, tema natale e transiti: motore di calcolo astronomico,
-API REST e server MCP. In rete su https://dodicisegni.it.
+Astrologia oraria, tema natale, transiti, rivoluzioni, profezioni, direzioni e
+relazioni fra due temi: motore di calcolo astronomico, API REST e server MCP. In
+rete su https://dodicisegni.it.
 
 Il progetto è diviso in un **motore puro** e in **adattatori** che lo espongono
 su superfici diverse: un'interfaccia web per le persone, una riga di comando,

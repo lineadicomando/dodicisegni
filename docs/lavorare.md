@@ -196,8 +196,8 @@ Dove è passata la figura di Lilly (voce 52), nell'ordine:
   (*La pagina nel browser*), i `data-corpo`
   per `Evidenza` e `StrumentiDisegno`, provato a 360 punti nei due temi e
   con «Scarica SVG» (nel file non devono restare `var()`);
-- i conteggi scritti a mano: `grep -rniE 'tredici tool|quindici'` su
-  `*.md`, `seo.ts` e la skill `nuova-funzione`.
+- i conteggi scritti a mano: `grep -rniE '[a-z]+ tool|endpoint sono|rotte di calcolo|tutte e [a-z]+ quelle|[a-z]+ sezioni'`
+  su `README.md`, `CLAUDE.md`, `seo.ts`, `lib/server/formato.ts` e la skill `nuova-funzione`.
 
 Uno strato sulla ruota (gli antiscia, voce 54) sta in `wheel.ts` (posizioni), `svg.ts` (file) e
 `ChartWheel.svelte` (pagina), che condividono solo le posizioni; l'interruttore è un componente

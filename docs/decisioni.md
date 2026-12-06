@@ -180,58 +180,35 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
 
 ## Le tecniche del tema natale
 
-Scelte dal proprietario il 5 dicembre 2026 per le voci 66-73, chieste da dodicicase: strumenti
-accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pagine, nelle voci.
+Scelte dal proprietario il 5-6 dicembre 2026 (voci 66-73, per dodicicase), ciascuna con la sua scuola
+nominata; pagine e prove nel codice e in `docs/storia.md`.
 
-- **Rivoluzioni** (66): tropicali; il luogo in due convenzioni nominate, di nascita (l'uso
-  comune) e dove il nativo si trova (Morin); le lunari con Morin dichiarato; la ⊗ di Lilly
-  accanto a quella dei corpi della rivoluzione. La siderale aspetta un autore (73).
-  Fatte il 6 dicembre (0.44.1): senza un luogo del ritorno la figura è quella di nascita, e la
-  risposta lo dice con la fonte; la solare si chiede per anno (il ritorno intorno al
-  compleanno, un anno tropico per anno compiuto), la lunare come primo ritorno dalla
-  mezzanotte di un giorno nel fuso della figura; le aggiunte di Lilly (⊗ di p. 736, case
-  incrociate di p. 737, ritorni del cap. CLXXIII) solo alla solare, perché la lunare è di Morin;
-  i ritorni dei pianeti come archi dal proprio luogo e dal luogo radicale più vicino, senza
-  soglia, perché Lilly non dà orbite; senza ora di nascita l'istante e i corpi, nessuna casa.
-- **Profezioni** (67): Lilly (30° per anno dal grado, l'anno dal ritorno del Sole, le mensili in
-  tredici parti, due signori dell'anno da 15° del segno) e Valente per segni interi; le mensili
-  di Valente aspettano Pingree (72). Fatte il 6 dicembre (0.44.2): gli anni compiuti sono i
-  ritorni del Sole passati all'istante chiesto, e valgono anche per Valente, che non dice
-  l'istante d'inizio (lo dichiara la risposta); il mese di Lilly è un tredicesimo dell'anno
-  misurato fra i due ritorni, e il tredicesimo ha lo stesso segno del primo; le cuspidi sono
-  quelle del sistema chiesto; la ⊗ di Lilly è Asc + Luna − Sole di giorno e di notte (p. 144);
-  in Valente si profettano oroscopo, Medio Cielo e i sette, e i lotti no finché non se ne leggono
-  le formule (72). Sul sito le profezioni stanno sotto la rivoluzione solare, non in una
-  sezione loro: una settima voce non starebbe nel menù su due righe da tre.
-- **Direzioni** (68), fatte il 6 dicembre (0.45.0) per due strumenti su tre. Le primarie di Lilly
-  sono quelle che lui insegna: Ascendente per ascensioni oblique sotto la latitudine di nascita,
-  Medio Cielo per ascensioni rette (p. 709); Sole e Luna no, perché Lilly manda ad Argoli
-  (pp. 651-652). Solo dirette, fino a 90° di default. Il tempo nelle tre misure accanto (Tolomeo,
-  Naibod, Magini), mai una sola. Promittori zodiacali, senza latitudine, gli aspetti tolemaici e
-  non quelli di Keplero, e i termini al grado che segue la fine del termine prima (pp. 510, 515,
-  709): una regola sola per direzioni e profezioni dirette, diversa da quella delle dignità.
-  Obliquità media IAU 1980, come nelle ascensioni dell'oraria. Le date in anni di 365¼ giorni.
-  Le secondarie sono di Placido (0.46.0): i cardini del cielo dell'istante, come nel suo esempio
-  di pp. 66-67, non l'arco solare dei moderni; le familiarità dei luminari e dei cardini coi sette,
-  per aspetto e parallelo, come archi e istanti senza soglia (scelta del proprietario, 6 dicembre:
-  Placido non dà orbite). Entrano anche, chieste dal proprietario, le sue progressioni (una
-  lunazione per anno) e la sua misura del tempo accanto alle tre di Lilly; l'anno di vita è
-  l'anno tropico. Nella pagina le familiarità si mostrano entro un anno da oggi, la rotta le dà
-  tutte.
-- **Direzioni** (68): le primarie di Lilly, le secondarie con la loro fonte, e le profezioni
-  dirette di Lilly, tutte e tre nominate.
-- **Sinastria** (69) tolemaica e moderna; **compositi** (70) dei punti medi e di Davison: due
-  scuole, due funzioni. Per la sinastria moderna le orbite di Davison (*Synastry*, cap. 6): scelte dal
-  proprietario il 6 dicembre, predefiniti 3° per i cinque aspetti maggiori, +2° coi luminari (5°) e
-  1°30' per i minori, tutti parametri che l'astrologo rifinisce; la risposta dichiara i valori usati
-  e se sono di Davison o cambiati. Il composito è di Hand (0.46.1), con la sua
-  preferenza su Mercurio e Venere (tutte e due le serie di punti medi quando i Soli sono quasi
-  opposti); Davison aspetta il libro intero. La pagina del composito verrà con la sinastria: tutte e
-  due vogliono due nascite. Fatte il 6 dicembre (0.46.2) nella sezione **Relazioni**, la settima
-  voce del menù, che sotto i 45rem va su due righe, tre e quattro. La sinastria tolemaica è per
-  segno, sulle quattro coppie di luminari (la lettura di Robbins dello «exchange»), senza
-  presumere chi sia il marito; quella di Davison ha i suoi minori (semisestile, semiquadrato,
-  sesquiquadrato, quinconce) e gli angoli fra i punti; nessun punteggio di compatibilità.
+- **Rivoluzioni** (`rivoluzioni.ts`): tropicali. Solare di Lilly per anno, lunare di Morin dalla
+  mezzanotte di un giorno. Il luogo: di nascita (uso comune) se non se ne dà un altro, o dove il nativo
+  si trova (Morin), sempre dichiarato. Le aggiunte di Lilly (⊗ di p. 736, case incrociate di p. 737,
+  ritorni del cap. CLXXIII come archi senza soglia) solo alla solare. Senza ora, nessuna casa. La
+  siderale aspetta un autore (73).
+- **Profezioni** (`profezioni.ts`): Lilly e Valente accanto. Gli anni sono i ritorni del Sole passati
+  (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
+  ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno; ⊗ di Lilly
+  Asc + ☽ − ☉ sempre (p. 144). In Valente niente lotti finché non se ne leggono le formule (72).
+  Sul sito stanno sotto la rivoluzione solare.
+- **Direzioni** (`direzioni.ts`, `promittori.ts`, `placido.ts`): le primarie di Lilly come lui le
+  insegna, Ascendente per ascensioni oblique e Medio Cielo per rette (p. 709); Sole e Luna no (pp.
+  651-652). Solo dirette, fino a 90°. Quattro misure del tempo accanto, mai una sola: Tolomeo, Naibod,
+  Magini e Placido. Promittori dello speculum, senza latitudine, aspetti tolemaici; i termini al grado
+  dopo la fine del precedente (pp. 510, 515, 709), una regola per direzioni e profezioni dirette,
+  diversa da quella delle dignità. Obliquità media IAU 1980; date in anni di 365¼ giorni.
+  Le secondarie e le progressioni sono di Placido: i cardini del cielo dell'istante (pp. 66-67), non
+  l'arco solare dei moderni; una lunazione per anno per le progressioni; le familiarità come archi e
+  istanti senza soglia (Placido non dà orbite); l'anno di vita è l'anno tropico. La pagina mostra
+  quelle entro un anno, la rotta tutte.
+- **Relazioni** (`sinastria.ts`, `composito.ts`, sezione `/relazioni`): due scuole di sinastria e un
+  composito, mai mescolati. Tolomeo per segno sulle quattro coppie di luminari (l'«exchange» letto con
+  Robbins), senza presumere il marito; Davison con le sue orbite, predefinite 3°, +2° coi luminari,
+  1°30' ai suoi minori, che chi consulta cambia e la risposta dichiara; nessun punteggio di
+  compatibilità. Il composito è di Hand, con la sua preferenza su Mercurio e Venere e le case alla
+  latitudine geocentrica della residenza (Koch di default); il tema di Davison aspetta il libro (70).
 
 ## Il Jyotisha
 

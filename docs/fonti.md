@@ -40,6 +40,12 @@ ricerca che l'ha trovato.
   `numeri-pagina.json`, `pagine/pNNN.jpg` col numero **stampato** sulla
   pagina, `trascrizioni.md` per i passi letti a vista, `html/` e `testo/`
   per le pagine web.
+- **`texts/in_entrata/`** è dove il proprietario lascia i file da esaminare (per esempio quelli
+  scaricati col suo abbonamento a Scribd): quelli usabili si spostano nella cartella della loro
+  edizione, con la scheda e la riga nell'indice; lì restano solo quelli da scartare, e lo si dice.
+  Una copia va guardata prima di fidarsene: una delle due di Davison era una traduzione automatica,
+  l'altra incompleta. La ricerca pubblica di Scribd risponde solo dal browser (da `curl` dà una
+  verifica anti-robot); nell'account del proprietario non si entra.
 - **Una scansione porta sempre il suo testo**: l'OCR quando c'è, convertito
   in `.txt` quando la fonte è HTML, perché si possa cercare con `grep`.
 

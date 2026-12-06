@@ -87,17 +87,11 @@ il tag) stanno in `CLAUDE.md`, *La versione*. Se una risposta che c'era è
 cambiata lo dice il fascicolo canonico: un file di `test/canonico/` che
 cambia muove la seconda cifra.
 
-Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`.
+Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`; dalla 0.42.0 alla 0.44.0:
+`docs/archivio/versioni-0.42-0.44.md`.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
-| 0.42.0 | `beyondSign` nell'oraria, gli aspetti fra significatori già in orbita che si compiono oltre il segno (pp. 250, 401, 471), e le condizioni di p. 446 nella collezione; nel JSON, nel testo compatto, sulla pagina e nelle istruzioni di lettura. La pagina richiede di nuovo una risposta conservata da un'altra versione | 63 |
-| 0.42.1 | nella pagina i corpi della figura di Lilly si scelgono come nella ruota, con clic, tocco o tastiera; la scelta fra ruota e figura è fatta di due pulsanti centrati sotto il disegno (pubblicati col numero 0.42.0). Nessuna risposta cambia | — |
-| 0.42.2 | col cielo stellato acceso, sul fondo chiaro le stelle si vedono anche sotto il guscio: velo all'80% invece del 91%, e `--testo-tenue` e `--accento` un poco più scuri finché il cielo è acceso, perché il testo resti sopra 4,5:1. Nessuna risposta cambia | — |
-| 0.42.3 | `background` sulle rotte dei disegni (ruota, bi-ruota, figure di Lilly, corso): `none` toglie il fondo, un esadecimale lo dipinge di quel colore. Senza, nessuna risposta cambia | 64 |
-| 0.42.4 | nel piè di pagina l'indirizzo di contatto, da `CONTACT_EMAIL` nel `.env`, letto alla build. Nessuna risposta cambia | — |
-| 0.43.0 | nell'oraria le ascensioni lunghe e brevi si calcolano col segno contro la sfera retta (al-Biruni §378, Lilly p. 754): a nord la lista di p. 92, a sud il suo rovescio con un avviso (prima si taceva), all'equatore nessuna classe, oltre i circoli polari tace i segni che non sorgono interi. Cambia anche la lettura delle ascensioni | 65 |
-| 0.44.0 | dalla revisione del codice cambiato dalla 0.38: oltre i 78°30' l'oraria non dice più «all'equatore» (testo compatto e pagina) e a sud del circolo polare l'avviso del sud nomina solo i segni con classe; la Parte di Fortuna dei raggi a p. 145 nella descrizione di `compute_horary` e nella lettura; la descrizione di `draw_horary_figure` dice che dopo «ad vac.» gli aspetti non sono in orbita; `dignitySchool=` vuoto con gli antiscia si accetta come assente; nella figura della pagina il corpo scelto tiene il riquadro dopo un ricalcolo | 71 |
 | 0.44.1 | le rivoluzioni: la solare di Lilly (cap. CLXXII) e la lunare di Morin (XXIII.9), l'istante del ritorno al secondo e la figura eretta nel luogo di nascita o dove il nativo si trova (Morin, XXIII.4); la solare con la Parte di Fortuna di Lilly (p. 736), il radix nelle case della rivoluzione (p. 737) e gli archi dei sette dai luoghi radicali (cap. CLXXIII). Su `--rivoluzione`, `/api/returns`, `compute_return` e la sezione `/rivoluzioni`; il menù va su due righe sotto i 39rem. Nessuna risposta che c'era cambia | 66 |
 | 0.44.2 | le profezioni: Lilly (capp. CLXVI-CLXVII: un segno per anno dal grado del radix, l'anno dal ritorno del Sole, il mese in tredici parti, il signore dell'anno con due signori da 15° del segno, i luoghi ilegiaci) e Valente (IV.11, per segni interi, a chi passa l'anno), accanto e mai fuse. Su `--profezioni`, `/api/profections`, `compute_profections` e, sotto la rivoluzione solare, nella pagina `/rivoluzioni`. Nessuna risposta che c'era cambia | 67 |
 | 0.44.3 | le profezioni dirette di Lilly (pp. 718-725), chieste per nome (`directions=true`, `--dirette`, `directions` in `compute_profections`, e nella pagina sotto le profezioni): i cinque luoghi ilegiaci diretti ai promittori dell'anno, coi giorni dal ritorno del Sole. Senza la richiesta nessuna risposta cambia | 68 |

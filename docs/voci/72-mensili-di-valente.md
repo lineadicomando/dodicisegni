@@ -28,10 +28,11 @@ Ananke (p. 202) dal Demone alla Fortuna, di notte il contrario; tutti contati da
 stampa Eros e Ananke nel testo, Riley (da Pingree) come **note marginali**: va letto l'apparato di
 Pingree (in prestito, `vettiivalentisan0000vett`) prima di attribuirle a Valente.
 
-**E i quattro angoli**: IV.11 continua (Kroll p. 175, Riley) dicendo che è «più scientifico» contare
-dai quattro angoli; la 67 profetta Ascendente e Medio Cielo, non Discendente e Fondo Cielo. Da
-aggiungere, e cambia una risposta (seconda cifra).
+I quattro angoli di IV.11 sono la voce 74.
 
+Di Pingree in `texts/` ci sono le pp. 12-19 fotografate dal proprietario e la p. XXI (le sigle dei
+manoscritti), l'unica che Scribd ha (6 dicembre 2026); il libro intero è in prestito su archive.org
+(`vettiivalentisan0000vett`).
 
 **Superfici**: quelle della 67, un campo in più. **Cifra**: la terza. **Verifica**: un esempio
 svolto, se Pingree o un altro testo ne dà uno; altrimenti il conto rifatto a mano su un tema.
