@@ -227,7 +227,11 @@ accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pa
   e se sono di Davison o cambiati. Il composito è di Hand (0.46.1), con la sua
   preferenza su Mercurio e Venere (tutte e due le serie di punti medi quando i Soli sono quasi
   opposti); Davison aspetta il libro intero. La pagina del composito verrà con la sinastria: tutte e
-  due vogliono due nascite, e una settima sezione non sta nel menù.
+  due vogliono due nascite. Fatte il 6 dicembre (0.46.2) nella sezione **Relazioni**, la settima
+  voce del menù, che sotto i 45rem va su due righe, tre e quattro. La sinastria tolemaica è per
+  segno, sulle quattro coppie di luminari (la lettura di Robbins dello «exchange»), senza
+  presumere chi sia il marito; quella di Davison ha i suoi minori (semisestile, semiquadrato,
+  sesquiquadrato, quinconce) e gli angoli fra i punti; nessun punteggio di compatibilità.
 
 ## Il Jyotisha
 

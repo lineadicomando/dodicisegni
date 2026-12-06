@@ -85,3 +85,10 @@ vecchie, in `docs/archivio/`:
   grado (il Medio Cielo natale moderno non è il suo: 7°35' ♐ contro 14°30'), la lunazione del 43° anno il 15 ottobre
   1581 con la Luna a 21° ♑ e i 24° tolti alla Luna a 42 anni e 11 mesi. Il proprietario ha scaricato da Scribd Hand,
   *Planets in Composite*, e Davison, *Synastry*: il secondo è una traduzione automatica in bulgaro, non una fonte.
+- **6 dicembre 2026, voci 70 (in parte) e 69, 0.46.1 e 0.46.2.** Il composito di Hand rifà al primo l'esempio di pp.
+  14-17 (cuspide I 17°27' ♋ con Koch alla latitudine geocentrica 41°36'). Davison in inglese arrivato da Scribd, ma
+  incompleto: le orbite sì (cap. 6), il «Relationship Horoscope» no. Il proprietario sceglie 3° ai maggiori e affida
+  il supplemento dei luminari a chi consulta, con +2° predefinito. Tolomeo IV.5 letto: la sinastria tolemaica è per
+  segno, sui luminari. La sezione Relazioni porta il menù a sette voci: la griglia a tre colonne lasciava la settima
+  sola, quella a dodici colonne fa due righe di tre e quattro senza voci a capo da 340 a 720 punti; in riga si sta da
+  710. `BirthForm` prende un prefisso degli id per stare due volte nella stessa pagina.

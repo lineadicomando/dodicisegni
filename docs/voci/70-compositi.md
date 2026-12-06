@@ -23,8 +23,8 @@ corretto, corretto sul MC del composito, punto medio sferico del luogo, luogo di
 
 
 **Il composito di Hand è fatto (0.46.1, `composito.ts`), provato sull'esempio di pp. 14-17**; resta
-il tema di Davison, che aspetta il libro intero (la copia da Scribd si ferma prima), e la pagina, che
-verrà con la sinastria (voce 69).
+il tema di Davison, che aspetta il libro intero (la copia da Scribd si ferma prima). La pagina c'è: la
+sezione Relazioni (0.46.2).
 
 **Hand letto, 6 dicembre 2026** (`texts/occidentale/hand-planets-in-composite-1975`, pp. 11-19,
 trascritte): il punto medio più vicino, e tutti e due oltre i 150° (p. 12); Mercurio e Venere: tutte e due

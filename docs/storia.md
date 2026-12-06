@@ -78,6 +78,7 @@ porta il nome del file.
 | 66, `66-rivoluzioni-solari-e-lunari.md` | `1ce5c16` |
 | 67, `67-profezioni.md` | `bf3aab9` |
 | 68, `68-progressioni.md` | `587277a` |
+| 69, `69-sinastria.md` | `1da17c5` |
 
 ## Le versioni
 
