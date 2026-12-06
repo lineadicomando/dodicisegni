@@ -29,6 +29,10 @@ degrees of orb for the conjunction, sextile, square, trine and opposition adding
 more if the luminaries are involved. All other aspects should be within about a degree and a half». È
 una regola approssimata, con due intervalli: per farne un'orbita del motore serve scegliere un valore
 dentro ciascuno (2° o 3°; uno o due in più coi luminari), e la scelta è del proprietario.
+**Scelta il 6 dicembre 2026**: 3° per i cinque aspetti maggiori, e coi luminari «uno o due gradi in
+più» (il valore fra 4° e 5° è ancora da fissare). Restano: leggere *Tetrabiblos* IV.5 per la scuola
+tolemaica; gli aspetti minori di Davison (un grado e mezzo); la pagina con due nascite, che porterà
+anche il composito della voce 70.
 
 
 **Superfici**: la skill `nuova-funzione`; un disegno probabile, la bi-ruota dei due temi

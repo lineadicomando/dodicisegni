@@ -4,6 +4,7 @@ import {
   computeProfections,
   computePrimaryDirections,
   computePlacidusSecondary,
+  computeComposite,
   computePlacidusProgression,
   computeSky,
   computeTransits,
@@ -20,6 +21,7 @@ import {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatPlacidusSecondaryCompact,
+  formatCompositeCompact,
   formatPlacidusProgressionCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
@@ -36,6 +38,7 @@ import { GET as returns } from '../../routes/api/returns/+server';
 import { GET as profections } from '../../routes/api/profections/+server';
 import { GET as directions } from '../../routes/api/directions/+server';
 import { GET as placidus } from '../../routes/api/placidus/+server';
+import { GET as composite } from '../../routes/api/composite/+server';
 import { GET as sky } from '../../routes/api/sky/+server';
 import { GET as calendar } from '../../routes/api/sky/calendar/+server';
 import { GET as course } from '../../routes/api/sky/course/+server';
@@ -151,6 +154,15 @@ describe('format=compact sulle rotte di calcolo', () => {
         ),
     ],
     [
+      '/api/composite',
+      composite,
+      `${NATO}&partnerDate=1987-02-11&partnerTime=21:05&partnerLatitude=41.9&partnerLongitude=12.5&partnerTimezone=Europe/Rome&residenceLatitude=44`,
+      () => {
+        const secondo = computeNatalChart({ date: '1987-02-11', time: '21:05', latitude: 41.9, longitude: 12.5, timezone: 'Europe/Rome' }, {});
+        return formatCompositeCompact(tema, secondo, computeComposite(tema, secondo, { residence: { latitude: 44 }, houseSystem: 'koch', minorAspects: false }));
+      },
+    ],
+    [
       '/api/sky',
       sky,
       'date=2026-07-15&time=12:00&timezone=Europe/Rome',
@@ -216,6 +228,7 @@ describe('un formato sconosciuto', () => {
     ['/api/profections', profections, NATO],
     ['/api/directions', directions, NATO],
     ['/api/placidus', placidus, `${NATO}&kind=secondary`],
+    ['/api/composite', composite, `${NATO}&partnerDate=1987-02-11&partnerLatitude=41.9&partnerLongitude=12.5&partnerTimezone=Europe/Rome`],
     ['/api/transits/active', active, `${NATO}&${QUANDO}`],
     ['/api/transits/passages', passages, `${NATO}&${QUANDO}`],
     ['/api/sky', sky, 'date=2026-07-15&time=12:00'],

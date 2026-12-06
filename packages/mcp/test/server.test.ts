@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i diciannove tool con descrizione e schema', async () => {
+  it('espone i venti tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -140,7 +140,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('compute_profections');
     expect(names).toContain('compute_primary_directions');
     expect(names).toContain('compute_placidus');
-    expect(names).toHaveLength(19);
+    expect(names).toContain('compute_composite');
+    expect(names).toHaveLength(20);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1052,6 +1053,31 @@ describe('compute_return', () => {
     expect(testo).toMatch(/non indovinarlo/);
     expect(testo).toMatch(/non dire che cosa porterà/);
     expect(testo).toMatch(/siderale non è calcolata/);
+  });
+});
+
+describe('compute_composite', () => {
+  it('dà il composito con le case alla residenza', async () => {
+    const r = await client.callTool({
+      name: 'compute_composite',
+      arguments: {
+        date: '1968-03-12', time: '14:30', location_id: ROMA_ID,
+        partner_date: '1975-07-20', partner_time: '06:15', partner_location_id: ROMA_ID,
+        residence_location_id: ROMA_ID,
+      },
+    });
+    const text = textOf(r);
+    expect(r.isError).toBeFalsy();
+    expect(text).toContain('COMPOSITO (HAND)');
+    expect(text).toContain('Residenza: Roma');
+    expect(text).toContain('Case: koch');
+  });
+
+  it('la descrizione chiede la residenza e non promette esiti', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'compute_composite')?.description ?? '';
+    expect(testo).toMatch(/chiedila/);
+    expect(testo).toMatch(/non dice se funzionerà/);
   });
 });
 

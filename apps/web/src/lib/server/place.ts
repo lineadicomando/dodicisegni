@@ -42,6 +42,20 @@ export const LUOGO_RITORNO: PlaceFields = {
   longitude: 'returnLongitude',
 };
 
+/** Il luogo di nascita della seconda persona: `/api/composite`. */
+export const LUOGO_PARTNER: PlaceFields = {
+  locationId: 'partnerLocationId',
+  latitude: 'partnerLatitude',
+  longitude: 'partnerLongitude',
+};
+
+/** La residenza della coppia, che dà le case del composito. */
+export const LUOGO_RESIDENZA: PlaceFields = {
+  locationId: 'residenceLocationId',
+  latitude: 'residenceLatitude',
+  longitude: 'residenceLongitude',
+};
+
 export interface ResolvedPlace {
   latitude: number;
   longitude: number;

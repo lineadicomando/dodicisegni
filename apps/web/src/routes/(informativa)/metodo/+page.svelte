@@ -506,6 +506,19 @@
   vita in cui si compie, senza soglia; nella pagina mostra quelle che cadono entro un anno.
 </p>
 
+<h2 id="composito">Il composito</h2>
+
+<p>
+  Per due nascite c'è, sulla rotta <code>/api/composite</code> e per gli agenti, il composito dei
+  punti medi come lo calcola Robert Hand, <em>Planets in Composite</em> (1975). Di ogni coppia
+  di punti uguali si prende il punto medio dell'arco più corto; quando i due distano più di
+  150° conta anche l'altro, opposto, e il sito lo dà accanto (p. 12). Le case non vengono dai
+  punti medi: il Medio Cielo composito è la cuspide della decima, e le altre si erigono alla
+  latitudine di dove la coppia vive (p. 15), con le case di Koch dei suoi esempi se non si
+  chiede altro. Hand non dà orbite. Il tema di Davison, il punto medio nel tempo e nello
+  spazio, aspetta di leggere il suo libro per intero.
+</p>
+
 <h2 id="elezione">L'elezione: le ore planetarie</h2>
 
 <p>

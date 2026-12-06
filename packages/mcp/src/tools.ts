@@ -20,6 +20,7 @@ import {
   computePrimaryDirections,
   computePlacidusProgression,
   computePlacidusSecondary,
+  computeComposite,
   computeSky,
   computeTransits,
   currentMoment,
@@ -38,6 +39,7 @@ import {
   formatPrimaryDirectionsCompact,
   formatPlacidusProgressionCompact,
   formatPlacidusSecondaryCompact,
+  formatCompositeCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
   formatSkyCompact,
@@ -1294,6 +1296,93 @@ export function registerComputePlacidus(server: McpServer, context: ToolContext 
         );
         if (args.format === 'json') return ok(JSON.stringify({ chart, progression }, null, 2));
         return ok(header + formatPlacidusProgressionCompact(chart, progression));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputeComposite(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_composite',
+    {
+      title: 'Calcola il composito dei punti medi di due temi',
+      description:
+        'Il composito di Robert Hand (Planets in Composite, 1975) fra due nascite: di ogni coppia di punti ' +
+        'uguali il punto medio più vicino, e il più lontano accanto quando i due distano più di 150° (p. 12) o, ' +
+        'per Mercurio e Venere, quando i due Soli lo fanno; il Medio Cielo composito come cuspide della decima, ' +
+        'e le case alla latitudine geocentrica di dove la coppia vive (p. 15), Koch se non chiedi altro; ' +
+        "l'Ascendente medio come punto a sé, che non è la cuspide della prima. Un'opposizione fra Sole, Mercurio " +
+        'e Venere nel composito va letta come una congiunzione (Hand). Le case vogliono la residenza: chiedila, ' +
+        'non usare uno dei luoghi di nascita al suo posto. Gli aspetti sono fra punti medi fermi, senza verso, ' +
+        'con la convenzione delle orbite indicata (Hand non ne dà). Il tema di Davison non è calcolato. Il ' +
+        'composito descrive la relazione come una carta, non dice se funzionerà.',
+      inputSchema: {
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
+        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
+        location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
+        timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
+        partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
+        partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm. Senza, niente angoli né case.'),
+        partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
+        partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
+        partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
+        partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
+        residence_location_id: z.number().int().optional().describe('Dove la coppia vive, da search_location: dà le case. FACOLTATIVO.'),
+        residence_latitude: z.number().min(-90).max(90).optional().describe('In alternativa: la sola latitudine della residenza.'),
+        house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Sistema delle case del composito. Default: koch, quello degli esempi di Hand.'),
+        ...ORB_CONVENTION_SCHEMA,
+        format: z.enum(['compact', 'json']).optional().describe('compact (default): tabella densa. json: i due temi e il composito.'),
+      },
+    },
+    async (args) => {
+      try {
+        const primo = resolvePlace(args, context);
+        if ('error' in primo) return fail(primo.error);
+        const secondo = resolvePlace(
+          {
+            location_id: args.partner_location_id,
+            latitude: args.partner_latitude,
+            longitude: args.partner_longitude,
+            timezone: args.partner_timezone,
+          },
+          context,
+        );
+        if ('error' in secondo) return fail(`Seconda nascita: ${secondo.error}`);
+
+        const options: ChartOptions = {};
+        if (args.orb_convention) options.orbConvention = args.orb_convention;
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        const a: BirthData = { date: args.date, latitude: primo.latitude, longitude: primo.longitude, timezone: primo.timezone };
+        if (args.time !== undefined) a.time = args.time;
+        const b: BirthData = { date: args.partner_date, latitude: secondo.latitude, longitude: secondo.longitude, timezone: secondo.timezone };
+        if (args.partner_time !== undefined) b.time = args.partner_time;
+        const temaA = computeNatalChart(a, options);
+        const temaB = computeNatalChart(b, options);
+
+        let residenza: { latitude: number; label?: string } | undefined;
+        if (args.residence_location_id !== undefined) {
+          const r = resolvePlace({ location_id: args.residence_location_id }, context);
+          if ('error' in r) return fail(`Residenza: ${r.error}`);
+          residenza = { latitude: r.latitude, ...(r.label ? { label: r.label } : {}) };
+        } else if (args.residence_latitude !== undefined) {
+          residenza = { latitude: args.residence_latitude };
+        }
+
+        const composite = computeComposite(temaA, temaB, {
+          ...(residenza ? { residence: { latitude: residenza.latitude } } : {}),
+          houseSystem: args.house_system ?? 'koch',
+          ...(args.orb_convention ? { orbConvention: args.orb_convention } : {}),
+        });
+        if (args.format === 'json') return ok(JSON.stringify({ charts: [temaA, temaB], composite }, null, 2));
+        const header =
+          (primo.label ? `Primo luogo: ${primo.label}\n` : '') +
+          (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '') +
+          (residenza?.label ? `Residenza: ${residenza.label}\n` : '');
+        return ok(header + formatCompositeCompact(temaA, temaB, composite));
       } catch (error) {
         return fail(describeError(error));
       }
