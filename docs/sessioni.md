@@ -14,12 +14,13 @@ vecchie, in `docs/archivio/`:
 | `sessioni-voce-49-righe-2-9.md` | voci 49 (righe 2-9), 58 e 59, dalla 0.33.0 alla 0.37.1 |
 | `sessioni-30-novembre-1-dicembre-2026.md` | voci 54-56, 60, 61 e 63, dalla 0.38.0 alla 0.42.1 |
 | `sessioni-5-dicembre-2026.md` | voci 62, 64, 65 e 71, dalla 0.42.3 alla 0.44.0, e l'apertura delle 66-73 |
-| `sessioni-6-dicembre-2026.md` | voci 66-69, 70 (il composito) e 74, dalla 0.44.1 alla 0.47.0, e l'apertura delle 75-77 |
+| `sessioni-6-dicembre-2026.md` | voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, e l'apertura delle 75-77 |
 
-- **6 dicembre 2026, voce 70, 0.47.1.** Il *Synastry* intero (Aurora Press 1983) è in
-  `texts/occidentale/davison-synastry-1983`, riunito dalle schermate del prestito di archive.org; passi e
-  ruote in `trascrizioni.md`. Il metodo del cap. 9 è la variante «corretta sul MC». Il libro dà l'istante
-  medio dei Windsor (1h 43½m L.M.T., p. 248) e disegna la ruota per l'ora corretta (4.27 G.M.T., p. 264); il
-  suo MC voluto viene dai MC delle sue ruote natali, dieci primi più avanti dei nostri. Le prove li
-  iniettano e rifanno le ruote dei Windsor e di Manson e Parent (p. 290) entro un minuto d'ora e un primo
-  d'Ascendente. Nessun canonico cambia: terza cifra. Tool MCP venti, endpoint ventidue.
+- **6-7 dicembre 2026, le fonti delle voci 72, 73 e 77; nessuna versione.** Entrano in `texts/`
+  Bradley, *Solar and Lunar Returns* (1948, non 1950: dalle schermate di un prestito), Hand, *Planets in
+  Transit* (la scansione di archive.org, da Scribd), Riley 2022 e **Pingree intero**. La copia in
+  prestito di Pingree è riservata a chi ha una disabilità visiva; quella usata è la scansione caricata
+  su archive.org da un privato (`VettiusValens`), ridotta da 518 a 126 MB con l'OCR greco (la ricetta
+  è in `docs/fonti.md`). Letto sull'immagine: Pingree espunge le formule di Eros e Ananke (IV.25, p.
+  192), e il mese e il giorno sono citati dalla scuola di Ermeia, non da Ermete. Scartati Fagan 1959
+  e alcuni appunti anonimi.

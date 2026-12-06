@@ -26,8 +26,8 @@ ritorni del cap. CLXXIII) e `formatProfectionsCompact`, servite da `/api/returns
    un anno, non una nascita), con una funzione di composizione accanto a
    `letturaOrariaDaIncollare`. Da decidere scrivendolo: se il prompt porta anche la tavola natale
    (la rivoluzione si legge sul radix) e le profezioni sotto la solare, come le mostra la pagina.
-4. **Le superfici** (skill `nuova-funzione`): il pulsante in `/rivoluzioni` con `fetchReturnsCompact`
-   (e `fetchProfectionsCompact`) in `lib/api.ts`; `--lettura` con `--rivoluzione` nella CLI; un
+4. **Le superfici** (skill `nuova-funzione`): il pulsante in `/rivoluzioni`, con `fetchReturnsCompact`
+   e `fetchProfectionsCompact` da aggiungere in `lib/api.ts` accanto a `fetchReturns`; `--lettura` con `--rivoluzione` nella CLI; un
    prompt MCP `lettura_rivoluzione` in `packages/mcp/src/prompts.ts`; il README.
 5. **I documenti del progetto.** «Un documento per sistema, più l'oraria» (`CLAUDE.md`, *Mappa* e
    *Vincoli*; `docs/vincoli.md`; il commento di `lettura.ts`) diventa «un documento per sistema o

@@ -7,18 +7,18 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 6 dicembre 2026: **0.47.1** (tag `v0.47.1`), su `origin` ma **non ancora in rete**: lì c'è la 0.47.0,
+Al 7 dicembre 2026: **0.47.1** (tag `v0.47.1`), su `origin` ma **non ancora in rete**: lì c'è la 0.47.0,
 anche nel servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb`
 deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
 Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69
-(sinastria e sezione Relazioni, 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0).
+(sinastria e sezione Relazioni, 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0). L'ultima
+sessione (6-7 dicembre) ha solo procurato fonti: niente codice.
 
-**Da dove si riprende**: i prompt per un'AI fuori dal natale e dall'oraria. La 75 (rivoluzioni) chiede
-le pagine di Lilly sul giudizio dell'anno, la 76 (relazioni) il cap. 10 di Davison, la 77 (transiti) un
-autore da leggere, Hand o Lilly. La 72 (Pingree) e la 73 (Bradley) aspettano libri solo in prestito su
-archive.org: il proprietario può fotografarli a schermate come il Davison (`docs/fonti.md`). Poi
-l'allineamento di dodicicase.
+**Da dove si riprende**: nessuna voce aspetta più un libro; tutte cominciano leggendo, sulle immagini,
+le pagine che la voce indica (`texts/INDICE.md`). L'ordine: la 75 (Lilly sul giudizio dell'anno), poi
+la 76 (cap. 10 di Davison) e la 77 (Hand o Lilly). La 72 (Pingree) e la 73 (Bradley) sono piccole e
+si possono fare in mezzo. Poi l'allineamento di dodicicase.
 
 **dodicicase** si allinea in una sessione sua (l'oraria nel suo pannello è la voce 23 del suo
 `TODO.md`); il servizio `motore` si ricostruisce a ogni deploy. Non conosce niente dalla 0.41.0:
@@ -35,6 +35,6 @@ della figura, le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/
 |---|---|---|---|---|---|
 | 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |
-| 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | dopo la 75; prima si legge l'autore (Hand o Lilly) |
-| 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | aspetta le pagine di Pingree e le formule dei lotti |
-| 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | aspetta Bradley (in prestito) |
+| 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | dopo la 75; prima si legge l'autore, Hand o Lilly |
+| 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | da leggere Pingree, IV.11 e IV.28-29; Eros e Ananke espunti (p. 192) |
+| 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | da leggere Bradley, cap. 2 |

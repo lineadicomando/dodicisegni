@@ -22,7 +22,9 @@ o entrambi accanto, ciascuno col suo giudizio e mai fusi.
 
 ## Da fare
 
-0. **L'autore.** Procurarsi il testo (`docs/fonti.md`), leggere come giudica un transito e con quali
+0. **L'autore.** Hand, *Planets in Transit*, è in `texts/occidentale/hand-planets-in-transit-1976`
+   dal 6 dicembre 2026 (sulle orbite, per cominciare, la «Rule 2» di p. 18: «there is no such thing
+   as an "orb"»); Lilly è già in `texts/`. Leggere come giudica un transito e con quali
    orbite, e confrontarle con quelle del motore. Se divergono, il giudizio attribuito vale solo
    entro le sue, e il documento lo dice.
 

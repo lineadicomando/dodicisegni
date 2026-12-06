@@ -49,8 +49,13 @@ ricerca che l'ha trovato.
 - **Un libro solo in prestito** su archive.org il proprietario lo fotografa a schermate (due pagine
   per schermata) in `in_entrata/`. Si riuniscono in `scansione.pdf` senza perdita, in ordine di ora,
   dopo aver tolto i doppioni (due schermate vicine quasi identiche) e verificato l'ordine sui numeri
-  delle testatine letti con l'OCR. La scheda dice la formula fra pagina del PDF e pagina stampata. Il
-  precedente è `occidentale/davison-synastry-1983`.
+  delle testatine letti con l'OCR. La scheda dice la formula fra pagina del PDF e pagina stampata. I
+  precedenti sono `occidentale/davison-synastry-1983` e `bradley-solar-lunar-returns-1948`.
+- **Una scansione pesante** (centinaia di JPG) diventa un PDF solo: grigi, JPEG qualità 70 alla stessa
+  risoluzione, `img2pdf`, poi `ocrmypdf --output-type pdf`. Il greco e il latino vogliono i modelli
+  `grc` e `lat` di `tessdata_fast` in una cartella con `TESSDATA_PREFIX`. Nella stessa cartella vanno
+  copiate `configs/` e `tessconfigs/` di sistema, altrimenti ocrmypdf cade senza dire perché. Il
+  precedente è `valente-anthologiae-pingree-1986` (518 MB diventati 126).
 - **Una scansione porta sempre il suo testo**: l'OCR quando c'è, convertito
   in `.txt` quando la fonte è HTML, perché si possa cercare con `grep`.
 
@@ -58,9 +63,10 @@ Le fonti citate stanno in copia locale in `texts/`, fuori dal repo: la
 cartella, le schede `FONTE.md` e l'elenco `texts/INDICE.md` si mantengono come
 dicono *Le regole* qui sopra. In una sessione nuova `texts/` può non
 esserci, se il clone è un altro: le schede dicono da dove riscaricare ogni
-fonte. Alcune non si riscaricano: le pagine dell'ed. Pingree di Valente
-(`texts/occidentale/valente-anthologiae-pingree-1986`) le ha fotografate il
-proprietario, e su archive.org quel libro non si presta.
+fonte. Alcune non si riscaricano: le schermate di un prestito di archive.org (Davison, Bradley)
+stanno solo nel PDF che le riunisce. L'ed. Pingree di Valente intera viene da una scansione caricata su
+archive.org da un privato (`VettiusValens`); la copia in prestito (`vettiivalentisan0000vett`) è
+riservata a chi ha una disabilità visiva.
 
 ## Come si legge una fonte
 

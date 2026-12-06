@@ -1,6 +1,6 @@
 # Le sessioni del 6 dicembre 2026
 
-Voci 66-70 e 74, dalla 0.44.1 alla 0.47.0, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73. Archiviate da
+Voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73. Archiviate da
 `docs/sessioni.md` il 6 dicembre 2026.
 
 - **6 dicembre 2026, voce 66, 0.44.1.** Le rivoluzioni (`rivoluzioni.ts`): l'istante col metodo di Newton fino al
@@ -62,3 +62,11 @@ Voci 66-70 e 74, dalla 0.44.1 alla 0.47.0, l'apertura delle 75-77 e la ricerca d
   quattro. Nell'esempio di IV.11 il Discendente nei Pesci va nel Capricorno, a Venere. Il canonico
   `profezioni` cambia: seconda cifra. Le rr. 34-37 (dall'oroscopo per la vita, dal Sole per la gloria) non
   entrano: il motore dà tutti i punti.
+
+- **6 dicembre 2026, voce 70, 0.47.1.** Il *Synastry* intero (Aurora Press 1983) è in
+  `texts/occidentale/davison-synastry-1983`, riunito dalle schermate del prestito di archive.org; passi e
+  ruote in `trascrizioni.md`. Il metodo del cap. 9 è la variante «corretta sul MC». Il libro dà l'istante
+  medio dei Windsor (1h 43½m L.M.T., p. 248) e disegna la ruota per l'ora corretta (4.27 G.M.T., p. 264); il
+  suo MC voluto viene dai MC delle sue ruote natali, dieci primi più avanti dei nostri. Le prove li
+  iniettano e rifanno le ruote dei Windsor e di Manson e Parent (p. 290) entro un minuto d'ora e un primo
+  d'Ascendente. Nessun canonico cambia: terza cifra. Tool MCP venti, endpoint ventidue.
