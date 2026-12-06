@@ -506,11 +506,23 @@
   vita in cui si compie, senza soglia; nella pagina mostra quelle che cadono entro un anno.
 </p>
 
+<h2 id="relazioni">La sinastria</h2>
+
+<p>
+  La sezione Relazioni mette a confronto due nascite in due scuole. Tolomeo (<em>Tetrabiblos</em>
+  IV.5) guarda i luminari: Sole con Sole, Luna con Luna, e in scambio il Sole dell'uno con la Luna
+  dell'altro, per segno; armonici il trigono e il sestile, disarmonici il quadrato e
+  l'opposizione, e i segni disgiunti. Tolomeo parla di marito e moglie: il sito dice primo e
+  secondo, e chi è chi lo sa chi legge. Davison (<em>Synastry</em>, 1977) guarda gli aspetti fra
+  tutti i punti dei due temi, con orbite strette, «two or three degrees» ai maggiori e uno o due
+  in più coi luminari: il sito parte da 3° e 5° e lascia cambiarle, dicendo quando si esce dal
+  suo testo. Nessun punteggio di compatibilità: non ha un autore.
+</p>
+
 <h2 id="composito">Il composito</h2>
 
 <p>
-  Per due nascite c'è, sulla rotta <code>/api/composite</code> e per gli agenti, il composito dei
-  punti medi come lo calcola Robert Hand, <em>Planets in Composite</em> (1975). Di ogni coppia
+  Nella stessa sezione c'è il composito dei punti medi come lo calcola Robert Hand, <em>Planets in Composite</em> (1975). Di ogni coppia
   di punti uguali si prende il punto medio dell'arco più corto; quando i due distano più di
   150° conta anche l'altro, opposto, e il sito lo dà accanto (p. 12). Le case non vengono dai
   punti medi: il Medio Cielo composito è la cuspide della decima, e le altre si erigono alla

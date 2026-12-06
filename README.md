@@ -30,7 +30,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico |
-| `packages/mcp` | server MCP: diciotto tool, due prompt di lettura e due risorse, trasporto stdio |
+| `packages/mcp` | server MCP: diciannove tool, due prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -57,12 +57,12 @@ npx dodicisegni --date 1968-03-12 --time 14:30 \
 npx dodicisegni --help        # tutte le opzioni
 ```
 
-**Applicazione web.** Sei sezioni (l'ingresso `/` è l'astrologia oraria, il
+**Applicazione web.** Sette sezioni (l'ingresso `/` è l'astrologia oraria, il
 tema natale sta su `/natale`) e tre pagine di testo: `/metodo` dice come si
 calcola, `/glossario` i termini, `/privacy` che cosa resta sul dispositivo.
-Gli endpoint sono venti, tutti in GET perché un tema è una funzione pura
+Gli endpoint sono ventuno, tutti in GET perché un tema è una funzione pura
 dei suoi parametri.
-Le quattordici rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
+Le quindici rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
 tabella di testo che il server MCP dà ai suoi agenti; il testo ha un tetto di
 mille righe, il JSON no. Cinque rotte disegnano, in SVG o in PNG. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
 `X-Dodicisegni-Version` con la versione del motore che l'ha prodotta: chi
@@ -80,7 +80,7 @@ invece di far finta. Nessuna notifica, né la richiesta di poterne mandare. Il
 service worker si registra solo sulla build, e non dentro Electron: il perché è
 in `apps/web/src/routes/+layout.svelte`.
 
-**Server MCP.** Diciotto tool su stdio: non è un servizio da avviare, è un processo
+**Server MCP.** Diciannove tool su stdio: non è un servizio da avviare, è un processo
 che il client lancia. Accanto ai tool c'è il prompt `lettura_del_tema`, che
 consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt

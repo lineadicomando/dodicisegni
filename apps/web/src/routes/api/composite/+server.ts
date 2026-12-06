@@ -1,15 +1,10 @@
-import {
-  computeComposite,
-  computeNatalChart,
-  formatCompositeCompact,
-  type BirthData,
-  type LocalClock,
-} from '@dodicisegni/core';
+import { computeComposite, computeNatalChart, formatCompositeCompact } from '@dodicisegni/core';
 import { error } from '@sveltejs/kit';
 import { placeLabel, readBirth, readChartOptions } from '#lib/server/birth.js';
 import { toHttpError } from '#lib/server/errors.js';
 import { readFormat, testo } from '#lib/server/formato.js';
-import { isHttpError, LUOGO_PARTNER, LUOGO_RESIDENZA, resolveOptionalPlace } from '#lib/server/place.js';
+import { isHttpError, LUOGO_RESIDENZA, resolveOptionalPlace } from '#lib/server/place.js';
+import { readPartner } from '#lib/server/partner.js';
 import type { RequestHandler } from './$types';
 
 /**
@@ -43,28 +38,7 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const options = readChartOptions(parameters);
     const primo = computeNatalChart(birth, options);
 
-    const partnerDate = parameters.get('partnerDate');
-    if (!partnerDate) {
-      throw error(400, 'Parametro "partnerDate" mancante: il composito vuole due nascite.', { code: 'DATA_MANCANTE' });
-    }
-    const luogoPartner = resolveOptionalPlace(parameters, LUOGO_PARTNER);
-    if (!luogoPartner) {
-      throw error(400, 'Il luogo della seconda nascita manca: "partnerLocationId" oppure le sue coordinate.', {
-        code: 'LUOGO_MANCANTE',
-      });
-    }
-    const fuso = luogoPartner.timezone ?? parameters.get('partnerTimezone');
-    if (!fuso) {
-      throw error(400, 'Il luogo della seconda nascita vuole il suo fuso: "partnerTimezone" accanto alle coordinate.', {
-        code: 'LUOGO_INCOMPLETO',
-      });
-    }
-    const partner: BirthData = { date: partnerDate, latitude: luogoPartner.latitude, longitude: luogoPartner.longitude, timezone: fuso };
-    const partnerTime = parameters.get('partnerTime');
-    if (partnerTime) partner.time = partnerTime;
-    const partnerClock = parameters.get('partnerClock');
-    if (partnerClock) partner.clock = partnerClock as LocalClock;
-    const secondo = computeNatalChart(partner, options);
+    const { chart: secondo, label: etichettaPartner } = readPartner(parameters, options);
 
     // Hand vuole la sola latitudine: una località la dà col nome, altrimenti basta `residenceLatitude`.
     let residenza: { latitude: number; label?: string } | null = null;
@@ -94,14 +68,14 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
       return testo(
         formatCompositeCompact(primo, secondo, composite),
         place.label && `Primo luogo: ${place.label}`,
-        luogoPartner.label && `Secondo luogo: ${luogoPartner.label}`,
+        etichettaPartner && `Secondo luogo: ${etichettaPartner}`,
         residenza?.label && `Residenza: ${residenza.label}`,
       );
     }
     return Response.json({
       charts: [primo, secondo],
       composite,
-      places: [placeLabel(place), placeLabel(luogoPartner)],
+      places: [placeLabel(place), placeLabel(etichettaPartner ? { label: etichettaPartner } : null)],
       residence: placeLabel(residenza),
     });
   } catch (cause) {

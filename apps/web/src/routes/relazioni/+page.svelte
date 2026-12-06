@@ -1,0 +1,188 @@
+<script lang="ts">
+  import type { CompositeChart, Synastry } from '@dodicisegni/core';
+  import type { Location } from '@dodicisegni/geo';
+  import {
+    fetchComposite,
+    fetchSynastry,
+    relationParameters,
+    RequestError,
+    type DavisonOrbsInput,
+  } from '#lib/api.js';
+  import { emptyBirthInput, isComplete, missingBirthFields, type BirthInput } from '#lib/birth.js';
+  import { birthStore } from '#lib/birth-store.svelte.js';
+  import { avvertenzeColTema } from '#lib/avvertenze.js';
+  import BirthForm from '#lib/components/BirthForm.svelte';
+  import CampiMancanti from '#lib/components/CampiMancanti.svelte';
+  import CompositeTable from '#lib/components/CompositeTable.svelte';
+  import LocationSearch from '#lib/components/LocationSearch.svelte';
+  import Meta from '#lib/components/Meta.svelte';
+  import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
+  import Risultato from '#lib/components/Risultato.svelte';
+  import SynastryTables from '#lib/components/SynastryTables.svelte';
+
+  // La prima nascita è quella condivisa con le altre sezioni; la seconda è di
+  // questa pagina, e come la prima vive in memoria e basta.
+  const primo = $derived(birthStore.value);
+  let secondo = $state<BirthInput>(emptyBirthInput());
+  /** Dove la coppia vive: dà le case del composito. Facoltativa. */
+  let residenza = $state<Location | null>(null);
+  let minorAspects = $state(false);
+  /** Le orbite di Davison, coi predefiniti scelti dentro il suo testo. */
+  let orbs = $state<DavisonOrbsInput>({ major: 3, luminaryBonus: 2, minor: 1.5 });
+
+  let synastry = $state<Synastry | null>(null);
+  let composite = $state<CompositeChart | null>(null);
+  let etichette = $state<string[]>([]);
+  let avvertenze = $state<string[]>([]);
+  let loading = $state(false);
+  let errorMessage = $state<string | null>(null);
+  let aperto = $state(true);
+  let ultima = 0;
+
+  const canSubmit = $derived(isComplete(primo) && isComplete(secondo));
+  const mancanti = $derived([
+    ...missingBirthFields(primo).map((campo) => `${campo} (prima nascita)`),
+    ...missingBirthFields(secondo).map((campo) => `${campo} (seconda nascita)`),
+  ]);
+
+  async function submit(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    if (await calcola()) aperto = false;
+  }
+
+  async function calcola(): Promise<boolean> {
+    if (!canSubmit) return false;
+    const numero = ++ultima;
+    loading = true;
+    errorMessage = null;
+    try {
+      const parametri = relationParameters(primo, secondo, { houseSystem: 'placidus', minorAspects });
+      const [s, c] = await Promise.all([fetchSynastry(parametri, orbs), fetchComposite(parametri, residenza)]);
+      if (numero !== ultima) return false;
+      synastry = s.synastry;
+      composite = c.composite;
+      etichette = s.places.map((p, i) => p?.label ?? (i === 0 ? 'Prima nascita' : 'Seconda nascita'));
+      avvertenze = [
+        ...avvertenzeColTema(s.synastry.warnings, s.charts[0].warnings),
+        ...c.composite.warnings.filter((voce) => !s.synastry.warnings.includes(voce)),
+      ];
+      return true;
+    } catch (cause) {
+      if (numero !== ultima) return false;
+      errorMessage = cause instanceof RequestError ? cause.message : 'Calcolo non riuscito.';
+      synastry = null;
+      composite = null;
+      return false;
+    } finally {
+      if (numero === ultima) loading = false;
+    }
+  }
+</script>
+
+<Meta
+  titolo="Relazioni"
+  descrizione="Due temi a confronto: la sinastria di Tolomeo e di Davison, e il composito dei punti medi di Hand."
+/>
+
+<h1 class="nascosto">Relazioni</h1>
+
+<div class="cappello">
+  <p>
+    Due nascite a confronto, in due scuole tenute separate: Tolomeo guarda i luminari dei due
+    temi per segno (<em>Tetrabiblos</em> IV.5), Davison gli aspetti fra tutti i punti, con orbite
+    strette che qui si possono cambiare (<em>Synastry</em>, 1977). Accanto, il composito dei punti
+    medi di Hand (<em>Planets in Composite</em>, 1975).
+  </p>
+  <p>
+    Il sito non dice se una relazione funzionerà, e non dà punteggi: mostra i rapporti fra i due
+    cieli. <a href="/metodo#composito">Come si calcola il composito</a>.
+  </p>
+</div>
+
+<ModuloPieghevole bind:aperto etichetta="Due nascite e opzioni" chiudibile={synastry !== null} onsubmit={submit}>
+  {#snippet dettagli()}
+    <section class="fascia" aria-labelledby="titolo-primo">
+      <h2 class="titolo-fascia" id="titolo-primo">Prima nascita (I)</h2>
+      <BirthForm bind:value={birthStore.value} />
+    </section>
+
+    <section class="fascia" aria-labelledby="titolo-secondo">
+      <h2 class="titolo-fascia" id="titolo-secondo">Seconda nascita (II)</h2>
+      <BirthForm bind:value={secondo} prefisso="secondo-" />
+    </section>
+
+    <section class="fascia" aria-labelledby="titolo-opzioni">
+      <h2 class="titolo-fascia" id="titolo-opzioni">Opzioni</h2>
+      <div class="opzioni">
+        <LocationSearch
+          selected={residenza}
+          onselect={(location) => (residenza = location)}
+          label="Dove vive la coppia (facoltativo, per le case del composito)"
+          id="residenza"
+        />
+        <div class="campo">
+          <label for="orbita-maggiori">Orbita dei maggiori</label>
+          <input id="orbita-maggiori" type="number" min="0" max="15" step="0.5" bind:value={orbs.major} />
+        </div>
+        <div class="campo">
+          <label for="orbita-luminari">In più coi luminari</label>
+          <input id="orbita-luminari" type="number" min="0" max="15" step="0.5" bind:value={orbs.luminaryBonus} />
+        </div>
+        <div class="campo">
+          <label for="orbita-minori">Orbita dei minori</label>
+          <input id="orbita-minori" type="number" min="0" max="15" step="0.5" bind:value={orbs.minor} />
+        </div>
+        <label class="casella"><input type="checkbox" bind:checked={minorAspects} /> Aspetti minori di Davison</label>
+      </div>
+      <p class="nota">
+        Davison: «about two or three degrees» ai maggiori, «a degree or two more» coi luminari, un
+        grado e mezzo ai minori. Cambiarle è una scelta di chi consulta, e il risultato lo dice.
+      </p>
+    </section>
+
+    <button
+      type="submit"
+      class="invia"
+      disabled={!canSubmit || loading}
+      aria-describedby={mancanti.length > 0 ? 'mancanti-relazioni' : undefined}
+    >
+      {loading ? 'Calcolo…' : 'Confronta i due temi'}
+    </button>
+    <CampiMancanti campi={mancanti} id="mancanti-relazioni" />
+  {/snippet}
+</ModuloPieghevole>
+
+{#if errorMessage}
+  <p class="errore" role="alert">{errorMessage}</p>
+{/if}
+
+{#if synastry && composite}
+  <Risultato titolo={etichette.join(' e ')} meta="I è la prima nascita, II la seconda" {avvertenze}>
+    <SynastryTables {synastry} />
+    <CompositeTable {composite} />
+  </Risultato>
+{/if}
+
+<style>
+  .opzioni {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem 1.25rem;
+    align-items: end;
+  }
+
+  .opzioni input[type='number'] {
+    width: 6rem;
+  }
+
+  .casella {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-weight: normal;
+  }
+
+  .nota {
+    margin: 0.5rem 0 0;
+  }
+</style>

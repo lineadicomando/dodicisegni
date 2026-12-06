@@ -21,6 +21,7 @@ import {
   computePlacidusProgression,
   computePlacidusSecondary,
   computeComposite,
+  computeSynastry,
   computeSky,
   computeTransits,
   currentMoment,
@@ -40,6 +41,7 @@ import {
   formatPlacidusProgressionCompact,
   formatPlacidusSecondaryCompact,
   formatCompositeCompact,
+  formatSynastryCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
   formatSkyCompact,
@@ -1316,7 +1318,8 @@ export function registerComputeComposite(server: McpServer, context: ToolContext
         "l'Ascendente medio come punto a sé, che non è la cuspide della prima. Un'opposizione fra Sole, Mercurio " +
         'e Venere nel composito va letta come una congiunzione (Hand). Le case vogliono la residenza: chiedila, ' +
         'non usare uno dei luoghi di nascita al suo posto. Gli aspetti sono fra punti medi fermi, senza verso, ' +
-        'con la convenzione delle orbite indicata (Hand non ne dà). Il tema di Davison non è calcolato. Il ' +
+        'con la convenzione delle orbite indicata (Hand non ne dà). Per il confronto dei due temi c\'è ' +
+        'compute_synastry. Il tema di Davison non è calcolato. Il ' +
         'composito descrive la relazione come una carta, non dice se funzionerà.',
       inputSchema: {
         date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
@@ -1383,6 +1386,76 @@ export function registerComputeComposite(server: McpServer, context: ToolContext
           (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '') +
           (residenza?.label ? `Residenza: ${residenza.label}\n` : '');
         return ok(header + formatCompositeCompact(temaA, temaB, composite));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputeSynastry(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_synastry',
+    {
+      title: 'Confronta due temi: la sinastria',
+      description:
+        'Due temi a confronto, in due scuole accanto: riportale separate, non fonderle in un verdetto. TOLOMEO ' +
+        '(Tetrabiblos IV.5): le quattro coppie di luminari dei due temi (Sole-Sole, Luna-Luna, e in scambio ' +
+        'Sole-Luna) per segno, armoniche (trigono, sestile), disarmoniche (quadrato, opposizione) o disgiunte, e i ' +
+        'pianeti che guardano i luminari per segno; Tolomeo parla di marito e moglie, qui ci sono il primo e il ' +
+        'secondo tema: chi è chi lo sai tu dalla domanda, non presumerlo. DAVISON (Synastry, 1977): gli aspetti ' +
+        "fra i punti dei due temi e i corpi di ciascuno nelle case dell'altro, con orbite 3° ai maggiori, +2° coi " +
+        'luminari, 1°30\' ai minori; si cambiano con orb_major, orb_luminary_bonus, orb_minor, solo se chi chiede ' +
+        'lo vuole, e la risposta dice se escono da Davison. Vuole le due nascite; senza ora la Luna e le case ' +
+        "sono incerte o assenti. Non dire se la relazione funzionerà né dare un punteggio di compatibilità.",
+      inputSchema: {
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
+        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
+        location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
+        timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
+        partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
+        partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm.'),
+        partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
+        partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
+        partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
+        partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
+        minor_aspects: z.boolean().optional().describe('Includi i minori di Davison: semisestile, semiquadrato, sesquiquadrato, quinconce.'),
+        orb_major: z.number().min(0).max(15).optional().describe('Orbita dei cinque maggiori. Default 3 (Davison: due o tre).'),
+        orb_luminary_bonus: z.number().min(0).max(15).optional().describe('Gradi in più coi luminari. Default 2 (Davison: uno o due).'),
+        orb_minor: z.number().min(0).max(15).optional().describe('Orbita dei minori. Default 1,5 (Davison).'),
+        format: z.enum(['compact', 'json']).optional().describe('compact (default): tabella densa. json: i due temi e la sinastria.'),
+      },
+    },
+    async (args) => {
+      try {
+        const primo = resolvePlace(args, context);
+        if ('error' in primo) return fail(primo.error);
+        const secondo = resolvePlace(
+          { location_id: args.partner_location_id, latitude: args.partner_latitude, longitude: args.partner_longitude, timezone: args.partner_timezone },
+          context,
+        );
+        if ('error' in secondo) return fail(`Seconda nascita: ${secondo.error}`);
+        const options: ChartOptions = {};
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        const a: BirthData = { date: args.date, latitude: primo.latitude, longitude: primo.longitude, timezone: primo.timezone };
+        if (args.time !== undefined) a.time = args.time;
+        const b: BirthData = { date: args.partner_date, latitude: secondo.latitude, longitude: secondo.longitude, timezone: secondo.timezone };
+        if (args.partner_time !== undefined) b.time = args.partner_time;
+        const temaA = computeNatalChart(a, options);
+        const temaB = computeNatalChart(b, options);
+        const synastry = computeSynastry(temaA, temaB, {
+          orbs: {
+            ...(args.orb_major !== undefined ? { major: args.orb_major } : {}),
+            ...(args.orb_luminary_bonus !== undefined ? { luminaryBonus: args.orb_luminary_bonus } : {}),
+            ...(args.orb_minor !== undefined ? { minor: args.orb_minor } : {}),
+          },
+          minorAspects: args.minor_aspects ?? false,
+        });
+        if (args.format === 'json') return ok(JSON.stringify({ charts: [temaA, temaB], synastry }, null, 2));
+        const header = (primo.label ? `Primo luogo: ${primo.label}\n` : '') + (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '');
+        return ok(header + formatSynastryCompact(temaA, temaB, synastry));
       } catch (error) {
         return fail(describeError(error));
       }

@@ -325,21 +325,21 @@
     list-style: none;
   }
 
-  /* Su un telefono le sei voci non stanno in una riga, e andando a capo da
-     sole lasciavano l'ultima voce da sola sotto e i due pulsanti su una
-     terza riga. Qui i pulsanti salgono nell'angolo, accanto al marchio dove
-     lo spazio c'è, e le voci si dispongono in due righe uguali da tre. Uno
-     scorrimento orizzontale le terrebbe in una riga, ma ne nasconderebbe una
-     fuori dallo schermo, e una sezione che non si vede è una sezione che non
-     c'è.
+  /* Su un telefono le sette voci non stanno in una riga. Qui i pulsanti salgono
+     nell'angolo, accanto al marchio dove lo spazio c'è, e le voci si dispongono in
+     due righe: tre sopra (l'ingresso, il tema, i transiti) e quattro sotto. Uno
+     scorrimento orizzontale le terrebbe in una riga, ma ne nasconderebbe una fuori
+     dallo schermo, e una sezione che non si vede è una sezione che non c'è.
 
-     La soglia è la larghezza a cui voci e pulsanti smettono di stare in una
-     riga. Era 34rem finché la prima voce era «Oraria»; con «Astrologia
-     oraria» fra 34 e 38 i pulsanti scendevano da soli sotto il menù. Con
-     «Rivoluzioni» (6 dicembre 2026) stanno in riga da 617 punti di finestra
-     in su: 39rem, 624 punti, ne lascia qualcuno di margine. Una voce che si
-     allunga va rimisurata qui. */
-  @media (max-width: 39rem) {
+     Le righe le fa la griglia, non lo spazio: la quarta voce va sotto a ogni
+     larghezza. A 360 punti le parole chiedono 263 punti su 301 (misurato il 6
+     dicembre 2026, con «Relazioni»). Con la vedica accesa l'ottava voce va su una
+     terza riga.
+
+     La soglia è la larghezza a cui voci e pulsanti smettono di stare in una riga:
+     con sette voci stanno in riga da 710 punti di finestra in su; 45rem, 720 punti,
+     ne lascia qualcuno di margine. Una voce che si allunga va rimisurata qui. */
+  @media (max-width: 45rem) {
     header {
       position: relative;
     }
@@ -354,18 +354,27 @@
       flex: 1 1 100%;
     }
 
+    /* Dodici colonne: le tre voci di sopra ne prendono quattro, le quattro di
+       sotto tre, e le colonne si misurano sulle parole, che non vanno a capo. */
     nav ul {
       display: grid;
-      grid-template-columns: repeat(3, auto);
+      grid-template-columns: repeat(12, auto);
       justify-content: space-between;
-      gap: 0.4rem 1rem;
+      gap: 0.4rem 0;
     }
 
-    /* La voce larga quanto la sua parola e non quanto la colonna, che prende
-       la misura dalla voce più lunga: la sottolineatura di «Cielo» era lunga
-       come «Tema natale». */
     nav li {
       justify-self: start;
+      padding-right: 0.6rem;
+      white-space: nowrap;
+    }
+
+    nav li:nth-child(-n + 3) {
+      grid-column: span 4;
+    }
+
+    nav li:nth-child(n + 4) {
+      grid-column: span 3;
     }
 
     /* La sottolineatura scende sul filo della testata solo dall'ultima riga.

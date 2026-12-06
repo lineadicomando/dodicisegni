@@ -129,10 +129,11 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   rettangolo opaco lasciava al bordo una colonna semitrasparente, che sullo schermo del
   proprietario (Wayland) era una riga. Non si vede più; le schermate DevTools la nascondono,
   si vede nel canale alfa di una schermata vera o nella VM (`cmdln-vm-test`).
-- il menù dell'interfaccia va su due righe da tre sotto i 39rem
-  (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sei
+- il menù dell'interfaccia va su due righe, tre voci sopra e quattro sotto, sotto i 45rem
+  (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sette
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
-  a 360, 560, 610 e 620 punti, con la voce attiva nella prima riga.
+  a 360, 560, 700, 710 e 730 punti, guardando che nessuna voce vada a capo dentro di sé
+  e che i pulsanti non scendano sotto il menù.
 - una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`;
   la griglia che la contiene vuole `minmax(0, 1fr)`, perché `1fr` si allarga con lei, e un
   testo `.nascosto` in una cella vuole un antenato `position: relative`, o allarga la pagina.

@@ -25,6 +25,8 @@ import type {
   ReturnChart,
   Profections,
   PrimaryDirections,
+  CompositeChart,
+  Synastry,
   PlacidusProgression,
   PlacidusSecondary,
   ReturnKind,
@@ -607,6 +609,73 @@ export async function fetchPlacidusProgression(
   signal?: AbortSignal,
 ): Promise<PlacidusProgressionResponse> {
   return request<PlacidusProgressionResponse>(`/api/placidus?${parameters}`, 'Calcolo delle progressioni non riuscito', signal);
+}
+
+export interface SynastryResponse {
+  charts: [NatalChart, NatalChart];
+  synastry: Synastry;
+  places: Array<{ label: string; refined: boolean } | undefined>;
+}
+
+export interface CompositeResponse {
+  charts: [NatalChart, NatalChart];
+  composite: CompositeChart;
+  places: Array<{ label: string; refined: boolean } | undefined>;
+  residence?: { label: string; refined: boolean };
+}
+
+/** Le orbite di Davison che chi consulta può cambiare. */
+export interface DavisonOrbsInput {
+  major: number;
+  luminaryBonus: number;
+  minor: number;
+}
+
+/**
+ * I parametri delle due rotte delle relazioni: la prima nascita come il tema,
+ * la seconda coi nomi `partner…`. Il luogo della seconda viaggia col suo
+ * `partnerLocationId`, che dà anche il fuso.
+ */
+export function relationParameters(
+  primo: BirthInput,
+  secondo: BirthInput,
+  options: { houseSystem: HouseSystem; minorAspects: boolean },
+): URLSearchParams {
+  const parameters = chartParameters(primo, { houseSystem: options.houseSystem, minorAspects: options.minorAspects });
+  if (!secondo.location) throw new RequestError('Luogo della seconda nascita non scelto.');
+  parameters.set('partnerDate', secondo.date);
+  parameters.set('partnerLocationId', String(secondo.location.id));
+  if (!secondo.timeUnknown && secondo.time) parameters.set('partnerTime', secondo.time);
+  if (!secondo.timeUnknown && secondo.clock !== 'fuso') parameters.set('partnerClock', secondo.clock);
+  const refined = refinedCoordinates(secondo);
+  if (refined) {
+    parameters.set('partnerLatitude', String(refined.latitude));
+    parameters.set('partnerLongitude', String(refined.longitude));
+  }
+  return parameters;
+}
+
+export async function fetchSynastry(
+  parameters: URLSearchParams,
+  orbs: DavisonOrbsInput,
+  signal?: AbortSignal,
+): Promise<SynastryResponse> {
+  const p = new URLSearchParams(parameters);
+  p.set('orbMajor', String(orbs.major));
+  p.set('orbLuminaryBonus', String(orbs.luminaryBonus));
+  p.set('orbMinor', String(orbs.minor));
+  return request<SynastryResponse>(`/api/synastry?${p}`, 'Calcolo della sinastria non riuscito', signal);
+}
+
+export async function fetchComposite(
+  parameters: URLSearchParams,
+  residence: Location | null,
+  signal?: AbortSignal,
+): Promise<CompositeResponse> {
+  const p = new URLSearchParams(parameters);
+  p.delete('houseSystem');
+  if (residence) p.set('residenceLocationId', String(residence.id));
+  return request<CompositeResponse>(`/api/composite?${p}`, 'Calcolo del composito non riuscito', signal);
 }
 
 export interface PassagesResponse extends ChartResponse {

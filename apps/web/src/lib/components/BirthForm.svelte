@@ -7,9 +7,15 @@
 
   interface Props {
     value: BirthInput;
+    /**
+     * Il prefisso degli `id` dei campi: dove due nascite stanno nella stessa
+     * pagina (le relazioni), due `id` uguali staccherebbero le etichette dai
+     * loro campi. Vuoto nelle sezioni con una nascita sola.
+     */
+    prefisso?: string;
   }
 
-  let { value = $bindable() }: Props = $props();
+  let { value = $bindable(), prefisso = '' }: Props = $props();
 
   const parsedLatitude = $derived(parseCoordinate(value.latitude, 'latitudine'));
   const parsedLongitude = $derived(parseCoordinate(value.longitude, 'longitudine'));
@@ -37,14 +43,14 @@
 
 <div class="campi">
   <div>
-    <label for="data">Data di nascita</label>
-    <input id="data" type="date" bind:value={value.date} required />
+    <label for="{prefisso}data">Data di nascita</label>
+    <input id="{prefisso}data" type="date" bind:value={value.date} required />
   </div>
 
   <div>
-    <label for="ora">Ora di nascita</label>
+    <label for="{prefisso}ora">Ora di nascita</label>
     <input
-      id="ora"
+      id="{prefisso}ora"
       type="time"
       bind:value={value.time}
       disabled={value.timeUnknown}
@@ -70,8 +76,8 @@
       <span>Ora di un orologio locale</span>
     </label>
     {#if value.clock !== 'fuso' && !value.timeUnknown}
-      <label for="orologio" class="nascosto">Orologio</label>
-      <select id="orologio" bind:value={value.clock}>
+      <label for="{prefisso}orologio" class="nascosto">Orologio</label>
+      <select id="{prefisso}orologio" bind:value={value.clock}>
         {#each OROLOGI.filter((orologio) => orologio.value !== 'fuso') as orologio (orologio.value)}
           <option value={orologio.value}>{orologio.label}</option>
         {/each}
@@ -79,7 +85,7 @@
     {/if}
   </div>
 
-  <LocationSearch selected={value.location} onselect={selectLocation} />
+  <LocationSearch selected={value.location} onselect={selectLocation} id="{prefisso}luogo" />
 </div>
 
 {#if value.location}
@@ -92,9 +98,9 @@
 {#if value.location && value.refineCoordinates}
   <div class="coordinate">
     <div>
-      <label for="lat">Latitudine</label>
+      <label for="{prefisso}lat">Latitudine</label>
       <input
-        id="lat"
+        id="{prefisso}lat"
         type="text"
         bind:value={value.latitude}
         class:non-valido={value.latitude !== '' && parsedLatitude === null}
@@ -104,9 +110,9 @@
       />
     </div>
     <div>
-      <label for="lon">Longitudine</label>
+      <label for="{prefisso}lon">Longitudine</label>
       <input
-        id="lon"
+        id="{prefisso}lon"
         type="text"
         bind:value={value.longitude}
         class:non-valido={value.longitude !== '' && parsedLongitude === null}
