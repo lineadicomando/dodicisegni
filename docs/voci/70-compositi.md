@@ -22,6 +22,16 @@ corretto, corretto sul MC del composito, punto medio sferico del luogo, luogo di
 è una scelta da nominare col suo autore, primario se lo si legge.
 
 
+**Hand letto, 6 dicembre 2026** (`texts/occidentale/hand-planets-in-composite-1975`, pp. 11-19,
+trascritte): il punto medio più vicino, e tutti e due oltre i 150° (p. 12); Mercurio e Venere: tutte e due
+le serie di punti medi (la preferenza di Hand) oppure il Sole più vicino e Mercurio e Venere dalla sua
+parte (p. 12), da scegliere col proprietario; le case dal Medio Cielo composito alla latitudine
+geocentrica della residenza della coppia, «any house system», negli esempi Koch (p. 15); l'Ascendente
+medio come punto a sé. **Caso di prova**: l'esempio svolto di pp. 14-15 (le posizioni delle due persone e
+il composito al primo) e la cuspide I 17°27' ♋ per MC 27°20' ♓ a 41°36' (pp. 16-17). Il composito di Hand è
+pronto per il codice; il tema di Davison aspetta Davison in inglese.
+
+
 **Superfici**: la skill `nuova-funzione`. **Cifra**: la terza. **Verifica**: un composito
 confrontato con un programma indipendente che dichiari la stessa convenzione.
 

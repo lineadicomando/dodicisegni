@@ -23,6 +23,12 @@ disegnare la sinastria con **metà delle orbite natali** e di dare nella griglia
 il motore usa già la tavola di Greene come «predefinita di Astrodienst». Da scegliere col proprietario.
 
 
+**Davison, 6 dicembre 2026**: la copia scaricata da Scribd è una traduzione automatica in bulgaro e
+non si cita; vi si legge (p. 56 del PDF) una regola approssimata, «circa due o tre gradi» ai maggiori e
+uno o due in più coi luminari, da confermare sull'originale inglese (in prestito, `synastry00rona`).
+Il proprietario ha scelto di aspettare Davison.
+
+
 **Superfici**: la skill `nuova-funzione`; un disegno probabile, la bi-ruota dei due temi
 (`docs/lavorare.md`, *Le superfici di un disegno*). **Cifra**: la terza. **Verifica**: gli
 aspetti fra i due temi confrontati con un programma indipendente; un tema senza ora che dice
