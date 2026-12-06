@@ -79,3 +79,9 @@ vecchie, in `docs/archivio/`:
   Astrodienst su sinastria, compositi e Davison (convenzioni dichiarate da un servizio). Non libere, in prestito su
   archive.org: Hand, Davison, Bradley, Fagan, Pingree; Townley non trovato. Un caricamento non autorizzato di Pingree
   non è stato scaricato. Trovato che la 67 profetta due angoli invece dei quattro di Valente (in voce 72).
+- **6 dicembre 2026, voce 68 chiusa, 0.46.0.** Placido: misura del tempo, direzioni secondarie, progressioni
+  (`placido.ts`). Provati su Filippo III, l'esempio III: la misura dà 42,86 anni all'arco di 42°14' (Placido «diebus
+  43»), il Sole secondario 15°38' ♊ (15°40'), l'istante entro mezz'ora del suo, l'avanzare del Medio Cielo entro un
+  grado (il Medio Cielo natale moderno non è il suo: 7°35' ♐ contro 14°30'), la lunazione del 43° anno il 15 ottobre
+  1581 con la Luna a 21° ♑ e i 24° tolti alla Luna a 42 anni e 11 mesi. Il proprietario ha scaricato da Scribd Hand,
+  *Planets in Composite*, e Davison, *Synastry*: il secondo è una traduzione automatica in bulgaro, non una fonte.

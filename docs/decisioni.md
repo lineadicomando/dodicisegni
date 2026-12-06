@@ -211,6 +211,13 @@ accanto all'oraria, ciascuno con la sua scuola nominata. Il dettaglio, con le pa
   non quelli di Keplero, e i termini al grado che segue la fine del termine prima (pp. 510, 515,
   709): una regola sola per direzioni e profezioni dirette, diversa da quella delle dignità.
   Obliquità media IAU 1980, come nelle ascensioni dell'oraria. Le date in anni di 365¼ giorni.
+  Le secondarie sono di Placido (0.46.0): i cardini del cielo dell'istante, come nel suo esempio
+  di pp. 66-67, non l'arco solare dei moderni; le familiarità dei luminari e dei cardini coi sette,
+  per aspetto e parallelo, come archi e istanti senza soglia (scelta del proprietario, 6 dicembre:
+  Placido non dà orbite). Entrano anche, chieste dal proprietario, le sue progressioni (una
+  lunazione per anno) e la sua misura del tempo accanto alle tre di Lilly; l'anno di vita è
+  l'anno tropico. Nella pagina le familiarità si mostrano entro un anno da oggi, la rotta le dà
+  tutte.
 - **Direzioni** (68): le primarie di Lilly, le secondarie con la loro fonte, e le profezioni
   dirette di Lilly, tutte e tre nominate.
 - **Sinastria** (69) tolemaica e moderna; **compositi** (70) dei punti medi e di Davison: due
