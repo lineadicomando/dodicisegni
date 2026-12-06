@@ -38,6 +38,20 @@ tolemaica; gli aspetti minori di Davison (un grado e mezzo); la pagina con due n
 anche il composito della voce 70.
 
 
+**Tolomeo letto, 6 dicembre 2026** (*Tetrabiblos* IV.5, ed. Robbins, pp. 396-399, trascritto in
+`texts/.../tolomeo-tetrabiblos-robbins-1940`): i matrimoni durano quando nelle due geniture i luminari
+sono in aspetto armonico, trigono o sestile, «particularly when this comes about by exchange; and even
+more when the husband's moon is in such aspect with the wife's sun»; si dividono quando gli stessi luoghi
+sono «in disjunct signs, or in opposition or in quartile». La nota di Robbins (dal commentatore anonimo)
+dice che cosa si confronta: Sole con Sole, Luna con Luna, e in scambio Sole con Luna e Luna con Sole fra i
+due temi; non uno scambio di domicili (Bouché-Leclercq). Il linguaggio è di segni: le configurazioni
+sono **per segno**, senza orbite. Il calcolo che ne viene: le quattro coppie di luminari fra i due temi,
+ciascuna con la sua relazione di segno (trigono, sestile; quadrato, opposizione; disgiunti, cioè segni
+contigui o a cinque di distanza; lo stesso segno), e quale delle due coppie in scambio è la Luna di uno
+col Sole dell'altro; il genere lo dà chi chiede, il motore non lo presume. Benefici e malefici che
+«regard the luminaries», Mercurio, e Venere, Marte e Saturno per gli altri matrimoni sono giudizio: si
+possono dare i loro aspetti di segno ai luminari, senza leggerli.
+
 **Superfici**: la skill `nuova-funzione`; un disegno probabile, la bi-ruota dei due temi
 (`docs/lavorare.md`, *Le superfici di un disegno*). **Cifra**: la terza. **Verifica**: gli
 aspetti fra i due temi confrontati con un programma indipendente; un tema senza ora che dice
