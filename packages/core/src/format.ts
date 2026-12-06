@@ -62,6 +62,7 @@ import type {
   ZodiacOptions,
   ReturnChart,
   CompositeChart,
+  DavisonChart,
   Synastry,
   PlacidusFamiliarity,
   PlacidusProgression,
@@ -360,6 +361,39 @@ export function formatCompositeCompact(a: NatalChart, b: NatalChart, composite: 
   }
   lines.push('', `Nota: ${composite.note}`);
   lines.push(...warningLines(composite.warnings));
+  return lines.join('\n');
+}
+
+/**
+ * Il tema di Davison: il metodo coi suoi componenti (l'istante medio, il luogo
+ * medio, la correzione sul Medio Cielo), poi la figura come un tema.
+ */
+export function formatDavisonCompact(a: NatalChart, b: NatalChart, davison: DavisonChart): string {
+  const { chart, midheavenCorrection: correzione } = davison;
+  const quando = chart.time.timeKnown
+    ? `${chart.input.date} ${chart.input.time} (${clockLabel(chart.input.timezone, chart.time)}) = ${istanteLocale(chart.time.utc)} UT`
+    : `${chart.input.date} (istante incerto: un'ora di nascita è ignota)`;
+  const lines = [
+    `TEMA DI DAVISON — ${quando} — ${formatPlace(davison.place)}`,
+    birthLine(a).replace('Tema natale', 'Primo tema'),
+    birthLine(b).replace('Tema natale', 'Secondo tema'),
+    `Fonte: ${davison.source}`,
+    `Luogo medio: media aritmetica delle coordinate, ${formatPlace(davison.place)}`,
+    `Istante medio: ${istanteLocale(davison.meanMoment.localMeanTime)} tempo medio locale = ${istanteLocale(davison.meanMoment.utc)} UT`,
+  ];
+  if (correzione) {
+    const minuti = correzione.minutes;
+    lines.push(
+      `Medio Cielo all'istante medio ${formatZodiacal(correzione.atMeanMoment.longitude)}; punto medio dei Medi Cieli natali ` +
+        `${formatZodiacal(correzione.target.longitude)} (scartato l'opposto ${formatZodiacal(correzione.other.longitude)})`,
+      `Correzione dell'ora: ${minuti < 0 ? '-' : '+'}${Math.abs(minuti).toFixed(1)} minuti`,
+    );
+  }
+  // La figura è un tema: se ne toglie solo la riga di testa, detta sopra, e le
+  // avvertenze, che vanno in fondo con quelle del metodo.
+  lines.push(...formatChartCompact({ ...chart, warnings: [] }).split('\n').slice(1));
+  lines.push('', `Nota: ${davison.note}`);
+  lines.push(...warningLines([...davison.warnings, ...chart.warnings]));
   return lines.join('\n');
 }
 

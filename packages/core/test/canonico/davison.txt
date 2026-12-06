@@ -1,0 +1,96 @@
+TEMA DI DAVISON — 1971-11-15 09:45:50 (tempo medio locale, UTC+00:53:32) = 1971-11-15 08:52 UT — 41.3773N 13.3822E
+Primo tema: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Secondo tema: 1975-07-20 06:15 (Europe/Rome, UTC+02:00) — 41.9028N 12.4964E
+Fonte: Ronald C. Davison, Synastry: Understanding Human Relations through Astrology (Aurora Press, 1983), cap. 9, pp. 244-248: il punto medio nel tempo (p. 246), nel luogo (p. 247) e la correzione dell'ora sul punto medio dei due Medi Cieli natali (p. 247); le case di Placido (p. 262)
+Luogo medio: media aritmetica delle coordinate, 41.3773N 13.3822E
+Istante medio: 1971-11-15 09:46 tempo medio locale = 1971-11-15 08:52 UT
+Medio Cielo all'istante medio 21°58' Bil; punto medio dei Medi Cieli natali 21°55' Bil (scartato l'opposto 21°55' Ari)
+Correzione dell'ora: -0.2 minuti
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 1971-11-15T08:52:18Z
+Tempo siderale locale: 13:21:01 | Settore: diurna
+
+CORPI
+Sole        22°20' Sco    casa 11
+Luna        22°35' Bil    casa 10
+Mercurio    12°39' Sag    casa 12
+Venere      12°53' Sag    casa 12
+Marte       4°48' Pes     casa  2
+Giove       11°53' Sag    casa 12
+Saturno     3°53' Gem   R casa  5
+Urano       16°16' Bil    casa  9
+Nettuno     2°25' Sag     casa 11
+Plutone     1°21' Bil     casa  9
+Nodo Nord   9°06' Acq   R casa  2
+Nodo Sud    9°06' Leo   R casa  8
+Fortuna     28°15' Sco    casa 11  (formula: settore)
+
+ASSI
+ASC 28°00' Sag   MC  21°55' Bil
+DSC 28°00' Gem   IC  21°55' Ari
+
+CUSPIDI
+ 1. 28°00' Sag   2. 6°18' Acq    3. 17°52' Pes 
+ 4. 21°55' Ari   5. 17°30' Tor   6. 8°19' Gem  
+ 7. 28°00' Gem   8. 6°18' Leo    9. 17°52' Ver 
+10. 21°55' Bil  11. 17°30' Sco  12. 8°19' Sag  
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Mercurio    congiunzione    Venere        0°14'  applicativo
+Mercurio    congiunzione    Giove         0°46'  separativo
+Marte       quadrato        Saturno       0°55'  separativo
+Venere      congiunzione    Giove         1°00'  separativo
+Nettuno     sestile         Plutone       1°04'  separativo
+Saturno     opposizione     Nettuno       1°29'  applicativo
+Marte       quadrato        Nettuno       2°23'  separativo
+Saturno     trigono         Plutone       2°32'  applicativo
+Giove       sestile         Nodo Nord     2°47'  separativo
+Giove       trigono         Nodo Sud      2°47'  separativo
+Venere      sestile         Urano         3°23'  applicativo
+Mercurio    trigono         Nodo Sud      3°33'  separativo
+Mercurio    sestile         Urano         3°37'  applicativo
+Venere      trigono         Nodo Sud      3°47'  separativo
+Giove       sestile         Urano         4°23'  applicativo
+Luna        congiunzione    Urano         6°19'  separativo
+Marte       quadrato        Giove         7°05'  applicativo
+Mercurio    quadrato        Marte         7°51'  separativo
+Giove       opposizione     Saturno       8°00'  separativo
+Venere      quadrato        Marte         8°05'  separativo
+Mercurio    opposizione     Saturno       8°46'  separativo
+Venere      opposizione     Saturno       9°00'  separativo
+Giove       congiunzione    Nettuno       9°28'  separativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 4  terra 0  aria 4  acqua 2      | cardinale 3  fisso 1  mutevole 6
+Punti    fuoco 1  terra 0  aria 1  acqua 1      | cardinale 0  fisso 3  mutevole 0
+Assi     fuoco 1  terra 0  aria 1  acqua 0      | cardinale 1  fisso 0  mutevole 1
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      4
+Tor   Venere     Venere     5
+Gem   Mercurio   Mercurio   6 7
+Can   Luna       Luna       —
+Leo   Sole       Sole       8
+Ver   Mercurio   Mercurio   9
+Bil   Venere     Venere     10
+Sco   Marte      Plutone    11
+Sag   Giove      Giove      1 12
+Cap   Saturno    Saturno    —
+Acq   Saturno    Urano      2
+Pes   Giove      Nettuno    3
+Tradiz. — domicilio Giove; esaltazione —; esilio Mercurio; caduta —
+Moderno — domicilio Giove; esilio Mercurio
+Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.
+Mutue — —
+Semplici — Mercurio riceve Saturno (domicilio); Venere riceve Luna (domicilio); Venere riceve Marte (esaltazione); Marte riceve Sole (domicilio); Giove riceve Mercurio (domicilio); Giove riceve Venere (domicilio); Giove riceve Marte (domicilio); Saturno riceve Luna (esaltazione)
+
+Nota: Il luogo è la media aritmetica delle coordinate, non un punto medio sulla sfera, e può cadere in mare (p. 247). L'ora è in tempo medio locale del meridiano medio, come la dà Davison. Nell'esempio dei Windsor il libro scrive l'ora prima della correzione (p. 248) e disegna la ruota per quella corretta (p. 264): qui vale la correzione.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

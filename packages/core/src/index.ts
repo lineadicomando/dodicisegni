@@ -48,6 +48,7 @@ export {
   PTOLEMY_SYNASTRY_SOURCE,
 } from './sinastria.js';
 export { computeComposite, geocentricLatitude, HAND_COMPOSITE_NOTE, HAND_COMPOSITE_SOURCE } from './composito.js';
+export { computeDavison, DAVISON_NOTE, DAVISON_SOURCE } from './davison.js';
 export {
   computePlacidusProgression,
   computePlacidusSecondary,
@@ -437,6 +438,8 @@ export type {
   PrimaryDirections,
   PlacidusFamiliarity,
   CompositeChart,
+  DavisonChart,
+  DavisonPoint,
   Synastry,
   SynastryAspect,
   SynastrySide,

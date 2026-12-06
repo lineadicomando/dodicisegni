@@ -3055,6 +3055,47 @@ export interface CompositeChart {
   warnings: string[];
 }
 
+/** Una longitudine del tema di Davison, col segno. */
+export interface DavisonPoint {
+  longitude: number;
+  sign: ZodiacSign;
+  signDegree: number;
+}
+
+/**
+ * Il tema di relazione di Ronald C. Davison, *Synastry* (1983), cap. 9: la
+ * figura del punto medio nel tempo e nel luogo, con l'ora corretta sul punto
+ * medio dei due Medi Cieli natali. I componenti stanno accanto alla figura,
+ * perché si rifaccia il conto.
+ */
+export interface DavisonChart {
+  source: string;
+  note: string;
+  /** La media aritmetica delle due latitudini e delle due longitudini, col segno (p. 247). */
+  place: { latitude: number; longitude: number };
+  /** L'istante medio fra le due nascite, prima della correzione (p. 246); in tempo medio locale del luogo medio. */
+  meanMoment: { julianDayUT: number; utc: string; localMeanTime: string };
+  /**
+   * La correzione sul Medio Cielo (p. 247). Assente se un'ora di nascita
+   * manca: allora la figura è dell'istante medio, senza case.
+   */
+  midheavenCorrection?: {
+    /** I due Medi Cieli natali, in longitudine. */
+    natal: [number, number];
+    /** Il Medio Cielo dell'istante medio, che sceglie fra i due punti medi. */
+    atMeanMoment: DavisonPoint;
+    /** Il punto medio scelto: la cuspide della decima della figura. */
+    target: DavisonPoint;
+    /** L'altro punto medio, opposto, scartato. */
+    other: DavisonPoint;
+    /** Di quanti minuti l'ora si sposta dall'istante medio: positivo se dopo. */
+    minutes: number;
+  };
+  /** La figura, all'istante corretto, nel luogo medio, in tempo medio locale. */
+  chart: NatalChart;
+  warnings: string[];
+}
+
 /** Di quale dei due temi è un punto della sinastria. */
 export type SynastrySide = 'primo' | 'secondo';
 

@@ -38,6 +38,7 @@ import {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
+  formatDavisonCompact,
   formatSynastryCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
@@ -72,6 +73,7 @@ import { computeProfections } from './profezioni.js';
 import { computePrimaryDirections } from './direzioni.js';
 import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
 import { computeComposite } from './composito.js';
+import { computeDavison } from './davison.js';
 import { computeSynastry } from './sinastria.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
@@ -356,6 +358,14 @@ Composito
                         La latitudine di dove la coppia vive: dà le case (Koch
                         se --houses non dice altro). Senza, niente case
 
+Tema di Davison
+  --davison             Il tema di relazione di Davison (Synastry, 1983, cap.
+                        9): la figura del punto medio nel tempo e nel luogo
+                        delle due nascite, con l'ora corretta perché il Medio
+                        Cielo cada sul punto medio dei due natali. Vuole la
+                        seconda nascita (--partner-*); case di Placido se
+                        --houses non dice altro
+
 Direzioni
   --direzioni           Le direzioni primarie di Lilly (Christian Astrology,
                         1647, pp. 509-515 e 708-714): l'Ascendente per
@@ -566,6 +576,7 @@ function main(argv: string[]): number {
       secondarie: { type: 'boolean', default: false },
       composito: { type: 'boolean', default: false },
       sinastria: { type: 'boolean', default: false },
+      davison: { type: 'boolean', default: false },
       'orbita-maggiori': { type: 'string' },
       'orbita-luminari': { type: 'string' },
       'orbita-minori': { type: 'string' },
@@ -873,15 +884,17 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
-  if (values.composito && values.sinastria) {
-    process.stderr.write('--composito e --sinastria sono due quadri: chiedine uno.\n');
+  const relazioni = (['composito', 'sinastria', 'davison'] as const).filter((key) => values[key]);
+  if (relazioni.length > 1) {
+    process.stderr.write(`${relazioni.map((r) => `--${r}`).join(' e ')} sono due quadri: chiedine uno.\n`);
     return 2;
   }
-  if (values.composito || values.sinastria) {
+  const relazione = relazioni[0];
+  if (relazione) {
     const altri = values.transits || values.passages || values.attivi || values.rivoluzione !== undefined ||
       values.profezioni || values.direzioni || values.secondarie || values.progressioni;
     if (altri) {
-      process.stderr.write(`--${values.composito ? 'composito' : 'sinastria'} è un quadro a sé: non si combina con altri.\n`);
+      process.stderr.write(`--${relazione} è un quadro a sé: non si combina con altri.\n`);
       return 2;
     }
   } else {
@@ -899,7 +912,7 @@ function main(argv: string[]): number {
       (key) => values[key],
     );
     if (orfane.length > 0) {
-      process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --composito o --sinastria.\n`);
+      process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --composito, --sinastria o --davison.\n`);
       return 2;
     }
   }
@@ -966,6 +979,8 @@ function main(argv: string[]): number {
         ? '--sinastria'
         : values.composito
         ? '--composito'
+        : values.davison
+        ? '--davison'
         : values.secondarie
         ? '--secondarie'
         : values.progressioni
@@ -1031,10 +1046,10 @@ function main(argv: string[]): number {
 
   if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
 
-  if (values.composito || values.sinastria) {
+  if (relazione) {
     const mancanti = (['partner-date', 'partner-lat', 'partner-lon', 'partner-tz'] as const).filter((key) => !values[key]);
     if (mancanti.length > 0) {
-      process.stderr.write(`--${values.composito ? 'composito' : 'sinastria'} vuole la seconda nascita: mancano ${mancanti.map((m) => `--${m}`).join(', ')}.\n`);
+      process.stderr.write(`--${relazione} vuole la seconda nascita: mancano ${mancanti.map((m) => `--${m}`).join(', ')}.\n`);
       return 2;
     }
     const partner: BirthData = {
@@ -1045,6 +1060,15 @@ function main(argv: string[]): number {
     };
     if (values['partner-time']) partner.time = values['partner-time'];
     const secondo = computeNatalChart(partner, options);
+    if (values.davison) {
+      const davison = computeDavison(chart, secondo, options);
+      process.stdout.write(
+        values.json
+          ? `${JSON.stringify({ charts: [chart, secondo], davison }, null, 2)}\n`
+          : `${formatDavisonCompact(chart, secondo, davison)}\n`,
+      );
+      return 0;
+    }
     if (values.sinastria) {
       const orbite: Record<string, number> = {};
       for (const [chiave, nome] of [

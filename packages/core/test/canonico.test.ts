@@ -13,6 +13,7 @@ import {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
+  formatDavisonCompact,
   formatSynastryCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,
@@ -32,6 +33,7 @@ import { computeReturn } from '../src/rivoluzioni.js';
 import { computeProfections } from '../src/profezioni.js';
 import { computePrimaryDirections } from '../src/direzioni.js';
 import { computeComposite } from '../src/composito.js';
+import { computeDavison } from '../src/davison.js';
 import { computeSynastry } from '../src/sinastria.js';
 import { computePlacidusProgression, computePlacidusSecondary } from '../src/placido.js';
 import { computeJyotisha } from '../src/jyotisha.js';
@@ -200,6 +202,13 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
       computeNatalChart(NAPOLI, E),
       computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E),
       { residence: { latitude: ROMA.latitude } },
+    ),
+  }),
+  davison: () => ({
+    'Napoli 1968 e Roma 1975': computeDavison(
+      computeNatalChart(NAPOLI, E),
+      computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E),
+      E,
     ),
   }),
   direzioni: () => ({
@@ -378,6 +387,12 @@ describe('il fascicolo canonico', () => {
     const b = computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E);
     const testo = formatCompositeCompact(a, b, computeComposite(a, b, { residence: { latitude: ROMA.latitude } }));
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/composito.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto del tema di Davison', async () => {
+    const a = computeNatalChart(NAPOLI, E);
+    const b = computeNatalChart({ date: '1975-07-20', time: '06:15', ...ROMA, timezone: 'Europe/Rome' }, E);
+    await expect(`${formatDavisonCompact(a, b, computeDavison(a, b, E))}\n`).toMatchFileSnapshot('./canonico/davison.txt');
   });
 
   it('dà le risposte del fascicolo: il testo compatto della sinastria', async () => {

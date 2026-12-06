@@ -219,7 +219,7 @@ describe('la sinastria', () => {
 
   it.each([
     [['--sinastria', '--composito', ...PARTNER], 'due quadri'],
-    [['--orbita-maggiori', '4'], 'richiede --composito o --sinastria'],
+    [['--orbita-maggiori', '4'], 'richiede --composito, --sinastria o --davison'],
     [['--sinastria', ...PARTNER, '--orbita-minori', 'poco'], 'non è un numero'],
   ])('rifiuta %j', async (argomenti, perche) => {
     const { err, codice } = await cli(...NASCITA, ...argomenti);
@@ -243,6 +243,30 @@ describe('il composito', () => {
     [['--composito'], 'mancano'],
     [['--partner-date', '1975-07-20'], 'richiede --composito'],
     [['--composito', ...PARTNER, '--direzioni'], 'quadro a sé'],
+  ])('rifiuta %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+});
+
+describe('il tema di Davison', () => {
+  const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
+
+  it("dà la figura del punto medio, coi componenti del metodo", async () => {
+    const { out, codice } = await cli(...NASCITA, '--davison', ...PARTNER);
+    expect(codice).toBe(0);
+    expect(out).toMatch(/^TEMA DI DAVISON/);
+    expect(out).toContain('Istante medio:');
+    expect(out).toContain("Correzione dell'ora:");
+    expect(out).toContain('Case: placidus');
+  });
+
+  it.each([
+    [['--davison'], 'mancano'],
+    [['--davison', '--composito', ...PARTNER], 'due quadri'],
+    [['--davison', ...PARTNER, '--transits'], 'quadro a sé'],
+    [['--davison', ...PARTNER, '--residenza-lat', '41.9'], '--residenza-lat'],
   ])('rifiuta %j', async (argomenti, perche) => {
     const { err, codice } = await cli(...NASCITA, ...argomenti);
     expect(codice).toBe(2);

@@ -53,6 +53,7 @@ const COMANDI = {
     'partner-tz',
     'residenza-lat',
   ],
+  '--davison': [...TEMA, 'davison', 'partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz'],
   '--secondarie': [...TEMA, 'secondarie', 'on', 'at'],
   '--progressioni': [...TEMA, 'progressioni', 'on', 'at'],
   '--profezioni': [...TEMA, 'profezioni', 'dirette', 'on', 'at'],
