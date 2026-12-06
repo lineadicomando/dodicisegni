@@ -88,14 +88,11 @@ il tag) stanno in `CLAUDE.md`, *La versione*. Se una risposta che c'era è
 cambiata lo dice il fascicolo canonico: un file di `test/canonico/` che
 cambia muove la seconda cifra.
 
-Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`; dalla 0.42.0 alla 0.44.0:
+Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`; dalla 0.42.0 alla 0.44.3:
 `docs/archivio/versioni-0.42-0.44.md`.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
-| 0.44.1 | le rivoluzioni: la solare di Lilly (cap. CLXXII) e la lunare di Morin (XXIII.9), l'istante del ritorno al secondo e la figura eretta nel luogo di nascita o dove il nativo si trova (Morin, XXIII.4); la solare con la Parte di Fortuna di Lilly (p. 736), il radix nelle case della rivoluzione (p. 737) e gli archi dei sette dai luoghi radicali (cap. CLXXIII). Su `--rivoluzione`, `/api/returns`, `compute_return` e la sezione `/rivoluzioni`; il menù va su due righe sotto i 39rem. Nessuna risposta che c'era cambia | 66 |
-| 0.44.2 | le profezioni: Lilly (capp. CLXVI-CLXVII: un segno per anno dal grado del radix, l'anno dal ritorno del Sole, il mese in tredici parti, il signore dell'anno con due signori da 15° del segno, i luoghi ilegiaci) e Valente (IV.11, per segni interi, a chi passa l'anno), accanto e mai fuse. Su `--profezioni`, `/api/profections`, `compute_profections` e, sotto la rivoluzione solare, nella pagina `/rivoluzioni`. Nessuna risposta che c'era cambia | 67 |
-| 0.44.3 | le profezioni dirette di Lilly (pp. 718-725), chieste per nome (`directions=true`, `--dirette`, `directions` in `compute_profections`, e nella pagina sotto le profezioni): i cinque luoghi ilegiaci diretti ai promittori dell'anno, coi giorni dal ritorno del Sole. Senza la richiesta nessuna risposta cambia | 68 |
 | 0.45.0 | le direzioni primarie di Lilly (pp. 509-515, 651-652, 708-714): l'Ascendente per ascensioni oblique, il Medio Cielo per ascensioni rette, ai promittori dello speculum, con gli anni di Tolomeo, Naibod e Magini; su `--direzioni`, `/api/directions`, `compute_primary_directions` e nella pagina del tema. Cambia una risposta della 0.44.3: nelle profezioni dirette i termini cominciano al grado che segue la fine del precedente, come Lilly li scrive e li calcola | 68 |
 | 0.46.0 | Placido (*Tabulae primi mobilis*, 1657): le direzioni secondarie (canone XXXIX, i cardini dell'istante), le progressioni (canone XL, una lunazione per anno e 32°30' di Luna per mese) e la sua misura del tempo, che entra fra gli anni delle direzioni primarie (cambia la risposta di `/api/directions`); familiarità come archi e istanti senza soglia. Su `--secondarie`, `--progressioni`, `/api/placidus`, `compute_placidus` e nella pagina del tema | 68 |
 | 0.46.1 | il composito dei punti medi di Hand (*Planets in Composite*, 1975): punto medio più vicino, il più lontano accanto oltre i 150° e per Mercurio e Venere coi Soli quasi opposti, case dal Medio Cielo composito alla latitudine geocentrica della residenza (Koch di default). Su `--composito`, `/api/composite` e `compute_composite`; la pagina verrà con la sinastria. Nessuna risposta che c'era cambia | 70 |

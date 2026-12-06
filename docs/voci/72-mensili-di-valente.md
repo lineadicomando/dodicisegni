@@ -28,7 +28,7 @@ Ananke (p. 202) dal Demone alla Fortuna, di notte il contrario; tutti contati da
 stampa Eros e Ananke nel testo, Riley (da Pingree) come **note marginali**: va letto l'apparato di
 Pingree (in prestito, `vettiivalentisan0000vett`) prima di attribuirle a Valente.
 
-I quattro angoli di IV.11 sono la voce 74.
+I quattro angoli di IV.11 sono fatti (voce 74, 0.47.0).
 
 Di Pingree in `texts/` ci sono le pp. 12-19 fotografate dal proprietario e la p. XXI (le sigle dei
 manoscritti), l'unica che Scribd ha (6 dicembre 2026); il libro intero è in prestito su archive.org

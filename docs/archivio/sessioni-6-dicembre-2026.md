@@ -1,6 +1,6 @@
 # Le sessioni del 6 dicembre 2026
 
-Voci 66-70, dalla 0.44.1 alla 0.46.2, e la ricerca delle fonti per le voci 68-73. Archiviate da
+Voci 66-70, dalla 0.44.1 alla 0.46.2, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73. Archiviate da
 `docs/sessioni.md` il 6 dicembre 2026.
 
 - **6 dicembre 2026, voce 66, 0.44.1.** Le rivoluzioni (`rivoluzioni.ts`): l'istante col metodo di Newton fino al
@@ -49,3 +49,10 @@ Voci 66-70, dalla 0.44.1 alla 0.46.2, e la ricerca delle fonti per le voci 68-73
   segno, sui luminari. La sezione Relazioni porta il menù a sette voci: la griglia a tre colonne lasciava la settima
   sola, quella a dodici colonne fa due righe di tre e quattro senza voci a capo da 340 a 720 punti; in riga si sta da
   710. `BirthForm` prende un prefisso degli id per stare due volte nella stessa pagina.
+- **6 dicembre 2026, apertura delle voci 75-77, nessuna versione.** Dopo la 0.46.2, `abd9c91` allinea la casella
+  degli aspetti minori in Relazioni. Il prompt per un'AI (`StrumentiLettura`) c'era solo in oraria, natale
+  (tropicale) e vedica; le tavole compatte e `format=compact` ci sono già per tutte le sezioni, e manca solo il
+  documento di istruzioni. Il proprietario rende regola il registro attribuito dell'oraria, superando il divieto
+  delle previsioni datate (`docs/decisioni.md`, *Il sito, la lingua e il progetto*): voci 75 (rivoluzioni),
+  76 (relazioni, con una riga sui dati della seconda persona) e 77 (transiti, con un autore). Elezione e Cielo
+  restano senza prompt (`docs/esaminato.md`).
