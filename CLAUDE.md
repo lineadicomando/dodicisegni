@@ -29,7 +29,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni, SVG e PNG: la ruota (`wheel`, `svg`), il quadro vedico (`quadro`), la figura di Lilly (`figura`) e la linea del corso (`corso`). Non dipende da `core` |
 | `packages/lettura` | il tema più le istruzioni per leggerlo: un documento per sistema, più l'oraria. Non dipende da `core` |
-| `packages/mcp` | server MCP: diciannove tool (ventuno con la vedica accesa), due prompt di lettura, due risorse, stdio |
+| `packages/mcp` | server MCP: venti tool (ventidue con la vedica accesa), due prompt di lettura, due risorse, stdio |
 | `apps/web` | SvelteKit: interfaccia + API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: avvia il server di `web` compilato, non duplica superfici |
 

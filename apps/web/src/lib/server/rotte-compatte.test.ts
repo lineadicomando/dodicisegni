@@ -5,6 +5,7 @@ import {
   computePrimaryDirections,
   computePlacidusSecondary,
   computeComposite,
+  computeDavison,
   computeSynastry,
   computePlacidusProgression,
   computeSky,
@@ -23,6 +24,7 @@ import {
   formatPrimaryDirectionsCompact,
   formatPlacidusSecondaryCompact,
   formatCompositeCompact,
+  formatDavisonCompact,
   formatSynastryCompact,
   formatPlacidusProgressionCompact,
   formatSkyCompact,
@@ -41,6 +43,7 @@ import { GET as profections } from '../../routes/api/profections/+server';
 import { GET as directions } from '../../routes/api/directions/+server';
 import { GET as placidus } from '../../routes/api/placidus/+server';
 import { GET as composite } from '../../routes/api/composite/+server';
+import { GET as davison } from '../../routes/api/davison/+server';
 import { GET as synastry } from '../../routes/api/synastry/+server';
 import { GET as sky } from '../../routes/api/sky/+server';
 import { GET as calendar } from '../../routes/api/sky/calendar/+server';
@@ -175,6 +178,15 @@ describe('format=compact sulle rotte di calcolo', () => {
       },
     ],
     [
+      '/api/davison',
+      davison,
+      `${NATO}&partnerDate=1987-02-11&partnerTime=21:05&partnerLatitude=41.9&partnerLongitude=12.5&partnerTimezone=Europe/Rome`,
+      () => {
+        const secondo = computeNatalChart({ date: '1987-02-11', time: '21:05', latitude: 41.9, longitude: 12.5, timezone: 'Europe/Rome' }, {});
+        return formatDavisonCompact(tema, secondo, computeDavison(tema, secondo, {}));
+      },
+    ],
+    [
       '/api/sky',
       sky,
       'date=2026-07-15&time=12:00&timezone=Europe/Rome',
@@ -242,6 +254,7 @@ describe('un formato sconosciuto', () => {
     ['/api/placidus', placidus, `${NATO}&kind=secondary`],
     ['/api/synastry', synastry, `${NATO}&partnerDate=1987-02-11&partnerLatitude=41.9&partnerLongitude=12.5&partnerTimezone=Europe/Rome`],
     ['/api/composite', composite, `${NATO}&partnerDate=1987-02-11&partnerLatitude=41.9&partnerLongitude=12.5&partnerTimezone=Europe/Rome`],
+    ['/api/davison', davison, `${NATO}&partnerDate=1987-02-11&partnerLatitude=41.9&partnerLongitude=12.5&partnerTimezone=Europe/Rome`],
     ['/api/transits/active', active, `${NATO}&${QUANDO}`],
     ['/api/transits/passages', passages, `${NATO}&${QUANDO}`],
     ['/api/sky', sky, 'date=2026-07-15&time=12:00'],

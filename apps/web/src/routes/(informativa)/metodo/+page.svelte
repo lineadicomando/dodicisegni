@@ -528,8 +528,22 @@
   150° conta anche l'altro, opposto, e il sito lo dà accanto (p. 12). Le case non vengono dai
   punti medi: il Medio Cielo composito è la cuspide della decima, e le altre si erigono alla
   latitudine di dove la coppia vive (p. 15), con le case di Koch dei suoi esempi se non si
-  chiede altro. Hand non dà orbite. Il tema di Davison, il punto medio nel tempo e nello
-  spazio, aspetta di leggere il suo libro per intero.
+  chiede altro. Hand non dà orbite.
+</p>
+
+<h2 id="davison">Il tema di Davison</h2>
+
+<p>
+  Accanto al composito c'è il tema di relazione di Ronald Davison, <em>Synastry</em> (1983),
+  cap. 9: non punti medi, ma il cielo di un istante e di un luogo. L'istante è il punto medio
+  fra le due nascite (p. 246); il luogo è la media aritmetica delle due latitudini e delle due
+  longitudini, che per Davison è «purely symbolic» e può cadere in mezzo a un oceano (p. 247).
+  Poi l'ora si sposta di quel poco che basta perché il Medio Cielo cada sul punto medio dei due
+  Medi Cieli natali, quello dei due opposti più vicino al Medio Cielo dell'istante medio
+  (p. 247). Il sito mostra ogni passo: il luogo, l'istante medio, il Medio Cielo voluto e di
+  quanti minuti l'ora si è spostata. Le case sono di Placido, come le sue, e senza un'ora di
+  nascita non ce ne sono. Il calcolo rifà le figure del libro per i Windsor (p. 264) e per
+  Manson e Parent (p. 290) al minuto d'ora.
 </p>
 
 <h2 id="elezione">L'elezione: le ore planetarie</h2>

@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { CompositeChart, Synastry } from '@dodicisegni/core';
+  import type { CompositeChart, DavisonChart, Synastry } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
   import {
     fetchComposite,
+    fetchDavison,
     fetchSynastry,
     relationParameters,
     RequestError,
@@ -14,6 +15,7 @@
   import BirthForm from '#lib/components/BirthForm.svelte';
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
   import CompositeTable from '#lib/components/CompositeTable.svelte';
+  import DavisonTable from '#lib/components/DavisonTable.svelte';
   import LocationSearch from '#lib/components/LocationSearch.svelte';
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
@@ -32,6 +34,7 @@
 
   let synastry = $state<Synastry | null>(null);
   let composite = $state<CompositeChart | null>(null);
+  let davison = $state<DavisonChart | null>(null);
   let etichette = $state<string[]>([]);
   let avvertenze = $state<string[]>([]);
   let loading = $state(false);
@@ -57,14 +60,20 @@
     errorMessage = null;
     try {
       const parametri = relationParameters(primo, secondo, { houseSystem: 'placidus', minorAspects });
-      const [s, c] = await Promise.all([fetchSynastry(parametri, orbs), fetchComposite(parametri, residenza)]);
+      const [s, c, d] = await Promise.all([
+        fetchSynastry(parametri, orbs),
+        fetchComposite(parametri, residenza),
+        fetchDavison(parametri),
+      ]);
       if (numero !== ultima) return false;
       synastry = s.synastry;
       composite = c.composite;
+      davison = d.davison;
       etichette = s.places.map((p, i) => p?.label ?? (i === 0 ? 'Prima nascita' : 'Seconda nascita'));
       avvertenze = [
         ...avvertenzeColTema(s.synastry.warnings, s.charts[0].warnings),
         ...c.composite.warnings.filter((voce) => !s.synastry.warnings.includes(voce)),
+        ...[...d.davison.warnings, ...d.davison.chart.warnings].filter((voce) => !s.synastry.warnings.includes(voce)),
       ];
       return true;
     } catch (cause) {
@@ -72,6 +81,7 @@
       errorMessage = cause instanceof RequestError ? cause.message : 'Calcolo non riuscito.';
       synastry = null;
       composite = null;
+      davison = null;
       return false;
     } finally {
       if (numero === ultima) loading = false;
@@ -81,7 +91,7 @@
 
 <Meta
   titolo="Relazioni"
-  descrizione="Due temi a confronto: la sinastria di Tolomeo e di Davison, e il composito dei punti medi di Hand."
+  descrizione="Due temi a confronto: la sinastria di Tolomeo e di Davison, il composito dei punti medi di Hand e il tema di relazione di Davison."
 />
 
 <h1 class="nascosto">Relazioni</h1>
@@ -90,12 +100,13 @@
   <p>
     Due nascite a confronto, in due scuole tenute separate: Tolomeo guarda i luminari dei due
     temi per segno (<em>Tetrabiblos</em> IV.5), Davison gli aspetti fra tutti i punti, con orbite
-    strette che qui si possono cambiare (<em>Synastry</em>, 1977). Accanto, il composito dei punti
-    medi di Hand (<em>Planets in Composite</em>, 1975).
+    strette che qui si possono cambiare (<em>Synastry</em>, 1977). Accanto, due figure della coppia:
+    il composito dei punti medi di Hand (<em>Planets in Composite</em>, 1975) e il tema di relazione
+    di Davison, il cielo del punto medio nel tempo e nel luogo delle due nascite.
   </p>
   <p>
     Il sito non dice se una relazione funzionerà, e non dà punteggi: mostra i rapporti fra i due
-    cieli. <a href="/metodo#composito">Come si calcola il composito</a>.
+    cieli. Come si calcolano <a href="/metodo#composito">il composito</a> e <a href="/metodo#davison">il tema di Davison</a>.
   </p>
 </div>
 
@@ -161,10 +172,11 @@
   <p class="errore" role="alert">{errorMessage}</p>
 {/if}
 
-{#if synastry && composite}
+{#if synastry && composite && davison}
   <Risultato titolo={etichette.join(' e ')} meta="I è la prima nascita, II la seconda" {avvertenze}>
     <SynastryTables {synastry} />
     <CompositeTable {composite} />
+    <DavisonTable {davison} />
   </Risultato>
 {/if}
 

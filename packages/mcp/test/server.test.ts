@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i ventuno tool con descrizione e schema', async () => {
+  it('espone i ventidue tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -142,7 +142,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('compute_placidus');
     expect(names).toContain('compute_composite');
     expect(names).toContain('compute_synastry');
-    expect(names).toHaveLength(21);
+    expect(names).toContain('compute_davison');
+    expect(names).toHaveLength(22);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1099,6 +1100,31 @@ describe('compute_composite', () => {
     const { tools } = await client.listTools();
     const testo = tools.find((tool) => tool.name === 'compute_composite')?.description ?? '';
     expect(testo).toMatch(/chiedila/);
+    expect(testo).toMatch(/non dice se funzionerà/);
+  });
+});
+
+describe('compute_davison', () => {
+  it('dà la figura del punto medio, coi passi del metodo', async () => {
+    const r = await client.callTool({
+      name: 'compute_davison',
+      arguments: {
+        date: '1968-03-12', time: '14:30', location_id: ROMA_ID,
+        partner_date: '1975-07-20', partner_time: '06:15', partner_location_id: ROMA_ID,
+      },
+    });
+    const text = textOf(r);
+    expect(r.isError).toBeFalsy();
+    expect(text).toContain('TEMA DI DAVISON');
+    expect(text).toContain('Istante medio:');
+    expect(text).toContain("Correzione dell'ora:");
+    expect(text).toContain('Case: placidus');
+  });
+
+  it('la descrizione non fa inventare ore e non promette esiti', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'compute_davison')?.description ?? '';
+    expect(testo).toMatch(/non inventare un'ora/);
     expect(testo).toMatch(/non dice se funzionerà/);
   });
 });

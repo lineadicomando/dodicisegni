@@ -301,6 +301,7 @@ export {
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
+  formatDavisonCompact,
   formatSynastryCompact,
   formatPlacidusSecondaryCompact,
   formatPlacidusProgressionCompact,

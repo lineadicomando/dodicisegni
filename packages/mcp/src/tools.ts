@@ -21,6 +21,7 @@ import {
   computePlacidusProgression,
   computePlacidusSecondary,
   computeComposite,
+  computeDavison,
   computeSynastry,
   computeSky,
   computeTransits,
@@ -41,6 +42,7 @@ import {
   formatPlacidusProgressionCompact,
   formatPlacidusSecondaryCompact,
   formatCompositeCompact,
+  formatDavisonCompact,
   formatSynastryCompact,
   formatActiveTransitsCompact,
   formatHoraryCompact,
@@ -1319,7 +1321,7 @@ export function registerComputeComposite(server: McpServer, context: ToolContext
         'e Venere nel composito va letta come una congiunzione (Hand). Le case vogliono la residenza: chiedila, ' +
         'non usare uno dei luoghi di nascita al suo posto. Gli aspetti sono fra punti medi fermi, senza verso, ' +
         'con la convenzione delle orbite indicata (Hand non ne dà). Per il confronto dei due temi c\'è ' +
-        'compute_synastry. Il tema di Davison non è calcolato. Il ' +
+        'compute_synastry, e per il tema di relazione di Davison compute_davison. Il ' +
         'composito descrive la relazione come una carta, non dice se funzionerà.',
       inputSchema: {
         date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
@@ -1386,6 +1388,78 @@ export function registerComputeComposite(server: McpServer, context: ToolContext
           (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '') +
           (residenza?.label ? `Residenza: ${residenza.label}\n` : '');
         return ok(header + formatCompositeCompact(temaA, temaB, composite));
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerComputeDavison(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'compute_davison',
+    {
+      title: 'Calcola il tema di relazione di Davison fra due nascite',
+      description:
+        'Il tema di relazione di Ronald C. Davison (Synastry, 1983, cap. 9): una carta vera, il cielo di un ' +
+        'istante e di un luogo, non punti medi come il composito di compute_composite. L\'istante è il punto ' +
+        'medio fra le due nascite (p. 246), il luogo la media aritmetica delle due latitudini e delle due ' +
+        'longitudini (p. 247), che può cadere in mare; poi l\'ora si sposta perché il Medio Cielo cada sul ' +
+        'punto medio dei due Medi Cieli natali, quello più vicino al Medio Cielo dell\'istante medio (p. 247). ' +
+        'La risposta dà i passi (luogo medio, istante medio, Medio Cielo voluto, minuti di correzione) e la ' +
+        'figura: corpi, case di Placido (il sistema di Davison) se non chiedi altro, aspetti. Con un\'ora di ' +
+        'nascita ignota non c\'è correzione e la figura non ha case: non inventare un\'ora per averle. Il luogo ' +
+        'medio non è un luogo da cercare con search_location. Il tema descrive la relazione come una carta, ' +
+        'non dice se funzionerà.',
+      inputSchema: {
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
+        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
+        location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
+        timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
+        partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
+        partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm. Senza, niente correzione né case.'),
+        partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
+        partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
+        partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
+        partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
+        house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Sistema delle case della figura. Default: placidus, quello di Davison.'),
+        ...ORB_CONVENTION_SCHEMA,
+        format: z.enum(['compact', 'json']).optional().describe('compact (default): tabella densa. json: i due temi e il tema di Davison.'),
+      },
+    },
+    async (args) => {
+      try {
+        const primo = resolvePlace(args, context);
+        if ('error' in primo) return fail(primo.error);
+        const secondo = resolvePlace(
+          {
+            location_id: args.partner_location_id,
+            latitude: args.partner_latitude,
+            longitude: args.partner_longitude,
+            timezone: args.partner_timezone,
+          },
+          context,
+        );
+        if ('error' in secondo) return fail(`Seconda nascita: ${secondo.error}`);
+
+        const options: ChartOptions = {};
+        if (args.orb_convention) options.orbConvention = args.orb_convention;
+        if (args.house_system) options.houseSystem = args.house_system;
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        const a: BirthData = { date: args.date, latitude: primo.latitude, longitude: primo.longitude, timezone: primo.timezone };
+        if (args.time !== undefined) a.time = args.time;
+        const b: BirthData = { date: args.partner_date, latitude: secondo.latitude, longitude: secondo.longitude, timezone: secondo.timezone };
+        if (args.partner_time !== undefined) b.time = args.partner_time;
+        const temaA = computeNatalChart(a, options);
+        const temaB = computeNatalChart(b, options);
+
+        const davison = computeDavison(temaA, temaB, options);
+        if (args.format === 'json') return ok(JSON.stringify({ charts: [temaA, temaB], davison }, null, 2));
+        const header =
+          (primo.label ? `Primo luogo: ${primo.label}\n` : '') + (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '');
+        return ok(header + formatDavisonCompact(temaA, temaB, davison));
       } catch (error) {
         return fail(describeError(error));
       }

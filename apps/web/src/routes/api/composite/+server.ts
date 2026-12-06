@@ -26,7 +26,7 @@ import type { RequestHandler } from './$types';
  *   `residenceLatitude`. Senza, il composito non ha case.
  * - `houseSystem`: default `koch`, il sistema degli esempi di Hand.
  *
- * Il tema di Davison non c'è ancora. Le due date di nascita viaggiano
+ * Il tema di Davison è su `/api/davison`. Le due date di nascita viaggiano
  * nell'indirizzo: la risposta si conserva solo nella cache privata.
  * `format=compact` dà la tabella di testo del server MCP.
  */

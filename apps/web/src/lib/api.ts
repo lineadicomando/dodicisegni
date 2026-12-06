@@ -26,6 +26,7 @@ import type {
   Profections,
   PrimaryDirections,
   CompositeChart,
+  DavisonChart,
   Synastry,
   PlacidusProgression,
   PlacidusSecondary,
@@ -624,6 +625,12 @@ export interface CompositeResponse {
   residence?: { label: string; refined: boolean };
 }
 
+export interface DavisonResponse {
+  charts: [NatalChart, NatalChart];
+  davison: DavisonChart;
+  places: Array<{ label: string; refined: boolean } | undefined>;
+}
+
 /** Le orbite di Davison che chi consulta può cambiare. */
 export interface DavisonOrbsInput {
   major: number;
@@ -632,7 +639,7 @@ export interface DavisonOrbsInput {
 }
 
 /**
- * I parametri delle due rotte delle relazioni: la prima nascita come il tema,
+ * I parametri delle rotte delle relazioni: la prima nascita come il tema,
  * la seconda coi nomi `partner…`. Il luogo della seconda viaggia col suo
  * `partnerLocationId`, che dà anche il fuso.
  */
@@ -762,4 +769,9 @@ function messageOf(body: unknown): string | null {
   if (typeof body !== 'object' || body === null) return null;
   const message = (body as { message?: unknown }).message;
   return typeof message === 'string' && message !== '' ? message : null;
+}
+
+/** Il tema di Davison: le case sono di Placido, il suo sistema, come i parametri delle relazioni le danno. */
+export async function fetchDavison(parameters: URLSearchParams, signal?: AbortSignal): Promise<DavisonResponse> {
+  return request<DavisonResponse>(`/api/davison?${parameters}`, 'Calcolo del tema di Davison non riuscito', signal);
 }

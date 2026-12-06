@@ -132,7 +132,7 @@ export function sitemapXml(origin: string): string {
 /**
  * `robots.txt`: una sola porta chiusa, e l'indirizzo della sitemap.
  *
- * **`/api` fuori.** Sono ventuno endpoint, ventitré con la vedica accesa, dati e disegni: non hanno niente
+ * **`/api` fuori.** Sono ventidue endpoint, ventiquattro con la vedica accesa, dati e disegni: non hanno niente
  * da fare in un indice, e un crawler che li segue spende su di essi i passaggi
  * che avrebbe dato alle pagine. Non è una misura di riservatezza — quelle
  * chiamate portano data, ora e luogo di nascita, ma `robots.txt` è un file
