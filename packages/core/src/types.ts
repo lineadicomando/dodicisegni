@@ -2699,3 +2699,99 @@ export interface ElectionResult {
    */
   warnings: string[];
 }
+
+/**
+ * Il corpo che torna: `solare` è la rivoluzione dell'anno (Lilly, cap.
+ * CLXXII), `lunare` quella del mese (Morin, *Astrologia Gallica* XXIII.9).
+ */
+export type ReturnKind = 'solare' | 'lunare';
+
+/**
+ * Dove si erige la figura del ritorno. L'istante è lo stesso ovunque; cambiano
+ * assi e case.
+ *
+ * - `nascita`: il luogo di nascita, l'uso comune che Morin riferisce e quello
+ *   dell'esempio di Lilly;
+ * - `presenza`: il luogo in cui il nativo si trova al ritorno, la regola di
+ *   Morin.
+ */
+export type ReturnPlaceConvention = 'nascita' | 'presenza';
+
+export interface ReturnRequest {
+  kind: ReturnKind;
+  /** Solare: l'anno civile del ritorno, quello in cui cade il compleanno. */
+  year?: number;
+  /**
+   * Lunare: il giorno, `YYYY-MM-DD` nel fuso del luogo della figura, dalla cui
+   * mezzanotte si cerca il primo ritorno della Luna.
+   */
+  from?: string;
+  /** Il luogo dove il nativo si trova al ritorno (Morin). Omesso: quello di nascita. */
+  place?: Place & { timezone: string };
+}
+
+/** Il luogo della figura, con la convenzione che l'ha scelto. */
+export interface ReturnPlace extends Place {
+  timezone: string;
+  convention: ReturnPlaceConvention;
+  /** Chi la usa, con la pagina. */
+  source: string;
+}
+
+/**
+ * Un pianeta della rivoluzione rispetto ai luoghi radicali (Lilly, cap.
+ * CLXXIII, pp. 738-740). Lilly non dà un'orbita: qui ci sono gli archi, e chi
+ * legge decide quando un pianeta è «sul» luogo.
+ */
+export interface PlanetReturn {
+  body: BodyId;
+  /** Arco dal proprio luogo radicale, rivoluzione meno radix, in (−180, 180]. */
+  ownArc: number;
+  /** Il luogo radicale più vicino fra quelli dei sette, e l'arco da esso, come sopra. */
+  nearest: { body: BodyId; arc: number };
+}
+
+/**
+ * La figura di un ritorno del Sole o della Luna alla longitudine radicale.
+ *
+ * `chart` è un tema come quello natale, eretto all'istante del ritorno (in
+ * `chart.time`, al secondo) nel luogo di `place`: ha i suoi corpi, le sue
+ * case e la sua Parte di Fortuna. Accanto, ciò che il ritorno ha in più: la
+ * Parte di Fortuna di Lilly, i luoghi radicali nelle case della rivoluzione e
+ * i ritorni dei pianeti. Nessun giudizio.
+ */
+export interface ReturnChart {
+  kind: ReturnKind;
+  body: 'sole' | 'luna';
+  /** La scuola del ritorno, con la pagina. */
+  source: string;
+  /** La longitudine radicale del corpo, tropicale: quella a cui torna. */
+  natalLongitude: number;
+  /** Ciò che è stato chiesto: l'anno della solare o il giorno da cui si è cercata la lunare. */
+  request: { year?: number; from?: string };
+  place: ReturnPlace;
+  chart: NatalChart;
+  /**
+   * La Parte di Fortuna della rivoluzione secondo Lilly (p. 736): Ascendente
+   * della rivoluzione più Luna radicale meno Sole radicale, senza inversione
+   * notturna. Solo per la solare, e solo con l'ora di nascita.
+   */
+  lillyPartOfFortune?: ChartPoint & { source: string };
+  /**
+   * I luoghi radicali nelle case della rivoluzione, e l'Ascendente della
+   * rivoluzione nelle case del radix (Lilly, p. 737). Solo per la solare, e
+   * solo con l'ora di nascita, che dà le case a tutte e due le figure.
+   */
+  houseOverlay?: {
+    ascendantInRadix: number;
+    radixBodies: Array<{ id: BodyId; house: number }>;
+    source: string;
+  };
+  /**
+   * I sette della rivoluzione sui luoghi radicali dei sette (Lilly, cap.
+   * CLXXIII). Solo per la solare: la lunare è di Morin, e le due scuole non si
+   * mescolano.
+   */
+  planetReturns?: { source: string; planets: PlanetReturn[] };
+  warnings: string[];
+}

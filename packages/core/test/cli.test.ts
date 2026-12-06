@@ -54,6 +54,8 @@ describe('ogni comando rifiuta ciò che non legge', () => {
     [['--sky', '--corso', 'luna', ...ISTANTE, '--zodiaco', 'siderale'], '--zodiaco', '--sky --corso'],
     [['--sky', '--corso', 'luna', ...ISTANTE, '--dignita', 'lilly'], '--dignita', '--sky --corso'],
     [['--sky', ...ISTANTE, '--fortuna', 'diurna'], '--fortuna', '--sky'],
+    [[...NASCITA, '--rivoluzione', 'solare', '--figura', '--svg', join(cartella, 'x.svg')], '--figura', '--rivoluzione'],
+    [[...NASCITA, '--rivoluzione', 'lunare', '--at', '12:00'], '--at', '--rivoluzione'],
   ])('%j', async (argomenti, quali, perche) => {
     const { out, err, codice } = await cli(...argomenti);
     expect(codice).toBe(2);
@@ -81,6 +83,8 @@ describe('ogni comando rifiuta ciò che non legge', () => {
       ['--sky', '--corso', 'luna', ...ISTANTE, '--json'],
       [...FIGURA, '--derivata', '3', '--linea', ...svg('e.svg')],
       ['--elezione', ...ARCO, ...LUOGO, '--reggitori', 'giove,venere', '--senza-vuoti'],
+      [...NASCITA, '--rivoluzione', 'solare', '--anno', '2027', '--houses', 'regiomontano', '--dignita', 'lilly', ...svg('h.svg')],
+      [...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01', '--presenza-lat', '-33.9', '--presenza-lon', '-74', '--presenza-tz', 'America/Santiago', '--json'],
     ]) {
       const { out, err, codice } = await cli(...argomenti);
       expect(codice, `${argomenti.join(' ')}\n${err}`).toBe(0);
@@ -107,6 +111,44 @@ describe('ogni comando rifiuta ciò che non legge', () => {
   it('i colori e la larghezza vogliono il disegno che li usa', async () => {
     expect((await cli(...NASCITA, '--tema', 'scuro')).err).toContain('aggiungi --svg o --png');
     expect((await cli(...NASCITA, '--larghezza', '800', '--svg', join(cartella, 'y.svg'))).err).toContain('aggiungi --png');
+  });
+});
+
+describe('le rivoluzioni', () => {
+  it('dicono che cosa torna, dove e secondo chi', async () => {
+    const solare = await cli(...NASCITA, '--rivoluzione', 'solare', '--anno', '2027');
+    expect(solare.codice).toBe(0);
+    expect(solare.out).toMatch(/^RIVOLUZIONE SOLARE — 2027-03-1\d \d{2}:\d{2}:\d{2}/);
+    expect(solare.out).toContain('Luogo: nascita');
+    expect(solare.out).toContain('FORTUNA DI LILLY');
+
+    const lunare = await cli(...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01', '--presenza-lat', '45.46', '--presenza-lon', '9.19', '--presenza-tz', 'Europe/Rome');
+    expect(lunare.codice).toBe(0);
+    expect(lunare.out).toContain('RIVOLUZIONE LUNARE');
+    expect(lunare.out).toContain('Luogo: presenza');
+    expect(lunare.out).toContain('45.4600N');
+    expect(lunare.out).not.toContain('FORTUNA DI LILLY');
+  });
+
+  it.each([
+    [['--rivoluzione', 'mensile'], '"solare" oppure "lunare"'],
+    [['--rivoluzione', 'solare', '--on', '2027-01-01'], '--anno'],
+    [['--rivoluzione', 'lunare', '--anno', '2027'], '--on'],
+    [['--rivoluzione', 'solare', '--presenza-lat', '45'], 'vanno insieme'],
+    [['--rivoluzione', 'solare', '--anno', 'prossimo'], 'non è un anno'],
+    [['--rivoluzione', 'solare', '--transits'], 'figura a sé'],
+    [['--anno', '2027'], 'richiede --rivoluzione'],
+    [['--presenza-tz', 'UTC'], 'richiede --rivoluzione'],
+  ])('rifiutano %j', async (argomenti, perche) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(perche);
+  });
+
+  it('un anno prima della nascita è un errore del motore', async () => {
+    const { err, codice } = await cli(...NASCITA, '--rivoluzione', 'solare', '--anno', '1900');
+    expect(codice).toBe(1);
+    expect(err).toContain('Errore [DATA_NON_VALIDA]');
   });
 });
 

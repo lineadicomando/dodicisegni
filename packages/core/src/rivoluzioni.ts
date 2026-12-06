@@ -1,0 +1,353 @@
+import { DateTime, IANAZone } from 'luxon';
+import { computeChartAt } from './chart.js';
+import { LILLY_PLANETS } from './dignita-lilly.js';
+import { ChartError } from './errors.js';
+import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
+import { houseOf } from './houses.js';
+import { degreeInSign, normalize360, signedDifference, signOf } from './math.js';
+import { validatePlace } from './place.js';
+import { resolveTime } from './time.js';
+import type {
+  BirthData,
+  BodyId,
+  ChartOptions,
+  NatalChart,
+  PlanetReturn,
+  ResolvedTime,
+  ReturnChart,
+  ReturnPlace,
+  ReturnPlaceConvention,
+  ReturnRequest,
+} from './types.js';
+
+/**
+ * Le rivoluzioni: il ritorno del Sole, o della Luna, alla longitudine che
+ * aveva alla nascita, e la figura eretta in quell'istante.
+ *
+ * - La **solare** è di Lilly (*Christian Astrology*, 1647, cap. CLXXII,
+ *   pp. 734-736): «the returne of the ☉ to that very poynt wherein at the
+ *   Radix … he was». Le «due correzioni» di Morin (*Astrologia Gallica*,
+ *   1661, XXIII.5, p. 602), l'equazione del tempo e la differenza dei
+ *   meridiani, sono già nel calcolo in Tempo Universale.
+ * - La **lunare** è di Morin (XXIII.9, p. 634), che Lilly non tratta: la Luna
+ *   torna al suo luogo «in Ecliptica, non habita ratione ejus latitudinis
+ *   radicalis», cioè in longitudine.
+ *
+ * Il luogo ha due convenzioni nominate (`ReturnPlaceConvention`), e la
+ * risposta dice quale ha eretto la figura. Lo zodiaco è il tropicale dei due
+ * autori: la rivoluzione siderale non ha ancora un autore in questo motore.
+ *
+ * Niente `async`: la catena passa dal modulo nativo (vedi `CLAUDE.md`).
+ */
+
+export const SOLAR_RETURN_SOURCE =
+  'Lilly, Christian Astrology (1647), cap. CLXXII, pp. 734-736';
+export const LUNAR_RETURN_SOURCE =
+  'Morin, Astrologia Gallica (1661), libro XXIII, cap. 9, p. 634';
+export const RETURN_PLACE_SOURCES: Readonly<Record<ReturnPlaceConvention, string>> = {
+  nascita:
+    "il luogo di nascita: l'uso comune («Neoterici … ad latitudinem loci natalitii»), " +
+    'Morin, Astrologia Gallica (1661), XXIII.4, p. 600; e l\'esempio di Lilly, Christian ' +
+    'Astrology (1647), p. 735, alla latitudine della natività',
+  presenza:
+    'il luogo dove il nativo si trova al ritorno («ego autem ad latitudinem loci in quo ' +
+    'reperitur Natus»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600',
+};
+export const LILLY_RETURN_FORTUNE_SOURCE =
+  'Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale';
+export const LILLY_RETURN_OVERLAY_SOURCE = 'Lilly, Christian Astrology (1647), p. 737';
+export const LILLY_PLANET_RETURNS_SOURCE =
+  'Lilly, Christian Astrology (1647), cap. CLXXIII, pp. 738-740 (nessuna orbita data)';
+
+/** Moto medio della Luna, gradi al giorno: serve solo alla prima stima. */
+const MEAN_LUNAR_MOTION = 13.176;
+/** Il mese siderale in giorni: il passo per scavalcare un ritorno già passato. */
+const SIDEREAL_MONTH = 27.321_66;
+/** L'anno tropico in giorni: la prima stima della solare. */
+const TROPICAL_YEAR = 365.242_19;
+/** Un millisecondo, in giorni: la ricerca si ferma quando il passo è più corto. */
+const PRECISION_DAYS = 1 / 86_400_000;
+
+/**
+ * Calcola la rivoluzione solare di un anno o la lunare che segue un giorno.
+ *
+ * Prende il tema e non i dati di nascita, come `computeTransits`: il luogo
+ * radicale a cui il corpo torna è quello del tema che si ha sotto gli occhi.
+ * Le opzioni sono quelle della figura (case, orbite, dignità): il sistema di
+ * case, se non è detto, è quello del tema.
+ *
+ * @example
+ * ```ts
+ * const natal = computeNatalChart(nascita);
+ * const solare = computeReturn(natal, { kind: 'solare', year: 2027 });
+ * ```
+ */
+export function computeReturn(
+  natal: NatalChart,
+  request: ReturnRequest,
+  options: ChartOptions = {},
+): ReturnChart {
+  if (natal.zodiac !== 'tropicale' || (options.zodiac !== undefined && options.zodiac !== 'tropicale')) {
+    throw new ChartError(
+      'ZODIACO_NON_TROPICALE',
+      'Le rivoluzioni si calcolano nello zodiaco tropicale, quello di Lilly e di Morin: ' +
+        'la rivoluzione siderale non ha ancora un autore in questo motore.',
+    );
+  }
+  const kind: unknown = request.kind;
+  if (kind !== 'solare' && kind !== 'lunare') {
+    throw new ChartError('DATA_NON_VALIDA', `Rivoluzione "${String(kind)}" sconosciuta: ammesse solare e lunare.`);
+  }
+
+  const bodyId = kind === 'solare' ? 'sole' : 'luna';
+  const radical = natal.bodies.find((body) => body.id === bodyId);
+  if (!radical) {
+    throw new ChartError(
+      'CORPO_SCONOSCIUTO',
+      `La rivoluzione ${kind} vuole ${kind === 'solare' ? 'il Sole' : 'la Luna'} fra i corpi del tema.`,
+    );
+  }
+
+  const place = returnPlace(natal, request.place);
+  const context = initEphemeris(options.ephemerisPath);
+  const warnings: string[] = [];
+
+  const julianDay =
+    kind === 'solare'
+      ? solarReturn(natal, radical.longitude, request.year, context)
+      : lunarReturn(natal, radical.longitude, request.from, place.timezone, context);
+
+  const timeKnown = natal.time.timeKnown;
+  if (!timeKnown) {
+    warnings.push(
+      `Ora di nascita ignota: ${kind === 'solare' ? 'il Sole radicale è quello' : 'la Luna radicale è quella'} ` +
+        "di mezzogiorno, e l'istante del ritorno può scostarsi di circa dodici ore. La figura non ha " +
+        'case, assi né Parte di Fortuna.',
+    );
+  }
+
+  const { birth, time } = figureMoment(julianDay, place, timeKnown);
+  const chart = computeChartAt(
+    birth,
+    { ...options, zodiac: 'tropicale', houseSystem: options.houseSystem ?? natal.houseSystem },
+    {
+      resolution: { time, warnings: [] },
+      missingTimeWarning:
+        'Figura senza case: senza ora di nascita il ritorno non ha un istante abbastanza certo per gli assi.',
+    },
+  );
+
+  const result: ReturnChart = {
+    kind,
+    body: bodyId,
+    source: kind === 'solare' ? SOLAR_RETURN_SOURCE : LUNAR_RETURN_SOURCE,
+    natalLongitude: radical.longitude,
+    request: kind === 'solare' ? { year: request.year } : { from: request.from },
+    place,
+    chart,
+    warnings,
+  };
+
+  if (kind === 'solare') {
+    Object.assign(result, lillyAdditions(natal, chart));
+  }
+
+  return result;
+}
+
+/** Il luogo della figura: quello dove il nativo si trova, se dato, o quello di nascita. */
+function returnPlace(natal: NatalChart, presence: ReturnRequest['place']): ReturnPlace {
+  if (presence === undefined) {
+    return {
+      latitude: natal.input.latitude,
+      longitude: natal.input.longitude,
+      timezone: natal.input.timezone,
+      convention: 'nascita',
+      source: RETURN_PLACE_SOURCES.nascita,
+    };
+  }
+  validatePlace(presence);
+  if (!IANAZone.isValidZone(presence.timezone)) {
+    throw new ChartError(
+      'FUSO_ORARIO_NON_VALIDO',
+      `Fuso orario "${presence.timezone}" sconosciuto: atteso un identificatore IANA, es. Europe/Rome.`,
+    );
+  }
+  return {
+    latitude: presence.latitude,
+    longitude: presence.longitude,
+    timezone: presence.timezone,
+    convention: 'presenza',
+    source: RETURN_PLACE_SOURCES.presenza,
+  };
+}
+
+/** Il ritorno del Sole intorno al compleanno di `year`. */
+function solarReturn(
+  natal: NatalChart,
+  target: number,
+  year: number | undefined,
+  context: EphemerisContext,
+): number {
+  const birthYear = Number(natal.input.date.slice(0, 4));
+  if (year === undefined || !Number.isInteger(year) || year <= birthYear || year > 9999) {
+    throw new ChartError(
+      'DATA_NON_VALIDA',
+      `La rivoluzione solare vuole un anno intero dopo quello di nascita (${birthYear}), al più 9999.`,
+    );
+  }
+  // Un anno tropico per anno compiuto: il Sole è a meno di un grado dal suo
+  // luogo, e la ricerca non può prendere il ritorno di un altro anno.
+  return converge('sole', target, natal.time.julianDayUT + (year - birthYear) * TROPICAL_YEAR, context);
+}
+
+/** Il primo ritorno della Luna dalla mezzanotte di `from`, nel fuso della figura. */
+function lunarReturn(
+  natal: NatalChart,
+  target: number,
+  from: string | undefined,
+  timezone: string,
+  context: EphemerisContext,
+): number {
+  if (from === undefined) {
+    throw new ChartError('DATA_NON_VALIDA', 'La rivoluzione lunare vuole il giorno da cui cercarla.');
+  }
+  const start = resolveTime({ date: from, time: '00:00', timezone }).time.julianDayUT;
+  if (start < natal.time.julianDayUT) {
+    throw new ChartError(
+      'DATA_NON_VALIDA',
+      `Il giorno ${from} viene prima della nascita: il primo ritorno della Luna si cerca dopo.`,
+    );
+  }
+
+  const moon = moonAt(start, context);
+  const guess = start + normalize360(target - moon.longitude) / MEAN_LUNAR_MOTION;
+  let julianDay = converge('luna', target, guess, context);
+  // La stima può cadere sul ritorno di poco prima della mezzanotte: si passa al seguente.
+  if (julianDay < start) julianDay = converge('luna', target, julianDay + SIDEREAL_MONTH, context);
+  return julianDay;
+}
+
+function moonAt(julianDay: number, context: EphemerisContext): { longitude: number; speed: number } {
+  const body = computeBodies(julianDay, ['luna'], context).bodies[0];
+  if (!body) throw new ChartError('ERRORE_EFFEMERIDI', 'La Luna non è calcolabile per questo istante.');
+  return body;
+}
+
+/**
+ * L'istante in cui il corpo è alla longitudine `target`, col metodo di
+ * Newton dalla stima: Sole e Luna non sono mai retrogradi, e la velocità non
+ * si annulla. Si ferma al millisecondo; l'istante si scrive al secondo.
+ */
+function converge(bodyId: 'sole' | 'luna', target: number, guess: number, context: EphemerisContext): number {
+  let julianDay = guess;
+  for (let step = 0; step < 50; step += 1) {
+    const body = computeBodies(julianDay, [bodyId], context).bodies[0];
+    if (!body || body.speed <= 0) {
+      throw new ChartError('ERRORE_EFFEMERIDI', `Il ritorno non è calcolabile: ${bodyId} senza posizione.`);
+    }
+    const delta = signedDifference(target, body.longitude) / body.speed;
+    julianDay += delta;
+    if (Math.abs(delta) < PRECISION_DAYS) return julianDay;
+  }
+  throw new ChartError('ERRORE_EFFEMERIDI', 'La ricerca del ritorno non converge.');
+}
+
+/**
+ * L'istante del ritorno come lo vuole un tema: la data e l'ora da parete nel
+ * fuso del luogo, al secondo, e il giorno giuliano trovato, che è quello con
+ * cui la figura si calcola. Da UTC al fuso non c'è ambiguità; all'indietro sì,
+ * nell'ora che il ritorno all'ora solare ripete.
+ */
+function figureMoment(
+  julianDay: number,
+  place: ReturnPlace,
+  timeKnown: boolean,
+): { birth: BirthData; time: ResolvedTime } {
+  const millis = Math.round(((julianDay - 2440587.5) * 86_400_000) / 1000) * 1000;
+  const utc = DateTime.fromMillis(millis, { zone: 'utc' });
+  const local = utc.setZone(place.timezone);
+
+  const birth: BirthData = {
+    date: local.toFormat('yyyy-MM-dd'),
+    timezone: place.timezone,
+    latitude: place.latitude,
+    longitude: place.longitude,
+  };
+  if (timeKnown) birth.time = local.toFormat('HH:mm:ss');
+
+  return {
+    birth,
+    time: {
+      julianDayUT: julianDay,
+      utc: utc.toISO({ suppressMilliseconds: true }) ?? '',
+      local: local.toISO({ suppressMilliseconds: true }) ?? '',
+      offsetMinutes: local.offset,
+      timeKnown,
+    },
+  };
+}
+
+/**
+ * La Parte di Fortuna di una rivoluzione secondo Lilly (p. 736): «substract
+ * the place of the ☉ in the Radix from the place of the ☽ in the Radix, and
+ * adde unto what remaines the Signe ascending in the Revolution». I luminari
+ * sono quelli del radix, e non c'è inversione notturna.
+ */
+export function lillyReturnFortune(revolutionAscendant: number, radixMoon: number, radixSun: number): number {
+  return normalize360(revolutionAscendant + radixMoon - radixSun);
+}
+
+/** Ciò che Lilly aggiunge alla figura solare: la sua ⊗, le case incrociate, i ritorni dei pianeti. */
+function lillyAdditions(
+  natal: NatalChart,
+  chart: NatalChart,
+): Pick<ReturnChart, 'lillyPartOfFortune' | 'houseOverlay' | 'planetReturns'> {
+  const additions: Pick<ReturnChart, 'lillyPartOfFortune' | 'houseOverlay' | 'planetReturns'> = {};
+  const radix = (id: BodyId) => natal.bodies.find((body) => body.id === id);
+
+  const sun = radix('sole');
+  const moon = radix('luna');
+  if (chart.angles && sun && moon) {
+    const longitude = lillyReturnFortune(chart.angles.ascendant, moon.longitude, sun.longitude);
+    const house = houseOf(longitude, chart.houses);
+    additions.lillyPartOfFortune = {
+      longitude,
+      sign: signOf(longitude),
+      signDegree: degreeInSign(longitude),
+      ...(house !== undefined ? { house } : {}),
+      source: LILLY_RETURN_FORTUNE_SOURCE,
+    };
+  }
+
+  if (chart.angles && natal.houses.length === 12 && chart.houses.length === 12) {
+    const ascendantInRadix = houseOf(chart.angles.ascendant, natal.houses);
+    if (ascendantInRadix !== undefined) {
+      additions.houseOverlay = {
+        ascendantInRadix,
+        radixBodies: natal.bodies.flatMap((body) => {
+          const house = houseOf(body.longitude, chart.houses);
+          return house === undefined ? [] : [{ id: body.id, house }];
+        }),
+        source: LILLY_RETURN_OVERLAY_SOURCE,
+      };
+    }
+  }
+
+  const seven = LILLY_PLANETS.flatMap((id) => {
+    const natalBody = radix(id);
+    const returned = chart.bodies.find((body) => body.id === id);
+    return natalBody && returned ? [{ id, natal: natalBody.longitude, returned: returned.longitude }] : [];
+  });
+  const planets: PlanetReturn[] = seven.map(({ id, natal: own, returned }) => {
+    let nearest = { body: id as BodyId, arc: signedDifference(returned, own) };
+    for (const other of seven) {
+      const arc = signedDifference(returned, other.natal);
+      if (Math.abs(arc) < Math.abs(nearest.arc)) nearest = { body: other.id, arc };
+    }
+    return { body: id, ownArc: signedDifference(returned, own), nearest };
+  });
+  if (planets.length > 0) additions.planetReturns = { source: LILLY_PLANET_RETURNS_SOURCE, planets };
+
+  return additions;
+}

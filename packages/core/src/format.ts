@@ -60,6 +60,7 @@ import type {
   LillyStar,
   Zodiac,
   ZodiacOptions,
+  ReturnChart,
   GrahaStates,
   GrahaArudhas,
 } from './types.js';
@@ -216,6 +217,63 @@ export function formatTransitsCompact(natal: NatalChart, transits: TransitChart)
 
   lines.push(...warningLines(transits.warnings, natal.warnings));
 
+  return lines.join('\n');
+}
+
+/**
+ * Rende una rivoluzione: la figura del ritorno come un tema, preceduta da che
+ * cosa torna, quando e dove, e seguita da ciò che Lilly aggiunge alla solare.
+ */
+export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string {
+  const { chart, place } = ret;
+  const corpo = ret.kind === 'solare' ? 'del Sole' : 'della Luna';
+  const quando = chart.time.timeKnown
+    ? `${chart.input.date} ${chart.input.time} (${clockLabel(chart.input.timezone, chart.time)})`
+    : `${chart.input.date} (istante incerto: ora di nascita ignota)`;
+  const chiesto = ret.kind === 'solare' ? `anno ${ret.request.year}` : `primo ritorno dal ${ret.request.from}`;
+
+  const lines = [
+    `RIVOLUZIONE ${ret.kind.toUpperCase()} — ${quando} — ${formatPlace(place)}`,
+    birthLine(natal),
+    `Ritorno ${corpo} a ${formatZodiacal(ret.natalLongitude)} (${chiesto}) | ${ret.source}`,
+    `Luogo: ${place.convention} — ${place.source}`,
+  ];
+
+  // La figura è un tema: se ne toglie solo la riga di testa, detta sopra, e le
+  // avvertenze, che vanno in fondo con quelle del ritorno.
+  lines.push(...formatChartCompact({ ...chart, warnings: [] }).split('\n').slice(1));
+
+  if (ret.lillyPartOfFortune) {
+    const fortuna = ret.lillyPartOfFortune;
+    lines.push(
+      '',
+      'FORTUNA DI LILLY',
+      `${formatZodiacal(fortuna.longitude)}${fortuna.house !== undefined ? `  casa ${fortuna.house}` : ''}  (${fortuna.source})`,
+    );
+  }
+  if (ret.houseOverlay) {
+    const { ascendantInRadix, radixBodies, source } = ret.houseOverlay;
+    lines.push(
+      '',
+      `IL RADIX NELLA RIVOLUZIONE (${source})`,
+      `Ascendente della rivoluzione nella casa ${ascendantInRadix} del radix`,
+      ...radixBodies.map(({ id, house }) => `${nameOf(natal, id).padEnd(11)} radicale nella casa ${house} della rivoluzione`),
+    );
+  }
+  if (ret.planetReturns) {
+    const segno = (arc: number): string => `${arc < 0 ? '-' : '+'}${formatDegrees(Math.abs(arc))}`;
+    lines.push(
+      '',
+      `I PIANETI SUI LUOGHI RADICALI (${ret.planetReturns.source}; arco = rivoluzione − radix)`,
+      ...ret.planetReturns.planets.map(
+        ({ body, ownArc, nearest }) =>
+          `${bodyName(body).padEnd(11)} dal suo luogo ${segno(ownArc).padStart(8)}` +
+          (nearest.body === body ? '' : `  |  più vicino: ${bodyName(nearest.body)} ${segno(nearest.arc)}`),
+      ),
+    );
+  }
+
+  lines.push(...warningLines([...ret.warnings, ...chart.warnings], natal.warnings));
   return lines.join('\n');
 }
 

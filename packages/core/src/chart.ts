@@ -12,7 +12,7 @@ import { natalOrbConvention, orbConventionInfo } from './orbite.js';
 import { validatePlace } from './place.js';
 import { chartSect, computePartOfFortune } from './points.js';
 import { localSiderealTime } from './sidereal.js';
-import { resolveTime } from './time.js';
+import { resolveTime, type TimeResolution } from './time.js';
 import type {
   Angles,
   BirthData,
@@ -42,6 +42,30 @@ import type {
  * ```
  */
 export function computeNatalChart(birth: BirthData, options: ChartOptions = {}): NatalChart {
+  return computeChartAt(birth, options);
+}
+
+/**
+ * Un istante già risolto, al posto dell'ora da convertire: è la figura di una
+ * rivoluzione, il cui istante è il giorno giuliano trovato dalla ricerca e non
+ * un'ora da parete. Ripassarlo per un'ora scritta lo sposterebbe dove l'ora
+ * locale è ambigua, e lo arrotonderebbe al secondo.
+ */
+export interface ResolvedInstant {
+  resolution: TimeResolution;
+  /** L'avviso al posto di quello dell'ora di nascita mancante, se l'ora manca. */
+  missingTimeWarning: string;
+}
+
+/**
+ * Il tema di `computeNatalChart`, con l'istante già risolto se chi chiama lo
+ * ha (`rivoluzioni.ts`). Non è nell'indice del pacchetto.
+ */
+export function computeChartAt(
+  birth: BirthData,
+  options: ChartOptions = {},
+  instant?: ResolvedInstant,
+): NatalChart {
   validatePlace(birth);
 
   const houseSystem = options.houseSystem ?? 'placidus';
@@ -62,15 +86,16 @@ export function computeNatalChart(birth: BirthData, options: ChartOptions = {}):
   // Il contesto siderale è una copia: quello in cache resta tropicale, e il
   // tema dopo questo non eredita i suoi flag.
   const context = zodiacContext(initEphemeris(options.ephemerisPath), options);
-  const { time, warnings: timeWarnings } = resolveTime(birth);
+  const { time, warnings: timeWarnings } = instant?.resolution ?? resolveTime(birth);
   const { bodies, warnings: bodyWarnings, mode } = computeBodies(time.julianDayUT, bodyIds, context);
 
   const warnings = [...context.warnings, ...timeWarnings, ...bodyWarnings];
 
   if (!time.timeKnown) {
     warnings.push(
-      'Ora di nascita non fornita: la carta è calcolata a mezzogiorno locale. ' +
-        'Case, assi e posizione della Luna sono indicativi.',
+      instant?.missingTimeWarning ??
+        'Ora di nascita non fornita: la carta è calcolata a mezzogiorno locale. ' +
+          'Case, assi e posizione della Luna sono indicativi.',
     );
   }
 

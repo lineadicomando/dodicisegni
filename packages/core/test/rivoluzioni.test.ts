@@ -1,0 +1,273 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { computeNatalChart } from '../src/chart.js';
+import { ChartError } from '../src/errors.js';
+import { resetEphemerisCache } from '../src/ephemeris.js';
+import { signedDifference } from '../src/math.js';
+import { computeReturn, lillyReturnFortune } from '../src/rivoluzioni.js';
+import type { BirthData, NatalChart } from '../src/types.js';
+
+const NO_EPHE_DIR = '/tmp/dodicisegni-cartella-inesistente';
+
+afterEach(resetEphemerisCache);
+
+/**
+ * Il Mercante di Lilly (*Christian Astrology*, p. 500): nato il 19 settembre
+ * 1616 giuliano, cioè il 29 gregoriano, alle 2h 24m 30s dopo mezzogiorno, a
+ * 53° di latitudine; il meridiano è quello di Londra («here with us», p. 735).
+ */
+const MERCANTE: BirthData = {
+  date: '1616-09-29',
+  time: '14:24:30',
+  clock: 'tempo-vero-locale',
+  latitude: 53,
+  longitude: -0.1,
+  timezone: 'Europe/London',
+};
+
+const NAPOLI: BirthData = {
+  date: '1968-03-12',
+  time: '14:30',
+  latitude: 40.8518,
+  longitude: 14.2681,
+  timezone: 'Europe/Rome',
+};
+
+const MILANO = { latitude: 45.4642, longitude: 9.19, timezone: 'Europe/Rome' };
+
+function longitudeOf(chart: NatalChart, id: string): number {
+  const body = chart.bodies.find((b) => b.id === id);
+  if (!body) throw new Error(`${id} assente`);
+  return body.longitude;
+}
+
+/** Gradi e primi di un segno, in longitudine. */
+function at(sign: number, degrees: number, minutes: number): number {
+  return sign * 30 + degrees + minutes / 60;
+}
+
+describe('la rivoluzione solare', () => {
+  const natal = computeNatalChart(NAPOLI);
+
+  it('erige la figura nell\'istante in cui il Sole torna alla longitudine radicale', () => {
+    const solare = computeReturn(natal, { kind: 'solare', year: 2026 });
+
+    expect(solare.kind).toBe('solare');
+    expect(solare.source).toContain('CLXXII');
+    expect(solare.request).toEqual({ year: 2026 });
+    // Al centesimo di secondo d'arco: la ricerca si ferma al millisecondo.
+    expect(Math.abs(signedDifference(longitudeOf(solare.chart, 'sole'), longitudeOf(natal, 'sole')))).toBeLessThan(
+      0.01 / 3600,
+    );
+    expect(solare.natalLongitude).toBe(longitudeOf(natal, 'sole'));
+    expect(solare.chart.input.date).toMatch(/^2026-03-1[123]$/);
+    expect(solare.chart.input.time).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(solare.chart.houses).toHaveLength(12);
+  });
+
+  it('trova lo stesso istante con un\'effemeride indipendente, al secondo', () => {
+    // I file di Swiss Ephemeris vengono dalle effemeridi del JPL; Moshier è
+    // una teoria analitica a sé. Lo stesso radix dà due ritorni che devono
+    // coincidere entro la precisione di Moshier, un secondo d'arco o poco più
+    // sul Sole: meno di un minuto di tempo.
+    const files = computeReturn(natal, { kind: 'solare', year: 2026 });
+    const moshier = computeReturn(natal, { kind: 'solare', year: 2026 }, { ephemerisPath: NO_EPHE_DIR });
+
+    expect(moshier.chart.ephemerisMode).toBe('moshier');
+    const seconds = Math.abs(files.chart.time.julianDayUT - moshier.chart.time.julianDayUT) * 86_400;
+    expect(seconds).toBeLessThan(60);
+  });
+
+  it('nei due luoghi dà lo stesso istante e case diverse', () => {
+    const nascita = computeReturn(natal, { kind: 'solare', year: 2026 });
+    const presenza = computeReturn(natal, { kind: 'solare', year: 2026, place: MILANO });
+
+    expect(nascita.place.convention).toBe('nascita');
+    expect(nascita.place.source).toContain('XXIII.4');
+    expect(presenza.place.convention).toBe('presenza');
+    expect(presenza.place.source).toContain('reperitur');
+    expect(presenza.chart.time.julianDayUT).toBe(nascita.chart.time.julianDayUT);
+    expect(presenza.chart.angles!.ascendant).not.toBeCloseTo(nascita.chart.angles!.ascendant, 1);
+    expect(presenza.chart.input.latitude).toBe(MILANO.latitude);
+  });
+
+  it('accosta la Parte di Fortuna di Lilly a quella dei corpi della rivoluzione', () => {
+    const solare = computeReturn(natal, { kind: 'solare', year: 2026 });
+    const fortuna = solare.lillyPartOfFortune!;
+
+    expect(fortuna.longitude).toBeCloseTo(
+      lillyReturnFortune(solare.chart.angles!.ascendant, longitudeOf(natal, 'luna'), longitudeOf(natal, 'sole')),
+      9,
+    );
+    expect(fortuna.source).toContain('p. 736');
+    expect(fortuna.house).toBeGreaterThanOrEqual(1);
+    expect(solare.chart.partOfFortune).toBeDefined();
+    // La Luna della rivoluzione non è quella del radix: le due Parti differiscono.
+    expect(fortuna.longitude).not.toBeCloseTo(solare.chart.partOfFortune!.longitude, 1);
+  });
+
+  it('mette i luoghi radicali nelle case della rivoluzione e i sette sui luoghi dei sette', () => {
+    const solare = computeReturn(natal, { kind: 'solare', year: 2026 });
+    const overlay = solare.houseOverlay!;
+    const returns = solare.planetReturns!;
+
+    expect(overlay.source).toContain('p. 737');
+    expect(overlay.radixBodies.map((b) => b.id)).toEqual(natal.bodies.map((b) => b.id));
+    expect(overlay.ascendantInRadix).toBeGreaterThanOrEqual(1);
+    expect(returns.source).toContain('CLXXIII');
+    expect(returns.planets.map((p) => p.body)).toEqual([
+      'sole',
+      'luna',
+      'mercurio',
+      'venere',
+      'marte',
+      'giove',
+      'saturno',
+    ]);
+    const sole = returns.planets.find((p) => p.body === 'sole')!;
+    expect(Math.abs(sole.ownArc)).toBeLessThan(1e-6);
+    for (const planet of returns.planets) {
+      expect(Math.abs(planet.nearest.arc)).toBeLessThanOrEqual(Math.abs(planet.ownArc));
+    }
+  });
+
+  it('cade intorno al compleanno anche dove il calendario e l\'anno tropico si scostano', () => {
+    const capodanno = computeNatalChart({ ...NAPOLI, date: '1960-01-01', time: '00:30' });
+    for (const year of [2000, 2001, 2050, 2099]) {
+      const solare = computeReturn(capodanno, { kind: 'solare', year });
+      const giorni = solare.chart.time.julianDayUT - capodanno.time.julianDayUT - (year - 1960) * 365.2422;
+      expect(Math.abs(giorni)).toBeLessThan(1);
+    }
+  });
+
+  it('rifiuta un anno che non viene dopo la nascita', () => {
+    for (const year of [1968, 1900, 2026.5, Number.NaN]) {
+      expect(() => computeReturn(natal, { kind: 'solare', year })).toThrow(ChartError);
+    }
+    expect(() => computeReturn(natal, { kind: 'solare' })).toThrow(/anno/);
+  });
+});
+
+describe('il Mercante di Lilly', () => {
+  const natal = computeNatalChart(MERCANTE, { houseSystem: 'regiomontano' });
+
+  it('dà la rivoluzione del trentunesimo anno la sera del 29 settembre 1646 gregoriano', () => {
+    // Lilly la trova alle 9h 1m P.M. in tempo medio (p. 735), con l'effemeride
+    // di Origano: il suo Sole radicale è 6°37' ♎, quello moderno 6°43', e il
+    // ritorno moderno cade una ventina di minuti prima del suo.
+    const solare = computeReturn(natal, { kind: 'solare', year: 1646 });
+    const lilly = Date.UTC(1646, 8, 29, 21, 1);
+    const minuti = (Date.parse(solare.chart.time.utc) - lilly) / 60_000;
+
+    expect(solare.chart.input.date).toBe('1646-09-29');
+    expect(Math.abs(minuti)).toBeLessThan(30);
+    expect(solare.chart.houseSystem).toBe('regiomontano');
+  });
+
+  it('con l\'istante di Lilly ha il suo Ascendente e il suo Medio Cielo, a meno di due gradi', () => {
+    // Il radix spostato dove il Sole è all'istante di Lilly, 21h 1m di tempo
+    // medio a Londra: la figura che ne viene è la sua (Asc 0°32' ♋, MC 23° ♒,
+    // p. 735). Non al grado: Lilly entra nella tavola delle case a 21h 41m di
+    // tempo siderale, il calcolo moderno dà 21h 35m 40s, e sei minuti di
+    // tempo sono un grado e mezzo di Medio Cielo (misurato: Asc 29°12' ♊, MC
+    // 21°32' ♒).
+    const lilly = computeNatalChart({ ...MERCANTE, date: '1646-09-29', time: '21:01', clock: 'tempo-medio-locale' });
+    const spostato: NatalChart = {
+      ...natal,
+      bodies: natal.bodies.map((b) => (b.id === 'sole' ? { ...b, longitude: longitudeOf(lilly, 'sole') } : b)),
+    };
+    const solare = computeReturn(spostato, { kind: 'solare', year: 1646 });
+
+    expect(Math.abs(signedDifference(solare.chart.angles!.ascendant, at(3, 0, 32)))).toBeLessThan(2);
+    expect(Math.abs(signedDifference(solare.chart.angles!.midheaven, at(10, 23, 0)))).toBeLessThan(2);
+  });
+
+  it('ha la Parte di Fortuna di Lilly coi valori che stampa', () => {
+    // p. 736: Asc 0°32' ♋ + ☽ 1°44' ♊ − ☉ 6°37' ♎ = 25°39' ♒.
+    const fortuna = lillyReturnFortune(at(3, 0, 32), at(2, 1, 44), at(6, 6, 37));
+    expect(fortuna).toBeCloseTo(at(10, 25, 39), 6);
+  });
+});
+
+describe('la rivoluzione lunare di Morin', () => {
+  const natal = computeNatalChart(NAPOLI);
+
+  it('trova il primo ritorno della Luna dalla mezzanotte del giorno chiesto', () => {
+    const lunare = computeReturn(natal, { kind: 'lunare', from: '2026-12-06' });
+
+    expect(lunare.kind).toBe('lunare');
+    expect(lunare.body).toBe('luna');
+    expect(lunare.source).toContain('XXIII');
+    expect(lunare.request).toEqual({ from: '2026-12-06' });
+    expect(Math.abs(signedDifference(longitudeOf(lunare.chart, 'luna'), longitudeOf(natal, 'luna')))).toBeLessThan(
+      0.01 / 3600,
+    );
+    const mezzanotte = Date.parse('2026-12-05T23:00:00Z');
+    const giorni = (Date.parse(lunare.chart.time.utc) - mezzanotte) / 86_400_000;
+    expect(giorni).toBeGreaterThanOrEqual(0);
+    expect(giorni).toBeLessThan(27.6);
+    // Le aggiunte di Lilly restano alla solare: la lunare è di un'altra scuola.
+    expect(lunare.lillyPartOfFortune).toBeUndefined();
+    expect(lunare.houseOverlay).toBeUndefined();
+    expect(lunare.planetReturns).toBeUndefined();
+  });
+
+  it('dal giorno dopo un ritorno passa al seguente', () => {
+    const primo = computeReturn(natal, { kind: 'lunare', from: '2026-12-06' });
+    const dopo = primo.chart.input.date.replace(/\d{2}$/, (d) => String(Number(d) + 1).padStart(2, '0'));
+    const secondo = computeReturn(natal, { kind: 'lunare', from: dopo });
+    const giorni = secondo.chart.time.julianDayUT - primo.chart.time.julianDayUT;
+
+    expect(giorni).toBeGreaterThan(27);
+    expect(giorni).toBeLessThan(27.7);
+  });
+
+  it('rifiuta un giorno prima della nascita', () => {
+    expect(() => computeReturn(natal, { kind: 'lunare', from: '1960-01-01' })).toThrow(/prima della nascita/);
+    expect(() => computeReturn(natal, { kind: 'lunare' })).toThrow(ChartError);
+  });
+});
+
+describe('una nascita senza ora', () => {
+  const natal = computeNatalChart({ ...NAPOLI, time: undefined });
+
+  it('dà l\'istante e i corpi, e dice che cosa manca', () => {
+    const solare = computeReturn(natal, { kind: 'solare', year: 2026 });
+
+    expect(solare.chart.houses).toHaveLength(0);
+    expect(solare.chart.angles).toBeUndefined();
+    expect(solare.chart.time.timeKnown).toBe(false);
+    expect(solare.chart.input.time).toBeUndefined();
+    expect(solare.warnings.join(' ')).toMatch(/dodici ore/);
+    expect(solare.chart.warnings.join(' ')).toMatch(/Figura senza case/);
+    expect(solare.chart.warnings.join(' ')).not.toMatch(/mezzogiorno locale/);
+    expect(solare.lillyPartOfFortune).toBeUndefined();
+    expect(solare.houseOverlay).toBeUndefined();
+    expect(solare.planetReturns).toBeDefined();
+  });
+});
+
+describe('i limiti', () => {
+  it('rifiuta lo zodiaco siderale, che non ha ancora un autore', () => {
+    const siderale = computeNatalChart(NAPOLI, { zodiac: 'siderale' });
+    expect(() => computeReturn(siderale, { kind: 'solare', year: 2026 })).toThrow(/tropicale/);
+    const tropicale = computeNatalChart(NAPOLI);
+    expect(() => computeReturn(tropicale, { kind: 'solare', year: 2026 }, { zodiac: 'siderale' })).toThrow(
+      ChartError,
+    );
+  });
+
+  it('rifiuta un luogo o un fuso sbagliati', () => {
+    const natal = computeNatalChart(NAPOLI);
+    expect(() =>
+      computeReturn(natal, { kind: 'solare', year: 2026, place: { ...MILANO, timezone: 'Europe/Milano' } }),
+    ).toThrow(/Fuso/);
+    expect(() => computeReturn(natal, { kind: 'solare', year: 2026, place: { ...MILANO, latitude: 95 } })).toThrow(
+      ChartError,
+    );
+  });
+
+  it('vuole il corpo che torna fra quelli del tema', () => {
+    const senzaLuna = computeNatalChart(NAPOLI, { bodies: ['sole', 'marte'] });
+    expect(() => computeReturn(senzaLuna, { kind: 'lunare', from: '2026-12-06' })).toThrow(/Luna/);
+  });
+});

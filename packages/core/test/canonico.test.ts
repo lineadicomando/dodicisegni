@@ -9,6 +9,7 @@ import {
   formatElectionCompact,
   formatHoraryCompact,
   formatPassagesCompact,
+  formatReturnCompact,
   formatSignCourseCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
@@ -21,6 +22,7 @@ import { findSkyPassages } from '../src/sky-passages.js';
 import { resolveTime } from '../src/time.js';
 import { initEphemeris, resetEphemerisCache } from '../src/ephemeris.js';
 import { computeHoraryLilly } from '../src/oraria-lilly.js';
+import { computeReturn } from '../src/rivoluzioni.js';
 import { computeJyotisha } from '../src/jyotisha.js';
 import { computePanchanga } from '../src/panchanga.js';
 import { computeSky } from '../src/sky.js';
@@ -169,6 +171,9 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
     ),
   }),
   ricerche,
+  // La solare nel luogo di nascita, con le aggiunte di Lilly; la lunare di
+  // Morin dove il nativo si trova; la solare senza ora, senza case.
+  rivoluzioni: () => rivoluzioni(),
   oraria: () => ({
     'Roma 2026-10-27 22:15, settima casa': computeHoraryLilly(
       { date: '2026-10-27', time: '22:15', timezone: 'Europe/Rome' },
@@ -205,6 +210,23 @@ function ricerche() {
     'elezione, filtrata': findElectionHours(ARCO, ROMA, { ...E, rulers: ['giove'], skipMoonVoid: true }),
     'corso della Luna': corso('luna'),
     'corso del Sole': corso('sole'),
+  };
+}
+
+function rivoluzioni() {
+  const natale = computeNatalChart(NAPOLI, E);
+  return {
+    'solare 2026, luogo di nascita': computeReturn(natale, { kind: 'solare', year: 2026 }, E),
+    'lunare dal 2026-10-20, a Roma': computeReturn(
+      natale,
+      { kind: 'lunare', from: '2026-10-20', place: { ...ROMA, timezone: 'Europe/Rome' } },
+      E,
+    ),
+    'solare 2026, ora ignota': computeReturn(
+      computeNatalChart({ ...NAPOLI, time: undefined }, E),
+      { kind: 'solare', year: 2026 },
+      E,
+    ),
   };
 }
 
@@ -254,6 +276,19 @@ describe('il fascicolo canonico', () => {
 
   it('dà le risposte del fascicolo: il testo compatto', async () => {
     await expect(compatto()).toMatchFileSnapshot('./canonico/compatto.txt');
+  });
+
+  // In un file suo e non in coda a `compatto.txt`: una superficie nuova
+  // aggiunge un file, e i file che c'erano restano la risposta alla domanda se
+  // qualcosa che c'era sia cambiato.
+  it('dà le risposte del fascicolo: il testo compatto delle rivoluzioni', async () => {
+    const natale = computeNatalChart(NAPOLI, E);
+    const r = rivoluzioni();
+    const testo = [
+      formatReturnCompact(natale, r['solare 2026, luogo di nascita']),
+      formatReturnCompact(natale, r['lunare dal 2026-10-20, a Roma']),
+    ].join('\n\n════════\n\n');
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/rivoluzioni.txt');
   });
 
   it('è deterministico: due calcoli dello stesso caso danno lo stesso testo', () => {

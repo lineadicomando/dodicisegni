@@ -34,6 +34,7 @@ import {
   formatPanchangaCompact,
   formatActiveTransitsCompact,
   formatPassagesCompact,
+  formatReturnCompact,
   formatHoraryCompact,
   formatSignCourseCompact,
   formatSkyCompact,
@@ -60,6 +61,7 @@ import { MAX_RANGE_DAYS } from './roots.js';
 import { computeHoraryLilly } from './oraria-lilly.js';
 import { NATAL_ORB_CONVENTIONS } from './orbite.js';
 import { computeSky } from './sky.js';
+import { computeReturn } from './rivoluzioni.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
 import { VERSION } from './version.js';
@@ -69,6 +71,7 @@ import type {
   BodyId,
   HoraryQuestion,
   NatalChart,
+  ReturnRequest,
   ChartOptions,
   DignitySchool,
   ElectionOptions,
@@ -291,6 +294,24 @@ Oraria
   --derivata <casa>     Conta --oraria da un'altra casa: il coniuge del
                         fratello è --oraria 7 --derivata 3
 
+Rivoluzioni
+  --rivoluzione <tipo>  solare (Lilly, Christian Astrology, 1647, cap. CLXXII)
+                        oppure lunare (Morin, Astrologia Gallica, 1661,
+                        XXIII.9): la figura dell'istante in cui il Sole o la
+                        Luna tornano alla longitudine natale, tropicale, al
+                        secondo. Vuole i dati di nascita; con l'ora ha case e
+                        assi, e la solare la Parte di Fortuna di Lilly, il
+                        radix nelle case della rivoluzione e i pianeti sui
+                        luoghi radicali. Anche con --svg, --png e --json
+  --anno <YYYY>         Con la solare: l'anno del ritorno. Se omesso, il
+                        corrente
+  --on <YYYY-MM-DD>     Con la lunare: il giorno dalla cui mezzanotte si cerca
+                        il primo ritorno. Se omesso, oggi
+  --presenza-lat, --presenza-lon, --presenza-tz
+                        Il luogo dove il nativo si trova al ritorno (Morin,
+                        XXIII.4): tutti e tre. Se omessi, la figura è eretta
+                        nel luogo di nascita, e la risposta dice quale dei due
+
 ${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --elezione            Ore planetarie, Ascendente e vuoti di corso della Luna
                         in un luogo. Nessuna nascita, ma --lat e --lon sono
@@ -476,6 +497,11 @@ function main(argv: string[]): number {
       'transit-tz': { type: 'string' },
       'transit-lat': { type: 'string' },
       'transit-lon': { type: 'string' },
+      rivoluzione: { type: 'string' },
+      anno: { type: 'string' },
+      'presenza-lat': { type: 'string' },
+      'presenza-lon': { type: 'string' },
+      'presenza-tz': { type: 'string' },
     },
     allowPositionals: false,
   });
@@ -768,7 +794,19 @@ function main(argv: string[]): number {
 
   // Le opzioni del transito hanno un messaggio loro: senza `--transits` chi le
   // ha scritte aspetterebbe un risultato che non arriva.
-  if (!values.transits && !values.passages && !values.attivi) {
+  if (values.rivoluzione !== undefined) {
+    if (values.transits || values.passages || values.attivi) {
+      process.stderr.write('--rivoluzione è una figura a sé: non si combina con --transits, --passages o --attivi.\n');
+      return 2;
+    }
+  } else {
+    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz'] as const).filter((key) => values[key]);
+    if (orfane.length > 0) {
+      process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --rivoluzione.\n`);
+      return 2;
+    }
+  }
+  if (!values.transits && !values.passages && !values.attivi && values.rivoluzione === undefined) {
     const orphans = (['on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'] as const).filter(
       (key) => values[key],
     );
@@ -779,7 +817,19 @@ function main(argv: string[]): number {
       return 2;
     }
   }
-  if (rifiuta(values.attivi ? '--attivi' : values.passages ? '--passages' : values.transits ? '--transits' : '')) {
+  if (
+    rifiuta(
+      values.rivoluzione !== undefined
+        ? '--rivoluzione'
+        : values.attivi
+          ? '--attivi'
+          : values.passages
+            ? '--passages'
+            : values.transits
+              ? '--transits'
+              : '',
+    )
+  ) {
     return 2;
   }
 
@@ -823,6 +873,8 @@ function main(argv: string[]): number {
   }
 
   const chart = computeNatalChart(birth, options);
+
+  if (values.rivoluzione !== undefined) return printReturn(chart, options, values);
 
   if (values.attivi) {
     const range = passageRange(values, birth.timezone);
@@ -1167,6 +1219,79 @@ function scriviQuadro(
  * subito. Il fuso, se non indicato, è quello della macchina — non sposta il
  * cielo, decide solo come vengono scritte data e ora.
  */
+/**
+ * La rivoluzione solare di un anno o la lunare che segue un giorno, sul tema
+ * già calcolato. Senza `--presenza-*` la figura è eretta nel luogo di nascita,
+ * e la risposta lo dice.
+ */
+function printReturn(
+  natal: NatalChart,
+  options: ChartOptions,
+  values: OpzioniDisegnoCli & {
+    rivoluzione?: string | undefined;
+    anno?: string | undefined;
+    on?: string | undefined;
+    'presenza-lat'?: string | undefined;
+    'presenza-lon'?: string | undefined;
+    'presenza-tz'?: string | undefined;
+    json?: boolean | undefined;
+  },
+): number {
+  const kind = values.rivoluzione;
+  if (kind !== 'solare' && kind !== 'lunare') {
+    process.stderr.write('--rivoluzione vuole "solare" oppure "lunare".\n');
+    return 2;
+  }
+  if (kind === 'solare' && values.on !== undefined) {
+    process.stderr.write("La rivoluzione solare si chiede per anno, con --anno: --on vale per la lunare.\n");
+    return 2;
+  }
+  if (kind === 'lunare' && values.anno !== undefined) {
+    process.stderr.write('La rivoluzione lunare si cerca da un giorno, con --on: --anno vale per la solare.\n');
+    return 2;
+  }
+
+  const presenza = (['presenza-lat', 'presenza-lon', 'presenza-tz'] as const).filter((key) => values[key]);
+  let place: ReturnRequest['place'];
+  if (presenza.length > 0) {
+    if (presenza.length < 3) {
+      process.stderr.write(
+        '--presenza-lat, --presenza-lon e --presenza-tz vanno insieme: il luogo dove il nativo si trova vuole anche il suo fuso.\n',
+      );
+      return 2;
+    }
+    place = {
+      latitude: Number(values['presenza-lat']),
+      longitude: Number(values['presenza-lon']),
+      timezone: values['presenza-tz'] as string,
+    };
+  }
+  const timezone = place?.timezone ?? natal.input.timezone;
+
+  const request: ReturnRequest = { kind };
+  if (place) request.place = place;
+  if (kind === 'solare') {
+    const anno = values.anno ?? currentMoment(timezone).date.slice(0, 4);
+    if (!/^\d{1,4}$/.test(anno)) {
+      process.stderr.write(`--anno "${anno}" non è un anno: atteso un numero, es. 2027.\n`);
+      return 2;
+    }
+    request.year = Number(anno);
+  } else {
+    request.from = values.on ?? currentMoment(timezone).date;
+  }
+
+  const ret = computeReturn(natal, request, options);
+
+  const disegno = scriviDisegno(ret.chart, values);
+  if (disegno !== null) return disegno;
+
+  process.stdout.write(
+    values.json ? `${JSON.stringify({ natal, return: ret }, null, 2)}\n` : `${formatReturnCompact(natal, ret)}\n`,
+  );
+  return 0;
+}
+
 function printSky(values: {
   on?: string | undefined;
   at?: string | undefined;

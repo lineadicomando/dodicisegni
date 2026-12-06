@@ -1,0 +1,215 @@
+RIVOLUZIONE SOLARE — 2026-03-12 16:06:57 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Ritorno del Sole a 22°03' Pes (anno 2026) | Lilly, Christian Astrology (1647), cap. CLXXII, pp. 734-736
+Luogo: nascita — il luogo di nascita: l'uso comune («Neoterici … ad latitudinem loci natalitii»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600; e l'esempio di Lilly, Christian Astrology (1647), p. 735, alla latitudine della natività
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 2026-03-12T15:06:57Z
+Tempo siderale locale: 03:25:08 | Settore: diurna
+
+CORPI
+Sole        22°03' Pes    casa  7
+Luna        5°30' Cap     casa  5
+Mercurio    11°56' Pes  R casa  7
+Venere      7°41' Ari     casa  8
+Marte       7°54' Pes     casa  7
+Giove       15°05' Can    casa 11
+Saturno     3°08' Ari     casa  8
+Urano       28°02' Tor    casa 10
+Nettuno     1°28' Ari     casa  8
+Plutone     4°50' Acq     casa  6
+Nodo Nord   8°26' Pes   R casa  7
+Nodo Sud    8°26' Ver   R casa  1
+Fortuna     12°54' Gem    casa 10  (formula: settore)
+
+ASSI
+ASC 29°27' Leo   MC  23°40' Tor
+DSC 29°27' Acq   IC  23°40' Sco
+
+CUSPIDI
+ 1. 29°27' Leo   2. 22°24' Ver   3. 20°31' Bil 
+ 4. 23°40' Sco   5. 28°44' Sag   6. 1°12' Acq  
+ 7. 29°27' Acq   8. 22°24' Pes   9. 20°31' Ari 
+10. 23°40' Tor  11. 28°44' Gem  12. 1°12' Leo  
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Marte       congiunzione    Nodo Nord     0°32'  applicativo
+Marte       opposizione     Nodo Sud      0°32'  applicativo
+Saturno     congiunzione    Nettuno       1°40'  separativo
+Saturno     sestile         Plutone       1°42'  applicativo
+Luna        quadrato        Venere        2°11'  applicativo
+Luna        quadrato        Saturno       2°21'  separativo
+Luna        sestile         Marte         2°25'  applicativo
+Venere      sestile         Plutone       2°51'  separativo
+Luna        sestile         Nodo Nord     2°56'  applicativo
+Luna        trigono         Nodo Sud      2°56'  applicativo
+Mercurio    trigono         Giove         3°09'  separativo
+Nettuno     sestile         Plutone       3°21'  applicativo
+Urano       sestile         Nettuno       3°26'  separativo
+Mercurio    opposizione     Nodo Sud      3°30'  applicativo
+Mercurio    congiunzione    Nodo Nord     3°30'  applicativo
+Luna        quadrato        Nettuno       4°01'  separativo
+Mercurio    congiunzione    Marte         4°02'  applicativo
+Venere      congiunzione    Saturno       4°33'  separativo
+Saturno     sestile         Urano         5°06'  separativo
+Sole        sestile         Urano         5°59'  applicativo
+Venere      congiunzione    Nettuno       6°13'  separativo
+Urano       trigono         Plutone       6°47'  applicativo
+Sole        trigono         Giove         6°57'  separativo
+Marte       trigono         Giove         7°11'  applicativo
+Venere      quadrato        Giove         7°24'  applicativo
+Sole        congiunzione    Nettuno       9°26'  applicativo
+Luna        opposizione     Giove         9°36'  applicativo
+Marte       quadrato        Urano         9°52'  separativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 3  terra 2  aria 1  acqua 4      | cardinale 5  fisso 2  mutevole 3
+Punti    fuoco 0  terra 1  aria 1  acqua 1      | cardinale 0  fisso 0  mutevole 3
+Assi     fuoco 1  terra 1  aria 0  acqua 0      | cardinale 0  fisso 2  mutevole 0
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      9
+Tor   Venere     Venere     10
+Gem   Mercurio   Mercurio   11
+Can   Luna       Luna       —
+Leo   Sole       Sole       1 12
+Ver   Mercurio   Mercurio   2
+Bil   Venere     Venere     3
+Sco   Marte      Plutone    4
+Sag   Giove      Giove      5
+Cap   Saturno    Saturno    —
+Acq   Saturno    Urano      6 7
+Pes   Giove      Nettuno    8
+Tradiz. — domicilio —; esaltazione Giove; esilio Luna, Mercurio, Venere; caduta Mercurio, Saturno
+Moderno — domicilio —; esilio Luna, Mercurio, Venere
+Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.
+Mutue — Sole e Venere (esaltazione / esaltazione); Venere e Marte (esaltazione / domicilio)
+Semplici — Sole riceve Venere (esaltazione); Sole riceve Saturno (esaltazione); Luna riceve Giove (domicilio); Venere riceve Sole (esaltazione); Venere riceve Mercurio (esaltazione); Venere riceve Marte (esaltazione); Marte riceve Luna (esaltazione); Marte riceve Venere (domicilio); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Giove riceve Mercurio (domicilio); Giove riceve Marte (domicilio); Saturno riceve Luna (domicilio)
+
+FORTUNA DI LILLY
+0°18' Acq  casa 5  (Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale)
+
+IL RADIX NELLA RIVOLUZIONE (Lilly, Christian Astrology (1647), p. 737)
+Ascendente della rivoluzione nella casa 1 del radix
+Sole        radicale nella casa 7 della rivoluzione
+Luna        radicale nella casa 12 della rivoluzione
+Mercurio    radicale nella casa 6 della rivoluzione
+Venere      radicale nella casa 6 della rivoluzione
+Marte       radicale nella casa 8 della rivoluzione
+Giove       radicale nella casa 12 della rivoluzione
+Saturno     radicale nella casa 8 della rivoluzione
+Urano       radicale nella casa 2 della rivoluzione
+Nettuno     radicale nella casa 4 della rivoluzione
+Plutone     radicale nella casa 1 della rivoluzione
+Nodo Nord   radicale nella casa 8 della rivoluzione
+Nodo Sud    radicale nella casa 2 della rivoluzione
+
+I PIANETI SUI LUOGHI RADICALI (Lilly, Christian Astrology (1647), cap. CLXXIII, pp. 738-740 (nessuna orbita data); arco = rivoluzione − radix)
+Sole        dal suo luogo   +0°00'
+Luna        dal suo luogo +132°37'  |  più vicino: Mercurio -49°01'
+Mercurio    dal suo luogo  +17°25'  |  più vicino: Sole -10°07'
+Venere      dal suo luogo  +41°23'  |  più vicino: Saturno -4°45'
+Marte       dal suo luogo  -40°37'  |  più vicino: Venere +11°36'
+Giove       dal suo luogo  -43°09'  |  più vicino: Luna -37°48'
+Saturno     dal suo luogo   -9°18'
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+RIVOLUZIONE LUNARE — 2026-11-02 20:54:19 (Europe/Rome, UTC+01:00) — 41.9028N 12.4964E
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Ritorno della Luna a 22°53' Leo (primo ritorno dal 2026-10-20) | Morin, Astrologia Gallica (1661), libro XXIII, cap. 9, p. 634
+Luogo: presenza — il luogo dove il nativo si trova al ritorno («ego autem ad latitudinem loci in quo reperitur Natus»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600
+Case: placidus | Zodiaco: tropicale | Effemeridi: moshier | UT: 2026-11-02T19:54:19Z
+Tempo siderale locale: 23:32:42 | Settore: notturna
+
+CORPI
+Sole        10°24' Sco    casa  5
+Luna        22°53' Leo    casa  2
+Mercurio    14°29' Sco  R casa  5
+Venere      25°23' Bil  R casa  4
+Marte       19°32' Leo    casa  2
+Giove       24°33' Leo    casa  2
+Saturno     9°10' Ari   R casa 10
+Urano       4°37' Gem   R casa 11
+Nettuno     2°03' Ari   R casa 10
+Plutone     3°09' Acq     casa  7
+Nodo Nord   25°59' Acq  R casa  9
+Nodo Sud    25°59' Leo  R casa  3
+Fortuna     1°32' Bil     casa 4  (formula: settore)
+
+ASSI
+ASC 14°01' Can   MC  22°34' Pes
+DSC 14°01' Cap   IC  22°34' Ver
+
+CUSPIDI
+ 1. 14°01' Can   2. 3°11' Leo    3. 24°57' Leo 
+ 4. 22°34' Ver   5. 28°32' Bil   6. 8°54' Sag  
+ 7. 14°01' Cap   8. 3°11' Acq    9. 24°57' Acq 
+10. 22°34' Pes  11. 28°32' Ari  12. 8°54' Gem  
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      trigono         Nodo Nord     0°35'  separativo
+Venere      sestile         Nodo Sud      0°35'  separativo
+Venere      sestile         Giove         0°51'  applicativo
+Nettuno     sestile         Plutone       1°06'  separativo
+Giove       opposizione     Nodo Nord     1°26'  applicativo
+Giove       congiunzione    Nodo Sud      1°26'  applicativo
+Urano       trigono         Plutone       1°28'  applicativo
+Luna        congiunzione    Giove         1°39'  applicativo
+Luna        sestile         Venere        2°30'  applicativo
+Urano       sestile         Nettuno       2°34'  applicativo
+Luna        opposizione     Nodo Nord     3°05'  applicativo
+Luna        congiunzione    Nodo Sud      3°05'  applicativo
+Luna        congiunzione    Marte         3°21'  separativo
+Sole        congiunzione    Mercurio      4°04'  applicativo
+Saturno     sestile         Urano         4°34'  applicativo
+Marte       congiunzione    Giove         5°00'  applicativo
+Mercurio    quadrato        Marte         5°04'  separativo
+Venere      sestile         Marte         5°51'  applicativo
+Saturno     congiunzione    Nettuno       7°08'  applicativo
+Sole        quadrato        Plutone       7°16'  separativo
+Venere      quadrato        Plutone       7°45'  separativo
+Luna        quadrato        Mercurio      8°25'  separativo
+Sole        quadrato        Marte         9°08'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 5  terra 0  aria 3  acqua 2      | cardinale 3  fisso 6  mutevole 1
+Punti    fuoco 1  terra 0  aria 2  acqua 0      | cardinale 1  fisso 2  mutevole 0
+Assi     fuoco 0  terra 0  aria 0  acqua 2      | cardinale 1  fisso 0  mutevole 1
+
+DIGNITÀ
+Domicili tradizionali: i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).
+Domicili moderni: Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore.
+Esilio: il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).
+Esaltazione e caduta, solo tradizionali: Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto.
+Case: ciascuna al signore del segno della sua cuspide.
+Segno tradiz.    moderno    case
+Ari   Marte      Marte      11
+Tor   Venere     Venere     —
+Gem   Mercurio   Mercurio   12
+Can   Luna       Luna       1
+Leo   Sole       Sole       2 3
+Ver   Mercurio   Mercurio   4
+Bil   Venere     Venere     5
+Sco   Marte      Plutone    —
+Sag   Giove      Giove      6
+Cap   Saturno    Saturno    7
+Acq   Saturno    Urano      8 9
+Pes   Giove      Nettuno    10
+Tradiz. — domicilio Venere; esaltazione —; esilio —; caduta Saturno
+Moderno — domicilio Venere; esilio —
+Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.
+Mutue — Sole e Marte (domicilio / domicilio)
+Semplici — Sole riceve Luna (domicilio); Sole riceve Marte (domicilio); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Marte riceve Sole (domicilio); Marte riceve Mercurio (domicilio); Marte riceve Saturno (domicilio); Saturno riceve Venere (esaltazione)
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

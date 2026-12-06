@@ -16,6 +16,16 @@ export { findElectionHours, MAX_ELECTION_DAYS, planetaryHourAt } from './electio
 export { MAX_RANGE_DAYS } from './roots.js';
 export { findSignCourse, MAX_COURSE_DAYS } from './corso.js';
 export {
+  computeReturn,
+  lillyReturnFortune,
+  LILLY_PLANET_RETURNS_SOURCE,
+  LILLY_RETURN_FORTUNE_SOURCE,
+  LILLY_RETURN_OVERLAY_SOURCE,
+  LUNAR_RETURN_SOURCE,
+  RETURN_PLACE_SOURCES,
+  SOLAR_RETURN_SOURCE,
+} from './rivoluzioni.js';
+export {
   classifyLilly,
   computeHoraryLilly,
   HORARY_LILLY_READINGS,
@@ -255,6 +265,7 @@ export {
   formatPassagesCompact,
   formatHoraryCompact,
   formatSignCourseCompact,
+  formatReturnCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
@@ -375,6 +386,12 @@ export type {
   Tithi,
   TransitAspect,
   TransitChart,
+  PlanetReturn,
+  ReturnChart,
+  ReturnKind,
+  ReturnPlace,
+  ReturnPlaceConvention,
+  ReturnRequest,
   TransitingBody,
   TransitingPointId,
   TransitMoment,

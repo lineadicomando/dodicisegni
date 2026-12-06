@@ -18,6 +18,18 @@ const COMANDI = {
   '': [...TEMA, ...DISEGNO, 'dignita', 'figura', 'antiscia', 'lettura', 'sistema', 'repository'],
   '--transits': [...TEMA, ...DISEGNO, 'transits', 'on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'],
   '--passages': [...TEMA, ...ARCO, 'passages', 'transit-tz'],
+  '--rivoluzione': [
+    ...TEMA,
+    ...DISEGNO,
+    'dignita',
+    'antiscia',
+    'rivoluzione',
+    'anno',
+    'on',
+    'presenza-lat',
+    'presenza-lon',
+    'presenza-tz',
+  ],
   '--attivi': [...TEMA, ...ARCO, 'attivi', 'transit-tz'],
   '--sky': [...ISTANTE, ...DISEGNO, 'sky', 'lat', 'lon', 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'dignita', 'antiscia'],
   '--sky --passages': [...ARCO, 'sky', 'passages', 'tz', 'minor'],
@@ -72,7 +84,14 @@ export function opzioneVuota(values: Readonly<Record<string, string | boolean | 
   });
 }
 
-const COORDINATE: ReadonlySet<string> = new Set(['--lat', '--lon', '--transit-lat', '--transit-lon']);
+const COORDINATE: ReadonlySet<string> = new Set([
+  '--lat',
+  '--lon',
+  '--transit-lat',
+  '--transit-lon',
+  '--presenza-lat',
+  '--presenza-lon',
+]);
 
 /**
  * Attacca una coordinata negativa alla sua opzione: `parseArgs` prende `-74`
