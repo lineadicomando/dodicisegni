@@ -35,7 +35,9 @@ dell'oraria dà figura e corso. La ruota è la voce 79.
 3. L'informativa: l'AI che apre i link fa una richiesta al sito (via Cloudflare; nei log solo il
    percorso).
 4. MCP: le immagini allegate a `lettura_del_tema` e `lettura_oraria`.
-5. Il tool della figura natale di Lilly (skill `nuova-funzione`).
+5. Il tool della figura natale di Lilly (skill `nuova-funzione`). Oggi la figura natale sta in
+   `draw_chart_wheel` con `form=figura`: da decidere col proprietario se resta lì accanto al tool
+   (terza cifra) o se ne esce (cambia una risposta: seconda).
 6. CLI: `--origine` accanto a `--repository` (bassa).
 7. La prova a mano: il prompt incollato in Claude.ai, ChatGPT e Claude Code, e chi scarica
    davvero le immagini, in `docs/esaminato.md`.

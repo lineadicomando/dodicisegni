@@ -7,30 +7,29 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.49.0** (tag `v0.49.0`), solo locale; su `origin` e **in rete** c'è la
-**0.48.0**, anche nel servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
-allineato a `origin`; altro è lavoro lasciato a metà.
+Al 9 dicembre 2026: **0.49.0** (tag `v0.49.0`) su `origin`; **in rete** c'è la **0.48.0**, anche nel
+servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire
+`main` allineato a `origin`; altro è lavoro lasciato a metà.
 
-**In corso la 78** (gli indirizzi e le immagini nei prompt): fatti i passi 1-3, il prompt del sito
-porta pagina, dati e disegni, provato in rete il 9 dicembre; e il 4, i due prompt MCP allegano i
-disegni (0.49.0). Si riprende dal passo 5, il tool della figura natale di Lilly; la 79 (la ruota
-dell'oraria) ne è uscita.
+**In corso la 78** (gli indirizzi e le immagini nei prompt): fatti i passi 1-4, il prompt del sito porta
+pagina, dati e disegni (0.48.0, provato in rete), e i due prompt MCP allegano i PNG (0.49.0). Si
+riprende dal **passo 5**, il tool della figura natale di Lilly, con la domanda al proprietario che la
+voce dice; poi 6 (CLI) e 7 (la prova a mano, che vuole la 0.49.0 in rete).
 
-Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69
-(sinastria e sezione Relazioni, 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0). L'ultima
-sessione (6-7 dicembre) ha solo procurato fonti: niente codice.
+Le ultime chiuse: 70 (Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria,
+0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0).
 
-**Da dove si riprende**: nessuna voce aspetta più un libro; tutte cominciano leggendo, sulle immagini,
-le pagine che la voce indica (`texts/INDICE.md`). L'ordine: la 75 (Lilly sul giudizio dell'anno), poi
-la 76 (cap. 10 di Davison) e la 77 (Hand o Lilly). La 72 (Pingree) e la 73 (Bradley) sono piccole e
-si possono fare in mezzo. Poi l'allineamento di dodicicase.
+**Dopo la 78**: nessuna voce aspetta più un libro; tutte cominciano leggendo, sulle immagini, le pagine
+che la voce indica (`texts/INDICE.md`). L'ordine: la 75, poi la 76 e la 77; la 72 e la 73 sono piccole
+e stanno in mezzo. Poi l'allineamento di dodicicase.
 
 **dodicicase** si allinea in una sessione sua (l'oraria nel suo pannello è la voce 23 del suo
-`TODO.md`); il servizio `motore` si ricostruisce a ogni deploy. Non conosce niente dalla 0.41.0:
-nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il cartiglio
-della figura, le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profections` (con
-`directions=true` e, dalla 0.47.0, Discendente e Fondo Cielo fra i punti di Valente), `/api/directions`,
-`/api/placidus`, `/api/composite`, `/api/synastry`, `/api/davison`.
+`TODO.md`); il servizio `motore` si ricostruisce a ogni deploy. Non conosce niente dalla 0.41.0
+(le versioni in `docs/archivio/versioni-0.42-0.44.md` e `docs/storia.md`): nell'oraria `rays`,
+`ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il cartiglio della figura,
+le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profections` (con
+`directions=true` e i quattro angoli di Valente), `/api/directions`, `/api/placidus`,
+`/api/composite`, `/api/synastry`, `/api/davison`.
 
 ## Le voci
 

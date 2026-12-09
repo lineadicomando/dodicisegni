@@ -8,7 +8,11 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 ## Compilare e avviare
 
 - se il typecheck di `apps/web` cade su `config.kit.paths.origin`,
-  `node_modules` è indietro rispetto al lockfile e serve un `npm install`.
+  `node_modules` è indietro rispetto al lockfile e serve un `npm install`. Se
+  `node_modules` è vuoto (è successo il 9 dicembre), `npm ci` e poi la build di
+  `ruota`, `lettura`, `core` e `geo`, che `mcp` e `web` leggono compilati.
+- `npx vitest run` si lancia dentro il pacchetto (`packages/mcp`…): dalla radice
+  non trova le dipendenze del workspace e cade prima di cominciare.
 - `apps/web` e `packages/mcp` vedono `core` e `lettura` compilati, non i
   sorgenti: dopo un export nuovo di `core` serve `npm run build -w
   @dodicisegni/core`, dopo una modifica a un documento di lettura `npm run

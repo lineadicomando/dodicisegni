@@ -24,3 +24,11 @@ vecchie, in `docs/archivio/`:
   è in `docs/fonti.md`). Letto sull'immagine: Pingree espunge le formule di Eros e Ananke (IV.25, p.
   192), e il mese e il giorno sono citati dalla scuola di Ermeia, non da Ermete. Scartati Fagan 1959
   e alcuni appunti anonimi.
+- **9 dicembre 2026, voce 78 passi 1-4 e apertura della 79; 0.48.0 (in rete) e 0.49.0.** Il prompt per
+  un'AI porta il blocco «DA DOVE VENGONO QUESTI DATI» (`bloccoCollegamenti` in `lettura`): sul sito
+  versione, pagina, JSON e PNG da `lib/collegamenti.ts`, che li toglie su `localhost`, reti private e
+  nomi di casa; in MCP i PNG allegati, un messaggio ciascuno dopo il testo (un messaggio di prompt
+  porta un contenuto solo), senza indirizzi. La figura natale col sistema di case della tabella e la
+  scuola di Lilly; il Jyotisha, congelato, senza disegni. L'oraria dà figura e corso: la sua ruota non
+  ha rotta (porta la Parte di Fortuna di Lilly che `/api/chart/wheel` non ha), e diventa la 79. Un
+  disegno che non riesce si lascia fuori dal testo. `node_modules` era vuoto: `npm ci`.
