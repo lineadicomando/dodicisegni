@@ -566,6 +566,75 @@ describe('superficie MCP', () => {
     });
 
     expect(testoDi(result.messages[0]?.content)).toContain('search_location');
+    expect(result.messages).toHaveLength(1);
+  });
+
+  /** I PNG allegati dopo il testo, un messaggio ciascuno. */
+  const allegati = (result: { messages: { content: object }[] }) =>
+    result.messages
+      .slice(1)
+      .map(({ content }) => content)
+      .filter((content): content is { type: 'image'; mimeType: string; data: string } =>
+        'type' in content && content.type === 'image',
+      );
+
+  it("allega al tema la ruota e, con l'ora, la figura di Lilly, e lo dice", async () => {
+    const conOra = await client.getPrompt({
+      name: 'lettura_del_tema',
+      arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID) },
+    });
+    const immagini = allegati(conOra);
+    expect(conOra.messages).toHaveLength(3);
+    expect(immagini.map((i) => i.mimeType)).toEqual(['image/png', 'image/png']);
+    // La firma del PNG: i byte sono un'immagine, non un messaggio d'errore.
+    expect(Buffer.from(immagini[0]!.data, 'base64').subarray(1, 4).toString()).toBe('PNG');
+
+    const testo = testoDi(conOra.messages[0]?.content);
+    expect(testo).toContain('- La ruota: allegata a questo messaggio');
+    expect(testo).toContain('- La figura di Lilly: allegata a questo messaggio');
+    expect(testo).toContain('fa fede la tabella');
+    // Nessun indirizzo: il server MCP non ne ha uno da dare.
+    expect(testo).not.toContain('http');
+    expect(testo.indexOf('DA DOVE VENGONO QUESTI DATI')).toBeLessThan(testo.indexOf('CORPI'));
+
+    const senzaOra = await client.getPrompt({
+      name: 'lettura_del_tema',
+      arguments: { date: '1968-03-12', location_id: String(ROMA_ID) },
+    });
+    expect(allegati(senzaOra)).toHaveLength(1);
+    expect(testoDi(senzaOra.messages[0]?.content)).not.toContain('La figura di Lilly:');
+  });
+
+  it('non allega disegni al tema vedico, che è congelato', async () => {
+    const result = await client.getPrompt({
+      name: 'lettura_del_tema',
+      arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), sistema: 'jyotisha' },
+    });
+    expect(result.messages).toHaveLength(1);
+    expect(testoDi(result.messages[0]?.content)).not.toContain('DA DOVE VENGONO');
+  });
+
+  it("allega all'oraria la figura di Lilly e la linea del corso", async () => {
+    const result = await client.getPrompt({
+      name: 'lettura_oraria',
+      arguments: {
+        domanda: 'Otterrò il lavoro?',
+        casa: '10',
+        date: '2026-10-27',
+        time: '22:15',
+        location_id: String(ROMA_ID),
+      },
+    });
+    expect(allegati(result)).toHaveLength(2);
+    const testo = testoDi(result.messages[0]?.content);
+    expect(testo).toContain('- La figura di Lilly: allegata a questo messaggio');
+    expect(testo).toContain('- La linea del corso: allegata a questo messaggio');
+
+    const sbagliata = await client.getPrompt({
+      name: 'lettura_oraria',
+      arguments: { domanda: 'Otterrò il lavoro?', casa: '13', location_id: String(ROMA_ID) },
+    });
+    expect(sbagliata.messages).toHaveLength(1);
   });
 });
 

@@ -85,7 +85,9 @@ in `apps/web/src/routes/+layout.svelte`.
 che il client lancia. Accanto ai tool c'è il prompt `lettura_del_tema`, che
 consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt
-`lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly. Due risorse,
+`lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly. Tutti e due
+allegano i disegni degli stessi dati in PNG: la ruota e, con l'ora, la figura di Lilly
+del tema; la figura e la linea del corso della domanda. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 

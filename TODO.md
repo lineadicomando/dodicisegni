@@ -7,13 +7,14 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.48.0** (tag `v0.48.0`), su `origin` e **in rete**, anche nel servizio
-`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
+Al 9 dicembre 2026: **0.49.0** (tag `v0.49.0`), solo locale; su `origin` e **in rete** c'è la
+**0.48.0**, anche nel servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
 allineato a `origin`; altro è lavoro lasciato a metà.
 
 **In corso la 78** (gli indirizzi e le immagini nei prompt): fatti i passi 1-3, il prompt del sito
-porta pagina, dati e disegni, provato in rete il 9 dicembre. Si riprende dal passo 4, le immagini
-allegate ai prompt MCP; la 79 (la ruota dell'oraria) ne è uscita.
+porta pagina, dati e disegni, provato in rete il 9 dicembre; e il 4, i due prompt MCP allegano i
+disegni (0.49.0). Si riprende dal passo 5, il tool della figura natale di Lilly; la 79 (la ruota
+dell'oraria) ne è uscita.
 
 Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69
 (sinastria e sezione Relazioni, 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0). L'ultima
@@ -37,7 +38,7 @@ della figura, le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 78. Gli indirizzi e le immagini nei prompt | `78-collegamenti-nei-prompt.md` | media | media | seconda | in corso: fatti 1-3 (0.48.0); il prossimo è il 4, le immagini nel prompt MCP |
+| 78. Gli indirizzi e le immagini nei prompt | `78-collegamenti-nei-prompt.md` | media | media | seconda | in corso: fatti 1-3 (0.48.0) e 4 (0.49.0); il prossimo è il 5, il tool della figura natale |
 | 79. La ruota dell'oraria come immagine | `79-ruota-dell-oraria.md` | bassa | piccola | terza | da fare: `/api/horary/wheel`, poi nel prompt dell'oraria |
 | 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |

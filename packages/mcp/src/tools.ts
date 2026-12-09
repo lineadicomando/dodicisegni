@@ -2238,7 +2238,7 @@ export function registerFindElectionHours(server: McpServer, context: ToolContex
  * a un disegno di linee e glifi. A 900 punti la ruota resta leggibile —
  * pianeti, gradi e numeri delle case — e costa poco.
  */
-const LARGHEZZA_MCP = 900;
+export const LARGHEZZA_MCP = 900;
 
 /**
  * I limiti della larghezza, gli stessi per la ruota e per il quadro, e gli
@@ -2690,7 +2690,7 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
 }
 
 /** La linea è stretta e alta: alla larghezza degli altri disegni l'immagine pesa il doppio. */
-const LARGHEZZA_LINEA = 640;
+export const LARGHEZZA_LINEA = 640;
 
 export function registerDrawHoraryCourse(server: McpServer, context: ToolContext = {}): void {
   server.registerTool(

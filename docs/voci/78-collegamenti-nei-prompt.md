@@ -19,7 +19,8 @@ prompt lo dice: fa fede la tabella.
 **Le rotte ci sono già**: `/api/chart/wheel`, `/api/chart/figura`, `/api/horary/figura`,
 `/api/horary/corso`, con gli stessi parametri della rotta dei dati e `format=png`.
 
-**Fatti**: 1 (`9e7d63a`), 2 e 3 (0.48.0). La ruota dell'oraria non ha una rotta sua
+**Fatti**: 1 (`9e7d63a`), 2 e 3 (0.48.0), 4 (0.49.0: nel prompt MCP la ruota e la figura del
+tema, la figura e il corso dell'oraria; nessuna per il Jyotisha, congelato). La ruota dell'oraria non ha una rotta sua
 (`/api/chart/wheel` non porta la Parte di Fortuna di Lilly che la pagina disegna): il prompt
 dell'oraria dà figura e corso. La ruota è la voce 79.
 

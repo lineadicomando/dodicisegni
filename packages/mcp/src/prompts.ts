@@ -32,9 +32,27 @@ import {
   type ChartOptions,
   type LocalClock,
 } from '@dodicisegni/core';
-import { letturaDaIncollare, letturaOrariaDaIncollare, SISTEMI, type Sistema } from '@dodicisegni/lettura';
+import {
+  letturaDaIncollare,
+  letturaOrariaDaIncollare,
+  SISTEMI,
+  type Collegamenti,
+  type Immagine,
+  type Sistema,
+} from '@dodicisegni/lettura';
+import { figuraNatale, figuraOraria, lineaCorso, paletteDi } from '@dodicisegni/ruota';
+import { corsoPng, figuraPng, ruotaPng } from '@dodicisegni/ruota/png';
+import type { GetPromptResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
-import { CLOCK_SCHEMA, describeError, resolvePlace, type ToolContext } from './tools.js';
+import {
+  CLOCK_SCHEMA,
+  describeError,
+  LARGHEZZA_LINEA,
+  LARGHEZZA_MCP,
+  resolvePlace,
+  type ToolContext,
+} from './tools.js';
+import { SERVER_VERSION } from './version.js';
 
 /** Il sistema predefinito: l'astrologia occidentale, che è ciò che si aspetta
  * chi non specifica niente. */
@@ -43,6 +61,63 @@ const SISTEMA_PREDEFINITO: Sistema = 'tropicale';
 /** I sistemi che questo server legge: la vedica è congelata, e c'è solo se accesa. */
 const sistemiDi = (context: ToolContext): readonly Sistema[] =>
   SISTEMI.filter((sistema) => context.vedica || sistema !== 'jyotisha');
+
+/** Un disegno da allegare: il nome con cui il testo lo chiama, e come farlo. */
+interface Disegno {
+  nome: string;
+  png: () => Buffer;
+}
+
+/** Il testo del prompt, e i disegni degli stessi dati. */
+interface Composto {
+  testo: string;
+  immagini: readonly { nome: string; png: Buffer }[];
+}
+
+/**
+ * I disegni che si lasciano fare, e i collegamenti che li annunciano.
+ *
+ * Un disegno che non riesce si lascia fuori, e il testo non lo nomina: il
+ * fallimento è parziale, e la lettura sta nella tabella, non nell'immagine.
+ * Annunciarlo e non allegarlo manderebbe il modello a descriverlo a memoria.
+ */
+function disegna(disegni: readonly Disegno[]): {
+  collegamenti: Collegamenti;
+  immagini: Composto['immagini'];
+} {
+  const immagini: { nome: string; png: Buffer }[] = [];
+  for (const disegno of disegni) {
+    try {
+      immagini.push({ nome: disegno.nome, png: disegno.png() });
+    } catch {
+      // Lasciato fuori: vedi sopra.
+    }
+  }
+  const nominate: Immagine[] = immagini.map(({ nome }) => ({ nome }));
+  return { collegamenti: { versione: SERVER_VERSION, immagini: nominate }, immagini };
+}
+
+/**
+ * Il testo in un messaggio, e ogni disegno in un messaggio suo dopo.
+ *
+ * Un messaggio di un prompt MCP porta un contenuto solo: le immagini non
+ * possono stare nello stesso del testo. Vengono dopo, perché il testo dice
+ * già che cosa sono e che cosa non portano.
+ */
+function messaggi({ testo, immagini }: Composto): GetPromptResult {
+  return {
+    messages: [
+      { role: 'user', content: { type: 'text', text: testo } },
+      ...immagini.map(({ png }) => ({
+        role: 'user' as const,
+        content: { type: 'image' as const, data: png.toString('base64'), mimeType: 'image/png' },
+      })),
+    ],
+  };
+}
+
+/** Un errore, o un argomento sbagliato: il testo solo, senza disegni. */
+const soloTesto = (testo: string): Composto => ({ testo, immagini: [] });
 
 export function registerLetturaDelTema(server: McpServer, context: ToolContext = {}): void {
   server.registerPrompt(
@@ -56,7 +131,9 @@ export function registerLetturaDelTema(server: McpServer, context: ToolContext =
         'tema sono vincolanti e vanno seguite come sono, non riassunte: dicono anche che ' +
         'cosa non fare. Data e ora vanno indicate COME SONO SEGNATE sul documento di ' +
         "nascita, in ora locale. Se l'ora è ignota ometti il parametro: la lettura ne terrà " +
-        'conto, mentre un orario inventato produce case e assi falsi senza dirlo.',
+        'conto, mentre un orario inventato produce case e assi falsi senza dirlo. ' +
+        "Nell'astrologia occidentale arrivano allegate, in PNG, la ruota e, con l'ora, la figura di " +
+        'Lilly degli stessi dati: un disegno non porta le avvertenze, e per i dati fa fede la tabella.',
       argsSchema: {
         date: z
           .string()
@@ -92,12 +169,7 @@ export function registerLetturaDelTema(server: McpServer, context: ToolContext =
           ),
       },
     },
-    (args) => {
-      const testo = componi(args, context);
-      return {
-        messages: [{ role: 'user', content: { type: 'text', text: testo } }],
-      };
-    },
+    (args) => messaggi(componi(args, context)),
   );
 }
 
@@ -121,13 +193,13 @@ function componi(
     sistema?: string | undefined;
   },
   context: ToolContext,
-): string {
+): Composto {
   const sistema = args.sistema ?? SISTEMA_PREDEFINITO;
   const ammessi = sistemiDi(context);
   if (!ammessi.includes(sistema as Sistema)) {
     // Rifiutato invece che ricondotto al predefinito: chi scrive un sistema
     // che non esiste deve saperlo, non ricevere una lettura di un altro.
-    return `Sistema "${sistema}" non riconosciuto. Ammessi: ${ammessi.join(', ')}.`;
+    return soloTesto(`Sistema "${sistema}" non riconosciuto. Ammessi: ${ammessi.join(', ')}.`);
   }
 
   const numero = (valore: string | undefined): number | undefined => {
@@ -140,7 +212,7 @@ function componi(
   const latitude = numero(args.latitude);
   const longitude = numero(args.longitude);
   if ([location_id, latitude, longitude].some((v) => v !== undefined && Number.isNaN(v))) {
-    return 'location_id, latitude e longitude devono essere numeri.';
+    return soloTesto('location_id, latitude e longitude devono essere numeri.');
   }
 
   const place = resolvePlace(
@@ -152,7 +224,7 @@ function componi(
     },
     context,
   );
-  if ('error' in place) return place.error;
+  if ('error' in place) return soloTesto(place.error);
 
   try {
     const birth: BirthData = {
@@ -188,9 +260,48 @@ function componi(
       ? formatJyotishaCompact(computeJyotisha(chart))
       : formatChartCompact(chart);
 
-    return letturaDaIncollare(intestazione + tavola, { sistema: sistema as Sistema });
+
+    // I disegni degli stessi dati. Il Jyotisha è congelato e resta col testo
+    // solo. La figura di Lilly alle condizioni della sua rotta, come sul sito
+    // (`apps/web/src/lib/collegamenti.ts`): con l'ora, perché è fatta di case,
+    // e con le case della tabella, non con le sue di Regiomontano, o le
+    // cuspidi del disegno non sarebbero quelle dei dati. La scuola di Lilly la
+    // tabella non la porta, e la figura la vuole per le condizioni dei pianeti.
+    const palette = paletteDi('chiaro');
+    const disegni: Disegno[] = vedico
+      ? []
+      : [
+          {
+            nome: 'La ruota',
+            png: () => ruotaPng(chart, { palette, aspettiMinori: false, larghezza: LARGHEZZA_MCP }),
+          },
+          ...(chart.houses.length === 12
+            ? [
+                {
+                  nome: 'La figura di Lilly',
+                  png: () =>
+                    figuraPng(
+                      figuraNatale(
+                        computeNatalChart(birth, {
+                          ...options,
+                          houseSystem: chart.houseSystem,
+                          dignitySchool: 'lilly',
+                        }),
+                      ),
+                      { palette, larghezza: LARGHEZZA_MCP },
+                    ),
+                },
+              ]
+            : []),
+        ];
+    const { collegamenti, immagini } = disegna(disegni);
+
+    return {
+      testo: letturaDaIncollare(intestazione + tavola, { sistema: sistema as Sistema, collegamenti }),
+      immagini,
+    };
   } catch (error) {
-    return describeError(error);
+    return soloTesto(describeError(error));
   }
 }
 
@@ -212,7 +323,9 @@ export function registerLetturaOraria(server: McpServer, context: ToolContext = 
         "Erige il tema orario di una domanda col metodo di Lilly e lo consegna insieme alle " +
         'istruzioni per giudicarlo, nel registro attribuito («secondo il metodo di Lilly la figura ' +
         'indica…»). Le istruzioni sono vincolanti e chiedono di ricordare, sulle questioni mediche, ' +
-        'legali e finanziarie, che la lettura non sostituisce il parere di professionisti. Ometti date e time per l\'istante presente.',
+        'legali e finanziarie, che la lettura non sostituisce il parere di professionisti. Ometti date e time per l\'istante presente. ' +
+        'Arrivano allegate, in PNG, la figura di Lilly e la linea del corso della stessa figura: un disegno non porta ' +
+        'le avvertenze, e per i dati fa fede la tabella.',
       argsSchema: {
         domanda: z.string().min(1).describe('La domanda, come l\'ha posta chi chiede.'),
         casa: z.string().describe('La casa del quesito, 1-12, scelta dalla domanda.'),
@@ -225,9 +338,7 @@ export function registerLetturaOraria(server: McpServer, context: ToolContext = 
         timezone: z.string().optional().describe('Fuso IANA. Obbligatorio senza location_id.'),
       },
     },
-    (args) => ({
-      messages: [{ role: 'user', content: { type: 'text', text: componiOraria(args, context) } }],
-    }),
+    (args) => messaggi(componiOraria(args, context)),
   );
 }
 
@@ -244,26 +355,26 @@ function componiOraria(
     timezone?: string | undefined;
   },
   context: ToolContext,
-): string {
+): Composto {
   const intero = (valore: string | undefined): number | undefined =>
     valore === undefined || valore.trim() === '' ? undefined : Number(valore);
   const casa = intero(args.casa);
   const derivata = intero(args.derivata_da);
   if (casa === undefined || !Number.isInteger(casa) || casa < 1 || casa > 12) {
-    return 'casa deve essere un numero da 1 a 12: la casa del quesito, scelta dalla domanda.';
+    return soloTesto('casa deve essere un numero da 1 a 12: la casa del quesito, scelta dalla domanda.');
   }
   if (derivata !== undefined && (!Number.isInteger(derivata) || derivata < 1 || derivata > 12)) {
-    return 'derivata_da deve essere un numero da 1 a 12.';
+    return soloTesto('derivata_da deve essere un numero da 1 a 12.');
   }
   if (args.date !== undefined && args.time === undefined) {
-    return "Con date va indicata anche time: senza l'ora della domanda la figura non ha case.";
+    return soloTesto("Con date va indicata anche time: senza l'ora della domanda la figura non ha case.");
   }
 
   const location_id = intero(args.location_id);
   const latitude = intero(args.latitude);
   const longitude = intero(args.longitude);
   if ([location_id, latitude, longitude].some((v) => v !== undefined && Number.isNaN(v))) {
-    return 'location_id, latitude e longitude devono essere numeri.';
+    return soloTesto('location_id, latitude e longitude devono essere numeri.');
   }
   const place = resolvePlace(
     {
@@ -274,7 +385,7 @@ function componiOraria(
     },
     context,
   );
-  if ('error' in place) return place.error;
+  if ('error' in place) return soloTesto(place.error);
 
   try {
     // Senza `date` è oggi, e l'ora che c'è si tiene: la stessa regola del tool
@@ -293,8 +404,26 @@ function componiOraria(
       },
     );
     const intestazione = place.label ? `Luogo: ${place.label}\n` : '';
-    return letturaOrariaDaIncollare(args.domanda, intestazione + formatHoraryCompact(horary));
+    // La figura e il corso, come sul sito: la ruota dell'oraria non c'è
+    // ancora (voce 79).
+    const palette = paletteDi('chiaro');
+    const { collegamenti, immagini } = disegna([
+      {
+        nome: 'La figura di Lilly',
+        png: () => figuraPng(figuraOraria(horary), { palette, larghezza: LARGHEZZA_MCP }),
+      },
+      {
+        nome: 'La linea del corso',
+        png: () => corsoPng(lineaCorso(horary), { palette, larghezza: LARGHEZZA_LINEA }),
+      },
+    ]);
+    return {
+      testo: letturaOrariaDaIncollare(args.domanda, intestazione + formatHoraryCompact(horary), {
+        collegamenti,
+      }),
+      immagini,
+    };
   } catch (error) {
-    return describeError(error);
+    return soloTesto(describeError(error));
   }
 }

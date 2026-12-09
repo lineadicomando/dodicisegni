@@ -84,7 +84,7 @@ export function createServer(context: ToolContext = {}): McpServer {
           : '') +
         "Il server restituisce solo dati astronomici: l'interpretazione, se richiesta, spetta a te. " +
         "Se chi scrive vuole una lettura e non i numeri, c'è il prompt lettura_del_tema, che " +
-        'consegna il tema insieme alle istruzioni per interpretarlo.',
+        'consegna il tema insieme alle istruzioni per interpretarlo, e i suoi disegni allegati.',
     },
   );
 
