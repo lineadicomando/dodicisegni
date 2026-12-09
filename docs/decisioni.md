@@ -487,8 +487,9 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   `/api/horary` ai soli agenti su richiesta (`AGENTI_SU_RICHIESTA` in `seo.ts`). Che gli agenti non
   scarichino le immagini e propongano gli indirizzi va bene così (`docs/esaminato.md`).
 
-- **Il prompt delle rivoluzioni giudica con Lilly, e la lunare la descrive.** 9 dicembre 2026 (voce
-  75, 0.52.0). Il documento `RIVOLUZIONI` (`lettura`, fuori da `SISTEMI` come l'oraria) porta il
+- **Il prompt delle rivoluzioni giudica con Lilly, e la lunare la descrive.** Confermato dal
+  proprietario il 9 dicembre 2026 (voce 75, 0.52.0), col divieto di annunciare morti e nominare
+  malattie anche attribuite, e con la seconda cifra per `robots.txt` e le descrizioni MCP. Il documento `RIVOLUZIONI` (`lettura`, fuori da `SISTEMI` come l'oraria) porta il
   giudizio di Christian Astrology pp. 719-741 riassunto in italiano con le pagine: il confronto delle
   figure, l'Ascendente della rivoluzione, il radix nelle sue case, il signore dell'anno nelle tre
   figure, il segno della profezione, i luoghi profetti nelle case (capp. CLXIX-CLXXI) e i pianeti sui

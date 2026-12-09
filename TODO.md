@@ -2,7 +2,7 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in `docs/voci/`, e **si
 legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il prossimo
-è l'**80**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
+è l'**82**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
 `npm test`, `npm run typecheck` e `npm run lint` verdi.
 
 ## Dove siamo
@@ -14,9 +14,8 @@ lasciato a metà.
 
 Nessuna voce in corso. Il 9 dicembre si è chiusa la 75: il prompt per un'AI delle Rivoluzioni (il
 pulsante, `--rivoluzione --lettura`, il prompt MCP `lettura_rivoluzione`) giudica la solare con Lilly,
-pp. 719-741, e descrive la lunare. Restano fuori, da aprire se il proprietario li vuole: il giudizio
-della lunare di Morin (libro XXIII dopo il cap. IX, non letto) e la divisione dell'anno fra due
-signori di p. 727 (`docs/sessioni.md`).
+pp. 719-741, e descrive la lunare. Ne vengono due voci nuove, l'80 (il giudizio della lunare di
+Morin) e l'81 (i due signori dell'anno di p. 727).
 
 Le ultime chiuse: 75 (il prompt delle rivoluzioni, 0.52.0), 78 (gli indirizzi nei prompt,
 0.48.0-0.50.0), 79 (la ruota dell'oraria, 0.51.0), 70 (Davison, 0.47.1).
@@ -47,3 +46,5 @@ le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profection
 | 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | prima si legge l'autore, Hand o Lilly (p. 741 trascritta) |
 | 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | da leggere Pingree, IV.11 e IV.28-29; Eros e Ananke espunti (p. 192) |
 | 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | da leggere Bradley, cap. 2 |
+| 80. Il giudizio della rivoluzione lunare di Morin | `80-giudizio-della-lunare-di-morin.md` | bassa | media | seconda | da leggere Morin, libro XXIII dopo il cap. IX |
+| 81. I due signori dell'anno di p. 727 | `81-due-signori-dell-anno.md` | bassa | piccola | seconda | la regola di p. 727 accanto a quella di p. 720 |
