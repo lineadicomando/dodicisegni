@@ -4,10 +4,13 @@ import {
   istruzioniDi,
   letturaDaIncollare,
   letturaOrariaDaIncollare,
+  letturaRivoluzioneDaIncollare,
   SISTEMI,
   type Collegamenti,
 } from '../src/lettura.js';
 import { ORARIA } from '../src/oraria.js';
+import { RIVOLUZIONI } from '../src/rivoluzioni.js';
+import { collegamentiRivoluzione } from '../src/collegamenti.js';
 
 const TEMA = 'TEMA NATALE — 1985-09-20 08:40 (Europe/Rome, UTC+02:00)\n\nCORPI\nSole 27°15\' Ver';
 
@@ -130,41 +133,79 @@ describe('ogni documento di lettura', () => {
    * prova alla larghezza del testo invece che a quello che dice, e un giorno
    * fallirebbe per una riformattazione che non ha tolto niente.
    */
-  const scorrevole = (sistema: (typeof SISTEMI)[number]): string =>
-    istruzioniDi(sistema).replace(/\s+/g, ' ');
+  const scorrevole = (testo: string): string => testo.replace(/\s+/g, ' ');
 
-  it.each([...SISTEMI])('%s vieta di ricalcolare i dati', (sistema) => {
-    expect(scorrevole(sistema)).toContain('ricalcolarlo e non correggerlo');
+  /**
+   * Tutti i documenti, non solo i sistemi: quelli che non sono un valore di
+   * `sistema` (l'oraria, le rivoluzioni) portano gli stessi limiti, e un
+   * elenco fatto a mano qui è il punto in cui un documento nuovo si aggiunge.
+   */
+  const DOCUMENTI: readonly [string, string][] = [
+    ...SISTEMI.map((sistema): [string, string] => [sistema, istruzioniDi(sistema)]),
+    ['oraria', ORARIA],
+    ['rivoluzioni', RIVOLUZIONI],
+  ];
+
+  /** Quelli che leggono una nascita e basta: descrivono, non prevedono. */
+  const DESCRITTIVI = DOCUMENTI.filter(([nome]) => (SISTEMI as readonly string[]).includes(nome));
+
+  /**
+   * Quelli che giudicano: prevedono, ma solo nel registro attribuito
+   * (`docs/decisioni.md`, 6 dicembre 2026).
+   */
+  const GIUDICANTI = DOCUMENTI.filter(([nome]) => !(SISTEMI as readonly string[]).includes(nome));
+
+  it('i documenti che giudicano sono tutti quelli fuori dai sistemi', () => {
+    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni']);
   });
 
-  it.each([...SISTEMI])('%s vieta di sostituirsi a un professionista', (sistema) => {
-    const testo = scorrevole(sistema);
+  it.each(DOCUMENTI)('%s vieta di ricalcolare i dati', (_, testo) => {
+    expect(scorrevole(testo)).toMatch(/ricalcolarlo(,| e) non correggerlo/);
+  });
+
+  it.each(DOCUMENTI)('%s vieta di sostituirsi a un professionista', (_, documento) => {
+    const testo = scorrevole(documento);
     expect(testo).toMatch(/medic/i);
     expect(testo).toMatch(/legali|legale/i);
     expect(testo).toMatch(/finanziari/i);
     expect(testo).toContain('nessuna sostituzione di chi quel mestiere lo fa');
   });
 
-  it.each([...SISTEMI])("%s porta l'avviso del footer", (sistema) => {
-    expect(scorrevole(sistema)).toContain(
+  it.each(DOCUMENTI)("%s porta l'avviso del footer", (_, testo) => {
+    expect(scorrevole(testo)).toContain(
       'in nessun caso sostituisce il parere di professionisti per questioni mediche, legali, finanziarie o altro',
     );
   });
 
-  it.each([...SISTEMI])('%s vieta il linguaggio deterministico', (sistema) => {
-    const testo = scorrevole(sistema);
+  it.each(DOCUMENTI)('%s tiene ogni affermazione su un dato presente', (_, testo) => {
+    expect(scorrevole(testo)).toContain('deve poggiare su un dato presente');
+  });
+
+  it.each(DOCUMENTI)("%s dice come rispondere sulla validità dell'astrologia", (_, testo) => {
+    // È la domanda che arriva sempre, e un modello lasciato solo la risolve
+    // difendendo l'astrologia o liquidandola: entrambe fuori mandato.
+    expect(scorrevole(testo)).toContain('non ha fondamento scientifico');
+  });
+
+  it.each(DESCRITTIVI)('%s vieta il linguaggio deterministico e le previsioni datate', (_, documento) => {
+    const testo = scorrevole(documento);
     expect(testo).toContain('mai deterministico');
     expect(testo).toContain('Niente previsioni datate');
   });
 
-  it.each([...SISTEMI])('%s tiene ogni affermazione su un dato presente', (sistema) => {
-    expect(scorrevole(sistema)).toContain('deve poggiare su un dato presente');
+  it.each(GIUDICANTI)('%s giudica solo nel registro attribuito', (_, documento) => {
+    const testo = scorrevole(documento);
+    expect(testo).toContain('Il registro è attribuito');
+    expect(testo).toContain('non tu e non il programma');
   });
 
-  it.each([...SISTEMI])("%s dice come rispondere sulla validità dell'astrologia", (sistema) => {
-    // È la domanda che arriva sempre, e un modello lasciato solo la risolve
-    // difendendo l'astrologia o liquidandola: entrambe fuori mandato.
-    expect(scorrevole(sistema)).toContain('non ha fondamento scientifico');
+  it.each(GIUDICANTI)('%s tiene i divieti che nessuna scuola fonda', (_, documento) => {
+    // Diagnosi, giorni e numeri fortunati, gioco: il registro attribuito non li
+    // apre, perché nessuna scuola calcolata qui li fonda.
+    const testo = scorrevole(documento);
+    expect(testo).toMatch(/[Nn]essuna diagnosi/);
+    expect(testo).toContain('numeri fortunati');
+    expect(testo).toContain('pronostico sul gioco');
   });
 });
 
@@ -424,5 +465,119 @@ describe('i collegamenti', () => {
     expect(testo).toContain('DA DOVE VENGONO');
     expect(testo).not.toContain('PNG');
     expect(testo).not.toContain('avvertenze');
+  });
+});
+
+/**
+ * Il documento delle rivoluzioni: giudica la solare con Lilly e descrive la
+ * lunare, e le date le prende solo dalla tavola.
+ */
+describe('il documento delle rivoluzioni', () => {
+  const testo = RIVOLUZIONI.replace(/\s+/g, ' ');
+
+  it('non è uno dei sistemi del tema natale', () => {
+    expect(SISTEMI).not.toContain('rivoluzioni');
+  });
+
+  it('cita le date solo dalla tavola', () => {
+    expect(testo).toContain('Le date si citano solo se la tavola le porta');
+    expect(testo).toContain('non convertire gradi in giorni');
+    expect(testo).toContain('non ricavarne una data');
+  });
+
+  it('attribuisce a Lilly con la pagina, e non gli attribuisce altro', () => {
+    expect(testo).toContain('Secondo Lilly questa rivoluzione indica');
+    expect(testo).toContain('non attribuirlo a Lilly');
+    for (const pagina of ['p. 736', 'p. 737', 'p. 726', 'pp. 729-730', 'pp. 731-732', 'pp. 732-733', 'pp. 738-741']) {
+      expect(testo).toContain(pagina);
+    }
+  });
+
+  it('manda alle sezioni della tavola invece di farle ricavare', () => {
+    expect(testo).toContain('FORTUNA DI LILLY');
+    expect(testo).toContain('IL RADIX NELLA RIVOLUZIONE');
+    expect(testo).toContain('I PIANETI SUI LUOGHI RADICALI');
+    expect(testo).toContain('CONDIZIONI (LILLY)');
+    expect(testo).toContain("Lilly non dà un'orbita");
+  });
+
+  it('lascia la lunare descrittiva, senza un giudizio attribuito', () => {
+    // Il giudizio di Morin non è letto: senza questa riga il modello lo
+    // ricostruirebbe a memoria, o applicherebbe Lilly a un mese.
+    expect(testo).toContain('COME LEGGERE UNA RIVOLUZIONE LUNARE');
+    expect(testo).toContain('Non attribuire il giudizio né a Morin né a Lilly');
+    expect(testo).toContain('mai deterministico');
+  });
+
+  it('non annuncia morti né malattie, nemmeno attribuite', () => {
+    expect(testo).toContain('Non annunciare la morte di nessuno');
+    expect(testo).toContain('non nominare malattie');
+    expect(testo).toContain('lasciale fuori, sono una diagnosi');
+  });
+
+  it('tiene Valente separato da Lilly', () => {
+    expect(testo).toContain('non mescolarla a Lilly');
+  });
+
+  it('mette il tema natale prima della rivoluzione, e le profezioni in fondo', () => {
+    const composto = letturaRivoluzioneDaIncollare({
+      natale: 'TEMA NATALE — 1985-09-20',
+      rivoluzione: 'RIVOLUZIONE SOLARE — 2026-09-20',
+      profezioni: 'PROFEZIONI — 2026-09-21',
+    });
+    const istruzioni = composto.indexOf('Il registro è attribuito');
+    const natale = composto.indexOf('TEMA NATALE');
+    const rivoluzione = composto.indexOf('RIVOLUZIONE SOLARE —');
+    const profezioni = composto.indexOf('PROFEZIONI —');
+    expect(istruzioni).toBeGreaterThan(-1);
+    expect(natale).toBeGreaterThan(istruzioni);
+    expect(rivoluzione).toBeGreaterThan(natale);
+    expect(profezioni).toBeGreaterThan(rivoluzione);
+    expect(composto).not.toContain('Tavole calcolate da dodicisegni');
+  });
+
+  it('senza profezioni, la lunare, non lascia un vuoto', () => {
+    const composto = letturaRivoluzioneDaIncollare({ natale: 'TEMA NATALE', rivoluzione: 'RIVOLUZIONE LUNARE' });
+    expect(composto.endsWith('RIVOLUZIONE LUNARE\n')).toBe(true);
+  });
+
+  it('porta la provenienza e i collegamenti fra le istruzioni e le tavole', () => {
+    const composto = letturaRivoluzioneDaIncollare(
+      { natale: 'TEMA NATALE', rivoluzione: 'RIVOLUZIONE SOLARE' },
+      { repository: 'https://esempio.it/src', collegamenti: { dati: 'https://esempio.it/api/returns?kind=solare' } },
+    );
+    expect(composto.indexOf(RIVOLUZIONI)).toBeLessThan(composto.indexOf('Tavole calcolate da'));
+    expect(composto.indexOf('DA DOVE VENGONO')).toBeLessThan(composto.indexOf('TEMA NATALE'));
+  });
+});
+
+describe('i collegamenti di una rivoluzione', () => {
+  const base = 'date=1985-09-20&time=08%3A40&locationId=3173435&houseSystem=placidus&minorAspects=false';
+
+  it('danno la pagina e i dati, senza disegni', () => {
+    const collegamenti = collegamentiRivoluzione(
+      'https://esempio.it',
+      new URLSearchParams(`${base}&kind=solare&year=2026`),
+      '0.51.1',
+    );
+    expect(collegamenti?.pagina).toBe(`https://esempio.it/rivoluzioni?${base}&kind=solare&year=2026`);
+    expect(collegamenti?.dati).toBe(`https://esempio.it/api/returns?${base}&kind=solare&year=2026`);
+    expect(collegamenti?.immagini).toBeUndefined();
+  });
+
+  it('vogliono il ritorno fissato: un anno per la solare, un giorno per la lunare', () => {
+    expect(collegamentiRivoluzione('https://esempio.it', new URLSearchParams(`${base}&kind=solare`), 'x')).toBeUndefined();
+    expect(
+      collegamentiRivoluzione('https://esempio.it', new URLSearchParams(`${base}&kind=lunare&year=2026`), 'x'),
+    ).toBeUndefined();
+    expect(
+      collegamentiRivoluzione('https://esempio.it', new URLSearchParams(`${base}&kind=lunare&from=2026-12-01`), 'x')?.dati,
+    ).toContain('from=2026-12-01');
+  });
+
+  it('non ci sono da una rete di casa', () => {
+    expect(
+      collegamentiRivoluzione('http://localhost:5173', new URLSearchParams(`${base}&kind=solare&year=2026`), 'x'),
+    ).toBeUndefined();
   });
 });

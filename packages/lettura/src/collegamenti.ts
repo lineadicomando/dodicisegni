@@ -172,3 +172,30 @@ export function collegamentiOrari(
     ],
   };
 }
+
+/**
+ * Gli indirizzi di una rivoluzione, o `undefined` se da fuori non si aprono o
+ * se non fissano il ritorno.
+ *
+ * La pagina e i dati, senza disegni: la figura di un ritorno non ha una rotta
+ * che la disegni. Senza `year` (la solare) o `from` (la lunare) la rotta
+ * calcola il ritorno di oggi: un indirizzo aperto l'anno prossimo ne darebbe un
+ * altro, sotto la tabella di questo. La pagina, come per il tema, solo da un
+ * luogo di GeoNames.
+ */
+export function collegamentiRivoluzione(
+  origine: string,
+  parametri: URLSearchParams,
+  versione: string,
+): Collegamenti | undefined {
+  if (!origineRaggiungibile(origine)) return undefined;
+  const fissato = parametri.get('kind') === 'lunare' ? parametri.get('from') : parametri.get('year');
+  if (!fissato) return undefined;
+
+  const conPagina = parametri.has('locationId') && !parametri.has('partOfFortuneFormula');
+  return {
+    versione,
+    ...(conPagina ? { pagina: indirizzo(origine, '/rivoluzioni', parametri) } : {}),
+    dati: indirizzo(origine, '/api/returns', parametri),
+  };
+}

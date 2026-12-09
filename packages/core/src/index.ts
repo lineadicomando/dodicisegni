@@ -32,6 +32,7 @@ export {
   LILLY_DIRECTIONS_SOURCE,
   LILLY_LORD_OF_YEAR_RULE,
   LILLY_PROFECTION_SOURCE,
+  profezioniDellaRivoluzione,
   VALENS_PROFECTION_NOTE,
   VALENS_PROFECTION_SOURCE,
 } from './profezioni.js';

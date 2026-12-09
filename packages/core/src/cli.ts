@@ -23,11 +23,14 @@ import {
 import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import {
   collegamentiNatale,
+  collegamentiRivoluzione,
   letturaDaIncollare,
+  letturaRivoluzioneDaIncollare,
   origineRaggiungibile,
   SISTEMI,
   type OpzioniLettura,
   type Sistema,
+  type TavoleRivoluzione,
 } from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
 import { computeNatalChart } from './chart.js';
@@ -78,7 +81,7 @@ import { computeHoraryLilly } from './oraria-lilly.js';
 import { NATAL_ORB_CONVENTIONS } from './orbite.js';
 import { computeSky } from './sky.js';
 import { computeReturn } from './rivoluzioni.js';
-import { computeProfections } from './profezioni.js';
+import { computeProfections, profezioniDellaRivoluzione } from './profezioni.js';
 import { computePrimaryDirections } from './direzioni.js';
 import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
 import { computeComposite } from './composito.js';
@@ -234,8 +237,8 @@ ${VEDICA ? USAGE_VEDICA : ''}  --fortuna <formula>   Parte di Fortuna: settore (
                         --sky, in tabella e in --json
   --json                Stampa il JSON completo invece della tabella compatta
   --lettura             Stampa il tema preceduto dalle istruzioni per farlo
-                        interpretare: si incolla in un assistente. Solo per il
-                        tema natale, e non si combina con --json
+                        interpretare: si incolla in un assistente. Per il tema
+                        natale e con --rivoluzione, e non si combina con --json
 ${VEDICA ? USAGE_SISTEMA : ''}  --repository <url>    Indirizzo del sorgente, per la riga di provenienza in
                         fondo a --lettura. Omesso, la riga non compare
   --origine <url>       Indirizzo di un sito dodicisegni raggiungibile da fuori,
@@ -343,6 +346,13 @@ Rivoluzioni
                         Il luogo dove il nativo si trova al ritorno (Morin,
                         XXIII.4): tutti e tre. Se omessi, la figura è eretta
                         nel luogo di nascita, e la risposta dice quale dei due
+  --lettura             Con --rivoluzione: il tema natale, la rivoluzione e, con
+                        la solare, le profezioni dell'anno, precedute dalle
+                        istruzioni per giudicarle con Lilly (Christian
+                        Astrology, pp. 719-741) nel registro attribuito; la
+                        lunare la descrivono e non la giudicano. Porta le
+                        dignità di Lilly: non si combina con un'altra --dignita.
+                        Con --origine, la pagina e i dati della rivoluzione
 
 Profezioni
   --profezioni          Le profezioni annue e mensili di Lilly (Christian
@@ -652,10 +662,11 @@ function main(argv: string[]): number {
     }
   }
 
-  // La lettura vale per il tema natale e per nient'altro. Le istruzioni
-  // parlano di chi è una persona a partire da Sole, Luna e Ascendente: su un
-  // elenco di transiti o su un calendario di ore planetarie non hanno appiglio,
-  // e un modello a cui arrivassero lo stesso riempirebbe il vuoto.
+  // La lettura vale per il tema natale e per la rivoluzione, che hanno un
+  // documento ciascuno. Su un elenco di transiti o su un calendario di ore
+  // planetarie le istruzioni non hanno appiglio, e un modello a cui
+  // arrivassero lo stesso riempirebbe il vuoto. Gli altri comandi la rifiutano
+  // per la tavola di `cli-opzioni.ts`.
   if (values.lettura) {
     if (values.json) {
       process.stderr.write(
@@ -800,6 +811,18 @@ function main(argv: string[]): number {
     }
     if (!values.svg && !values.png) {
       process.stderr.write('--antiscia dice che cosa disegnare, non dove: aggiungi --svg o --png.\n');
+      return 2;
+    }
+    scuolaDignita = 'lilly';
+  }
+
+  // Il documento delle rivoluzioni giudica con Lilly, e la forza dei pianeti
+  // la prende da CONDIZIONI (LILLY): senza, la chiederebbe a memoria.
+  if (values.lettura && values.rivoluzione !== undefined) {
+    if (scuolaDignita !== undefined && scuolaDignita !== 'lilly') {
+      process.stderr.write(
+        "--lettura con --rivoluzione giudica con Lilly, e ne porta le dignità: non si combina con --dignita di un'altra scuola.\n",
+      );
       return 2;
     }
     scuolaDignita = 'lilly';
@@ -1578,6 +1601,9 @@ function printReturn(
     'presenza-lon'?: string | undefined;
     'presenza-tz'?: string | undefined;
     json?: boolean | undefined;
+    lettura?: boolean | undefined;
+    repository?: string | undefined;
+    origine?: string | undefined;
   },
 ): number {
   const kind = values.rivoluzione;
@@ -1628,6 +1654,38 @@ function printReturn(
 
   const disegno = scriviDisegno(ret.chart, values);
   if (disegno !== null) return disegno;
+
+  if (values.lettura) {
+    // Le tre tavole che il documento chiama: il radix, la rivoluzione e, con
+    // la solare, le profezioni dell'anno che apre, come sotto la pagina.
+    const opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {};
+    if (values.repository) opzioni.repository = values.repository;
+    if (values.origine !== undefined) {
+      const parametri = parametriDelTema(natal.input, options);
+      parametri.set('kind', kind);
+      if (request.year !== undefined) parametri.set('year', String(request.year));
+      if (request.from !== undefined) parametri.set('from', request.from);
+      if (place) {
+        parametri.set('returnLatitude', String(place.latitude));
+        parametri.set('returnLongitude', String(place.longitude));
+        parametri.set('returnTimezone', place.timezone);
+      }
+      const collegamenti = collegamentiRivoluzione(values.origine, parametri, VERSION);
+      if (collegamenti) opzioni.collegamenti = collegamenti;
+    }
+    const tavole: TavoleRivoluzione = {
+      natale: formatChartCompact(natal),
+      rivoluzione: formatReturnCompact(natal, ret),
+    };
+    if (kind === 'solare') {
+      tavole.profezioni = formatProfectionsCompact(
+        natal,
+        profezioniDellaRivoluzione(natal, ret, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
+      );
+    }
+    process.stdout.write(letturaRivoluzioneDaIncollare(tavole, opzioni));
+    return 0;
+  }
 
   process.stdout.write(
     values.json ? `${JSON.stringify({ natal, return: ret }, null, 2)}\n` : `${formatReturnCompact(natal, ret)}\n`,

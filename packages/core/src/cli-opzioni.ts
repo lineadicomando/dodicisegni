@@ -29,6 +29,9 @@ const COMANDI = {
     'presenza-lat',
     'presenza-lon',
     'presenza-tz',
+    'lettura',
+    'repository',
+    'origine',
   ],
   '--direzioni': [...TEMA, 'direzioni', 'arco'],
   '--sinastria': [

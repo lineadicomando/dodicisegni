@@ -19,6 +19,11 @@
 
 import { JYOTISHA } from './jyotisha.js';
 import { ORARIA } from './oraria.js';
+import { RIVOLUZIONI } from './rivoluzioni.js';
+
+// Un documento per sistema (qui sotto) o per tecnica: l'oraria legge una
+// domanda e le rivoluzioni un anno, e per questo non sono valori di `Sistema`,
+// ma hanno ciascuna la sua funzione di composizione in fondo al file.
 import { TROPICALE } from './tropicale.js';
 
 /**
@@ -189,4 +194,38 @@ export function letturaOrariaDaIncollare(
     : '';
   const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
   return `${ORARIA}${provenienza}${collegamenti}\n\nLA DOMANDA\n«${domanda.trim()}»\n\n${figura}\n`;
+}
+
+/** Le tavole di una rivoluzione, già impaginate da `format.ts` di `core`. */
+export interface TavoleRivoluzione {
+  /** Il tema natale: la rivoluzione si giudica sul radix (Lilly, p. 736). */
+  natale: string;
+  /** La figura del ritorno, solare o lunare. */
+  rivoluzione: string;
+  /**
+   * Le profezioni dell'anno che la solare apre. Facoltative: la lunare non ne
+   * ha, e senza il documento non trova il signore dell'anno, ma lo dice.
+   */
+  profezioni?: string;
+}
+
+/**
+ * Le istruzioni delle rivoluzioni e le tavole: il tema natale, la
+ * rivoluzione, le profezioni.
+ *
+ * Il tema natale viene prima perché il documento lo chiama radix e lo usa per
+ * primo: Lilly giudica la rivoluzione confrontandola con la nascita (p. 736),
+ * e il signore dell'anno nelle tre figure (p. 728). Le profezioni in fondo,
+ * come sotto la rivoluzione nella pagina.
+ */
+export function letturaRivoluzioneDaIncollare(
+  tavole: TavoleRivoluzione,
+  opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {},
+): string {
+  const provenienza = opzioni.repository
+    ? `\n\nTavole calcolate da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
+    : '';
+  const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
+  const profezioni = tavole.profezioni ? `\n\n${tavole.profezioni}` : '';
+  return `${RIVOLUZIONI}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${profezioni}\n`;
 }

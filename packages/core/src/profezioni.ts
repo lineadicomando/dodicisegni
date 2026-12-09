@@ -19,6 +19,7 @@ import type {
   ProfectedPoint,
   ProfectionPointId,
   Profections,
+  ReturnChart,
   ValensProfection,
   ValensProfectedPoint,
   ZodiacSign,
@@ -64,6 +65,32 @@ export const VALENS_PROFECTION_NOTE =
   'Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro ' +
   'formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, ' +
   'dal ritorno del Sole: Valente non dice da quale istante l\'anno cominci.';
+
+/**
+ * Le profezioni dell'anno che una rivoluzione solare apre: quelle del giorno
+ * dopo il ritorno, nel fuso di nascita, con le dirette.
+ *
+ * L'anno profezionale di Lilly comincia al ritorno del Sole (p. 716), e un
+ * giorno dopo basta a starci dentro. È la richiesta che fa la pagina delle
+ * rivoluzioni (`apps/web`, `profectionParameters`), qui per chi non ha una
+ * pagina: la riga di comando e il server MCP, che le mettono nel prompt per
+ * un'AI accanto alla rivoluzione.
+ */
+export function profezioniDellaRivoluzione(
+  natal: NatalChart,
+  ret: ReturnChart,
+  options: { ephemerisPath?: string } = {},
+): Profections {
+  if (ret.kind !== 'solare') {
+    throw new ChartError('DATA_NON_VALIDA', "Le profezioni dell'anno vanno con la rivoluzione solare, non con la lunare.");
+  }
+  const [anno, mese, giorno] = ret.chart.input.date.split('-').map(Number) as [number, number, number];
+  // `setUTCFullYear` e non `Date.UTC`, che legge gli anni da 0 a 99 come Novecento.
+  const dopo = new Date(0);
+  dopo.setUTCFullYear(anno, mese - 1, giorno + 1);
+  const date = dopo.toISOString().slice(0, 10);
+  return computeProfections(natal, { date, timezone: natal.input.timezone }, { ...options, directions: true });
+}
 
 /** I luoghi ilegiaci di Lilly (p. 718). */
 const HYLEGIACAL: ReadonlySet<ProfectionPointId> = new Set(['ascendente', 'medio-cielo', 'sole', 'luna', 'fortuna']);

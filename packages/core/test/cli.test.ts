@@ -48,6 +48,8 @@ describe('ogni comando rifiuta ciò che non legge', () => {
     [[...NASCITA, '--origine', 'https://dodicisegni.it'], '--origine', '--lettura'],
     [[...NASCITA, '--lettura', '--origine', 'http://localhost:5173'], '--origine', 'da fuori'],
     [[...NASCITA, '--lettura', '--origine', 'http://192.168.1.20:3000'], '--origine', 'da fuori'],
+    [[...NASCITA, '--rivoluzione', 'solare', '--lettura', '--dignita', 'tolomeo'], '--dignita', 'Lilly'],
+    [[...NASCITA, '--profezioni', '--lettura'], '--lettura', '--profezioni'],
     [['--elezione', ...LUOGO, '--on', '2000-01-01'], '--on', '--from e --to'],
     [['--elezione', '--sky', ...LUOGO], '--sky', '--elezione'],
     [[...NASCITA, ...ARCO], '--from, --to', '--passages oppure --attivi'],
@@ -355,6 +357,43 @@ describe('--lettura con --origine', () => {
   it('senza --origine il prompt non cambia', async () => {
     const { out } = await cli(...NASCITA, '--lettura');
     expect(out).not.toContain('DA DOVE VENGONO');
+  });
+});
+
+describe('--lettura con --rivoluzione', () => {
+  it('porta il tema natale, la rivoluzione e le profezioni, con le dignità di Lilly', async () => {
+    const { out, codice } = await cli(
+      ...NASCITA, '--rivoluzione', 'solare', '--anno', '2026', '--lettura', '--origine', 'https://esempio.it',
+    );
+    expect(codice).toBe(0);
+    const istruzioni = out.indexOf('COME LEGGERE UNA RIVOLUZIONE SOLARE');
+    const blocco = out.indexOf('DA DOVE VENGONO');
+    const natale = out.indexOf('TEMA NATALE —');
+    const rivoluzione = out.indexOf('RIVOLUZIONE SOLARE —');
+    const profezioni = out.indexOf('PROFEZIONI —');
+    expect(istruzioni).toBeGreaterThan(-1);
+    expect(blocco).toBeGreaterThan(istruzioni);
+    expect(natale).toBeGreaterThan(blocco);
+    expect(rivoluzione).toBeGreaterThan(natale);
+    expect(profezioni).toBeGreaterThan(rivoluzione);
+    expect(out.slice(natale, rivoluzione)).toContain('CONDIZIONI (LILLY)');
+    expect(out.slice(rivoluzione, profezioni)).toContain('CONDIZIONI (LILLY)');
+    // Le profezioni dell'anno che la rivoluzione apre, dal giorno dopo il ritorno.
+    expect(out).toContain('PROFEZIONI — 2026-03-13');
+    expect(out).toContain('PROFEZIONI DIRETTE (LILLY)');
+
+    const indirizzi = [...out.matchAll(/https:\/\/esempio\.it\S*/g)].map(([url]) => new URL(url));
+    expect(indirizzi.map((url) => url.pathname)).toEqual(['/api/returns']);
+    expect(indirizzi[0]!.searchParams.get('kind')).toBe('solare');
+    expect(indirizzi[0]!.searchParams.get('year')).toBe('2026');
+    expect(indirizzi[0]!.searchParams.get('dignitySchool')).toBe('lilly');
+  });
+
+  it('la lunare non ha profezioni', async () => {
+    const { out, codice } = await cli(...NASCITA, '--rivoluzione', 'lunare', '--on', '2026-12-01', '--lettura');
+    expect(codice).toBe(0);
+    expect(out).toContain('RIVOLUZIONE LUNARE —');
+    expect(out).not.toContain('PROFEZIONI —');
   });
 });
 

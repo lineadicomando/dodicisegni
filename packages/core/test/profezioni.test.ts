@@ -3,7 +3,7 @@ import { computeNatalChart } from '../src/chart.js';
 import { ChartError } from '../src/errors.js';
 import { ZODIAC_SIGNS } from '../src/constants.js';
 import { degreeInSign, signOf } from '../src/math.js';
-import { computeProfections, valensProfection } from '../src/profezioni.js';
+import { computeProfections, profezioniDellaRivoluzione, valensProfection } from '../src/profezioni.js';
 import { computeReturn } from '../src/rivoluzioni.js';
 import type { BirthData, BodyId, NatalChart, ProfectionPointId } from '../src/types.js';
 
@@ -316,5 +316,33 @@ describe('i limiti', () => {
     expect(p.yearsCompleted).toBe(0);
     expect(p.valens.currentYear).toBe(1);
     for (const punto of p.lilly.points) expect(punto.longitude).toBeCloseTo(punto.radix, 9);
+  });
+});
+
+describe('profezioniDellaRivoluzione', () => {
+  const NAPOLI: BirthData = { date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' };
+
+  it("sono quelle del giorno dopo il ritorno, con le dirette, nell'anno che la rivoluzione apre", () => {
+    const natal = computeNatalChart(NAPOLI);
+    const ret = computeReturn(natal, { kind: 'solare', year: 2026 });
+    const profezioni = profezioniDellaRivoluzione(natal, ret);
+    const attese = computeProfections(natal, { date: '2026-03-13', timezone: 'Europe/Rome' }, { directions: true });
+    expect(profezioni).toEqual(attese);
+    expect(profezioni.lilly.directions).toBeDefined();
+    expect(profezioni.yearsCompleted).toBe(58);
+  });
+
+  it('passano il cambio di mese e di anno', () => {
+    const natal = computeNatalChart({ ...NAPOLI, date: '1968-12-31' });
+    const ret = computeReturn(natal, { kind: 'solare', year: 2026 });
+    expect(ret.chart.input.date).toBe('2026-12-31');
+    const profezioni = profezioniDellaRivoluzione(natal, ret);
+    expect(profezioni.yearsCompleted).toBe(58);
+  });
+
+  it('con la lunare non ci sono', () => {
+    const natal = computeNatalChart(NAPOLI);
+    const ret = computeReturn(natal, { kind: 'lunare', from: '2026-12-01' });
+    expect(() => profezioniDellaRivoluzione(natal, ret)).toThrow(ChartError);
   });
 });
