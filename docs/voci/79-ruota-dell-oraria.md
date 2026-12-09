@@ -19,3 +19,9 @@ agli agenti, in `draw_horary_figure` o in un tool. Le superfici: `docs/lavorare.
 **Cifra**: la terza per la rotta; la seconda quando il prompt dell'oraria cambia. **Verifica**: la
 ruota della rotta uguale a quella della pagina (stessa Parte di Fortuna, stesse cuspidi), e la prova
 di `collegamenti.test.ts` che manda gli indirizzi alle rotte vere.
+
+**Fatta il 9 dicembre 2026 (0.51.0).** `ruotaOraria` in `packages/ruota` (`wheel.ts`) dà la carta della
+ruota con la Parte di Fortuna di Lilly, ed `ETICHETTA_RUOTA_ORARIA` la sua etichetta: le usano la pagina,
+`/api/horary/wheel` (anche con `antiscia=true`), `draw_horary_figure` con `form=ruota`, il prompt MCP
+`lettura_oraria` (tre immagini allegate), `--oraria --ruota` della CLI e gli indirizzi del prompt del sito
+(`collegamentiOrari`). La prova della rotta confronta il suo SVG con `ruotaSvg(ruotaOraria(…))`.

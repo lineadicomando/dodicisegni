@@ -62,7 +62,7 @@ const COMANDI = {
   '--sky --passages': [...ARCO, 'sky', 'passages', 'tz', 'minor'],
   '--sky --events': [...ARCO, 'sky', 'events', 'tz', 'zodiaco', 'ayanamsa'],
   '--sky --corso': [...ISTANTE, 'sky', 'corso'],
-  '--oraria': [...ISTANTE, ...DISEGNO, 'oraria', 'derivata', 'lat', 'lon', 'figura', 'linea'],
+  '--oraria': [...ISTANTE, ...DISEGNO, 'oraria', 'derivata', 'lat', 'lon', 'figura', 'linea', 'ruota'],
   '--elezione': ['elezione', 'from', 'to', 'tz', 'lat', 'lon', 'reggitori', 'senza-vuoti'],
 } as const satisfies Record<string, readonly string[]>;
 

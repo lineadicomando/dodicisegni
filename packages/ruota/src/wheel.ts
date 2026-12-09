@@ -23,6 +23,7 @@ import type {
   House,
   NatalPointId,
   TransitChart,
+  ZodiacSign,
 } from './types.js';
 import { BODY_GLYPH, BODY_LABEL, POINT_GLYPH, signOfLongitude } from './glyphs.js';
 
@@ -41,6 +42,47 @@ export interface WheelChart {
   aspects: readonly Aspect[];
   /** Le condizioni di Lilly, da cui vengono gli antiscia. Ci sono solo con la sua scuola. */
   dignities?: { lilly?: { conditions: { bodies: readonly AntisciaDiUnCorpo[] } } };
+}
+
+/**
+ * Quel che la ruota chiede di un tema orario. `HoraryLilly` lo soddisfa.
+ *
+ * La Parte di Fortuna della ruota oraria è quella di Lilly (p. 145), che nella
+ * risposta sta fra le condizioni e non nella carta.
+ */
+export interface OrariaRuota {
+  chart: WheelChart & {
+    dignities?: {
+      lilly?: {
+        conditions: {
+          bodies: readonly AntisciaDiUnCorpo[];
+          partOfFortune?: { longitude: number; sign: ZodiacSign; house?: number };
+        };
+      };
+    };
+  };
+}
+
+/** Come la ruota di un tema orario si annuncia a chi non la vede, al posto di quella natale. */
+export const ETICHETTA_RUOTA_ORARIA = 'Ruota del tema orario con le posizioni planetarie e i loro aspetti';
+
+/**
+ * La carta che la ruota di un tema orario disegna: quella della figura, con
+ * la Parte di Fortuna di Lilly al posto di quella della carta.
+ *
+ * Una funzione sola per la pagina, la rotta, la riga di comando e il server
+ * MCP: la ruota della pagina e quella che un agente scarica devono essere la
+ * stessa.
+ */
+export function ruotaOraria(horary: OrariaRuota): WheelChart {
+  const { chart } = horary;
+  const fortuna = chart.dignities?.lilly?.conditions.partOfFortune;
+  if (!fortuna) return chart;
+  const { longitude, sign, house } = fortuna;
+  return {
+    ...chart,
+    partOfFortune: { longitude, sign, signDegree: longitude % 30, ...(house !== undefined ? { house } : {}) },
+  };
 }
 
 /** Quel che agli antiscia serve delle condizioni di un pianeta. */

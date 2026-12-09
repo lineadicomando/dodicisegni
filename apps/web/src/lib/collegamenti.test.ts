@@ -3,6 +3,7 @@ import { GET as figuraNatale } from '../routes/api/chart/figura/+server';
 import { GET as ruota } from '../routes/api/chart/wheel/+server';
 import { GET as corso } from '../routes/api/horary/corso/+server';
 import { GET as figuraOraria } from '../routes/api/horary/figura/+server';
+import { GET as ruotaOraria } from '../routes/api/horary/wheel/+server';
 import { collegamentiNatale, collegamentiOrari, LARGHEZZA_PNG, origineRaggiungibile } from './collegamenti';
 import { VERSION } from './version';
 
@@ -121,11 +122,11 @@ describe('collegamentiNatale', () => {
 });
 
 describe('collegamentiOrari', () => {
-  it('dà pagina, dati, figura e corso', () => {
+  it('dà pagina, dati, ruota, figura e corso', () => {
     const c = collegamentiOrari(ORIGINE, DOMANDA)!;
     expect(c.pagina).toBe(`${ORIGINE}/?${DOMANDA}`);
     expect(c.dati).toBe(`${ORIGINE}/api/horary?${DOMANDA}`);
-    expect(nomi(c.immagini)).toEqual(['La figura di Lilly', 'La linea del corso']);
+    expect(nomi(c.immagini)).toEqual(['La ruota', 'La figura di Lilly', 'La linea del corso']);
   });
 
   it("non dà niente senza l'istante fissato", () => {
@@ -144,6 +145,7 @@ describe('gli indirizzi dei disegni', () => {
   const ROTTE: Record<string, Rotta> = {
     '/api/chart/wheel': ruota,
     '/api/chart/figura': figuraNatale,
+    '/api/horary/wheel': ruotaOraria,
     '/api/horary/figura': figuraOraria,
     '/api/horary/corso': corso,
   };
@@ -153,7 +155,7 @@ describe('gli indirizzi dei disegni', () => {
       ...collegamentiNatale(ORIGINE, NATO)!.immagini!,
       ...collegamentiOrari(ORIGINE, DOMANDA)!.immagini!,
     ];
-    expect(immagini).toHaveLength(4);
+    expect(immagini).toHaveLength(5);
     for (const immagine of immagini) {
       const url = new URL(immagine.url!);
       const rotta = ROTTE[url.pathname];

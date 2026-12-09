@@ -61,11 +61,11 @@ npx dodicisegni --help        # tutte le opzioni
 **Applicazione web.** Sette sezioni (l'ingresso `/` è l'astrologia oraria, il
 tema natale sta su `/natale`) e tre pagine di testo: `/metodo` dice come si
 calcola, `/glossario` i termini, `/privacy` che cosa resta sul dispositivo.
-Gli endpoint sono ventidue, tutti in GET perché un tema è una funzione pura
+Gli endpoint sono ventitré, tutti in GET perché un tema è una funzione pura
 dei suoi parametri.
 Le sedici rotte di calcolo rispondono in JSON, oppure con `format=compact` nella
 tabella di testo che il server MCP dà ai suoi agenti; il testo ha un tetto di
-mille righe, il JSON no. Cinque rotte disegnano, in SVG o in PNG. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
+mille righe, il JSON no. Sei rotte disegnano, in SVG o in PNG. Ogni risposta di `/api`, errori e immagini compresi, porta l'intestazione
 `X-Dodicisegni-Version` con la versione del motore che l'ha prodotta: chi
 conserva un risultato sa da lì se è ancora quello che il motore darebbe.
 

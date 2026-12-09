@@ -95,7 +95,7 @@ export const ORBITE_A_CONFRONTO =
   `${orbitaPredefinita(TRANSIT_ORB_CONVENTIONS, DEFAULT_TRANSIT_ORB_CONVENTION)}° contro ` +
   `${orbitaPredefinita(NATAL_ORB_CONVENTIONS, DEFAULT_NATAL_ORB_CONVENTION)}° sulla congiunzione`;
 import { GeoError, getLocation, searchLocations, type Location } from '@dodicisegni/geo';
-import { figuraNatale, figuraOraria, lineaCorso, paletteDi, type OpzioniDisegno } from '@dodicisegni/ruota';
+import { figuraNatale, figuraOraria, lineaCorso, paletteDi, ruotaOraria, ETICHETTA_RUOTA_ORARIA, type OpzioniDisegno } from '@dodicisegni/ruota';
 import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
@@ -2640,6 +2640,8 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
         "Restituisce il tema orario come IMMAGINE: la figura quadrata di Lilly (Christian Astrology, 1647, " +
         'p. 33), col segno e il grado sulle linee delle cuspidi, i sette pianeti coi Nodi e la Parte di ' +
         "Fortuna, e al centro giorno, ora, signori del giorno e dell'ora e corso della Luna. " +
+        'Con form=ruota disegna invece la ruota, la stessa del sito: segni, case, corpi, linee degli ' +
+        'aspetti e la Parte di Fortuna di Lilly; la ruota è nostra, il modo di Lilly è la figura. ' +
         'Sta a compute_horary come draw_chart_wheel sta a compute_natal_chart: si chiama dopo e non al ' +
         'posto suo, perché **un disegno non contiene le avvertenze del calcolo**, né la perfezione, gli ' +
         'impedimenti e le considerazioni prima del giudizio. ' +
@@ -2652,6 +2654,13 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
         'Per la ruota di una nascita c\'è draw_chart_wheel.',
       inputSchema: {
         ...HORARY_SCHEMA,
+        form: z
+          .enum(['figura', 'ruota'])
+          .optional()
+          .describe(
+            'figura (default): la figura quadrata di Lilly. ruota: la ruota del tema orario, come sul sito, ' +
+              'se chi scrive la chiede o è abituato alle ruote.',
+          ),
         theme: z.enum(['chiaro', 'scuro']).optional().describe('Colori. Default: chiaro.'),
         width: z
           .number()
@@ -2670,15 +2679,17 @@ export function registerDrawHoraryFigure(server: McpServer, context: ToolContext
         if ('error' in eretto) return fail(eretto.error);
         const { horary, label } = eretto;
 
-        const png = figuraPng(figuraOraria(horary), {
-          palette: paletteDi(args.theme ?? 'chiaro'),
-          larghezza: args.width ?? LARGHEZZA_MCP,
-        });
+        const palette = paletteDi(args.theme ?? 'chiaro');
+        const larghezza = args.width ?? LARGHEZZA_MCP;
+        const ruota = args.form === 'ruota';
+        const png = ruota
+          ? ruotaPng(ruotaOraria(horary), { palette, aspettiMinori: false, larghezza, label: ETICHETTA_RUOTA_ORARIA })
+          : figuraPng(figuraOraria(horary), { palette, larghezza });
 
         const { date, time } = horary.chart.input;
         return immagine(
           png,
-          `Figura del tema orario, casa ${horary.question.effectiveHouse} — ${date} ${time ?? ''}${
+          `${ruota ? 'Ruota' : 'Figura'} del tema orario, casa ${horary.question.effectiveHouse} — ${date} ${time ?? ''}${
             label ? ` — ${label}` : ''
           }. La perfezione, gli impedimenti e le avvertenze stanno in compute_horary, e un disegno non li porta.`,
         );

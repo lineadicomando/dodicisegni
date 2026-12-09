@@ -38,7 +38,7 @@
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import { collegamentiOrari } from '#lib/collegamenti.js';
-  import { figuraOraria } from '@dodicisegni/ruota';
+  import { ETICHETTA_RUOTA_ORARIA, figuraOraria, ruotaOraria } from '@dodicisegni/ruota';
   import { CASE_LILLY } from '#lib/case-lilly.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { nowMoment } from '#lib/moment.js';
@@ -79,15 +79,10 @@
   const figura = $derived(horary && quale === 'figura' ? figuraOraria(horary) : null);
   /**
    * La carta della ruota con la Parte di Fortuna di Lilly (p. 145), che nella
-   * risposta sta fra le condizioni e non nella carta.
+   * risposta sta fra le condizioni e non nella carta. La stessa di
+   * `/api/horary/wheel`: la fa `ruotaOraria`.
    */
-  const cartaRuota = $derived.by(() => {
-    if (!horary) return null;
-    const fortuna = horary.chart.dignities?.lilly?.conditions.partOfFortune;
-    if (!fortuna) return horary.chart;
-    const { longitude, sign, house } = fortuna;
-    return { ...horary.chart, partOfFortune: { longitude, sign, signDegree: longitude % 30, house } };
-  });
+  const cartaRuota = $derived(horary ? ruotaOraria(horary) : null);
   let aperto = $state(true);
 
   const parametri = $derived(
@@ -304,7 +299,7 @@
           <ChartWheel
             chart={cartaRuota}
             {evidenza}
-            label="Ruota del tema orario con le posizioni planetarie e i loro aspetti"
+            label={ETICHETTA_RUOTA_ORARIA}
             {antiscia}
             bind:elemento={disegno}
           />

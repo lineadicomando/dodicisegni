@@ -3,12 +3,14 @@ import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import {
   corsoSvg,
+  ETICHETTA_RUOTA_ORARIA,
   figuraNatale,
   figuraOraria,
   figuraSvg,
   lineaCorso,
   paletteDi,
   quadroSvg,
+  ruotaOraria,
   ruotaSvg,
   type Figura,
   type LineaCorso,
@@ -313,6 +315,10 @@ Oraria
                         significatori. Non dice se la cosa avverrà. Con --svg
                         e --png ne salva anche la figura quadrata, col cartiglio,
                         i significatori e la casa del quesito evidenziati
+  --ruota               Con --oraria, --svg e --png salvano la ruota invece
+                        della figura, la stessa del sito, con la Parte di
+                        Fortuna di Lilly. La ruota è nostra: Lilly disegna la
+                        figura
   --linea               Con --oraria, --svg e --png salvano la linea del corso
                         invece della figura: separazioni, applicazioni, stazioni
                         e cambi di segno dei significatori e della Luna in un
@@ -560,6 +566,7 @@ function main(argv: string[]): number {
       figura: { type: 'boolean', default: false },
       antiscia: { type: 'boolean', default: false },
       linea: { type: 'boolean', default: false },
+      ruota: { type: 'boolean', default: false },
       tema: { type: 'string' },
       larghezza: { type: 'string' },
       help: { type: 'boolean', default: false },
@@ -796,6 +803,21 @@ function main(argv: string[]): number {
       return 2;
     }
     scuolaDignita = 'lilly';
+  }
+
+  if (values.ruota) {
+    if (values.oraria === undefined) {
+      process.stderr.write('--ruota vale solo con --oraria: la ruota del tema natale è il disegno predefinito.\n');
+      return 2;
+    }
+    if (values.linea || values.figura) {
+      process.stderr.write(`--ruota e ${values.linea ? '--linea' : '--figura'} sono due disegni, e --svg scrive un file solo: chiedine uno.\n`);
+      return 2;
+    }
+    if (!values.svg && !values.png) {
+      process.stderr.write('--ruota dice come disegnare, non dove: aggiungi --svg o --png.\n');
+      return 2;
+    }
   }
 
   if (values.linea) {
@@ -1674,6 +1696,7 @@ function printSky(values: {
  */
 function printHorary(values: {
   linea: boolean;
+  ruota: boolean;
   oraria?: string | undefined;
   derivata?: string | undefined;
   on?: string | undefined;
@@ -1701,10 +1724,9 @@ function printHorary(values: {
     { latitude: Number(values.lat), longitude: Number(values.lon) },
     { question, ...(values.ephe ? { ephemerisPath: values.ephe } : {}) },
   );
-  const disegno = scriviResa(
-    values.linea ? resaLinea(lineaCorso(horary)) : resaFigura(figuraOraria(horary)),
-    values,
-  );
+  const disegno = values.ruota
+    ? scriviDisegno(ruotaOraria(horary), { ...values, minor: false }, { label: ETICHETTA_RUOTA_ORARIA })
+    : scriviResa(values.linea ? resaLinea(lineaCorso(horary)) : resaFigura(figuraOraria(horary)), values);
   if (disegno !== null) return disegno;
   process.stdout.write(values.json ? `${JSON.stringify(horary, null, 2)}\n` : `${formatHoraryCompact(horary)}\n`);
   return 0;

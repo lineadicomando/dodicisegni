@@ -1,4 +1,4 @@
-import type { CelestialBody, NatalChart, TransitChart } from '@dodicisegni/core';
+import { computeHoraryLilly, type CelestialBody, type NatalChart, type TransitChart } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
 import {
   CENTER,
@@ -7,6 +7,7 @@ import {
   natalWheelPoints,
   polar,
   radiiFor,
+  ruotaOraria,
   spread,
   transitWheelPoints,
   type WheelPoint,
@@ -271,5 +272,33 @@ describe('raggio dei numeri delle case', () => {
     for (const radii of [radiiFor(false), radiiFor(true)]) {
       expect(Math.abs(radii.houseNumbers - radii.bodies)).toBeGreaterThan(20);
     }
+  });
+});
+
+describe('ruotaOraria', () => {
+  const horary = computeHoraryLilly(
+    { date: '2026-10-27', time: '22:15', timezone: 'Europe/Rome' },
+    { latitude: 45.07, longitude: 7.69 },
+    { question: { house: 7 } },
+  );
+
+  it('porta la Parte di Fortuna di Lilly, non quella della carta', () => {
+    const lilly = horary.chart.dignities!.lilly!.conditions.partOfFortune!;
+    const carta = ruotaOraria(horary);
+    expect(carta.partOfFortune).toEqual({
+      longitude: lilly.longitude,
+      sign: lilly.sign,
+      signDegree: lilly.longitude % 30,
+      house: lilly.house,
+    });
+    // Il resto è la carta della figura.
+    expect(carta.bodies).toBe(horary.chart.bodies);
+    expect(carta.houses).toBe(horary.chart.houses);
+    expect(carta.aspects).toBe(horary.chart.aspects);
+  });
+
+  it('senza le condizioni di Lilly lascia la carta com\'è', () => {
+    const { dignities: _, ...senza } = horary.chart;
+    expect(ruotaOraria({ chart: senza })).toBe(senza);
   });
 });

@@ -614,7 +614,7 @@ describe('superficie MCP', () => {
     expect(testoDi(result.messages[0]?.content)).not.toContain('DA DOVE VENGONO');
   });
 
-  it("allega all'oraria la figura di Lilly e la linea del corso", async () => {
+  it("allega all'oraria la ruota, la figura di Lilly e la linea del corso", async () => {
     const result = await client.getPrompt({
       name: 'lettura_oraria',
       arguments: {
@@ -625,8 +625,9 @@ describe('superficie MCP', () => {
         location_id: String(ROMA_ID),
       },
     });
-    expect(allegati(result)).toHaveLength(2);
+    expect(allegati(result)).toHaveLength(3);
     const testo = testoDi(result.messages[0]?.content);
+    expect(testo).toContain('- La ruota: allegata a questo messaggio');
     expect(testo).toContain('- La figura di Lilly: allegata a questo messaggio');
     expect(testo).toContain('- La linea del corso: allegata a questo messaggio');
 
@@ -936,6 +937,17 @@ describe('la figura di Lilly', () => {
     expect([...byte.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
     expect(textOf(result)).toContain('casa 10');
     expect(textOf(result)).toContain('Roma');
+  });
+
+  it('con form=ruota disegna la ruota del tema orario', async () => {
+    const figura = await client.callTool({ name: 'draw_horary_figure', arguments: DOMANDA });
+    const result = await client.callTool({ name: 'draw_horary_figure', arguments: { ...DOMANDA, form: 'ruota' } });
+    expect(result.isError).toBeFalsy();
+    const byte = Buffer.from(imageOf(result)?.data ?? '', 'base64');
+    expect([...byte.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    expect(imageOf(result)?.data).not.toBe(imageOf(figura)?.data);
+    expect(textOf(result)).toMatch(/^Ruota del tema orario, casa 10/);
+    expect(textOf(figura)).toMatch(/^Figura del tema orario/);
   });
 
   it('disegna la linea del corso, e dice che non è di Lilly', async () => {

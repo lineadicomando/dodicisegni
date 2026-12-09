@@ -12,8 +12,8 @@
  * quella di chi lo usa.
  *
  * Le rotte dei disegni prendono gli stessi parametri della rotta dei dati
- * (`/api/chart/wheel`, `/api/chart/figura`, `/api/horary/figura`,
- * `/api/horary/corso`): non c'è niente da tradurre, solo da aggiungere il
+ * (`/api/chart/wheel`, `/api/chart/figura`, `/api/horary/wheel`,
+ * `/api/horary/figura`, `/api/horary/corso`): non c'è niente da tradurre, solo da aggiungere il
  * formato.
  */
 
@@ -151,8 +151,7 @@ export function collegamentiNatale(
  * Senza `date` e `time` la rotta erige la figura di adesso: un indirizzo
  * aperto domani ne darebbe un'altra, sotto la tabella di oggi.
  *
- * La ruota dell'oraria non ha una rotta sua: si danno la figura di Lilly e la
- * linea del corso.
+ * La ruota, la figura di Lilly e la linea del corso, nell'ordine della pagina.
  */
 export function collegamentiOrari(
   origine: string,
@@ -167,6 +166,7 @@ export function collegamentiOrari(
     pagina: indirizzo(origine, '/', parametri),
     dati: indirizzo(origine, '/api/horary', parametri),
     immagini: [
+      { nome: 'La ruota', url: indirizzo(origine, '/api/horary/wheel', parametri, PNG) },
       { nome: 'La figura di Lilly', url: indirizzo(origine, '/api/horary/figura', parametri, PNG) },
       { nome: 'La linea del corso', url: indirizzo(origine, '/api/horary/corso', parametri, PNG) },
     ],

@@ -42,6 +42,9 @@ describe('ogni comando rifiuta ciò che non legge', () => {
     [[...FIGURA, '--zodiaco', 'siderale'], '--zodiaco', 'Lilly'],
     [[...FIGURA, '--dignita', 'tolomeo'], '--dignita', 'Lilly'],
     [[...FIGURA, '--lettura'], '--lettura', '--oraria'],
+    [[...NASCITA, '--ruota', '--svg', join(cartella, 'x.svg')], '--ruota', 'solo con --oraria'],
+    [[...FIGURA, '--ruota', '--linea', '--svg', join(cartella, 'x.svg')], '--ruota e --linea', 'chiedine uno'],
+    [[...FIGURA, '--ruota'], '--ruota', 'aggiungi --svg'],
     [[...NASCITA, '--origine', 'https://dodicisegni.it'], '--origine', '--lettura'],
     [[...NASCITA, '--lettura', '--origine', 'http://localhost:5173'], '--origine', 'da fuori'],
     [[...NASCITA, '--lettura', '--origine', 'http://192.168.1.20:3000'], '--origine', 'da fuori'],
@@ -85,6 +88,7 @@ describe('ogni comando rifiuta ciò che non legge', () => {
       ['--sky', '--events', ...ARCO, '--tz', 'UTC', '--zodiaco', 'siderale', '--ayanamsa', 'lahiri'],
       ['--sky', '--corso', 'luna', ...ISTANTE, '--json'],
       [...FIGURA, '--derivata', '3', '--linea', ...svg('e.svg')],
+      [...FIGURA, '--ruota', ...svg('i.svg')],
       ['--elezione', ...ARCO, ...LUOGO, '--reggitori', 'giove,venere', '--senza-vuoti'],
       [...NASCITA, '--rivoluzione', 'solare', '--anno', '2027', '--houses', 'regiomontano', '--dignita', 'lilly', ...svg('h.svg')],
       [...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01', '--presenza-lat', '-33.9', '--presenza-lon', '-74', '--presenza-tz', 'America/Santiago', '--json'],
@@ -351,5 +355,16 @@ describe('--lettura con --origine', () => {
   it('senza --origine il prompt non cambia', async () => {
     const { out } = await cli(...NASCITA, '--lettura');
     expect(out).not.toContain('DA DOVE VENGONO');
+  });
+});
+
+describe('--oraria con --ruota', () => {
+  it('salva la ruota del tema orario, con la Parte di Fortuna di Lilly', async () => {
+    const file = join(cartella, 'ruota-oraria.svg');
+    const { codice } = await cli(...FIGURA, '--ruota', '--svg', file);
+    expect(codice).toBe(0);
+    const svg = readFileSync(file, 'utf8');
+    expect(svg).toContain('aria-label="Ruota del tema orario');
+    expect(svg).toContain('Parte di Fortuna');
   });
 });

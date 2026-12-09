@@ -40,7 +40,7 @@ import {
   type Immagine,
   type Sistema,
 } from '@dodicisegni/lettura';
-import { figuraNatale, figuraOraria, lineaCorso, paletteDi } from '@dodicisegni/ruota';
+import { figuraNatale, figuraOraria, lineaCorso, paletteDi, ruotaOraria, ETICHETTA_RUOTA_ORARIA } from '@dodicisegni/ruota';
 import { corsoPng, figuraPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { GetPromptResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
@@ -404,10 +404,18 @@ function componiOraria(
       },
     );
     const intestazione = place.label ? `Luogo: ${place.label}\n` : '';
-    // La figura e il corso, come sul sito: la ruota dell'oraria non c'è
-    // ancora (voce 79).
+    // La ruota, la figura e il corso, come sul sito.
     const palette = paletteDi('chiaro');
     const { collegamenti, immagini } = disegna([
+      {
+        nome: 'La ruota',
+        png: () => ruotaPng(ruotaOraria(horary), {
+            palette,
+            aspettiMinori: false,
+            larghezza: LARGHEZZA_MCP,
+            label: ETICHETTA_RUOTA_ORARIA,
+          }),
+      },
       {
         nome: 'La figura di Lilly',
         png: () => figuraPng(figuraOraria(horary), { palette, larghezza: LARGHEZZA_MCP }),

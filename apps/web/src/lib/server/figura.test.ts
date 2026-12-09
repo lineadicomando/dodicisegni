@@ -1,8 +1,11 @@
+import { ETICHETTA_RUOTA_ORARIA, ruotaOraria, ruotaSvg } from '@dodicisegni/ruota';
 import { describe, expect, it } from 'vitest';
+import { computeHoraryFrom } from './horary.js';
 import { GET as natale } from '../../routes/api/chart/figura/+server';
 import { GET as ruota } from '../../routes/api/chart/wheel/+server';
 import { GET as corso } from '../../routes/api/horary/corso/+server';
 import { GET as oraria } from '../../routes/api/horary/figura/+server';
+import { GET as ruotaOrariaRotta } from '../../routes/api/horary/wheel/+server';
 
 type Rotta = (event: never) => Response | Promise<Response>;
 
@@ -95,6 +98,39 @@ describe('il fondo scelto da chi mostra il disegno', () => {
     await expect(chiama(ruota, `${NATO}&background=%2311`)).rejects.toMatchObject({
       status: 400,
       body: { code: 'FONDO_NON_VALIDO' },
+    });
+  });
+});
+
+describe('la rotta della ruota oraria', () => {
+  it('disegna la ruota della pagina, con la Parte di Fortuna di Lilly', async () => {
+    const svg = await (await chiama(ruotaOrariaRotta, DOMANDA)).text();
+    const attesa = ruotaSvg(ruotaOraria(computeHoraryFrom(new URLSearchParams(DOMANDA)).horary), {
+      aspettiMinori: false,
+      antiscia: false,
+      label: ETICHETTA_RUOTA_ORARIA,
+    });
+    expect(svg).toBe(attesa);
+    expect(svg).toContain('Parte di Fortuna');
+    expect(svg).toContain(`aria-label="${ETICHETTA_RUOTA_ORARIA}"`);
+  });
+
+  it('disegna in PNG, e con gli antiscia', async () => {
+    const png = new Uint8Array(await (await chiama(ruotaOrariaRotta, `${DOMANDA}&format=png&width=300`)).arrayBuffer());
+    expect([...png.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    const con = await (await chiama(ruotaOrariaRotta, `${DOMANDA}&antiscia=true`)).text();
+    const senza = await (await chiama(ruotaOrariaRotta, DOMANDA)).text();
+    expect(con).not.toBe(senza);
+  });
+
+  it('rifiuta come i dati', async () => {
+    await expect(chiama(ruotaOrariaRotta, `date=2026-10-27&time=22:15&${LUOGO}`)).rejects.toMatchObject({
+      status: 400,
+      body: { code: 'CASA_NON_VALIDA' },
+    });
+    await expect(chiama(ruotaOrariaRotta, `${DOMANDA}&antiscia=forse`)).rejects.toMatchObject({
+      status: 400,
+      body: { code: 'ANTISCIA_NON_VALIDI' },
     });
   });
 });

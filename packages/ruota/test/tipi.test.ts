@@ -30,7 +30,7 @@ import { CHIARA, SCURA } from '../src/palette.js';
 import type * as qui from '../src/types.js';
 import type { OrariaCorso } from '../src/corso.js';
 import type { NatalFigura, OrariaFigura } from '../src/figura.js';
-import type { WheelChart } from '../src/wheel.js';
+import type { OrariaRuota, WheelChart } from '../src/wheel.js';
 import { GRAHA, GRAHA_SIGLA, type SquareChart } from '../src/quadro.js';
 
 /**
@@ -79,8 +79,11 @@ describe('i tipi ridichiarati', () => {
     const oraria = (horary: core.HoraryLilly): OrariaFigura => horary;
     const corso = (horary: core.HoraryLilly): OrariaCorso => horary;
     const figura = (chart: core.NatalChart): NatalFigura => chart;
+    const ruotaOraria = (horary: core.HoraryLilly): OrariaRuota => horary;
 
-    expect([natale, cuspidi, assi, aspetti, fortuna, condizioni, cielo, transiti, quadro, oraria, corso, figura]).toHaveLength(12);
+    expect([
+      natale, cuspidi, assi, aspetti, fortuna, condizioni, cielo, transiti, quadro, oraria, corso, figura, ruotaOraria,
+    ]).toHaveLength(13);
   });
 
   it('danno una sigla a ogni graha, e solo a quelli', () => {
