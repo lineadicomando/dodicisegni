@@ -2,14 +2,18 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in `docs/voci/`, e **si
 legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il prossimo
-è il **80**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
+è l'**80**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
 `npm test`, `npm run typecheck` e `npm run lint` verdi.
 
 ## Dove siamo
 
-Al 7 dicembre 2026: **0.47.1** (tag `v0.47.1`), su `origin` ma **non ancora in rete**: lì c'è la 0.47.0,
-anche nel servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb`
-deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
+Al 9 dicembre 2026: **0.48.0** (tag `v0.48.0`), su `origin` e **in rete**, anche nel servizio
+`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
+allineato a `origin`; altro è lavoro lasciato a metà.
+
+**In corso la 78** (gli indirizzi e le immagini nei prompt): fatti i passi 1-3, il prompt del sito
+porta pagina, dati e disegni, provato in rete il 9 dicembre. Si riprende dal passo 4, le immagini
+allegate ai prompt MCP; la 79 (la ruota dell'oraria) ne è uscita.
 
 Le ultime chiuse: 70 (il tema di Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69
 (sinastria e sezione Relazioni, 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0). L'ultima
