@@ -15,6 +15,8 @@
     fetchLocation,
     fetchProfections,
     fetchReturns,
+    fetchTavoleRivoluzione,
+    parametriDellaLettura,
     profectionParameters,
     RequestError,
     returnParameters,
@@ -51,6 +53,8 @@
   import Risultato from '#lib/components/Risultato.svelte';
   import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
+  import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
+  import { collegamentiRivoluzione } from '#lib/collegamenti.js';
   import { SIGN_GLYPH, SIGN_LABEL, signOfLongitude } from '@dodicisegni/ruota';
 
   // La stessa nascita del tema e dei transiti: si scrive una volta sola.
@@ -380,6 +384,15 @@
       </div>
 
       <div class="tabelle">
+        {#if mostrati}
+          {@const p = mostrati}
+          {@const giorno = ret.kind === 'solare' ? shiftDate(figuraRitorno.input.date, 'day', 1) : null}
+          <StrumentiLettura
+            rivoluzione={() => fetchTavoleRivoluzione(p, giorno)}
+            collegamenti={(origine) => collegamentiRivoluzione(origine, parametriDellaLettura(p))}
+          />
+        {/if}
+
         <BodyTable
           bodies={figuraRitorno.bodies}
           partOfFortune={figuraRitorno.partOfFortune}

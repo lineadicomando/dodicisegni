@@ -16,8 +16,10 @@
   import {
     letturaDaIncollare,
     letturaOrariaDaIncollare,
+    letturaRivoluzioneDaIncollare,
     type Collegamenti,
     type Sistema,
+    type TavoleRivoluzione,
   } from '@dodicisegni/lettura';
   import { RequestError } from '#lib/api.js';
   import { REPOSITORY_URL } from '#lib/project.js';
@@ -28,9 +30,17 @@
      *
      * Una funzione che restituisce il testo, e non i parametri con cui
      * chiederlo: da quale rotta arrivi la tabella non è affare di questo
-     * pulsante, che sa solo metterle davanti le istruzioni giuste.
+     * pulsante, che sa solo metterle davanti le istruzioni giuste. Non serve
+     * con `rivoluzione`, che porta le sue.
      */
-    tavola: () => Promise<string>;
+    tavola?: () => Promise<string>;
+    /**
+     * Le tavole di una rivoluzione: il tema natale, la figura del ritorno e le
+     * profezioni dell'anno. Presenti, il prompt usa le istruzioni delle
+     * rivoluzioni, che leggono un anno e non una nascita, e per questo non
+     * sono un valore di `Sistema`, come l'oraria.
+     */
+    rivoluzione?: () => Promise<TavoleRivoluzione>;
     /**
      * Quale documento di istruzioni.
      *
@@ -59,7 +69,7 @@
     collegamenti?: (origine: string) => Collegamenti | undefined;
   }
 
-  let { tavola, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
+  let { tavola, rivoluzione, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
 
   const oraria = $derived(domanda !== undefined);
   const manca = $derived(oraria && domanda!.trim() === '');
@@ -73,6 +83,12 @@
     'può aprire per mostrarli o metterli in un documento. Contengono gli stessi dati di ' +
     'nascita del prompt; su una rete di casa o sul desktop non ci sono, perché da fuori ' +
     'non si aprono.';
+
+  /** Lo stesso, per una rivoluzione: la sua rotta non ha disegni. */
+  const INDIRIZZI_RIVOLUZIONE =
+    "Il prompt porta anche gli indirizzi di questa pagina e dei dati, che un'AI può aprire. " +
+    'Contengono gli stessi dati di nascita del prompt; su una rete di casa o sul desktop non ' +
+    'ci sono, perché da fuori non si aprono.';
 
   /** Quanto resta scritto «copiato», prima che il pulsante torni a offrirsi. */
   const CONFERMA = 2500;
@@ -106,9 +122,11 @@
         repository: REPOSITORY_URL,
         ...(indirizzi ? { collegamenti: indirizzi } : {}),
       };
-      const testo = oraria
-        ? letturaOrariaDaIncollare(domanda!, await tavola(), opzioni)
-        : letturaDaIncollare(await tavola(), { sistema, ...opzioni });
+      const testo = rivoluzione
+        ? letturaRivoluzioneDaIncollare(await rivoluzione(), opzioni)
+        : oraria
+          ? letturaOrariaDaIncollare(domanda!, await tavola!(), opzioni)
+          : letturaDaIncollare(await tavola!(), { sistema, ...opzioni });
 
       try {
         await navigator.clipboard.writeText(testo);
@@ -129,7 +147,20 @@
 <section class="lettura">
   <h3>Prompt per un'AI</h3>
 
-  {#if oraria}
+  {#if rivoluzione}
+    <p>
+      Copia un <strong>prompt già pronto</strong> (il tema natale, questa rivoluzione
+      e, con la solare, le profezioni dell'anno, più le istruzioni per giudicarle col
+      metodo di Lilly) da incollare in ChatGPT, Claude o un altro assistente. Le tavole
+      del prompt portano le dignità di Lilly, qualunque scuola sia scelta qui; la
+      rivoluzione lunare le istruzioni la descrivono e non la giudicano. Questa pagina
+      non parla con nessuna AI: il prompt finisce negli appunti, e dove vada poi lo
+      decidi tu.
+    </p>
+    {#if collegamenti}
+      <p>{INDIRIZZI_RIVOLUZIONE}</p>
+    {/if}
+  {:else if oraria}
     <p>
       Copia un <strong>prompt già pronto</strong> (la tua domanda, questa figura e
       le istruzioni per giudicarla col metodo di Lilly) da incollare in ChatGPT,

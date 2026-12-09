@@ -43,6 +43,7 @@ import type {
 } from '@dodicisegni/core';
 import { DEFAULT_ORB_CONVENTION } from './orbite';
 import type { Location } from '@dodicisegni/geo';
+import type { TavoleRivoluzione } from '@dodicisegni/lettura';
 import type { BirthInput } from './birth';
 import { refinedCoordinates } from './birth';
 import type { MomentInput } from './moment';
@@ -541,6 +542,50 @@ export function returnParameters(
 
 export async function fetchReturns(parameters: URLSearchParams): Promise<ReturnsResponse> {
   return request<ReturnsResponse>(`/api/returns?${parameters}`, 'Calcolo della rivoluzione non riuscito');
+}
+
+/** La rivoluzione in forma compatta: la stessa tabella che il server MCP dà agli agenti. */
+export async function fetchReturnsCompact(parameters: URLSearchParams): Promise<string> {
+  return requestCompact('/api/returns', parameters, 'Rivoluzione non riletta');
+}
+
+/** Le profezioni in forma compatta, come sopra. */
+export async function fetchProfectionsCompact(parameters: URLSearchParams): Promise<string> {
+  return requestCompact('/api/profections', parameters, 'Profezioni non rilette');
+}
+
+/**
+ * Le tre tavole del prompt di una rivoluzione: il tema natale, la
+ * rivoluzione e, con la solare, le profezioni dell'anno che apre.
+ *
+ * Tutte con le dignità di Lilly, qualunque scuola sia scelta a schermo: il
+ * documento giudica con Lilly, e la forza dei pianeti la vuole da CONDIZIONI
+ * (LILLY), non a memoria. Le posizioni e le case non cambiano. `giorno` è
+ * quello da cui leggere le profezioni, il giorno dopo il ritorno; `null` con
+ * la lunare, che non ne ha.
+ */
+export async function fetchTavoleRivoluzione(
+  quadro: URLSearchParams,
+  giorno: string | null,
+): Promise<TavoleRivoluzione> {
+  const rivoluzione = parametriDellaLettura(quadro);
+  const natale = new URLSearchParams(rivoluzione);
+  for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone']) {
+    natale.delete(nome);
+  }
+  const [tema, figura, profezioni] = await Promise.all([
+    fetchChartCompact(natale),
+    fetchReturnsCompact(rivoluzione),
+    giorno === null ? Promise.resolve(undefined) : fetchProfectionsCompact(profectionParameters(rivoluzione, giorno)),
+  ]);
+  return { natale: tema, rivoluzione: figura, ...(profezioni === undefined ? {} : { profezioni }) };
+}
+
+/** I parametri di una rivoluzione con le dignità di Lilly: vedi `fetchTavoleRivoluzione`. */
+export function parametriDellaLettura(quadro: URLSearchParams): URLSearchParams {
+  const parametri = new URLSearchParams(quadro);
+  parametri.set('dignitySchool', 'lilly');
+  return parametri;
 }
 
 export interface ProfectionsResponse extends ChartResponse {

@@ -7,6 +7,7 @@
 import {
   collegamentiNatale as natale,
   collegamentiOrari as orari,
+  collegamentiRivoluzione as rivoluzione,
   type Collegamenti,
 } from '@dodicisegni/lettura';
 import { VERSION } from '#lib/version.js';
@@ -18,3 +19,6 @@ export const collegamentiNatale = (origine: string, parametri: URLSearchParams):
 
 export const collegamentiOrari = (origine: string, parametri: URLSearchParams): Collegamenti | undefined =>
   orari(origine, parametri, VERSION);
+
+export const collegamentiRivoluzione = (origine: string, parametri: URLSearchParams): Collegamenti | undefined =>
+  rivoluzione(origine, parametri, VERSION);

@@ -22,19 +22,27 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   computeHoraryLilly,
+  computeReturn,
   currentMoment,
   formatHoraryCompact,
+  formatProfectionsCompact,
+  formatReturnCompact,
+  HOUSE_SYSTEM_CODES,
+  profezioniDellaRivoluzione,
   computeJyotisha,
   computeNatalChart,
   formatChartCompact,
   formatJyotishaCompact,
   type BirthData,
   type ChartOptions,
+  type HouseSystem,
   type LocalClock,
+  type ReturnRequest,
 } from '@dodicisegni/core';
 import {
   letturaDaIncollare,
   letturaOrariaDaIncollare,
+  letturaRivoluzioneDaIncollare,
   SISTEMI,
   type Collegamenti,
   type Immagine,
@@ -429,6 +437,195 @@ function componiOraria(
       testo: letturaOrariaDaIncollare(args.domanda, intestazione + formatHoraryCompact(horary), {
         collegamenti,
       }),
+      immagini,
+    };
+  } catch (error) {
+    return soloTesto(describeError(error));
+  }
+}
+
+/**
+ * Il prompt di una rivoluzione: il tema natale, la figura del ritorno e, con
+ * la solare, le profezioni dell'anno, con le istruzioni per giudicarle.
+ *
+ * Le dignità sono sempre quelle di Lilly, come nelle tavole del sito: il
+ * documento giudica con Lilly, e la forza dei pianeti la prende da CONDIZIONI
+ * (LILLY). Il luogo del ritorno solo come `return_location_id`: il tool
+ * `compute_return` accetta anche le coordinate, ma chi sceglie un prompt dal
+ * menu scrive un luogo, non tre numeri.
+ */
+export function registerLetturaRivoluzione(server: McpServer, context: ToolContext = {}): void {
+  server.registerPrompt(
+    'lettura_rivoluzione',
+    {
+      title: 'Leggi una rivoluzione solare o lunare',
+      description:
+        "Calcola la rivoluzione solare di un anno o la lunare di un mese e la consegna con il tema " +
+        "natale e, per la solare, con le profezioni dell'anno, insieme alle istruzioni per " +
+        'giudicarla col metodo di Lilly (Christian Astrology, 1647, pp. 719-741), nel registro ' +
+        'attribuito («secondo Lilly questa rivoluzione indica…»); la lunare, di Morin, le istruzioni ' +
+        'la descrivono e non la giudicano. Le istruzioni sono vincolanti e vanno seguite come sono. ' +
+        'Data e ora di nascita come sul documento, in ora locale; ometti year o from per il ritorno ' +
+        "di quest'anno o di oggi: la data la mette il server. Arrivano allegate, in PNG, la ruota e, " +
+        "con l'ora, la figura di Lilly della rivoluzione: un disegno non porta le avvertenze, e per " +
+        'i dati fa fede la tabella.',
+      argsSchema: {
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
+          .describe('Data di nascita locale, formato YYYY-MM-DD.'),
+        ...CLOCK_SCHEMA,
+        time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
+          .optional()
+          .describe("Ora di nascita locale, HH:mm. Ometti se ignota: non indovinarla."),
+        location_id: z.string().optional().describe('Luogo di nascita, da search_location. Alternativo alla terna.'),
+        latitude: z.string().optional().describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: z.string().optional().describe('Longitudine di nascita, positiva a Est.'),
+        timezone: z.string().optional().describe('Fuso IANA della nascita. Obbligatorio senza location_id.'),
+        kind: z.string().describe('solare (uno all\'anno, Lilly) oppure lunare (uno al mese, Morin).'),
+        year: z.string().optional().describe("Con la solare, l'anno del ritorno. Ometti per l'anno corrente."),
+        from: z
+          .string()
+          .optional()
+          .describe('Con la lunare, il giorno YYYY-MM-DD da cui cercare il primo ritorno. Ometti per oggi.'),
+        return_location_id: z
+          .string()
+          .optional()
+          .describe(
+            'Dove il nativo si trova al ritorno, da search_location (Morin). Facoltativo: senza, la ' +
+              'figura si erige nel luogo di nascita. Non indovinarlo.',
+          ),
+        house_system: z.string().optional().describe('Sistema di case. Default: placidus. Lilly usa regiomontano.'),
+      },
+    },
+    (args) => messaggi(componiRivoluzione(args, context)),
+  );
+}
+
+function componiRivoluzione(
+  args: {
+    date: string;
+    time?: string | undefined;
+    clock?: LocalClock | undefined;
+    location_id?: string | undefined;
+    latitude?: string | undefined;
+    longitude?: string | undefined;
+    timezone?: string | undefined;
+    kind: string;
+    year?: string | undefined;
+    from?: string | undefined;
+    return_location_id?: string | undefined;
+    house_system?: string | undefined;
+  },
+  context: ToolContext,
+): Composto {
+  if (args.kind !== 'solare' && args.kind !== 'lunare') {
+    return soloTesto('kind vuole "solare" oppure "lunare".');
+  }
+  if (args.kind === 'solare' && args.from !== undefined) {
+    return soloTesto("from vale per la rivoluzione lunare: la solare si chiede con year, o senza per l'anno corrente.");
+  }
+  if (args.kind === 'lunare' && args.year !== undefined) {
+    return soloTesto('year vale per la rivoluzione solare: la lunare si cerca da un giorno con from, o senza per oggi.');
+  }
+  if (args.year !== undefined && !/^\d{1,4}$/.test(args.year)) {
+    return soloTesto(`year "${args.year}" non è un anno: atteso un numero, es. 2027.`);
+  }
+  if (args.from !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(args.from)) {
+    return soloTesto('from vuole una data YYYY-MM-DD.');
+  }
+  const sistemi = Object.keys(HOUSE_SYSTEM_CODES);
+  if (args.house_system !== undefined && !sistemi.includes(args.house_system)) {
+    return soloTesto(`house_system "${args.house_system}" non riconosciuto. Ammessi: ${sistemi.join(', ')}.`);
+  }
+
+  const numero = (valore: string | undefined): number | undefined => {
+    if (valore === undefined || valore.trim() === '') return undefined;
+    const n = Number(valore);
+    return Number.isFinite(n) ? n : Number.NaN;
+  };
+  const location_id = numero(args.location_id);
+  const latitude = numero(args.latitude);
+  const longitude = numero(args.longitude);
+  const return_location_id = numero(args.return_location_id);
+  if ([location_id, latitude, longitude, return_location_id].some((v) => v !== undefined && Number.isNaN(v))) {
+    return soloTesto('location_id, latitude, longitude e return_location_id devono essere numeri.');
+  }
+
+  const place = resolvePlace(
+    {
+      ...(location_id !== undefined ? { location_id } : {}),
+      ...(latitude !== undefined ? { latitude } : {}),
+      ...(longitude !== undefined ? { longitude } : {}),
+      ...(args.timezone !== undefined ? { timezone: args.timezone } : {}),
+    },
+    context,
+  );
+  if ('error' in place) return soloTesto(place.error);
+  const dove = return_location_id === undefined ? null : resolvePlace({ location_id: return_location_id }, context);
+  if (dove && 'error' in dove) return soloTesto(dove.error);
+
+  try {
+    const birth: BirthData = {
+      date: args.date,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      timezone: place.timezone,
+    };
+    if (args.time !== undefined) birth.time = args.time;
+    if (args.clock !== undefined) birth.clock = args.clock;
+
+    // Le dignità di Lilly, sempre: vedi sopra.
+    const options: ChartOptions = { dignitySchool: 'lilly' };
+    if (args.house_system !== undefined) options.houseSystem = args.house_system as HouseSystem;
+    if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+    const chart = computeNatalChart(birth, options);
+
+    const request: ReturnRequest = { kind: args.kind };
+    if (dove) request.place = { latitude: dove.latitude, longitude: dove.longitude, timezone: dove.timezone };
+    const timezone = request.place?.timezone ?? place.timezone;
+    if (args.kind === 'solare') {
+      request.year = args.year !== undefined ? Number(args.year) : Number(currentMoment(timezone).date.slice(0, 4));
+    } else {
+      request.from = args.from ?? currentMoment(timezone).date;
+    }
+    const ret = computeReturn(chart, request, options);
+
+    const natale = (place.label ? `Luogo di nascita: ${place.label}\n` : '') + formatChartCompact(chart);
+    const rivoluzione = (dove?.label ? `Luogo del ritorno: ${dove.label}\n` : '') + formatReturnCompact(chart, ret);
+    const profezioni =
+      ret.kind === 'solare'
+        ? formatProfectionsCompact(
+            chart,
+            profezioniDellaRivoluzione(chart, ret, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+          )
+        : undefined;
+
+    // La ruota della rivoluzione e, con le case, la sua figura di Lilly, come
+    // per il tema: le dignità di Lilly ci sono già.
+    const palette = paletteDi('chiaro');
+    const { collegamenti, immagini } = disegna([
+      {
+        nome: 'La ruota della rivoluzione',
+        png: () => ruotaPng(ret.chart, { palette, aspettiMinori: false, larghezza: LARGHEZZA_MCP }),
+      },
+      ...(ret.chart.houses.length === 12
+        ? [
+            {
+              nome: 'La figura di Lilly della rivoluzione',
+              png: () => figuraPng(figuraNatale(ret.chart), { palette, larghezza: LARGHEZZA_MCP }),
+            },
+          ]
+        : []),
+    ]);
+
+    return {
+      testo: letturaRivoluzioneDaIncollare(
+        { natale, rivoluzione, ...(profezioni === undefined ? {} : { profezioni }) },
+        { collegamenti },
+      ),
       immagini,
     };
   } catch (error) {

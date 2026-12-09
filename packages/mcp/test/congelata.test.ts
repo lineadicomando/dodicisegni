@@ -19,7 +19,7 @@ describe('il server senza la vedica, come lo avvia chiunque', () => {
     expect(tools).toHaveLength(20);
     for (const tool of tools) expect(VEDICO.exec(JSON.stringify(tool))?.[0], tool.name).toBeUndefined();
     const { prompts } = await client.listPrompts();
-    expect(prompts).toHaveLength(2);
+    expect(prompts).toHaveLength(3);
     expect(VEDICO.exec(JSON.stringify(prompts))?.[0]).toBeUndefined();
     const { resources } = await client.listResources();
     for (const { uri } of resources) {

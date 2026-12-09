@@ -30,8 +30,8 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP |
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
-| `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico |
-| `packages/mcp` | server MCP: venti tool, due prompt di lettura e due risorse, trasporto stdio |
+| `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico o per tecnica |
+| `packages/mcp` | server MCP: venti tool, tre prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -85,9 +85,11 @@ in `apps/web/src/routes/+layout.svelte`.
 che il client lancia. Accanto ai tool c'è il prompt `lettura_del_tema`, che
 consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt
-`lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly. Tutti e due
-allegano i disegni degli stessi dati in PNG: la ruota e, con l'ora, la figura di Lilly
-del tema; la ruota, la figura e la linea del corso della domanda. Due risorse,
+`lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly, e
+`lettura_rivoluzione` per la rivoluzione di un anno o di un mese, col tema natale e le
+profezioni, da giudicare con Lilly. Tutti e tre allegano i disegni degli stessi dati in
+PNG: la ruota e, con l'ora, la figura di Lilly del tema e della rivoluzione; la ruota, la
+figura e la linea del corso della domanda. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 

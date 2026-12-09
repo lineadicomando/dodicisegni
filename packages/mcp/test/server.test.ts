@@ -637,6 +637,62 @@ describe('superficie MCP', () => {
     });
     expect(sbagliata.messages).toHaveLength(1);
   });
+
+  it('consegna la rivoluzione solare col tema natale e le profezioni, sotto le istruzioni', async () => {
+    const result = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), kind: 'solare', year: '2026' },
+    });
+    const testo = testoDi(result.messages[0]?.content);
+    const istruzioni = testo.indexOf('Il registro è attribuito');
+    const natale = testo.indexOf('TEMA NATALE —');
+    const rivoluzione = testo.indexOf('RIVOLUZIONE SOLARE —');
+    const profezioni = testo.indexOf('PROFEZIONI —');
+    expect(istruzioni).toBeGreaterThan(-1);
+    expect(natale).toBeGreaterThan(istruzioni);
+    expect(rivoluzione).toBeGreaterThan(natale);
+    expect(profezioni).toBeGreaterThan(rivoluzione);
+    // Le dignità di Lilly in tutte e due le figure: il documento ne prende la forza.
+    expect(testo.split('CONDIZIONI (LILLY)').length - 1).toBeGreaterThanOrEqual(3);
+    expect(testo).toContain('PROFEZIONI DIRETTE (LILLY)');
+    expect(allegati(result)).toHaveLength(2);
+    expect(testo).toContain('- La ruota della rivoluzione: allegata a questo messaggio');
+    expect(testo).toContain('- La figura di Lilly della rivoluzione: allegata a questo messaggio');
+  });
+
+  it('consegna la lunare senza profezioni, e rifiuta gli argomenti dell\'altra', async () => {
+    const lunare = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), kind: 'lunare', from: '2026-12-01' },
+    });
+    const testo = testoDi(lunare.messages[0]?.content);
+    expect(testo).toContain('RIVOLUZIONE LUNARE —');
+    expect(testo).not.toContain('PROFEZIONI —');
+
+    const sbagliata = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), kind: 'lunare', year: '2026' },
+    });
+    expect(sbagliata.messages).toHaveLength(1);
+    expect(testoDi(sbagliata.messages[0]?.content)).toMatch(/^year vale per la rivoluzione solare/);
+
+    const case_ = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { date: '1968-03-12', location_id: String(ROMA_ID), kind: 'solare', house_system: 'nessuno' },
+    });
+    expect(testoDi(case_.messages[0]?.content)).toMatch(/^house_system "nessuno" non riconosciuto/);
+  });
+
+  it('la rivoluzione del prompt è quella del tool', async () => {
+    const argomenti = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID, kind: 'solare', year: 2026 };
+    const prompt = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { ...argomenti, location_id: String(ROMA_ID), year: '2026' },
+    });
+    const tool = await client.callTool({ name: 'compute_return', arguments: { ...argomenti, dignity_school: 'lilly' } });
+    const figura = textOf(tool);
+    expect(testoDi(prompt.messages[0]?.content)).toContain(figura.slice(figura.indexOf('RIVOLUZIONE SOLARE')));
+  });
 });
 
 describe('search_location', () => {

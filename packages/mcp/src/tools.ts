@@ -838,7 +838,8 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         'non dà orbite, e quando un pianeta sia «sul» luogo non lo dice il server. Senza ora di ' +
         "nascita l'istante è incerto di circa dodici ore e la figura non ha case: dillo, non " +
         'leggere case o assi che non ci sono. La rivoluzione siderale non è calcolata. Il ' +
-        'risultato è astronomico: non dire che cosa porterà l\'anno o il mese.',
+        'risultato è astronomico: non dire che cosa porterà l\'anno o il mese. Se chi scrive vuole un ' +
+        'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione.',
       inputSchema: {
         date: z
           .string()

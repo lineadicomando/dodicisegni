@@ -1,5 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { registerLetturaDelTema, registerLetturaOraria } from './prompts.js';
+import { registerLetturaDelTema, registerLetturaOraria, registerLetturaRivoluzione } from './prompts.js';
 import {
   ASPECTS,
   DEFAULT_NATAL_ORB_CONVENTION,
@@ -57,7 +57,8 @@ export function createServer(context: ToolContext = {}): McpServer {
         'di nascita. Per sapere quando un transito diventa esatto, e quante volte, c\'è ' +
         'find_transit_passages; per sapere che cosa è attivo in un periodo, anche senza un ' +
         "istante esatto dentro, c'è find_active_transits. Per la rivoluzione solare di un anno " +
-        "o la lunare di un mese c'è compute_return, per le profezioni dell'anno compute_profections, per le " +
+        "o la lunare di un mese c'è compute_return (il prompt lettura_rivoluzione la porta con le istruzioni per " +
+        "giudicarla), per le profezioni dell'anno compute_profections, per le " +
         'direzioni primarie di Lilly compute_primary_directions, per le secondarie e le progressioni di Placido ' +
         'compute_placidus, per due temi a confronto compute_synastry, per il loro composito compute_composite e per il tema di relazione di Davison compute_davison: ' +
         'vogliono la nascita come compute_natal_chart. ' +
@@ -112,6 +113,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerFindElectionHours(server, context);
   registerLetturaDelTema(server, context);
   registerLetturaOraria(server, context);
+  registerLetturaRivoluzione(server, context);
   registerReferenceResources(server);
 
   return server;

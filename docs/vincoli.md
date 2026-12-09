@@ -69,7 +69,8 @@ Le stesse ragioni stanno spesso anche nei commenti del codice che citano.
   copia negli appunti gira nel browser: un import di `core` da qui trascinerebbe
   le effemeridi nel bundle per la via traversa che il vincolo sul client
   chiudeva dalla porta principale. I documenti di lettura sono uno per sistema
-  astrologico, non uno parametrizzato; vedi `src/lettura.ts`.
+  astrologico o per tecnica (l'oraria, le rivoluzioni), non uno parametrizzato; vedi
+  `src/lettura.ts`.
 - **Il service worker conserva il guscio, non i calcoli.** `/api` non entra
   mai nella sua cache, e le pagine ci entrano indicizzate per **percorso**,
   senza query. Le due regole stanno in `apps/web/src/lib/cache-policy.ts` e non

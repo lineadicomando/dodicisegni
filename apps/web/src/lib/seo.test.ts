@@ -212,6 +212,7 @@ describe('robotsTxt', () => {
     '/api/horary?date=2026-12-09&house=1',
     '/api/horary/figura?date=2026-12-09&format=png',
     '/api/horary/corso?date=2026-12-09&format=png',
+    '/api/returns?date=1985-09-20&kind=solare&year=2026',
   ];
 
   it("chiude /api a chi indicizza, e nient'altro", () => {

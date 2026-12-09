@@ -131,10 +131,10 @@
 </ul>
 
 <p>
-  Lo stesso vale per il pulsante <em>Copia il prompt</em>, sul Tema natale e
-  sull'Astrologia oraria. Il testo che copia contiene già data, ora e luogo, e
-  in più gli indirizzi di quella pagina e dei disegni in PNG, perché l'AI a cui
-  lo dai possa mostrarli o metterli in un documento. Il sito non lo manda a
+  Lo stesso vale per il pulsante <em>Copia il prompt</em>, sul Tema natale,
+  sull'Astrologia oraria e sulle Rivoluzioni. Il testo che copia contiene già data, ora e
+  luogo, e in più gli indirizzi di quella pagina, dei dati e dei disegni in PNG, perché
+  l'AI a cui lo dai possa mostrarli o metterli in un documento. Il sito non lo manda a
   nessuno. Se però l'AI apre quegli indirizzi, è il suo fornitore a chiedere i
   disegni a questo sito: la richiesta passa da
   <a href="#cloudflare">Cloudflare</a> come le tue, e nei log ne resta solo il
