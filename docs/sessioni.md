@@ -54,4 +54,17 @@ vecchie, in `docs/archivio/`:
   letto da un modello dà un giudizio attribuito con le pagine, cita solo date della tavola
   (l'istante, il primo mese, cinque profezioni dirette) e dice «la soglia è mia» per un pianeta a 10°
   da un luogo radicale.
+- **9-10 dicembre 2026, apertura delle 82-84 e voce 82; 0.53.0 (non in rete).** Il proprietario chiede
+  altre scuole per il prompt delle rivoluzioni e regole più fini per le date: aperte la 82 (i giorni
+  delle profezioni dirette), la 83 (le significazioni delle direzioni, pp. 652-708, non lette) e la 84
+  (Morin accanto a Lilly, con la 80; Bonatti e Bradley scartati per ora: fardarie e almuten non
+  calcolati, il siderale dopo la 73). Rilette sull'immagine le pp. 718-725 e trascritte: p. 720 dice
+  di giudicare le profezioni «as you did in the preceding Directions» (significatore per il campo,
+  promittore per la causa), p. 719 ne lega il peso a una direzione in corso, p. 724 commenta solo due
+  giorni (l'antiscio di Giove, il △ destro di Saturno «because ♄ is Lord of the second»). Il campo di
+  Sole, Luna e Fortuna è rimandato ai capitoli delle direzioni: il documento non lo attribuisce. Il
+  divieto dei giorni fortunati resta, accordato con p. 724: un giorno si descrive per che cosa è
+  adatto e perché. Verifica: il prompt di una solare della CLI letto da un modello raccoglie i giorni
+  per significatore, dà la natura del promittore e le case che regge con la pagina, dice che le
+  direzioni mancano e che termini e cuspidi non hanno un giudizio di Lilly.
 

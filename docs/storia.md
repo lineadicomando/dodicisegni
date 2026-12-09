@@ -84,6 +84,7 @@ porta il nome del file.
 | 79, `79-ruota-dell-oraria.md` | `ba086b2` |
 | 78, `78-collegamenti-nei-prompt.md` | `6850827` |
 | 75, `75-lettura-delle-rivoluzioni.md` | `62a5ea9` |
+| 82, `82-giorni-delle-profezioni-dirette.md` | `75edafe` |
 
 ## Le versioni
 

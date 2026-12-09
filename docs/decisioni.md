@@ -509,3 +509,13 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima del
   indirizzi: pagina e JSON, senza disegni (la figura di un ritorno non ha una rotta), solo con
   l'anno o il giorno fissati; `robots.txt` apre anche `/api/returns` agli agenti su richiesta. In
   MCP il prompt `lettura_rivoluzione` allega la ruota e la figura di Lilly della rivoluzione.
+
+- **I giorni delle profezioni dirette si giudicano come le direzioni, fin dove Lilly arriva.** Chiesto
+  dal proprietario il 9 dicembre 2026 (voce 82, 0.53.0). Il documento `RIVOLUZIONI` riassume pp.
+  719-724: il significatore dice il campo (l'Ascendente vita, salute, animo e viaggi; il Medio Cielo
+  onore e uffici), il promittore la causa, coi due giorni che Lilly commenta come modello; il peso
+  dipende da una direzione primaria in corso, che il prompt non porta, e i giorni si presentano come
+  momenti e non come fatti. Termini, cuspidi e il campo di Sole, Luna e Fortuna restano senza giudizio
+  attribuito finché non si leggono le pp. 652-708 (voce 83). Il divieto dei giorni fortunati resta: un
+  giorno si descrive come a p. 724, per che cosa è adatto e perché. Le altre scuole delle rivoluzioni
+  entrano come scelta accanto a Lilly, che resta la predefinita (voce 84).
