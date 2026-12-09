@@ -7,10 +7,10 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.52.0** (tag `v0.52.0`), **solo locale**: in rete e su `origin` c'è la
-0.51.0, anche nel servizio `motore`. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
-`git status -sb` deve dire `main` avanti di `origin` dei soli commit della 0.52.0; altro è lavoro
-lasciato a metà.
+Al 9 dicembre 2026: **0.52.0** (tag `v0.52.0`), su `origin` e **in rete**, anche nel servizio
+`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
+allineato a `origin`; altro è lavoro lasciato a metà. Subito dopo il deploy Cloudflare serviva ancora
+il `robots.txt` vecchio, senza `/api/returns`: la cache dura un giorno, come per la 0.50.0.
 
 Nessuna voce in corso. Il 9 dicembre si è chiusa la 75: il prompt per un'AI delle Rivoluzioni (il
 pulsante, `--rivoluzione --lettura`, il prompt MCP `lettura_rivoluzione`) giudica la solare con Lilly,
