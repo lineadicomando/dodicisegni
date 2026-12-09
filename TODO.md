@@ -2,7 +2,7 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in `docs/voci/`, e **si
 legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il prossimo
-è l'**82**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
+è l'**85**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
 `npm test`, `npm run typecheck` e `npm run lint` verdi.
 
 ## Dove siamo
@@ -41,6 +41,9 @@ le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profection
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
+| 82. Come Lilly giudica i giorni delle profezioni dirette | `82-giorni-delle-profezioni-dirette.md` | media | piccola | seconda | da fare: le regole di pp. 719-724 sono trascritte |
+| 83. Le significazioni delle direzioni, e le direzioni dell'anno nel prompt | `83-significazioni-delle-direzioni.md` | media | grande | seconda | da leggere Lilly, pp. 652-708 |
+| 84. Il giudizio delle rivoluzioni di Morin, accanto a Lilly | `84-rivoluzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXIII; con la 80 |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | da fare, sul modello della 75 |
 | 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | prima si legge l'autore, Hand o Lilly (p. 741 trascritta) |
 | 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | da leggere Pingree, IV.11 e IV.28-29; Eros e Ananke espunti (p. 192) |
