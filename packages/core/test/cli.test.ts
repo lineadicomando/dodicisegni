@@ -42,6 +42,9 @@ describe('ogni comando rifiuta ciò che non legge', () => {
     [[...FIGURA, '--zodiaco', 'siderale'], '--zodiaco', 'Lilly'],
     [[...FIGURA, '--dignita', 'tolomeo'], '--dignita', 'Lilly'],
     [[...FIGURA, '--lettura'], '--lettura', '--oraria'],
+    [[...NASCITA, '--origine', 'https://dodicisegni.it'], '--origine', '--lettura'],
+    [[...NASCITA, '--lettura', '--origine', 'http://localhost:5173'], '--origine', 'da fuori'],
+    [[...NASCITA, '--lettura', '--origine', 'http://192.168.1.20:3000'], '--origine', 'da fuori'],
     [['--elezione', ...LUOGO, '--on', '2000-01-01'], '--on', '--from e --to'],
     [['--elezione', '--sky', ...LUOGO], '--sky', '--elezione'],
     [[...NASCITA, ...ARCO], '--from, --to', '--passages oppure --attivi'],
@@ -316,5 +319,37 @@ describe('gli argomenti', () => {
     expect(codice).toBe(atteso);
     expect(err).toContain(messaggio);
     expect(err).not.toContain('    at ');
+  });
+});
+
+describe('--lettura con --origine', () => {
+  it('porta gli indirizzi dello stesso tema sul sito', async () => {
+    const { out, codice } = await cli(...NASCITA, '--houses', 'koch', '--minor', '--lettura', '--origine', 'https://esempio.it');
+    expect(codice).toBe(0);
+    expect(out).toContain('DA DOVE VENGONO QUESTI DATI');
+    const indirizzi = [...out.matchAll(/https:\/\/esempio\.it\S*/g)].map(([url]) => new URL(url));
+    // Niente pagina: la pagina rilegge un tema solo da un luogo di GeoNames, e
+    // la riga di comando ha le coordinate.
+    expect(indirizzi.map((url) => url.pathname)).toEqual([
+      '/api/chart',
+      '/api/chart/wheel',
+      '/api/chart/figura',
+    ]);
+    for (const url of indirizzi) {
+      expect(url.searchParams.get('date')).toBe('1968-03-12');
+      expect(url.searchParams.get('time')).toBe('14:30');
+      expect(url.searchParams.get('latitude')).toBe('40.85');
+      expect(url.searchParams.get('longitude')).toBe('14.27');
+      expect(url.searchParams.get('timezone')).toBe('Europe/Rome');
+      expect(url.searchParams.get('houseSystem')).toBe('koch');
+      expect(url.searchParams.get('minorAspects')).toBe('true');
+    }
+    // Il blocco viene prima della tabella, come nel prompt del sito.
+    expect(out.indexOf('DA DOVE VENGONO')).toBeLessThan(out.indexOf('TEMA NATALE'));
+  });
+
+  it('senza --origine il prompt non cambia', async () => {
+    const { out } = await cli(...NASCITA, '--lettura');
+    expect(out).not.toContain('DA DOVE VENGONO');
   });
 });

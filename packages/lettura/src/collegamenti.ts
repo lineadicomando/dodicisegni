@@ -1,0 +1,174 @@
+/**
+ * Gli indirizzi che accompagnano il prompt per un'AI: la pagina, i dati e i
+ * disegni di una richiesta, sull'interfaccia web di dodicisegni.
+ *
+ * Qui e non in `apps/web` perché li vogliono due superfici, il sito e la riga
+ * di comando, e le regole (quando c'è la figura, con quali case, quando
+ * l'istante è fissato) divergerebbero in due copie. Si compongono dagli stessi
+ * parametri della tabella che il prompt porta: un'immagine di un altro tema
+ * accanto alla tabella non darebbe nessun errore.
+ *
+ * La versione si passa: questo pacchetto non ne ha una da dire che non sia
+ * quella di chi lo usa.
+ *
+ * Le rotte dei disegni prendono gli stessi parametri della rotta dei dati
+ * (`/api/chart/wheel`, `/api/chart/figura`, `/api/horary/figura`,
+ * `/api/horary/corso`): non c'è niente da tradurre, solo da aggiungere il
+ * formato.
+ */
+
+import type { Collegamenti, Immagine } from './lettura.js';
+
+/**
+ * La larghezza dei PNG. Abbastanza per leggere i glifi in un documento
+ * stampato, non tanto da pesare su chi li scarica.
+ */
+export const LARGHEZZA_PNG = 1200;
+
+/**
+ * Se un'AI fuori da questa macchina può aprire un indirizzo di quest'origine.
+ *
+ * No per `localhost` e i suoi nomi, per le reti private e locali (IPv4 e
+ * IPv6), per i domini di rete di casa e per un nome senza punto, che si
+ * risolve solo dentro una rete: è dove girano il desktop e le copie
+ * installate in casa, e un indirizzo che l'AI non apre è peggio di nessuno,
+ * perché la manda a cercare. Il resto si dà per raggiungibile: un'origine
+ * pubblica che non risponde non si riconosce dal nome.
+ */
+export function origineRaggiungibile(origine: string): boolean {
+  let host: string;
+  try {
+    host = new URL(origine).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  if (host === '') return false;
+
+  if (host.startsWith('[')) return ipv6Pubblico(host.slice(1, -1));
+
+  const ottetti = host.split('.');
+  if (ottetti.length === 4 && ottetti.every((o) => /^\d{1,3}$/.test(o))) {
+    return ipv4Pubblico(ottetti.map(Number));
+  }
+
+  if (!host.includes('.')) return false;
+  return !['.localhost', '.local', '.lan', '.home', '.internal', '.home.arpa'].some((dominio) =>
+    host.endsWith(dominio),
+  );
+}
+
+function ipv4Pubblico([a, b]: number[]): boolean {
+  if (a === undefined || b === undefined) return false;
+  if (a === 0 || a === 10 || a === 127) return false;
+  if (a === 169 && b === 254) return false;
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && b === 168) return false;
+  // Lo spazio condiviso degli operatori, e delle reti private virtuali.
+  if (a === 100 && b >= 64 && b <= 127) return false;
+  return true;
+}
+
+function ipv6Pubblico(indirizzo: string): boolean {
+  if (indirizzo === '::' || indirizzo === '::1') return false;
+  // fc00::/7 (locali uniche) e fe80::/10 (di collegamento).
+  if (/^f[cd][0-9a-f]{0,2}:/.test(indirizzo)) return false;
+  if (/^fe[89ab][0-9a-f]?:/.test(indirizzo)) return false;
+  // Un IPv4 dentro un IPv6, che l'URL scrive in esadecimale.
+  const mappato = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(indirizzo);
+  if (mappato) {
+    const alto = parseInt(mappato[1]!, 16);
+    return ipv4Pubblico([alto >> 8, alto & 0xff]);
+  }
+  return true;
+}
+
+/** Un indirizzo assoluto, coi parametri e quelli in più. */
+function indirizzo(
+  origine: string,
+  percorso: string,
+  parametri: URLSearchParams,
+  extra: Record<string, string> = {},
+): string {
+  const tutti = new URLSearchParams(parametri);
+  for (const [chiave, valore] of Object.entries(extra)) tutti.set(chiave, valore);
+  return new URL(`${percorso}?${tutti}`, origine).href;
+}
+
+const PNG = { format: 'png', width: String(LARGHEZZA_PNG) };
+
+/**
+ * Gli indirizzi di un tema natale, o `undefined` se da fuori non si aprono.
+ *
+ * La figura di Lilly c'è alle condizioni della sua rotta: l'ora, perché è
+ * fatta di case; lo zodiaco tropicale; la scuola di Lilly o nessuna. E col
+ * sistema di case della tabella scritto per intero: senza, la figura è in
+ * Regiomontano, il tema in Placido, e le cuspidi del disegno non sarebbero
+ * quelle dei dati.
+ */
+export function collegamentiNatale(
+  origine: string,
+  parametri: URLSearchParams,
+  versione: string,
+): Collegamenti | undefined {
+  if (!origineRaggiungibile(origine)) return undefined;
+
+  const immagini: Immagine[] = [
+    { nome: 'La ruota', url: indirizzo(origine, '/api/chart/wheel', parametri, PNG) },
+  ];
+
+  const scuola = parametri.get('dignitySchool');
+  const conFigura =
+    parametri.has('time') &&
+    parametri.get('zodiac') !== 'siderale' &&
+    (scuola === null || scuola === 'lilly');
+  if (conFigura) {
+    immagini.push({
+      nome: 'La figura di Lilly',
+      url: indirizzo(origine, '/api/chart/figura', parametri, {
+        houseSystem: parametri.get('houseSystem') ?? 'placidus',
+        ...PNG,
+      }),
+    });
+  }
+
+  // La pagina rilegge un tema solo da un luogo di GeoNames (`locationId`), e
+  // senza la formula della Parte di Fortuna: con le sole coordinate, come le
+  // scrive la riga di comando, si aprirebbe vuota. Le rotte le accettano.
+  const conPagina = parametri.has('locationId') && !parametri.has('partOfFortuneFormula');
+
+  return {
+    versione,
+    ...(conPagina ? { pagina: indirizzo(origine, '/natale', parametri) } : {}),
+    dati: indirizzo(origine, '/api/chart', parametri),
+    immagini,
+  };
+}
+
+/**
+ * Gli indirizzi di una figura oraria, o `undefined` se da fuori non si
+ * aprono o se non fissano l'istante.
+ *
+ * Senza `date` e `time` la rotta erige la figura di adesso: un indirizzo
+ * aperto domani ne darebbe un'altra, sotto la tabella di oggi.
+ *
+ * La ruota dell'oraria non ha una rotta sua: si danno la figura di Lilly e la
+ * linea del corso.
+ */
+export function collegamentiOrari(
+  origine: string,
+  parametri: URLSearchParams,
+  versione: string,
+): Collegamenti | undefined {
+  if (!origineRaggiungibile(origine)) return undefined;
+  if (!parametri.get('date') || !parametri.get('time')) return undefined;
+
+  return {
+    versione,
+    pagina: indirizzo(origine, '/', parametri),
+    dati: indirizzo(origine, '/api/horary', parametri),
+    immagini: [
+      { nome: 'La figura di Lilly', url: indirizzo(origine, '/api/horary/figura', parametri, PNG) },
+      { nome: 'La linea del corso', url: indirizzo(origine, '/api/horary/corso', parametri, PNG) },
+    ],
+  };
+}

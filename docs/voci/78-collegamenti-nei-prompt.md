@@ -23,6 +23,13 @@ prompt lo dice: fa fede la tabella.
 tema, la figura e il corso dell'oraria; nessuna per il Jyotisha, congelato). La ruota dell'oraria non ha una rotta sua
 (`/api/chart/wheel` non porta la Parte di Fortuna di Lilly che la pagina disegna): il prompt
 dell'oraria dà figura e corso. La ruota è la voce 79.
+5 cade (9 dicembre, scelta del proprietario): la figura natale resta in `draw_chart_wheel` con
+`form=figura`, che c'è dalla 0.30.1; lo studio iniziale la dava per mancante, sbagliando. 6
+(0.49.1): `--origine` con `--lettura`; la composizione degli indirizzi è passata in `lettura`
+(`collegamenti.ts`), i parametri del tema li scrive `parametriDelTema` di `core`, e
+`apps/web/src/lib/server/indirizzi.test.ts` li rilegge con le funzioni delle rotte. Dalla CLI
+niente pagina: `/natale` rilegge un tema solo da `locationId` e ignora la formula della Fortuna.
+Resta il 7.
 
 **I passi**:
 

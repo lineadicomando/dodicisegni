@@ -71,9 +71,11 @@ describe('collegamentiNatale', () => {
   });
 
   it('dà pagina, dati, ruota e figura, coi parametri della tabella', () => {
+    const conLuogo = conAltro(NATO, 'locationId', '3165524');
+    expect(collegamentiNatale(ORIGINE, conLuogo)!.pagina).toBe(`${ORIGINE}/natale?${conLuogo}`);
+
     const c = collegamentiNatale(ORIGINE, NATO)!;
     expect(c.versione).toBe(VERSION);
-    expect(c.pagina).toBe(`${ORIGINE}/natale?${NATO}`);
     expect(c.dati).toBe(`${ORIGINE}/api/chart?${NATO}`);
     expect(nomi(c.immagini)).toEqual(['La ruota', 'La figura di Lilly']);
     for (const immagine of c.immagini!) {
@@ -82,6 +84,16 @@ describe('collegamentiNatale', () => {
       expect(url.searchParams.get('width')).toBe(String(LARGHEZZA_PNG));
       for (const [chiave, valore] of NATO) expect(url.searchParams.get(chiave)).toBe(valore);
     }
+  });
+
+  it('non dà la pagina che si aprirebbe vuota', () => {
+    // La pagina rilegge un tema solo da un luogo di GeoNames, e la formula
+    // della Parte di Fortuna non la legge: le rotte sì.
+    expect(collegamentiNatale(ORIGINE, NATO)!.pagina).toBeUndefined();
+    const fortuna = conAltro(conAltro(NATO, 'locationId', '3165524'), 'partOfFortuneFormula', 'diurna');
+    const c = collegamentiNatale(ORIGINE, fortuna)!;
+    expect(c.pagina).toBeUndefined();
+    expect(c.dati).toBeDefined();
   });
 
   it('dà alla figura il sistema di case della tabella', () => {

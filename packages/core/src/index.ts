@@ -5,6 +5,7 @@
  * Gli adattatori (API REST, server MCP, interfaccia) la consumano dall'esterno.
  */
 
+export { parametriDelTema } from './indirizzi.js';
 export { computeNatalChart } from './chart.js';
 export { computeSky } from './sky.js';
 export { computeTransits, natalTargets } from './transits.js';

@@ -15,7 +15,7 @@ const ISTANTE = ['on', 'at', 'tz'];
 const ARCO = ['from', 'to', 'moon'];
 
 const COMANDI = {
-  '': [...TEMA, ...DISEGNO, 'dignita', 'figura', 'antiscia', 'lettura', 'sistema', 'repository'],
+  '': [...TEMA, ...DISEGNO, 'dignita', 'figura', 'antiscia', 'lettura', 'sistema', 'repository', 'origine'],
   '--transits': [...TEMA, ...DISEGNO, 'transits', 'on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'],
   '--passages': [...TEMA, ...ARCO, 'passages', 'transit-tz'],
   '--rivoluzione': [

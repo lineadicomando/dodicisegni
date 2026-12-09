@@ -5,6 +5,7 @@
  * superfici, e il ragionamento per esteso sta in `lettura.ts`.
  */
 
+export * from './collegamenti.js';
 export * from './lettura.js';
 export * from './jyotisha.js';
 export * from './oraria.js';

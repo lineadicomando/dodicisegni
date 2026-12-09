@@ -19,7 +19,14 @@ import {
   type WheelChart,
 } from '@dodicisegni/ruota';
 import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
-import { letturaDaIncollare, SISTEMI, type OpzioniLettura, type Sistema } from '@dodicisegni/lettura';
+import {
+  collegamentiNatale,
+  letturaDaIncollare,
+  origineRaggiungibile,
+  SISTEMI,
+  type OpzioniLettura,
+  type Sistema,
+} from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
 import { computeNatalChart } from './chart.js';
 import { coordinateNegative, erroreDiParse, opzioneVuota, opzioniEstranee, type Comando } from './cli-opzioni.js';
@@ -77,6 +84,7 @@ import { computeDavison } from './davison.js';
 import { computeSynastry } from './sinastria.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
+import { parametriDelTema } from './indirizzi.js';
 import { VERSION } from './version.js';
 import type {
   BirthData,
@@ -228,6 +236,11 @@ ${VEDICA ? USAGE_VEDICA : ''}  --fortuna <formula>   Parte di Fortuna: settore (
                         tema natale, e non si combina con --json
 ${VEDICA ? USAGE_SISTEMA : ''}  --repository <url>    Indirizzo del sorgente, per la riga di provenienza in
                         fondo a --lettura. Omesso, la riga non compare
+  --origine <url>       Indirizzo di un sito dodicisegni raggiungibile da fuori,
+                        es. https://dodicisegni.it: --lettura porta allora la
+                        pagina, i dati e i disegni in PNG di questo tema su quel
+                        sito, perché un'AI li possa aprire. Non localhost né
+                        una rete privata; solo nel tropicale
   --ephe <percorso>     Cartella dei file .se1
   --help                Mostra questo messaggio
   --version             Stampa la versione e finisce
@@ -540,6 +553,7 @@ function main(argv: string[]): number {
       lettura: { type: 'boolean', default: false },
       sistema: { type: 'string' },
       repository: { type: 'string' },
+      origine: { type: 'string' },
       ephe: { type: 'string' },
       svg: { type: 'string' },
       png: { type: 'string' },
@@ -653,8 +667,22 @@ function main(argv: string[]): number {
       );
       return 2;
     }
-  } else if (values.repository || values.sistema) {
-    const quale = values.sistema ? '--sistema' : '--repository';
+    if (values.origine !== undefined) {
+      if (values.sistema === 'jyotisha') {
+        process.stderr.write(
+          '--origine vale per la lettura tropicale: del tema vedico il sito non dà i disegni.\n',
+        );
+        return 2;
+      }
+      if (!origineRaggiungibile(values.origine)) {
+        process.stderr.write(
+          `--origine "${values.origine}": un'AI da fuori non lo aprirebbe. Serve l'indirizzo pubblico di un sito dodicisegni, es. https://dodicisegni.it.\n`,
+        );
+        return 2;
+      }
+    }
+  } else if (values.repository || values.sistema || values.origine !== undefined) {
+    const quale = values.sistema ? '--sistema' : values.repository ? '--repository' : '--origine';
     process.stderr.write(`${quale} richiede --lettura: altrove non compare da nessuna parte.\n`);
     return 2;
   }
@@ -1207,6 +1235,12 @@ function main(argv: string[]): number {
       const sistema = (values.sistema ?? 'tropicale') as Sistema;
       const opzioni: OpzioniLettura = { sistema };
       if (values.repository) opzioni.repository = values.repository;
+      // Gli indirizzi rifanno sul sito lo stesso tema della tabella: gli
+      // stessi parametri, scritti coi nomi che il server legge.
+      if (values.origine !== undefined) {
+        const collegamenti = collegamentiNatale(values.origine, parametriDelTema(birth, options), VERSION);
+        if (collegamenti) opzioni.collegamenti = collegamenti;
+      }
 
       // Il tema che accompagna le istruzioni è quello che le istruzioni
       // descrivono: il vedico porta nakshatra, dasha, navamsa e drishti,
