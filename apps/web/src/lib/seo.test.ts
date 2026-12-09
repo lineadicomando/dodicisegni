@@ -6,6 +6,7 @@ import { SITE_NAME } from './project';
 import {
   DESCRIZIONE_MASSIMA,
   PAGINE_PUBBLICHE,
+  AGENTI_SU_RICHIESTA,
   robotsTxt,
   sitemapXml,
   TITOLO_MASSIMO,
@@ -172,13 +173,71 @@ describe('sitemapXml', () => {
   });
 });
 
-describe('robotsTxt', () => {
-  it('chiude /api e nient\'altro', () => {
-    const righe = robotsTxt(ORIGINE)
-      .split('\n')
-      .filter((riga) => riga.startsWith('Disallow:'));
+/**
+ * Che cosa un agente può aprire, secondo RFC 9309: il gruppo col suo nome, o
+ * altrimenti quello `*`; dentro il gruppo vince la regola più lunga, e a pari
+ * lunghezza `Allow`. Un interprete piccolo, perché la prova guardi l'effetto
+ * delle righe e non il loro testo.
+ */
+function permesso(robots: string, agente: string, percorso: string): boolean {
+  const gruppi: { agenti: string[]; regole: { allow: boolean; prefisso: string }[] }[] = [];
+  let aperto = false;
+  for (const riga of robots.split('\n')) {
+    const [chiave = '', ...resto] = riga.split(':');
+    const valore = resto.join(':').trim();
+    const nome = chiave.trim().toLowerCase();
+    if (nome === 'user-agent') {
+      if (!aperto) gruppi.push({ agenti: [], regole: [] });
+      gruppi.at(-1)!.agenti.push(valore.toLowerCase());
+      aperto = true;
+    } else if (nome === 'allow' || nome === 'disallow') {
+      gruppi.at(-1)!.regole.push({ allow: nome === 'allow', prefisso: valore });
+      aperto = false;
+    }
+  }
+  const gruppo =
+    gruppi.find((g) => g.agenti.includes(agente.toLowerCase())) ?? gruppi.find((g) => g.agenti.includes('*'));
+  const regole = (gruppo?.regole ?? [])
+    .filter((regola) => regola.prefisso !== '' && percorso.startsWith(regola.prefisso))
+    .sort((a, b) => b.prefisso.length - a.prefisso.length || Number(b.allow) - Number(a.allow));
+  return regole[0]?.allow ?? true;
+}
 
-    expect(righe).toEqual(['Disallow: /api/']);
+describe('robotsTxt', () => {
+  const robots = robotsTxt('https://esempio.it');
+  const DISEGNI = [
+    '/api/chart?date=1985-09-20',
+    '/api/chart/wheel?date=1985-09-20&format=png',
+    '/api/chart/figura?date=1985-09-20&format=png',
+    '/api/horary?date=2026-12-09&house=1',
+    '/api/horary/figura?date=2026-12-09&format=png',
+    '/api/horary/corso?date=2026-12-09&format=png',
+  ];
+
+  it("chiude /api a chi indicizza, e nient'altro", () => {
+    for (const agente of ['Googlebot', 'ClaudeBot', 'GPTBot', 'Bingbot']) {
+      for (const percorso of [...DISEGNI, '/api/transits?date=1985-09-20']) {
+        expect(permesso(robots, agente, percorso), `${agente} ${percorso}`).toBe(false);
+      }
+      expect(permesso(robots, agente, '/natale')).toBe(true);
+    }
+  });
+
+  it('apre agli agenti su richiesta le rotte che il prompt porta', () => {
+    for (const agente of AGENTI_SU_RICHIESTA) {
+      for (const percorso of DISEGNI) {
+        expect(permesso(robots, agente, percorso), `${agente} ${percorso}`).toBe(true);
+      }
+    }
+  });
+
+  it('e agli stessi agenti non apre le altre rotte', () => {
+    for (const agente of AGENTI_SU_RICHIESTA) {
+      for (const percorso of ['/api/transits?date=1', '/api/locations?q=Roma', '/api/sky', '/api/synastry']) {
+        expect(permesso(robots, agente, percorso), `${agente} ${percorso}`).toBe(false);
+      }
+      expect(permesso(robots, agente, '/natale')).toBe(true);
+    }
   });
 
   it('non lascia fuori nessuna pagina pubblica', () => {

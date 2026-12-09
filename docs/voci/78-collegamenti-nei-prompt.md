@@ -29,7 +29,13 @@ dell'oraria dà figura e corso. La ruota è la voce 79.
 (`collegamenti.ts`), i parametri del tema li scrive `parametriDelTema` di `core`, e
 `apps/web/src/lib/server/indirizzi.test.ts` li rilegge con le funzioni delle rotte. Dalla CLI
 niente pagina: `/natale` rilegge un tema solo da `locationId` e ignora la formula della Fortuna.
-Resta il 7.
+7, prima prova (9 dicembre, Claude.ai, prompt dell'oraria): l'assistente non scarica le
+immagini e fa ciò che il blocco chiede (niente descrizioni a memoria, gli indirizzi, «fa fede la
+tabella», la richiesta di allegarle). La causa probabile è il `robots.txt`, che chiudeva `/api/` a
+tutti, `Claude-User` compreso; il server risponde 200 con qualunque user-agent. Dalla 0.50.0 gli
+agenti su richiesta (`Claude-User`, `ChatGPT-User`, `Perplexity-User`) hanno un gruppo loro, con
+`/api/chart` e `/api/horary` aperti (`robotsTxt` in `seo.ts`). Resta da rifare la prova: se ancora
+non scarica, la causa è il sandbox di Claude.ai, e va in `docs/esaminato.md`.
 
 **I passi**:
 

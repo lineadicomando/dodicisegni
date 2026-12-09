@@ -7,14 +7,16 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.49.1** (tag `v0.49.1`), su `origin` e **in rete**, anche nel
+Al 9 dicembre 2026: **0.50.0** (tag `v0.50.0`), **non ancora su `origin`**; **in rete** c'è la **0.49.1**, anche nel
 servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire
 `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
 **In corso la 78** (gli indirizzi e le immagini nei prompt): fatti i passi 1-4 e 6. Il prompt del sito
 porta pagina, dati e disegni (0.48.0, provato in rete), i due prompt MCP allegano i PNG (0.49.0), la CLI
 porta gli indirizzi con `--origine` (0.49.1). Il 5 cade: la figura natale per gli agenti c'è già,
-`draw_chart_wheel` con `form=figura`. Resta il **passo 7**, la prova a mano, che vuole la 0.49.1 in rete.
+`draw_chart_wheel` con `form=figura`. Il **passo 7**: Claude.ai non scaricava le immagini, e il
+`robots.txt` chiudeva `/api/` anche agli agenti su richiesta; aperto per loro nella 0.50.0. Si riprende
+rifacendo la prova su Claude.ai, ChatGPT e Claude Code, e si chiude la voce.
 
 Le ultime chiuse: 70 (Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria,
 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0).
@@ -37,7 +39,7 @@ le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profection
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 78. Gli indirizzi e le immagini nei prompt | `78-collegamenti-nei-prompt.md` | media | media | seconda | in corso: fatti 1-4 e 6 (0.48.0-0.49.1), il 5 cade; resta il 7, la prova a mano in rete |
+| 78. Gli indirizzi e le immagini nei prompt | `78-collegamenti-nei-prompt.md` | media | media | seconda | in corso: fatti 1-4 e 6 (0.48.0-0.49.1), il 5 cade; il 7 ha portato `robots.txt` (0.50.0), da riprovare in rete |
 | 79. La ruota dell'oraria come immagine | `79-ruota-dell-oraria.md` | bassa | piccola | terza | da fare: `/api/horary/wheel`, poi nel prompt dell'oraria |
 | 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |
