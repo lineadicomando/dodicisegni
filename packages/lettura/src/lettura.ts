@@ -64,6 +64,91 @@ export interface OpzioniLettura {
    * indirizzo promesso e non dato è peggio del silenzio.
    */
   repository?: string;
+  /**
+   * Da dove vengono i dati, per chi li vuole riaprire o disegnare.
+   *
+   * Anche questo senza default, e per una ragione in più del repository: gli
+   * indirizzi portano data, ora e luogo, e solo chi li ha calcolati sa se
+   * sono raggiungibili da fuori. Omesso, o senza nessun indirizzo, il blocco
+   * non compare.
+   */
+  collegamenti?: Collegamenti;
+}
+
+/** Un'immagine dei dati: il suo nome, e dove scaricarla. */
+export interface Immagine {
+  /** Come la si chiama nel testo, es. «La ruota». */
+  nome: string;
+  /**
+   * L'indirizzo del PNG. Omesso, l'immagine è allegata al messaggio stesso,
+   * come fa il server MCP, che non ha un indirizzo da dare.
+   */
+  url?: string;
+}
+
+/**
+ * Gli indirizzi della richiesta che ha prodotto la tabella.
+ *
+ * Indirizzi e non immagini incorporate: questo pacchetto produce testo, e
+ * un testo da incollare non porta un file. Se l'agente che lo riceve li apra
+ * davvero dipende da lui, ed è per questo che il blocco dice anche che cosa
+ * fare quando non può.
+ */
+export interface Collegamenti {
+  /** La versione di dodicisegni che ha calcolato la tabella. */
+  versione?: string;
+  /** La pagina che rifà lo stesso calcolo. */
+  pagina?: string;
+  /** La rotta che dà gli stessi dati, in JSON. */
+  dati?: string;
+  /** I disegni degli stessi dati. */
+  immagini?: readonly Immagine[];
+}
+
+/**
+ * Il blocco dei collegamenti, o niente.
+ *
+ * Fra la provenienza e la tabella: dopo le istruzioni, perché dice che cosa
+ * fare delle immagini, e prima dei dati, perché ne è la fonte.
+ *
+ * L'avvertenza sulle immagini c'è sempre quando c'è un'immagine: un disegno
+ * non porta le avvertenze del calcolo, e un agente che lo mettesse in un
+ * documento al posto della tabella le perderebbe senza saperlo. E un agente
+ * che non può scaricarle non deve descriverle: le inventerebbe.
+ */
+export function bloccoCollegamenti(collegamenti: Collegamenti | undefined): string {
+  if (!collegamenti) return '';
+  const { versione, pagina, dati } = collegamenti;
+  const immagini = collegamenti.immagini ?? [];
+  if (!pagina && !dati && immagini.length === 0) return '';
+
+  const righe = ['DA DOVE VENGONO QUESTI DATI'];
+  if (versione) righe.push(`Calcolati da dodicisegni ${versione}.`);
+  if (pagina) righe.push(`La pagina con lo stesso calcolo: ${pagina}`);
+  if (dati) righe.push(`Gli stessi dati, in JSON: ${dati}`);
+
+  if (immagini.length > 0) {
+    righe.push('', 'Le immagini, in PNG:');
+    for (const immagine of immagini) {
+      righe.push(`- ${immagine.nome}: ${immagine.url ?? 'allegata a questo messaggio'}`);
+    }
+    righe.push(
+      '',
+      'Le immagini mostrano le posizioni della tabella qui sotto, ma non ne portano le ' +
+        'avvertenze: per i dati fa fede la tabella, e un documento che riporta le immagini ' +
+        'riporta anche quella.',
+    );
+    if (immagini.some((immagine) => immagine.url)) {
+      righe.push(
+        'Se chi scrive vuole vederle, o metterle in un documento, scaricale da questi ' +
+          "indirizzi. Se non puoi aprire un indirizzo, non descrivere l'immagine a memoria: " +
+          "dai l'indirizzo, oppure chiedi di allegare il file. Gli indirizzi ricalcolano con " +
+          'la versione in rete quando li apri: se una posizione non coincide, fa fede la tabella.',
+      );
+    }
+  }
+
+  return `\n\n${righe.join('\n')}`;
 }
 
 /**
@@ -83,7 +168,7 @@ export function letturaDaIncollare(tema: string, opzioni: OpzioniLettura = {}): 
     ? `\n\nTema calcolato da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
     : '';
 
-  return `${istruzioni}${provenienza}\n\n${tema}\n`;
+  return `${istruzioni}${provenienza}${bloccoCollegamenti(opzioni.collegamenti)}\n\n${tema}\n`;
 }
 
 /**
@@ -97,10 +182,11 @@ export function letturaDaIncollare(tema: string, opzioni: OpzioniLettura = {}): 
 export function letturaOrariaDaIncollare(
   domanda: string,
   figura: string,
-  opzioni: Pick<OpzioniLettura, 'repository'> = {},
+  opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {},
 ): string {
   const provenienza = opzioni.repository
     ? `\n\nTema calcolato da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
     : '';
-  return `${ORARIA}${provenienza}\n\nLA DOMANDA\n«${domanda.trim()}»\n\n${figura}\n`;
+  const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
+  return `${ORARIA}${provenienza}${collegamenti}\n\nLA DOMANDA\n«${domanda.trim()}»\n\n${figura}\n`;
 }

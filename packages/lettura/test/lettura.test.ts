@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { istruzioniDi, letturaDaIncollare, letturaOrariaDaIncollare, SISTEMI } from '../src/lettura.js';
+import {
+  bloccoCollegamenti,
+  istruzioniDi,
+  letturaDaIncollare,
+  letturaOrariaDaIncollare,
+  SISTEMI,
+  type Collegamenti,
+} from '../src/lettura.js';
 import { ORARIA } from '../src/oraria.js';
 
 const TEMA = 'TEMA NATALE — 1985-09-20 08:40 (Europe/Rome, UTC+02:00)\n\nCORPI\nSole 27°15\' Ver';
@@ -346,5 +353,76 @@ describe("il documento dell'oraria", () => {
     expect(domanda).toBeGreaterThan(istruzioni);
     expect(figura).toBeGreaterThan(domanda);
     expect(composto).not.toContain('Tema calcolato da dodicisegni');
+  });
+});
+
+describe('i collegamenti', () => {
+  const COLLEGAMENTI: Collegamenti = {
+    versione: '0.47.1',
+    pagina: 'https://esempio.it/natale?date=1985-09-20',
+    dati: 'https://esempio.it/api/chart?date=1985-09-20',
+    immagini: [
+      { nome: 'La ruota', url: 'https://esempio.it/api/chart/wheel?date=1985-09-20&format=png' },
+      { nome: 'La figura di Lilly', url: 'https://esempio.it/api/chart/figura?date=1985-09-20&format=png' },
+    ],
+  };
+  const scorrevole = (testo: string): string => testo.replace(/\s+/g, ' ');
+
+  it('non compaiono senza un indirizzo', () => {
+    // La versione da sola non dice da dove vengano i dati: niente blocco.
+    expect(bloccoCollegamenti(undefined)).toBe('');
+    expect(bloccoCollegamenti({})).toBe('');
+    expect(bloccoCollegamenti({ versione: '0.47.1', immagini: [] })).toBe('');
+    expect(letturaDaIncollare(TEMA)).not.toContain('DA DOVE VENGONO');
+    expect(letturaOrariaDaIncollare('Tornerà?', TEMA)).not.toContain('DA DOVE VENGONO');
+  });
+
+  it('portano ogni indirizzo e la versione', () => {
+    const testo = letturaDaIncollare(TEMA, { collegamenti: COLLEGAMENTI });
+    expect(testo).toContain('dodicisegni 0.47.1');
+    expect(testo).toContain(`La pagina con lo stesso calcolo: ${COLLEGAMENTI.pagina!}`);
+    expect(testo).toContain(`in JSON: ${COLLEGAMENTI.dati!}`);
+    for (const immagine of COLLEGAMENTI.immagini!) {
+      expect(testo).toContain(`- ${immagine.nome}: ${immagine.url!}`);
+    }
+  });
+
+  it('stanno dopo le istruzioni e prima dei dati', () => {
+    const testo = letturaDaIncollare(TEMA, { collegamenti: COLLEGAMENTI, repository: 'https://esempio.it/src' });
+    const blocco = testo.indexOf('DA DOVE VENGONO');
+    expect(testo.indexOf('Tema calcolato da')).toBeLessThan(blocco);
+    expect(blocco).toBeLessThan(testo.indexOf('TEMA NATALE'));
+
+    const oraria = letturaOrariaDaIncollare('Tornerà?', TEMA, { collegamenti: COLLEGAMENTI });
+    expect(oraria.indexOf(ORARIA)).toBeLessThan(oraria.indexOf('DA DOVE VENGONO'));
+    expect(oraria.indexOf('DA DOVE VENGONO')).toBeLessThan(oraria.indexOf('LA DOMANDA'));
+  });
+
+  it('dicono che le immagini non sostituiscono la tabella', () => {
+    // Un disegno non porta le avvertenze: un documento fatto di sole
+    // immagini le perderebbe senza dirlo.
+    const testo = scorrevole(bloccoCollegamenti(COLLEGAMENTI));
+    expect(testo).toContain('non ne portano le avvertenze');
+    expect(testo).toContain('fa fede la tabella');
+  });
+
+  it("vietano di descrivere un'immagine che non si è aperta", () => {
+    const testo = scorrevole(bloccoCollegamenti(COLLEGAMENTI));
+    expect(testo).toContain("non descrivere l'immagine a memoria");
+    expect(testo).toContain('chiedi di allegare il file');
+  });
+
+  it("senza indirizzo, l'immagine è allegata e non c'è niente da scaricare", () => {
+    const testo = scorrevole(bloccoCollegamenti({ immagini: [{ nome: 'La ruota' }] }));
+    expect(testo).toContain('- La ruota: allegata a questo messaggio');
+    expect(testo).toContain('non ne portano le avvertenze');
+    expect(testo).not.toContain('scaricale');
+  });
+
+  it("l'avvertenza sulle immagini non c'è senza immagini", () => {
+    const testo = bloccoCollegamenti({ pagina: COLLEGAMENTI.pagina! });
+    expect(testo).toContain('DA DOVE VENGONO');
+    expect(testo).not.toContain('PNG');
+    expect(testo).not.toContain('avvertenze');
   });
 });
