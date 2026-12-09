@@ -14,16 +14,8 @@ vecchie, in `docs/archivio/`:
 | `sessioni-voce-49-righe-2-9.md` | voci 49 (righe 2-9), 58 e 59, dalla 0.33.0 alla 0.37.1 |
 | `sessioni-30-novembre-1-dicembre-2026.md` | voci 54-56, 60, 61 e 63, dalla 0.38.0 alla 0.42.1 |
 | `sessioni-5-dicembre-2026.md` | voci 62, 64, 65 e 71, dalla 0.42.3 alla 0.44.0, e l'apertura delle 66-73 |
-| `sessioni-6-dicembre-2026.md` | voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, e l'apertura delle 75-77 |
+| `sessioni-6-dicembre-2026.md` | 6-7 dicembre: voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e le fonti di 72, 73 e 77 |
 
-- **6-7 dicembre 2026, le fonti delle voci 72, 73 e 77; nessuna versione.** Entrano in `texts/`
-  Bradley, *Solar and Lunar Returns* (1948, non 1950: dalle schermate di un prestito), Hand, *Planets in
-  Transit* (la scansione di archive.org, da Scribd), Riley 2022 e **Pingree intero**. La copia in
-  prestito di Pingree è riservata a chi ha una disabilità visiva; quella usata è la scansione caricata
-  su archive.org da un privato (`VettiusValens`), ridotta da 518 a 126 MB con l'OCR greco (la ricetta
-  è in `docs/fonti.md`). Letto sull'immagine: Pingree espunge le formule di Eros e Ananke (IV.25, p.
-  192), e il mese e il giorno sono citati dalla scuola di Ermeia, non da Ermete. Scartati Fagan 1959
-  e alcuni appunti anonimi.
 - **9 dicembre 2026, voce 78 passi 1-4 e apertura della 79; 0.48.0 (in rete) e 0.49.0.** Il prompt per
   un'AI porta il blocco «DA DOVE VENGONO QUESTI DATI» (`bloccoCollegamenti` in `lettura`): sul sito
   versione, pagina, JSON e PNG da `lib/collegamenti.ts`, che li toglie su `localhost`, reti private e
@@ -41,4 +33,7 @@ vecchie, in `docs/archivio/`:
   chiudeva `/api/` anche a `Claude-User`, il server risponde 200 a ogni user-agent. Aperte agli agenti
   su richiesta `/api/chart` e `/api/horary` (0.50.0). La ruota dell'oraria (79, 0.51.0): `ruotaOraria`
   in `ruota`, una funzione per pagina, rotta, tool, CLI e prompt; la prova della rotta confronta l'SVG
-  con quello della funzione.
+  con quello della funzione. La prova a mano (passo 7):
+  gli agenti non scaricano le immagini, e propongono gli indirizzi perché li apra chi legge; il
+  proprietario lo accetta, e la 78 si chiude. Cloudflare teneva il `robots.txt` vecchio
+  in cache dopo il deploy (`max-age` di un giorno).

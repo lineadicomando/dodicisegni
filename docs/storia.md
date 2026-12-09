@@ -82,6 +82,7 @@ porta il nome del file.
 | 74, `74-quattro-angoli-di-valente.md` | `8f1f42c` |
 | 70, `70-compositi.md` | `86368ec` |
 | 79, `79-ruota-dell-oraria.md` | `ba086b2` |
+| 78, `78-collegamenti-nei-prompt.md` | `6850827` |
 
 ## Le versioni
 
@@ -91,16 +92,10 @@ cambiata lo dice il fascicolo canonico: un file di `test/canonico/` che
 cambia muove la seconda cifra.
 
 Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`; dalla 0.42.0 alla 0.44.3:
-`docs/archivio/versioni-0.42-0.44.md`.
+`docs/archivio/versioni-0.42-0.44.md`; dalla 0.45.0 alla 0.47.1: `docs/archivio/versioni-0.45-0.47.md`.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
-| 0.45.0 | le direzioni primarie di Lilly (pp. 509-515, 651-652, 708-714): l'Ascendente per ascensioni oblique, il Medio Cielo per ascensioni rette, ai promittori dello speculum, con gli anni di Tolomeo, Naibod e Magini; su `--direzioni`, `/api/directions`, `compute_primary_directions` e nella pagina del tema. Cambia una risposta della 0.44.3: nelle profezioni dirette i termini cominciano al grado che segue la fine del precedente, come Lilly li scrive e li calcola | 68 |
-| 0.46.0 | Placido (*Tabulae primi mobilis*, 1657): le direzioni secondarie (canone XXXIX, i cardini dell'istante), le progressioni (canone XL, una lunazione per anno e 32°30' di Luna per mese) e la sua misura del tempo, che entra fra gli anni delle direzioni primarie (cambia la risposta di `/api/directions`); familiarità come archi e istanti senza soglia. Su `--secondarie`, `--progressioni`, `/api/placidus`, `compute_placidus` e nella pagina del tema | 68 |
-| 0.46.1 | il composito dei punti medi di Hand (*Planets in Composite*, 1975): punto medio più vicino, il più lontano accanto oltre i 150° e per Mercurio e Venere coi Soli quasi opposti, case dal Medio Cielo composito alla latitudine geocentrica della residenza (Koch di default). Su `--composito`, `/api/composite` e `compute_composite`; la pagina verrà con la sinastria. Nessuna risposta che c'era cambia | 70 |
-| 0.46.2 | la sinastria in due scuole, Tolomeo (IV.5, i luminari per segno) e Davison (gli aspetti fra i due temi, orbite 3° e 5° coi luminari che chi consulta cambia), e la sezione **Relazioni** con due nascite, sinastria e composito di Hand. Su `--sinastria`, `/api/synastry` e `compute_synastry`. Il menù ha sette voci: sotto i 45rem va su due righe, tre e quattro. Nessuna risposta che c'era cambia | 69 |
-| 0.47.0 | le profezioni di Valente contano dai quattro angoli (IV.11, p. 175): Discendente e Fondo Cielo si aggiungono ad Ascendente e Medio Cielo, e la fonte dice pp. 174-175. Cambia la risposta di `/api/profections`, `compute_profections` e `--profezioni` | 74 |
-| 0.47.1 | il tema di relazione di Davison (*Synastry*, 1983, cap. 9): l'istante medio fra le due nascite, il luogo medio per media aritmetica delle coordinate, l'ora corretta perché il Medio Cielo cada sul punto medio dei due natali; case di Placido. Rifà le ruote dei Windsor (p. 264) e di Manson e Parent (p. 290). Su `--davison`, `/api/davison`, `compute_davison` e nella sezione Relazioni. Nessuna risposta che c'era cambia | 70 |
 | 0.48.0 | il prompt per un'AI del Tema natale e dell'Astrologia oraria porta da dove vengono i dati: la versione, la pagina, la rotta JSON e i disegni in PNG (la ruota e, con l'ora nel tropicale e la scuola di Lilly, la figura col sistema di case della tabella; nell'oraria la figura e il corso, con l'istante fissato), con l'avvertenza che i disegni non portano le avvertenze. Niente indirizzi su `localhost` e nelle reti private. L'informativa lo dice | 78 |
 | 0.49.0 | i prompt MCP `lettura_del_tema` e `lettura_oraria` allegano i disegni degli stessi dati in PNG, un messaggio ciascuno dopo il testo: la ruota e, con l'ora, la figura di Lilly del tema (col sistema di case della tabella; il Jyotisha, congelato, resta senza); la figura e la linea del corso dell'oraria. Il testo le nomina «allegata a questo messaggio», con l'avvertenza che non portano le avvertenze. Un disegno che non riesce si lascia fuori, e il testo non lo nomina | 78 |
 | 0.49.1 | `--lettura --origine <url>` porta nel prompt della riga di comando gli indirizzi dei dati e dei disegni dello stesso tema su un sito dodicisegni (non localhost né reti private; solo tropicale), scritti da `parametriDelTema`. Gli indirizzi si compongono in `@dodicisegni/lettura`, per il sito e per la riga di comando. Nessuna risposta che c'era cambia | 78 |

@@ -185,6 +185,13 @@ né una domanda, e ne uscirebbe un oroscopo del giorno. La CLI rifiuta già
 calcola le regole di elezione di un autore (Lilly, Bonatti): allora c'è un
 giudizio da attribuire.
 
+**Gli agenti e le immagini del prompt.** Provato il 9 dicembre 2026 (voce 78) su Claude.ai, col
+prompt dell'oraria: l'assistente non scarica i PNG («non posso raggiungere il sito»), non li
+descrive e dà gli indirizzi, come il blocco chiede. Il server risponde 200 a ogni user-agent, ma
+`robots.txt` chiudeva `/api/` anche a `Claude-User`: aperte le rotte del prompt (0.50.0). Può pesare
+anche la rete chiusa del sandbox dell'assistente, che non dipende da noi. Il proprietario accetta
+che gli indirizzi restino una proposta per chi legge; non si cerca altro.
+
 ## La revisione del codice
 
 Fatta il 13 novembre 2026 (voci 35-48) e chiusa il 30 (voce 49); la vedica no, è congelata. Il

@@ -24,6 +24,9 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   e `build-icons.mjs` cade con `ENOENT`. Si costruisce da un'esportazione
   pulita (`git archive HEAD | tar -x -C <cartella vuota>`), come fa il
   server dal suo clone.
+- TypeScript 6 non include più da sé i tipi di `node_modules/@types`: un pacchetto senza `types`
+  non vede `URL` né `URLSearchParams`. `lettura` li prende da `lib: ["ES2023", "DOM"]`, che non è
+  una dipendenza da Node (9 dicembre 2026).
 - `ruota` si compila prima di `core` (la CLI disegna): dopo una modifica al
   disegno `npm run build -w @dodicisegni/ruota`, o `core`, `mcp` e le prove
   che importano il pacchetto vedono quello vecchio.
@@ -156,7 +159,9 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - un deploy ricostruisce anche il servizio `motore` (l'istanza interna per dodicicase),
   con la stessa immagine: la versione che gira la dice l'header `x-dodicisegni-version`.
 - Cloudflare tiene per ore i file senza impronta (`/service-worker.js`): per questo la
-  registrazione porta la build nell'indirizzo.
+  registrazione porta la build nell'indirizzo. `robots.txt` e `sitemap.xml` li tiene fino a un
+  giorno (`max-age=86400`): dopo un deploy che li cambia, `curl` dice se arriva il nuovo, e se no
+  si svuota la cache di quell'indirizzo dal pannello (9 dicembre 2026).
 - l'informativa descrive la configurazione vera del server: se cambia il proxy, i log o
   Cloudflare si cambia anche `/privacy`.
 

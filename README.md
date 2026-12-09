@@ -87,7 +87,7 @@ consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt
 `lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly. Tutti e due
 allegano i disegni degli stessi dati in PNG: la ruota e, con l'ora, la figura di Lilly
-del tema; la figura e la linea del corso della domanda. Due risorse,
+del tema; la ruota, la figura e la linea del corso della domanda. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 
@@ -219,9 +219,10 @@ un **prompt già pronto** (il tema in forma di tabella più le istruzioni per
 leggerlo) da incollare nell'assistente che si preferisce. Il sito non parla con
 nessun modello e non manda niente a nessuno. Il prompt porta anche gli
 indirizzi della pagina, dei dati e dei disegni in PNG (la ruota e la figura di
-Lilly, o la figura e il corso dell'oraria), perché l'agente possa mostrarli o
+Lilly, o la ruota, la figura e il corso dell'oraria), perché l'agente possa mostrarli o
 metterli in un documento; non ci sono quando il sito gira su `localhost` o in
-una rete privata, da dove un'AI esterna non li aprirebbe.
+una rete privata, da dove un'AI esterna non li aprirebbe. La riga di comando li
+aggiunge con `--lettura --origine <url>`.
 
 Quel prompt è il riferimento unico per la lettura, e vive in
 `packages/lettura`, un pacchetto a sé perché non lo vuole solo il sito: la

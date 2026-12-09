@@ -1,7 +1,7 @@
-# Le sessioni del 6 dicembre 2026
+# Le sessioni del 6 e 7 dicembre 2026
 
-Voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73. Archiviate da
-`docs/sessioni.md` il 6 dicembre 2026.
+Voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e la ricerca delle fonti per le voci 68-73 (il 6, archiviate
+il 6 dicembre 2026); le fonti delle voci 72, 73 e 77 (il 6 e 7, archiviate il 9).
 
 - **6 dicembre 2026, voce 66, 0.44.1.** Le rivoluzioni (`rivoluzioni.ts`): l'istante col metodo di Newton fino al
   millisecondo, la figura da `computeChartAt`, che `computeNatalChart` ora avvolge e che prende un istante già risolto
@@ -70,3 +70,11 @@ Voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e la ricerca d
   suo MC voluto viene dai MC delle sue ruote natali, dieci primi più avanti dei nostri. Le prove li
   iniettano e rifanno le ruote dei Windsor e di Manson e Parent (p. 290) entro un minuto d'ora e un primo
   d'Ascendente. Nessun canonico cambia: terza cifra. Tool MCP venti, endpoint ventidue.
+- **6-7 dicembre 2026, le fonti delle voci 72, 73 e 77; nessuna versione.** Entrano in `texts/`
+  Bradley, *Solar and Lunar Returns* (1948, non 1950: dalle schermate di un prestito), Hand, *Planets in
+  Transit* (la scansione di archive.org, da Scribd), Riley 2022 e **Pingree intero**. La copia in
+  prestito di Pingree è riservata a chi ha una disabilità visiva; quella usata è la scansione caricata
+  su archive.org da un privato (`VettiusValens`), ridotta da 518 a 126 MB con l'OCR greco (la ricetta
+  è in `docs/fonti.md`). Letto sull'immagine: Pingree espunge le formule di Eros e Ananke (IV.25, p.
+  192), e il mese e il giorno sono citati dalla scuola di Ermeia, non da Ermete. Scartati Fagan 1959
+  e alcuni appunti anonimi.

@@ -474,3 +474,15 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   dati di un'altra persona (le relazioni) ha una riga accanto al pulsante:
   il sito non li trattiene, e chi copia ne fa quello che vuole e ne
   risponde. I transiti si leggono con un autore, non solo descrittivi.
+
+- **Il prompt per un'AI dice da dove vengono i dati.** Scelte del proprietario, 9 dicembre 2026 (voce
+  78, 0.48.0-0.51.0). Il blocco «DA DOVE VENGONO QUESTI DATI» (`bloccoCollegamenti`, `lettura`) porta
+  versione, pagina, JSON e PNG dei disegni, con l'avvertenza che fa fede la tabella e il divieto di
+  descrivere a memoria un'immagine non aperta. Gli indirizzi li compone `collegamenti.ts` di `lettura`
+  per il sito e per la CLI (`--origine`): sul sito dall'origine della pagina, tolti `localhost`, le
+  reti private e i nomi di casa; la figura natale solo con l'ora, nel tropicale e con la scuola di
+  Lilly, col `houseSystem` della tabella; l'oraria solo con l'istante fissato; la pagina solo con
+  `locationId`. In MCP le immagini si **allegano** al prompt. La figura natale per gli agenti resta
+  `draw_chart_wheel` con `form=figura`, senza un tool a sé. `robots.txt` apre `/api/chart` e
+  `/api/horary` ai soli agenti su richiesta (`AGENTI_SU_RICHIESTA` in `seo.ts`). Che gli agenti non
+  scarichino le immagini e propongano gli indirizzi va bene così (`docs/esaminato.md`).
