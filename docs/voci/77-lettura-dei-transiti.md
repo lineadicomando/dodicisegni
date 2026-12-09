@@ -1,7 +1,7 @@
 # 77. Il prompt per un'AI nei transiti
 
 **Priorità bassa. Aperta il 6 dicembre 2026**, dopo la 75 e la 76. La regola è in
-`docs/decisioni.md`, *Il sito, la lingua e il progetto*. **Con un autore**, scelto dal proprietario il 6 dicembre 2026.
+`docs/decisioni.md`, *I prompt per un'AI*. **Con un autore**, scelto dal proprietario il 6 dicembre 2026.
 
 `/transiti` non ha `StrumentiLettura`. Le tavole ci sono: `formatTransitsCompact`,
 `formatPassagesCompact` (gli istanti esatti) e `formatActiveTransitsCompact`, servite da

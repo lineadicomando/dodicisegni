@@ -22,10 +22,9 @@ Le ultime chiuse: 75 (il prompt delle rivoluzioni, 0.52.0), 78 (gli indirizzi ne
 
 **Da dove si riprende**: nessuna voce aspetta più un libro; tutte cominciano leggendo, sulle immagini, le pagine
 che la voce indica (`texts/INDICE.md`). L'ordine: la 76 e la 77, sul modello della 75 (`RIVOLUZIONI` in
-`lettura`, le prove comuni su tutti i documenti, `docs/decisioni.md`, *Il prompt delle rivoluzioni*); la
-72 e la 73 sono piccole e stanno in mezzo. Per la 77 Lilly ha già una pagina sui transiti, p. 741,
-trascritta. Il prompt nuovo porta anche il blocco degli indirizzi (`docs/decisioni.md`, *Il prompt per
-un'AI dice da dove vengono i dati*). Poi l'allineamento di dodicicase.
+`lettura`, le prove comuni su tutti i documenti); prima si legge `docs/decisioni.md`, *I prompt per
+un'AI* (registro, avviso, blocco degli indirizzi). La 72 e la 73 sono piccole e stanno in mezzo. Per
+la 77 Lilly ha già una pagina sui transiti, p. 741, trascritta. Poi l'allineamento di dodicicase.
 
 **dodicicase** si allinea in una sessione sua (l'oraria nel suo pannello è la voce 23 del suo
 `TODO.md`); il servizio `motore` si ricostruisce a ogni deploy. Non conosce niente dalla 0.41.0

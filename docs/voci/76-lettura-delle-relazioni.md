@@ -1,7 +1,7 @@
 # 76. Il prompt per un'AI nelle relazioni
 
 **Priorità media. Aperta il 6 dicembre 2026**, dopo la 75, che porta la prova comune e la forma dei
-documenti che giudicano. La regola è in `docs/decisioni.md`, *Il sito, la lingua e il progetto*.
+documenti che giudicano. La regola è in `docs/decisioni.md`, *I prompt per un'AI*.
 
 `/relazioni` non ha `StrumentiLettura`. Le tavole ci sono: `formatSynastryCompact` (Tolomeo e Davison
 in due sezioni) e `formatCompositeCompact` (Hand), servite da `/api/synastry` e `/api/composite` con

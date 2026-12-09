@@ -434,11 +434,15 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   possibile va ricontrollata: un solo autore su quei pacchetti
   (`git shortlog -sne HEAD -- packages/ruota packages/lettura`).
 
+## I prompt per un'AI
+
+I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima delle voci 76 e 77.
+
 - **I documenti di lettura non rifiutano temi: portano l'avviso del
   footer.** Scelto dal proprietario il 29 novembre 2026 (0.30.0). L'oraria
   rifiutava salute, morte, cause e denaro, e il tema natale e vedico
   vietavano le consulenze mediche, psichiatriche, legali e finanziarie:
-  troppo restrittivo. Ora i tre documenti (`packages/lettura/src/`) ripetono
+  troppo restrittivo. Ora i documenti (`packages/lettura/src/`) ripetono
   la frase del footer, che il sito non sostituisce il parere di
   professionisti per questioni mediche, legali, finanziarie o altro, e
   chiedono di ricordarla in una riga quando la domanda o la lettura toccano
