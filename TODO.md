@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.49.1** (tag `v0.49.1`), **non ancora su `origin`** (lì la 0.49.0); **in rete** c'è la **0.48.0**, anche nel
+Al 9 dicembre 2026: **0.49.1** (tag `v0.49.1`), su `origin` e **in rete**, anche nel
 servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire
 `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
