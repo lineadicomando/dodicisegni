@@ -2,7 +2,7 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in `docs/voci/`, e **si
 legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il prossimo
-è il **79**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
+è il **80**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
 `npm test`, `npm run typecheck` e `npm run lint` verdi.
 
 ## Dove siamo
@@ -34,6 +34,7 @@ della figura, le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
 | 78. Gli indirizzi e le immagini nei prompt | `78-collegamenti-nei-prompt.md` | media | media | seconda | in corso: fatti 1-3 (0.48.0); il prossimo è il 4, le immagini nel prompt MCP |
+| 79. La ruota dell'oraria come immagine | `79-ruota-dell-oraria.md` | bassa | piccola | terza | da fare: `/api/horary/wheel`, poi nel prompt dell'oraria |
 | 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |
 | 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | dopo la 75; prima si legge l'autore, Hand o Lilly |

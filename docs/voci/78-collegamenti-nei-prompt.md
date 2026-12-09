@@ -21,7 +21,7 @@ prompt lo dice: fa fede la tabella.
 
 **Fatti**: 1 (`9e7d63a`), 2 e 3 (0.48.0). La ruota dell'oraria non ha una rotta sua
 (`/api/chart/wheel` non porta la Parte di Fortuna di Lilly che la pagina disegna): il prompt
-dell'oraria dà figura e corso. Una `/api/horary/wheel` sarebbe una voce a sé, terza cifra.
+dell'oraria dà figura e corso. La ruota è la voce 79.
 
 **I passi**:
 
