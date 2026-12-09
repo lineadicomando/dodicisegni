@@ -18,7 +18,7 @@ porta gli indirizzi con `--origine` (0.49.1). Il 5 cade: la figura natale per gl
 `robots.txt` chiudeva `/api/` anche agli agenti su richiesta; aperto per loro nella 0.50.0. Si riprende
 rifacendo la prova su Claude.ai, ChatGPT e Claude Code, e si chiude la voce.
 
-Le ultime chiuse: 70 (Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria,
+Le ultime chiuse: 79 (la ruota dell'oraria, 0.51.0), 70 (Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria,
 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0).
 
 **Dopo la 78**: nessuna voce aspetta più un libro; tutte cominciano leggendo, sulle immagini, le pagine
@@ -40,7 +40,6 @@ le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profection
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
 | 78. Gli indirizzi e le immagini nei prompt | `78-collegamenti-nei-prompt.md` | media | media | seconda | in corso: fatti 1-4 e 6 (0.48.0-0.49.1), il 5 cade; il 7 ha portato `robots.txt` (0.50.0), da riprovare in rete |
-| 79. La ruota dell'oraria come immagine | `79-ruota-dell-oraria.md` | bassa | piccola | terza | da fare: `/api/horary/wheel`, poi nel prompt dell'oraria |
 | 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
 | 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |
 | 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | dopo la 75; prima si legge l'autore, Hand o Lilly |

@@ -81,6 +81,7 @@ porta il nome del file.
 | 69, `69-sinastria.md` | `1da17c5` |
 | 74, `74-quattro-angoli-di-valente.md` | `8f1f42c` |
 | 70, `70-compositi.md` | `86368ec` |
+| 79, `79-ruota-dell-oraria.md` | `ba086b2` |
 
 ## Le versioni
 

@@ -98,6 +98,11 @@ proprietario ha scelto e che cosa lo farebbe riaprire.
   742). La scelta del disegno non sta nell'indirizzo, come lo stile del
   quadro vedico. Significatori e casa del quesito evidenziati sono nostri.
 
+- **La ruota dell'oraria porta la Parte di Fortuna di Lilly.** Dal 9 dicembre 2026, voce 79 (0.51.0):
+  la ruota è nostra (il modo di Lilly è la figura), ma la sua Parte di Fortuna è quella delle condizioni
+  (p. 145), non quella della carta. Una funzione sola, `ruotaOraria` in `packages/ruota`, per la pagina,
+  `/api/horary/wheel`, `draw_horary_figure` (`form=ruota`), `--oraria --ruota` e i prompt.
+
 - **La linea del corso.** Scelto dal proprietario il 30 novembre 2026, con
   la voce 53 (0.30.2). Scala per eventi, comune a tutte le linee, perché i
   modi dipendono dall'ordine fra corpi diversi: un tempo proporzionale

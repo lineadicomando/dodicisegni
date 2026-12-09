@@ -32,3 +32,13 @@ vecchie, in `docs/archivio/`:
   scuola di Lilly; il Jyotisha, congelato, senza disegni. L'oraria dà figura e corso: la sua ruota non
   ha rotta (porta la Parte di Fortuna di Lilly che `/api/chart/wheel` non ha), e diventa la 79. Un
   disegno che non riesce si lascia fuori dal testo. `node_modules` era vuoto: `npm ci`.
+- **9 dicembre 2026, voce 78 passi 5-7 e voce 79; dalla 0.49.1 alla 0.51.0.** Il passo 5 cade: la
+  figura natale per gli agenti c'era già (`draw_chart_wheel`, `form=figura`, dalla 0.30.1), e lo studio
+  iniziale la dava per mancante. `--origine` nella CLI (0.49.1): gli indirizzi passano in `lettura`
+  (`collegamenti.ts`), i parametri del tema li scrive `parametriDelTema` di `core`, e una prova di web li
+  rilegge con le funzioni delle rotte; `/natale` rilegge un tema solo da `locationId`. Prima prova su
+  Claude.ai: le immagini non si scaricano, e l'assistente fa ciò che il blocco chiede; `robots.txt`
+  chiudeva `/api/` anche a `Claude-User`, il server risponde 200 a ogni user-agent. Aperte agli agenti
+  su richiesta `/api/chart` e `/api/horary` (0.50.0). La ruota dell'oraria (79, 0.51.0): `ruotaOraria`
+  in `ruota`, una funzione per pagina, rotta, tool, CLI e prompt; la prova della rotta confronta l'SVG
+  con quello della funzione.
