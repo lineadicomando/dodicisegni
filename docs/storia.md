@@ -83,6 +83,7 @@ porta il nome del file.
 | 70, `70-compositi.md` | `86368ec` |
 | 79, `79-ruota-dell-oraria.md` | `ba086b2` |
 | 78, `78-collegamenti-nei-prompt.md` | `6850827` |
+| 75, `75-lettura-delle-rivoluzioni.md` | `62a5ea9` |
 
 ## Le versioni
 

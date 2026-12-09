@@ -7,21 +7,26 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.51.0** (tag `v0.51.0`), su `origin` e **in rete**, anche nel
-servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire
-`main` allineato a `origin`; altro è lavoro lasciato a metà.
+Al 9 dicembre 2026: **0.52.0** (tag `v0.52.0`), **solo locale**: in rete e su `origin` c'è la
+0.51.0, anche nel servizio `motore`. Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
+`git status -sb` deve dire `main` avanti di `origin` dei soli commit della 0.52.0; altro è lavoro
+lasciato a metà.
 
-Nessuna voce in corso. Il 9 dicembre si sono chiuse la 78 e la 79: il prompt per un'AI porta gli
-indirizzi della pagina, dei dati e dei disegni (anche la ruota dell'oraria, `/api/horary/wheel`), e in
-MCP li allega. Gli agenti non scaricano le immagini e propongono gli indirizzi: va bene così.
+Nessuna voce in corso. Il 9 dicembre si è chiusa la 75: il prompt per un'AI delle Rivoluzioni (il
+pulsante, `--rivoluzione --lettura`, il prompt MCP `lettura_rivoluzione`) giudica la solare con Lilly,
+pp. 719-741, e descrive la lunare. Restano fuori, da aprire se il proprietario li vuole: il giudizio
+della lunare di Morin (libro XXIII dopo il cap. IX, non letto) e la divisione dell'anno fra due
+signori di p. 727 (`docs/sessioni.md`).
 
-Le ultime chiuse: 78 (gli indirizzi nei prompt, 0.48.0-0.50.0), 79 (la ruota dell'oraria, 0.51.0), 70
-(Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0).
+Le ultime chiuse: 75 (il prompt delle rivoluzioni, 0.52.0), 78 (gli indirizzi nei prompt,
+0.48.0-0.50.0), 79 (la ruota dell'oraria, 0.51.0), 70 (Davison, 0.47.1).
 
 **Da dove si riprende**: nessuna voce aspetta più un libro; tutte cominciano leggendo, sulle immagini, le pagine
-che la voce indica (`texts/INDICE.md`). L'ordine: la 75, poi la 76 e la 77; la 72 e la 73 sono piccole
-e stanno in mezzo. Il prompt nuovo delle 75-77 porta anche il blocco degli indirizzi (`docs/decisioni.md`,
-*Il prompt per un'AI dice da dove vengono i dati*). Poi l'allineamento di dodicicase.
+che la voce indica (`texts/INDICE.md`). L'ordine: la 76 e la 77, sul modello della 75 (`RIVOLUZIONI` in
+`lettura`, le prove comuni su tutti i documenti, `docs/decisioni.md`, *Il prompt delle rivoluzioni*); la
+72 e la 73 sono piccole e stanno in mezzo. Per la 77 Lilly ha già una pagina sui transiti, p. 741,
+trascritta. Il prompt nuovo porta anche il blocco degli indirizzi (`docs/decisioni.md`, *Il prompt per
+un'AI dice da dove vengono i dati*). Poi l'allineamento di dodicicase.
 
 **dodicicase** si allinea in una sessione sua (l'oraria nel suo pannello è la voce 23 del suo
 `TODO.md`); il servizio `motore` si ricostruisce a ogni deploy. Non conosce niente dalla 0.41.0
@@ -29,7 +34,8 @@ e stanno in mezzo. Il prompt nuovo delle 75-77 porta anche il blocco degli indir
 `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il cartiglio della figura,
 le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profections` (con
 `directions=true` e i quattro angoli di Valente), `/api/directions`, `/api/placidus`,
-`/api/composite`, `/api/synastry`, `/api/davison`, `/api/horary/wheel`.
+`/api/composite`, `/api/synastry`, `/api/davison`, `/api/horary/wheel`; il prompt MCP
+`lettura_rivoluzione`.
 
 ## Le voci
 
@@ -37,8 +43,7 @@ le ascensioni a sud e oltre i 78°30'; le rotte `/api/returns`, `/api/profection
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 75. Il prompt per un'AI nelle rivoluzioni | `75-lettura-delle-rivoluzioni.md` | media | media | terza | da fare; prima le pagine di Lilly sul giudizio dell'anno |
-| 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | dopo la 75 |
-| 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | dopo la 75; prima si legge l'autore, Hand o Lilly |
+| 76. Il prompt per un'AI nelle relazioni | `76-lettura-delle-relazioni.md` | media | media | terza | da fare, sul modello della 75 |
+| 77. Il prompt per un'AI nei transiti | `77-lettura-dei-transiti.md` | bassa | media | terza | prima si legge l'autore, Hand o Lilly (p. 741 trascritta) |
 | 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | da leggere Pingree, IV.11 e IV.28-29; Eros e Ananke espunti (p. 192) |
 | 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | da leggere Bradley, cap. 2 |

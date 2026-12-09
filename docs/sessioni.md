@@ -37,3 +37,21 @@ vecchie, in `docs/archivio/`:
   gli agenti non scaricano le immagini, e propongono gli indirizzi perché li apra chi legge; il
   proprietario lo accetta, e la 78 si chiude. Cloudflare teneva il `robots.txt` vecchio
   in cache dopo il deploy (`max-age` di un giorno).
+- **9 dicembre 2026, voce 75; 0.52.0 (non in rete).** Lette sull'immagine le pp. 726-741 di Christian
+  Astrology (capp. CLXVIII-CLXXIIII; le 727-733 estratte a 150 dpi), trascritte in `texts/`. Il
+  documento `RIVOLUZIONI` le riassume con le pagine: riassunte e non solo citate, perché un modello
+  senza le significazioni per casa e per pianeta le ricostruirebbe a memoria. Fuori le malattie
+  nominate, le morti, le cinque cose della salute di p. 726 e carte e dadi. Trovato in Lilly: p. 727
+  divide l'anno fra due signori «as usually it will be so» coi gradi che mancano alla fine del segno,
+  mentre p. 720 (che il motore segue) li vuole due solo da metà segno; la divisione non è calcolata,
+  e il documento vieta di ricavarne date. Il giudizio della lunare di Morin c'è (libro XXIII dopo il
+  cap. IX, OCR righe 96600-102150 circa, latino a due colonne) e non è letto: la lunare resta
+  descrittiva. Il prompt porta tre tavole con la scuola di Lilly forzata (`profezioniDellaRivoluzione`
+  in `core`); la CLI rifiuta `--lettura --rivoluzione` con un'altra `--dignita`. Le prove comuni dei
+  documenti girano su tutti e quattro. Seconda cifra e non terza come diceva la voce: `robots.txt`
+  apre `/api/returns`, e cambiano la descrizione di `compute_return` e le istruzioni del server.
+  Verifica: il pulsante nel browser copia 45 648 caratteri con le tre tavole; il prompt della CLI
+  letto da un modello dà un giudizio attribuito con le pagine, cita solo date della tavola
+  (l'istante, il primo mese, cinque profezioni dirette) e dice «la soglia è mia» per un pianeta a 10°
+  da un luogo radicale.
+

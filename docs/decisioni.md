@@ -486,3 +486,21 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   `draw_chart_wheel` con `form=figura`, senza un tool a sé. `robots.txt` apre `/api/chart` e
   `/api/horary` ai soli agenti su richiesta (`AGENTI_SU_RICHIESTA` in `seo.ts`). Che gli agenti non
   scarichino le immagini e propongano gli indirizzi va bene così (`docs/esaminato.md`).
+
+- **Il prompt delle rivoluzioni giudica con Lilly, e la lunare la descrive.** 9 dicembre 2026 (voce
+  75, 0.52.0). Il documento `RIVOLUZIONI` (`lettura`, fuori da `SISTEMI` come l'oraria) porta il
+  giudizio di Christian Astrology pp. 719-741 riassunto in italiano con le pagine: il confronto delle
+  figure, l'Ascendente della rivoluzione, il radix nelle sue case, il signore dell'anno nelle tre
+  figure, il segno della profezione, i luoghi profetti nelle case (capp. CLXIX-CLXXI) e i pianeti sui
+  luoghi radicali (cap. CLXXIII). Riassunte e non solo citate: senza, il modello le ricostruirebbe a
+  memoria. Ne restano fuori le malattie nominate, le morti, le cinque cose della salute (p. 726) e il
+  gioco: i divieti vengono prima del testo. Il prompt porta tre tavole, il tema natale, la
+  rivoluzione e, con la solare, le profezioni del giorno dopo il ritorno con le dirette
+  (`profezioniDellaRivoluzione` in `core`), **sempre con la scuola di Lilly**, qualunque sia scelta a
+  schermo: la forza dei pianeti si legge in CONDIZIONI (LILLY). Le case restano quelle scelte, e il
+  documento chiede di dire se non sono regiomontano. La divisione dell'anno fra due signori di p.
+  727 non è calcolata, e il documento vieta di ricavarne una data. La lunare: il giudizio di Morin
+  (libro XXIII, dopo il cap. IX) non è letto, e il documento la descrive senza attribuirla. Gli
+  indirizzi: pagina e JSON, senza disegni (la figura di un ritorno non ha una rotta), solo con
+  l'anno o il giorno fissati; `robots.txt` apre anche `/api/returns` agli agenti su richiesta. In
+  MCP il prompt `lettura_rivoluzione` allega la ruota e la figura di Lilly della rivoluzione.
