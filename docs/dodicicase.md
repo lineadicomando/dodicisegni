@@ -1,0 +1,18 @@
+# Allineare dodicicase
+
+dodicicase (progetto chiuso, fuori da questo repo) chiama il motore solo in rete, dal servizio
+`motore`, che si ricostruisce a ogni deploy. Si allinea in una sessione sua: l'oraria nel suo
+pannello è la voce 23 del suo `TODO.md`.
+
+**Che cosa non conosce**: niente dalla 0.41.0. Le versioni in `docs/archivio/versioni-0.42-0.44.md`,
+`versioni-0.45-0.47.md` e `docs/storia.md`, *Le versioni*. In sintesi:
+
+- nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il
+  cartiglio della figura, le ascensioni a sud e oltre i 78°30';
+- le rotte `/api/returns`, `/api/profections` (con `directions=true` e i quattro angoli di Valente),
+  `/api/directions`, `/api/placidus`, `/api/composite`, `/api/synastry`, `/api/davison`,
+  `/api/horary/wheel`;
+- i prompt per un'AI con gli indirizzi (0.48.0-0.50.0), il prompt MCP `lettura_rivoluzione` (0.52.0)
+  e il giudizio dei giorni delle profezioni dirette (0.53.0).
+
+Quando un allineamento si fa, qui si scrive fino a quale versione.

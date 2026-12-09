@@ -66,5 +66,7 @@ vecchie, in `docs/archivio/`:
   divieto dei giorni fortunati resta, accordato con p. 724: un giorno si descrive per che cosa è
   adatto e perché. Verifica: il prompt di una solare della CLI letto da un modello raccoglie i giorni
   per significatore, dà la natura del promittore e le case che regge con la pagina, dice che le
-  direzioni mancano e che termini e cuspidi non hanno un giudizio di Lilly.
+  direzioni mancano e che termini e cuspidi non hanno un giudizio di Lilly. A fine sessione, revisione dei
+  documenti: `TODO.md` più corto e in ordine di ripresa, l'elenco di ciò che dodicicase non conosce
+  in `docs/dodicicase.md`, il testo di un prompt fra le risposte che muovono la seconda cifra.
 

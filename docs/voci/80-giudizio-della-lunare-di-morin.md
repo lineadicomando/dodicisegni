@@ -2,7 +2,8 @@
 
 **Priorità bassa. Aperta il 9 dicembre 2026**, staccata dalla voce 75. Oggi il documento
 `RIVOLUZIONI` (`packages/lettura/src/rivoluzioni.ts`) giudica la solare con Lilly e la lunare la
-descrive soltanto, senza attribuirla, perché il giudizio di Morin non è stato letto.
+descrive soltanto, senza attribuirla, perché il giudizio di Morin non è stato letto. Si legge insieme alla
+**voce 84** (la solare di Morin scelta accanto a Lilly), sullo stesso libro.
 
 **La fonte**: Morin, *Astrologia Gallica* (1661), libro XXIII, i capitoli dopo il IX (la figura
 della lunare è a p. 634, già letta per la 66). In `texts/occidentale/morin-astrologia-gallica-1661`

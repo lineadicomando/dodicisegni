@@ -97,7 +97,8 @@ Le stesse ragioni stanno spesso anche nei commenti del codice che citano.
   Tre domande, in quest'ordine, e vince il primo sì:
   1. una domanda che aveva già una risposta ne riceve un'altra (un valore
      diverso, un campo che compare o sparisce, un parametro rinominato, un
-     indirizzo spostato)? Si muove la **seconda** cifra;
+     indirizzo spostato, il testo di un prompt per un'AI che cambia: dalla
+     0.51.0)? Si muove la **seconda** cifra;
   2. arriva qualcosa che prima nessun indirizzo dava (una sezione, un
      endpoint, un'opzione, una scuola nuova chiesta per nome)? La **terza**;
   3. non arriva niente (commenti, test, `TODO.md`, `docs/`, `texts/`)?
