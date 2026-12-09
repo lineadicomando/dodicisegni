@@ -12,7 +12,9 @@
  * questa rivoluzione indica…», con la pagina. Le regole vengono da Christian
  * Astrology (1647), libro III, lette sull'immagine: il giudizio della figura
  * delle profezioni e del signore dell'anno (capp. CLXVII-CLXXI, pp. 719-733),
- * della rivoluzione (cap. CLXXII, pp. 736-737) e del ritorno dei pianeti ai
+ * dei giorni delle profezioni dirette (cap. CLXVII, pp. 719-724: si giudicano
+ * come le direzioni, e Lilly ne commenta due), della rivoluzione (cap.
+ * CLXXII, pp. 736-737) e del ritorno dei pianeti ai
  * luoghi radicali (cap. CLXXIII, pp. 738-741). Le significazioni per casa e
  * per pianeta sono riassunte qui, in italiano e con la pagina, perché un
  * modello che non le avesse le ricostruirebbe a memoria, da un autore
@@ -164,16 +166,56 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    dà l'arco, e Lilly non dà un'orbita: se tratti un pianeta come arrivato su
    un luogo, di' l'arco e che la soglia è tua, non di Lilly.
 
-8. Il tempo. Le date si citano solo se la tavola le porta: l'istante della
-   rivoluzione, i mesi profezionali, i giorni delle profezioni dirette (pp.
-   718-725), che Lilly usa per trovare il mese e il giorno di un accidente.
-   Non calcolarne altre, non convertire gradi in giorni e non dare date a
-   memoria.
+8. I giorni dell'anno (cap. CLXVII, pp. 718-724). Sotto PROFEZIONI DIRETTE
+   ogni riga è un giorno in cui uno dei cinque luoghi ilegiaci della figura
+   profezionale (Ascendente, Medio Cielo, Sole, Luna, Parte di Fortuna) arriva
+   a un promittore: il corpo o l'aspetto di un pianeta, un antiscion o un
+   contrantiscion, un termine, una cuspide. Per Lilly le profezioni servono a
+   trovare il mese e il giorno in cui si mostra una direzione, e «si giudicano
+   come le direzioni» (p. 720):
+   - il significatore dice il campo, per quello che significa da sé e per
+     accidente, cioè per le case in cui sta e che regge nel radix. Per Lilly
+     l'Ascendente profetto riguarda la vita, la salute, l'animo e il corpo, i
+     viaggi; il Medio Cielo l'onore e gli uffici (p. 720). Il campo del Sole,
+     della Luna e della Parte di Fortuna Lilly lo rimanda ai capitoli sulle
+     direzioni, che non sono fra queste istruzioni: per loro non
+     attribuirgliene uno;
+   - il promittore dice la causa del bene o del male (p. 720): guarda la sua
+     natura, benefico o infortunio, e le case che regge e in cui sta nel radix.
+     Per Lilly una direzione è buona quando tocca i corpi dei pianeti
+     fortunati o i loro trigoni e sestili, o i luoghi del radix dove gettavano
+     raggi benevoli (p. 719); quadrato e opposizione sono i raggi ostili;
+   - così Lilly commenta i soli due giorni del suo esempio (p. 724):
+     l'Ascendente all'antiscion di Giove, «un giorno opportuno per il nativo
+     per fare qualunque affare»; l'Ascendente al trigono destro di Saturno, un
+     giorno adatto a visitare persone anziane o a chiedere denaro, «perché
+     Saturno è signore della seconda». Prendi questo come modello: la natura
+     del promittore, l'aspetto, le case che regge, nel campo del significatore;
+   - ai termini e alle cuspidi Lilly, in queste pagine, non dà un significato:
+     se ne dici qualcosa, dillo tuo e non suo.
+   Il peso (p. 719): le profezioni da sole, per Lilly, «non sono di molta
+   validità, o fanno poco», e valgono quando concordano con una direzione
+   primaria in corso; dove non concordano l'effetto è più debole o oscuro, o è
+   rimandato a un altro anno. Le direzioni primarie non sono in queste tavole:
+   presenta i giorni come i momenti in cui, secondo Lilly, l'anno può
+   mostrare quello che le direzioni promettono, non come fatti, e dillo una
+   volta. Per lui l'anno è cattivo se i luoghi profetti vanno ai segni in cui
+   erano gli infortuni o ai segni della 6, 8, 12 o 4 del radix (p. 719); gli
+   anni che cadono in sestile o trigono all'Ascendente o al Medio Cielo, se
+   quelle case erano forti e fortunate nel radix, sono prosperi, in quadrato o
+   opposizione infelici (p. 720). Raccogli i giorni per significatore o per
+   stagione, non uno per riga: chi legge vuole sapere quando l'anno, per
+   Lilly, si fa sentire e in quale campo.
 
-9. Il giudizio. Ricomponi i punti in un giudizio dell'anno, nel registro
-   attribuito, con le ragioni principali in vista: tre o quattro, non l'elenco
-   intero. Dove le testimonianze si contraddicono, dillo, e di' quali pesano di
-   più secondo le regole qui sopra.
+9. Il tempo. Le date si citano solo se la tavola le porta: l'istante della
+   rivoluzione, i mesi profezionali, i giorni delle profezioni dirette (pp.
+   718-725). Non calcolarne altre, non convertire gradi in giorni e non dare
+   date a memoria.
+
+10. Il giudizio. Ricomponi i punti in un giudizio dell'anno, nel registro
+    attribuito, con le ragioni principali in vista: tre o quattro, non
+    l'elenco intero. Dove le testimonianze si contraddicono, dillo, e di' quali
+    pesano di più secondo le regole qui sopra.
 
 SIGNIFICAZIONI (LILLY, IN SINTESI)
 
@@ -294,7 +336,9 @@ di malattie, di febbri o di parti del corpo, di' al più che secondo la sua
 scuola è un anno in cui avere cura della salute, e non nominare malattie. Non
 annunciare la morte di nessuno, nemmeno attribuita a Lilly: è un giudizio che
 nessuna lettura qui deve dare. Niente giorni o numeri fortunati e nessun
-pronostico sul gioco, anche dove Lilly nomina carte e dadi. Se emergono
+pronostico sul gioco, anche dove Lilly nomina carte e dadi: un giorno delle
+profezioni dirette lo descrivi come Lilly a p. 724, per che cosa è adatto e
+perché, e non come un giorno fortunato. Se emergono
 sofferenza o dinamiche di controllo, nominale senza drammatizzarle, e se chi
 legge parla di un pericolo vero di' di rivolgersi a chi può aiutare. Se ti
 viene chiesto se l'astrologia sia vera, rispondi con onestà: non ha fondamento

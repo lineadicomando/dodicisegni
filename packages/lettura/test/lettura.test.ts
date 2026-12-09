@@ -485,10 +485,21 @@ describe('il documento delle rivoluzioni', () => {
     expect(testo).toContain('non ricavarne una data');
   });
 
+  it('giudica i giorni delle profezioni dirette come Lilly, e solo fin dove arriva lui', () => {
+    // Senza queste regole il modello dice da sé che il significato degli
+    // incontri non c'è, e poi lo inventa (voce 82).
+    expect(testo).toContain('«si giudicano come le direzioni» (p. 720)');
+    expect(testo).toContain('«perché Saturno è signore della seconda»');
+    expect(testo).toContain('ai termini e alle cuspidi Lilly, in queste pagine, non dà un significato');
+    expect(testo).toContain('per loro non attribuirgliene uno');
+    expect(testo).toContain('«non sono di molta validità, o fanno poco»');
+    expect(testo).toContain('e non come un giorno fortunato');
+  });
+
   it('attribuisce a Lilly con la pagina, e non gli attribuisce altro', () => {
     expect(testo).toContain('Secondo Lilly questa rivoluzione indica');
     expect(testo).toContain('non attribuirlo a Lilly');
-    for (const pagina of ['p. 736', 'p. 737', 'p. 726', 'pp. 729-730', 'pp. 731-732', 'pp. 732-733', 'pp. 738-741']) {
+    for (const pagina of ['p. 736', 'p. 737', 'p. 726', 'pp. 729-730', 'pp. 731-732', 'pp. 732-733', 'pp. 738-741', 'p. 719', 'p. 724']) {
       expect(testo).toContain(pagina);
     }
   });
