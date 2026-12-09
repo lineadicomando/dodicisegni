@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 9 dicembre 2026: **0.51.0** (tag `v0.51.0`), **non ancora su `origin`**; **in rete** c'è la **0.49.1**, anche nel
+Al 9 dicembre 2026: **0.51.0** (tag `v0.51.0`), su `origin` e **in rete**, anche nel
 servizio `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire
 `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
@@ -16,7 +16,9 @@ porta pagina, dati e disegni (0.48.0, provato in rete), i due prompt MCP allegan
 porta gli indirizzi con `--origine` (0.49.1). Il 5 cade: la figura natale per gli agenti c'è già,
 `draw_chart_wheel` con `form=figura`. Il **passo 7**: Claude.ai non scaricava le immagini, e il
 `robots.txt` chiudeva `/api/` anche agli agenti su richiesta; aperto per loro nella 0.50.0. Si riprende
-rifacendo la prova su Claude.ai, ChatGPT e Claude Code, e si chiude la voce.
+rifacendo la prova su Claude.ai, ChatGPT e Claude Code, e si chiude la voce. Il 9 dicembre, dopo il deploy,
+Cloudflare serviva ancora il `robots.txt` vecchio dalla sua cache (`max-age` di un giorno): la prova vale
+solo quando `curl -s https://dodicisegni.it/robots.txt` mostra il gruppo `Claude-User`.
 
 Le ultime chiuse: 79 (la ruota dell'oraria, 0.51.0), 70 (Davison, 0.47.1), 74 (i quattro angoli di Valente, 0.47.0), 69 (sinastria,
 0.46.2), 68 (direzioni primarie e Placido, 0.44.3-0.46.0).
