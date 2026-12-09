@@ -54,6 +54,7 @@
   import SceltaAntiscia from '#lib/components/SceltaAntiscia.svelte';
   import SceltaDisegno from '#lib/components/SceltaDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
+  import { collegamentiNatale } from '#lib/collegamenti.js';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
 
   // La nascita non è di questa pagina: chi la scrive qui la ritrova nei
@@ -442,6 +443,7 @@
         {:else}
           <StrumentiLettura
             tavola={() => fetchChartCompact(mostrati ?? chartParameters(birth, opzioniTema))}
+            collegamenti={(origine) => collegamentiNatale(origine, mostrati ?? chartParameters(birth, opzioniTema))}
           />
         {/if}
 

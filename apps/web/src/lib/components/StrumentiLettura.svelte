@@ -13,7 +13,12 @@
   caricano niente da altri siti.
 -->
 <script lang="ts">
-  import { letturaDaIncollare, letturaOrariaDaIncollare, type Sistema } from '@dodicisegni/lettura';
+  import {
+    letturaDaIncollare,
+    letturaOrariaDaIncollare,
+    type Collegamenti,
+    type Sistema,
+  } from '@dodicisegni/lettura';
   import { RequestError } from '#lib/api.js';
   import { REPOSITORY_URL } from '#lib/project.js';
 
@@ -42,12 +47,32 @@
      * domanda la figura non si legge.
      */
     domanda?: string;
+    /**
+     * Gli indirizzi della pagina, dei dati e dei disegni di questa tavola,
+     * dall'origine della pagina (`#lib/collegamenti.ts`).
+     *
+     * Una funzione come `tavola`, e per la stessa ragione: gli indirizzi
+     * vengono dai parametri a schermo nel momento della copia. Restituisce
+     * `undefined` dove un'AI da fuori non li aprirebbe, e il prompt esce
+     * senza.
+     */
+    collegamenti?: (origine: string) => Collegamenti | undefined;
   }
 
-  let { tavola, sistema = 'tropicale', domanda }: Props = $props();
+  let { tavola, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
 
   const oraria = $derived(domanda !== undefined);
   const manca = $derived(oraria && domanda!.trim() === '');
+
+  /**
+   * Che cosa portano in più gli indirizzi, detto prima della copia: dentro ci
+   * sono data, ora e luogo, e l'AI che li apre fa una richiesta a questo sito.
+   */
+  const INDIRIZZI =
+    "Il prompt porta anche gli indirizzi di questa pagina e dei disegni in PNG, che un'AI " +
+    'può aprire per mostrarli o metterli in un documento. Contengono gli stessi dati di ' +
+    'nascita del prompt; su una rete di casa o sul desktop non ci sono, perché da fuori ' +
+    'non si aprono.';
 
   /** Quanto resta scritto «copiato», prima che il pulsante torni a offrirsi. */
   const CONFERMA = 2500;
@@ -76,9 +101,14 @@
       // L'indirizzo va passato: il pacchetto non ha modo di sapere da dove sia
       // servita la copia che sta girando, ed è quella che l'AGPL obbliga a
       // offrire.
+      const indirizzi = collegamenti?.(window.location.origin);
+      const opzioni = {
+        repository: REPOSITORY_URL,
+        ...(indirizzi ? { collegamenti: indirizzi } : {}),
+      };
       const testo = oraria
-        ? letturaOrariaDaIncollare(domanda!, await tavola(), { repository: REPOSITORY_URL })
-        : letturaDaIncollare(await tavola(), { sistema, repository: REPOSITORY_URL });
+        ? letturaOrariaDaIncollare(domanda!, await tavola(), opzioni)
+        : letturaDaIncollare(await tavola(), { sistema, ...opzioni });
 
       try {
         await navigator.clipboard.writeText(testo);
@@ -108,6 +138,9 @@
       professionisti. Questa pagina non parla con
       nessuna AI: il prompt finisce negli appunti, e dove vada poi lo decidi tu.
     </p>
+    {#if collegamenti}
+      <p>{INDIRIZZI}</p>
+    {/if}
   {:else}
     <p>
       Copia un <strong>prompt già pronto</strong> (questo tema più le istruzioni
@@ -116,6 +149,9 @@
       parla con nessuna AI: il prompt finisce negli appunti, e dove vada poi lo
       decidi tu.
     </p>
+    {#if collegamenti}
+      <p>{INDIRIZZI}</p>
+    {/if}
   {/if}
 
   <div class="strumenti">

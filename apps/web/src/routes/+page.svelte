@@ -37,6 +37,7 @@
   import SignCourseTable from '#lib/components/SignCourseTable.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
+  import { collegamentiOrari } from '#lib/collegamenti.js';
   import { figuraOraria } from '@dodicisegni/ruota';
   import { CASE_LILLY } from '#lib/case-lilly.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
@@ -333,7 +334,11 @@
       <div class="tabelle">
         {#if mostrati}
           {@const p = mostrati}
-          <StrumentiLettura tavola={() => fetchHoraryCompact(p)} {domanda} />
+          <StrumentiLettura
+            tavola={() => fetchHoraryCompact(p)}
+            {domanda}
+            collegamenti={(origine) => collegamentiOrari(origine, p)}
+          />
         {/if}
 
         <HorarySignificatorTable

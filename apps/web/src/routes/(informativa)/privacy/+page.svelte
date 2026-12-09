@@ -9,7 +9,7 @@
    * a ogni ricostruzione, e un'informativa che si dice aggiornata senza
    * esserlo dice il falso proprio sul punto in cui deve essere credibile.
    */
-  const AGGIORNAMENTO = '30 novembre 2026';
+  const AGGIORNAMENTO = '9 dicembre 2026';
 
   /**
    * Giorni di conservazione del log degli errori del server.
@@ -129,6 +129,18 @@
     predefinito.
   </li>
 </ul>
+
+<p>
+  Lo stesso vale per il pulsante <em>Copia il prompt</em>, sul Tema natale e
+  sull'Astrologia oraria. Il testo che copia contiene già data, ora e luogo, e
+  in più gli indirizzi di quella pagina e dei disegni in PNG, perché l'AI a cui
+  lo dai possa mostrarli o metterli in un documento. Il sito non lo manda a
+  nessuno. Se però l'AI apre quegli indirizzi, è il suo fornitore a chiedere i
+  disegni a questo sito: la richiesta passa da
+  <a href="#cloudflare">Cloudflare</a> come le tue, e nei log ne resta solo il
+  percorso. Quando il sito gira sul tuo computer o in una rete di casa, gli
+  indirizzi non ci sono, perché da fuori non si aprirebbero.
+</p>
 
 <h2>Il log degli errori del server</h2>
 

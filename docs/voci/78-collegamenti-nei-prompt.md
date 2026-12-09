@@ -19,6 +19,10 @@ prompt lo dice: fa fede la tabella.
 **Le rotte ci sono già**: `/api/chart/wheel`, `/api/chart/figura`, `/api/horary/figura`,
 `/api/horary/corso`, con gli stessi parametri della rotta dei dati e `format=png`.
 
+**Fatti**: 1 (`9e7d63a`), 2 e 3 (0.48.0). La ruota dell'oraria non ha una rotta sua
+(`/api/chart/wheel` non porta la Parte di Fortuna di Lilly che la pagina disegna): il prompt
+dell'oraria dà figura e corso. Una `/api/horary/wheel` sarebbe una voce a sé, terza cifra.
+
 **I passi**:
 
 1. `packages/lettura`: l'opzione `collegamenti` (pagina, dati, immagini, versione), resa in un

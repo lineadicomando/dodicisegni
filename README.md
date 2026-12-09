@@ -215,7 +215,11 @@ fonte. Che cosa significhino, quei dati, non lo dice mai.
 Sotto il tema calcolato, l'interfaccia offre un pulsante che copia negli appunti
 un **prompt già pronto** (il tema in forma di tabella più le istruzioni per
 leggerlo) da incollare nell'assistente che si preferisce. Il sito non parla con
-nessun modello e non manda niente a nessuno.
+nessun modello e non manda niente a nessuno. Il prompt porta anche gli
+indirizzi della pagina, dei dati e dei disegni in PNG (la ruota e la figura di
+Lilly, o la figura e il corso dell'oraria), perché l'agente possa mostrarli o
+metterli in un documento; non ci sono quando il sito gira su `localhost` o in
+una rete privata, da dove un'AI esterna non li aprirebbe.
 
 Quel prompt è il riferimento unico per la lettura, e vive in
 `packages/lettura`, un pacchetto a sé perché non lo vuole solo il sito: la
