@@ -144,7 +144,8 @@
 
 <p>
   Sulle Relazioni il prompt porta la nascita di due persone, e nessun indirizzo. Il sito
-  non la trattiene; chi copia il prompt ne fa quello che vuole, e ne risponde.
+  non la trattiene; chi copia il prompt ne fa quello che vuole, e ne risponde. Anche sui
+  Transiti il prompt porta la nascita senza indirizzi.
 </p>
 
 <h2>Il log degli errori del server</h2>

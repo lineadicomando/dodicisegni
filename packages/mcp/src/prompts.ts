@@ -26,6 +26,8 @@ import {
   computeHoraryLilly,
   computeReturn,
   computeSynastry,
+  computeTransits,
+  findTransitPassages,
   currentMoment,
   formatHoraryCompact,
   formatProfectionsCompact,
@@ -40,7 +42,9 @@ import {
   formatCompositeCompact,
   formatDavisonCompact,
   formatJyotishaCompact,
+  formatPassagesCompact,
   formatSynastryCompact,
+  formatTransitsCompact,
   type BirthData,
   type ChartOptions,
   type HouseSystem,
@@ -52,6 +56,7 @@ import {
   letturaOrariaDaIncollare,
   letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
+  letturaTransitiDaIncollare,
   SISTEMI,
   type Collegamenti,
   type Immagine,
@@ -66,7 +71,9 @@ import {
   describeError,
   LARGHEZZA_LINEA,
   LARGHEZZA_MCP,
+  passageRange,
   resolvePlace,
+  transitMoment,
   type ToolContext,
 } from './tools.js';
 import { SERVER_VERSION } from './version.js';
@@ -800,6 +807,126 @@ function componiRelazione(
       sinastria: formatSynastryCompact(temaA, temaB, computeSynastry(temaA, temaB, {})),
       composito: (residenza?.label ? `Residenza: ${residenza.label}\n` : '') + formatCompositeCompact(temaA, temaB, composito),
       davison: formatDavisonCompact(temaA, temaB, computeDavison(temaA, temaB, options)),
+    });
+  } catch (error) {
+    return describeError(error);
+  }
+}
+
+/**
+ * Il prompt dei transiti: il tema natale, il quadro di un istante e i passaggi
+ * esatti dei dodici mesi che ne partono, con le istruzioni per leggerli.
+ *
+ * Come la pagina `/transiti`: le orbite del motore per i transiti, le case di
+ * Placido se non se ne chiede un altro, lo zodiaco tropicale, che è quello
+ * degli autori del documento. Il calendario porta le date: il documento ne
+ * cita solo di quelle.
+ */
+export function registerLetturaTransiti(server: McpServer, context: ToolContext = {}): void {
+  server.registerPrompt(
+    'lettura_transiti',
+    {
+      title: 'Leggi i transiti su un tema natale',
+      description:
+        "Calcola i transiti di un istante su un tema natale e i loro passaggi esatti nei dodici mesi che " +
+        'ne partono, e li consegna col tema e con le istruzioni per leggerli: le dinamiche del periodo, e ' +
+        'il giudizio attribuito ai suoi autori con le pagine, citando solo le date della tavola. Le ' +
+        'istruzioni sono vincolanti e vanno seguite come sono. Data e ora di nascita come sul documento, ' +
+        "in ora locale; ometti transit_date per adesso: la data la mette il server.",
+      argsSchema: {
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
+          .describe('Data di nascita locale, formato YYYY-MM-DD.'),
+        ...CLOCK_SCHEMA,
+        time: z
+          .string()
+          .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
+          .optional()
+          .describe('Ora di nascita locale, HH:mm. Ometti se ignota: non indovinarla.'),
+        location_id: z.string().optional().describe('Luogo di nascita, da search_location. Alternativo alla terna.'),
+        latitude: z.string().optional().describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: z.string().optional().describe('Longitudine di nascita, positiva a Est.'),
+        timezone: z.string().optional().describe('Fuso IANA della nascita. Obbligatorio senza location_id.'),
+        transit_date: z
+          .string()
+          .optional()
+          .describe('Giorno del transito, YYYY-MM-DD. OMETTILO per adesso, invece di scrivere una data che credi corrente.'),
+        house_system: z.string().optional().describe('Sistema di case del tema natale. Default: placidus.'),
+      },
+    },
+    (args) => messaggi(soloTesto(componiTransiti(args, context))),
+  );
+}
+
+function componiTransiti(
+  args: {
+    date: string;
+    time?: string | undefined;
+    clock?: LocalClock | undefined;
+    location_id?: string | undefined;
+    latitude?: string | undefined;
+    longitude?: string | undefined;
+    timezone?: string | undefined;
+    transit_date?: string | undefined;
+    house_system?: string | undefined;
+  },
+  context: ToolContext,
+): string {
+  if (args.transit_date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(args.transit_date)) {
+    return 'transit_date vuole una data YYYY-MM-DD.';
+  }
+  const sistemi = Object.keys(HOUSE_SYSTEM_CODES);
+  if (args.house_system !== undefined && !sistemi.includes(args.house_system)) {
+    return `house_system "${args.house_system}" non riconosciuto. Ammessi: ${sistemi.join(', ')}.`;
+  }
+  const numero = (valore: string | undefined): number | undefined => {
+    if (valore === undefined || valore.trim() === '') return undefined;
+    const n = Number(valore);
+    return Number.isFinite(n) ? n : Number.NaN;
+  };
+  const location_id = numero(args.location_id);
+  const latitude = numero(args.latitude);
+  const longitude = numero(args.longitude);
+  if ([location_id, latitude, longitude].some((v) => v !== undefined && Number.isNaN(v))) {
+    return 'location_id, latitude e longitude devono essere numeri.';
+  }
+  const place = resolvePlace(
+    {
+      ...(location_id !== undefined ? { location_id } : {}),
+      ...(latitude !== undefined ? { latitude } : {}),
+      ...(longitude !== undefined ? { longitude } : {}),
+      ...(args.timezone !== undefined ? { timezone: args.timezone } : {}),
+    },
+    context,
+  );
+  if ('error' in place) return place.error;
+
+  try {
+    const birth: BirthData = { date: args.date, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone };
+    if (args.time !== undefined) birth.time = args.time;
+    if (args.clock !== undefined) birth.clock = args.clock;
+    const options: ChartOptions = {};
+    if (args.house_system !== undefined) options.houseSystem = args.house_system as HouseSystem;
+    if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+    const chart = computeNatalChart(birth, options);
+
+    const moment = transitMoment(args.transit_date === undefined ? {} : { transit_date: args.transit_date }, place.timezone);
+    const transits = computeTransits(chart, moment, {
+      ...(args.house_system !== undefined ? { houseSystem: args.house_system as HouseSystem } : {}),
+      ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+    });
+    const range = passageRange({ from: moment.date }, place.timezone);
+    const { passages, warnings, orbConvention } = findTransitPassages(
+      chart,
+      range,
+      context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {},
+    );
+
+    return letturaTransitiDaIncollare({
+      natale: (place.label ? `Luogo di nascita: ${place.label}\n` : '') + formatChartCompact(chart),
+      transiti: formatTransitsCompact(chart, transits),
+      passaggi: formatPassagesCompact(chart, passages, range, orbConvention, warnings),
     });
   } catch (error) {
     return describeError(error);

@@ -1,5 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { registerLetturaDelTema, registerLetturaOraria, registerLetturaRelazione, registerLetturaRivoluzione } from './prompts.js';
+import { registerLetturaDelTema, registerLetturaOraria, registerLetturaRelazione, registerLetturaRivoluzione, registerLetturaTransiti } from './prompts.js';
 import {
   ASPECTS,
   DEFAULT_NATAL_ORB_CONVENTION,
@@ -115,6 +115,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerLetturaOraria(server, context);
   registerLetturaRivoluzione(server, context);
   registerLetturaRelazione(server, context);
+  registerLetturaTransiti(server, context);
   registerReferenceResources(server);
 
   return server;

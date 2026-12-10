@@ -31,7 +31,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico o per tecnica |
-| `packages/mcp` | server MCP: venti tool, quattro prompt di lettura e due risorse, trasporto stdio |
+| `packages/mcp` | server MCP: venti tool, cinque prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -91,7 +91,9 @@ profezioni e le direzioni primarie dell'anno, da giudicare con Lilly. Questi tre
 PNG: la ruota e, con l'ora, la figura di Lilly del tema e della rivoluzione; la ruota, la
 figura e la linea del corso della domanda. `lettura_relazione` porta due nascite: i due temi,
 la sinastria di Tolomeo e di Davison, il composito di Hand e il tema di Davison, da leggere
-tenendo separate le tre scuole e senza un punteggio di compatibilità; non allega disegni. Due risorse,
+tenendo separate le tre scuole e senza un punteggio di compatibilità; `lettura_transiti` il tema, i
+transiti di un istante e i passaggi esatti dei dodici mesi seguenti, da leggere con Hand e con Lilly
+citando solo le date della tavola. Questi due non allegano disegni. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 
@@ -231,6 +233,10 @@ aggiunge con `--lettura --origine <url>`.
 Sulle Relazioni il prompt porta la nascita di due persone, e nessun indirizzo; una riga
 accanto al pulsante lo dice. La riga di comando lo stampa con `--sinastria`, `--composito` o
 `--davison` e `--lettura`, che danno lo stesso testo: le tre scuole insieme.
+
+Sui Transiti il prompt porta il tema, il quadro dell'istante e i passaggi esatti dei dodici mesi
+seguenti (tre, se con gli aspetti minori i dodici passano le righe che la tavola regge), senza
+indirizzi; la riga di comando lo stampa con `--transits`, `--passages` o `--attivi` e `--lettura`.
 
 Quel prompt è il riferimento unico per la lettura, e vive in
 `packages/lettura`, un pacchetto a sé perché non lo vuole solo il sito: la

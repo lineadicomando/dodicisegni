@@ -43,7 +43,7 @@ import type {
 } from '@dodicisegni/core';
 import { DEFAULT_ORB_CONVENTION } from './orbite';
 import type { Location } from '@dodicisegni/geo';
-import type { TavoleRelazione, TavoleRivoluzione } from '@dodicisegni/lettura';
+import type { TavoleRelazione, TavoleRivoluzione, TavoleTransiti } from '@dodicisegni/lettura';
 import type { BirthInput } from './birth';
 import { refinedCoordinates } from './birth';
 import type { MomentInput } from './moment';
@@ -771,6 +771,34 @@ export function passageParameters(quadro: URLSearchParams, months: number): URLS
   parameters.set('to', shiftDate(from, 'month', months));
 
   return parameters;
+}
+
+/**
+ * Le tavole del prompt dei transiti: il tema natale, il quadro dell'istante a
+ * schermo e i passaggi esatti dei mesi che ne partono, come il calendario
+ * della pagina.
+ *
+ * Dodici mesi se la tabella li regge; con gli aspetti minori possono passare
+ * le righe che la forma compatta accetta, e allora tre. Il documento cita solo
+ * date della tavola, e un calendario più corto vale più di nessuno.
+ */
+export async function fetchTavoleTransiti(quadro: URLSearchParams): Promise<TavoleTransiti> {
+  const natale = new URLSearchParams(quadro);
+  for (const nome of ['transitDate', 'transitTime', 'transitTimezone', 'transitLocationId']) natale.delete(nome);
+  const [tema, transiti] = await Promise.all([
+    fetchChartCompact(natale),
+    requestCompact('/api/transits', quadro, 'Transiti non riletti'),
+  ]);
+  let passaggi: string | undefined;
+  for (const mesi of [12, 3]) {
+    try {
+      passaggi = await requestCompact('/api/transits/passages', passageParameters(quadro, mesi), 'Passaggi non riletti');
+      break;
+    } catch (cause) {
+      if (mesi === 3 || !(cause instanceof RequestError)) throw cause;
+    }
+  }
+  return { natale: tema, transiti, ...(passaggi === undefined ? {} : { passaggi }) };
 }
 
 export async function fetchPassages(

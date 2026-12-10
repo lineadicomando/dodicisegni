@@ -1545,7 +1545,7 @@ export function registerComputeSynastry(server: McpServer, context: ToolContext 
  * fonte che la sappia davvero. Con un giorno ma senza ora decide il motore,
  * che ripiega su mezzogiorno e lo dichiara fra le avvertenze.
  */
-function transitMoment(
+export function transitMoment(
   args: {
     transit_date?: string | undefined;
     transit_time?: string | undefined;
@@ -3007,7 +3007,7 @@ export function registerFindActiveTransits(server: McpServer, context: ToolConte
  * fonte che la sappia. Senza `to` si arriva a un anno dopo, che è il tempo in
  * cui un pianeta lento completa l'andirivieni su uno stesso punto.
  */
-function passageRange(
+export function passageRange(
   args: { from?: string | undefined; to?: string | undefined; timezone_range?: string | undefined },
   birthTimezone: string,
 ): PassageRange {

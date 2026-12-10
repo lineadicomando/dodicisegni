@@ -15,6 +15,7 @@
   import {
     fetchLocation,
     fetchPassages,
+    fetchTavoleTransiti,
     fetchTransits,
     passageParameters,
     RequestError,
@@ -40,6 +41,7 @@
   import PassageTable from '#lib/components/PassageTable.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
   import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
+  import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import TransitAspectTable from '#lib/components/TransitAspectTable.svelte';
   import { avvertenzeColTema } from '#lib/avvertenze.js';
   import { orologioLetto } from '#lib/orologi.js';
@@ -390,6 +392,12 @@
       </div>
 
       <div class="tabelle">
+        <!-- Le istruzioni sono tropicali, come Hand e Lilly: su un quadro siderale
+             darebbero una lettura sbagliata di quasi un segno. -->
+        {#if mostrati && !transits.ayanamsa}
+          {@const p = mostrati}
+          <StrumentiLettura transiti={() => fetchTavoleTransiti(p)} />
+        {/if}
         <TransitAspectTable aspects={transits.aspects} {evidenza} orbite={transits.orbConvention} />
 
         <BodyTable

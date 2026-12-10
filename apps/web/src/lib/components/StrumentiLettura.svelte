@@ -18,10 +18,12 @@
     letturaOrariaDaIncollare,
     letturaRelazioneDaIncollare,
     letturaRivoluzioneDaIncollare,
+    letturaTransitiDaIncollare,
     type Collegamenti,
     type Sistema,
     type TavoleRelazione,
     type TavoleRivoluzione,
+    type TavoleTransiti,
   } from '@dodicisegni/lettura';
   import { RequestError } from '#lib/api.js';
   import { REPOSITORY_URL } from '#lib/project.js';
@@ -52,6 +54,12 @@
      */
     relazione?: () => Promise<TavoleRelazione>;
     /**
+     * Le tavole dei transiti: il tema natale, il quadro dell'istante e i
+     * passaggi esatti dei mesi seguenti. Presenti, il prompt usa le istruzioni
+     * dei transiti, che leggono un periodo e non una nascita.
+     */
+    transiti?: () => Promise<TavoleTransiti>;
+    /**
      * Quale documento di istruzioni.
      *
      * Va insieme alla tavola e non si sceglie a parte: le istruzioni tropicali
@@ -79,7 +87,7 @@
     collegamenti?: (origine: string) => Collegamenti | undefined;
   }
 
-  let { tavola, rivoluzione, relazione, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
+  let { tavola, rivoluzione, relazione, transiti, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
 
   const oraria = $derived(domanda !== undefined);
   const manca = $derived(oraria && domanda!.trim() === '');
@@ -140,7 +148,9 @@
         repository: REPOSITORY_URL,
         ...(indirizzi ? { collegamenti: indirizzi } : {}),
       };
-      const testo = relazione
+      const testo = transiti
+        ? letturaTransitiDaIncollare(await transiti(), { repository: REPOSITORY_URL })
+        : relazione
         ? letturaRelazioneDaIncollare(await relazione(), { repository: REPOSITORY_URL })
         : rivoluzione
         ? letturaRivoluzioneDaIncollare(await rivoluzione(), opzioni)
@@ -167,7 +177,15 @@
 <section class="lettura">
   <h3>Prompt per un'AI</h3>
 
-  {#if relazione}
+  {#if transiti}
+    <p>
+      Copia un <strong>prompt già pronto</strong> (il tema natale, i transiti di questo
+      istante e i passaggi esatti dei mesi seguenti, più le istruzioni per leggerli) da
+      incollare in ChatGPT, Claude o un altro assistente. Le istruzioni chiedono di citare
+      solo le date che le tavole portano. Questa pagina non parla con nessuna AI: il prompt
+      finisce negli appunti, e dove vada poi lo decidi tu.
+    </p>
+  {:else if relazione}
     <p>
       Copia un <strong>prompt già pronto</strong> (i due temi, la sinastria di Tolomeo e
       di Davison, il composito di Hand e il tema di Davison, più le istruzioni per

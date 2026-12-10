@@ -736,6 +736,29 @@ describe('superficie MCP', () => {
     expect(testoDi(result.messages[0]?.content)).toMatch(/^Seconda nascita: /);
   });
 
+  it('consegna i transiti col tema e i passaggi dei dodici mesi, sotto le istruzioni', async () => {
+    const result = await client.getPrompt({
+      name: 'lettura_transiti',
+      arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), transit_date: '2026-12-10' },
+    });
+    expect(result.messages).toHaveLength(1);
+    const testo = testoDi(result.messages[0]?.content);
+    const ordine = [
+      'Il registro è attribuito',
+      '\nTEMA NATALE —',
+      '\nTRANSITI — 2026-12-10',
+      '\nPASSAGGI — dal 2026-12-10 al 2027-12-10',
+    ].map((voce) => testo.indexOf(voce));
+    expect(ordine.every((indice) => indice > -1)).toBe(true);
+    expect([...ordine].sort((a, b) => a - b)).toEqual(ordine);
+
+    const sbagliata = await client.getPrompt({
+      name: 'lettura_transiti',
+      arguments: { date: '1968-03-12', location_id: String(ROMA_ID), transit_date: 'domani' },
+    });
+    expect(testoDi(sbagliata.messages[0]?.content)).toMatch(/^transit_date vuole una data/);
+  });
+
   it('la rivoluzione del prompt è quella del tool', async () => {
     const argomenti = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID, kind: 'solare', year: 2026 };
     const prompt = await client.getPrompt({
