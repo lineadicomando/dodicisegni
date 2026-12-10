@@ -692,6 +692,50 @@ describe('superficie MCP', () => {
     expect(testoDi(case_.messages[0]?.content)).toMatch(/^house_system "nessuno" non riconosciuto/);
   });
 
+  it('consegna una relazione: i due temi e le tre scuole, sotto le istruzioni', async () => {
+    const result = await client.getPrompt({
+      name: 'lettura_relazione',
+      arguments: {
+        date: '1968-03-12',
+        time: '14:30',
+        location_id: String(ROMA_ID),
+        partner_date: '1975-07-20',
+        partner_time: '06:15',
+        partner_location_id: String(TOKYO_ID),
+        residence_location_id: String(ROMA_ID),
+      },
+    });
+    expect(result.messages).toHaveLength(1);
+    const testo = testoDi(result.messages[0]?.content);
+    const ordine = [
+      'Il registro è attribuito',
+      '\n\nPRIMA NASCITA (I)\n',
+      '\n\nSECONDA NASCITA (II)\n',
+      '\nSINASTRIA\n',
+      '\nCOMPOSITO (HAND)\n',
+      '\nTEMA DI DAVISON —',
+    ].map((voce) => testo.indexOf(voce));
+    expect(ordine.every((indice) => indice > -1)).toBe(true);
+    expect([...ordine].sort((a, b) => a - b)).toEqual(ordine);
+    // Le orbite del libro, e le case del composito alla residenza.
+    expect(testo).toContain('Orbite: maggiori 3°00\', coi luminari +2°00\', minori 1°30\' (dentro Davison)');
+    expect(testo).toContain('Residenza: ');
+    expect(testo).toContain('CUSPIDI');
+
+    const { prompts } = await client.listPrompts();
+    expect(prompts.find((prompt) => prompt.name === 'lettura_relazione')?.description).toContain(
+      'senza un verdetto né un punteggio di compatibilità',
+    );
+  });
+
+  it('la relazione dice quale nascita ha un luogo sbagliato', async () => {
+    const result = await client.getPrompt({
+      name: 'lettura_relazione',
+      arguments: { date: '1968-03-12', location_id: String(ROMA_ID), partner_date: '1975-07-20', partner_location_id: 'Roma' },
+    });
+    expect(testoDi(result.messages[0]?.content)).toMatch(/^Seconda nascita: /);
+  });
+
   it('la rivoluzione del prompt è quella del tool', async () => {
     const argomenti = { date: '1968-03-12', time: '14:30', location_id: ROMA_ID, kind: 'solare', year: 2026 };
     const prompt = await client.getPrompt({

@@ -31,7 +31,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico o per tecnica |
-| `packages/mcp` | server MCP: venti tool, tre prompt di lettura e due risorse, trasporto stdio |
+| `packages/mcp` | server MCP: venti tool, quattro prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -87,9 +87,11 @@ consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt
 `lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly, e
 `lettura_rivoluzione` per la rivoluzione di un anno o di un mese, col tema natale, le
-profezioni e le direzioni primarie dell'anno, da giudicare con Lilly. Tutti e tre allegano i disegni degli stessi dati in
+profezioni e le direzioni primarie dell'anno, da giudicare con Lilly. Questi tre allegano i disegni degli stessi dati in
 PNG: la ruota e, con l'ora, la figura di Lilly del tema e della rivoluzione; la ruota, la
-figura e la linea del corso della domanda. Due risorse,
+figura e la linea del corso della domanda. `lettura_relazione` porta due nascite: i due temi,
+la sinastria di Tolomeo e di Davison, il composito di Hand e il tema di Davison, da leggere
+tenendo separate le tre scuole e senza un punteggio di compatibilità; non allega disegni. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 
@@ -225,6 +227,10 @@ Lilly, o la ruota, la figura e il corso dell'oraria), perché l'agente possa mos
 metterli in un documento; non ci sono quando il sito gira su `localhost` o in
 una rete privata, da dove un'AI esterna non li aprirebbe. La riga di comando li
 aggiunge con `--lettura --origine <url>`.
+
+Sulle Relazioni il prompt porta la nascita di due persone, e nessun indirizzo; una riga
+accanto al pulsante lo dice. La riga di comando lo stampa con `--sinastria`, `--composito` o
+`--davison` e `--lettura`, che danno lo stesso testo: le tre scuole insieme.
 
 Quel prompt è il riferimento unico per la lettura, e vive in
 `packages/lettura`, un pacchetto a sé perché non lo vuole solo il sito: la

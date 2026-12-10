@@ -16,9 +16,11 @@
   import {
     letturaDaIncollare,
     letturaOrariaDaIncollare,
+    letturaRelazioneDaIncollare,
     letturaRivoluzioneDaIncollare,
     type Collegamenti,
     type Sistema,
+    type TavoleRelazione,
     type TavoleRivoluzione,
   } from '@dodicisegni/lettura';
   import { RequestError } from '#lib/api.js';
@@ -41,6 +43,14 @@
      * sono un valore di `Sistema`, come l'oraria.
      */
     rivoluzione?: () => Promise<TavoleRivoluzione>;
+    /**
+     * Le tavole di una relazione: i due temi, la sinastria, il composito e il
+     * tema di Davison. Presenti, il prompt usa le istruzioni delle relazioni,
+     * che leggono due nascite e non una. Niente indirizzi: la pagina non ne
+     * ha uno che rifaccia il calcolo, e i dati di due persone non si
+     * moltiplicano in link.
+     */
+    relazione?: () => Promise<TavoleRelazione>;
     /**
      * Quale documento di istruzioni.
      *
@@ -69,7 +79,7 @@
     collegamenti?: (origine: string) => Collegamenti | undefined;
   }
 
-  let { tavola, rivoluzione, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
+  let { tavola, rivoluzione, relazione, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
 
   const oraria = $derived(domanda !== undefined);
   const manca = $derived(oraria && domanda!.trim() === '');
@@ -89,6 +99,14 @@
     "Il prompt porta anche gli indirizzi di questa pagina e dei dati, che un'AI può aprire. " +
     'Contengono gli stessi dati di nascita del prompt; su una rete di casa o sul desktop non ' +
     'ci sono, perché da fuori non si aprono.';
+
+  /**
+   * La riga accanto al pulsante delle relazioni, decisa dal proprietario il 6
+   * dicembre 2026: il prompt porta anche la nascita di un altro.
+   */
+  const DUE_PERSONE =
+    'Il prompt porta data, ora e luogo di nascita di due persone. Il sito non li trattiene; ' +
+    'chi lo copia ne fa quello che vuole, e ne risponde.';
 
   /** Quanto resta scritto «copiato», prima che il pulsante torni a offrirsi. */
   const CONFERMA = 2500;
@@ -122,7 +140,9 @@
         repository: REPOSITORY_URL,
         ...(indirizzi ? { collegamenti: indirizzi } : {}),
       };
-      const testo = rivoluzione
+      const testo = relazione
+        ? letturaRelazioneDaIncollare(await relazione(), { repository: REPOSITORY_URL })
+        : rivoluzione
         ? letturaRivoluzioneDaIncollare(await rivoluzione(), opzioni)
         : oraria
           ? letturaOrariaDaIncollare(domanda!, await tavola!(), opzioni)
@@ -147,7 +167,17 @@
 <section class="lettura">
   <h3>Prompt per un'AI</h3>
 
-  {#if rivoluzione}
+  {#if relazione}
+    <p>
+      Copia un <strong>prompt già pronto</strong> (i due temi, la sinastria di Tolomeo e
+      di Davison, il composito di Hand e il tema di Davison, più le istruzioni per
+      leggerli tenendo separate le tre scuole) da incollare in ChatGPT, Claude o un
+      altro assistente. Le istruzioni non chiedono un verdetto né un punteggio di
+      compatibilità. Questa pagina non parla con nessuna AI: il prompt finisce negli
+      appunti, e dove vada poi lo decidi tu.
+    </p>
+    <p>{DUE_PERSONE}</p>
+  {:else if rivoluzione}
     <p>
       Copia un <strong>prompt già pronto</strong> (il tema natale, questa rivoluzione
       e, con la solare, le profezioni e le direzioni primarie dell'anno, più le istruzioni per giudicarle col

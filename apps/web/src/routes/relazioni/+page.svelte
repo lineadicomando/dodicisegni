@@ -5,6 +5,7 @@
     fetchComposite,
     fetchDavison,
     fetchSynastry,
+    fetchTavoleRelazione,
     relationParameters,
     RequestError,
     type DavisonOrbsInput,
@@ -20,6 +21,7 @@
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import SynastryTables from '#lib/components/SynastryTables.svelte';
 
   // La prima nascita è quella condivisa con le altre sezioni; la seconda è di
@@ -35,6 +37,17 @@
   let synastry = $state<Synastry | null>(null);
   let composite = $state<CompositeChart | null>(null);
   let davison = $state<DavisonChart | null>(null);
+  /**
+   * Le scelte con cui sono state calcolate le tabelle a schermo: il prompt
+   * rilegge quelle, non il modulo, che può essere già cambiato.
+   */
+  let calcolati = $state<{
+    primo: BirthInput;
+    secondo: BirthInput;
+    residenza: Location | null;
+    orbs: DavisonOrbsInput;
+    minorAspects: boolean;
+  } | null>(null);
   let etichette = $state<string[]>([]);
   let avvertenze = $state<string[]>([]);
   let loading = $state(false);
@@ -59,6 +72,13 @@
     loading = true;
     errorMessage = null;
     try {
+      const scelte = {
+        primo: $state.snapshot(primo),
+        secondo: $state.snapshot(secondo),
+        residenza: $state.snapshot(residenza),
+        orbs: { ...orbs },
+        minorAspects,
+      };
       const parametri = relationParameters(primo, secondo, { houseSystem: 'placidus', minorAspects });
       const [s, c, d] = await Promise.all([
         fetchSynastry(parametri, orbs),
@@ -69,6 +89,7 @@
       synastry = s.synastry;
       composite = c.composite;
       davison = d.davison;
+      calcolati = scelte;
       etichette = s.places.map((p, i) => p?.label ?? (i === 0 ? 'Prima nascita' : 'Seconda nascita'));
       avvertenze = [
         ...avvertenzeColTema(s.synastry.warnings, s.charts[0].warnings),
@@ -174,6 +195,19 @@
 
 {#if synastry && composite && davison}
   <Risultato titolo={etichette.join(' e ')} meta="I è la prima nascita, II la seconda" {avvertenze}>
+    {#if calcolati}
+      {@const c = calcolati}
+      <StrumentiLettura
+        relazione={() =>
+          fetchTavoleRelazione(
+            c.primo,
+            c.secondo,
+            { houseSystem: 'placidus', minorAspects: c.minorAspects },
+            c.orbs,
+            c.residenza,
+          )}
+      />
+    {/if}
     <SynastryTables {synastry} />
     <CompositeTable {composite} />
     <DavisonTable {davison} />

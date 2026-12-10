@@ -43,7 +43,7 @@ import type {
 } from '@dodicisegni/core';
 import { DEFAULT_ORB_CONVENTION } from './orbite';
 import type { Location } from '@dodicisegni/geo';
-import type { TavoleRivoluzione } from '@dodicisegni/lettura';
+import type { TavoleRelazione, TavoleRivoluzione } from '@dodicisegni/lettura';
 import type { BirthInput } from './birth';
 import { refinedCoordinates } from './birth';
 import type { MomentInput } from './moment';
@@ -835,4 +835,35 @@ function messageOf(body: unknown): string | null {
 /** Il tema di Davison: le case sono di Placido, il suo sistema, come i parametri delle relazioni le danno. */
 export async function fetchDavison(parameters: URLSearchParams, signal?: AbortSignal): Promise<DavisonResponse> {
   return request<DavisonResponse>(`/api/davison?${parameters}`, 'Calcolo del tema di Davison non riuscito', signal);
+}
+
+/**
+ * Le tavole del prompt di una relazione: i due temi natali e le tre scuole,
+ * con gli stessi parametri delle tabelle a schermo (le orbite di Davison, la
+ * residenza del composito), nella forma compatta che leggono gli agenti.
+ */
+export async function fetchTavoleRelazione(
+  primo: BirthInput,
+  secondo: BirthInput,
+  options: { houseSystem: HouseSystem; minorAspects: boolean },
+  orbs: DavisonOrbsInput,
+  residence: Location | null,
+): Promise<TavoleRelazione> {
+  const coppia = relationParameters(primo, secondo, options);
+  const sinastria = new URLSearchParams(coppia);
+  sinastria.set('orbMajor', String(orbs.major));
+  sinastria.set('orbLuminaryBonus', String(orbs.luminaryBonus));
+  sinastria.set('orbMinor', String(orbs.minor));
+  const composito = new URLSearchParams(coppia);
+  composito.delete('houseSystem');
+  if (residence) composito.set('residenceLocationId', String(residence.id));
+
+  const [temaPrimo, temaSecondo, s, c, d] = await Promise.all([
+    fetchChartCompact(chartParameters(primo, options)),
+    fetchChartCompact(chartParameters(secondo, options)),
+    requestCompact('/api/synastry', sinastria, 'Sinastria non riletta'),
+    requestCompact('/api/composite', composito, 'Composito non riletto'),
+    requestCompact('/api/davison', coppia, 'Tema di Davison non riletto'),
+  ]);
+  return { primo: temaPrimo, secondo: temaSecondo, sinastria: s, composito: c, davison: d };
 }

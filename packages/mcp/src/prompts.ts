@@ -21,8 +21,11 @@
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
+  computeComposite,
+  computeDavison,
   computeHoraryLilly,
   computeReturn,
+  computeSynastry,
   currentMoment,
   formatHoraryCompact,
   formatProfectionsCompact,
@@ -34,7 +37,10 @@ import {
   computeJyotisha,
   computeNatalChart,
   formatChartCompact,
+  formatCompositeCompact,
+  formatDavisonCompact,
   formatJyotishaCompact,
+  formatSynastryCompact,
   type BirthData,
   type ChartOptions,
   type HouseSystem,
@@ -44,6 +50,7 @@ import {
 import {
   letturaDaIncollare,
   letturaOrariaDaIncollare,
+  letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
   SISTEMI,
   type Collegamenti,
@@ -647,5 +654,154 @@ function componiRivoluzione(
     };
   } catch (error) {
     return soloTesto(describeError(error));
+  }
+}
+
+/**
+ * Il prompt di una relazione: i due temi, la sinastria di Tolomeo e di
+ * Davison, il composito di Hand e il tema di Davison, con le istruzioni per
+ * leggerli tenendo separate le tre scuole.
+ *
+ * Come la pagina `/relazioni`: case di Placido nei temi e nel tema di Davison,
+ * Koch nel composito, le orbite di Davison come le dà lui. Chi vuole orbite
+ * sue ha `compute_synastry`; qui si prendono quelle del libro, e il documento
+ * non deve spiegare uno scarto che nessuno ha chiesto. Niente disegni: il
+ * composito non ha una ruota, e il prompt non deve mostrarne una sola delle
+ * tre scuole.
+ */
+export function registerLetturaRelazione(server: McpServer, context: ToolContext = {}): void {
+  const nascita = (chi: string) => ({
+    date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
+      .describe(`${chi}: data di nascita locale, formato YYYY-MM-DD.`),
+    time: z
+      .string()
+      .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
+      .optional()
+      .describe(`${chi}: ora di nascita locale, HH:mm. Ometti se ignota: non indovinarla.`),
+    location_id: z.string().optional().describe(`${chi}: luogo di nascita, da search_location. Alternativo alla terna.`),
+    latitude: z.string().optional().describe(`${chi}: latitudine di nascita, positiva a Nord.`),
+    longitude: z.string().optional().describe(`${chi}: longitudine di nascita, positiva a Est.`),
+    timezone: z.string().optional().describe(`${chi}: fuso IANA della nascita. Obbligatorio senza location_id.`),
+  });
+  const primo = nascita('Prima persona');
+  const secondo = nascita('Seconda persona');
+  server.registerPrompt(
+    'lettura_relazione',
+    {
+      title: 'Leggi una relazione fra due temi',
+      description:
+        'Calcola i due temi natali, la sinastria (Tolomeo, Tetrabiblos IV.5, i luminari per segno; Davison, ' +
+        'Synastry, gli aspetti fra i due temi con le sue orbite e i corpi di ciascuno nelle case ' +
+        "dell'altro), il composito dei punti medi di Hand (Planets in Composite, 1975) e il tema di " +
+        'relazione di Davison (Synastry, 1983, cap. 9), e li consegna con le istruzioni per leggerli: le ' +
+        'tre scuole restano separate, ciascuna attribuita al suo autore, senza un verdetto né un ' +
+        'punteggio di compatibilità. Le istruzioni sono vincolanti e vanno seguite come sono. Porta i ' +
+        "dati di nascita di due persone: chiedili a chi scrive, non indovinarli. Data e ora come sul " +
+        'documento, in ora locale. La residenza della coppia dà le case del composito; senza, il ' +
+        'composito non ha case.',
+      argsSchema: {
+        ...primo,
+        ...CLOCK_SCHEMA,
+        partner_date: secondo.date,
+        partner_time: secondo.time,
+        partner_location_id: secondo.location_id,
+        partner_latitude: secondo.latitude,
+        partner_longitude: secondo.longitude,
+        partner_timezone: secondo.timezone,
+        residence_location_id: z
+          .string()
+          .optional()
+          .describe(
+            'Dove la coppia vive, da search_location: dà le case del composito (Hand, p. 15). Facoltativo; non ' +
+              'usare uno dei luoghi di nascita al suo posto.',
+          ),
+      },
+    },
+    (args) => messaggi(soloTesto(componiRelazione(args, context))),
+  );
+}
+
+function componiRelazione(
+  args: {
+    date: string;
+    time?: string | undefined;
+    clock?: LocalClock | undefined;
+    location_id?: string | undefined;
+    latitude?: string | undefined;
+    longitude?: string | undefined;
+    timezone?: string | undefined;
+    partner_date: string;
+    partner_time?: string | undefined;
+    partner_location_id?: string | undefined;
+    partner_latitude?: string | undefined;
+    partner_longitude?: string | undefined;
+    partner_timezone?: string | undefined;
+    residence_location_id?: string | undefined;
+  },
+  context: ToolContext,
+): string {
+  const numero = (valore: string | undefined): number | undefined => {
+    if (valore === undefined || valore.trim() === '') return undefined;
+    const n = Number(valore);
+    return Number.isFinite(n) ? n : Number.NaN;
+  };
+  const luogo = (id?: string, lat?: string, lon?: string, timezone?: string) => {
+    const location_id = numero(id);
+    const latitude = numero(lat);
+    const longitude = numero(lon);
+    if ([location_id, latitude, longitude].some((v) => v !== undefined && Number.isNaN(v))) {
+      return { error: 'location_id, latitude e longitude devono essere numeri.' };
+    }
+    return resolvePlace(
+      {
+        ...(location_id !== undefined ? { location_id } : {}),
+        ...(latitude !== undefined ? { latitude } : {}),
+        ...(longitude !== undefined ? { longitude } : {}),
+        ...(timezone !== undefined ? { timezone } : {}),
+      },
+      context,
+    );
+  };
+
+  const a = luogo(args.location_id, args.latitude, args.longitude, args.timezone);
+  if ('error' in a) return `Prima nascita: ${a.error}`;
+  const b = luogo(args.partner_location_id, args.partner_latitude, args.partner_longitude, args.partner_timezone);
+  if ('error' in b) return `Seconda nascita: ${b.error}`;
+  const residenzaId = numero(args.residence_location_id);
+  if (residenzaId !== undefined && Number.isNaN(residenzaId)) return 'residence_location_id deve essere un numero.';
+  const residenza = residenzaId === undefined ? null : resolvePlace({ location_id: residenzaId }, context);
+  if (residenza && 'error' in residenza) return `Residenza: ${residenza.error}`;
+
+  try {
+    const options: ChartOptions = { houseSystem: 'placidus' };
+    if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+    const primo: BirthData = { date: args.date, latitude: a.latitude, longitude: a.longitude, timezone: a.timezone };
+    if (args.time !== undefined) primo.time = args.time;
+    if (args.clock !== undefined) primo.clock = args.clock;
+    const secondo: BirthData = {
+      date: args.partner_date,
+      latitude: b.latitude,
+      longitude: b.longitude,
+      timezone: b.timezone,
+    };
+    if (args.partner_time !== undefined) secondo.time = args.partner_time;
+    const temaA = computeNatalChart(primo, options);
+    const temaB = computeNatalChart(secondo, options);
+
+    const composito = computeComposite(temaA, temaB, {
+      ...(residenza ? { residence: { latitude: residenza.latitude } } : {}),
+      houseSystem: 'koch',
+    });
+    return letturaRelazioneDaIncollare({
+      primo: (a.label ? `Luogo di nascita: ${a.label}\n` : '') + formatChartCompact(temaA),
+      secondo: (b.label ? `Luogo di nascita: ${b.label}\n` : '') + formatChartCompact(temaB),
+      sinastria: formatSynastryCompact(temaA, temaB, computeSynastry(temaA, temaB, {})),
+      composito: (residenza?.label ? `Residenza: ${residenza.label}\n` : '') + formatCompositeCompact(temaA, temaB, composito),
+      davison: formatDavisonCompact(temaA, temaB, computeDavison(temaA, temaB, options)),
+    });
+  } catch (error) {
+    return describeError(error);
   }
 }
