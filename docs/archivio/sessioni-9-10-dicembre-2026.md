@@ -1,0 +1,71 @@
+# Sessioni del 9 e 10 dicembre 2026
+
+Voci 78, 79, 75, 82 e 83, dalla 0.48.0 alla 0.54.0, e l'apertura delle 82-84. Archiviate da
+`docs/sessioni.md` il 10 dicembre 2026.
+
+- **9 dicembre 2026, voce 78 passi 1-4 e apertura della 79; 0.48.0 (in rete) e 0.49.0.** Il prompt per
+  un'AI porta il blocco «DA DOVE VENGONO QUESTI DATI» (`bloccoCollegamenti` in `lettura`): sul sito
+  versione, pagina, JSON e PNG da `lib/collegamenti.ts`, che li toglie su `localhost`, reti private e
+  nomi di casa; in MCP i PNG allegati, un messaggio ciascuno dopo il testo (un messaggio di prompt
+  porta un contenuto solo), senza indirizzi. La figura natale col sistema di case della tabella e la
+  scuola di Lilly; il Jyotisha, congelato, senza disegni. L'oraria dà figura e corso: la sua ruota non
+  ha rotta (porta la Parte di Fortuna di Lilly che `/api/chart/wheel` non ha), e diventa la 79. Un
+  disegno che non riesce si lascia fuori dal testo. `node_modules` era vuoto: `npm ci`.
+- **9 dicembre 2026, voce 78 passi 5-7 e voce 79; dalla 0.49.1 alla 0.51.0.** Il passo 5 cade: la
+  figura natale per gli agenti c'era già (`draw_chart_wheel`, `form=figura`, dalla 0.30.1), e lo studio
+  iniziale la dava per mancante. `--origine` nella CLI (0.49.1): gli indirizzi passano in `lettura`
+  (`collegamenti.ts`), i parametri del tema li scrive `parametriDelTema` di `core`, e una prova di web li
+  rilegge con le funzioni delle rotte; `/natale` rilegge un tema solo da `locationId`. Prima prova su
+  Claude.ai: le immagini non si scaricano, e l'assistente fa ciò che il blocco chiede; `robots.txt`
+  chiudeva `/api/` anche a `Claude-User`, il server risponde 200 a ogni user-agent. Aperte agli agenti
+  su richiesta `/api/chart` e `/api/horary` (0.50.0). La ruota dell'oraria (79, 0.51.0): `ruotaOraria`
+  in `ruota`, una funzione per pagina, rotta, tool, CLI e prompt; la prova della rotta confronta l'SVG
+  con quello della funzione. La prova a mano (passo 7):
+  gli agenti non scaricano le immagini, e propongono gli indirizzi perché li apra chi legge; il
+  proprietario lo accetta, e la 78 si chiude. Cloudflare teneva il `robots.txt` vecchio
+  in cache dopo il deploy (`max-age` di un giorno).
+- **9 dicembre 2026, voce 75; 0.52.0 (non in rete).** Lette sull'immagine le pp. 726-741 di Christian
+  Astrology (capp. CLXVIII-CLXXIIII; le 727-733 estratte a 150 dpi), trascritte in `texts/`. Il
+  documento `RIVOLUZIONI` le riassume con le pagine: riassunte e non solo citate, perché un modello
+  senza le significazioni per casa e per pianeta le ricostruirebbe a memoria. Fuori le malattie
+  nominate, le morti, le cinque cose della salute di p. 726 e carte e dadi. Trovato in Lilly: p. 727
+  divide l'anno fra due signori «as usually it will be so» coi gradi che mancano alla fine del segno,
+  mentre p. 720 (che il motore segue) li vuole due solo da metà segno; la divisione non è calcolata,
+  e il documento vieta di ricavarne date. Il giudizio della lunare di Morin c'è (libro XXIII dopo il
+  cap. IX, OCR righe 96600-102150 circa, latino a due colonne) e non è letto: la lunare resta
+  descrittiva. Il prompt porta tre tavole con la scuola di Lilly forzata (`profezioniDellaRivoluzione`
+  in `core`); la CLI rifiuta `--lettura --rivoluzione` con un'altra `--dignita`. Le prove comuni dei
+  documenti girano su tutti e quattro. Seconda cifra e non terza come diceva la voce: `robots.txt`
+  apre `/api/returns`, e cambiano la descrizione di `compute_return` e le istruzioni del server.
+  Verifica: il pulsante nel browser copia 45 648 caratteri con le tre tavole; il prompt della CLI
+  letto da un modello dà un giudizio attribuito con le pagine, cita solo date della tavola
+  (l'istante, il primo mese, cinque profezioni dirette) e dice «la soglia è mia» per un pianeta a 10°
+  da un luogo radicale.
+- **9-10 dicembre 2026, apertura delle 82-84 e voce 82; 0.53.0 (non in rete).** Il proprietario chiede
+  altre scuole per il prompt delle rivoluzioni e regole più fini per le date: aperte la 82 (i giorni
+  delle profezioni dirette), la 83 (le significazioni delle direzioni, pp. 652-708, non lette) e la 84
+  (Morin accanto a Lilly, con la 80; Bonatti e Bradley scartati per ora: fardarie e almuten non
+  calcolati, il siderale dopo la 73). Rilette sull'immagine le pp. 718-725 e trascritte: p. 720 dice
+  di giudicare le profezioni «as you did in the preceding Directions» (significatore per il campo,
+  promittore per la causa), p. 719 ne lega il peso a una direzione in corso, p. 724 commenta solo due
+  giorni (l'antiscio di Giove, il △ destro di Saturno «because ♄ is Lord of the second»). Il campo di
+  Sole, Luna e Fortuna è rimandato ai capitoli delle direzioni: il documento non lo attribuisce. Il
+  divieto dei giorni fortunati resta, accordato con p. 724: un giorno si descrive per che cosa è
+  adatto e perché. Verifica: il prompt di una solare della CLI letto da un modello raccoglie i giorni
+  per significatore, dà la natura del promittore e le case che regge con la pagina, dice che le
+  direzioni mancano e che termini e cuspidi non hanno un giudizio di Lilly. A fine sessione, revisione dei
+  documenti: `TODO.md` più corto e in ordine di ripresa, l'elenco di ciò che dodicicase non conosce
+  in `docs/dodicicase.md`, il testo di un prompt fra le risposte che muovono la seconda cifra.
+- **10 dicembre 2026, voce 83; 0.54.0 (non in rete).** Lette sull'immagine le pp. 652-708 di Christian
+  Astrology (capp. CLVI-CLXV), a 150 dpi: le pp. 652-656 nella sessione, il catalogo da cinque letture
+  parallele, controllate su due pagine; tutto trascritto in `trascrizioni.md`. Il proprietario sceglie
+  il catalogo intero, Nodi e stelle comprese, le quattro misure e le direzioni dell'anno più quelle in
+  forza. Il documento `RIVOLUZIONI` passa da circa 45 a 80 KB di prompt. Le direzioni dell'anno si
+  confrontano negli anni giuliani dalla nascita, come le date delle direzioni, fra il ritorno del Sole
+  dell'anno e il seguente (`solarReturnAfter`); l'arco massimo è l'età alla fine dell'anno più il 15 per
+  cento e due gradi. Sul sito la tavola la chiede il pulsante del prompt a `/api/directions?year=`, solo
+  con l'ora. Verifica: il prompt di una solare della CLI (1985, Torino, 2026) letto da un modello dà la
+  direzione in forza del Medio Cielo in Naibod e Tolomeo diversa da quella di Magini e Placido e lo
+  dice, nomina Placido come non di Lilly, pesa i giorni delle profezioni dirette secondo la concordanza
+  con le direzioni, cita solo date delle tavole, e non nomina malattie né morti; una pagina sbagliata
+  (668 per 669) in una citazione.

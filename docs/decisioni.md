@@ -436,7 +436,7 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
 
 ## I prompt per un'AI
 
-I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima delle voci 76 e 77.
+I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di toccare un prompt (voce 85).
 
 - **I documenti di lettura non rifiutano temi: portano l'avviso del
   footer.** Scelto dal proprietario il 29 novembre 2026 (0.30.0). L'oraria
@@ -537,40 +537,41 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima del
   cui è l'ultima prima dell'anno, ancora in forza (p. 720). Senza l'ora la tavola non c'è. Sul sito
   la chiede il pulsante a `/api/directions?year=`. Il prompt di una solare passa da 45 a circa 80 KB.
 
-- **Il prompt delle relazioni legge tre scuole separate, e nessuna dà un voto.** Voce 76, 10 dicembre
-  2026 (0.54.1). Il documento `RELAZIONI` (`lettura`, fuori da `SISTEMI` come l'oraria e le rivoluzioni)
-  riassume con le pagine Tolomeo (IV.5, pp. 397-399), Davison (*Synastry*, 1983: la sinastria, pp.
-  45-56, 89-97 e 159-160; il tema di relazione, pp. 244-245 e l'ordine di pp. 297-299: prima il tema di
-  relazione, poi i due natali su di lui, poi la sinastria) e i nove passi del composito di Hand (pp.
-  33-37). I cataloghi pianeta per pianeta di Davison e di Hand non sono riassunti, e il documento vieta
-  di attribuire loro significati a memoria. Al posto del verdetto, le dinamiche descritte e il giudizio
-  attribuito; niente punteggio, percentuale né scala, niente consiglio di sposarsi o di lasciarsi, con
-  Davison stesso (pp. 45, 49, 317). Chi è il marito di Tolomeo, o la donna di Davison, e il tipo di
-  rapporto, li dice chi scrive (Hand, p. 34: si chiede). Le orbite cambiate tolgono il giudizio di
-  Davison; gli aspetti fra tema di relazione e natali, i punti medi, le direzioni e i transiti non sono
-  calcolati, e non si deducono. Il prompt porta **cinque tavole**: i due temi natali (Hand e Davison
-  partono da loro), la sinastria, il composito, il tema di Davison. **Nessun indirizzo**, sul sito e
-  nella CLI: la pagina non ne ha uno che rifaccia il calcolo, e i dati di due persone non si
-  moltiplicano in link; per questo `robots.txt` resta com'era. In MCP `lettura_relazione`, senza
-  disegni (il composito non ha una ruota), con le case di Placido e Koch e le orbite del libro. La CLI dà
-  lo stesso testo da `--sinastria`, `--composito` o `--davison` con `--lettura`. La riga accanto al
+- **Il prompt delle relazioni legge tre scuole separate, e nessuna dà un voto.** Voce 76, 10
+  dicembre 2026 (0.54.1). Il documento `RELAZIONI` (`lettura`, fuori da `SISTEMI` come l'oraria e le
+  rivoluzioni) riassume con le pagine Tolomeo (IV.5, pp. 397-399), Davison (*Synastry*, 1983: la
+  sinastria, pp. 45-56, 89-97 e 159-160; il tema di relazione, pp. 244-245 e l'ordine di pp.
+  297-299: prima il tema di relazione, poi i due natali su di lui, poi la sinastria) e i nove passi
+  del composito di Hand (pp. 33-37). I cataloghi pianeta per pianeta di Davison e di Hand non sono
+  riassunti, e il documento vieta di attribuire loro significati a memoria. Al posto del verdetto,
+  le dinamiche descritte e il giudizio attribuito; niente punteggio, percentuale né scala, niente
+  consiglio di sposarsi o di lasciarsi, con Davison stesso (pp. 45, 49, 317). Chi è il marito di
+  Tolomeo, o la donna di Davison, e il tipo di rapporto, li dice chi scrive (Hand, p. 34: si
+  chiede). Le orbite cambiate tolgono il giudizio di Davison; gli aspetti fra tema di relazione e
+  natali, i punti medi, le direzioni e i transiti non sono calcolati, e non si deducono. Il prompt
+  porta **cinque tavole**: i due temi natali (Hand e Davison partono da loro), la sinastria, il
+  composito, il tema di Davison. **Nessun indirizzo**, sul sito e nella CLI: la pagina non ne ha uno
+  che rifaccia il calcolo, e i dati di due persone non si moltiplicano in link; per questo
+  `robots.txt` resta com'era (gli indirizzi: voce 85). In MCP `lettura_relazione`, senza disegni (il
+  composito non ha una ruota), con le case di Placido e Koch e le orbite del libro. La CLI dà lo
+  stesso testo da `--sinastria`, `--composito` o `--davison` con `--lettura`. La riga accanto al
   pulsante e l'informativa dicono che il prompt porta la nascita di due persone.
 
 - **Il prompt dei transiti legge con Hand e con Lilly, separati, e cita solo le date della tavola.**
-  Voce 77, 10 dicembre 2026 (0.54.2). Il documento `TRANSITI` (`lettura`, fuori da `SISTEMI`) riassume
-  con le pagine Hand, *Planets in Transit* (1976): il transito come segno e non causa (pp. 3-13), le
-  coppie facili e difficili (pp. 11-13), le regole del tempo (Rule 1, 3, 5 e 6, pp. 23-27), i tripli
-  passaggi e le stazioni (pp. 31-32), le durate dei capitoli (pp. 47, 48, 95, 179); accanto, Lilly
-  p. 741, i giorni dei transiti sul radix, descritti per che cosa sono adatti e non come fortunati, e
-  solo nei casi che nomina. Il catalogo di Hand non è riassunto, e non si cita a memoria; dei Nodi in
-  transito Hand non dice niente. **L'orbita**: la tavola usa il grado che Astrodienst attribuisce a
-  Hand, ma nel libro un'orbita non esiste (Rule 2, p. 24): il documento dice che le finestre sono un
-  intervallo di calcolo e non la durata di un effetto. La correzione per la precessione di Hand (pp.
-  29-30) non si fa, e il modello non la fa. Il prompt porta il tema natale e, dal pulsante, dalla CLI
-  con `--transits` e dal prompt MCP `lettura_transiti`, il quadro dell'istante più i passaggi dei
-  dodici mesi (tre, sul sito, se con gli aspetti minori passano le mille righe della forma compatta);
-  `--passages` e `--attivi` portano la loro tavola. **Nessun indirizzo**, come le relazioni: aprire
-  `/api/transits` agli agenti cambierebbe `robots.txt` e muoverebbe la seconda cifra, e si può fare a
-  parte. Niente pulsante nel siderale: le istruzioni sono tropicali. La descrizione di
-  `compute_transits`, che vieta di dire che cosa accadrà e quando, resta: vale per il tool, il prompt ha
-  le sue istruzioni.
+  Voce 77, 10 dicembre 2026 (0.54.2). Il documento `TRANSITI` (`lettura`, fuori da `SISTEMI`)
+  riassume con le pagine Hand, *Planets in Transit* (1976): il transito come segno e non causa (pp.
+  3-13), le coppie facili e difficili (pp. 11-13), le regole del tempo (Rule 1, 3, 5 e 6, pp.
+  23-27), i tripli passaggi e le stazioni (pp. 31-32), le durate dei capitoli (pp. 47, 48, 95, 179);
+  accanto, Lilly p. 741, i giorni dei transiti sul radix, descritti per che cosa sono adatti e non
+  come fortunati, e solo nei casi che nomina. Il catalogo di Hand non è riassunto, e non si cita a
+  memoria; dei Nodi in transito Hand non dice niente. **L'orbita**: la tavola usa il grado che
+  Astrodienst attribuisce a Hand, ma nel libro un'orbita non esiste (Rule 2, p. 24): il documento
+  dice che le finestre sono un intervallo di calcolo e non la durata di un effetto. La correzione
+  per la precessione di Hand (pp. 29-30) non si fa, e il modello non la fa. Il prompt porta il tema
+  natale e, dal pulsante, dalla CLI con `--transits` e dal prompt MCP `lettura_transiti`, il quadro
+  dell'istante più i passaggi dei dodici mesi (tre, sul sito, se con gli aspetti minori passano le
+  mille righe della forma compatta); `--passages` e `--attivi` portano la loro tavola. **Nessun
+  indirizzo**, come le relazioni: aprire `/api/transits` agli agenti cambierebbe `robots.txt` e
+  muoverebbe la seconda cifra: è la voce 85. Niente pulsante nel siderale: le istruzioni sono
+  tropicali. La descrizione di `compute_transits`, che vieta di dire che cosa accadrà e quando,
+  resta: vale per il tool, il prompt ha le sue istruzioni.
