@@ -19,11 +19,13 @@
 
 import { JYOTISHA } from './jyotisha.js';
 import { ORARIA } from './oraria.js';
+import { RELAZIONI } from './relazioni.js';
 import { RIVOLUZIONI } from './rivoluzioni.js';
 
 // Un documento per sistema (qui sotto) o per tecnica: l'oraria legge una
-// domanda e le rivoluzioni un anno, e per questo non sono valori di `Sistema`,
-// ma hanno ciascuna la sua funzione di composizione in fondo al file.
+// domanda, le rivoluzioni un anno e le relazioni due nascite, e per questo non
+// sono valori di `Sistema`, ma hanno ciascuna la sua funzione di composizione
+// in fondo al file.
 import { TROPICALE } from './tropicale.js';
 
 /**
@@ -234,4 +236,43 @@ export function letturaRivoluzioneDaIncollare(
   const profezioni = tavole.profezioni ? `\n\n${tavole.profezioni}` : '';
   const direzioni = tavole.direzioni ? `\n\n${tavole.direzioni}` : '';
   return `${RIVOLUZIONI}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${profezioni}${direzioni}\n`;
+}
+
+/**
+ * Le tavole di una relazione, già impaginate da `format.ts` di `core`: le
+ * stesse che la pagina `/relazioni` mostra, più i due temi natali.
+ */
+export interface TavoleRelazione {
+  /** Il tema natale della prima nascita (I). */
+  primo: string;
+  /** Il tema natale della seconda nascita (II). */
+  secondo: string;
+  /** La sinastria: Tolomeo e Davison, in due sezioni. */
+  sinastria: string;
+  /** Il composito dei punti medi di Hand. */
+  composito: string;
+  /** Il tema di relazione di Davison. */
+  davison: string;
+}
+
+/**
+ * Le istruzioni delle relazioni e le tavole: i due temi, la sinastria, il
+ * composito e il tema di Davison.
+ *
+ * I due temi vengono prima perché la sinastria si legge su di loro: le sue
+ * righe dicono quale punto di uno tocca quale punto dell'altro, e senza le
+ * nascite intere chi legge non sa che cosa quel punto significhi per
+ * ciascuno. Poi le tre scuole, nell'ordine della pagina.
+ */
+export function letturaRelazioneDaIncollare(
+  tavole: TavoleRelazione,
+  opzioni: Pick<OpzioniLettura, 'repository'> = {},
+): string {
+  const provenienza = opzioni.repository
+    ? `\n\nTavole calcolate da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
+    : '';
+  return (
+    `${RELAZIONI}${provenienza}\n\nPRIMA NASCITA (I)\n${tavole.primo}\n\nSECONDA NASCITA (II)\n${tavole.secondo}` +
+    `\n\n${tavole.sinastria}\n\n${tavole.composito}\n\n${tavole.davison}\n`
+  );
 }

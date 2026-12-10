@@ -4,11 +4,13 @@ import {
   istruzioniDi,
   letturaDaIncollare,
   letturaOrariaDaIncollare,
+  letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
   SISTEMI,
   type Collegamenti,
 } from '../src/lettura.js';
 import { ORARIA } from '../src/oraria.js';
+import { RELAZIONI } from '../src/relazioni.js';
 import { RIVOLUZIONI } from '../src/rivoluzioni.js';
 import { collegamentiRivoluzione } from '../src/collegamenti.js';
 
@@ -144,6 +146,7 @@ describe('ogni documento di lettura', () => {
     ...SISTEMI.map((sistema): [string, string] => [sistema, istruzioniDi(sistema)]),
     ['oraria', ORARIA],
     ['rivoluzioni', RIVOLUZIONI],
+    ['relazioni', RELAZIONI],
   ];
 
   /** Quelli che leggono una nascita e basta: descrivono, non prevedono. */
@@ -156,7 +159,7 @@ describe('ogni documento di lettura', () => {
   const GIUDICANTI = DOCUMENTI.filter(([nome]) => !(SISTEMI as readonly string[]).includes(nome));
 
   it('i documenti che giudicano sono tutti quelli fuori dai sistemi', () => {
-    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni']);
+    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni', 'relazioni']);
   });
 
   it.each(DOCUMENTI)('%s vieta di ricalcolare i dati', (_, testo) => {
@@ -642,5 +645,64 @@ describe('i collegamenti di una rivoluzione', () => {
     expect(
       collegamentiRivoluzione('http://localhost:5173', new URLSearchParams(`${base}&kind=solare&year=2026`), 'x'),
     ).toBeUndefined();
+  });
+});
+
+describe('il documento delle relazioni', () => {
+  const testo = RELAZIONI.replace(/\s+/g, ' ');
+
+  it('non è uno dei sistemi del tema natale', () => {
+    expect(SISTEMI).not.toContain('relazioni');
+  });
+
+  it('tiene separate le tre scuole, ciascuna col suo autore e le sue pagine', () => {
+    expect(testo).toContain('LE TRE SCUOLE STANNO SEPARATE');
+    expect(testo).toContain('non fondere le tre in un giudizio solo');
+    for (const sezione of ['TOLOMEO', 'DAVISON: LA SINASTRIA', 'DAVISON: IL TEMA DI RELAZIONE', 'HAND: IL COMPOSITO']) {
+      expect(RELAZIONI).toContain(`\n\n${sezione}\n\n`);
+    }
+    expect(testo).toContain('IV.5, pp. 397-399');
+    expect(testo).toContain('I suoi nove passi (pp. 33-37)');
+    expect(testo).toContain("L'ordine che Davison segue nel suo esempio guidato (pp. 297-299)");
+  });
+
+  it('non dà un punteggio di compatibilità né un verdetto', () => {
+    // La decisione delle Relazioni: il motore non ne calcola, e nessuno dei tre
+    // autori ne dà uno (Davison, pp. 45, 49, 317).
+    expect(testo).toContain('non dare un punteggio, una percentuale, un voto o una scala di compatibilità');
+    expect(testo).toContain('lasciando sempre la decisione finale alla coppia (p. 317)');
+    expect(testo).toContain('non consigliare a nessuno di sposarsi, di restare o di lasciarsi');
+  });
+
+  it('non attribuisce agli autori i cataloghi che non riassume', () => {
+    expect(testo).toContain('in cataloghi che qui non sono riassunti: non citarli a memoria');
+  });
+
+  it('dice che le orbite cambiate non sono più di Davison', () => {
+    expect(testo).toContain('se non dice «dentro Davison», chi consulta le ha cambiate');
+    expect(testo).toContain('non sono suoi');
+  });
+
+  it('non presume chi è il marito, né il tipo di rapporto', () => {
+    expect(testo).toContain('chi è chi lo dice chi scrive');
+    expect(testo).toContain('chiediglielo invece di presumere un rapporto d\'amore');
+    expect(testo).toContain("Non dedurre l'orientamento affettivo, il genere o il tipo di rapporto");
+  });
+
+  it('vieta i contatti e le date che nessuna tavola porta', () => {
+    expect(testo).toContain('un aspetto che nessuna tavola porta non è un dato');
+    expect(testo).toContain('Non dire quando qualcosa accadrà');
+  });
+
+  it('mette le istruzioni, poi i due temi, poi le tre scuole', () => {
+    const composto = letturaRelazioneDaIncollare(
+      { primo: 'TEMA A', secondo: 'TEMA B', sinastria: 'SINASTRIA X', composito: 'COMPOSITO Y', davison: 'DAVISON Z' },
+      { repository: 'https://esempio.it/src' },
+    );
+    const indici = ['Il registro è attribuito', 'https://esempio.it/src', 'PRIMA NASCITA (I)\nTEMA A', 'SECONDA NASCITA (II)\nTEMA B', 'SINASTRIA X', 'COMPOSITO Y', 'DAVISON Z'].map(
+      (voce) => composto.indexOf(voce),
+    );
+    expect(indici.every((indice) => indice > -1)).toBe(true);
+    expect([...indici].sort((a, b) => a - b)).toEqual(indici);
   });
 });

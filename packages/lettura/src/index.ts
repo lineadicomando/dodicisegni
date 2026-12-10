@@ -9,5 +9,6 @@ export * from './collegamenti.js';
 export * from './lettura.js';
 export * from './jyotisha.js';
 export * from './oraria.js';
+export * from './relazioni.js';
 export * from './rivoluzioni.js';
 export * from './tropicale.js';

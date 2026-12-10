@@ -397,6 +397,39 @@ describe('--lettura con --rivoluzione', () => {
   });
 });
 
+describe('--lettura con una relazione', () => {
+  const PARTNER = [
+    '--partner-date', '1975-07-20', '--partner-time', '06:15',
+    '--partner-lat', '35.6895', '--partner-lon', '139.6917', '--partner-tz', 'Asia/Tokyo',
+  ];
+
+  it('porta i due temi e le tre scuole, da qualunque delle tre la si chieda', async () => {
+    const testi: string[] = [];
+    for (const quadro of ['--sinastria', '--composito', '--davison']) {
+      const { out, codice } = await cli(...NASCITA, ...PARTNER, quadro, '--residenza-lat', '45.46', '--orbita-maggiori', '4', '--lettura');
+      expect(codice, quadro).toBe(0);
+      testi.push(out);
+    }
+    expect(new Set(testi).size).toBe(1);
+    const out = testi[0]!;
+    const ordine = ['\n\nPRIMA NASCITA (I)\n', '\n\nSECONDA NASCITA (II)\n', '\nTOLOMEO (per segno)\n', '\nCOMPOSITO (HAND)\n', '\nTEMA DI DAVISON —'].map(
+      (voce) => out.indexOf(voce),
+    );
+    expect(ordine.every((indice) => indice > -1)).toBe(true);
+    expect([...ordine].sort((a, b) => a - b)).toEqual(ordine);
+    // Le orbite cambiate arrivano nella tavola, che lo dice.
+    expect(out).toContain('maggiori 4°00\'');
+    expect(out).not.toContain('(dentro Davison)');
+    expect(out).toContain('CUSPIDI');
+  });
+
+  it('non porta indirizzi', async () => {
+    const { codice, err } = await cli(...NASCITA, ...PARTNER, '--sinastria', '--lettura', '--origine', 'https://esempio.it');
+    expect(codice).toBe(2);
+    expect(err).toContain('--origine');
+  });
+});
+
 describe('--oraria con --ruota', () => {
   it('salva la ruota del tema orario, con la Parte di Fortuna di Lilly', async () => {
     const file = join(cartella, 'ruota-oraria.svg');

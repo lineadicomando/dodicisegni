@@ -25,11 +25,13 @@ import {
   collegamentiNatale,
   collegamentiRivoluzione,
   letturaDaIncollare,
+  letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
   origineRaggiungibile,
   SISTEMI,
   type OpzioniLettura,
   type Sistema,
+  type TavoleRelazione,
   type TavoleRivoluzione,
 } from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
@@ -239,7 +241,8 @@ ${VEDICA ? USAGE_VEDICA : ''}  --fortuna <formula>   Parte di Fortuna: settore (
   --json                Stampa il JSON completo invece della tabella compatta
   --lettura             Stampa il tema preceduto dalle istruzioni per farlo
                         interpretare: si incolla in un assistente. Per il tema
-                        natale e con --rivoluzione, e non si combina con --json
+                        natale, con --rivoluzione e con le relazioni, e non si
+                        combina con --json
 ${VEDICA ? USAGE_SISTEMA : ''}  --repository <url>    Indirizzo del sorgente, per la riga di provenienza in
                         fondo a --lettura. Omesso, la riga non compare
   --origine <url>       Indirizzo di un sito dodicisegni raggiungibile da fuori,
@@ -376,6 +379,12 @@ Sinastria
   --orbita-maggiori <gradi>, --orbita-luminari <gradi>, --orbita-minori <gradi>
                         Le orbite di Davison: 3, +2 coi luminari, 1,5 i minori
                         (con --minor). Si cambiano, e la risposta lo dice
+  --lettura             Con --sinastria, --composito o --davison, lo stesso
+                        testo: i due temi, la sinastria, il composito e il
+                        tema di Davison, preceduti dalle istruzioni per
+                        leggerli tenendo separate le tre scuole, senza un
+                        punteggio di compatibilità. Legge le opzioni di tutti
+                        e tre; niente --origine
 
 Composito
   --composito           Il composito dei punti medi di Hand (Planets in
@@ -1049,7 +1058,9 @@ function main(argv: string[]): number {
   }
   if (
     rifiuta(
-      values.sinastria
+      relazione && values.lettura
+        ? '--lettura di una relazione'
+        : values.sinastria
         ? '--sinastria'
         : values.composito
         ? '--composito'
@@ -1134,6 +1145,33 @@ function main(argv: string[]): number {
     };
     if (values['partner-time']) partner.time = values['partner-time'];
     const secondo = computeNatalChart(partner, options);
+    const orbiteDavison = orbiteDiDavison(values);
+    if (orbiteDavison === null) return 2;
+    const residenza = values['residenza-lat'] === undefined ? undefined : Number(values['residenza-lat']);
+    const composito = (): ReturnType<typeof computeComposite> =>
+      computeComposite(chart, secondo, {
+        ...(residenza !== undefined ? { residence: { latitude: residenza } } : {}),
+        ...(values.houses ? { houseSystem: values.houses as HouseSystem } : {}),
+        ...(options.orbConvention ? { orbConvention: options.orbConvention } : {}),
+        minorAspects: values.minor,
+      });
+    if (values.lettura) {
+      // Le tre scuole insieme, come sulla pagina, da qualunque delle tre si
+      // chieda: il documento le legge una accanto all'altra.
+      const tavole: TavoleRelazione = {
+        primo: formatChartCompact(chart),
+        secondo: formatChartCompact(secondo),
+        sinastria: formatSynastryCompact(
+          chart,
+          secondo,
+          computeSynastry(chart, secondo, { orbs: orbiteDavison, minorAspects: values.minor }),
+        ),
+        composito: formatCompositeCompact(chart, secondo, composito()),
+        davison: formatDavisonCompact(chart, secondo, computeDavison(chart, secondo, options)),
+      };
+      process.stdout.write(letturaRelazioneDaIncollare(tavole, values.repository ? { repository: values.repository } : {}));
+      return 0;
+    }
     if (values.davison) {
       const davison = computeDavison(chart, secondo, options);
       process.stdout.write(
@@ -1144,22 +1182,7 @@ function main(argv: string[]): number {
       return 0;
     }
     if (values.sinastria) {
-      const orbite: Record<string, number> = {};
-      for (const [chiave, nome] of [
-        ['major', 'orbita-maggiori'],
-        ['luminaryBonus', 'orbita-luminari'],
-        ['minor', 'orbita-minori'],
-      ] as const) {
-        const grezzo = values[nome];
-        if (grezzo === undefined) continue;
-        const numero = Number(grezzo);
-        if (!Number.isFinite(numero)) {
-          process.stderr.write(`--${nome} "${grezzo}" non è un numero di gradi.\n`);
-          return 2;
-        }
-        orbite[chiave] = numero;
-      }
-      const synastry = computeSynastry(chart, secondo, { orbs: orbite, minorAspects: values.minor });
+      const synastry = computeSynastry(chart, secondo, { orbs: orbiteDavison, minorAspects: values.minor });
       process.stdout.write(
         values.json
           ? `${JSON.stringify({ charts: [chart, secondo], synastry }, null, 2)}\n`
@@ -1167,13 +1190,7 @@ function main(argv: string[]): number {
       );
       return 0;
     }
-    const residenza = values['residenza-lat'] === undefined ? undefined : Number(values['residenza-lat']);
-    const composite = computeComposite(chart, secondo, {
-      ...(residenza !== undefined ? { residence: { latitude: residenza } } : {}),
-      ...(values.houses ? { houseSystem: values.houses as HouseSystem } : {}),
-      ...(options.orbConvention ? { orbConvention: options.orbConvention } : {}),
-      minorAspects: values.minor,
-    });
+    const composite = composito();
     process.stdout.write(
       values.json
         ? `${JSON.stringify({ charts: [chart, secondo], composite }, null, 2)}\n`
@@ -2119,4 +2136,27 @@ try {
   } else {
     throw error;
   }
+}
+
+/**
+ * Le orbite di Davison scritte da chi consulta, o `null` se una non è un
+ * numero (il messaggio è già scritto). Quelle omesse restano le sue.
+ */
+function orbiteDiDavison(values: Readonly<Record<string, string | boolean | undefined>>): Record<string, number> | null {
+  const orbite: Record<string, number> = {};
+  for (const [chiave, nome] of [
+    ['major', 'orbita-maggiori'],
+    ['luminaryBonus', 'orbita-luminari'],
+    ['minor', 'orbita-minori'],
+  ] as const) {
+    const grezzo = values[nome];
+    if (typeof grezzo !== 'string') continue;
+    const numero = Number(grezzo);
+    if (!Number.isFinite(numero)) {
+      process.stderr.write(`--${nome} "${grezzo}" non è un numero di gradi.\n`);
+      return null;
+    }
+    orbite[chiave] = numero;
+  }
+  return orbite;
 }
