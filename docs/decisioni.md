@@ -518,4 +518,21 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima del
   momenti e non come fatti. Termini, cuspidi e il campo di Sole, Luna e Fortuna restano senza giudizio
   attribuito finché non si leggono le pp. 652-708 (voce 83). Il divieto dei giorni fortunati resta: un
   giorno si descrive come a p. 724, per che cosa è adatto e perché. Le altre scuole delle rivoluzioni
-  entrano come scelta accanto a Lilly, che resta la predefinita (voce 84).
+  entrano come scelta accanto a Lilly, che resta la predefinita (voce 84). Il campo di Sole, Luna e
+  Fortuna, i termini e le cuspidi hanno il loro giudizio dalla 0.54.0 (voce 83, qui sotto).
+
+- **Le direzioni si giudicano col catalogo intero di Lilly, e la solare porta le direzioni
+  dell'anno.** Scelte del proprietario, 10 dicembre 2026 (voce 83, 0.54.0). Il documento
+  `RIVOLUZIONI` riassume le regole del giudizio (capp. CLVI-CLVII, pp. 652-656, e p. 708: aspetto,
+  significatore da sé e per accidente, promittore e casa del suo grado, forza nel radix, due
+  direzioni contrarie nello stesso anno, l'età e la condizione) e **tutto** il catalogo delle pp.
+  656-708: i cinque luoghi diretti ai sette (corpo, sestile o trigono, quadrato o opposizione,
+  termini), alle cuspidi, ai Nodi e alle stelle fisse. Nodi e stelle ci sono anche se nessuna tavola
+  li porta come promittori, e il documento vieta di dire che un luogo ci arriva. Malattie e morti
+  restano fuori come nella 75: dove Lilly dà solo quelle, la riga dice che il giudizio qui non c'è.
+  Antiscia e lato destro o sinistro: Lilly non ne dice niente in questi capitoli, e il documento lo
+  dice. La tavola DIREZIONI PRIMARIE DELL'ANNO (`primaryDirectionsOfYear` in `core`) porta
+  Ascendente e Medio Cielo **nelle quattro misure**, Placido compreso ma nominato come non di
+  Lilly, e per ogni direzione le misure in cui cade fra un ritorno del Sole e il seguente e quelle in
+  cui è l'ultima prima dell'anno, ancora in forza (p. 720). Senza l'ora la tavola non c'è. Sul sito
+  la chiede il pulsante a `/api/directions?year=`. Il prompt di una solare passa da 45 a circa 80 KB.

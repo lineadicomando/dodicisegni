@@ -1,4 +1,10 @@
-import { computeNatalChart, computePrimaryDirections, formatPrimaryDirectionsCompact } from '@dodicisegni/core';
+import {
+  computeNatalChart,
+  computePrimaryDirections,
+  formatPrimaryDirectionsCompact,
+  formatPrimaryDirectionsOfYearCompact,
+  primaryDirectionsOfYear,
+} from '@dodicisegni/core';
 import { error } from '@sveltejs/kit';
 import { placeLabel, readBirth, readChartOptions } from '#lib/server/birth.js';
 import { toHttpError } from '#lib/server/errors.js';
@@ -23,6 +29,13 @@ import type { RequestHandler } from './$types';
  * dirigere, in gradi, da 1 a 180; default 90. Le cuspidi sono quelle di
  * `houseSystem` (Lilly usa `regiomontano`).
  *
+ * `year`: le direzioni dell'anno che la rivoluzione solare di quell'anno
+ * apre, dal ritorno del Sole al seguente: quelle il cui tempo vi cade in
+ * almeno una misura e, per significatore e misura, l'ultima di prima, ancora
+ * in forza (p. 720). Ogni direzione dice in quali misure (`inYear`,
+ * `inForce`); la risposta porta `directionsOfYear` invece di `directions`, e
+ * `maxArc` non si accompagna.
+ *
  * Risponde col tema **e** le direzioni; `format=compact` dà la tabella di
  * testo del server MCP. La risposta è una funzione dei parametri, e si
  * conserva.
@@ -33,6 +46,27 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const formato = readFormat(parameters);
     const { birth, place } = readBirth(parameters);
     const chart = computeNatalChart(birth, readChartOptions(parameters));
+
+    const anno = parameters.get('year');
+    if (anno !== null) {
+      if (parameters.get('maxArc') !== null) {
+        throw error(400, '"maxArc" non vale con "year": l\'anno decide da sé fin dove dirigere.', {
+          code: 'PARAMETRO_NON_VALIDO',
+        });
+      }
+      if (!/^\d{1,4}$/.test(anno)) {
+        throw error(400, `Anno "${anno}" non valido: atteso un numero, es. 2027.`, { code: 'DATA_NON_VALIDA' });
+      }
+      const directionsOfYear = primaryDirectionsOfYear(chart, Number(anno));
+      setHeaders({ 'cache-control': 'private, max-age=86400' });
+      if (formato === 'compact') {
+        return testo(
+          formatPrimaryDirectionsOfYearCompact(chart, directionsOfYear),
+          place.label && `Luogo di nascita: ${place.label}`,
+        );
+      }
+      return Response.json({ chart, directionsOfYear, place: placeLabel(place) });
+    }
 
     const grezzo = parameters.get('maxArc');
     const maxArc = grezzo === null || grezzo === '' ? undefined : Number(grezzo);

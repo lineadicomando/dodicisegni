@@ -68,6 +68,7 @@ import type {
   PlacidusProgression,
   PlacidusSecondary,
   PrimaryDirections,
+  PrimaryDirectionsOfYear,
   Profections,
   GrahaStates,
   GrahaArudhas,
@@ -484,6 +485,51 @@ export function formatPrimaryDirectionsCompact(natal: NatalChart, directions: Pr
         `${istanteLocale(d.dates.naibod).slice(0, 10)}  ${d.promittor.label} (${formatZodiacal(d.longitude)})`,
     );
   }
+  lines.push('', `Nota: ${directions.note}`);
+  lines.push(...warningLines(directions.warnings, natal.warnings));
+  return lines.join('\n');
+}
+
+/**
+ * Rende le direzioni primarie dell'anno di una rivoluzione solare: una riga per
+ * direzione, e sotto il giorno in ciascuna misura, con quelle in cui cade
+ * nell'anno o è l'ultima prima dell'anno, ancora in forza (p. 720).
+ */
+export function formatPrimaryDirectionsOfYearCompact(natal: NatalChart, directions: PrimaryDirectionsOfYear): string {
+  const misure = [
+    ['naibod', 'Naibod'],
+    ['ptolemy', 'Tolomeo'],
+    ['maginus', 'Magini'],
+    ['placidus', 'Placido'],
+  ] as const;
+  const lines = [
+    `DIREZIONI PRIMARIE DELL'ANNO (LILLY) — rivoluzione solare ${directions.year}`,
+    birthLine(natal),
+    `Fonte: ${directions.source}`,
+    `L'anno: dal ${istanteLocale(directions.start)} al ${istanteLocale(directions.end)} (da un ritorno del Sole al seguente)`,
+    "Misure: Naibod (59'8\" l'anno, quella che Lilly usa quando ha tempo, p. 712) | Tolomeo (1° l'anno, p. 709) | " +
+      `Magini (${formatDegrees(directions.maginusKey, true)} l'anno, p. 710) | Placido (non di Lilly: Tabulae primi mobilis, 1657)`,
+    "«nell'anno»: il giorno cade nell'anno in quella misura; «in forza»: è l'ultima direzione del significatore prima " +
+      "dell'anno, in quella misura (p. 720)",
+  ];
+  let corrente = '';
+  for (const d of directions.list) {
+    if (d.significator !== corrente) {
+      corrente = d.significator;
+      lines.push('', d.significator === 'medio-cielo' ? 'MEDIO CIELO (ascensioni rette)' : 'ASCENDENTE (ascensioni oblique)');
+    }
+    lines.push(`${formatDegrees(d.arc).padStart(7)}  ${d.promittor.label} (${formatZodiacal(d.longitude)})`);
+    lines.push(
+      '         ' +
+        misure
+          .map(([id, nome]) => {
+            const stato = d.inYear.includes(id) ? " nell'anno" : d.inForce.includes(id) ? ' in forza' : '';
+            return `${nome} ${istanteLocale(d.dates[id]).slice(0, 10)}${stato}`;
+          })
+          .join(' | '),
+    );
+  }
+  if (directions.list.length === 0) lines.push('', 'Nessuna direzione nell\'anno né in forza.');
   lines.push('', `Nota: ${directions.note}`);
   lines.push(...warningLines(directions.warnings, natal.warnings));
   return lines.join('\n');

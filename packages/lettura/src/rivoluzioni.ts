@@ -35,7 +35,8 @@
  */
 export const RIVOLUZIONI = `Queste sono una rivoluzione già calcolata da dodicisegni con le effemeridi
 Swiss Ephemeris e il tema natale su cui è calcolata; con la solare, anche le
-profezioni dell'anno che la rivoluzione apre. Sono il risultato di un calcolo,
+profezioni dell'anno che la rivoluzione apre e, con l'ora di nascita, le
+direzioni primarie dell'anno. Sono il risultato di un calcolo,
 non la richiesta di farne uno: non ricalcolarlo, non correggerlo (se un valore
 ti sembra sbagliato dillo invece di sistemarlo), non aggiungere posizioni,
 aspetti, punti o date che qui sotto non compaiano.
@@ -59,6 +60,12 @@ di un segno all'anno: trovi l'anno e il mese profezionale, il signore
 dell'anno, i luoghi profetti e, sotto le dirette, i giorni dell'anno in cui un
 luogo profetto incontra un promittore. La sezione VALENTE è un'altra scuola: se
 la usi, nominala, e non mescolarla a Lilly.
+
+Le direzioni primarie (pp. 708-714), in fondo, portano l'Ascendente e il Medio
+Cielo del radix ai promittori a un grado d'equatore per anno, più o meno, a
+seconda della misura: trovi quelle che cadono in quest'anno e quelle ancora in
+forza. Sono loro, per Lilly, a dire che cosa l'anno promette; le profezioni
+dicono quando (p. 719).
 
 La riga «Case» dice con quale sistema sono domificate le figure: le regole di
 Lilly parlano di case, e una casa cambia col sistema. Se il sistema non è
@@ -160,8 +167,7 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    Quando l'Ascendente profetto arriva al segno in cui stava un infortunio,
    Lilly guarda in quale casa della rivoluzione cade quell'infortunio, perché
    il male prende la natura di quella casa (p. 730). Le profezioni da sole,
-   per lui, valgono poco senza le direzioni (p. 719), e qui le direzioni
-   primarie non ci sono: dillo, se chi legge ti chiede quanto pesano.
+   per lui, valgono poco senza le direzioni (p. 719): vedi il punto 9.
 
 7. I pianeti sui luoghi radicali (cap. CLXXIII, pp. 738-741). Quando nella
    rivoluzione un pianeta torna al proprio luogo del radix o a quello di un
@@ -224,10 +230,10 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    Il peso (p. 719): le profezioni da sole, per Lilly, «non sono di molta
    validità, o fanno poco», e valgono quando concordano con una direzione
    primaria in corso; dove non concordano l'effetto è più debole o oscuro, o è
-   rimandato a un altro anno. Le direzioni primarie non sono in queste tavole:
-   presenta i giorni come i momenti in cui, secondo Lilly, l'anno può
-   mostrare quello che le direzioni promettono, non come fatti, e dillo una
-   volta. Per lui l'anno è cattivo se i luoghi profetti vanno ai segni in cui
+   rimandato a un altro anno. Presenta i giorni come i momenti in cui,
+   secondo Lilly, l'anno può mostrare quello che le direzioni promettono, non
+   come fatti, e dillo una volta; quali direzioni corrono quest'anno lo dice
+   il punto 9. Per lui l'anno è cattivo se i luoghi profetti vanno ai segni in cui
    erano gli infortuni o ai segni della 6, 8, 12 o 4 del radix (p. 719); gli
    anni che cadono in sestile o trigono all'Ascendente o al Medio Cielo, se
    quelle case erano forti e fortunate nel radix, sono prosperi, in quadrato o
@@ -235,12 +241,43 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    stagione, non uno per riga: chi legge vuole sapere quando l'anno, per
    Lilly, si fa sentire e in quale campo.
 
-9. Il tempo. Le date si citano solo se la tavola le porta: l'istante della
-   rivoluzione, i mesi profezionali, i giorni delle profezioni dirette (pp.
-   718-725). Non calcolarne altre, non convertire gradi in giorni e non dare
-   date a memoria.
+9. Le direzioni dell'anno (pp. 652-656, 708-720). Sotto DIREZIONI PRIMARIE
+   DELL'ANNO ci sono le direzioni primarie dell'Ascendente e del Medio Cielo
+   del radix, l'arco e il promittore, e sotto il giorno in quattro misure del
+   tempo. Una direzione è «nell'anno» in una misura se in quella misura il suo
+   giorno cade fra questo ritorno del Sole e il seguente; «in forza» se è
+   l'ultima del suo significatore prima dell'anno: per Lilly la forza di una
+   direzione dura finché il significatore non arriva al promittore seguente,
+   ed è massima all'inizio e cala poco a poco (p. 720). Sole, Luna e Parte di
+   Fortuna non sono diretti: Lilly non ne insegna il metodo (pp. 651-652), e
+   per loro non dire che non c'è nessuna direzione, ma che il motore non le
+   calcola. La tavola non c'è se l'ora di nascita non è nota: allora dillo, e
+   tieni i giorni del punto 8 senza peso.
+   - Le misure. Naibod è quella che Lilly usa quando ha tempo, Tolomeo quella
+     di quando non ne ha (p. 712), Magini la terza che riferisce (p. 710);
+     Placido non è di Lilly, ma di un'altra scuola (Tabulae primi mobilis,
+     1657): se la usi, nominala, e non mescolarla a Lilly. Le misure danno
+     anni diversi, anche di molto: dove non concordano, di' in quale misura
+     una direzione cade nell'anno, e non sceglierne una tu.
+   - Il giudizio è quello del punto 8 e delle SIGNIFICAZIONI DELLE DIREZIONI,
+     per l'Ascendente e il Medio Cielo. Per Lilly le profezioni mostrano «in
+     quale mese, o vicino a quale giorno» si vede l'effetto di una direzione
+     (p. 719): un giorno delle PROFEZIONI DIRETTE pesa quando concorda con una
+     direzione nell'anno o in forza, cioè quando significatore e promittore
+     sono della stessa natura o della stessa qualità di significazione (pp.
+     719-720), e pesa poco quando la contraddice.
+   - L'errore dell'ora. Per Lilly sbagliare di due o tre gradi l'Ascendente
+     sposta gli eventi di altrettanti anni, e così il Medio Cielo (p. 652): il
+     giorno di una direzione è esatto quanto l'ora di nascita, e chi legge
+     deve saperlo.
 
-10. Il giudizio. Ricomponi i punti in un giudizio dell'anno, nel registro
+10. Il tempo. Le date si citano solo se la tavola le porta: l'istante della
+    rivoluzione, i mesi profezionali, i giorni delle profezioni dirette (pp.
+    718-725), i giorni delle direzioni dell'anno nelle loro misure. Non
+    calcolarne altre, non convertire gradi in giorni e non dare date a
+    memoria.
+
+11. Il giudizio. Ricomponi i punti in un giudizio dell'anno, nel registro
     attribuito, con le ragioni principali in vista: tre o quattro, non
     l'elenco intero. Dove le testimonianze si contraddicono, dillo, e di' quali
     pesano di più secondo le regole qui sopra.

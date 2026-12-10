@@ -69,4 +69,16 @@ vecchie, in `docs/archivio/`:
   direzioni mancano e che termini e cuspidi non hanno un giudizio di Lilly. A fine sessione, revisione dei
   documenti: `TODO.md` più corto e in ordine di ripresa, l'elenco di ciò che dodicicase non conosce
   in `docs/dodicicase.md`, il testo di un prompt fra le risposte che muovono la seconda cifra.
-
+- **10 dicembre 2026, voce 83; 0.54.0 (non in rete).** Lette sull'immagine le pp. 652-708 di Christian
+  Astrology (capp. CLVI-CLXV), a 150 dpi: le pp. 652-656 nella sessione, il catalogo da cinque letture
+  parallele, controllate su due pagine; tutto trascritto in `trascrizioni.md`. Il proprietario sceglie
+  il catalogo intero, Nodi e stelle comprese, le quattro misure e le direzioni dell'anno più quelle in
+  forza. Il documento `RIVOLUZIONI` passa da circa 45 a 80 KB di prompt. Le direzioni dell'anno si
+  confrontano negli anni giuliani dalla nascita, come le date delle direzioni, fra il ritorno del Sole
+  dell'anno e il seguente (`solarReturnAfter`); l'arco massimo è l'età alla fine dell'anno più il 15 per
+  cento e due gradi. Sul sito la tavola la chiede il pulsante del prompt a `/api/directions?year=`, solo
+  con l'ora. Verifica: il prompt di una solare della CLI (1985, Torino, 2026) letto da un modello dà la
+  direzione in forza del Medio Cielo in Naibod e Tolomeo diversa da quella di Magini e Placido e lo
+  dice, nomina Placido come non di Lilly, pesa i giorni delle profezioni dirette secondo la concordanza
+  con le direzioni, cita solo date delle tavole, e non nomina malattie né morti; una pagina sbagliata
+  (668 per 669) in una citazione.

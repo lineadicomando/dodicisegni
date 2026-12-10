@@ -2938,6 +2938,35 @@ export interface PrimaryDirection {
   dates: { ptolemy: string; naibod: string; maginus: string; placidus: string };
 }
 
+/** Una misura del tempo delle direzioni: le tre di Lilly e quella di Placido. */
+export type DirectionMeasure = keyof DirectionTimes;
+
+/**
+ * Una direzione primaria rispetto a un anno di rivoluzione: in quali misure il
+ * suo tempo cade nell'anno, e in quali è l'ultima del suo significatore prima
+ * che l'anno cominci, ancora in forza (Lilly, p. 720).
+ */
+export interface YearDirection extends PrimaryDirection {
+  inYear: DirectionMeasure[];
+  inForce: DirectionMeasure[];
+}
+
+/** Le direzioni primarie dell'anno che una rivoluzione solare apre. */
+export interface PrimaryDirectionsOfYear {
+  source: string;
+  note: string;
+  /** L'anno della rivoluzione solare. */
+  year: number;
+  /** Il ritorno del Sole che apre l'anno e quello che lo chiude, nel fuso di nascita. */
+  start: string;
+  end: string;
+  /** La misura di Magini per questo tema: gradi d'equatore per anno. */
+  maginusKey: number;
+  /** In ordine di significatore e d'arco. */
+  list: YearDirection[];
+  warnings: string[];
+}
+
 export interface PrimaryDirections {
   source: string;
   /** Che cosa non c'è e perché. */

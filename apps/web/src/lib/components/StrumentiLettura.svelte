@@ -35,8 +35,8 @@
      */
     tavola?: () => Promise<string>;
     /**
-     * Le tavole di una rivoluzione: il tema natale, la figura del ritorno e le
-     * profezioni dell'anno. Presenti, il prompt usa le istruzioni delle
+     * Le tavole di una rivoluzione: il tema natale, la figura del ritorno, le
+     * profezioni e le direzioni dell'anno. Presenti, il prompt usa le istruzioni delle
      * rivoluzioni, che leggono un anno e non una nascita, e per questo non
      * sono un valore di `Sistema`, come l'oraria.
      */
@@ -150,7 +150,7 @@
   {#if rivoluzione}
     <p>
       Copia un <strong>prompt già pronto</strong> (il tema natale, questa rivoluzione
-      e, con la solare, le profezioni dell'anno, più le istruzioni per giudicarle col
+      e, con la solare, le profezioni e le direzioni primarie dell'anno, più le istruzioni per giudicarle col
       metodo di Lilly) da incollare in ChatGPT, Claude o un altro assistente. Le tavole
       del prompt portano le dignità di Lilly, qualunque scuola sia scelta qui; la
       rivoluzione lunare le istruzioni la descrivono e non la giudicano. Questa pagina

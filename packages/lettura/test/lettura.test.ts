@@ -561,6 +561,27 @@ describe('il documento delle rivoluzioni', () => {
     expect(testo).toContain('non mescolarla a Lilly');
   });
 
+  it("porta le direzioni dell'anno e dice come pesano i giorni (voce 83)", () => {
+    expect(testo).toContain("DIREZIONI PRIMARIE DELL'ANNO");
+    expect(testo).toContain('ed è massima all\'inizio e cala poco a poco (p. 720)');
+    expect(testo).toContain('Placido non è di Lilly');
+    expect(testo).toContain('non sceglierne una tu');
+    expect(testo).toContain('i giorni delle direzioni dell\'anno nelle loro misure');
+    expect(testo).not.toContain('le direzioni primarie non ci sono');
+    expect(testo).not.toContain('Le direzioni primarie non sono in queste tavole');
+  });
+
+  it('mette le direzioni dell\'anno dopo le profezioni', () => {
+    const composto = letturaRivoluzioneDaIncollare({
+      natale: 'TEMA NATALE',
+      rivoluzione: 'RIVOLUZIONE SOLARE',
+      profezioni: 'PROFEZIONI —',
+      direzioni: "DIREZIONI PRIMARIE DELL'ANNO (LILLY) —",
+    });
+    expect(composto.indexOf("DIREZIONI PRIMARIE DELL'ANNO (LILLY) —")).toBeGreaterThan(composto.indexOf('PROFEZIONI —'));
+    expect(composto.endsWith("DIREZIONI PRIMARIE DELL'ANNO (LILLY) —\n")).toBe(true);
+  });
+
   it('mette il tema natale prima della rivoluzione, e le profezioni in fondo', () => {
     const composto = letturaRivoluzioneDaIncollare({
       natale: 'TEMA NATALE — 1985-09-20',

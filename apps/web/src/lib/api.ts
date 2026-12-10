@@ -555,8 +555,9 @@ export async function fetchProfectionsCompact(parameters: URLSearchParams): Prom
 }
 
 /**
- * Le tre tavole del prompt di una rivoluzione: il tema natale, la
- * rivoluzione e, con la solare, le profezioni dell'anno che apre.
+ * Le tavole del prompt di una rivoluzione: il tema natale, la rivoluzione e,
+ * con la solare, le profezioni dell'anno che apre e, con l'ora di nascita, le
+ * direzioni primarie che vi cadono o vi sono in forza.
  *
  * Tutte con le dignità di Lilly, qualunque scuola sia scelta a schermo: il
  * documento giudica con Lilly, e la forza dei pianeti la vuole da CONDIZIONI
@@ -573,12 +574,27 @@ export async function fetchTavoleRivoluzione(
   for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone']) {
     natale.delete(nome);
   }
-  const [tema, figura, profezioni] = await Promise.all([
+  // Le direzioni dell'anno vogliono la solare e l'ora di nascita.
+  const anno = rivoluzione.get('year');
+  const direzioni = giorno !== null && anno && natale.get('time') ? new URLSearchParams(natale) : null;
+  direzioni?.set('year', anno!);
+  const [tema, figura, profezioni, direzioniDellAnno] = await Promise.all([
     fetchChartCompact(natale),
     fetchReturnsCompact(rivoluzione),
     giorno === null ? Promise.resolve(undefined) : fetchProfectionsCompact(profectionParameters(rivoluzione, giorno)),
+    direzioni === null ? Promise.resolve(undefined) : fetchDirectionsCompact(direzioni),
   ]);
-  return { natale: tema, rivoluzione: figura, ...(profezioni === undefined ? {} : { profezioni }) };
+  return {
+    natale: tema,
+    rivoluzione: figura,
+    ...(profezioni === undefined ? {} : { profezioni }),
+    ...(direzioniDellAnno === undefined ? {} : { direzioni: direzioniDellAnno }),
+  };
+}
+
+/** Le direzioni primarie in forma compatta; con `year`, quelle dell'anno di una rivoluzione solare. */
+export async function fetchDirectionsCompact(parameters: URLSearchParams): Promise<string> {
+  return requestCompact('/api/directions', parameters, 'Direzioni non rilette');
 }
 
 /** I parametri di una rivoluzione con le dignità di Lilly: vedi `fetchTavoleRivoluzione`. */

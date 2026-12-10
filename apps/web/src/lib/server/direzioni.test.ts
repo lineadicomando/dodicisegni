@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import type { PrimaryDirections } from '@dodicisegni/core';
+import type { PrimaryDirections, PrimaryDirectionsOfYear } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
 import { GET } from '../../routes/api/directions/+server';
 
@@ -26,6 +26,31 @@ describe('/api/directions', () => {
     ['&maxArc=0', 'PARAMETRO_NON_VALIDO'],
     ['&maxArc=molti', 'PARAMETRO_NON_VALIDO'],
     ['&zodiac=siderale', 'ZODIACO_NON_TROPICALE'],
+  ])('rifiuta %s con %s', (query, code) => {
+    let sollevato: unknown;
+    try {
+      chiama(`${NATO}${query}`);
+    } catch (e) {
+      sollevato = e;
+    }
+    expect(sollevato).toMatchObject({ status: 400, body: { code } });
+  });
+
+  it("con year dà le direzioni dell'anno della rivoluzione solare (voce 83)", async () => {
+    const { directionsOfYear } = (await chiama(`${NATO}&year=2026`).json()) as { directionsOfYear: PrimaryDirectionsOfYear };
+    expect(directionsOfYear.year).toBe(2026);
+    expect(directionsOfYear.start.slice(0, 10)).toBe('2026-09-20');
+    expect(directionsOfYear.list.length).toBeGreaterThan(0);
+    expect(directionsOfYear.list.every((d) => d.inYear.length + d.inForce.length > 0)).toBe(true);
+
+    const compatta = await chiama(`${NATO}&year=2026&format=compact`).text();
+    expect(compatta).toContain("DIREZIONI PRIMARIE DELL'ANNO (LILLY) — rivoluzione solare 2026");
+  });
+
+  it.each([
+    ['&year=2026&maxArc=30', 'PARAMETRO_NON_VALIDO'],
+    ['&year=duemila', 'DATA_NON_VALIDA'],
+    ['&year=1985', 'DATA_NON_VALIDA'],
   ])('rifiuta %s con %s', (query, code) => {
     let sollevato: unknown;
     try {

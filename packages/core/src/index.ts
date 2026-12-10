@@ -38,8 +38,10 @@ export {
 } from './profezioni.js';
 export {
   computePrimaryDirections,
+  LILLY_DIRECTIONS_OF_YEAR_RULE,
   LILLY_PRIMARY_DIRECTIONS_NOTE,
   LILLY_PRIMARY_DIRECTIONS_SOURCE,
+  primaryDirectionsOfYear,
 } from './direzioni.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
 export {
@@ -302,6 +304,7 @@ export {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPrimaryDirectionsOfYearCompact,
   formatCompositeCompact,
   formatDavisonCompact,
   formatSynastryCompact,
@@ -437,8 +440,11 @@ export type {
   ProfectedPoint,
   DirectedProfection,
   DirectionTimes,
+  DirectionMeasure,
   PrimaryDirection,
   PrimaryDirections,
+  PrimaryDirectionsOfYear,
+  YearDirection,
   PlacidusFamiliarity,
   CompositeChart,
   DavisonChart,

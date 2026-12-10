@@ -207,11 +207,16 @@ export interface TavoleRivoluzione {
    * ha, e senza il documento non trova il signore dell'anno, ma lo dice.
    */
   profezioni?: string;
+  /**
+   * Le direzioni primarie dell'anno, di Ascendente e Medio Cielo. Solo con la
+   * solare e con l'ora di nascita, che le direzioni vogliono.
+   */
+  direzioni?: string;
 }
 
 /**
  * Le istruzioni delle rivoluzioni e le tavole: il tema natale, la
- * rivoluzione, le profezioni.
+ * rivoluzione, le profezioni, le direzioni dell'anno.
  *
  * Il tema natale viene prima perché il documento lo chiama radix e lo usa per
  * primo: Lilly giudica la rivoluzione confrontandola con la nascita (p. 736),
@@ -227,5 +232,6 @@ export function letturaRivoluzioneDaIncollare(
     : '';
   const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
   const profezioni = tavole.profezioni ? `\n\n${tavole.profezioni}` : '';
-  return `${RIVOLUZIONI}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${profezioni}\n`;
+  const direzioni = tavole.direzioni ? `\n\n${tavole.direzioni}` : '';
+  return `${RIVOLUZIONI}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${profezioni}${direzioni}\n`;
 }

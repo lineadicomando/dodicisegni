@@ -5,7 +5,15 @@ import { normalize360 } from './math.js';
 import { placidusYears } from './placido.js';
 import { LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { julianDayToISO } from './roots.js';
-import type { NatalChart, PrimaryDirection, PrimaryDirections } from './types.js';
+import { solarReturnAfter } from './rivoluzioni.js';
+import type {
+  DirectionMeasure,
+  NatalChart,
+  PrimaryDirection,
+  PrimaryDirections,
+  PrimaryDirectionsOfYear,
+  YearDirection,
+} from './types.js';
 
 /**
  * Le direzioni primarie come Lilly le insegna (*Christian Astrology*, 1647).
@@ -157,5 +165,84 @@ export function computePrimaryDirections(
     maxArc,
     list,
     warnings,
+  };
+}
+
+export const LILLY_DIRECTIONS_OF_YEAR_RULE =
+  "le direzioni il cui tempo cade fra il ritorno del Sole che apre l'anno e quello che lo chiude, in almeno una " +
+  "misura; e, per ogni significatore e ogni misura, l'ultima prima dell'anno, che per Lilly è ancora in forza " +
+  'finché il significatore non arriva al promittore seguente, più forte all\'inizio (p. 720)';
+
+const MISURE: readonly DirectionMeasure[] = ['naibod', 'ptolemy', 'maginus', 'placidus'];
+
+/**
+ * Le direzioni primarie dell'anno che la rivoluzione solare di `year` apre.
+ *
+ * Per Lilly le profezioni valgono quando concordano con una direzione in corso
+ * (p. 719), e una direzione resta in forza finché il significatore non arriva
+ * al promittore seguente (p. 720): l'anno porta quelle il cui tempo vi cade e,
+ * per ogni significatore, l'ultima di prima. Le misure sono le quattro di
+ * `computePrimaryDirections`, accanto: Tolomeo, Magini e Naibod sono di
+ * Lilly, Placido no, e la tavola lo dice. I tempi si confrontano negli anni
+ * giuliani dalla nascita, come le date delle direzioni.
+ */
+export function primaryDirectionsOfYear(
+  natal: NatalChart,
+  year: number,
+  options: { ephemerisPath?: string } = {},
+): PrimaryDirectionsOfYear {
+  const birthYear = Number(natal.input.date.slice(0, 4));
+  if (!Number.isInteger(year) || year <= birthYear || year > 9999) {
+    throw new ChartError(
+      'DATA_NON_VALIDA',
+      `Le direzioni dell'anno vogliono un anno intero dopo quello di nascita (${birthYear}), al più 9999.`,
+    );
+  }
+  const sun = natal.bodies.find((body) => body.id === 'sole');
+  if (!sun) throw new ChartError('CORPO_SCONOSCIUTO', "Le direzioni dell'anno vogliono il Sole fra i corpi del tema.");
+
+  const jd = natal.time.julianDayUT;
+  const context = initEphemeris(options.ephemerisPath);
+  const inizio = solarReturnAfter(natal, sun.longitude, year - birthYear, context);
+  const fine = solarReturnAfter(natal, sun.longitude, year - birthYear + 1, context);
+  const da = (inizio - jd) / 365.25;
+  const a = (fine - jd) / 365.25;
+
+  // L'arco più lungo che può cadere nell'anno, nella misura più lenta: Magini
+  // va da 57' a 61' per anno, Placido col Sole fino a 1°6'; con il quindici per cento
+  // e due gradi non ne resta fuori nessuno.
+  const maxArc = Math.min(180, a * 1.15 + 2);
+  const tutte = computePrimaryDirections(natal, { maxArc, ...options });
+
+  const inAnno = new Map<PrimaryDirection, DirectionMeasure[]>();
+  const inForza = new Map<PrimaryDirection, DirectionMeasure[]>();
+  for (const significator of ['medio-cielo', 'ascendente'] as const) {
+    const sue = tutte.list.filter((d) => d.significator === significator);
+    for (const misura of MISURE) {
+      let ultima: PrimaryDirection | undefined;
+      for (const d of sue) {
+        const anni = d.years[misura];
+        if (anni >= da && anni < a) inAnno.set(d, [...(inAnno.get(d) ?? []), misura]);
+        else if (anni < da && (!ultima || anni > ultima.years[misura])) ultima = d;
+      }
+      if (ultima) inForza.set(ultima, [...(inForza.get(ultima) ?? []), misura]);
+    }
+  }
+
+  const list: YearDirection[] = tutte.list.flatMap((d) => {
+    const inYear = inAnno.get(d) ?? [];
+    const inForce = inForza.get(d) ?? [];
+    return inYear.length + inForce.length > 0 ? [{ ...d, inYear, inForce }] : [];
+  });
+
+  return {
+    source: tutte.source,
+    note: `${tutte.note} Quali entrano: ${LILLY_DIRECTIONS_OF_YEAR_RULE}.`,
+    year,
+    start: julianDayToISO(inizio, natal.input.timezone),
+    end: julianDayToISO(fine, natal.input.timezone),
+    maginusKey: tutte.maginusKey,
+    list,
+    warnings: tutte.warnings,
   };
 }

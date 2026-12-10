@@ -655,6 +655,8 @@ describe('superficie MCP', () => {
     // Le dignità di Lilly in tutte e due le figure: il documento ne prende la forza.
     expect(testo.split('CONDIZIONI (LILLY)').length - 1).toBeGreaterThanOrEqual(3);
     expect(testo).toContain('PROFEZIONI DIRETTE (LILLY)');
+    // Con l'ora, le direzioni primarie dell'anno in fondo (voce 83).
+    expect(testo.indexOf("DIREZIONI PRIMARIE DELL'ANNO (LILLY) — rivoluzione solare 2026")).toBeGreaterThan(profezioni);
     expect(allegati(result)).toHaveLength(2);
     expect(testo).toContain('- La ruota della rivoluzione: allegata a questo messaggio');
     expect(testo).toContain('- La figura di Lilly della rivoluzione: allegata a questo messaggio');
@@ -675,6 +677,13 @@ describe('superficie MCP', () => {
     });
     expect(sbagliata.messages).toHaveLength(1);
     expect(testoDi(sbagliata.messages[0]?.content)).toMatch(/^year vale per la rivoluzione solare/);
+
+    const senzaOra = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { date: '1968-03-12', location_id: String(ROMA_ID), kind: 'solare', year: '2026' },
+    });
+    expect(testoDi(senzaOra.messages[0]?.content)).toContain('PROFEZIONI —');
+    expect(testoDi(senzaOra.messages[0]?.content)).not.toContain("DIREZIONI PRIMARIE DELL'ANNO (LILLY) —");
 
     const case_ = await client.getPrompt({
       name: 'lettura_rivoluzione',

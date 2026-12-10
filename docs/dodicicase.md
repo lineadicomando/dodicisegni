@@ -12,7 +12,10 @@ pannello è la voce 23 del suo `TODO.md`.
 - le rotte `/api/returns`, `/api/profections` (con `directions=true` e i quattro angoli di Valente),
   `/api/directions`, `/api/placidus`, `/api/composite`, `/api/synastry`, `/api/davison`,
   `/api/horary/wheel`;
-- i prompt per un'AI con gli indirizzi (0.48.0-0.50.0), il prompt MCP `lettura_rivoluzione` (0.52.0)
-  e il giudizio dei giorni delle profezioni dirette (0.53.0).
+- `/api/directions?year=`, le direzioni primarie dell'anno di una rivoluzione solare
+  (`directionsOfYear`, 0.54.0);
+- i prompt per un'AI con gli indirizzi (0.48.0-0.50.0), il prompt MCP `lettura_rivoluzione` (0.52.0),
+  il giudizio dei giorni delle profezioni dirette (0.53.0) e quello delle direzioni, con la loro tavola
+  (0.54.0).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.

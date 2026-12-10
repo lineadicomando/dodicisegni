@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeNatalChart } from '../src/chart.js';
-import { computePrimaryDirections } from '../src/direzioni.js';
+import { computePrimaryDirections, primaryDirectionsOfYear } from '../src/direzioni.js';
 import { ChartError } from '../src/errors.js';
 import { degreeInSign, signOf } from '../src/math.js';
 import type { BirthData, BodyId, NatalChart, PrimaryDirection } from '../src/types.js';
@@ -112,5 +112,64 @@ describe('le direzioni primarie di Lilly', () => {
     const siderale = computeNatalChart(MERCANTE, { zodiac: 'siderale' });
     expect(() => computePrimaryDirections(siderale)).toThrow(/tropicale/);
     expect(() => computePrimaryDirections(mercanteDiLilly(), { maxArc: 0 })).toThrow(ChartError);
+  });
+});
+
+describe("le direzioni dell'anno di una rivoluzione", () => {
+  const natal = mercanteDiLilly();
+  const anno = primaryDirectionsOfYear(natal, 1628);
+  const tutte = computePrimaryDirections(natal, { maxArc: 30 });
+  const giorno = (iso: string): string => iso.slice(0, 10);
+
+  it("portano l'Ascendente ai termini di Marte di p. 709 nell'anno in cui cade, in ogni misura che ce lo mette", () => {
+    // Undici anni e undici mesi con Tolomeo (p. 709): nell'anno che il ritorno del 1627 apre.
+    const del1627 = primaryDirectionsOfYear(natal, 1627);
+    const termine = del1627.list.find(
+      (d) => d.significator === 'ascendente' && d.promittor.label === 'termine di Marte in capricorno',
+    );
+    expect(termine?.inYear).toContain('ptolemy');
+  });
+
+  it("mettono nell'anno solo le direzioni che vi cadono, misura per misura", () => {
+    for (const d of anno.list) {
+      for (const misura of d.inYear) {
+        expect(giorno(d.dates[misura]) >= giorno(anno.start)).toBe(true);
+        expect(giorno(d.dates[misura]) <= giorno(anno.end)).toBe(true);
+      }
+      expect(d.inYear.length + d.inForce.length).toBeGreaterThan(0);
+    }
+    // E non ne lasciano fuori nessuna.
+    for (const d of tutte.list) {
+      for (const misura of ['naibod', 'ptolemy', 'maginus', 'placidus'] as const) {
+        const dentro = giorno(d.dates[misura]) > giorno(anno.start) && giorno(d.dates[misura]) < giorno(anno.end);
+        if (!dentro) continue;
+        const riga = anno.list.find((r) => r.significator === d.significator && r.promittor.label === d.promittor.label);
+        expect(riga?.inYear).toContain(misura);
+      }
+    }
+  });
+
+  it('danno in forza, per ogni significatore e ogni misura, una direzione sola: l\'ultima prima dell\'anno (p. 720)', () => {
+    for (const significator of ['ascendente', 'medio-cielo'] as const) {
+      for (const misura of ['naibod', 'ptolemy', 'maginus', 'placidus'] as const) {
+        const inForza = anno.list.filter((d) => d.significator === significator && d.inForce.includes(misura));
+        expect(inForza).toHaveLength(1);
+        const [ultima] = inForza;
+        expect(giorno(ultima!.dates[misura]) < giorno(anno.start)).toBe(true);
+        const dopo = tutte.list.filter(
+          (d) =>
+            d.significator === significator &&
+            d.years[misura] > ultima!.years[misura] &&
+            giorno(d.dates[misura]) < giorno(anno.start),
+        );
+        expect(dopo).toEqual([]);
+      }
+    }
+  });
+
+  it("vogliono un anno dopo quello di nascita, e l'ora", () => {
+    expect(() => primaryDirectionsOfYear(natal, 1616)).toThrow(ChartError);
+    const senzaOra = computeNatalChart({ ...MERCANTE, time: undefined }, { houseSystem: 'regiomontano' });
+    expect(() => primaryDirectionsOfYear(senzaOra, 1628)).toThrow(/ora di nascita/);
   });
 });

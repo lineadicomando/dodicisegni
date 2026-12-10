@@ -49,6 +49,7 @@ import {
   formatReturnCompact,
   formatProfectionsCompact,
   formatPrimaryDirectionsCompact,
+  formatPrimaryDirectionsOfYearCompact,
   formatCompositeCompact,
   formatDavisonCompact,
   formatSynastryCompact,
@@ -82,7 +83,7 @@ import { NATAL_ORB_CONVENTIONS } from './orbite.js';
 import { computeSky } from './sky.js';
 import { computeReturn } from './rivoluzioni.js';
 import { computeProfections, profezioniDellaRivoluzione } from './profezioni.js';
-import { computePrimaryDirections } from './direzioni.js';
+import { computePrimaryDirections, primaryDirectionsOfYear } from './direzioni.js';
 import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
 import { computeComposite } from './composito.js';
 import { computeDavison } from './davison.js';
@@ -1682,6 +1683,13 @@ function printReturn(
         natal,
         profezioniDellaRivoluzione(natal, ret, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
       );
+      // Le direzioni vogliono l'ora: senza, il documento dice che non ci sono.
+      if (natal.angles && natal.houses.length === 12 && request.year !== undefined) {
+        tavole.direzioni = formatPrimaryDirectionsOfYearCompact(
+          natal,
+          primaryDirectionsOfYear(natal, request.year, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
+        );
+      }
     }
     process.stdout.write(letturaRivoluzioneDaIncollare(tavole, opzioni));
     return 0;

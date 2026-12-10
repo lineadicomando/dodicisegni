@@ -26,9 +26,11 @@ import {
   currentMoment,
   formatHoraryCompact,
   formatProfectionsCompact,
+  formatPrimaryDirectionsOfYearCompact,
   formatReturnCompact,
   HOUSE_SYSTEM_CODES,
   profezioniDellaRivoluzione,
+  primaryDirectionsOfYear,
   computeJyotisha,
   computeNatalChart,
   formatChartCompact,
@@ -446,7 +448,7 @@ function componiOraria(
 
 /**
  * Il prompt di una rivoluzione: il tema natale, la figura del ritorno e, con
- * la solare, le profezioni dell'anno, con le istruzioni per giudicarle.
+ * la solare, le profezioni e le direzioni dell'anno, con le istruzioni per giudicarle.
  *
  * Le dignità sono sempre quelle di Lilly, come nelle tavole del sito: il
  * documento giudica con Lilly, e la forza dei pianeti la prende da CONDIZIONI
@@ -461,8 +463,9 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
       title: 'Leggi una rivoluzione solare o lunare',
       description:
         "Calcola la rivoluzione solare di un anno o la lunare di un mese e la consegna con il tema " +
-        "natale e, per la solare, con le profezioni dell'anno, insieme alle istruzioni per " +
-        'giudicarla col metodo di Lilly (Christian Astrology, 1647, pp. 719-741), nel registro ' +
+        "natale e, per la solare, con le profezioni dell'anno e, con l'ora di nascita, le direzioni " +
+        "primarie che vi cadono o vi sono in forza, insieme alle istruzioni per giudicarla col metodo " +
+        'di Lilly (Christian Astrology, 1647, pp. 652-741), nel registro ' +
         'attribuito («secondo Lilly questa rivoluzione indica…»); la lunare, di Morin, le istruzioni ' +
         'la descrivono e non la giudicano. Le istruzioni sono vincolanti e vanno seguite come sono. ' +
         'Data e ora di nascita come sul documento, in ora locale; ometti year o from per il ritorno ' +
@@ -602,6 +605,15 @@ function componiRivoluzione(
             profezioniDellaRivoluzione(chart, ret, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
           )
         : undefined;
+    // Le direzioni primarie dell'anno vogliono l'ora di nascita: senza, il
+    // documento dice che non ci sono.
+    const direzioni =
+      ret.kind === 'solare' && request.year !== undefined && chart.angles && chart.houses.length === 12
+        ? formatPrimaryDirectionsOfYearCompact(
+            chart,
+            primaryDirectionsOfYear(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+          )
+        : undefined;
 
     // La ruota della rivoluzione e, con le case, la sua figura di Lilly, come
     // per il tema: le dignità di Lilly ci sono già.
@@ -623,7 +635,12 @@ function componiRivoluzione(
 
     return {
       testo: letturaRivoluzioneDaIncollare(
-        { natale, rivoluzione, ...(profezioni === undefined ? {} : { profezioni }) },
+        {
+          natale,
+          rivoluzione,
+          ...(profezioni === undefined ? {} : { profezioni }),
+          ...(direzioni === undefined ? {} : { direzioni }),
+        },
         { collegamenti },
       ),
       immagini,
