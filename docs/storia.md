@@ -85,6 +85,7 @@ porta il nome del file.
 | 78, `78-collegamenti-nei-prompt.md` | `6850827` |
 | 75, `75-lettura-delle-rivoluzioni.md` | `62a5ea9` |
 | 82, `82-giorni-delle-profezioni-dirette.md` | `75edafe` |
+| 83, `83-significazioni-delle-direzioni.md` | `d289543` |
 
 ## Le versioni
 
