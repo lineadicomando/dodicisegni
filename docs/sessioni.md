@@ -93,3 +93,14 @@ vecchie, in `docs/archivio/`:
   lascia la decisione alla coppia con Davison p. 45, dichiara sue le osservazioni che incrociano le
   scuole, non calcola gli aspetti fra il tema di relazione e i natali e chiede il tipo di rapporto
   prima del passo 1 di Hand. Il pulsante provato nel browser.
+- **10 dicembre 2026, deploy della 0.54.1 e voce 77; 0.54.2 (non in rete).** La 0.54.1 in rete dopo i
+  controlli di GitHub. Letta sulle immagini da un agente l'introduzione di Hand, *Planets in Transit*
+  (pp. 3-32, e le aperture dei capitoli di Sole, Luna, Venere, Marte e Saturno), controllata su quattro
+  pagine (11, 13, 24, 179); la Rule 2 è a p. 24, non a p. 18 come diceva la scheda dall'OCR. Il prompt
+  di un transito con dodici mesi di passaggi è di circa 55 KB. Verifica: il prompt della CLI (Torino
+  1985, transiti del 10 dicembre 2026) letto da un modello con «quando cambiare lavoro?» rifiuta il
+  «momento giusto» con Hand p. 3, cita diciannove date tutte nella tavola, tiene Lilly in una sezione
+  sua senza giorni fortunati e dice che Hand non tratta i Nodi; ha però dato a Hand un peso maggiore
+  di Ascendente e Medio Cielo e esteso la regola di Lilly a Venere sul Medio Cielo, e il documento ora
+  lo vieta. Il pulsante provato nel browser; il ripiego a tre mesi provato sulla rotta (1163 righe in
+  dodici mesi con gli aspetti minori).

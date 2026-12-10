@@ -555,3 +555,22 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima del
   disegni (il composito non ha una ruota), con le case di Placido e Koch e le orbite del libro. La CLI dà
   lo stesso testo da `--sinastria`, `--composito` o `--davison` con `--lettura`. La riga accanto al
   pulsante e l'informativa dicono che il prompt porta la nascita di due persone.
+
+- **Il prompt dei transiti legge con Hand e con Lilly, separati, e cita solo le date della tavola.**
+  Voce 77, 10 dicembre 2026 (0.54.2). Il documento `TRANSITI` (`lettura`, fuori da `SISTEMI`) riassume
+  con le pagine Hand, *Planets in Transit* (1976): il transito come segno e non causa (pp. 3-13), le
+  coppie facili e difficili (pp. 11-13), le regole del tempo (Rule 1, 3, 5 e 6, pp. 23-27), i tripli
+  passaggi e le stazioni (pp. 31-32), le durate dei capitoli (pp. 47, 48, 95, 179); accanto, Lilly
+  p. 741, i giorni dei transiti sul radix, descritti per che cosa sono adatti e non come fortunati, e
+  solo nei casi che nomina. Il catalogo di Hand non è riassunto, e non si cita a memoria; dei Nodi in
+  transito Hand non dice niente. **L'orbita**: la tavola usa il grado che Astrodienst attribuisce a
+  Hand, ma nel libro un'orbita non esiste (Rule 2, p. 24): il documento dice che le finestre sono un
+  intervallo di calcolo e non la durata di un effetto. La correzione per la precessione di Hand (pp.
+  29-30) non si fa, e il modello non la fa. Il prompt porta il tema natale e, dal pulsante, dalla CLI
+  con `--transits` e dal prompt MCP `lettura_transiti`, il quadro dell'istante più i passaggi dei
+  dodici mesi (tre, sul sito, se con gli aspetti minori passano le mille righe della forma compatta);
+  `--passages` e `--attivi` portano la loro tavola. **Nessun indirizzo**, come le relazioni: aprire
+  `/api/transits` agli agenti cambierebbe `robots.txt` e muoverebbe la seconda cifra, e si può fare a
+  parte. Niente pulsante nel siderale: le istruzioni sono tropicali. La descrizione di
+  `compute_transits`, che vieta di dire che cosa accadrà e quando, resta: vale per il tool, il prompt ha
+  le sue istruzioni.

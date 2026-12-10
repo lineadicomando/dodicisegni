@@ -87,6 +87,7 @@ porta il nome del file.
 | 82, `82-giorni-delle-profezioni-dirette.md` | `75edafe` |
 | 83, `83-significazioni-delle-direzioni.md` | `d289543` |
 | 76, `76-lettura-delle-relazioni.md` | `3547050` |
+| 77, `77-lettura-dei-transiti.md` | `29e5b71` |
 
 ## Le versioni
 
