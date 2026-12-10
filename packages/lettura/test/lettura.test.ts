@@ -6,12 +6,14 @@ import {
   letturaOrariaDaIncollare,
   letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
+  letturaTransitiDaIncollare,
   SISTEMI,
   type Collegamenti,
 } from '../src/lettura.js';
 import { ORARIA } from '../src/oraria.js';
 import { RELAZIONI } from '../src/relazioni.js';
 import { RIVOLUZIONI } from '../src/rivoluzioni.js';
+import { TRANSITI } from '../src/transiti.js';
 import { collegamentiRivoluzione } from '../src/collegamenti.js';
 
 const TEMA = 'TEMA NATALE — 1985-09-20 08:40 (Europe/Rome, UTC+02:00)\n\nCORPI\nSole 27°15\' Ver';
@@ -147,6 +149,7 @@ describe('ogni documento di lettura', () => {
     ['oraria', ORARIA],
     ['rivoluzioni', RIVOLUZIONI],
     ['relazioni', RELAZIONI],
+    ['transiti', TRANSITI],
   ];
 
   /** Quelli che leggono una nascita e basta: descrivono, non prevedono. */
@@ -159,7 +162,7 @@ describe('ogni documento di lettura', () => {
   const GIUDICANTI = DOCUMENTI.filter(([nome]) => !(SISTEMI as readonly string[]).includes(nome));
 
   it('i documenti che giudicano sono tutti quelli fuori dai sistemi', () => {
-    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni', 'relazioni']);
+    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni', 'relazioni', 'transiti']);
   });
 
   it.each(DOCUMENTI)('%s vieta di ricalcolare i dati', (_, testo) => {
@@ -704,5 +707,58 @@ describe('il documento delle relazioni', () => {
     );
     expect(indici.every((indice) => indice > -1)).toBe(true);
     expect([...indici].sort((a, b) => a - b)).toEqual(indici);
+  });
+});
+
+describe('il documento dei transiti', () => {
+  const testo = TRANSITI.replace(/\s+/g, ' ');
+
+  it('non è uno dei sistemi del tema natale', () => {
+    expect(SISTEMI).not.toContain('transiti');
+  });
+
+  it('cita le date solo dalla tavola', () => {
+    expect(testo).toContain('Le date si citano solo se la tavola le porta');
+    expect(testo).toContain('non convertire gradi in giorni');
+    expect(testo).toContain('non calcolarlo');
+  });
+
+  it('tiene separati i due autori, con le pagine', () => {
+    expect(testo).toContain('Gli autori sono due, e restano separati');
+    expect(RELAZIONI).not.toBe(TRANSITI);
+    for (const sezione of ["HAND: CHE COS'È UN TRANSITO", 'HAND: FACILI E DIFFICILI', 'HAND: IL TEMPO', "LILLY: I TRANSITI DELL'ANNO"]) {
+      expect(TRANSITI).toContain(`\n\n${sezione}\n\n`);
+    }
+    expect(testo).toContain('(cap. CLXXIIII, p. 741)');
+  });
+
+  it("dice che l'orbita della tavola non è di Hand", () => {
+    // Rule 2, p. 24: a rigore un'orbita non esiste; il grado del motore viene
+    // da Astrodienst.
+    expect(testo).toContain("a rigore un'orbita non esiste (Rule 2, p. 24)");
+    expect(testo).toContain('non la durata di un effetto');
+  });
+
+  it('non attribuisce a Hand il catalogo che non riassume', () => {
+    expect(testo).toContain('quel catalogo qui non è riassunto. Non citarlo a memoria');
+    expect(testo).toContain('Hand non tratta i Nodi in transito');
+  });
+
+  it('descrive i giorni di Lilly senza farne giorni fortunati', () => {
+    expect(testo).toContain('Non come un giorno fortunato o sfortunato');
+    expect(testo).toContain('Sono i soli casi che nomina: non estenderli');
+  });
+
+  it('mette le istruzioni, poi il tema, poi le tavole del periodo', () => {
+    const composto = letturaTransitiDaIncollare(
+      { natale: 'TEMA X', transiti: 'QUADRO Y', passaggi: 'PASSAGGI Z' },
+      { repository: 'https://esempio.it/src' },
+    );
+    const indici = ['Il registro è attribuito', 'https://esempio.it/src', '\n\nTEMA X', '\n\nQUADRO Y', '\n\nPASSAGGI Z'].map((voce) =>
+      composto.indexOf(voce),
+    );
+    expect(indici.every((indice) => indice > -1)).toBe(true);
+    expect([...indici].sort((a, b) => a - b)).toEqual(indici);
+    expect(letturaTransitiDaIncollare({ natale: 'TEMA X', attivi: 'ATTIVI W' })).toContain('TEMA X\n\nATTIVI W\n');
   });
 });

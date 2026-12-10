@@ -27,6 +27,7 @@ import {
   letturaDaIncollare,
   letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
+  letturaTransitiDaIncollare,
   origineRaggiungibile,
   SISTEMI,
   type OpzioniLettura,
@@ -241,8 +242,8 @@ ${VEDICA ? USAGE_VEDICA : ''}  --fortuna <formula>   Parte di Fortuna: settore (
   --json                Stampa il JSON completo invece della tabella compatta
   --lettura             Stampa il tema preceduto dalle istruzioni per farlo
                         interpretare: si incolla in un assistente. Per il tema
-                        natale, con --rivoluzione e con le relazioni, e non si
-                        combina con --json
+                        natale, con --rivoluzione, con le relazioni e coi
+                        transiti, e non si combina con --json
 ${VEDICA ? USAGE_SISTEMA : ''}  --repository <url>    Indirizzo del sorgente, per la riga di provenienza in
                         fondo a --lettura. Omesso, la riga non compare
   --origine <url>       Indirizzo di un sito dodicisegni raggiungibile da fuori,
@@ -293,6 +294,12 @@ Passaggi
                         stretti ai bordi, e le perfezioni che ci cadono dentro.
                         Anche quelli che non si perfezionano mai. Con --from,
                         --to e --moon come sopra
+  --lettura             Con --transits, --passages o --attivi: il tema natale e
+                        la tavola, preceduti dalle istruzioni per leggerli con
+                        Hand (Planets in Transit, 1976) e Lilly (Christian
+                        Astrology, p. 741) nel registro attribuito, citando
+                        solo le date della tavola. Con --transits porta anche
+                        i passaggi dei dodici mesi dal giorno. Niente --origine
 
 Cielo
   --sky                 Il cielo di un istante, senza nessun tema natale.
@@ -672,8 +679,8 @@ function main(argv: string[]): number {
     }
   }
 
-  // La lettura vale per il tema natale e per la rivoluzione, che hanno un
-  // documento ciascuno. Su un elenco di transiti o su un calendario di ore
+  // La lettura vale per il tema natale, la rivoluzione, le relazioni e i
+  // transiti, che hanno un documento ciascuno. Su un elenco di transiti o su un calendario di ore
   // planetarie le istruzioni non hanno appiglio, e un modello a cui
   // arrivassero lo stesso riempirebbe il vuoto. Gli altri comandi la rifiutano
   // per la tavola di `cli-opzioni.ts`.
@@ -684,12 +691,10 @@ function main(argv: string[]): number {
       );
       return 2;
     }
-    const altrove = (['transits', 'passages', 'attivi', 'sky', 'events', 'elezione'] as const).filter(
-      (key) => values[key],
-    );
+    const altrove = (['sky', 'events', 'elezione'] as const).filter((key) => values[key]);
     if (altrove.length > 0) {
       process.stderr.write(
-        `--lettura vale solo per il tema natale, non con ${altrove
+        `--lettura vale per una nascita, non con ${altrove
           .map((key) => `--${key}`)
           .join(', ')}.\n`,
       );
@@ -1261,6 +1266,11 @@ function main(argv: string[]): number {
     if (values.moon) passageOptions.bodies = [...DEFAULT_PASSAGE_BODIES, 'luna'];
 
     const { transits, warnings, orbConvention } = findActiveTransits(chart, range, passageOptions);
+    if (values.lettura) {
+      const attivi = formatActiveTransitsCompact(chart, transits, range, orbConvention, warnings);
+      process.stdout.write(letturaTransitiDaIncollare({ natale: formatChartCompact(chart), attivi }, opzioniDeiTransiti(values)));
+      return 0;
+    }
     process.stdout.write(
       values.json
         ? `${JSON.stringify({ chart, range, orbConvention, transits, warnings }, null, 2)}\n`
@@ -1276,6 +1286,11 @@ function main(argv: string[]): number {
     if (values.moon) passageOptions.bodies = [...DEFAULT_PASSAGE_BODIES, 'luna'];
 
     const { passages, warnings, orbConvention } = findTransitPassages(chart, range, passageOptions);
+    if (values.lettura) {
+      const passaggi = formatPassagesCompact(chart, passages, range, orbConvention, warnings);
+      process.stdout.write(letturaTransitiDaIncollare({ natale: formatChartCompact(chart), passaggi }, opzioniDeiTransiti(values)));
+      return 0;
+    }
     process.stdout.write(
       values.json
         ? `${JSON.stringify({ chart, range, orbConvention, passages, warnings }, null, 2)}\n`
@@ -1386,6 +1401,26 @@ function main(argv: string[]): number {
   }
 
   const transits = computeTransits(chart, moment, transitOptions);
+
+  if (values.lettura) {
+    // Come sulla pagina: il quadro dell'istante e il calendario dei dodici
+    // mesi che ne partono, perché il documento cita solo date della tavola.
+    const range = passageRange({ from: transits.input.date, 'transit-tz': transits.input.timezone }, birth.timezone);
+    const passageOptions: PassageOptions = { minorAspects: values.minor };
+    if (values.ephe) passageOptions.ephemerisPath = values.ephe;
+    const { passages, warnings, orbConvention } = findTransitPassages(chart, range, passageOptions);
+    process.stdout.write(
+      letturaTransitiDaIncollare(
+        {
+          natale: formatChartCompact(chart),
+          transiti: formatTransitsCompact(chart, transits),
+          passaggi: formatPassagesCompact(chart, passages, range, orbConvention, warnings),
+        },
+        opzioniDeiTransiti(values),
+      ),
+    );
+    return 0;
+  }
 
   // Con i transiti la ruota diventa una bi-ruota: i transitanti fuori, e al
   // centro i loro aspetti al tema invece di quelli interni al tema.
@@ -2159,4 +2194,9 @@ function orbiteDiDavison(values: Readonly<Record<string, string | boolean | unde
     orbite[chiave] = numero;
   }
   return orbite;
+}
+
+/** La riga di provenienza del prompt dei transiti, se chiesta. */
+function opzioniDeiTransiti(values: { repository?: string | undefined }): { repository?: string } {
+  return values.repository ? { repository: values.repository } : {};
 }

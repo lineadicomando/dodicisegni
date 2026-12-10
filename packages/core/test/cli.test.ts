@@ -430,6 +430,34 @@ describe('--lettura con una relazione', () => {
   });
 });
 
+describe('--lettura con i transiti', () => {
+  it('con --transits porta il tema, il quadro e i passaggi dei dodici mesi', async () => {
+    const { out, codice } = await cli(...NASCITA, '--transits', '--on', '2026-12-10', '--lettura');
+    expect(codice).toBe(0);
+    const ordine = ['\nTEMA NATALE —', '\nTRANSITI — 2026-12-10', '\nPASSAGGI — dal 2026-12-10 al 2027-12-10'].map((voce) =>
+      out.indexOf(voce),
+    );
+    expect(ordine.every((indice) => indice > -1)).toBe(true);
+    expect([...ordine].sort((a, b) => a - b)).toEqual(ordine);
+  });
+
+  it('con --passages e con --attivi porta la sua tavola sotto il tema', async () => {
+    const passaggi = await cli(...NASCITA, '--passages', '--from', '2027-01-01', '--to', '2027-03-01', '--lettura');
+    expect(passaggi.codice).toBe(0);
+    expect(passaggi.out.indexOf('\nPASSAGGI — dal 2027-01-01')).toBeGreaterThan(passaggi.out.indexOf('\nTEMA NATALE —'));
+    const attivi = await cli(...NASCITA, '--attivi', '--from', '2027-01-01', '--to', '2027-03-01', '--lettura');
+    expect(attivi.codice).toBe(0);
+    expect(attivi.out.indexOf('\nTRANSITI ATTIVI —')).toBeGreaterThan(attivi.out.indexOf('\nTEMA NATALE —'));
+  });
+
+  it('non porta indirizzi, e non si legge nel siderale', async () => {
+    const origine = await cli(...NASCITA, '--transits', '--lettura', '--origine', 'https://esempio.it');
+    expect(origine.codice).toBe(2);
+    const siderale = await cli(...NASCITA, '--transits', '--lettura', '--zodiaco', 'siderale');
+    expect(siderale.codice).toBe(2);
+  });
+});
+
 describe('--oraria con --ruota', () => {
   it('salva la ruota del tema orario, con la Parte di Fortuna di Lilly', async () => {
     const file = join(cartella, 'ruota-oraria.svg');

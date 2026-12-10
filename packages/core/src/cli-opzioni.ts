@@ -16,8 +16,8 @@ const ARCO = ['from', 'to', 'moon'];
 
 const COMANDI = {
   '': [...TEMA, ...DISEGNO, 'dignita', 'figura', 'antiscia', 'lettura', 'sistema', 'repository', 'origine'],
-  '--transits': [...TEMA, ...DISEGNO, 'transits', 'on', 'at', 'transit-tz', 'transit-lat', 'transit-lon'],
-  '--passages': [...TEMA, ...ARCO, 'passages', 'transit-tz'],
+  '--transits': [...TEMA, ...DISEGNO, 'transits', 'on', 'at', 'transit-tz', 'transit-lat', 'transit-lon', 'lettura', 'repository'],
+  '--passages': [...TEMA, ...ARCO, 'passages', 'transit-tz', 'lettura', 'repository'],
   '--rivoluzione': [
     ...TEMA,
     ...DISEGNO,
@@ -79,7 +79,7 @@ const COMANDI = {
   '--secondarie': [...TEMA, 'secondarie', 'on', 'at'],
   '--progressioni': [...TEMA, 'progressioni', 'on', 'at'],
   '--profezioni': [...TEMA, 'profezioni', 'dirette', 'on', 'at'],
-  '--attivi': [...TEMA, ...ARCO, 'attivi', 'transit-tz'],
+  '--attivi': [...TEMA, ...ARCO, 'attivi', 'transit-tz', 'lettura', 'repository'],
   '--sky': [...ISTANTE, ...DISEGNO, 'sky', 'lat', 'lon', 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'dignita', 'antiscia'],
   '--sky --passages': [...ARCO, 'sky', 'passages', 'tz', 'minor'],
   '--sky --events': [...ARCO, 'sky', 'events', 'tz', 'zodiaco', 'ayanamsa'],

@@ -21,11 +21,12 @@ import { JYOTISHA } from './jyotisha.js';
 import { ORARIA } from './oraria.js';
 import { RELAZIONI } from './relazioni.js';
 import { RIVOLUZIONI } from './rivoluzioni.js';
+import { TRANSITI } from './transiti.js';
 
 // Un documento per sistema (qui sotto) o per tecnica: l'oraria legge una
-// domanda, le rivoluzioni un anno e le relazioni due nascite, e per questo non
-// sono valori di `Sistema`, ma hanno ciascuna la sua funzione di composizione
-// in fondo al file.
+// domanda, le rivoluzioni un anno, le relazioni due nascite e i transiti un
+// periodo, e per questo non sono valori di `Sistema`, ma hanno ciascuna la sua
+// funzione di composizione in fondo al file.
 import { TROPICALE } from './tropicale.js';
 
 /**
@@ -275,4 +276,41 @@ export function letturaRelazioneDaIncollare(
     `${RELAZIONI}${provenienza}\n\nPRIMA NASCITA (I)\n${tavole.primo}\n\nSECONDA NASCITA (II)\n${tavole.secondo}` +
     `\n\n${tavole.sinastria}\n\n${tavole.composito}\n\n${tavole.davison}\n`
   );
+}
+
+/**
+ * Le tavole dei transiti, già impaginate da `format.ts` di `core`: il tema
+ * natale e almeno una delle tre viste del periodo.
+ */
+export interface TavoleTransiti {
+  /**
+   * Il tema natale. La tavola dei transiti nomina solo i punti natali colpiti:
+   * senza la nascita intera chi legge non sa che cosa significhino, e lo
+   * inventa.
+   */
+  natale: string;
+  /** Il quadro di un istante: i corpi in transito e i loro aspetti al tema. */
+  transiti?: string;
+  /** Gli istanti esatti di un arco di tempo, con le finestre. */
+  passaggi?: string;
+  /** I transiti in orbita in un arco di tempo, anche quelli che non si perfezionano. */
+  attivi?: string;
+}
+
+/**
+ * Le istruzioni dei transiti e le tavole: il tema natale, poi il quadro
+ * dell'istante, i passaggi esatti e i transiti attivi, quelli che ci sono.
+ */
+export function letturaTransitiDaIncollare(
+  tavole: TavoleTransiti,
+  opzioni: Pick<OpzioniLettura, 'repository'> = {},
+): string {
+  const provenienza = opzioni.repository
+    ? `\n\nTavole calcolate da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
+    : '';
+  const periodo = [tavole.transiti, tavole.passaggi, tavole.attivi]
+    .filter((tavola): tavola is string => tavola !== undefined)
+    .map((tavola) => `\n\n${tavola}`)
+    .join('');
+  return `${TRANSITI}${provenienza}\n\n${tavole.natale}${periodo}\n`;
 }
