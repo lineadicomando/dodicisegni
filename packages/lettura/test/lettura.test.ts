@@ -490,16 +490,47 @@ describe('il documento delle rivoluzioni', () => {
     // incontri non c'è, e poi lo inventa (voce 82).
     expect(testo).toContain('«si giudicano come le direzioni» (p. 720)');
     expect(testo).toContain('«perché Saturno è signore della seconda»');
-    expect(testo).toContain('ai termini e alle cuspidi Lilly, in queste pagine, non dà un significato');
-    expect(testo).toContain('per loro non attribuirgliene uno');
+    expect(testo).toContain('non dà un significato agli antiscia e ai contrantiscia');
     expect(testo).toContain('«non sono di molta validità, o fanno poco»');
     expect(testo).toContain('e non come un giorno fortunato');
+  });
+
+  it('giudica le direzioni con le regole e le significazioni di Lilly (voce 83)', () => {
+    // Senza, il campo del Sole, della Luna e della Fortuna e il senso di termini
+    // e cuspidi il modello li prende a memoria, da un autore qualunque.
+    expect(testo).toContain('SIGNIFICAZIONI DELLE DIREZIONI (LILLY, IN SINTESI)');
+    for (const luogo of [
+      "L'Ascendente (capp. CLVIII-CLIX, pp. 656-668)",
+      'Il Medio Cielo (cap. CLX, pp. 668-677)',
+      'Il Sole (cap. CLXII, pp. 679-689)',
+      'La Luna (cap. CLXIIII, pp. 691-703)',
+      'La Parte di Fortuna (cap. CLXV, pp. 703-708)',
+    ]) {
+      expect(testo).toContain(luogo);
+    }
+    // La forza (cap. CLVII) e le due direzioni contrarie nello stesso anno.
+    expect(testo).toContain('«solo un\'ombra», e niente di fatto');
+    expect(testo).toContain('vale quella con cui concordano la figura profezionale o la rivoluzione');
+    expect(testo).toContain('«quoad capax» (p. 694)');
+    // L'opposizione del Sole a Venere e a Mercurio Lilly la dice impossibile.
+    expect(testo).toContain("l'opposizione del Sole a Venere per Lilly non può darsi");
+    // Nodi e stelle fisse ci sono, ma le tavole non li portano.
+    expect(testo).toContain('quindi non dire che un luogo ci arriva');
+  });
+
+  it('lascia fuori dalle significazioni delle direzioni le morti e le malattie', () => {
+    const direzioni = testo.slice(testo.indexOf("L'Ascendente (capp. CLVIII-CLIX"), testo.indexOf('COME LEGGERE UNA RIVOLUZIONE LUNARE'));
+    expect(direzioni.length).toBeGreaterThan(1000);
+    expect(direzioni).toContain('Lilly dà un giudizio che qui non c\'è');
+    for (const parola of [/mort[ei]\b/i, /febbr/i, /malatti/i, /veleno/i, /uccis/i]) {
+      expect(direzioni).not.toMatch(parola);
+    }
   });
 
   it('attribuisce a Lilly con la pagina, e non gli attribuisce altro', () => {
     expect(testo).toContain('Secondo Lilly questa rivoluzione indica');
     expect(testo).toContain('non attribuirlo a Lilly');
-    for (const pagina of ['p. 736', 'p. 737', 'p. 726', 'pp. 729-730', 'pp. 731-732', 'pp. 732-733', 'pp. 738-741', 'p. 719', 'p. 724']) {
+    for (const pagina of ['p. 736', 'p. 737', 'p. 726', 'pp. 729-730', 'pp. 731-732', 'pp. 732-733', 'pp. 738-741', 'p. 719', 'p. 724', 'p. 652', 'pp. 654-655', 'p. 708']) {
       expect(testo).toContain(pagina);
     }
   });

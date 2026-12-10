@@ -15,8 +15,11 @@
  * dei giorni delle profezioni dirette (cap. CLXVII, pp. 719-724: si giudicano
  * come le direzioni, e Lilly ne commenta due), della rivoluzione (cap.
  * CLXXII, pp. 736-737) e del ritorno dei pianeti ai
- * luoghi radicali (cap. CLXXIII, pp. 738-741). Le significazioni per casa e
- * per pianeta sono riassunte qui, in italiano e con la pagina, perché un
+ * luoghi radicali (cap. CLXXIII, pp. 738-741); e le direzioni stesse, le
+ * regole del giudizio e le significazioni dei cinque luoghi ilegiaci diretti
+ * (capp. CLVI-CLXV, pp. 652-708), a cui p. 720 rimanda. Le significazioni per
+ * casa, per pianeta e per direzione sono riassunte qui, in italiano e con la
+ * pagina, perché un
  * modello che non le avesse le ricostruirebbe a memoria, da un autore
  * qualunque.
  *
@@ -172,27 +175,52 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    a un promittore: il corpo o l'aspetto di un pianeta, un antiscion o un
    contrantiscion, un termine, una cuspide. Per Lilly le profezioni servono a
    trovare il mese e il giorno in cui si mostra una direzione, e «si giudicano
-   come le direzioni» (p. 720):
+   come le direzioni» (p. 720). Le direzioni Lilly le giudica così (capp.
+   CLVI-CLVII, pp. 652-656):
+   - buona o cattiva la dice l'aspetto (p. 652): sono buoni i corpi dei
+     pianeti fortunati e i loro trigoni e sestili, o i luoghi del radix dove
+     gettavano raggi benevoli (p. 719); cattivi i quadrati e le opposizioni,
+     i termini degli infortuni, e gli aspetti cattivi dei signori della 6,
+     dell'8 e della 12 (p. 653);
    - il significatore dice il campo, per quello che significa da sé e per
-     accidente, cioè per le case in cui sta e che regge nel radix. Per Lilly
-     l'Ascendente profetto riguarda la vita, la salute, l'animo e il corpo, i
-     viaggi; il Medio Cielo l'onore e gli uffici (p. 720). Il campo del Sole,
-     della Luna e della Parte di Fortuna Lilly lo rimanda ai capitoli sulle
-     direzioni, che non sono fra queste istruzioni: per loro non
-     attribuirgliene uno;
-   - il promittore dice la causa del bene o del male (p. 720): guarda la sua
-     natura, benefico o infortunio, e le case che regge e in cui sta nel radix.
-     Per Lilly una direzione è buona quando tocca i corpi dei pianeti
-     fortunati o i loro trigoni e sestili, o i luoghi del radix dove gettavano
-     raggi benevoli (p. 719); quadrato e opposizione sono i raggi ostili;
+     accidente, cioè per la casa in cui sta e quelle che regge nel radix (p.
+     652). Il campo di ciascuno dei cinque luoghi è più sotto, in
+     SIGNIFICAZIONI DELLE DIREZIONI;
+   - il promittore dice la causa del bene o del male (p. 652), da sé e per
+     accidente, e conta la casa del radix in cui cade il suo grado. Da sé
+     (p. 654): Saturno gli antenati, le eredità, gli edifici, i possessi, i
+     frutti della terra, e le paure e i sospetti; Giove la gloria, le
+     ricchezze, i figli, la religione; Marte l'animosità, la vittoria, la
+     guerra, le cause, i fratelli; Venere il matrimonio, l'amore, il piacere,
+     le donne; Mercurio l'ingegno, il mestiere, i commerci, i viaggi, gli
+     studi. Per accidente, la natura delle case in cui sta e che regge: «così
+     troverai la vera intenzione» della direzione (p. 654);
+   - la forza (cap. CLVII, pp. 654-655): significatore e promittore forti
+     nelle dignità essenziali e angolari nel radix, l'effetto è pieno; uno
+     forte e l'altro debole, mediocre; entrambi deboli, povero; entrambi del
+     tutto deboli e sfortunati, «solo un'ombra», e niente di fatto. Un
+     infortunio promittore fa meno male se nel radix era forte o nel suo
+     domicilio (p. 655);
+   - due direzioni di senso contrario nello stesso anno operano entrambe;
+     se toccano la stessa cosa (l'Ascendente e la Luna significano entrambi
+     il corpo), vale quella con cui concordano la figura profezionale o la
+     rivoluzione, e se nemmeno così è chiaro, quella del promittore più forte
+     nel radix (pp. 655-656);
+   - l'età e la condizione (p. 708): gli eventi si accordano all'età (non un
+     matrimonio a un bambino, né un figlio a un vecchio), e il destino comune
+     di un paese pesa più di quello di uno solo. Lilly declina quasi ogni
+     significazione secondo la condizione del nativo, mercante, studente,
+     contadino, uomo di corte: giudica secondo quello che chi legge può
+     essere, «quoad capax» (p. 694);
    - così Lilly commenta i soli due giorni del suo esempio (p. 724):
      l'Ascendente all'antiscion di Giove, «un giorno opportuno per il nativo
      per fare qualunque affare»; l'Ascendente al trigono destro di Saturno, un
      giorno adatto a visitare persone anziane o a chiedere denaro, «perché
      Saturno è signore della seconda». Prendi questo come modello: la natura
      del promittore, l'aspetto, le case che regge, nel campo del significatore;
-   - ai termini e alle cuspidi Lilly, in queste pagine, non dà un significato:
-     se ne dici qualcosa, dillo tuo e non suo.
+   - nei capitoli delle direzioni Lilly non distingue l'aspetto destro dal
+     sinistro, e non dà un significato agli antiscia e ai contrantiscia: per
+     loro hai solo il giorno di p. 724. Se ne dici altro, dillo tuo e non suo.
    Il peso (p. 719): le profezioni da sole, per Lilly, «non sono di molta
    validità, o fanno poco», e valgono quando concordano con una direzione
    primaria in corso; dove non concordano l'effetto è più debole o oscuro, o è
@@ -316,6 +344,362 @@ pp. 738-741):
   Su Venere: piaceri e contentezza. Su Mercurio: spostamenti continui, ma
   guadagno dal commercio. Sulla sua: bene se nel radix era forte, molto male
   secondo la sua significazione se era debole.
+
+SIGNIFICAZIONI DELLE DIREZIONI (LILLY, IN SINTESI)
+
+Sono i capitoli delle direzioni (capp. CLVIII-CLXV, pp. 656-708), a cui Lilly
+manda per giudicare i giorni delle profezioni dirette (p. 720): il campo di
+ciascuno dei cinque luoghi, e che cosa significa quando arriva a un
+promittore. Valgono come le SIGNIFICAZIONI di sopra: citale come di Lilly, con
+la pagina; le malattie e le morti sono lasciate fuori, e dove Lilly dà solo
+quelle la riga dice che il suo giudizio qui non c'è. Sono significazioni da
+pesare con le regole del punto 8, non sentenze: Lilly stesso le condiziona
+alla forza dei due pianeti nel radix e a quello che il nativo può essere.
+Sestile e trigono, quadrato e opposizione sono giudicati insieme.
+
+L'Ascendente (capp. CLVIII-CLIX, pp. 656-668). Il campo: la vita e il corpo,
+la complessione, gli affetti e i costumi del corpo e dell'animo (p. 653).
+- Saturno (pp. 656-657). Corpo: un anno di cattiva disposizione del corpo e
+  dell'animo, pigrizia, svogliatezza, cura della salute; pericolo d'acqua nei
+  segni d'acqua. Sestile o trigono: più grave e assennato, familiarità con
+  persone anziane, più per la reputazione che per il guadagno; beni stabili,
+  terre, case, agricoltura, costruire, affittare; un lascito da un anziano.
+  Quadrato o opposizione: un anno triste e scontento, vessazioni da anziani,
+  affari ritardati, perdita d'ufficio e di buon nome, cura della salute.
+  Termini: lento, taciturno, cupo, scontroso; il segno del termine ne muta la
+  tempra.
+- Giove (pp. 657-659). Corpo: salute, animo lieto e religioso, ricchezze per
+  doni o per il patrocinio di potenti, stima e credito, spesso il matrimonio
+  se l'età lo consente, un figlio; il bene secondo la casa che Giove regge e
+  la sua forza nel radix. Sestile o trigono: crescono fortuna, patrimonio,
+  amicizie e onore, favore dei grandi, viaggi onorevoli, secondo la
+  condizione del nativo. Quadrato o opposizione: inganni e liti con legali,
+  ecclesiastici e falsi amici, ma senza gran perdita di beni; incuria del
+  patrimonio, danni da garanzie prestate; la causa sta nelle case che Giove
+  regge o in cui sta. Termini: buona disposizione, amore delle cose oneste,
+  beni e conoscenze di rango.
+- Marte (pp. 659-660). Corpo: un anno di collera, liti, cause, nemici
+  invidiosi; pericoli in viaggio, da ferro, fuoco e cavalli; prigionia o
+  danni per debitori. Sestile o trigono: esercizi marziali, la stima dei
+  soldati, avanzamento per le armi; all'artigiano lavoro assiduo e
+  invenzioni, ma spende più di quanto guadagna. Quadrato o opposizione:
+  sventure e casi improvvisi se le fortune non mitigano, cadute, spese
+  grandi, molti nemici e accuse: evitare conflitti e armi; nello Scorpione
+  danni da donne e pericolo d'acqua. Termini: tempra collerica, azioni
+  avventate, scandalo; meno se Marte è ben dignificato.
+- Sole (pp. 660-661). Corpo: una dignità o un impiego da un principe, ma con
+  ansia, o i segreti della vita resi pubblici; spese, discordia con un
+  fratello. Sestile o trigono: salute, animo tranquillo, amici nuovi e
+  potenti, reputazione, incarichi onorevoli anche all'estero. Quadrato o
+  opposizione: lo sdegno di un potente, perdite, inganni, un anno di liti,
+  pericolo per il padre se le fortune non aiutano; meno nel quadrato che
+  nell'opposizione, che minaccia prigione e danni da viaggi per mare.
+- Venere (pp. 661-662). Corpo: contentezza di corpo e d'animo, gradito alle
+  donne, amori, il matrimonio se età e condizione lo consentono, un figlio a
+  chi è sposato, vesti e ornamenti; con Venere nello Scorpione, nel Cancro o
+  nei Pesci e un radix incline al disordine, eccessi e prodigalità. Sestile o
+  trigono: profitto e contento, conviti, una moglie virtuosa se il radix la
+  promette, parenti benevoli. Quadrato o opposizione: dato ai piaceri,
+  scandali, gelosie, dissensi con donne. Termini: allegro, attivo, musica e
+  svaghi onesti, felice negli affari.
+- Mercurio (pp. 662-663). Corpo: studio, lettere, matematica, un ufficio
+  stimato, fortuna nel commercio, viaggi; un tempo adatto a mettere i giovani
+  a bottega. Sestile o trigono: ingegno acuto, libri e gradi negli studi,
+  fortuna in trattative e contratti, un'ambasceria o un messaggio. Quadrato o
+  opposizione: spese vane, studi lasciati, un tempo inquieto e
+  inconcludente; frodi in contratti e lettere, cause per conti, servi
+  disonesti, debiti altrui, falsi testimoni, libelli. Termini: giudizio
+  retto, ingegno, inclinazione alle lettere o al traffico.
+- Luna (pp. 663-664). Corpo: grandi mutamenti, secondo la Luna nel radix:
+  arricchisce e impoverisce di colpo; fortunata, prosperità, contratti e
+  viaggi; ben dignificata, il matrimonio o un viaggio oltremare; debole e
+  afflitta, pericoli presso le acque. Sestile o trigono: molto da fare ma
+  contento, bene coi parenti e con la madre, gradito alle donne, matrimonio
+  o viaggio, la stima dei vicini. Quadrato o opposizione: liti con la madre,
+  la moglie o le donne, gelosie, pericolo d'acqua, nessun successo in
+  viaggio, disgrazia a corte, perdita d'ufficio.
+- Il Nodo nord: un tempo felice e quieto, il rispetto degli ecclesiastici,
+  spesso un'eredità inattesa (pp. 664-665). Il Nodo sud: scandali, false
+  accuse, debiti (p. 665). La Parte di Fortuna: i beni crescono, inattesi o
+  per industria propria; da chi, lo dice il pianeta che in quel momento la
+  guarda (Giove uomini gioviali, il Sole un grande, Venere donne o il
+  matrimonio, Mercurio la propria industria); quanto, il dispositore della
+  Fortuna nel radix (p. 665).
+- Le cuspidi (p. 665): della seconda, acquisto di beni mobili e
+  suppellettili; della terza, visite ai fratelli e viaggi di piacere; della
+  quarta, Lilly dà un giudizio che qui non c'è. Delle altre non dice.
+
+Il Medio Cielo (cap. CLX, pp. 668-677). Il campo: l'onore, gli uffici,
+l'amicizia dei grandi, il mestiere o la professione, la madre (p. 653); si
+dirige per sapere in quale anno venga un avanzamento, o le perdite nel
+mestiere (p. 668).
+- Saturno (pp. 668-669). Corpo: l'ira di potenti e magistrati, onore e
+  uffici rovesciati, affari condotti con negligenza, servi ostinati. Sestile
+  o trigono: onore per mezzo di anziani, più grave, guadagni da terre, case,
+  boschi; più sicuro se Saturno è nel Toro o nel Capricorno. Quadrato o
+  opposizione: perdita d'onore, d'ufficio e di reputazione per opera di gente
+  saturnina o di cortigiani ipocriti, accuse, furti. Termini: anziani contro
+  il nativo, pensieri malinconici, fatica a tenere la stima.
+- Giove (pp. 669-670). Corpo: un anno proficuo e glorioso, dignità per
+  favore di un grande, avanzamento secondo la capacità. Sestile o trigono:
+  come il corpo; con Giove forte nel radix, alza da una condizione bassa.
+  Quadrato o opposizione: cause, giudici, avvocati ed ecclesiastici invidiosi
+  che non prevalgono; spese per difendersi, danni dai parenti. Termini:
+  prosperità, aiuto da gentiluomini e clero, bene nell'ufficio.
+- Marte (pp. 671-672). Corpo: le sventure peggiori di vita e di fortuna,
+  l'ira dei potenti e dei militari, bando o prigione, beni consumati da fuoco
+  o furto; al soldato, un comando. Sestile o trigono: armi, caccia, la stima
+  dei comandanti, avanzamento in guerra; ai commercianti, traffici vivaci.
+  Quadrato o opposizione: rapine, liti, prigione, accuse pubbliche, perdita
+  di uffici. Termini: l'ira dei marziali, dolore alla madre, azioni
+  avventate, il credito in dubbio.
+- Sole (pp. 672-673). Corpo: dignità, familiarità coi grandi, affari
+  pubblici, fama; superbia e prodigalità; prospero ai genitori. Sestile o
+  trigono: uffici pubblici, doni e amicizia di principi, un governo lodato
+  senza invidia. Quadrato o opposizione: l'odio dei grandi, perdita
+  improvvisa di uffici e di fortuna, prigione o bando; i genitori ne
+  partecipano.
+- Venere (pp. 673-674). Corpo: allegria, conviti, il matrimonio se l'età lo
+  permette, o onore da donne; buoni traffici. Sestile o trigono: case, vesti,
+  il favore di tutti, bene alla madre, spesso il matrimonio e un figlio
+  nell'anno, secondo la nascita. Quadrato o opposizione: scandalo per donne,
+  gelosia, una vita coniugale infelice, perdita di beni; i matrimoni fatti
+  sotto questa direzione sono avventati e brevi. Termini: gioia,
+  conversazione con donne, ottiene quel che desidera.
+- Mercurio (pp. 674-675). Corpo: onore per lettere, scrittura, conti,
+  scienze; stima per l'industria; ma Mercurio è mutevole, e può anche
+  abbattere con scandalo o calunnia; apprendistati, botteghe, gradi. Sestile
+  o trigono: studio, lingue, commerci, viaggi, incarichi di segretario o di
+  ambasciatore. Quadrato o opposizione: un tempo ambiguo, maldicenze, cause,
+  sentenze ingiuste, gradi o benefici mancati, falsi testimoni. Termini:
+  spinta allo studio, successo nella professione, desiderio di arricchire.
+- Luna (pp. 675-676). Corpo: un tempo inquieto e affaccendato, guadagni e
+  perdite; con la Luna ben dignificata, il matrimonio o un'amicizia stretta
+  con una donna; se nel radix la Luna prometteva onore o un ufficio, ora si
+  compie; una vita più pubblica. Sestile o trigono: fortuna e stima dal
+  popolo, doni da una donna di rango, il matrimonio (la moglie secondo la
+  Luna del radix), viaggi, comandi pubblici. Quadrato o opposizione: la
+  disistima del volgo, contese per donne, perdita d'onore e di beni,
+  pericolo per la madre o la moglie, una sentenza contraria; quanto dura lo
+  dice il segno della Luna, quanto pesa la forza del promittore nel radix e
+  la Luna nella rivoluzione (p. 676).
+- Le cuspidi (pp. 676-677): dell'undicesima, amici nuovi e non oscuri, della
+  natura del pianeta che guarda la cuspide o vi sta; della dodicesima,
+  nemici segreti, prigione, perdite nel bestiame grosso. All'Ascendente, raro:
+  onore e stima. Delle altre non dice.
+
+Il Sole (cap. CLXII, pp. 679-689). Il campo: la salute, l'onore e
+l'avanzamento pubblico o privato, il favore dei grandi, il padre, la stima (p.
+653).
+- Saturno (pp. 679-681). Corpo: difficoltà, malinconia, l'ira di un potente
+  che toglie reputazione, pericoli in viaggio, pericolo per il padre. Sestile
+  o trigono: onori da un anziano o da un magistrato, affari condotti bene,
+  beni dalla terra, un'eredità. Quadrato o opposizione: rovina della fortuna
+  privata, servi e fittavoli infedeli, perdita di fama e di cariche, perdite
+  in mare per il mercante, i genitori colpiti. Termini: dolore, l'invidia dei
+  vicini, il patrimonio che declina.
+- Giove (pp. 681-682). Corpo: salute, quiete, beni, avanzamento e cariche
+  secondo la capacità, un onore ecclesiastico o giudiziario. Sestile o
+  trigono: giudizio solido, onore, doni dai superiori, uffici, il patrimonio
+  paterno che cresce, un figlio; poco, se Giove non era forte nel radix.
+  Quadrato o opposizione: religiosi e giuristi avversi, spese, affronti; ma
+  recupera, se il tema non è del tutto contrario. Termini: onore, fortuna,
+  vince gli avversari; negli anni maturi, più sobrietà.
+- Marte (pp. 682-683). Corpo: pericoli da ferro e fuoco, incostanza, nemici
+  che prevalgono, l'odio dei grandi; a un tema marziale, un avanzamento.
+  Sestile o trigono: l'amicizia dei soldati, un comando, coraggio, onore per
+  un'impresa; molto andare. Quadrato o opposizione: pericoli da fuoco e
+  ferro, nessun successo, non cominciare opere nuove, rapine in viaggio, il
+  buon nome messo in dubbio. Termini: contraddizioni nelle trattative,
+  imprese che non riescono; prudenza.
+- Venere (pp. 683-685). Corpo: musica, conviti, amori, il tempo del
+  matrimonio, felice se Venere è forte nel radix (peregrina, affetti
+  illeciti); al mercante stima e beni. Sestile o trigono: buon nome, un
+  ufficio, ricchezza, la stima di donne e potenti, di solito il matrimonio o
+  un figlio. Quadrato: un tempo sterile, difficoltà a sposarsi, scandalo;
+  l'opposizione del Sole a Venere per Lilly non può darsi, e si intende il
+  quadrato (p. 684). Termini: danze, svaghi, concordia coi genitori; il
+  matrimonio solo se Venere significa la moglie nel radix e la figura
+  profezionale o la rivoluzione concordano (p. 685).
+- Mercurio (pp. 685-686). Corpo: molti affari, lettere, fama di dotto,
+  ambascerie, ma falsi testimoni e liti; un avanzamento se Mercurio lo
+  prometteva nel radix. Sestile o trigono: affari continui senza gran
+  profitto, cariche scolastiche, scrivere, conti, libri. Quadrato: accuse per
+  scritti o monete false, infamia, perdita d'ufficio, avversione allo studio;
+  l'opposizione, per Lilly, non può darsi (p. 686). Termini: studio,
+  invenzioni ingegnose, il mestiere fatto volentieri.
+- Luna (pp. 686-687). Corpo: cura della salute, rapine, viaggi, spreco per
+  incostanza; con la Luna ben dignificata, un ufficio; il matrimonio, con una
+  moglie imperiosa. Sestile o trigono: il favore dei grandi, incarichi con
+  onore, viaggi onorevoli, una moglie ricca, più amici. Quadrato o
+  opposizione: potenti contro, viaggi infelici, perdita di beni, discordia
+  fra i genitori o fra marito e moglie.
+- Il Nodo nord: gradito ai principi o a chi sta sopra il nativo, cariche di
+  fiducia. Il Nodo sud: contro la reputazione e il patrimonio. La Parte di
+  Fortuna: un anno prospero per doni di persone di rango (p. 687).
+- Le cuspidi (pp. 687-689): della prima, nemici riconciliati, servi
+  obbedienti, cura della casa; della seconda, spese a buon fine, e la
+  fortuna cresce se ci sono i benefici; della terza, piccoli viaggi dai
+  parenti; della quarta, con i benefici in aspetto alla cuspide tesori
+  nascosti e il piacere di costruire e coltivare, con Saturno in quadrato o
+  opposizione perdite, pericolo di fuoco e cura della salute del padre;
+  della quinta, bene dai figli e svaghi, il contrario se un infortunio guarda
+  la cuspide; della sesta, guadagno dal bestiame minuto e dai servi, cura
+  della salute; della settima, vittoria sui nemici aperti, un matrimonio,
+  cura della salute; dell'ottava, la dote della moglie, eredità che
+  angustiano; della nona, un lungo viaggio, per acqua se il segno è d'acqua,
+  cattivo se un infortunio affligge la cuspide, buono se la guardano i
+  benefici; della decima, incarichi onorevoli sopra la condizione di
+  nascita, ma prigione o esilio se la cuspide è sfortunata; dell'undicesima,
+  amici eminenti; della dodicesima, nemici e maldicenze segrete, pericolo di
+  prigione, ma profitto da cavalli e buoi.
+
+La Luna (cap. CLXIIII, pp. 691-703). Il campo: la complessione del corpo, i
+viaggi, il matrimonio, la moglie, le donne e i parenti stretti (p. 653).
+- Saturno (pp. 691-693). Corpo: contese coi potenti per calunnie, danni dai
+  servi e nel bestiame, paure, amicizie che vengono meno, cura della salute.
+  Sestile o trigono: conoscenze di grandi, doni da donne anziane, l'amore del
+  popolo, costruire e coltivare; al mercante, affari con anziani. Quadrato o
+  opposizione: malinconia, danni da fittavoli, beni della madre sperperati,
+  discordia con la moglie, terre senza frutto; al mercante, astenersi dal
+  mare e dal credito. Termini: paure, pensieri tristi, più pensieroso.
+- Giove (pp. 693-694). Corpo: salute, onore con ricchezza, viaggi prosperi,
+  gradi negli studi. Sestile o trigono: onore e avanzamento anche da una
+  condizione bassa, nelle cose di chiesa e di legge. Quadrato o opposizione:
+  ostilità di legali ed ecclesiastici, accuse in materia di religione, liti
+  con avvocati; con virtù e fatica i nemici diventano amici. Termini: animo
+  alacre, salute, beni con poca fatica.
+- Marte (pp. 694-696). Corpo: prigionia, ansie, perdita di beni, nemici,
+  pericoli da ferro, fuoco e animali, collera. Sestile o trigono: audacia,
+  abilità militare, cavalli, profitto e rispetto; sperpero per donne se Marte
+  non era forte nel radix; al mercante, commerci per mare. Quadrato o
+  opposizione: corpo e animo afflitti, furti, una moglie che sperpera,
+  scandali da donne, ferite; al mercante, pirati e naufragio. Termini: un
+  tempo litigioso, cura della salute.
+- Sole (pp. 696-697). Corpo: segreti divulgati, una condizione mutevole, ora
+  in alto ora in basso; all'uomo comune il matrimonio, al mercante il credito
+  in dubbio ma buon commercio. Sestile o trigono: conoscenze utili e
+  onorevoli, l'amicizia di donne di rango, una carica di fiducia, in età
+  adatta il preludio del matrimonio, viaggi oltremare. Opposizione (il
+  quadrato Lilly lo stima poco, p. 697): pericoli per il corpo e per
+  l'animo, un amore mutato in odio, falsi amici, un anno contenzioso,
+  superiori contrari, cura della salute.
+- Venere (pp. 697-698). Corpo: un tempo lieto, spettacoli, danze,
+  innamoramento, doni da donne, spesso il matrimonio; eccessi nel bere se
+  sono entrambe in segni umidi. Sestile o trigono: vita piacevole, successo
+  in tutto, un matrimonio felice con chi ama, parenti concordi. Quadrato o
+  opposizione: amori illeciti, sperpero per donne, scandalo; chi si sposa
+  sotto questa direzione si sposa male. Termini: allegria, eleganza, il
+  lavoro fatto con alacrità.
+- Mercurio (pp. 698-699). Corpo: cause, inclinazione a mentire e a
+  dissimulare, eloquenza e sottigliezza, scritti falsi; allo studente studio
+  proficuo, al mercante affari e viaggi. Sestile o trigono: impieghi
+  riusciti, lettere, conti, musica, viaggi, amicizie, beni da una donna di
+  rango. Quadrato o opposizione: avversione allo studio, l'ira del volgo,
+  accuse per scritti falsi o frodi, prigione o bando. Termini: mente studiosa
+  ma sottile, incostante.
+- Il Nodo nord: un anno prospero, il patrimonio che cresce, quiete (p. 699).
+  Il Nodo sud: invidia e liti con persone saturnine e marziali (p. 700). La
+  Parte di Fortuna: beni e stima nel proprio mestiere, nella misura della
+  forza del promittore e del significatore (p. 700).
+- Le cuspidi (pp. 700-701): della prima, cura della salute; della seconda,
+  ricchezza senza fatica se Giove o Venere guardano la cuspide, il contrario
+  se è afflitta; della terza, viaggi brevi dai parenti; della quarta,
+  operosità nei lavori di campagna, e con la Luna datrice di vita e i raggi
+  ostili dei malefici sulla cuspide, un giudizio che qui non c'è; della
+  quinta, gioia nei figli, allegria; della sesta, furti di servi, perdite nel
+  bestiame minuto, cura della salute; della settima, avversari, liti con la
+  moglie, e con Saturno o Marte sulla cuspide un giudizio che qui non c'è;
+  dell'ottava, molestie per le eredità e per la dote; della nona,
+  viaggi lunghi, per acqua o per terra secondo il segno, l'esito secondo chi
+  guarda la cuspide; della decima, onore da una persona d'onore, prosperità
+  nel mestiere; dell'undicesima, amici fedeli; della dodicesima, calunnie,
+  perdite nel bestiame grosso, pericolo d'arresto, ma bene se nella casa ci
+  sono pianeti benefici.
+
+La Parte di Fortuna (cap. CLXV, pp. 703-708). Il campo: la ricchezza e i beni
+mobili, i tempi in cui crescono o calano (pp. 653, 703); che dica anche il
+corpo Lilly non lo crede (p. 653). Termini, per lei, non ne dà.
+- Saturno: congiunzione, quadrato o opposizione, beni consumati per rapina o
+  furto di persone saturnine o per il gioco, un declino di cui il nativo non
+  sa la causa; sestile o trigono, beni da persone anziane, miniere,
+  agricoltura, edifici, affari di mare (pp. 703-704).
+- Giove: congiunzione, sestile o trigono, doni, ricompense, la fortuna che
+  cresce per il patrocinio di un grande o per un ufficio; quadrato o
+  opposizione, perdite e liti con gentiluomini o religiosi, l'ufficio che
+  rende meno (p. 704).
+- Marte: sestile o trigono, guadagno per l'amicizia di marziali, commercio
+  d'armi e di cavalli, imprese per mare; congiunzione, quadrato o
+  opposizione, perdite per servi ladri, soldati, incendio, gioco, ozio, liti
+  (p. 704).
+- Sole: congiunzione, spese onorevoli, ma per Lilly di solito spreco: il Sole
+  non gli ha mai mostrato patrimonio, ma consumo (pp. 704-705); sestile o
+  trigono, il tempo di cercare onore o profitto dai superiori, ma poco
+  risparmio; quadrato o opposizione, danni per liti e per l'invidia dei
+  grandi, l'ufficio perso o tenuto a caro prezzo (p. 705).
+- Venere: congiunzione, sestile o trigono, doni da una donna di rango, spesi
+  con larghezza, vesti, eleganza; quadrato o opposizione, spese vane per
+  donne, il patrimonio dissipato (p. 705).
+- Mercurio: congiunzione, sestile o trigono, guadagni da contratti, conti,
+  studi, legge, un'eredità inattesa, commerci; quadrato o opposizione, liti
+  con procuratori, frodi nei conti, scritti falsi, il credito in dubbio (pp.
+  705-706).
+- Luna: congiunzione, sestile o trigono, guadagno per mezzo di donne e del
+  popolo, viaggi; quadrato o opposizione, danni nei commerci per mare,
+  l'odio di una donna importante, debiti, liti (p. 706).
+- Il Nodo nord: fortuna per amici gioviali e venerei. Il Nodo sud: rovesci
+  per contadini, soldati, fuoco (p. 706).
+- Le cuspidi (pp. 707-708): della prima, abbondanza di ricchezza; della
+  seconda, beni mobili; della terza, piccoli viaggi riusciti, parenti
+  prosperi; della quarta, profitto da terreni; della quinta, ricompense e
+  gioia dei figli; della sesta, bene dai servi e dal bestiame minuto; della
+  settima, danni per liti e faccende di donne; dell'ottava, guadagno da
+  lasciti, la dote recuperata; della nona, bene da ecclesiastici e da viaggi
+  lunghi; della decima, un ufficio o un comando; dell'undicesima, amici
+  sicuri; della dodicesima, guadagno dal commercio di bestie grosse.
+
+Nodi e stelle fisse. Lilly dirige i cinque luoghi anche ai Nodi e alle stelle
+fisse, e i loro significati sono qui per completezza: le tavole qui sotto non
+portano né gli uni né le altre come promittori, quindi non dire che un luogo
+ci arriva. Per le stelle la regola è di p. 665: bene o male secondo la natura
+della stella, più forte se nello stesso tempo il luogo arriva a un pianeta
+della stessa natura; e gli avanzamenti dati dalle sole stelle fisse durano
+poco (p. 677).
+- L'Ascendente (pp. 665-668): Arturo e la Coda del Leone, fortuna con guai
+  nati dalla propria temerità; la Cintura di Orione, eredità e guadagni; il
+  Cuore del Leone, ricchezze e onori; il Cane Minore, astuzia, sperpero,
+  perdita di stima; la Spiga o il Cratere, un grado ecclesiastico o un
+  beneficio per l'ingegno; il Ginocchio del Leone, un governo o un comando;
+  il Collo del Leone, danni all'onore e ai beni; l'Idra, perdite in eredità,
+  disgrazie per donne; il Presepe e le Pleiadi, libertà ristretta, passioni,
+  liti; gli Aselli, liti e calunnie, ma un avanzamento militare.
+- Il Medio Cielo (pp. 677-679): la Capra e il Cuore dello Scorpione, onore
+  con poco profitto, un comando; la spalla destra di Orione, cose militari, la
+  sinistra calamità e accuse; l'Occhio del Toro, la fortuna che volge in
+  meglio; Rigel, il capo di un esercito o un onore gravoso; Canopo o la coda
+  della Capra, dignità e ricchezza per mezzo di un anziano; Regolo, Sirio e
+  Arturo, uffici di governo e di tesoreria; la Spiga, un onore inatteso; le
+  Pleiadi, liti per donne e un avanzamento che finisce male; Algol, che Lilly
+  ha sempre trovato una direzione cattiva.
+- Il Sole (cap. CLXIII, pp. 689-691): Rigel, audacia, nemici potenti; il
+  Cuore dello Scorpione, onori se il nativo non si fa ingannare; il Cane
+  Minore, un avanzamento militare dopo contese; il Cuore del Leone, dignità e
+  molto onore; Ercole, dignità per l'ingegno, ma arresti per denaro; l'Occhio
+  del Toro, buon principio e cattiva fine; le Chele, bene da impieghi
+  militari; la Spiga, una dignità eminente, e benefici ecclesiastici se
+  culmina nel radix; il Corno del Toro, cose militari e inganni; gli Aselli e
+  il Presepe, gravi pericoli e l'ira del principe, che per Lilly la saggezza
+  può prevenire (p. 691).
+- La Luna (pp. 701-703): Rigel, impedimenti in paesi stranieri; la Spiga,
+  ricchezza e onore per l'ingegno; l'Idra e la coda del Cigno, lussuria e
+  tentativi vani; la spalla sinistra di Orione, sperpero; il Serpente,
+  Ofiuco e Boote, compagnie e accuse infamanti; l'Avvoltoio, grande fortuna
+  e avanzamento; l'occhio del Drago, contese e pericoli; la corona, onore
+  pubblico; il Cuore dello Scorpione, una dignità che porta timore; Ercole,
+  superbia e un tempo malsano.
+- La Parte di Fortuna (p. 707): la Spiga, ricchezza sopra la condizione della
+  famiglia; il Cuore del Leone, grandi ricchezze per un grande, che spesso
+  non durano; la più lucente della Bilancia australe, rovina dei beni.
 
 COME LEGGERE UNA RIVOLUZIONE LUNARE
 
