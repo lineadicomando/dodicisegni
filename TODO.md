@@ -7,8 +7,8 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 10 dicembre 2026: **0.54.1** (tag `v0.54.1`), solo locale; in rete e nel servizio `motore` c'è
-la 0.54.0. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git
+Al 10 dicembre 2026: **0.54.1** (tag `v0.54.1`), su `origin` e **in rete**, anche nel servizio
+`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git
 status -sb` deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
 Nessuna voce in corso. Le ultime chiuse: 76 (il prompt delle relazioni, 0.54.1), 83 (le significazioni delle direzioni e le direzioni
