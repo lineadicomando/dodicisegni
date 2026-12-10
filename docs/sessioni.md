@@ -82,3 +82,14 @@ vecchie, in `docs/archivio/`:
   dice, nomina Placido come non di Lilly, pesa i giorni delle profezioni dirette secondo la concordanza
   con le direzioni, cita solo date delle tavole, e non nomina malattie né morti; una pagina sbagliata
   (668 per 669) in una citazione.
+- **10 dicembre 2026, voce 76; 0.54.1 (non in rete).** Lette sulle immagini, da due letture parallele
+  controllate su cinque pagine (Davison pp. 45, 298, 317; Hand pp. 34, 36), Davison, *Synastry* (1983),
+  capp. 3, 6, 9-11 e le aperture dei capp. 7-8, e Hand, *Planets in Composite*, pp. 3-37, 45, 50-53,
+  71-83; tutto in `trascrizioni.md`. Le orbite di Davison sono a p. 97 dell'ed. 1983 (cap. 7), mentre
+  la tavola della sinastria cita «Synastry (1977), cap. 6», l'altra edizione: non si è toccata, perché
+  cambierebbe una risposta. Il prompt porta anche i due temi natali (circa 35 KB in tutto). Verifica: il
+  prompt della CLI (Roma 1968, Milano 1975, residenza a Milano) letto da un modello con la domanda
+  «andremo d'accordo?» tiene le quattro sezioni separate, attribuisce con le pagine, non dà un voto e
+  lascia la decisione alla coppia con Davison p. 45, dichiara sue le osservazioni che incrociano le
+  scuole, non calcola gli aspetti fra il tema di relazione e i natali e chiede il tipo di rapporto
+  prima del passo 1 di Hand. Il pulsante provato nel browser.

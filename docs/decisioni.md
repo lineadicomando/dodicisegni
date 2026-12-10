@@ -536,3 +536,22 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima del
   Lilly, e per ogni direzione le misure in cui cade fra un ritorno del Sole e il seguente e quelle in
   cui è l'ultima prima dell'anno, ancora in forza (p. 720). Senza l'ora la tavola non c'è. Sul sito
   la chiede il pulsante a `/api/directions?year=`. Il prompt di una solare passa da 45 a circa 80 KB.
+
+- **Il prompt delle relazioni legge tre scuole separate, e nessuna dà un voto.** Voce 76, 10 dicembre
+  2026 (0.54.1). Il documento `RELAZIONI` (`lettura`, fuori da `SISTEMI` come l'oraria e le rivoluzioni)
+  riassume con le pagine Tolomeo (IV.5, pp. 397-399), Davison (*Synastry*, 1983: la sinastria, pp.
+  45-56, 89-97 e 159-160; il tema di relazione, pp. 244-245 e l'ordine di pp. 297-299: prima il tema di
+  relazione, poi i due natali su di lui, poi la sinastria) e i nove passi del composito di Hand (pp.
+  33-37). I cataloghi pianeta per pianeta di Davison e di Hand non sono riassunti, e il documento vieta
+  di attribuire loro significati a memoria. Al posto del verdetto, le dinamiche descritte e il giudizio
+  attribuito; niente punteggio, percentuale né scala, niente consiglio di sposarsi o di lasciarsi, con
+  Davison stesso (pp. 45, 49, 317). Chi è il marito di Tolomeo, o la donna di Davison, e il tipo di
+  rapporto, li dice chi scrive (Hand, p. 34: si chiede). Le orbite cambiate tolgono il giudizio di
+  Davison; gli aspetti fra tema di relazione e natali, i punti medi, le direzioni e i transiti non sono
+  calcolati, e non si deducono. Il prompt porta **cinque tavole**: i due temi natali (Hand e Davison
+  partono da loro), la sinastria, il composito, il tema di Davison. **Nessun indirizzo**, sul sito e
+  nella CLI: la pagina non ne ha uno che rifaccia il calcolo, e i dati di due persone non si
+  moltiplicano in link; per questo `robots.txt` resta com'era. In MCP `lettura_relazione`, senza
+  disegni (il composito non ha una ruota), con le case di Placido e Koch e le orbite del libro. La CLI dà
+  lo stesso testo da `--sinastria`, `--composito` o `--davison` con `--lettura`. La riga accanto al
+  pulsante e l'informativa dicono che il prompt porta la nascita di due persone.
