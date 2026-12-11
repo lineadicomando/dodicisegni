@@ -514,7 +514,10 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
             'Dove il nativo si trova al ritorno, da search_location (Morin). Facoltativo: senza, la ' +
               'figura si erige nel luogo di nascita. Non indovinarlo.',
           ),
-        house_system: z.string().optional().describe('Sistema di case. Default: placidus. Lilly usa regiomontano.'),
+        house_system: z
+          .string()
+          .optional()
+          .describe('Sistema di case del tema e della rivoluzione. Default: regiomontano, quello di Lilly e di Morin.'),
         school: z
           .string()
           .optional()
@@ -612,7 +615,7 @@ function componiRivoluzione(
     // Le dignità di Lilly con Lilly: vedi sopra. Morin usa le comuni
     // (XXIII.17-18), e le tavole di una scuola gli porterebbero termini e facce.
     const options: ChartOptions = morin ? {} : { dignitySchool: 'lilly' };
-    if (args.house_system !== undefined) options.houseSystem = args.house_system as HouseSystem;
+    options.houseSystem = (args.house_system as HouseSystem | undefined) ?? 'regiomontano';
     if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
     const chart = computeNatalChart(birth, options);
 

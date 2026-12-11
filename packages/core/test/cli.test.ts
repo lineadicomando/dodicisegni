@@ -259,6 +259,17 @@ describe('il composito', () => {
   });
 });
 
+describe('la rivoluzione', () => {
+  it('domifica con Regiomontano, se --houses non dice altro', async () => {
+    const senza = await cli(...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01');
+    expect(senza.codice).toBe(0);
+    expect(senza.out).toContain('Case: regiomontano');
+    const placido = await cli(...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01', '--houses', 'placidus');
+    expect(placido.out).toContain('Case: placidus');
+    expect(placido.out).not.toContain('Case: regiomontano');
+  });
+});
+
 describe('il tema di Davison', () => {
   const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
 

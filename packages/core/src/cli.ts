@@ -205,7 +205,8 @@ Opzioni
                         l'equazione del tempo). Con gli ultimi due --tz non
                         entra nel conto dell'ora di nascita
   --houses <sistema>    placidus (default), koch, segni-interi, equale,
-                        regiomontano, campano, porfirio, topocentrico, alcabizio
+                        regiomontano, campano, porfirio, topocentrico, alcabizio.
+                        Con --figura e --rivoluzione il default è regiomontano
   --minor               Includi anche gli aspetti minori
   --orbite <scuola>     Le orbite degli aspetti del tema e del cielo: greene
                         (default, la predefinita di Astrodienst), leo (How to
@@ -1143,7 +1144,8 @@ function main(argv: string[]): number {
   if (orbite) options.orbConvention = orbite;
   if (scuolaDignita) options.dignitySchool = scuolaDignita;
   if (values.houses) options.houseSystem = values.houses as HouseSystem;
-  else if (values.figura) options.houseSystem = 'regiomontano';
+  // La figura di Lilly e le rivoluzioni (Lilly e Morin) domificano così.
+  else if (values.figura || values.rivoluzione !== undefined) options.houseSystem = 'regiomontano';
   if (values.ephe) options.ephemerisPath = values.ephe;
   if (values.fortuna) {
     // Un valore non riconosciuto agirebbe come `diurna` in silenzio:

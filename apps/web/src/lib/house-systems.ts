@@ -30,11 +30,22 @@ export const HOUSE_SYSTEMS: readonly { value: HouseSystem; label: string }[] = [
  *
  * Mandare al motore una parola qualsiasi produrrebbe un errore di dominio
  * corretto ma inutile: la pagina si aprirebbe su un messaggio rosso invece che
- * sul tema, per un carattere sbagliato in una query string. Qui ripiega su
- * Placidus, che è il valore da cui la pagina sarebbe partita comunque.
+ * sul tema, per un carattere sbagliato in una query string. Qui ripiega sul
+ * valore da cui la pagina sarebbe partita comunque: Placidus, o quello che la
+ * pagina dice (le rivoluzioni partono da Regiomontano).
  */
-export function houseSystemOrDefault(value: string | null): HouseSystem {
+export function houseSystemOrDefault(
+  value: string | null,
+  fallback: HouseSystem = 'placidus',
+): HouseSystem {
   return HOUSE_SYSTEMS.some((system) => system.value === value)
     ? (value as HouseSystem)
-    : 'placidus';
+    : fallback;
 }
+
+/**
+ * Il sistema delle rivoluzioni quando nessuno lo sceglie: quello di Lilly
+ * (*Christian Astrology*, le figure del libro II) e di Morin (*Astrologia
+ * Gallica*, p. 663). Lo stesso default ha `/api/returns`.
+ */
+export const SISTEMA_DELLE_RIVOLUZIONI: HouseSystem = 'regiomontano';

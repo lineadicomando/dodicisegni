@@ -21,6 +21,10 @@ import type { RequestHandler } from './$types';
  * la figura eretta in quell'istante. I parametri della nascita e delle opzioni
  * sono quelli di `/api/chart`, `dignitySchool` compreso; `zodiac=siderale` è
  * un `ZODIACO_NON_TROPICALE`: la rivoluzione siderale non ha ancora un autore.
+ * Senza `houseSystem` il tema e la rivoluzione sono domificati con
+ * `regiomontano`, il sistema di Lilly e di Morin (p. 663), non con Placidus
+ * come `/api/chart`: le due figure si confrontano casa per casa, e vanno con
+ * lo stesso sistema.
  *
  * - `kind`: `solare` oppure `lunare`, obbligatorio.
  * - `year`: con la solare, l'anno del ritorno, dopo quello di nascita. Omesso,
@@ -52,6 +56,7 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const formato = readFormat(parameters);
     const { birth, place } = readBirth(parameters);
     const options = readChartOptions(parameters);
+    options.houseSystem ??= 'regiomontano';
     const chart = computeNatalChart(birth, options);
 
     const kind = parameters.get('kind');

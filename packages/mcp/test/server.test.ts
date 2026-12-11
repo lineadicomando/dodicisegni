@@ -1267,6 +1267,20 @@ describe('compute_return', () => {
     expect(corpo.return.chart.input.date >= '2027-01-01').toBe(true);
   });
 
+  it('domifica tema e figura con Regiomontano, se house_system non dice altro', async () => {
+    const leggi = async (extra: Record<string, unknown>) => {
+      const result = await client.callTool({
+        name: 'compute_return',
+        arguments: { ...NASCITA, kind: 'lunare', from: '2027-01-01', format: 'json', ...extra },
+      });
+      return JSON.parse(textOf(result)) as { chart: { houseSystem: string }; return: { chart: { houseSystem: string } } };
+    };
+    const senza = await leggi({});
+    expect([senza.chart.houseSystem, senza.return.chart.houseSystem]).toEqual(['regiomontano', 'regiomontano']);
+    const placido = await leggi({ house_system: 'placidus' });
+    expect([placido.chart.houseSystem, placido.return.chart.houseSystem]).toEqual(['placidus', 'placidus']);
+  });
+
   it('senza year prende l\'anno corrente', async () => {
     const result = await client.callTool({ name: 'compute_return', arguments: { ...NASCITA, kind: 'solare', format: 'json' } });
     const corpo = JSON.parse(textOf(result)) as { return: { request: { year: number } } };

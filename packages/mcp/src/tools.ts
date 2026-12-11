@@ -911,7 +911,10 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         house_system: z
           .enum(HOUSE_SYSTEMS)
           .optional()
-          .describe('Sistema di domificazione della figura. Default: placidus. Lilly usa regiomontano.'),
+          .describe(
+            'Sistema di domificazione del tema e della figura, lo stesso per i due. Default: ' +
+              'regiomontano, quello di Lilly e di Morin. Non cambiarlo se chi scrive non lo chiede.',
+          ),
         minor_aspects: z.boolean().optional().describe(MINOR_ASPECTS_TEXT),
         ...ORB_CONVENTION_SCHEMA,
         dignity_school: z
@@ -951,8 +954,10 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         if (args.time !== undefined) birth.time = args.time;
         if (args.clock !== undefined) birth.clock = args.clock;
 
-        const options: ChartOptions = { minorAspects: args.minor_aspects ?? false };
-        if (args.house_system) options.houseSystem = args.house_system;
+        const options: ChartOptions = {
+          minorAspects: args.minor_aspects ?? false,
+          houseSystem: args.house_system ?? 'regiomontano',
+        };
         if (args.orb_convention) options.orbConvention = args.orb_convention;
         if (args.dignity_school) options.dignitySchool = args.dignity_school;
         if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;

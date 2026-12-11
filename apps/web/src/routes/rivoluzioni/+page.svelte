@@ -27,7 +27,7 @@
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatSignDegree } from '#lib/format.js';
-  import { houseSystemOrDefault } from '#lib/house-systems.js';
+  import { houseSystemOrDefault, SISTEMA_DELLE_RIVOLUZIONI } from '#lib/house-systems.js';
   import { nowMoment, shiftDate } from '#lib/moment.js';
   import { orbConventionOrDefault } from '#lib/orbite.js';
   import { orologioLetto } from '#lib/orologi.js';
@@ -72,7 +72,12 @@
    */
   let returnLocation = $state<Location | null>(null);
 
-  let houseSystem = $state<HouseSystem>('placidus');
+  /**
+   * Regiomontano, non Placidus come il tema: le due scuole che la pagina
+   * giudica, Lilly e Morin (p. 663), domificano così, e il radix va con lo
+   * stesso sistema della rivoluzione, che ne confronta le case.
+   */
+  let houseSystem = $state<HouseSystem>(SISTEMA_DELLE_RIVOLUZIONI);
   let minorAspects = $state(false);
   let dignitySchool = $state<DignitySchoolChoice>('');
   let orbConvention = $state<NatalOrbConvention>('greene');
@@ -142,7 +147,7 @@
       if (!luogo) return;
 
       birthStore.value = birthFromParameters(parametri, luogo);
-      houseSystem = houseSystemOrDefault(parametri.get('houseSystem'));
+      houseSystem = houseSystemOrDefault(parametri.get('houseSystem'), SISTEMA_DELLE_RIVOLUZIONI);
       minorAspects = parametri.get('minorAspects') === 'true';
       dignitySchool = dignitySchoolOrNone(parametri.get('dignitySchool'));
       orbConvention = orbConventionOrDefault(parametri.get('orbConvention'));

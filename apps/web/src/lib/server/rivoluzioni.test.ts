@@ -38,6 +38,22 @@ describe('/api/returns', () => {
     expect(intestazioni['cache-control']).toBe('private, max-age=86400');
   });
 
+  it('domifica tema e rivoluzione con Regiomontano, se non si chiede altro', async () => {
+    const senza = (await chiama(`${NATO}&kind=lunare&from=2026-07-01`).risposta.json()) as {
+      chart: NatalChart;
+      return: ReturnChart;
+    };
+    expect(senza.chart.houseSystem).toBe('regiomontano');
+    expect(senza.return.chart.houseSystem).toBe('regiomontano');
+
+    const placido = (await chiama(`${NATO}&kind=lunare&from=2026-07-01&houseSystem=placidus`).risposta.json()) as {
+      chart: NatalChart;
+      return: ReturnChart;
+    };
+    expect(placido.chart.houseSystem).toBe('placidus');
+    expect(placido.return.chart.houseSystem).toBe('placidus');
+  });
+
   it('erige la lunare dove il nativo si trova, col fuso che gli si dà', async () => {
     const { risposta } = chiama(
       `${NATO}&kind=lunare&from=2026-07-01&returnLatitude=-33.9&returnLongitude=-70.6&returnTimezone=America/Santiago`,

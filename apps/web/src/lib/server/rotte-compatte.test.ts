@@ -114,13 +114,13 @@ describe('format=compact sulle rotte di calcolo', () => {
     [
       '/api/returns',
       returns,
-      `${NATO}&kind=solare&year=2026`,
+      `${NATO}&kind=solare&year=2026&houseSystem=placidus`,
       () => formatReturnCompact(tema, computeReturn(tema, { kind: 'solare', year: 2026 }, { minorAspects: false })),
     ],
     [
       '/api/returns, lunare',
       returns,
-      `${NATO}&kind=lunare&from=2026-07-01`,
+      `${NATO}&kind=lunare&from=2026-07-01&houseSystem=placidus`,
       () => formatReturnCompact(tema, computeReturn(tema, { kind: 'lunare', from: '2026-07-01' }, { minorAspects: false })),
     ],
     [
