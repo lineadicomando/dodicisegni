@@ -17,7 +17,7 @@ vecchie, in `docs/archivio/`:
 | `sessioni-6-dicembre-2026.md` | 6-7 dicembre: voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e le fonti di 72, 73 e 77 |
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82 e 83, dalla 0.48.0 alla 0.54.0 |
 
-- **11 dicembre 2026, voci 84 e 80; 0.54.3 (non ancora in rete).** Letto sull'immagine il libro XXIII di
+- **11 dicembre 2026, voci 84 e 80; 0.54.3 (in rete nella sessione).** Letto sull'immagine il libro XXIII di
   Morin, capp. VI-XX (pp. 605-672), da quattro letture parallele per gruppi di capitoli, controllate a
   vista sulla legge 10 (p. 667) e sull'intestazione di p. 665; più XXII.3.6 (pp. 558-559) per la
   Fortuna, letto qui. **La copia Google salta la p. 664**: dalla 665 l'immagine è n(p + 71), e la 664

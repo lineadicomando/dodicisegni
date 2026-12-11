@@ -7,9 +7,9 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-All'11 dicembre 2026: **0.54.3** (tag `v0.54.3`), **non ancora su `origin`**: in rete c'è la 0.54.2,
-anche nel servizio `motore`. Push e deploy li chiede il proprietario (`CLAUDE.local.md`). `git
-status -sb` deve dire `main` avanti di tre commit su `origin`; altro è lavoro lasciato a metà.
+All'11 dicembre 2026: **0.54.3** (tag `v0.54.3`), su `origin` e **in rete**, anche nel servizio
+`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git
+status -sb` deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
 Nessuna voce in corso. Le ultime chiuse: 84 e 80 (il giudizio delle rivoluzioni di Morin, solare e
 lunare, scelto accanto a Lilly, 0.54.3), 77 (il prompt dei transiti, 0.54.2), 76 (il prompt delle
