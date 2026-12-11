@@ -4,8 +4,8 @@ dodicicase (progetto chiuso, fuori da questo repo) chiama il motore solo in rete
 `motore`, che si ricostruisce a ogni deploy. Si allinea in una sessione sua: l'oraria nel suo
 pannello è la voce 23 del suo `TODO.md`.
 
-**Che cosa non conosce**: niente dalla 0.41.0. Le versioni in `docs/archivio/versioni-0.42-0.44.md`,
-`versioni-0.45-0.47.md` e `docs/storia.md`, *Le versioni*. In sintesi:
+**Che cosa non conosce**: niente dalla 0.41.0. Le versioni in `docs/archivio/versioni-0.42-0.44.md`, `versioni-0.45-0.47.md`,
+`versioni-0.48-0.51.md`, `versioni-0.52-0.54.md` e `docs/storia.md`, *Le versioni*. In sintesi:
 
 - nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il
   cartiglio della figura, le ascensioni a sud e oltre i 78°30';

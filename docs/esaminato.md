@@ -114,6 +114,12 @@ non danno punti, e il solo conto (trattato delle rivoluzioni, PDF p. 484) è
 domicilio 5, esaltazione 4, termine 5, triplicità 3, per scegliere il
 signore dell'anno. Da cercare in al-Qabīṣī o Ibn Ezra, se mai servisse.
 
+**Le quarte e le rivoluzioni degli altri pianeti in Morin (11 dicembre 2026, voce 84).** Le figure
+dei quadrati del Sole e della Luna Morin le ammette appena e consiglia di farne a meno (XXIII.11, p.
+645: «minùs confusionis plusque veritatis»); le rivoluzioni di ♄ ♃ ♂ ♀ ☿ le dice «minoris efficaciæ»
+(pp. 633, 670). Non si calcolano. Il signore della rivoluzione non si calcola: Morin dà i criteri
+senza pesi (p. 664), e un totale sarebbe un peso senza autore.
+
 **Le fonti scartate per la rivoluzione siderale (6 dicembre 2026).** Fagan, *A Study of the Sidereal
 Zodiac* (due articoli di *Solunars*, 1959 e 1967) tratta l'ayanamsa, e i ritorni solo di passaggio. Le
 «Notes on Solar Returns» di Scribd sono appunti anonimi su un libro di «JE», forse Eshelman. «Lunar» è un

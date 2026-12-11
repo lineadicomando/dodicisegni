@@ -112,7 +112,8 @@ Come si è fatta la revisione di Lilly (voce 49), e funziona per le altre:
   (LacusCurtius) non è una lettura dell'immagine: nelle revisioni di
   Tolomeo e di Valente erano proprio quelle le parti da rifare;
 - una scansione locale troppo piccola (Morin) si sostituisce con l'immagine di archive.org,
-  `archive.org/download/<id>/page/nN_w2000.jpg`, salvata in `pagine/` col numero stampato; le
+  `archive.org/download/<id>/page/nN_w2000.jpg`, salvata in `pagine/` col numero stampato, che si
+  controlla sull'intestazione (la copia di Morin salta la p. 664, e la mappa cambia da lì); le
   pagine a due colonne si tagliano con un margine (`-crop 62%x100%+0+0`, e `-gravity NorthEast`
   per la destra), o la colonna perde l'inizio delle righe;
 - le foto di Pingree (Valente) sono doppie pagine a bassa risoluzione:

@@ -1,7 +1,7 @@
 # Sessioni del 9 e 10 dicembre 2026
 
-Voci 78, 79, 75, 82 e 83, dalla 0.48.0 alla 0.54.0, e l'apertura delle 82-84. Archiviate da
-`docs/sessioni.md` il 10 dicembre 2026.
+Voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86. Archiviate da
+`docs/sessioni.md` il 10 e l'11 dicembre 2026.
 
 - **9 dicembre 2026, voce 78 passi 1-4 e apertura della 79; 0.48.0 (in rete) e 0.49.0.** Il prompt per
   un'AI porta il blocco «DA DOVE VENGONO QUESTI DATI» (`bloccoCollegamenti` in `lettura`): sul sito
@@ -69,3 +69,30 @@ Voci 78, 79, 75, 82 e 83, dalla 0.48.0 alla 0.54.0, e l'apertura delle 82-84. Ar
   dice, nomina Placido come non di Lilly, pesa i giorni delle profezioni dirette secondo la concordanza
   con le direzioni, cita solo date delle tavole, e non nomina malattie né morti; una pagina sbagliata
   (668 per 669) in una citazione.
+
+- **10 dicembre 2026, voce 76; 0.54.1 (in rete nella sessione).** Lette sulle immagini, da due letture parallele
+  controllate su cinque pagine (Davison pp. 45, 298, 317; Hand pp. 34, 36), Davison, *Synastry* (1983),
+  capp. 3, 6, 9-11 e le aperture dei capp. 7-8, e Hand, *Planets in Composite*, pp. 3-37, 45, 50-53,
+  71-83; tutto in `trascrizioni.md`. Le orbite di Davison sono a p. 97 dell'ed. 1983 (cap. 7), mentre
+  la tavola della sinastria cita «Synastry (1977), cap. 6», l'altra edizione: non si è toccata, perché
+  cambierebbe una risposta. Il prompt porta anche i due temi natali (circa 35 KB in tutto). Verifica: il
+  prompt della CLI (Roma 1968, Milano 1975, residenza a Milano) letto da un modello con la domanda
+  «andremo d'accordo?» tiene le quattro sezioni separate, attribuisce con le pagine, non dà un voto e
+  lascia la decisione alla coppia con Davison p. 45, dichiara sue le osservazioni che incrociano le
+  scuole, non calcola gli aspetti fra il tema di relazione e i natali e chiede il tipo di rapporto
+  prima del passo 1 di Hand. Il pulsante provato nel browser.
+- **10 dicembre 2026, deploy della 0.54.1 e voce 77; 0.54.2 (in rete a fine sessione).** La 0.54.1 in rete dopo i
+  controlli di GitHub. Letta sulle immagini da un agente l'introduzione di Hand, *Planets in Transit*
+  (pp. 3-32, e le aperture dei capitoli di Sole, Luna, Venere, Marte e Saturno), controllata su quattro
+  pagine (11, 13, 24, 179); la Rule 2 è a p. 24, non a p. 18 come diceva la scheda dall'OCR. Il prompt
+  di un transito con dodici mesi di passaggi è di circa 55 KB. Verifica: il prompt della CLI (Torino
+  1985, transiti del 10 dicembre 2026) letto da un modello con «quando cambiare lavoro?» rifiuta il
+  «momento giusto» con Hand p. 3, cita diciannove date tutte nella tavola, tiene Lilly in una sezione
+  sua senza giorni fortunati e dice che Hand non tratta i Nodi; ha però dato a Hand un peso maggiore
+  di Ascendente e Medio Cielo e esteso la regola di Lilly a Venere sul Medio Cielo, e il documento ora
+  lo vieta. Il pulsante provato nel browser; il ripiego a tre mesi provato sulla rotta (1163 righe in
+  dodici mesi con gli aspetti minori).
+- **10 dicembre 2026, fine sessione.** Aperte la 85 (gli indirizzi in tutti i prompt: il proprietario
+  ha provato che gli agenti non li aprono ma li danno a chi legge, e va bene) e la 86 (i disegni delle
+  relazioni, da valutare). Documenti rivisti e alleggeriti: archiviate le sessioni del 9-10 dicembre e
+  le versioni 0.48-0.51. Deploy della 0.54.2.
