@@ -17,6 +17,8 @@ pannello è la voce 23 del suo `TODO.md`.
 - i prompt per un'AI con gli indirizzi (0.48.0-0.50.0), il prompt MCP `lettura_rivoluzione` (0.52.0),
   il giudizio dei giorni delle profezioni dirette (0.53.0) e quello delle direzioni, con la loro tavola
   (0.54.0); il prompt delle relazioni, `RELAZIONI` di `lettura` e il prompt MCP `lettura_relazione`
-  (0.54.1); il prompt dei transiti, `TRANSITI` e `lettura_transiti` (0.54.2).
+  (0.54.1); il prompt dei transiti, `TRANSITI` e `lettura_transiti` (0.54.2); il giudizio delle
+  rivoluzioni di Morin, `returnSchool=morin` su `/api/returns`, `RIVOLUZIONI_MORIN` e l'argomento
+  `school` di `lettura_rivoluzione` (0.54.3).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.

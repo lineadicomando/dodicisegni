@@ -88,6 +88,7 @@ porta il nome del file.
 | 83, `83-significazioni-delle-direzioni.md` | `d289543` |
 | 76, `76-lettura-delle-relazioni.md` | `3547050` |
 | 77, `77-lettura-dei-transiti.md` | `29e5b71` |
+| 84, `84-rivoluzioni-di-morin.md`, e 80, `80-giudizio-della-lunare-di-morin.md` | `a2f0cab` |
 
 ## Le versioni
 

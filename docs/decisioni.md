@@ -191,8 +191,9 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
 - **Rivoluzioni** (`rivoluzioni.ts`): tropicali. Solare di Lilly per anno, lunare di Morin dalla
   mezzanotte di un giorno. Il luogo: di nascita (uso comune) se non se ne dà un altro, o dove il nativo
   si trova (Morin), sempre dichiarato. Le aggiunte di Lilly (⊗ di p. 736, case incrociate di p. 737,
-  ritorni del cap. CLXXIII come archi senza soglia) solo alla solare. Senza ora, nessuna casa. La
-  siderale aspetta un autore (73).
+  ritorni del cap. CLXXIII come archi senza soglia) solo alla solare; quelle di Morin (il confronto
+  del libro XXIII) alla solare e alla lunare, solo chieste per nome e mai insieme a quelle di Lilly
+  (voce 84). Senza ora, nessuna casa. La siderale aspetta un autore (73).
 - **Profezioni** (`profezioni.ts`): Lilly e Valente accanto. Gli anni sono i ritorni del Sole passati
   (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
   ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno; ⊗ di Lilly
@@ -575,3 +576,20 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   muoverebbe la seconda cifra: è la voce 85. Niente pulsante nel siderale: le istruzioni sono
   tropicali. La descrizione di `compute_transits`, che vieta di dire che cosa accadrà e quando,
   resta: vale per il tool, il prompt ha le sue istruzioni.
+
+- **Le rivoluzioni si giudicano anche con Morin, scelto per nome, e Lilly resta il predefinito.**
+  Voci 84 e 80, 11 dicembre 2026 (0.54.3). Letto sull'immagine il libro XXIII di *Astrologia
+  Gallica*, capp. VI-XX (pp. 605-672), più XXII.3.6 (pp. 558-559) per la Fortuna. Morin non usa
+  profezioni né termini e facce; ammette un signore della rivoluzione senza pesi numerici; il cuore è
+  il confronto delle case delle due figure (legge 10, p. 667); il tempo lo danno le direzioni, del
+  radix e «revolutive» (cap. XV). Scelta del proprietario: **in due tempi**. Ora il motore dà, con
+  `school: 'morin'` (`returnSchool=morin`, `--scuola morin`, `school` del prompt MCP), il confronto
+  che le leggi chiedono e niente di Lilly: la Fortuna di Morin (Asc + ☽ − ☉ della rivoluzione, senza
+  inversione: la ⊗ di Lilly p. 736 è quella di Origano, che Morin rifiuta a p. 607), gli angoli con la
+  relazione per segno, i sette nelle case delle due figure, il luogo o aspetto radicale più vicino fra
+  i cinque tolemaici come arco senza orbe, i dispositori per domicilio, le cuspidi incrociate. Il
+  documento `RIVOLUZIONI_MORIN` giudica solare e lunare con le leggi, nel registro attribuito, con le
+  sole dignità comuni, e vieta le date. **Non calcolati, e dichiarati nel documento**: le direzioni di
+  Morin, il signore della rivoluzione, i governatori della triplicità di Morin, velocità, orientalità e
+  combustione, la solare in corso sotto la lunare; sono la voce 87. Il prompt di Lilly resta identico
+  byte per byte, e la sua lunare descrittiva; la figura di Lilly non si allega a quello di Morin.
