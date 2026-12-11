@@ -21,6 +21,7 @@ import { JYOTISHA } from './jyotisha.js';
 import { ORARIA } from './oraria.js';
 import { RELAZIONI } from './relazioni.js';
 import { RIVOLUZIONI } from './rivoluzioni.js';
+import { RIVOLUZIONI_MORIN } from './rivoluzioni-morin.js';
 import { TRANSITI } from './transiti.js';
 
 // Un documento per sistema (qui sotto) o per tecnica: l'oraria legge una
@@ -199,6 +200,9 @@ export function letturaOrariaDaIncollare(
   return `${ORARIA}${provenienza}${collegamenti}\n\nLA DOMANDA\n«${domanda.trim()}»\n\n${figura}\n`;
 }
 
+/** La scuola che giudica una rivoluzione: Lilly, il default, o Morin. */
+export type ScuolaRivoluzione = 'lilly' | 'morin';
+
 /** Le tavole di una rivoluzione, già impaginate da `format.ts` di `core`. */
 export interface TavoleRivoluzione {
   /** Il tema natale: la rivoluzione si giudica sul radix (Lilly, p. 736). */
@@ -228,7 +232,14 @@ export interface TavoleRivoluzione {
  */
 export function letturaRivoluzioneDaIncollare(
   tavole: TavoleRivoluzione,
-  opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {},
+  opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> & {
+    /**
+     * La scuola che giudica: Lilly, il default, oppure Morin (Astrologia
+     * Gallica, libro XXIII), che vuole la rivoluzione calcolata col suo
+     * confronto e niente profezioni né direzioni di Lilly.
+     */
+    scuola?: ScuolaRivoluzione;
+  } = {},
 ): string {
   const provenienza = opzioni.repository
     ? `\n\nTavole calcolate da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
@@ -236,6 +247,12 @@ export function letturaRivoluzioneDaIncollare(
   const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
   const profezioni = tavole.profezioni ? `\n\n${tavole.profezioni}` : '';
   const direzioni = tavole.direzioni ? `\n\n${tavole.direzioni}` : '';
+  if (opzioni.scuola === 'morin') {
+    if (tavole.profezioni !== undefined || tavole.direzioni !== undefined) {
+      throw new Error('Morin non usa le profezioni né le direzioni di Lilly: il prompt di Morin non le porta.');
+    }
+    return `${RIVOLUZIONI_MORIN}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}\n`;
+  }
   return `${RIVOLUZIONI}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${profezioni}${direzioni}\n`;
 }
 

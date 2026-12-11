@@ -271,3 +271,89 @@ describe('i limiti', () => {
     expect(() => computeReturn(senzaLuna, { kind: 'lunare', from: '2026-12-06' })).toThrow(/Luna/);
   });
 });
+
+describe('il confronto di Morin (libro XXIII, voce 84)', () => {
+  const natal = computeNatalChart(NAPOLI);
+  const solare = computeReturn(natal, { kind: 'solare', year: 2027, school: 'morin' });
+  const morin = solare.morin!;
+  const chart = solare.chart;
+
+  it('si chiede per nome, e allora toglie le aggiunte di Lilly', () => {
+    expect(computeReturn(natal, { kind: 'solare', year: 2027 }).morin).toBeUndefined();
+    expect(morin).toBeDefined();
+    expect(solare.lillyPartOfFortune).toBeUndefined();
+    expect(solare.houseOverlay).toBeUndefined();
+    expect(solare.planetReturns).toBeUndefined();
+  });
+
+  it('trova la Fortuna con Ascendente, Luna e Sole della rivoluzione, anche di notte (pp. 558-559, 607)', () => {
+    // La figura del 12 marzo 2027 alle 21:42 è notturna: la formula di settore
+    // invertirebbe, quella di Morin no.
+    expect(chart.sect).toBe('notturna');
+    const attesa = (chart.angles!.ascendant + longitudeOf(chart, 'luna') - longitudeOf(chart, 'sole') + 720) % 360;
+    expect(morin.partOfFortune.longitude).toBeCloseTo(attesa, 9);
+    expect(morin.partOfFortune.source).toContain('pp. 558-559');
+  });
+
+  it('mette ogni pianeta della rivoluzione nelle case del radix e nelle sue (legge 10)', () => {
+    expect(morin.planets.map((p) => p.id)).toEqual(['sole', 'luna', 'mercurio', 'venere', 'marte', 'giove', 'saturno']);
+    for (const p of morin.planets) {
+      const lon = longitudeOf(chart, p.id);
+      const radixCuspide = (n: number) => natal.houses[n - 1]!.longitude;
+      // Il luogo sta fra la cuspide della sua casa del radix e la seguente.
+      const dentro = (lon - radixCuspide(p.radixHouse) + 360) % 360;
+      const ampiezza = (radixCuspide((p.radixHouse % 12) + 1) - radixCuspide(p.radixHouse) + 360) % 360;
+      expect(dentro).toBeLessThan(ampiezza);
+      expect(p.house).toBe(chart.bodies.find((b) => b.id === p.id)!.house);
+      expect(p.natalHouse).toBe(natal.bodies.find((b) => b.id === p.id)!.house);
+    }
+    // Il Sole della solare torna al suo luogo.
+    expect(Math.abs(morin.planets[0]!.ownArc)).toBeLessThan(1 / 3600);
+  });
+
+  it('trova il luogo o aspetto radicale più vicino fra i cinque e i sette', () => {
+    const radix = morin.planets.map((p) => ({ id: p.id, lon: longitudeOf(natal, p.id) }));
+    for (const p of morin.planets) {
+      const lon = longitudeOf(chart, p.id);
+      let minimo = Infinity;
+      for (const r of radix) {
+        for (const a of [0, 60, 90, 120, 180, 240, 270, 300]) minimo = Math.min(minimo, Math.abs(signedDifference(lon, r.lon + a)));
+      }
+      expect(Math.abs(p.nearest.arc)).toBeCloseTo(minimo, 9);
+    }
+  });
+
+  it('dà i dispositori per domicilio, e la relazione per segno degli angoli', () => {
+    // Marte in Leone nella rivoluzione: il dispositore è il Sole.
+    const marte = morin.planets.find((p) => p.id === 'marte')!;
+    expect(marte.sign).toBe('leone');
+    expect(marte.dispositor).toBe('sole');
+    // Ascendente Scorpione nella rivoluzione, Leone nel radix: quadrato per segno.
+    expect(Math.floor(chart.angles!.ascendant / 30)).toBe(7);
+    expect(Math.floor(natal.angles!.ascendant / 30)).toBe(4);
+    expect(morin.ascendant.relation).toBe('quadrato');
+  });
+
+  it('porta le cuspidi di ciascuna figura nelle case dell\'altra', () => {
+    expect(morin.radixCusps).toHaveLength(12);
+    expect(morin.revolutionCusps).toHaveLength(12);
+    expect(morin.revolutionCusps[0]!.radixHouse).toBe(morin.ascendant.radixHouse);
+    expect(morin.radixPlaces.map((r) => r.id)).toEqual(morin.planets.map((p) => p.id));
+  });
+
+  it('vale anche per la lunare, che Morin giudica con le stesse leggi', () => {
+    const lunare = computeReturn(natal, { kind: 'lunare', from: '2026-12-11', school: 'morin' });
+    expect(lunare.morin).toBeDefined();
+    expect(Math.abs(lunare.morin!.planets[1]!.ownArc)).toBeLessThan(1 / 3600);
+    expect(computeReturn(natal, { kind: 'lunare', from: '2026-12-11' }).morin).toBeUndefined();
+  });
+
+  it('senza ora di nascita non c\'è, perché vuole le case', () => {
+    const senzaOra = computeNatalChart({ ...NAPOLI, time: undefined });
+    expect(computeReturn(senzaOra, { kind: 'solare', year: 2027, school: 'morin' }).morin).toBeUndefined();
+  });
+
+  it('rifiuta una scuola che non conosce', () => {
+    expect(() => computeReturn(natal, { kind: 'solare', year: 2027, school: 'bonatti' as never })).toThrow(ChartError);
+  });
+});

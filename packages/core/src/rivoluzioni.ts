@@ -1,6 +1,7 @@
 import { DateTime, IANAZone } from 'luxon';
 import { computeChartAt } from './chart.js';
 import { LILLY_PLANETS } from './dignita-lilly.js';
+import { domicileLord } from './dignita.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
 import { houseOf } from './houses.js';
@@ -11,6 +12,11 @@ import type {
   BirthData,
   BodyId,
   ChartOptions,
+  MorinAngle,
+  MorinAspect,
+  MorinRadicalContact,
+  MorinReturn,
+  MorinSignRelation,
   NatalChart,
   PlanetReturn,
   ResolvedTime,
@@ -55,6 +61,13 @@ export const RETURN_PLACE_SOURCES: Readonly<Record<ReturnPlaceConvention, string
 };
 export const LILLY_RETURN_FORTUNE_SOURCE =
   'Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale';
+export const MORIN_RETURN_SOURCE =
+  'Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; ' +
+  'cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-7, p. 666), i ritorni ai luoghi ' +
+  'e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe';
+export const MORIN_RETURN_FORTUNE_SOURCE =
+  'Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, ' +
+  'pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna';
 export const LILLY_RETURN_OVERLAY_SOURCE = 'Lilly, Christian Astrology (1647), p. 737';
 export const LILLY_PLANET_RETURNS_SOURCE =
   'Lilly, Christian Astrology (1647), cap. CLXXIII, pp. 738-740 (nessuna orbita data)';
@@ -148,7 +161,14 @@ export function computeReturn(
     warnings,
   };
 
-  if (kind === 'solare') {
+  const school: unknown = request.school ?? 'lilly';
+  if (school !== 'lilly' && school !== 'morin') {
+    throw new ChartError('DATA_NON_VALIDA', `Scuola "${String(school)}" sconosciuta: ammesse lilly e morin.`);
+  }
+  if (school === 'morin') {
+    const morin = morinComparison(natal, chart);
+    if (morin) result.morin = morin;
+  } else if (kind === 'solare') {
     Object.assign(result, lillyAdditions(natal, chart));
   }
 
@@ -364,4 +384,122 @@ function lillyAdditions(
   if (planets.length > 0) additions.planetReturns = { source: LILLY_PLANET_RETURNS_SOURCE, planets };
 
   return additions;
+}
+
+/** I sette pianeti, gli unici che Morin confronta: il libro XXIII non nomina altri corpi. */
+const MORIN_PLANETS: readonly BodyId[] = ['sole', 'luna', 'mercurio', 'venere', 'marte', 'giove', 'saturno'];
+
+/** Gli angoli degli aspetti che le leggi di Morin nominano. */
+const MORIN_ASPECTS: ReadonlyArray<readonly [MorinAspect, number]> = [
+  ['congiunzione', 0],
+  ['sestile', 60],
+  ['quadrato', 90],
+  ['trigono', 120],
+  ['opposizione', 180],
+];
+
+/** La relazione per segno nominata dalle leggi 5-7, dalla distanza in segni. */
+const MORIN_SIGN_RELATIONS: Readonly<Record<number, MorinSignRelation>> = {
+  0: 'stesso segno',
+  2: 'sestile',
+  3: 'quadrato',
+  4: 'trigono',
+  6: 'opposizione',
+  8: 'trigono',
+  9: 'quadrato',
+  10: 'sestile',
+};
+
+/** Il luogo o aspetto radicale dei sette più vicino a `longitude`. */
+function nearestRadicalContact(
+  longitude: number,
+  radix: ReadonlyArray<{ id: BodyId; longitude: number }>,
+): MorinRadicalContact | undefined {
+  let best: MorinRadicalContact | undefined;
+  for (const body of radix) {
+    for (const [aspect, angle] of MORIN_ASPECTS) {
+      for (const side of angle === 0 || angle === 180 ? [angle] : [angle, -angle]) {
+        const arc = signedDifference(longitude, normalize360(body.longitude + side));
+        if (best === undefined || Math.abs(arc) < Math.abs(best.arc)) best = { body: body.id, aspect, arc };
+      }
+    }
+  }
+  return best;
+}
+
+/**
+ * Il confronto di Morin fra la rivoluzione e il radix (libro XXIII, capp.
+ * XVIII-XIX). Vale per la solare e per la lunare, che Morin giudica con le
+ * stesse leggi «tam ☉ quam ☽». Senza le case di tutte e due le figure non c'è.
+ */
+function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | undefined {
+  if (!natal.angles || !chart.angles || natal.houses.length !== 12 || chart.houses.length !== 12) return undefined;
+
+  const seven = (bodies: NatalChart['bodies']) =>
+    MORIN_PLANETS.flatMap((id) => {
+      const body = bodies.find((candidate) => candidate.id === id);
+      return body ? [body] : [];
+    });
+  const radix = seven(natal.bodies);
+  const revolution = seven(chart.bodies);
+  const radixHouse = (longitude: number): number => houseOf(longitude, natal.houses)!;
+  const revolutionHouse = (longitude: number): number => houseOf(longitude, chart.houses)!;
+  const contact = (longitude: number): MorinRadicalContact => nearestRadicalContact(longitude, radix)!;
+
+  const sun = revolution.find((body) => body.id === 'sole');
+  const moon = revolution.find((body) => body.id === 'luna');
+  if (!sun || !moon || radix.length !== 7) return undefined;
+
+  const fortune = normalize360(chart.angles.ascendant + moon.longitude - sun.longitude);
+
+  const angle = (longitude: number, radixLongitude: number): MorinAngle => {
+    const distance = (Math.floor(longitude / 30) - Math.floor(radixLongitude / 30) + 12) % 12;
+    const relation = MORIN_SIGN_RELATIONS[distance];
+    return {
+      longitude,
+      radixLongitude,
+      ...(relation ? { relation } : {}),
+      radixHouse: radixHouse(longitude),
+      nearest: contact(longitude),
+    };
+  };
+
+  return {
+    source: MORIN_RETURN_SOURCE,
+    partOfFortune: {
+      longitude: fortune,
+      sign: signOf(fortune),
+      signDegree: degreeInSign(fortune),
+      house: revolutionHouse(fortune),
+      radixHouse: radixHouse(fortune),
+      source: MORIN_RETURN_FORTUNE_SOURCE,
+    },
+    ascendant: angle(chart.angles.ascendant, natal.angles.ascendant),
+    midheaven: angle(chart.angles.midheaven, natal.angles.midheaven),
+    planets: revolution.map((body) => {
+      const own = radix.find((candidate) => candidate.id === body.id)!;
+      return {
+        id: body.id,
+        sign: signOf(body.longitude),
+        radixSign: signOf(own.longitude),
+        house: revolutionHouse(body.longitude),
+        radixHouse: radixHouse(body.longitude),
+        natalHouse: radixHouse(own.longitude),
+        dispositor: domicileLord(signOf(body.longitude), 'tradizionale'),
+        radixDispositor: domicileLord(signOf(own.longitude), 'tradizionale'),
+        ownArc: signedDifference(body.longitude, own.longitude),
+        nearest: contact(body.longitude),
+      };
+    }),
+    radixPlaces: radix.map((body) => ({ id: body.id, house: revolutionHouse(body.longitude) })),
+    radixCusps: natal.houses.map((house, index) => ({
+      house: index + 1,
+      revolutionHouse: revolutionHouse(house.longitude),
+    })),
+    revolutionCusps: chart.houses.map((house, index) => ({
+      house: index + 1,
+      radixHouse: radixHouse(house.longitude),
+      nearest: contact(house.longitude),
+    })),
+  };
 }

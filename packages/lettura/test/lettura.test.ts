@@ -13,6 +13,7 @@ import {
 import { ORARIA } from '../src/oraria.js';
 import { RELAZIONI } from '../src/relazioni.js';
 import { RIVOLUZIONI } from '../src/rivoluzioni.js';
+import { RIVOLUZIONI_MORIN } from '../src/rivoluzioni-morin.js';
 import { TRANSITI } from '../src/transiti.js';
 import { collegamentiRivoluzione } from '../src/collegamenti.js';
 
@@ -148,6 +149,7 @@ describe('ogni documento di lettura', () => {
     ...SISTEMI.map((sistema): [string, string] => [sistema, istruzioniDi(sistema)]),
     ['oraria', ORARIA],
     ['rivoluzioni', RIVOLUZIONI],
+    ['rivoluzioni di Morin', RIVOLUZIONI_MORIN],
     ['relazioni', RELAZIONI],
     ['transiti', TRANSITI],
   ];
@@ -162,7 +164,7 @@ describe('ogni documento di lettura', () => {
   const GIUDICANTI = DOCUMENTI.filter(([nome]) => !(SISTEMI as readonly string[]).includes(nome));
 
   it('i documenti che giudicano sono tutti quelli fuori dai sistemi', () => {
-    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni', 'relazioni', 'transiti']);
+    expect(GIUDICANTI.map(([nome]) => nome)).toEqual(['oraria', 'rivoluzioni', 'rivoluzioni di Morin', 'relazioni', 'transiti']);
   });
 
   it.each(DOCUMENTI)('%s vieta di ricalcolare i dati', (_, testo) => {
@@ -617,6 +619,67 @@ describe('il documento delle rivoluzioni', () => {
     );
     expect(composto.indexOf(RIVOLUZIONI)).toBeLessThan(composto.indexOf('Tavole calcolate da'));
     expect(composto.indexOf('DA DOVE VENGONO')).toBeLessThan(composto.indexOf('TEMA NATALE'));
+  });
+});
+
+describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
+  const testo = RIVOLUZIONI_MORIN.replace(/\s+/g, ' ');
+
+  it('giudica nel nome di Morin, con le pagine del libro XXIII', () => {
+    expect(testo).toContain('«Secondo Morin questa rivoluzione…»');
+    expect(testo).toContain('Non mescolare Lilly né altri autori');
+    expect(testo).toContain('«arcanum revolutionum præ cæteris maximum»');
+    expect(testo).toContain('la legge 10 (p. 667)');
+    expect(testo).toContain('«per se nequit effectum producere, quem genituræ figura non præsignificaverit»');
+  });
+
+  it('non porta niente di Lilly: né profezioni, né la sua Fortuna, né CONDIZIONI', () => {
+    expect(testo).not.toMatch(/profezion/i);
+    expect(testo).not.toContain('CONDIZIONI (LILLY)');
+    expect(testo).not.toMatch(/Christian Astrology/);
+    // La Fortuna di Lilly è quella di Origano, che Morin rifiuta (p. 607).
+    expect(testo).toContain('Morin rifiuta quella che si fa con la Luna e il Sole del radix (p. 607)');
+  });
+
+  it('dice che le direzioni di Morin mancano, e vieta le date', () => {
+    expect(testo).toContain('Le direzioni di Morin non sono in queste tavole');
+    expect(testo).toContain('non dare date, mesi o giorni');
+  });
+
+  it('non calcola il signore della rivoluzione, e lo dice', () => {
+    expect(testo).toContain('«Planeta potentior in figura revolutionis»');
+    expect(testo).toContain('Il motore non lo calcola, e la triplicità qui manca');
+  });
+
+  it('giudica la lunare sotto la solare e il radix, attribuita a Morin', () => {
+    expect(testo).toContain('LA RIVOLUZIONE LUNARE');
+    expect(testo).toContain('(cap. IX, p. 634)');
+    expect(testo).toContain('«Dominus mensis»');
+    expect(testo).toContain('La solare in corso non è in queste tavole');
+  });
+
+  it('non annuncia morti, nemmeno quelle che Morin giudica negli esempi', () => {
+    expect(testo).toContain('Non annunciare la morte di nessuno, nemmeno attribuita a Morin');
+    expect(testo).toContain('non nominare malattie');
+  });
+
+  it('si compone con il tema e la rivoluzione, e rifiuta le tavole di Lilly', () => {
+    const composto = letturaRivoluzioneDaIncollare(
+      { natale: 'TEMA NATALE — 1985-09-20', rivoluzione: 'RIVOLUZIONE LUNARE — 2026-12-11' },
+      { scuola: 'morin' },
+    );
+    expect(composto.startsWith(RIVOLUZIONI_MORIN)).toBe(true);
+    expect(composto.indexOf('TEMA NATALE —')).toBeLessThan(composto.indexOf('RIVOLUZIONE LUNARE —'));
+    expect(composto.endsWith('RIVOLUZIONE LUNARE — 2026-12-11\n')).toBe(true);
+    expect(() =>
+      letturaRivoluzioneDaIncollare({ natale: 'T', rivoluzione: 'R', profezioni: 'P' }, { scuola: 'morin' }),
+    ).toThrow(/profezioni/);
+  });
+
+  it('lascia il prompt di Lilly identico quando la scuola non è detta', () => {
+    const tavole = { natale: 'TEMA NATALE', rivoluzione: 'RIVOLUZIONE SOLARE' };
+    expect(letturaRivoluzioneDaIncollare(tavole, { scuola: 'lilly' })).toBe(letturaRivoluzioneDaIncollare(tavole));
+    expect(letturaRivoluzioneDaIncollare(tavole).startsWith(RIVOLUZIONI)).toBe(true);
   });
 });
 

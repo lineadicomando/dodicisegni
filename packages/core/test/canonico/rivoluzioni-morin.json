@@ -1,0 +1,2345 @@
+{
+  "solare 2026, luogo di nascita": {
+    "kind": "solare",
+    "body": "sole",
+    "source": "Lilly, Christian Astrology (1647), cap. CLXXII, pp. 734-736",
+    "natalLongitude": 352.0453558424357,
+    "request": {
+      "year": 2026
+    },
+    "place": {
+      "latitude": 40.8518,
+      "longitude": 14.2681,
+      "timezone": "Europe/Rome",
+      "convention": "nascita",
+      "source": "il luogo di nascita: l'uso comune («Neoterici … ad latitudinem loci natalitii»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600; e l'esempio di Lilly, Christian Astrology (1647), p. 735, alla latitudine della natività"
+    },
+    "chart": {
+      "input": {
+        "date": "2026-03-12",
+        "timezone": "Europe/Rome",
+        "latitude": 40.8518,
+        "longitude": 14.2681,
+        "time": "16:06:57"
+      },
+      "time": {
+        "julianDayUT": 2461112.1298209745,
+        "utc": "2026-03-12T15:06:57Z",
+        "local": "2026-03-12T16:06:57+01:00",
+        "offsetMinutes": 60,
+        "timeKnown": true
+      },
+      "houseSystem": "placidus",
+      "ephemerisMode": "moshier",
+      "zodiac": "tropicale",
+      "bodies": [
+        {
+          "id": "sole",
+          "name": "Sole",
+          "longitude": 352.045355842543,
+          "latitude": -0.00016471484398180927,
+          "distance": 0.9937124176560784,
+          "speed": 0.9981418973591552,
+          "retrograde": false,
+          "sign": "pesci",
+          "signDegree": 22.045355842543017,
+          "house": 7
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "longitude": 275.4944619682306,
+          "latitude": -4.715984706213837,
+          "distance": 0.002684515828260044,
+          "speed": 12.023496349954453,
+          "retrograde": false,
+          "sign": "capricorno",
+          "signDegree": 5.49446196823061,
+          "house": 5
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "longitude": 341.93289569331756,
+          "latitude": 2.9312592942071354,
+          "distance": 0.6220761137248588,
+          "speed": -0.8198755430236285,
+          "retrograde": true,
+          "sign": "pesci",
+          "signDegree": 11.932895693317562,
+          "house": 7
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "longitude": 7.6835883371295575,
+          "latitude": -1.1131501960112158,
+          "distance": 1.6295088709311971,
+          "speed": 1.2417411217195025,
+          "retrograde": false,
+          "sign": "ariete",
+          "signDegree": 7.6835883371295575,
+          "house": 8
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "longitude": 337.90575671360585,
+          "latitude": -1.089233507887341,
+          "distance": 2.3244426142949592,
+          "speed": 0.7874912786856929,
+          "retrograde": false,
+          "sign": "pesci",
+          "signDegree": 7.905756713605854,
+          "house": 7
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "longitude": 105.09096727250952,
+          "latitude": 0.35601654965988144,
+          "distance": 4.768071164157532,
+          "speed": 0.004839813370108147,
+          "retrograde": false,
+          "sign": "cancro",
+          "signDegree": 15.090967272509516,
+          "house": 11
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "longitude": 3.136425685730292,
+          "latitude": -2.124269828562042,
+          "distance": 10.469258918359154,
+          "speed": 0.12333930173945447,
+          "retrograde": false,
+          "sign": "ariete",
+          "signDegree": 3.136425685730292,
+          "house": 8
+        },
+        {
+          "id": "urano",
+          "name": "Urano",
+          "longitude": 58.037016115628276,
+          "latitude": -0.17612555507395616,
+          "distance": 19.860844856391545,
+          "speed": 0.030704433578596736,
+          "retrograde": false,
+          "sign": "toro",
+          "signDegree": 28.037016115628276,
+          "house": 10
+        },
+        {
+          "id": "nettuno",
+          "name": "Nettuno",
+          "longitude": 1.4719099763687915,
+          "latitude": -1.3057317817574263,
+          "distance": 30.862660621223654,
+          "speed": 0.037530455675785036,
+          "retrograde": false,
+          "sign": "ariete",
+          "signDegree": 1.4719099763687915,
+          "house": 8
+        },
+        {
+          "id": "plutone",
+          "name": "Plutone",
+          "longitude": 304.82830461708926,
+          "latitude": -3.890786699507598,
+          "distance": 36.13580717133694,
+          "speed": 0.023593947881016406,
+          "retrograde": false,
+          "sign": "acquario",
+          "signDegree": 4.828304617089259,
+          "house": 6
+        },
+        {
+          "id": "nodo-nord",
+          "name": "Nodo Nord",
+          "longitude": 338.430966099097,
+          "latitude": 0,
+          "distance": 0.0025695552897999903,
+          "speed": -0.05293714054173741,
+          "retrograde": true,
+          "sign": "pesci",
+          "signDegree": 8.43096609909702,
+          "house": 7
+        },
+        {
+          "id": "nodo-sud",
+          "name": "Nodo Sud",
+          "longitude": 158.43096609909708,
+          "latitude": 0,
+          "distance": 0.0025695552897999903,
+          "speed": -0.05293714054173741,
+          "retrograde": true,
+          "sign": "vergine",
+          "signDegree": 8.430966099097077,
+          "house": 1
+        }
+      ],
+      "houses": [
+        {
+          "number": 1,
+          "longitude": 149.45192165786105,
+          "sign": "leone",
+          "signDegree": 29.45192165786105
+        },
+        {
+          "number": 2,
+          "longitude": 172.40204469333176,
+          "sign": "vergine",
+          "signDegree": 22.40204469333176
+        },
+        {
+          "number": 3,
+          "longitude": 200.51863624663832,
+          "sign": "bilancia",
+          "signDegree": 20.518636246638323
+        },
+        {
+          "number": 4,
+          "longitude": 233.66506131282728,
+          "sign": "scorpione",
+          "signDegree": 23.665061312827277
+        },
+        {
+          "number": 5,
+          "longitude": 268.7333273654457,
+          "sign": "sagittario",
+          "signDegree": 28.73332736544569
+        },
+        {
+          "number": 6,
+          "longitude": 301.2079443806823,
+          "sign": "acquario",
+          "signDegree": 1.2079443806823065
+        },
+        {
+          "number": 7,
+          "longitude": 329.451921657861,
+          "sign": "acquario",
+          "signDegree": 29.45192165786102
+        },
+        {
+          "number": 8,
+          "longitude": 352.40204469333173,
+          "sign": "pesci",
+          "signDegree": 22.40204469333173
+        },
+        {
+          "number": 9,
+          "longitude": 20.518636246638323,
+          "sign": "ariete",
+          "signDegree": 20.518636246638323
+        },
+        {
+          "number": 10,
+          "longitude": 53.665061312827284,
+          "sign": "toro",
+          "signDegree": 23.665061312827284
+        },
+        {
+          "number": 11,
+          "longitude": 88.73332736544567,
+          "sign": "gemelli",
+          "signDegree": 28.733327365445675
+        },
+        {
+          "number": 12,
+          "longitude": 121.2079443806823,
+          "sign": "leone",
+          "signDegree": 1.2079443806823065
+        }
+      ],
+      "siderealTime": {
+        "hours": 3.4188202973543866,
+        "formatted": "03:25:08"
+      },
+      "orbConvention": {
+        "id": "greene",
+        "name": "Liz Greene (predefinita di Astrodienst)",
+        "source": "astro.com, «A Brief Introduction to Astrology: Aspects», tavola delle orbite 2.AT/2.GW/2.GR; FAQ fq_fh_setup_e.htm per i punti senza orbita. Copia del 27 ottobre 2026.",
+        "rule": "Per aspetto, uguale per tutti i pianeti e Chirone: 10° a congiunzione, opposizione, quadrato e trigono, 6° al sestile, 3° a semisestile, quinconce, semiquadrato e sesquiquadrato, 2° a quintile e biquintile. Nodi, Lilith, assi e Parte di Fortuna non hanno orbita: con un pianeta vale metà della sua, fra loro nessun aspetto."
+      },
+      "aspects": [
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "marte",
+          "to": "nodo-nord",
+          "orb": 0.5252093854911664,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "marte",
+          "to": "nodo-sud",
+          "orb": 0.5252093854912232,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "saturno",
+          "to": "nettuno",
+          "orb": 1.6645157093615006,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "saturno",
+          "to": "plutone",
+          "orb": 1.6918789313589855,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "luna",
+          "to": "venere",
+          "orb": 2.1891263688989397,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "luna",
+          "to": "saturno",
+          "orb": 2.3580362825003363,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "luna",
+          "to": "marte",
+          "orb": 2.411294745375244,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "venere",
+          "to": "plutone",
+          "orb": 2.8552837200402905,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "luna",
+          "to": "nodo-nord",
+          "orb": 2.9365041308664104,
+          "applying": true
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "luna",
+          "to": "nodo-sud",
+          "orb": 2.936504130866467,
+          "applying": true
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "mercurio",
+          "to": "giove",
+          "orb": 3.1580715791919545,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "nettuno",
+          "to": "plutone",
+          "orb": 3.3563946407204526,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "urano",
+          "to": "nettuno",
+          "orb": 3.434893860740516,
+          "applying": false
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "mercurio",
+          "to": "nodo-sud",
+          "orb": 3.501929594220485,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "mercurio",
+          "to": "nodo-nord",
+          "orb": 3.5019295942205417,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "luna",
+          "to": "nettuno",
+          "orb": 4.022551991861803,
+          "applying": false
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "mercurio",
+          "to": "marte",
+          "orb": 4.027138979711708,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "venere",
+          "to": "saturno",
+          "orb": 4.547162651399265,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "saturno",
+          "to": "urano",
+          "orb": 5.099409570102019,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "sole",
+          "to": "urano",
+          "orb": 5.991660273085245,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "venere",
+          "to": "nettuno",
+          "orb": 6.211678360760766,
+          "applying": false
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "urano",
+          "to": "plutone",
+          "orb": 6.791288501460997,
+          "applying": true
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "sole",
+          "to": "giove",
+          "orb": 6.954388570033501,
+          "applying": false
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "marte",
+          "to": "giove",
+          "orb": 7.185210558903663,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "venere",
+          "to": "giove",
+          "orb": 7.407378935379953,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "sole",
+          "to": "nettuno",
+          "orb": 9.426554133825789,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "luna",
+          "to": "giove",
+          "orb": 9.596505304278907,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "marte",
+          "to": "urano",
+          "orb": 9.868740597977592,
+          "applying": false
+        }
+      ],
+      "distribution": {
+        "planets": {
+          "elements": {
+            "fuoco": 3,
+            "terra": 2,
+            "aria": 1,
+            "acqua": 4
+          },
+          "modalities": {
+            "cardinale": 5,
+            "fisso": 2,
+            "mutevole": 3
+          },
+          "counted": [
+            "sole",
+            "luna",
+            "mercurio",
+            "venere",
+            "marte",
+            "giove",
+            "saturno",
+            "urano",
+            "nettuno",
+            "plutone"
+          ]
+        },
+        "points": {
+          "elements": {
+            "fuoco": 0,
+            "terra": 1,
+            "aria": 1,
+            "acqua": 1
+          },
+          "modalities": {
+            "cardinale": 0,
+            "fisso": 0,
+            "mutevole": 3
+          },
+          "counted": [
+            "nodo-nord",
+            "nodo-sud",
+            "fortuna"
+          ]
+        },
+        "angles": {
+          "elements": {
+            "fuoco": 1,
+            "terra": 1,
+            "aria": 0,
+            "acqua": 0
+          },
+          "modalities": {
+            "cardinale": 0,
+            "fisso": 2,
+            "mutevole": 0
+          },
+          "counted": [
+            "ascendente",
+            "medio-cielo"
+          ]
+        }
+      },
+      "warnings": [
+        "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+      ],
+      "angles": {
+        "ascendant": 149.45192165786105,
+        "midheaven": 53.665061312827284,
+        "descendant": 329.451921657861,
+        "imumCoeli": 233.66506131282728,
+        "vertex": 292.2496933797546
+      },
+      "sect": "diurna",
+      "partOfFortune": {
+        "longitude": 72.90102778354867,
+        "sign": "gemelli",
+        "signDegree": 12.90102778354867,
+        "formula": "settore",
+        "house": 10
+      },
+      "dignities": {
+        "sources": {
+          "domicili": {
+            "tradizionale": "i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).",
+            "moderno": "Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore."
+          },
+          "esilio": "il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).",
+          "esaltazione": "Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto."
+        },
+        "signLords": {
+          "ariete": {
+            "tradizionale": "marte",
+            "moderno": "marte"
+          },
+          "toro": {
+            "tradizionale": "venere",
+            "moderno": "venere"
+          },
+          "gemelli": {
+            "tradizionale": "mercurio",
+            "moderno": "mercurio"
+          },
+          "cancro": {
+            "tradizionale": "luna",
+            "moderno": "luna"
+          },
+          "leone": {
+            "tradizionale": "sole",
+            "moderno": "sole"
+          },
+          "vergine": {
+            "tradizionale": "mercurio",
+            "moderno": "mercurio"
+          },
+          "bilancia": {
+            "tradizionale": "venere",
+            "moderno": "venere"
+          },
+          "scorpione": {
+            "tradizionale": "marte",
+            "moderno": "plutone"
+          },
+          "sagittario": {
+            "tradizionale": "giove",
+            "moderno": "giove"
+          },
+          "capricorno": {
+            "tradizionale": "saturno",
+            "moderno": "saturno"
+          },
+          "acquario": {
+            "tradizionale": "saturno",
+            "moderno": "urano"
+          },
+          "pesci": {
+            "tradizionale": "giove",
+            "moderno": "nettuno"
+          }
+        },
+        "bodies": [
+          {
+            "id": "sole",
+            "name": "Sole",
+            "sign": "pesci",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "luna",
+            "name": "Luna",
+            "sign": "capricorno",
+            "dignities": {
+              "tradizionale": [
+                "esilio"
+              ],
+              "moderno": [
+                "esilio"
+              ]
+            }
+          },
+          {
+            "id": "mercurio",
+            "name": "Mercurio",
+            "sign": "pesci",
+            "dignities": {
+              "tradizionale": [
+                "esilio",
+                "caduta"
+              ],
+              "moderno": [
+                "esilio"
+              ]
+            }
+          },
+          {
+            "id": "venere",
+            "name": "Venere",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [
+                "esilio"
+              ],
+              "moderno": [
+                "esilio"
+              ]
+            }
+          },
+          {
+            "id": "marte",
+            "name": "Marte",
+            "sign": "pesci",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "giove",
+            "name": "Giove",
+            "sign": "cancro",
+            "dignities": {
+              "tradizionale": [
+                "esaltazione"
+              ],
+              "moderno": []
+            }
+          },
+          {
+            "id": "saturno",
+            "name": "Saturno",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [
+                "caduta"
+              ],
+              "moderno": []
+            }
+          },
+          {
+            "id": "urano",
+            "name": "Urano",
+            "sign": "toro",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nettuno",
+            "name": "Nettuno",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "plutone",
+            "name": "Plutone",
+            "sign": "acquario",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nodo-nord",
+            "name": "Nodo Nord",
+            "sign": "pesci",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nodo-sud",
+            "name": "Nodo Sud",
+            "sign": "vergine",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          }
+        ],
+        "receptions": {
+          "source": "Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.",
+          "counted": [
+            "domicilio",
+            "esaltazione"
+          ],
+          "single": [
+            {
+              "receiver": "sole",
+              "received": "venere",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "sole",
+              "received": "saturno",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "luna",
+              "received": "giove",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "venere",
+              "received": "sole",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "venere",
+              "received": "mercurio",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "venere",
+              "received": "marte",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "luna",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "venere",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "saturno",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "giove",
+              "received": "sole",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "giove",
+              "received": "mercurio",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "giove",
+              "received": "marte",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "saturno",
+              "received": "luna",
+              "by": [
+                "domicilio"
+              ]
+            }
+          ],
+          "mutual": [
+            {
+              "bodies": [
+                "sole",
+                "venere"
+              ],
+              "firstReceives": [
+                "esaltazione"
+              ],
+              "secondReceives": [
+                "esaltazione"
+              ]
+            },
+            {
+              "bodies": [
+                "venere",
+                "marte"
+              ],
+              "firstReceives": [
+                "esaltazione"
+              ],
+              "secondReceives": [
+                "domicilio"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "warnings": [],
+    "morin": {
+      "source": "Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-7, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe",
+      "partOfFortune": {
+        "longitude": 72.90102778354867,
+        "sign": "gemelli",
+        "signDegree": 12.90102778354867,
+        "house": 10,
+        "radixHouse": 11,
+        "source": "Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna"
+      },
+      "ascendant": {
+        "longitude": 149.45192165786105,
+        "radixLongitude": 130.5031683427164,
+        "relation": "stesso segno",
+        "radixHouse": 1,
+        "nearest": {
+          "body": "giove",
+          "aspect": "congiunzione",
+          "arc": 1.2100694515969224
+        }
+      },
+      "midheaven": {
+        "longitude": 53.665061312827284,
+        "radixLongitude": 29.071712816941442,
+        "radixHouse": 10,
+        "nearest": {
+          "body": "luna",
+          "aspect": "quadrato",
+          "arc": 0.7791878385914757
+        }
+      },
+      "planets": [
+        {
+          "id": "sole",
+          "sign": "pesci",
+          "radixSign": "pesci",
+          "house": 7,
+          "radixHouse": 8,
+          "natalHouse": 8,
+          "dispositor": "giove",
+          "radixDispositor": "giove",
+          "ownArc": 1.0732037480920553e-10,
+          "nearest": {
+            "body": "sole",
+            "aspect": "congiunzione",
+            "arc": 1.0732037480920553e-10
+          }
+        },
+        {
+          "id": "luna",
+          "sign": "capricorno",
+          "radixSign": "leone",
+          "house": 5,
+          "radixHouse": 5,
+          "natalHouse": 1,
+          "dispositor": "saturno",
+          "radixDispositor": "sole",
+          "ownArc": 132.6085884939948,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "quadrato",
+            "arc": -6.94163025641069
+          }
+        },
+        {
+          "id": "mercurio",
+          "sign": "pesci",
+          "radixSign": "acquario",
+          "house": 7,
+          "radixHouse": 8,
+          "natalHouse": 7,
+          "dispositor": "giove",
+          "radixDispositor": "saturno",
+          "ownArc": 17.414695770406524,
+          "nearest": {
+            "body": "sole",
+            "aspect": "congiunzione",
+            "arc": -10.112460149118135
+          }
+        },
+        {
+          "id": "venere",
+          "sign": "ariete",
+          "radixSign": "acquario",
+          "house": 8,
+          "radixHouse": 9,
+          "natalHouse": 7,
+          "dispositor": "marte",
+          "radixDispositor": "saturno",
+          "ownArc": 41.38149118849748,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "congiunzione",
+            "arc": -4.75250388751175
+          }
+        },
+        {
+          "id": "marte",
+          "sign": "pesci",
+          "radixSign": "ariete",
+          "house": 7,
+          "radixHouse": 8,
+          "natalHouse": 9,
+          "dispositor": "giove",
+          "radixDispositor": "marte",
+          "ownArc": -40.61878134401405,
+          "nearest": {
+            "body": "giove",
+            "aspect": "opposizione",
+            "arc": 9.663904507341726
+          }
+        },
+        {
+          "id": "giove",
+          "sign": "cancro",
+          "radixSign": "leone",
+          "house": 11,
+          "radixHouse": 12,
+          "natalHouse": 1,
+          "dispositor": "luna",
+          "radixDispositor": "sole",
+          "ownArc": -43.15088493375458,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "quadrato",
+            "arc": 2.6548750478682166
+          }
+        },
+        {
+          "id": "saturno",
+          "sign": "ariete",
+          "radixSign": "ariete",
+          "house": 8,
+          "radixHouse": 9,
+          "natalHouse": 9,
+          "dispositor": "marte",
+          "radixDispositor": "marte",
+          "ownArc": -9.299666538911026,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "congiunzione",
+            "arc": -9.299666538911026
+          }
+        }
+      ],
+      "radixPlaces": [
+        {
+          "id": "sole",
+          "house": 7
+        },
+        {
+          "id": "luna",
+          "house": 12
+        },
+        {
+          "id": "mercurio",
+          "house": 6
+        },
+        {
+          "id": "venere",
+          "house": 6
+        },
+        {
+          "id": "marte",
+          "house": 8
+        },
+        {
+          "id": "giove",
+          "house": 12
+        },
+        {
+          "id": "saturno",
+          "house": 8
+        }
+      ],
+      "radixCusps": [
+        {
+          "house": 1,
+          "revolutionHouse": 12
+        },
+        {
+          "house": 2,
+          "revolutionHouse": 1
+        },
+        {
+          "house": 3,
+          "revolutionHouse": 2
+        },
+        {
+          "house": 4,
+          "revolutionHouse": 3
+        },
+        {
+          "house": 5,
+          "revolutionHouse": 4
+        },
+        {
+          "house": 6,
+          "revolutionHouse": 5
+        },
+        {
+          "house": 7,
+          "revolutionHouse": 6
+        },
+        {
+          "house": 8,
+          "revolutionHouse": 7
+        },
+        {
+          "house": 9,
+          "revolutionHouse": 8
+        },
+        {
+          "house": 10,
+          "revolutionHouse": 9
+        },
+        {
+          "house": 11,
+          "revolutionHouse": 10
+        },
+        {
+          "house": 12,
+          "revolutionHouse": 11
+        }
+      ],
+      "revolutionCusps": [
+        {
+          "house": 1,
+          "radixHouse": 1,
+          "nearest": {
+            "body": "giove",
+            "aspect": "congiunzione",
+            "arc": 1.2100694515969224
+          }
+        },
+        {
+          "house": 2,
+          "radixHouse": 2,
+          "nearest": {
+            "body": "sole",
+            "aspect": "opposizione",
+            "arc": 0.35668885089606306
+          }
+        },
+        {
+          "house": 3,
+          "radixHouse": 3,
+          "nearest": {
+            "body": "marte",
+            "aspect": "opposizione",
+            "arc": 1.9940981890183878
+          }
+        },
+        {
+          "house": 4,
+          "radixHouse": 4,
+          "nearest": {
+            "body": "luna",
+            "aspect": "quadrato",
+            "arc": 0.7791878385914686
+          }
+        },
+        {
+          "house": 5,
+          "radixHouse": 5,
+          "nearest": {
+            "body": "giove",
+            "aspect": "trigono",
+            "arc": 0.4914751591815616
+          }
+        },
+        {
+          "house": 6,
+          "radixHouse": 6,
+          "nearest": {
+            "body": "sole",
+            "aspect": "sestile",
+            "arc": 9.16258853824661
+          }
+        },
+        {
+          "house": 7,
+          "radixHouse": 7,
+          "nearest": {
+            "body": "giove",
+            "aspect": "opposizione",
+            "arc": 1.210069451596894
+          }
+        },
+        {
+          "house": 8,
+          "radixHouse": 8,
+          "nearest": {
+            "body": "sole",
+            "aspect": "congiunzione",
+            "arc": 0.35668885089603464
+          }
+        },
+        {
+          "house": 9,
+          "radixHouse": 9,
+          "nearest": {
+            "body": "marte",
+            "aspect": "congiunzione",
+            "arc": 1.9940981890183984
+          }
+        },
+        {
+          "house": 10,
+          "radixHouse": 10,
+          "nearest": {
+            "body": "luna",
+            "aspect": "quadrato",
+            "arc": 0.7791878385914757
+          }
+        },
+        {
+          "house": 11,
+          "radixHouse": 11,
+          "nearest": {
+            "body": "giove",
+            "aspect": "sestile",
+            "arc": 0.4914751591815474
+          }
+        },
+        {
+          "house": 12,
+          "radixHouse": 12,
+          "nearest": {
+            "body": "sole",
+            "aspect": "trigono",
+            "arc": 9.16258853824661
+          }
+        }
+      ]
+    }
+  },
+  "lunare dal 2026-10-20, a Roma": {
+    "kind": "lunare",
+    "body": "luna",
+    "source": "Morin, Astrologia Gallica (1661), libro XXIII, cap. 9, p. 634",
+    "natalLongitude": 142.8858734742358,
+    "request": {
+      "from": "2026-10-20"
+    },
+    "place": {
+      "latitude": 41.9028,
+      "longitude": 12.4964,
+      "timezone": "Europe/Rome",
+      "convention": "presenza",
+      "source": "il luogo dove il nativo si trova al ritorno («ego autem ad latitudinem loci in quo reperitur Natus»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600"
+    },
+    "chart": {
+      "input": {
+        "date": "2026-11-02",
+        "timezone": "Europe/Rome",
+        "latitude": 41.9028,
+        "longitude": 12.4964,
+        "time": "20:54:19"
+      },
+      "time": {
+        "julianDayUT": 2461347.329382473,
+        "utc": "2026-11-02T19:54:19Z",
+        "local": "2026-11-02T20:54:19+01:00",
+        "offsetMinutes": 60,
+        "timeKnown": true
+      },
+      "houseSystem": "placidus",
+      "ephemerisMode": "moshier",
+      "zodiac": "tropicale",
+      "bodies": [
+        {
+          "id": "sole",
+          "name": "Sole",
+          "longitude": 220.4072673160038,
+          "latitude": 0.000054141144816247084,
+          "distance": 0.9922250658479219,
+          "speed": 1.001077842462011,
+          "retrograde": false,
+          "sign": "scorpione",
+          "signDegree": 10.40726731600381,
+          "house": 5
+        },
+        {
+          "id": "luna",
+          "name": "Luna",
+          "longitude": 142.885873475257,
+          "latitude": 0.3576740767277937,
+          "distance": 0.002512667824850502,
+          "speed": 13.659921407986417,
+          "retrograde": false,
+          "sign": "leone",
+          "signDegree": 22.885873475257,
+          "house": 2
+        },
+        {
+          "id": "mercurio",
+          "name": "Mercurio",
+          "longitude": 224.4767855899384,
+          "latitude": -0.9748906107854224,
+          "distance": 0.6733314184514069,
+          "speed": -1.2652741267354004,
+          "retrograde": true,
+          "sign": "scorpione",
+          "signDegree": 14.476785589938402,
+          "house": 5
+        },
+        {
+          "id": "venere",
+          "name": "Venere",
+          "longitude": 205.38988409535787,
+          "latitude": -4.419656902093172,
+          "distance": 0.28385134316669297,
+          "speed": -0.4394837032905996,
+          "retrograde": true,
+          "sign": "bilancia",
+          "signDegree": 25.38988409535787,
+          "house": 4
+        },
+        {
+          "id": "marte",
+          "name": "Marte",
+          "longitude": 139.53759132582778,
+          "latitude": 1.6389324467739197,
+          "distance": 1.4176098726360424,
+          "speed": 0.49759972387819085,
+          "retrograde": false,
+          "sign": "leone",
+          "signDegree": 19.537591325827776,
+          "house": 2
+        },
+        {
+          "id": "giove",
+          "name": "Giove",
+          "longitude": 144.54170407987863,
+          "latitude": 0.6963415239819387,
+          "distance": 5.471904067005714,
+          "speed": 0.1172400339276412,
+          "retrograde": false,
+          "sign": "leone",
+          "signDegree": 24.541704079878627,
+          "house": 2
+        },
+        {
+          "id": "saturno",
+          "name": "Saturno",
+          "longitude": 9.17312449745362,
+          "latitude": -2.6804653478266567,
+          "distance": 8.56315634795679,
+          "speed": -0.06090465678970574,
+          "retrograde": true,
+          "sign": "ariete",
+          "signDegree": 9.17312449745362,
+          "house": 10
+        },
+        {
+          "id": "urano",
+          "name": "Urano",
+          "longitude": 64.60884015320495,
+          "latitude": -0.15110090278129096,
+          "distance": 18.52599947966696,
+          "speed": -0.037141043102615325,
+          "retrograde": true,
+          "sign": "gemelli",
+          "signDegree": 4.608840153204952,
+          "house": 11
+        },
+        {
+          "id": "nettuno",
+          "name": "Nettuno",
+          "longitude": 2.0461684953762678,
+          "latitude": -1.4136981655392278,
+          "distance": 29.093294004436217,
+          "speed": -0.020287742406685783,
+          "retrograde": true,
+          "sign": "ariete",
+          "signDegree": 2.0461684953762678,
+          "house": 10
+        },
+        {
+          "id": "plutone",
+          "name": "Plutone",
+          "longitude": 303.1430028859225,
+          "latitude": -4.271343251572356,
+          "distance": 35.74447096828276,
+          "speed": 0.008398317412228098,
+          "retrograde": false,
+          "sign": "acquario",
+          "signDegree": 3.143002885922499,
+          "house": 7
+        },
+        {
+          "id": "nodo-nord",
+          "name": "Nodo Nord",
+          "longitude": 325.9767125756036,
+          "latitude": 0,
+          "distance": 0.0025695552897999903,
+          "speed": -0.05296210291518805,
+          "retrograde": true,
+          "sign": "acquario",
+          "signDegree": 25.976712575603585,
+          "house": 9
+        },
+        {
+          "id": "nodo-sud",
+          "name": "Nodo Sud",
+          "longitude": 145.97671257560359,
+          "latitude": 0,
+          "distance": 0.0025695552897999903,
+          "speed": -0.05296210291518805,
+          "retrograde": true,
+          "sign": "leone",
+          "signDegree": 25.976712575603585,
+          "house": 3
+        }
+      ],
+      "houses": [
+        {
+          "number": 1,
+          "longitude": 104.01943255746109,
+          "sign": "cancro",
+          "signDegree": 14.019432557461087
+        },
+        {
+          "number": 2,
+          "longitude": 123.19079558198841,
+          "sign": "leone",
+          "signDegree": 3.190795581988411
+        },
+        {
+          "number": 3,
+          "longitude": 144.94521465098234,
+          "sign": "leone",
+          "signDegree": 24.945214650982336
+        },
+        {
+          "number": 4,
+          "longitude": 172.56997283791907,
+          "sign": "vergine",
+          "signDegree": 22.569972837919067
+        },
+        {
+          "number": 5,
+          "longitude": 208.5311456602553,
+          "sign": "bilancia",
+          "signDegree": 28.531145660255305
+        },
+        {
+          "number": 6,
+          "longitude": 248.89614531120782,
+          "sign": "sagittario",
+          "signDegree": 8.896145311207817
+        },
+        {
+          "number": 7,
+          "longitude": 284.0194325574611,
+          "sign": "capricorno",
+          "signDegree": 14.019432557461073
+        },
+        {
+          "number": 8,
+          "longitude": 303.1907955819884,
+          "sign": "acquario",
+          "signDegree": 3.190795581988425
+        },
+        {
+          "number": 9,
+          "longitude": 324.94521465098234,
+          "sign": "acquario",
+          "signDegree": 24.945214650982336
+        },
+        {
+          "number": 10,
+          "longitude": 352.569972837919,
+          "sign": "pesci",
+          "signDegree": 22.56997283791901
+        },
+        {
+          "number": 11,
+          "longitude": 28.531145660255312,
+          "sign": "ariete",
+          "signDegree": 28.531145660255312
+        },
+        {
+          "number": 12,
+          "longitude": 68.89614531120782,
+          "sign": "gemelli",
+          "signDegree": 8.896145311207817
+        }
+      ],
+      "siderealTime": {
+        "hours": 23.54513190039356,
+        "formatted": "23:32:42"
+      },
+      "orbConvention": {
+        "id": "greene",
+        "name": "Liz Greene (predefinita di Astrodienst)",
+        "source": "astro.com, «A Brief Introduction to Astrology: Aspects», tavola delle orbite 2.AT/2.GW/2.GR; FAQ fq_fh_setup_e.htm per i punti senza orbita. Copia del 27 ottobre 2026.",
+        "rule": "Per aspetto, uguale per tutti i pianeti e Chirone: 10° a congiunzione, opposizione, quadrato e trigono, 6° al sestile, 3° a semisestile, quinconce, semiquadrato e sesquiquadrato, 2° a quintile e biquintile. Nodi, Lilith, assi e Parte di Fortuna non hanno orbita: con un pianeta vale metà della sua, fra loro nessun aspetto."
+      },
+      "aspects": [
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "venere",
+          "to": "nodo-nord",
+          "orb": 0.586828480245714,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "venere",
+          "to": "nodo-sud",
+          "orb": 0.586828480245714,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "venere",
+          "to": "giove",
+          "orb": 0.8481800154792438,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "nettuno",
+          "to": "plutone",
+          "orb": 1.0968343905462348,
+          "applying": false
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "giove",
+          "to": "nodo-nord",
+          "orb": 1.4350084957249578,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "giove",
+          "to": "nodo-sud",
+          "orb": 1.4350084957249578,
+          "applying": true
+        },
+        {
+          "aspect": "trigono",
+          "angle": 120,
+          "from": "urano",
+          "to": "plutone",
+          "orb": 1.4658372672824385,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "luna",
+          "to": "giove",
+          "orb": 1.6558306046216273,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "luna",
+          "to": "venere",
+          "orb": 2.504010620100871,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "urano",
+          "to": "nettuno",
+          "orb": 2.5626716578286874,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "luna",
+          "to": "nodo-nord",
+          "orb": 3.090839100346585,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "luna",
+          "to": "nodo-sud",
+          "orb": 3.090839100346585,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "luna",
+          "to": "marte",
+          "orb": 3.348282149429224,
+          "applying": false
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "sole",
+          "to": "mercurio",
+          "orb": 4.069518273934591,
+          "applying": true
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "saturno",
+          "to": "urano",
+          "orb": 4.564284344248669,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "marte",
+          "to": "giove",
+          "orb": 5.004112754050851,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "mercurio",
+          "to": "marte",
+          "orb": 5.0608057358893745,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "venere",
+          "to": "marte",
+          "orb": 5.852292769530095,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "saturno",
+          "to": "nettuno",
+          "orb": 7.1269560020773515,
+          "applying": true
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "sole",
+          "to": "plutone",
+          "orb": 7.264264430081312,
+          "applying": false
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "venere",
+          "to": "plutone",
+          "orb": 7.753118790564628,
+          "applying": false
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "luna",
+          "to": "mercurio",
+          "orb": 8.409087885318598,
+          "applying": false
+        },
+        {
+          "aspect": "quadrato",
+          "angle": 90,
+          "from": "sole",
+          "to": "marte",
+          "orb": 9.130324009823966,
+          "applying": true
+        }
+      ],
+      "distribution": {
+        "planets": {
+          "elements": {
+            "fuoco": 5,
+            "terra": 0,
+            "aria": 3,
+            "acqua": 2
+          },
+          "modalities": {
+            "cardinale": 3,
+            "fisso": 6,
+            "mutevole": 1
+          },
+          "counted": [
+            "sole",
+            "luna",
+            "mercurio",
+            "venere",
+            "marte",
+            "giove",
+            "saturno",
+            "urano",
+            "nettuno",
+            "plutone"
+          ]
+        },
+        "points": {
+          "elements": {
+            "fuoco": 1,
+            "terra": 0,
+            "aria": 2,
+            "acqua": 0
+          },
+          "modalities": {
+            "cardinale": 1,
+            "fisso": 2,
+            "mutevole": 0
+          },
+          "counted": [
+            "nodo-nord",
+            "nodo-sud",
+            "fortuna"
+          ]
+        },
+        "angles": {
+          "elements": {
+            "fuoco": 0,
+            "terra": 0,
+            "aria": 0,
+            "acqua": 2
+          },
+          "modalities": {
+            "cardinale": 1,
+            "fisso": 0,
+            "mutevole": 1
+          },
+          "counted": [
+            "ascendente",
+            "medio-cielo"
+          ]
+        }
+      },
+      "warnings": [
+        "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+      ],
+      "angles": {
+        "ascendant": 104.01943255746109,
+        "midheaven": 352.569972837919,
+        "descendant": 284.0194325574611,
+        "imumCoeli": 172.56997283791907,
+        "vertex": 240.917105954201
+      },
+      "sect": "notturna",
+      "partOfFortune": {
+        "longitude": 181.54082639820788,
+        "sign": "bilancia",
+        "signDegree": 1.5408263982078836,
+        "formula": "settore",
+        "house": 4
+      },
+      "dignities": {
+        "sources": {
+          "domicili": {
+            "tradizionale": "i sette pianeti, comuni alle scuole antiche (Tolomeo, Tetrabiblos I.17; Lilly, p. 104).",
+            "moderno": "Novecento, senza un autore unico: Urano e Nettuno come li riferisce Alan Leo (The Art of Synthesis, p. 117), Plutone senza un autore."
+          },
+          "esilio": "il segno opposto al domicilio (Lilly, p. 104; nella moderna per la stessa regola).",
+          "esaltazione": "Tolomeo, Tetrabiblos I.19, per segno e senza gradi; caduta nel segno opposto."
+        },
+        "signLords": {
+          "ariete": {
+            "tradizionale": "marte",
+            "moderno": "marte"
+          },
+          "toro": {
+            "tradizionale": "venere",
+            "moderno": "venere"
+          },
+          "gemelli": {
+            "tradizionale": "mercurio",
+            "moderno": "mercurio"
+          },
+          "cancro": {
+            "tradizionale": "luna",
+            "moderno": "luna"
+          },
+          "leone": {
+            "tradizionale": "sole",
+            "moderno": "sole"
+          },
+          "vergine": {
+            "tradizionale": "mercurio",
+            "moderno": "mercurio"
+          },
+          "bilancia": {
+            "tradizionale": "venere",
+            "moderno": "venere"
+          },
+          "scorpione": {
+            "tradizionale": "marte",
+            "moderno": "plutone"
+          },
+          "sagittario": {
+            "tradizionale": "giove",
+            "moderno": "giove"
+          },
+          "capricorno": {
+            "tradizionale": "saturno",
+            "moderno": "saturno"
+          },
+          "acquario": {
+            "tradizionale": "saturno",
+            "moderno": "urano"
+          },
+          "pesci": {
+            "tradizionale": "giove",
+            "moderno": "nettuno"
+          }
+        },
+        "bodies": [
+          {
+            "id": "sole",
+            "name": "Sole",
+            "sign": "scorpione",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "luna",
+            "name": "Luna",
+            "sign": "leone",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "mercurio",
+            "name": "Mercurio",
+            "sign": "scorpione",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "venere",
+            "name": "Venere",
+            "sign": "bilancia",
+            "dignities": {
+              "tradizionale": [
+                "domicilio"
+              ],
+              "moderno": [
+                "domicilio"
+              ]
+            }
+          },
+          {
+            "id": "marte",
+            "name": "Marte",
+            "sign": "leone",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "giove",
+            "name": "Giove",
+            "sign": "leone",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "saturno",
+            "name": "Saturno",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [
+                "caduta"
+              ],
+              "moderno": []
+            }
+          },
+          {
+            "id": "urano",
+            "name": "Urano",
+            "sign": "gemelli",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nettuno",
+            "name": "Nettuno",
+            "sign": "ariete",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "plutone",
+            "name": "Plutone",
+            "sign": "acquario",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nodo-nord",
+            "name": "Nodo Nord",
+            "sign": "acquario",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          },
+          {
+            "id": "nodo-sud",
+            "name": "Nodo Sud",
+            "sign": "leone",
+            "dignities": {
+              "tradizionale": [],
+              "moderno": []
+            }
+          }
+        ],
+        "receptions": {
+          "source": "Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazione; per triplicità, termine e faccia non calcolate senza il pacchetto di Lilly.",
+          "counted": [
+            "domicilio",
+            "esaltazione"
+          ],
+          "single": [
+            {
+              "receiver": "sole",
+              "received": "luna",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "sole",
+              "received": "marte",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "sole",
+              "received": "giove",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "sole",
+              "received": "saturno",
+              "by": [
+                "esaltazione"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "sole",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "mercurio",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "marte",
+              "received": "saturno",
+              "by": [
+                "domicilio"
+              ]
+            },
+            {
+              "receiver": "saturno",
+              "received": "venere",
+              "by": [
+                "esaltazione"
+              ]
+            }
+          ],
+          "mutual": [
+            {
+              "bodies": [
+                "sole",
+                "marte"
+              ],
+              "firstReceives": [
+                "domicilio"
+              ],
+              "secondReceives": [
+                "domicilio"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "warnings": [],
+    "morin": {
+      "source": "Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-7, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe",
+      "partOfFortune": {
+        "longitude": 26.49803871671429,
+        "sign": "ariete",
+        "signDegree": 26.49803871671429,
+        "house": 10,
+        "radixHouse": 9,
+        "source": "Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna"
+      },
+      "ascendant": {
+        "longitude": 104.01943255746109,
+        "radixLongitude": 130.5031683427164,
+        "radixHouse": 12,
+        "nearest": {
+          "body": "saturno",
+          "aspect": "quadrato",
+          "arc": 1.5833403328197875
+        }
+      },
+      "midheaven": {
+        "longitude": 352.569972837919,
+        "radixLongitude": 29.071712816941442,
+        "radixHouse": 8,
+        "nearest": {
+          "body": "sole",
+          "aspect": "congiunzione",
+          "arc": 0.5246169954833135
+        }
+      },
+      "planets": [
+        {
+          "id": "sole",
+          "sign": "scorpione",
+          "radixSign": "pesci",
+          "house": 5,
+          "radixHouse": 4,
+          "natalHouse": 8,
+          "dispositor": "marte",
+          "radixDispositor": "giove",
+          "ownArc": -131.6380885264319,
+          "nearest": {
+            "body": "sole",
+            "aspect": "trigono",
+            "arc": -11.638088526431886
+          }
+        },
+        {
+          "id": "luna",
+          "sign": "leone",
+          "radixSign": "leone",
+          "house": 2,
+          "radixHouse": 1,
+          "natalHouse": 1,
+          "dispositor": "sole",
+          "radixDispositor": "sole",
+          "ownArc": 1.021192019834416e-9,
+          "nearest": {
+            "body": "luna",
+            "aspect": "congiunzione",
+            "arc": 1.021192019834416e-9
+          }
+        },
+        {
+          "id": "mercurio",
+          "sign": "scorpione",
+          "radixSign": "acquario",
+          "house": 5,
+          "radixHouse": 4,
+          "natalHouse": 7,
+          "dispositor": "marte",
+          "radixDispositor": "saturno",
+          "ownArc": -100.04141433297264,
+          "nearest": {
+            "body": "sole",
+            "aspect": "trigono",
+            "arc": -7.568570252497295
+          }
+        },
+        {
+          "id": "venere",
+          "sign": "bilancia",
+          "radixSign": "acquario",
+          "house": 4,
+          "radixHouse": 3,
+          "natalHouse": 7,
+          "dispositor": "venere",
+          "radixDispositor": "saturno",
+          "ownArc": -120.9122130532742,
+          "nearest": {
+            "body": "mercurio",
+            "aspect": "trigono",
+            "arc": 0.8716841724468338
+          }
+        },
+        {
+          "id": "marte",
+          "sign": "leone",
+          "radixSign": "ariete",
+          "house": 2,
+          "radixHouse": 1,
+          "natalHouse": 9,
+          "dispositor": "sole",
+          "radixDispositor": "marte",
+          "ownArc": 121.01305326820786,
+          "nearest": {
+            "body": "marte",
+            "aspect": "trigono",
+            "arc": 1.013053268207841
+          }
+        },
+        {
+          "id": "giove",
+          "sign": "leone",
+          "radixSign": "leone",
+          "house": 2,
+          "radixHouse": 1,
+          "natalHouse": 1,
+          "dispositor": "sole",
+          "radixDispositor": "sole",
+          "ownArc": -3.7001481263855,
+          "nearest": {
+            "body": "mercurio",
+            "aspect": "opposizione",
+            "arc": 0.023504156967590006
+          }
+        },
+        {
+          "id": "saturno",
+          "sign": "ariete",
+          "radixSign": "ariete",
+          "house": 10,
+          "radixHouse": 9,
+          "natalHouse": 9,
+          "dispositor": "marte",
+          "radixDispositor": "marte",
+          "ownArc": -3.262967727187686,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "congiunzione",
+            "arc": -3.262967727187686
+          }
+        }
+      ],
+      "radixPlaces": [
+        {
+          "id": "sole",
+          "house": 9
+        },
+        {
+          "id": "luna",
+          "house": 2
+        },
+        {
+          "id": "mercurio",
+          "house": 8
+        },
+        {
+          "id": "venere",
+          "house": 9
+        },
+        {
+          "id": "marte",
+          "house": 10
+        },
+        {
+          "id": "giove",
+          "house": 3
+        },
+        {
+          "id": "saturno",
+          "house": 10
+        }
+      ],
+      "radixCusps": [
+        {
+          "house": 1,
+          "revolutionHouse": 2
+        },
+        {
+          "house": 2,
+          "revolutionHouse": 3
+        },
+        {
+          "house": 3,
+          "revolutionHouse": 4
+        },
+        {
+          "house": 4,
+          "revolutionHouse": 5
+        },
+        {
+          "house": 5,
+          "revolutionHouse": 5
+        },
+        {
+          "house": 6,
+          "revolutionHouse": 6
+        },
+        {
+          "house": 7,
+          "revolutionHouse": 8
+        },
+        {
+          "house": 8,
+          "revolutionHouse": 9
+        },
+        {
+          "house": 9,
+          "revolutionHouse": 10
+        },
+        {
+          "house": 10,
+          "revolutionHouse": 11
+        },
+        {
+          "house": 11,
+          "revolutionHouse": 11
+        },
+        {
+          "house": 12,
+          "revolutionHouse": 12
+        }
+      ],
+      "revolutionCusps": [
+        {
+          "house": 1,
+          "radixHouse": 12,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "quadrato",
+            "arc": 1.5833403328197875
+          }
+        },
+        {
+          "house": 2,
+          "radixHouse": 12,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "trigono",
+            "arc": -9.245296642652875
+          }
+        },
+        {
+          "house": 3,
+          "radixHouse": 1,
+          "nearest": {
+            "body": "mercurio",
+            "aspect": "opposizione",
+            "arc": 0.42701472807129903
+          }
+        },
+        {
+          "house": 4,
+          "radixHouse": 2,
+          "nearest": {
+            "body": "sole",
+            "aspect": "opposizione",
+            "arc": 0.5246169954833704
+          }
+        },
+        {
+          "house": 5,
+          "radixHouse": 3,
+          "nearest": {
+            "body": "giove",
+            "aspect": "sestile",
+            "arc": 0.2892934539911778
+          }
+        },
+        {
+          "house": 6,
+          "radixHouse": 5,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "trigono",
+            "arc": -3.5399469134334822
+          }
+        },
+        {
+          "house": 7,
+          "radixHouse": 6,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "quadrato",
+            "arc": 1.5833403328197733
+          }
+        },
+        {
+          "house": 8,
+          "radixHouse": 6,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "sestile",
+            "arc": -9.245296642652875
+          }
+        },
+        {
+          "house": 9,
+          "radixHouse": 7,
+          "nearest": {
+            "body": "mercurio",
+            "aspect": "congiunzione",
+            "arc": 0.42701472807129903
+          }
+        },
+        {
+          "house": 10,
+          "radixHouse": 8,
+          "nearest": {
+            "body": "sole",
+            "aspect": "congiunzione",
+            "arc": 0.5246169954833135
+          }
+        },
+        {
+          "house": 11,
+          "radixHouse": 9,
+          "nearest": {
+            "body": "giove",
+            "aspect": "trigono",
+            "arc": 0.2892934539911849
+          }
+        },
+        {
+          "house": 12,
+          "radixHouse": 11,
+          "nearest": {
+            "body": "saturno",
+            "aspect": "sestile",
+            "arc": -3.5399469134334822
+          }
+        }
+      ]
+    }
+  }
+}

@@ -2728,6 +2728,86 @@ export interface ReturnRequest {
   from?: string;
   /** Il luogo dove il nativo si trova al ritorno (Morin). Omesso: quello di nascita. */
   place?: Place & { timezone: string };
+  /**
+   * La scuola delle aggiunte al ritorno. `lilly`, il default, dà alla solare la
+   * Fortuna di p. 736, il radix nelle case e i ritorni del cap. CLXXIII, e alla
+   * lunare niente; `morin` dà a tutte e due il confronto del libro XXIII
+   * (`ReturnChart.morin`) e niente di Lilly. Le due non si mescolano.
+   */
+  school?: ReturnSchool;
+}
+
+/** La scuola che giudica un ritorno: Lilly (Christian Astrology) o Morin (Astrologia Gallica). */
+export type ReturnSchool = 'lilly' | 'morin';
+
+/** Gli aspetti che il confronto di Morin misura: i cinque che le leggi del libro XXIII nominano. */
+export type MorinAspect = 'congiunzione' | 'sestile' | 'quadrato' | 'trigono' | 'opposizione';
+
+/**
+ * Il luogo o aspetto radicale più vicino a un punto della rivoluzione, fra
+ * quelli dei sette pianeti del radix. `arc` è il punto meno il luogo
+ * dell'aspetto (radicale più o meno l'angolo), in (−180, 180]: Morin parla di
+ * «partile» e di «orbe» senza darne qui la misura, e chi legge decide.
+ */
+export interface MorinRadicalContact {
+  body: BodyId;
+  aspect: MorinAspect;
+  arc: number;
+}
+
+/** Un pianeta della rivoluzione nelle due figure (Morin, legge 10 e cap. XIX). */
+export interface MorinRevolutionPlanet {
+  id: BodyId;
+  /** Il segno nella rivoluzione e nel radix. */
+  sign: ZodiacSign;
+  radixSign: ZodiacSign;
+  /** La casa della rivoluzione che occupa. */
+  house: number;
+  /** La casa del radix in cui cade il suo luogo nella rivoluzione: la legge 10. */
+  radixHouse: number;
+  /** La casa che occupava nel radix. */
+  natalHouse: number;
+  /** Il signore del segno che occupa, nella rivoluzione e nel radix (legge 20). */
+  dispositor: BodyId;
+  radixDispositor: BodyId;
+  /** Arco dal proprio luogo radicale, rivoluzione meno radix, in (−180, 180]. */
+  ownArc: number;
+  /** Il luogo o aspetto radicale più vicino, il suo compreso (legge 13 e 14). */
+  nearest: MorinRadicalContact;
+}
+
+/** La relazione per segno fra due angoli, come la nominano le leggi 5-7 (p. 666). */
+export type MorinSignRelation = 'stesso segno' | 'opposizione' | 'trigono' | 'quadrato' | 'sestile';
+
+/** Un angolo della rivoluzione rispetto allo stesso angolo del radix. */
+export interface MorinAngle {
+  longitude: number;
+  radixLongitude: number;
+  /** Assente se i due segni non sono in nessuna delle relazioni nominate. */
+  relation?: MorinSignRelation;
+  /** La casa del radix in cui cade l'angolo della rivoluzione. */
+  radixHouse: number;
+  nearest: MorinRadicalContact;
+}
+
+/**
+ * Il confronto fra la rivoluzione e il radix come lo vuole Morin, *Astrologia
+ * Gallica* (1661), libro XXIII, capp. XVIII-XIX: i dati, nessun giudizio. Solo
+ * con l'ora di nascita, che dà le case alle due figure.
+ */
+export interface MorinReturn {
+  source: string;
+  /** La ⊗ della rivoluzione trovata come nella natività (p. 607; libro XXII, pp. 558-559). */
+  partOfFortune: ChartPoint & { radixHouse: number; source: string };
+  ascendant: MorinAngle;
+  midheaven: MorinAngle;
+  planets: MorinRevolutionPlanet[];
+  /** I luoghi radicali dei sette nelle case della rivoluzione (cap. XIX, quinto). */
+  radixPlaces: Array<{ id: BodyId; house: number }>;
+  /** Le cuspidi del radix nelle case della rivoluzione (cap. XIX, primo; legge 8). */
+  radixCusps: Array<{ house: number; revolutionHouse: number }>;
+  /** Le cuspidi della rivoluzione: la casa del radix e il luogo o aspetto radicale più vicino (cap. XIX, secondo). */
+  revolutionCusps: Array<{ house: number; radixHouse: number; nearest: MorinRadicalContact }>;
 }
 
 /** Il luogo della figura, con la convenzione che l'ha scelto. */
@@ -2793,6 +2873,12 @@ export interface ReturnChart {
    * mescolano.
    */
   planetReturns?: { source: string; planets: PlanetReturn[] };
+  /**
+   * Il confronto di Morin col radix (libro XXIII), solo se la richiesta lo
+   * chiede con `school: 'morin'`, e solo con l'ora di nascita. Allora le
+   * aggiunte di Lilly mancano anche alla solare.
+   */
+  morin?: MorinReturn;
   warnings: string[];
 }
 

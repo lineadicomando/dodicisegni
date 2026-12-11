@@ -29,6 +29,7 @@ const COMANDI = {
     'presenza-lat',
     'presenza-lon',
     'presenza-tz',
+    'scuola',
     'lettura',
     'repository',
     'origine',

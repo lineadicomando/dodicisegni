@@ -187,6 +187,7 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   // La solare nel luogo di nascita, con le aggiunte di Lilly; la lunare di
   // Morin dove il nativo si trova; la solare senza ora, senza case.
   rivoluzioni: () => rivoluzioni(),
+  'rivoluzioni-morin': () => rivoluzioniDiMorin(),
   // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
   profezioni: () => profezioni(),
   // Le dirette in un file loro: un'opzione chiesta per nome aggiunge un file.
@@ -285,6 +286,19 @@ function rivoluzioni() {
   };
 }
 
+/** Le stesse figure col confronto di Morin (voce 84): un file a sé, perché è venuto dopo. */
+function rivoluzioniDiMorin() {
+  const natale = computeNatalChart(NAPOLI, E);
+  return {
+    'solare 2026, luogo di nascita': computeReturn(natale, { kind: 'solare', year: 2026, school: 'morin' }, E),
+    'lunare dal 2026-10-20, a Roma': computeReturn(
+      natale,
+      { kind: 'lunare', from: '2026-10-20', place: { ...ROMA, timezone: 'Europe/Rome' }, school: 'morin' },
+      E,
+    ),
+  };
+}
+
 function profezioni() {
   return {
     'Napoli 1968, al 2026-12-06': computeProfections(
@@ -359,6 +373,16 @@ describe('il fascicolo canonico', () => {
       formatReturnCompact(natale, r['lunare dal 2026-10-20, a Roma']),
     ].join('\n\n════════\n\n');
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/rivoluzioni.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto delle rivoluzioni di Morin', async () => {
+    const natale = computeNatalChart(NAPOLI, E);
+    const r = rivoluzioniDiMorin();
+    const testo = [
+      formatReturnCompact(natale, r['solare 2026, luogo di nascita']),
+      formatReturnCompact(natale, r['lunare dal 2026-10-20, a Roma']),
+    ].join('\n\n════════\n\n');
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/rivoluzioni-morin.txt');
   });
 
   it('dà le risposte del fascicolo: il testo compatto delle profezioni', async () => {

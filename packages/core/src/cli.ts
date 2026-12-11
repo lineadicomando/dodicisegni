@@ -357,12 +357,22 @@ Rivoluzioni
                         Il luogo dove il nativo si trova al ritorno (Morin,
                         XXIII.4): tutti e tre. Se omessi, la figura è eretta
                         nel luogo di nascita, e la risposta dice quale dei due
+  --scuola <nome>       Con --rivoluzione, la scuola che la giudica: lilly
+                        (default) oppure morin (Astrologia Gallica, 1661,
+                        libro XXIII). Con morin, alla solare e alla lunare il
+                        confronto col radix delle sue leggi (le case delle due
+                        figure, gli angoli, i luoghi e gli aspetti radicali più
+                        vicini, i dispositori, la sua Fortuna) e niente di Lilly
   --lettura             Con --rivoluzione: il tema natale, la rivoluzione e, con
                         la solare, le profezioni dell'anno, precedute dalle
                         istruzioni per giudicarle con Lilly (Christian
                         Astrology, pp. 719-741) nel registro attribuito; la
                         lunare la descrivono e non la giudicano. Porta le
                         dignità di Lilly: non si combina con un'altra --dignita.
+                        Con --scuola morin, il tema e la rivoluzione col
+                        confronto di Morin e le sue istruzioni (libro XXIII,
+                        pp. 607-671), per la solare e per la lunare, con le
+                        sole dignità comuni: non si combina con --dignita.
                         Con --origine, la pagina e i dati della rivoluzione
 
 Profezioni
@@ -640,6 +650,7 @@ function main(argv: string[]): number {
       'presenza-lat': { type: 'string' },
       'presenza-lon': { type: 'string' },
       'presenza-tz': { type: 'string' },
+      scuola: { type: 'string' },
     },
     allowPositionals: false,
   });
@@ -833,7 +844,21 @@ function main(argv: string[]): number {
 
   // Il documento delle rivoluzioni giudica con Lilly, e la forza dei pianeti
   // la prende da CONDIZIONI (LILLY): senza, la chiederebbe a memoria.
-  if (values.lettura && values.rivoluzione !== undefined) {
+  if (values.scuola !== undefined && values.scuola !== 'lilly' && values.scuola !== 'morin') {
+    process.stderr.write(`--scuola vuole "lilly" oppure "morin", non "${values.scuola}".\n`);
+    return 2;
+  }
+  if (values.lettura && values.rivoluzione !== undefined && values.scuola === 'morin') {
+    // Morin pesa con domicilio, esaltazione, esilio e caduta, le dignità
+    // comuni; le tavole di una scuola porterebbero termini e facce, che lui
+    // non usa (XXIII.17-18, pp. 664-669).
+    if (scuolaDignita !== undefined) {
+      process.stderr.write(
+        '--lettura con --scuola morin porta le sole dignità comuni, quelle che Morin usa: non si combina con --dignita.\n',
+      );
+      return 2;
+    }
+  } else if (values.lettura && values.rivoluzione !== undefined) {
     if (scuolaDignita !== undefined && scuolaDignita !== 'lilly') {
       process.stderr.write(
         "--lettura con --rivoluzione giudica con Lilly, e ne porta le dignità: non si combina con --dignita di un'altra scuola.\n",
@@ -1036,7 +1061,7 @@ function main(argv: string[]): number {
       return 2;
     }
   } else {
-    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz'] as const).filter((key) => values[key]);
+    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz', 'scuola'] as const).filter((key) => values[key]);
     if (orfane.length > 0) {
       process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --rivoluzione.\n`);
       return 2;
@@ -1653,6 +1678,7 @@ function printReturn(
     'presenza-lat'?: string | undefined;
     'presenza-lon'?: string | undefined;
     'presenza-tz'?: string | undefined;
+    scuola?: string | undefined;
     json?: boolean | undefined;
     lettura?: boolean | undefined;
     repository?: string | undefined;
@@ -1692,6 +1718,8 @@ function printReturn(
 
   const request: ReturnRequest = { kind };
   if (place) request.place = place;
+  const morin = values.scuola === 'morin';
+  if (morin) request.school = 'morin';
   if (kind === 'solare') {
     const anno = values.anno ?? currentMoment(timezone).date.slice(0, 4);
     if (!/^\d{1,4}$/.test(anno)) {
@@ -1716,6 +1744,7 @@ function printReturn(
     if (values.origine !== undefined) {
       const parametri = parametriDelTema(natal.input, options);
       parametri.set('kind', kind);
+      if (morin) parametri.set('returnSchool', 'morin');
       if (request.year !== undefined) parametri.set('year', String(request.year));
       if (request.from !== undefined) parametri.set('from', request.from);
       if (place) {
@@ -1730,7 +1759,7 @@ function printReturn(
       natale: formatChartCompact(natal),
       rivoluzione: formatReturnCompact(natal, ret),
     };
-    if (kind === 'solare') {
+    if (kind === 'solare' && !morin) {
       tavole.profezioni = formatProfectionsCompact(
         natal,
         profezioniDellaRivoluzione(natal, ret, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
@@ -1743,7 +1772,7 @@ function printReturn(
         );
       }
     }
-    process.stdout.write(letturaRivoluzioneDaIncollare(tavole, opzioni));
+    process.stdout.write(letturaRivoluzioneDaIncollare(tavole, { ...opzioni, ...(morin ? { scuola: 'morin' as const } : {}) }));
     return 0;
   }
 
