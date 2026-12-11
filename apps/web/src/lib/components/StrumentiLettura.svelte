@@ -20,6 +20,7 @@
     letturaRivoluzioneDaIncollare,
     letturaTransitiDaIncollare,
     type Collegamenti,
+    type ScuolaRivoluzione,
     type Sistema,
     type TavoleRelazione,
     type TavoleRivoluzione,
@@ -27,6 +28,7 @@
   } from '@dodicisegni/lettura';
   import { RequestError } from '#lib/api.js';
   import { REPOSITORY_URL } from '#lib/project.js';
+  import SceltaScuola from './SceltaScuola.svelte';
 
   interface Props {
     /**
@@ -85,9 +87,24 @@
      * senza.
      */
     collegamenti?: (origine: string) => Collegamenti | undefined;
+    /**
+     * Con `rivoluzione`, la scuola che la giudica: Lilly, la predefinita, o
+     * Morin. Si lega alla pagina, che ne ha bisogno per chiedere le tavole
+     * giuste e gli indirizzi.
+     */
+    scuola?: ScuolaRivoluzione;
   }
 
-  let { tavola, rivoluzione, relazione, transiti, sistema = 'tropicale', domanda, collegamenti }: Props = $props();
+  let {
+    tavola,
+    rivoluzione,
+    relazione,
+    transiti,
+    sistema = 'tropicale',
+    domanda,
+    collegamenti,
+    scuola = $bindable('lilly'),
+  }: Props = $props();
 
   const oraria = $derived(domanda !== undefined);
   const manca = $derived(oraria && domanda!.trim() === '');
@@ -153,7 +170,7 @@
         : relazione
         ? letturaRelazioneDaIncollare(await relazione(), { repository: REPOSITORY_URL })
         : rivoluzione
-        ? letturaRivoluzioneDaIncollare(await rivoluzione(), opzioni)
+        ? letturaRivoluzioneDaIncollare(await rivoluzione(), { ...opzioni, scuola })
         : oraria
           ? letturaOrariaDaIncollare(domanda!, await tavola!(), opzioni)
           : letturaDaIncollare(await tavola!(), { sistema, ...opzioni });
@@ -196,18 +213,31 @@
     </p>
     <p>{DUE_PERSONE}</p>
   {:else if rivoluzione}
-    <p>
-      Copia un <strong>prompt già pronto</strong> (il tema natale, questa rivoluzione
-      e, con la solare, le profezioni e le direzioni primarie dell'anno, più le istruzioni per giudicarle col
-      metodo di Lilly) da incollare in ChatGPT, Claude o un altro assistente. Le tavole
-      del prompt portano le dignità di Lilly, qualunque scuola sia scelta qui; la
-      rivoluzione lunare le istruzioni la descrivono e non la giudicano. Questa pagina
-      non parla con nessuna AI: il prompt finisce negli appunti, e dove vada poi lo
-      decidi tu.
-    </p>
+    {#if scuola === 'morin'}
+      <p>
+        Copia un <strong>prompt già pronto</strong> (il tema natale e questa rivoluzione,
+        col confronto fra le due figure che vogliono le leggi di Morin, più le istruzioni
+        per giudicarla col suo metodo, Astrologia Gallica, libro XXIII) da incollare in
+        ChatGPT, Claude o un altro assistente. Vale per la solare e per la lunare; le
+        direzioni di Morin non sono calcolate, e le istruzioni chiedono di non dare date.
+        Questa pagina non parla con nessuna AI: il prompt finisce negli appunti, e dove
+        vada poi lo decidi tu.
+      </p>
+    {:else}
+      <p>
+        Copia un <strong>prompt già pronto</strong> (il tema natale, questa rivoluzione
+        e, con la solare, le profezioni e le direzioni primarie dell'anno, più le istruzioni per giudicarle col
+        metodo di Lilly) da incollare in ChatGPT, Claude o un altro assistente. Le tavole
+        del prompt portano le dignità di Lilly, qualunque scuola sia scelta qui; la
+        rivoluzione lunare le istruzioni la descrivono e non la giudicano. Questa pagina
+        non parla con nessuna AI: il prompt finisce negli appunti, e dove vada poi lo
+        decidi tu.
+      </p>
+    {/if}
     {#if collegamenti}
       <p>{INDIRIZZI_RIVOLUZIONE}</p>
     {/if}
+    <SceltaScuola bind:scuola />
   {:else if oraria}
     <p>
       Copia un <strong>prompt già pronto</strong> (la tua domanda, questa figura e

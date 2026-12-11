@@ -1,6 +1,6 @@
 {
   "name": "@dodicisegni/mcp",
-  "version": "0.54.2",
+  "version": "0.54.3",
   "description": "Server MCP per il calcolo del tema natale",
   "license": "AGPL-3.0-or-later",
   "type": "module",

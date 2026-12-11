@@ -692,6 +692,31 @@ describe('superficie MCP', () => {
     expect(testoDi(case_.messages[0]?.content)).toMatch(/^house_system "nessuno" non riconosciuto/);
   });
 
+  it('con school=morin giudica con Morin, solare e lunare, senza niente di Lilly (voce 84)', async () => {
+    for (const [kind, quando] of [
+      ['solare', { year: '2026' }],
+      ['lunare', { from: '2026-12-01' }],
+    ] as const) {
+      const result = await client.getPrompt({
+        name: 'lettura_rivoluzione',
+        arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), kind, ...quando, school: 'morin' },
+      });
+      const testo = testoDi(result.messages[0]?.content);
+      expect(testo).toContain('«Secondo Morin questa rivoluzione…»');
+      expect(testo.indexOf('IL CONFRONTO DI MORIN (Morin, Astrologia Gallica')).toBeGreaterThan(testo.indexOf(`RIVOLUZIONE ${kind.toUpperCase()} —`));
+      expect(testo).not.toContain('PROFEZIONI —');
+      expect(testo).not.toContain('CONDIZIONI (LILLY)');
+      expect(testo).not.toContain('FORTUNA DI LILLY');
+      expect(testo).not.toContain("DIREZIONI PRIMARIE DELL'ANNO (LILLY)");
+      expect(allegati(result)).toHaveLength(1);
+    }
+    const sbagliata = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: { date: '1968-03-12', location_id: String(ROMA_ID), kind: 'solare', school: 'bonatti' },
+    });
+    expect(testoDi(sbagliata.messages[0]?.content)).toMatch(/^school vuole/);
+  });
+
   it('consegna una relazione: i due temi e le tre scuole, sotto le istruzioni', async () => {
     const result = await client.getPrompt({
       name: 'lettura_relazione',

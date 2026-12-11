@@ -8,6 +8,7 @@
     ReturnKind,
   } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
+  import type { ScuolaRivoluzione } from '@dodicisegni/lettura';
   import { figuraNatale } from '@dodicisegni/ruota';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
@@ -75,6 +76,8 @@
   let minorAspects = $state(false);
   let dignitySchool = $state<DignitySchoolChoice>('');
   let orbConvention = $state<NatalOrbConvention>('greene');
+  /** La scuola del prompt: non tocca le tavole a schermo, che sono quelle di Lilly. */
+  let scuolaLettura = $state<ScuolaRivoluzione>('lilly');
   // Tropicale e basta: la rivoluzione siderale non ha ancora un autore, e il
   // menù dello zodiaco non compare.
   const opzioniTema = $derived({
@@ -143,6 +146,7 @@
       minorAspects = parametri.get('minorAspects') === 'true';
       dignitySchool = dignitySchoolOrNone(parametri.get('dignitySchool'));
       orbConvention = orbConventionOrDefault(parametri.get('orbConvention'));
+      if (parametri.get('returnSchool') === 'morin') scuolaLettura = 'morin';
 
       if (parametri.get('kind') === 'lunare') kind = 'lunare';
       year = parametri.get('year') ?? year;
@@ -388,8 +392,9 @@
           {@const p = mostrati}
           {@const giorno = ret.kind === 'solare' ? shiftDate(figuraRitorno.input.date, 'day', 1) : null}
           <StrumentiLettura
-            rivoluzione={() => fetchTavoleRivoluzione(p, giorno)}
-            collegamenti={(origine) => collegamentiRivoluzione(origine, parametriDellaLettura(p))}
+            bind:scuola={scuolaLettura}
+            rivoluzione={() => fetchTavoleRivoluzione(p, giorno, scuolaLettura)}
+            collegamenti={(origine) => collegamentiRivoluzione(origine, parametriDellaLettura(p, scuolaLettura))}
           />
         {/if}
 

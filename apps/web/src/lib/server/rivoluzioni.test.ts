@@ -49,6 +49,21 @@ describe('/api/returns', () => {
     expect(corpo.return.planetReturns).toBeUndefined();
   });
 
+  it('con returnSchool=morin dà il confronto di Morin, alla solare e alla lunare, e niente di Lilly', async () => {
+    const solare = (await chiama(`${NATO}&kind=solare&year=2026&returnSchool=morin`).risposta.json()) as {
+      return: ReturnChart;
+    };
+    expect(solare.return.morin?.planets).toHaveLength(7);
+    expect(solare.return.lillyPartOfFortune).toBeUndefined();
+    const lunare = (await chiama(`${NATO}&kind=lunare&from=2026-07-01&returnSchool=morin`).risposta.json()) as {
+      return: ReturnChart;
+    };
+    expect(lunare.return.morin?.partOfFortune.source).toContain('Morin');
+    const compatta = await chiama(`${NATO}&kind=solare&year=2026&returnSchool=morin&format=compact`).risposta.text();
+    expect(compatta).toContain('IL CONFRONTO DI MORIN');
+    expect(compatta).not.toContain('FORTUNA DI LILLY');
+  });
+
   it('senza anno né giorno calcola il presente e non si fa conservare', () => {
     const { intestazioni } = chiama(`${NATO}&kind=solare`);
     expect(intestazioni['cache-control']).toBe('no-store');
@@ -60,6 +75,7 @@ describe('/api/returns', () => {
     ['&kind=mensile', 'RIVOLUZIONE_NON_VALIDA'],
     ['&kind=solare&from=2026-01-01', 'PARAMETRO_NON_VALIDO'],
     ['&kind=lunare&year=2026', 'PARAMETRO_NON_VALIDO'],
+    ['&kind=solare&year=2026&returnSchool=bonatti', 'PARAMETRO_NON_VALIDO'],
     ['&kind=solare&year=prossimo', 'DATA_NON_VALIDA'],
     ['&kind=solare&year=1900', 'DATA_NON_VALIDA'],
     ['&kind=lunare&from=1900-01-01', 'DATA_NON_VALIDA'],

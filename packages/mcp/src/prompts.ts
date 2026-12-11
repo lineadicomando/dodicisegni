@@ -515,6 +515,16 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
               'figura si erige nel luogo di nascita. Non indovinarlo.',
           ),
         house_system: z.string().optional().describe('Sistema di case. Default: placidus. Lilly usa regiomontano.'),
+        school: z
+          .string()
+          .optional()
+          .describe(
+            'La scuola che giudica: lilly (default) oppure morin, solo se chi chiede la nomina. Con ' +
+              'morin (Astrologia Gallica, 1661, libro XXIII, pp. 607-671) il prompt giudica la solare e ' +
+              'la lunare con le sue leggi: il tema, la rivoluzione col confronto fra le due figure e le ' +
+              'dignità comuni, senza profezioni, direzioni né dignità di Lilly, e allega la sola ruota. ' +
+              'Le direzioni di Morin non sono calcolate: le istruzioni vietano le date.',
+          ),
       },
     },
     (args) => messaggi(componiRivoluzione(args, context)),
@@ -535,12 +545,17 @@ function componiRivoluzione(
     from?: string | undefined;
     return_location_id?: string | undefined;
     house_system?: string | undefined;
+    school?: string | undefined;
   },
   context: ToolContext,
 ): Composto {
   if (args.kind !== 'solare' && args.kind !== 'lunare') {
     return soloTesto('kind vuole "solare" oppure "lunare".');
   }
+  if (args.school !== undefined && args.school !== 'lilly' && args.school !== 'morin') {
+    return soloTesto('school vuole "lilly" oppure "morin".');
+  }
+  const morin = args.school === 'morin';
   if (args.kind === 'solare' && args.from !== undefined) {
     return soloTesto("from vale per la rivoluzione lunare: la solare si chiede con year, o senza per l'anno corrente.");
   }
@@ -594,13 +609,15 @@ function componiRivoluzione(
     if (args.time !== undefined) birth.time = args.time;
     if (args.clock !== undefined) birth.clock = args.clock;
 
-    // Le dignità di Lilly, sempre: vedi sopra.
-    const options: ChartOptions = { dignitySchool: 'lilly' };
+    // Le dignità di Lilly con Lilly: vedi sopra. Morin usa le comuni
+    // (XXIII.17-18), e le tavole di una scuola gli porterebbero termini e facce.
+    const options: ChartOptions = morin ? {} : { dignitySchool: 'lilly' };
     if (args.house_system !== undefined) options.houseSystem = args.house_system as HouseSystem;
     if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
     const chart = computeNatalChart(birth, options);
 
     const request: ReturnRequest = { kind: args.kind };
+    if (morin) request.school = 'morin';
     if (dove) request.place = { latitude: dove.latitude, longitude: dove.longitude, timezone: dove.timezone };
     const timezone = request.place?.timezone ?? place.timezone;
     if (args.kind === 'solare') {
@@ -613,7 +630,7 @@ function componiRivoluzione(
     const natale = (place.label ? `Luogo di nascita: ${place.label}\n` : '') + formatChartCompact(chart);
     const rivoluzione = (dove?.label ? `Luogo del ritorno: ${dove.label}\n` : '') + formatReturnCompact(chart, ret);
     const profezioni =
-      ret.kind === 'solare'
+      ret.kind === 'solare' && !morin
         ? formatProfectionsCompact(
             chart,
             profezioniDellaRivoluzione(chart, ret, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
@@ -622,7 +639,7 @@ function componiRivoluzione(
     // Le direzioni primarie dell'anno vogliono l'ora di nascita: senza, il
     // documento dice che non ci sono.
     const direzioni =
-      ret.kind === 'solare' && request.year !== undefined && chart.angles && chart.houses.length === 12
+      ret.kind === 'solare' && !morin && request.year !== undefined && chart.angles && chart.houses.length === 12
         ? formatPrimaryDirectionsOfYearCompact(
             chart,
             primaryDirectionsOfYear(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
@@ -637,7 +654,7 @@ function componiRivoluzione(
         nome: 'La ruota della rivoluzione',
         png: () => ruotaPng(ret.chart, { palette, aspettiMinori: false, larghezza: LARGHEZZA_MCP }),
       },
-      ...(ret.chart.houses.length === 12
+      ...(ret.chart.houses.length === 12 && !morin
         ? [
             {
               nome: 'La figura di Lilly della rivoluzione',
@@ -655,7 +672,7 @@ function componiRivoluzione(
           ...(profezioni === undefined ? {} : { profezioni }),
           ...(direzioni === undefined ? {} : { direzioni }),
         },
-        { collegamenti },
+        { collegamenti, ...(morin ? { scuola: 'morin' as const } : {}) },
       ),
       immagini,
     };

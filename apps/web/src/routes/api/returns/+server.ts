@@ -31,6 +31,12 @@ import type { RequestHandler } from './$types';
  *   (XXIII.4): `returnLocationId`, oppure `returnLatitude`, `returnLongitude`
  *   e `returnTimezone` insieme. Omesso, la figura è eretta nel luogo di
  *   nascita; `return.place.convention` dice quale dei due, con la fonte.
+ * - `returnSchool`: la scuola delle aggiunte, `lilly` (default) oppure
+ *   `morin`. Con `morin`, alla solare e alla lunare il confronto col radix del
+ *   libro XXIII di Morin (`return.morin`: la sua Fortuna, gli angoli, i pianeti
+ *   della rivoluzione nelle case del radix, i luoghi radicali nelle case della
+ *   rivoluzione, le cuspidi incrociate, i luoghi o aspetti radicali più vicini,
+ *   i dispositori), e niente di Lilly. Solo con l'ora di nascita.
  *
  * Senza l'ora di nascita l'istante è incerto di circa dodici ore: la figura
  * ha i corpi e nessuna casa, e le avvertenze lo dicono. La solare porta anche
@@ -63,6 +69,13 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
       });
     }
     const request: ReturnRequest = { kind };
+    const school = parameters.get('returnSchool');
+    if (school !== null && school !== 'lilly' && school !== 'morin') {
+      throw error(400, `Scuola "${school}" non valida: attese "lilly" oppure "morin".`, {
+        code: 'PARAMETRO_NON_VALIDO',
+      });
+    }
+    if (school === 'morin') request.school = 'morin';
     if (returnPlace) {
       const timezone = returnPlace.timezone ?? returnTimezone;
       if (!timezone) {

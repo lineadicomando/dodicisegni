@@ -43,7 +43,7 @@ import type {
 } from '@dodicisegni/core';
 import { DEFAULT_ORB_CONVENTION } from './orbite';
 import type { Location } from '@dodicisegni/geo';
-import type { TavoleRelazione, TavoleRivoluzione, TavoleTransiti } from '@dodicisegni/lettura';
+import type { ScuolaRivoluzione, TavoleRelazione, TavoleRivoluzione, TavoleTransiti } from '@dodicisegni/lettura';
 import type { BirthInput } from './birth';
 import { refinedCoordinates } from './birth';
 import type { MomentInput } from './moment';
@@ -568,8 +568,19 @@ export async function fetchProfectionsCompact(parameters: URLSearchParams): Prom
 export async function fetchTavoleRivoluzione(
   quadro: URLSearchParams,
   giorno: string | null,
+  scuola: ScuolaRivoluzione = 'lilly',
 ): Promise<TavoleRivoluzione> {
-  const rivoluzione = parametriDellaLettura(quadro);
+  const rivoluzione = parametriDellaLettura(quadro, scuola);
+  if (scuola === 'morin') {
+    // Morin: il tema e la rivoluzione col suo confronto, e niente profezioni
+    // né direzioni di Lilly.
+    const natale = new URLSearchParams(rivoluzione);
+    for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone', 'returnSchool']) {
+      natale.delete(nome);
+    }
+    const [tema, figura] = await Promise.all([fetchChartCompact(natale), fetchReturnsCompact(rivoluzione)]);
+    return { natale: tema, rivoluzione: figura };
+  }
   const natale = new URLSearchParams(rivoluzione);
   for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone']) {
     natale.delete(nome);
@@ -597,10 +608,19 @@ export async function fetchDirectionsCompact(parameters: URLSearchParams): Promi
   return requestCompact('/api/directions', parameters, 'Direzioni non rilette');
 }
 
-/** I parametri di una rivoluzione con le dignità di Lilly: vedi `fetchTavoleRivoluzione`. */
-export function parametriDellaLettura(quadro: URLSearchParams): URLSearchParams {
+/**
+ * I parametri di una rivoluzione per il prompt: con Lilly le sue dignità; con
+ * Morin il suo confronto e le sole dignità comuni, quelle che usa (XXIII.17-18).
+ * Vedi `fetchTavoleRivoluzione`.
+ */
+export function parametriDellaLettura(quadro: URLSearchParams, scuola: ScuolaRivoluzione = 'lilly'): URLSearchParams {
   const parametri = new URLSearchParams(quadro);
-  parametri.set('dignitySchool', 'lilly');
+  if (scuola === 'morin') {
+    parametri.delete('dignitySchool');
+    parametri.set('returnSchool', 'morin');
+  } else {
+    parametri.set('dignitySchool', 'lilly');
+  }
   return parametri;
 }
 

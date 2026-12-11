@@ -150,7 +150,7 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    luogo radicale di ogni pianeta, e se ne guarda come è disposto. Ogni casa
    del radix, buona o cattiva, ben o mal disposta nella rivoluzione, e da
    quali pianeti, dice che cosa di quella casa si muove nell'anno. Più pianeti
-   in una casa del radix: ogni anno qualcosa di quella casa (legge 22).
+   in una casa del radix: ogni anno qualcosa di quella casa (legge 22, p. 668).
 
 6. Il dispositore e lo stato (leggi 17 e 20, p. 668; cap. XIX, sesto e
    settimo). Il «dispositore» è il signore del segno che il pianeta occupa,
