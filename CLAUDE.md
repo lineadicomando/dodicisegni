@@ -20,7 +20,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `docs/storia.md` | in quale commit si rilegge una voce chiusa; che cosa ha portato ogni versione |
 | `docs/sessioni.md` | il racconto delle ultime sessioni |
 | `docs/dodicicase.md` | che cosa la piattaforma dodicicase non conosce ancora del motore |
-| `docs/archivio/` | sessioni e versioni più vecchie (l'elenco in `sessioni.md`); le decisioni dei prompt per intero; `revisione-del-codice.md`; `vedica.md` |
+| `docs/archivio/` | sessioni e versioni più vecchie (l'elenco in `sessioni.md`); le decisioni dei prompt e del sito per intero; `revisione-del-codice.md`; `vedica.md` |
 
 ## Mappa
 

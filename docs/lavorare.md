@@ -174,6 +174,10 @@ cielo, che porta la scuola anche senza nascita (`/api/sky`, `compute_sky`,
 la pagina Cielo): l'elenco completo, con quello che nessun test controlla,
 sta nel commento in testa a `packages/core/src/dignita-tema.ts`.
 
+Una tecnica del tema (rivoluzioni, profezioni, direzioni, relazioni) ha anche un paragrafo in
+`/metodo` (`routes/(informativa)/metodo/+page.svelte`, per ancora): se la regola cambia o se ne
+aggiunge una accanto, lo si riscrive. La voce 81 l'aveva dimenticato (13 dicembre 2026).
+
 ### Un campo nuovo dell'oraria
 
 Dove sono passati `rays`, `ascensions` e `beyondSign` (voci 60, 61, 63), nell'ordine:

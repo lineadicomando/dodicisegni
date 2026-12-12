@@ -27,7 +27,10 @@ vecchie, in `docs/archivio/`:
   1642, e arriva all'11 luglio. Lo stesso scarto hanno già le dirette. Due casi limite: a 0° del segno
   il primo periodo copre l'anno e il secondo non c'è; Capricorno e Acquario danno Saturno due volte,
   e i periodi restano due. Il documento `RIVOLUZIONI` rimanda alla riga nuova e chiede di dire le due
-  regole senza sceglierne una.
+  regole senza sceglierne una. Nella revisione dei documenti, dopo il deploy, è emerso che mancava il
+  paragrafo di `/metodo`: scritto, e segnato fra le superfici in `docs/lavorare.md` e nella skill
+  `nuova-funzione`. La sezione *Il sito* di `decisioni.md` è passata in forma breve, il testo intero
+  in `docs/archivio/`.
 - **12 dicembre 2026, fuori dalle voci; 0.55.0 (in rete nella sessione).** Una lunare letta con Morin
   diceva che le case erano di Placido: Regiomontano c'era già nel motore, ma le rivoluzioni partivano
   da Placido. Ora senza sistema il tema e la rivoluzione si domificano con `regiomontano` su
