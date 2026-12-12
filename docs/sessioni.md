@@ -17,7 +17,7 @@ vecchie, in `docs/archivio/`:
 | `sessioni-6-dicembre-2026.md` | 6-7 dicembre: voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e le fonti di 72, 73 e 77 |
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 
-- **13 dicembre 2026, voce 81; 0.56.0.** Riletta sull'immagine p. 727, e p. 722 per la tavola dei
+- **13 dicembre 2026, voce 81; 0.56.0 (in rete nella sessione).** Riletta sull'immagine p. 727, e p. 722 per la tavola dei
   giorni, che conta il compleanno come primo giorno. Le due regole di Lilly sui signori dell'anno
   stanno accanto, nessuna predefinita: `lords` (p. 720) e `division` (p. 727), che divide l'anno coi
   gradi che mancano alla fine del segno, alla misura delle dirette (365 g 5 h 49 m per 30°, p. 721) e
