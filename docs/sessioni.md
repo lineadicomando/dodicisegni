@@ -17,6 +17,11 @@ vecchie, in `docs/archivio/`:
 | `sessioni-6-dicembre-2026.md` | 6-7 dicembre: voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e le fonti di 72, 73 e 77 |
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 
+- **12 dicembre 2026, fuori dalle voci; 0.55.0 (in rete nella sessione).** Una lunare letta con Morin
+  diceva che le case erano di Placido: Regiomontano c'era già nel motore, ma le rivoluzioni partivano
+  da Placido. Ora senza sistema il tema e la rivoluzione si domificano con `regiomontano` su
+  `/rivoluzioni`, `/api/returns`, `compute_return`, `lettura_rivoluzione` e `--rivoluzione`; tutti e
+  due, perché Morin confronta le case delle due figure. Il tema natale resta in Placido.
 - **11 dicembre 2026, voci 84 e 80; 0.54.3 (in rete nella sessione).** Letto sull'immagine il libro XXIII di
   Morin, capp. VI-XX (pp. 605-672), da quattro letture parallele per gruppi di capitoli, controllate a
   vista sulla legge 10 (p. 667) e sull'intestazione di p. 665; più XXII.3.6 (pp. 558-559) per la

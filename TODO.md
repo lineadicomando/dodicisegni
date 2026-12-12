@@ -7,13 +7,14 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-All'11 dicembre 2026: **0.54.3** (tag `v0.54.3`), su `origin` e **in rete**, anche nel servizio
+Al 12 dicembre 2026: **0.55.0** (tag `v0.55.0`), su `origin` e **in rete**, anche nel servizio
 `motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git
 status -sb` deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
 
 Nessuna voce in corso. Le ultime chiuse: 84 e 80 (il giudizio delle rivoluzioni di Morin, solare e
 lunare, scelto accanto a Lilly, 0.54.3), 77 (il prompt dei transiti, 0.54.2), 76 (il prompt delle
-relazioni, 0.54.1); le altre in `docs/storia.md`.
+relazioni, 0.54.1); le altre in `docs/storia.md`. Fuori dalle voci, la 0.55.0: le rivoluzioni
+partono da Regiomontano, il sistema di Lilly e di Morin, su pagina, rotta, MCP e CLI.
 
 **Da dove si riprende**: ogni voce comincia leggendo sulle immagini le pagine che indica
 (`texts/INDICE.md`); per i prompt prima `docs/decisioni.md`, *I prompt per un'AI*. L'ordine:
