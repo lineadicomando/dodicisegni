@@ -52,7 +52,9 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   controllo che i tipi danno per inutile (`no-unnecessary-condition`) su un valore che a runtime può
   arrivare sbagliato, e lì si allarga il tipo della variabile invece di
   togliere il controllo; le asserzioni di tipo superflue nelle prove, che
-  `npx eslint --fix` toglie da sé.
+  `npx eslint --fix` toglie da sé. Ma non il `GET(event as never)` delle prove delle rotte:
+  il lint lo dà per superfluo solo coi tipi di `.svelte-kit` vecchi, e senza svelte-check
+  cade. Prima `npm run typecheck`, che li rigenera, poi il lint (12 dicembre 2026).
 - il fascicolo canonico (`packages/core/test/canonico.test.ts`) cade quando
   una risposta del motore cambia, ed è il suo mestiere: se il cambiamento è
   voluto si guarda il diff, si riscrivono i file con `npx vitest run

@@ -21,7 +21,8 @@ vecchie, in `docs/archivio/`:
   diceva che le case erano di Placido: Regiomontano c'era già nel motore, ma le rivoluzioni partivano
   da Placido. Ora senza sistema il tema e la rivoluzione si domificano con `regiomontano` su
   `/rivoluzioni`, `/api/returns`, `compute_return`, `lettura_rivoluzione` e `--rivoluzione`; tutti e
-  due, perché Morin confronta le case delle due figure. Il tema natale resta in Placido.
+  due, perché Morin confronta le case delle due figure. Il tema natale resta in Placido. Un inciampo:
+  il lint coi tipi di `.svelte-kit` vecchi (`docs/lavorare.md`, *Le prove e il lint*).
 - **11 dicembre 2026, voci 84 e 80; 0.54.3 (in rete nella sessione).** Letto sull'immagine il libro XXIII di
   Morin, capp. VI-XX (pp. 605-672), da quattro letture parallele per gruppi di capitoli, controllate a
   vista sulla legge 10 (p. 667) e sull'intestazione di p. 665; più XXII.3.6 (pp. 558-559) per la

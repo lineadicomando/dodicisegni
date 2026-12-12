@@ -193,7 +193,10 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   si trova (Morin), sempre dichiarato. Le aggiunte di Lilly (⊗ di p. 736, case incrociate di p. 737,
   ritorni del cap. CLXXIII come archi senza soglia) solo alla solare; quelle di Morin (il confronto
   del libro XXIII) alla solare e alla lunare, solo chieste per nome e mai insieme a quelle di Lilly
-  (voce 84). Senza ora, nessuna casa. La siderale aspetta un autore (73).
+  (voce 84). Senza ora, nessuna casa. La siderale aspetta un autore (73). Senza un sistema chiesto,
+  tema e rivoluzione in Regiomontano tutti e due, su ogni superficie (0.55.0): è il sistema di Lilly e
+  di Morin (p. 663), e Morin confronta le case delle due figure. Il tema natale da solo resta in
+  Placido.
 - **Profezioni** (`profezioni.ts`): Lilly e Valente accanto. Gli anni sono i ritorni del Sole passati
   (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
   ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno; ⊗ di Lilly

@@ -20,6 +20,8 @@ solo per orientarsi:
   case di Londra, dove Freud viveva, e non con quelle del luogo di nascita: va letto se il luogo del
   ritorno è una regola (p. 85, *Don't Belittle Locality Charts*);
 - le case di Campano (pp. 20-21 e 116-121): Bradley le preferisce, ma «not absolutely essential».
+  Oggi le rivoluzioni senza sistema chiesto vanno in Regiomontano, quello di Lilly e di Morin
+  (0.55.0): la siderale dovrà dire il suo default, e Campano sarebbe il suo, non quello delle altre.
 
 Fagan, *Zodiacs Old and New* (1951), è solo in prestito (`zodiacsoldnew0000unse`) e non serve, se
 Bradley basta.
