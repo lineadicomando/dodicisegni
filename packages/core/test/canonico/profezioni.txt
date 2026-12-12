@@ -6,6 +6,7 @@ LILLY
 Fonte: Lilly, Christian Astrology (1647), capp. CLXVI-CLXVII, pp. 715-720: un segno per anno, grado e minuto del radix (p. 716), gli anni compiuti (p. 718), l'anno dal ritorno del Sole (p. 716), le mensili in tredici parti (p. 716), il signore dell'anno (p. 720), i luoghi ilegiaci (p. 718)
 Mese profezionale 10 di 13: dal 2026-11-20 12:36 al 2026-12-18 14:52
 Signore dell'anno: Mercurio (Ascendente profetto a 10°30' del segno; il signore del segno dell'Ascendente profetto; da 15° del segno in su anche quello del segno seguente («if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104)
+Signori dell'anno diviso: Mercurio (Gem) dal 2026-03-12 16:07 al 2026-11-05 00:58, 237 g; Luna (Can) dal 2026-11-05 00:58 al 2027-03-12 21:42, 128 g (l'anno diviso fra due signori («as usually it will be so», p. 727): il signore del segno dell'Ascendente profetto regge per i gradi che mancano alla fine del segno, a 365 g 5 h 49 m per 30° (p. 721), poi il signore del segno seguente fino al ritorno del Sole; i giorni dal ritorno del Sole (p. 716))
 Luogo          radix       profetto    mese
 Ascendente *   10°30' Leo  10°30' Gem  Pes
 Medio Cielo *  29°04' Ari  29°04' Acq  Sco

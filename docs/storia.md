@@ -89,6 +89,7 @@ porta il nome del file.
 | 76, `76-lettura-delle-relazioni.md` | `3547050` |
 | 77, `77-lettura-dei-transiti.md` | `29e5b71` |
 | 84, `84-rivoluzioni-di-morin.md`, e 80, `80-giudizio-della-lunare-di-morin.md` | `a2f0cab` |
+| 81, `81-due-signori-dell-anno.md` | `0aab892` |
 
 ## Le versioni
 
@@ -105,3 +106,4 @@ Dalla 0.1.0 alla 0.41.0: `docs/archivio/versioni-fino-alla-0.41.md`; dalla 0.42.
 |---|---|---|
 | 0.54.3 | il giudizio delle rivoluzioni di Morin accanto a quello di Lilly, chiesto per nome: con `school: 'morin'` (`returnSchool=morin` su `/api/returns`, `--scuola morin`, `school` del prompt MCP `lettura_rivoluzione`) la solare e la lunare portano il confronto col radix del libro XXIII di *Astrologia Gallica* (la Fortuna di Morin, gli angoli, i sette nelle case delle due figure, i luoghi o aspetti radicali più vicini, i dispositori, le cuspidi incrociate) e niente di Lilly; il documento `RIVOLUZIONI_MORIN` di `lettura` le giudica con le leggi dei capp. VI-XX, nel registro attribuito, senza date. Su `/rivoluzioni` la scelta «Lilly (predefinita)» / «Morin» accanto a «Copia il prompt». Il prompt di Lilly e ogni risposta che c'era restano identici | 84, 80 |
 | 0.55.0 | le rivoluzioni partono da Regiomontano, il sistema di Lilly e di Morin (p. 663), non da Placidus: senza `houseSystem` (`house_system` di `compute_return` e del prompt `lettura_rivoluzione`, `--houses` con `--rivoluzione`) il tema e la rivoluzione di `/api/returns` sono domificati con `regiomontano`, e così il selettore di `/rivoluzioni` e il suo indirizzo senza sistema. Chiesto `placidus`, le risposte di prima | — |
+| 0.56.0 | le profezioni di Lilly portano, accanto al signore dell'anno di p. 720, l'anno diviso fra due signori di p. 727: `lordOfYear.division` di `/api/profections` e `compute_profections`, coi periodi (il signore del segno dell'Ascendente profetto per i gradi che mancano alla fine del segno, a 365 g 5 h 49 m per 30°, poi quello del segno seguente fino al ritorno del Sole) e le date; la riga «Signori dell'anno diviso» nella tavola, quindi nel prompt delle rivoluzioni, che ora la cita invece di vietarne le date; la riga sulla pagina `/rivoluzioni` | 81 |

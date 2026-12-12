@@ -7,19 +7,18 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 12 dicembre 2026: **0.55.0** (tag `v0.55.0`), su `origin` e **in rete**, anche nel servizio
-`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git
-status -sb` deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
+Al 13 dicembre 2026: **0.56.0** (tag `v0.56.0`), solo in locale; in rete la **0.55.0**, anche nel
+servizio `motore`. Push e deploy li chiede il proprietario (`CLAUDE.local.md`). `git status -sb`
+deve dire `main` avanti a `origin` del solo commit della 0.56.0; altro è lavoro lasciato a metà.
 
-Nessuna voce in corso. Le ultime chiuse: 84 e 80 (il giudizio delle rivoluzioni di Morin, solare e
-lunare, scelto accanto a Lilly, 0.54.3), 77 (il prompt dei transiti, 0.54.2), 76 (il prompt delle
-relazioni, 0.54.1); le altre in `docs/storia.md`. Fuori dalle voci, la 0.55.0: le rivoluzioni
-partono da Regiomontano, il sistema di Lilly e di Morin, su pagina, rotta, MCP e CLI.
+Nessuna voce in corso. Le ultime chiuse: 81 (i due signori dell'anno di p. 727, 0.56.0), 84 e 80
+(il giudizio delle rivoluzioni di Morin, 0.54.3), 77 (il prompt dei transiti, 0.54.2); le altre in
+`docs/storia.md`. Fuori dalle voci, la 0.55.0: le rivoluzioni partono da Regiomontano.
 
 **Da dove si riprende**: ogni voce comincia leggendo sulle immagini le pagine che indica
 (`texts/INDICE.md`); per i prompt prima `docs/decisioni.md`, *I prompt per un'AI*. L'ordine:
 
-1. l'**81**; la 72 e la 73 sono piccole e stanno in mezzo;
+1. la **72** e la **73**, piccole;
 2. l'allineamento di dodicicase;
 3. l'**85**, gli indirizzi nei prompt che non li hanno;
 4. l'**86**, da valutare: i disegni delle relazioni;
@@ -35,7 +34,6 @@ partono da Regiomontano, il sistema di Lilly e di Morin, su pagina, rotta, MCP e
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 81. I due signori dell'anno di p. 727 | `81-due-signori-dell-anno.md` | bassa | piccola | seconda | la regola di p. 727 accanto a quella di p. 720 |
 | 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | da leggere Pingree, IV.11 e IV.28-29; Eros e Ananke espunti (p. 192) |
 | 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | da leggere Bradley, cap. 2 |
 | 85. Gli indirizzi in tutti i prompt | `85-indirizzi-in-tutti-i-prompt.md` | bassa | media | seconda | da fare: transiti e relazioni, poi i disegni delle rivoluzioni; gli agenti li danno a chi legge, e va bene |

@@ -17,6 +17,17 @@ vecchie, in `docs/archivio/`:
 | `sessioni-6-dicembre-2026.md` | 6-7 dicembre: voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e le fonti di 72, 73 e 77 |
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 
+- **13 dicembre 2026, voce 81; 0.56.0.** Riletta sull'immagine p. 727, e p. 722 per la tavola dei
+  giorni, che conta il compleanno come primo giorno. Le due regole di Lilly sui signori dell'anno
+  stanno accanto, nessuna predefinita: `lords` (p. 720) e `division` (p. 727), che divide l'anno coi
+  gradi che mancano alla fine del segno, alla misura delle dirette (365 g 5 h 49 m per 30°, p. 721) e
+  dal ritorno del Sole. L'esempio di Lilly, ♓ 6°37' al 27° anno del Mercante, torna a 284 g 16 h 28 m;
+  la data no al giorno: Lilly legge 284 come giorno ordinale (29 giugno giuliano, 9 luglio
+  gregoriano), il motore conta i giorni trascorsi dall'istante del ritorno, la sera del 29 settembre
+  1642, e arriva all'11 luglio. Lo stesso scarto hanno già le dirette. Due casi limite: a 0° del segno
+  il primo periodo copre l'anno e il secondo non c'è; Capricorno e Acquario danno Saturno due volte,
+  e i periodi restano due. Il documento `RIVOLUZIONI` rimanda alla riga nuova e chiede di dire le due
+  regole senza sceglierne una.
 - **12 dicembre 2026, fuori dalle voci; 0.55.0 (in rete nella sessione).** Una lunare letta con Morin
   diceva che le case erano di Placido: Regiomontano c'era già nel motore, ma le rivoluzioni partivano
   da Placido. Ora senza sistema il tema e la rivoluzione si domificano con `regiomontano` su

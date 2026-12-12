@@ -27,7 +27,16 @@
   {#if lilly.lordOfYear}
     <p>
       Signore dell'anno: <strong>{lilly.lordOfYear.lords.map((id) => BODY_LABEL[id]).join(' e ')}</strong>
-      <span class="tenue">(l'Ascendente profetto a {formatSignDegree(lilly.lordOfYear.ascendantDegree)} del segno)</span>.
+      <span class="tenue">(l'Ascendente profetto a {formatSignDegree(lilly.lordOfYear.ascendantDegree)} del segno; p. 720)</span>.
+    </p>
+    <p>
+      L'anno diviso fra due signori:
+      {#each lilly.lordOfYear.division.periods as period, i (i)}
+        {#if i > 0}; poi{' '}{/if}<strong>{BODY_LABEL[period.lord]}</strong>
+        <span class="glifo-piccolo">{SIGN_GLYPH[period.sign]}</span>
+        dal {formatLocalInstant(period.start)} al {formatLocalInstant(period.end)}
+      {/each}
+      <span class="tenue">(per i gradi che mancano alla fine del segno; p. 727)</span>.
     </p>
   {/if}
   <TabellaLarga titolo="titolo-profezioni-lilly">

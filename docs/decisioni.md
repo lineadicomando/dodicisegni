@@ -199,7 +199,8 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   Placido.
 - **Profezioni** (`profezioni.ts`): Lilly e Valente accanto. Gli anni sono i ritorni del Sole passati
   (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
-  ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno; ⊗ di Lilly
+  ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno (p. 720), e
+  accanto l'anno diviso di p. 727 coi giorni dal ritorno del Sole, alla misura delle dirette (voce 81); ⊗ di Lilly
   Asc + ☽ − ☉ sempre (p. 144). In Valente niente lotti finché non se ne leggono le formule (72); gli
   angoli sono quattro (IV.11, p. 175), Discendente e Fondo Cielo i segni opposti ad Ascendente e Medio
   Cielo (il Medio Cielo per grado, come prima); la scelta del punto secondo la domanda (rr. 34-37) non
@@ -474,8 +475,8 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   rivoluzione, con la solare le profezioni del giorno dopo il ritorno (`profezioniDellaRivoluzione`)
   e, con l'ora, le direzioni dell'anno (`primaryDirectionsOfYear`, le quattro misure, Placido
   nominato come non di Lilly). Le case restano quelle scelte, e il documento chiede di dire se non
-  sono regiomontano. Non calcolati, e il documento vieta di ricavarne date: i due signori di p. 727
-  (voce 81), Nodi e stelle come promittori. La lunare con Lilly è descrittiva. In MCP
+  sono regiomontano. Non calcolati, e il documento vieta di ricavarne date: Nodi e stelle come promittori; i due
+  signori di p. 727 hanno la loro riga dalla 0.56.0 (voce 81). La lunare con Lilly è descrittiva. In MCP
   `lettura_rivoluzione` allega ruota e figura di Lilly. Una solare pesa circa 80 KB.
 
 - **Le rivoluzioni con Morin, scelto per nome** (voci 84 e 80, 11 dicembre 2026, 0.54.3). Letto il

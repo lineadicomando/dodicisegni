@@ -600,6 +600,11 @@ export function formatProfectionsCompact(natal: NatalChart, profections: Profect
     lines.push(
       `Signore dell'anno: ${lilly.lordOfYear.lords.map(bodyName).join(' e ')} ` +
         `(Ascendente profetto a ${formatDegrees(lilly.lordOfYear.ascendantDegree)} del segno; ${lilly.lordOfYear.rule})`,
+      `Signori dell'anno diviso: ` +
+        lilly.lordOfYear.division.periods
+          .map((x) => `${bodyName(x.lord)} (${SIGN_ABBR[x.sign]}) dal ${istanteLocale(x.start)} al ${istanteLocale(x.end)}, ${Math.round(x.toDay - x.fromDay)} g`)
+          .join('; ') +
+        ` (${lilly.lordOfYear.division.rule})`,
     );
   }
   lines.push(`${'Luogo'.padEnd(14)} ${'radix'.padEnd(11)} ${'profetto'.padEnd(11)} mese`);

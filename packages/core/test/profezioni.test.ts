@@ -168,6 +168,48 @@ describe('le profezioni di Lilly', () => {
     expect(prima.lilly.lordOfYear?.lords).toEqual(['sole']);
   });
 
+  it("dividono l'anno fra due signori coi gradi che mancano alla fine del segno (p. 727)", () => {
+    // «where ♓ 6. degr. and 37. Ascend.»: il 27° anno del Mercante, 26 compiuti.
+    const p = computeProfections(radix, { date: '1643-04-01', timezone: 'Europe/London' });
+    expect(p.yearsCompleted).toBe(26);
+    const divisione = p.lilly.lordOfYear!.division;
+    expect(divisione.rule).toContain('p. 727');
+    const [giove, marte] = divisione.periods;
+    expect(divisione.periods).toHaveLength(2);
+    expect(giove).toMatchObject({ lord: 'giove', sign: 'pesci', fromDay: 0 });
+    expect(marte).toMatchObject({ lord: 'marte', sign: 'ariete' });
+    // 30° − 6°37' = 23°23': «280 00 27 … 004 16 1 … 284 16 28».
+    expect(giove!.toDay).toBeCloseTo(284 + 16 / 24 + 28 / 1440, 2);
+    expect(marte!.fromDay).toBe(giove!.toDay);
+    expect(marte!.end).toBe(p.year.end);
+    // «♃ ruleth that yeer untill the 29. of June»: il 284° giorno della tavola di p. 722, che
+    // conta il compleanno come primo giorno, cioè il 9 luglio gregoriano. Qui si contano i giorni
+    // trascorsi dall'istante del ritorno del Sole, la sera del 29 settembre 1642: 284 g 16 h dopo
+    // è l'11 luglio, a metà giornata.
+    expect(Date.parse(p.year.start.slice(0, 10))).toBe(Date.parse('1642-09-29'));
+    expect(giove!.end.slice(0, 10)).toBe('1643-07-11');
+    // La regola di p. 720 resta accanto: a 6°37' un signore solo.
+    expect(p.lilly.lordOfYear!.lords).toEqual(['giove']);
+  });
+
+  it("danno un periodo solo quando l'Ascendente profetto copre l'anno, e due periodi dello stesso signore se i segni ne hanno uno", () => {
+    const zero = computeProfections(
+      { ...radix, angles: { ...radix.angles!, ascendant: at(9, 0, 0) } },
+      { date: '1641-04-01', timezone: 'Europe/London' },
+    );
+    const periodi = zero.lilly.lordOfYear!.division.periods;
+    // 30° fanno 365 g 5 h 49 m, appena più dell'anno fra due ritorni.
+    expect(periodi.length).toBeLessThanOrEqual(2);
+    expect(periodi[0]!.lord).toBe('saturno');
+    expect(periodi.at(-1)!.end).toBe(zero.year.end);
+    // 24 anni compiuti dal Capricorno: Capricorno e Acquario, Saturno due volte.
+    const capricorno = computeProfections(radix, { date: '1641-04-01', timezone: 'Europe/London' });
+    expect(capricorno.lilly.lordOfYear!.division.periods.map((x) => [x.lord, x.sign])).toEqual([
+      ['saturno', 'capricorno'],
+      ['saturno', 'acquario'],
+    ]);
+  });
+
   it('mettono le cuspidi radicali col segno avanzato', () => {
     const p = computeProfections(radix, { date: '1642-04-01', timezone: 'Europe/London' });
     expect(p.lilly.cusps).toHaveLength(12);

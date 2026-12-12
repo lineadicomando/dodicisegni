@@ -1025,7 +1025,10 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
         "del radix e avanza di un segno per anno compiuto; l'anno comincia al ritorno del Sole, non " +
         'al compleanno civile (p. 716); il mese profezionale è un tredicesimo dell\'anno solare, un ' +
         "segno per mese; il signore dell'anno è il signore del segno dell'Ascendente profetto, e da " +
-        "15° del segno in su anche quello del segno seguente (p. 720); i luoghi ilegiaci (Ascendente, " +
+        "15° del segno in su anche quello del segno seguente (p. 720); accanto, la regola di p. 727, che " +
+        "divide l'anno fra il signore del segno e quello del seguente per i gradi che mancano alla fine " +
+        "del segno, coi due periodi e le date: le due regole di Lilly non si accordano, e nessuna è " +
+        "predefinita; i luoghi ilegiaci (Ascendente, " +
         'Medio Cielo, Sole, Luna, Parte di Fortuna) sono segnati. VALENTE (Anthologiae IV.11): per ' +
         "segni interi dai pianeti e dai quattro angoli (p. 175), e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
         'se è vuoto; i suoi lotti non sono calcolati. Vuole i dati di nascita come ' +

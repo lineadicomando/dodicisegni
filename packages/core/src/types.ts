@@ -2911,10 +2911,39 @@ export interface LillyProfection {
   points: ProfectedPoint[];
   /** Le cuspidi del radix col segno avanzato. Vuote senza ora di nascita. */
   cusps: Array<{ house: number; longitude: number; sign: ZodiacSign; signDegree: number }>;
-  /** Il signore dell'anno (p. 720). Assente senza Ascendente. */
-  lordOfYear?: { lords: BodyId[]; ascendantDegree: number; rule: string };
+  /**
+   * Il signore dell'anno, in due regole di Lilly che non si accordano e stanno
+   * accanto: `lords` quella di p. 720, `division` quella di p. 727. Assente
+   * senza Ascendente.
+   */
+  lordOfYear?: {
+    lords: BodyId[];
+    ascendantDegree: number;
+    rule: string;
+    division: LordOfYearDivision;
+  };
   /** Le profezioni dirette (pp. 720-725), solo se chieste. */
   directions?: LillyDirections;
+}
+
+/**
+ * L'anno diviso fra due signori (Lilly, p. 727): il signore del segno
+ * dell'Ascendente profetto per i gradi che mancano alla fine del segno, a 30°
+ * per anno, poi il signore del segno seguente fino al ritorno del Sole.
+ */
+export interface LordOfYearDivision {
+  rule: string;
+  /** Uno o due periodi, in ordine; uno solo se il primo copre l'anno. */
+  periods: Array<{
+    lord: BodyId;
+    sign: ZodiacSign;
+    /** I giorni dall'inizio dell'anno profezionale a quello del periodo. */
+    fromDay: number;
+    /** I giorni dall'inizio dell'anno alla fine del periodo. */
+    toDay: number;
+    start: string;
+    end: string;
+  }>;
 }
 
 /** Che cosa incontra un luogo profetto diretto. */

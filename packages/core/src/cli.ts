@@ -380,7 +380,8 @@ Profezioni
   --profezioni          Le profezioni annue e mensili di Lilly (Christian
                         Astrology, 1647, capp. CLXVI-CLXVII: un segno per anno
                         dal grado del radix, l'anno dal ritorno del Sole, il
-                        mese un tredicesimo dell'anno, il signore dell'anno) e
+                        mese un tredicesimo dell'anno, il signore dell'anno
+                        di p. 720 e l'anno diviso fra due signori di p. 727) e
                         quelle per segni interi di Valente (Anthologiae IV.11),
                         in due sezioni. Vogliono i dati di nascita; l'istante
                         con --on e --at nel fuso di nascita, se omessi adesso

@@ -490,7 +490,9 @@ describe('il documento delle rivoluzioni', () => {
   it('cita le date solo dalla tavola', () => {
     expect(testo).toContain('Le date si citano solo se la tavola le porta');
     expect(testo).toContain('non convertire gradi in giorni');
-    expect(testo).toContain('non ricavarne una data');
+    // I due signori di p. 727 hanno ora la loro riga, con le date (voce 81).
+    expect(testo).toContain("la riga «Signori dell'anno diviso» dà i due periodi con le date");
+    expect(testo).toContain('dille entrambe, senza sceglierne una');
   });
 
   it('giudica i giorni delle profezioni dirette come Lilly, e solo fin dove arriva lui', () => {

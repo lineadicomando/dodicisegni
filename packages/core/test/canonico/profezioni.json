@@ -206,7 +206,28 @@
           "mercurio"
         ],
         "ascendantDegree": 10.503168342716435,
-        "rule": "il signore del segno dell'Ascendente profetto; da 15° del segno in su anche quello del segno seguente («if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104"
+        "rule": "il signore del segno dell'Ascendente profetto; da 15° del segno in su anche quello del segno seguente («if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104",
+        "division": {
+          "rule": "l'anno diviso fra due signori («as usually it will be so», p. 727): il signore del segno dell'Ascendente profetto regge per i gradi che mancano alla fine del segno, a 365 g 5 h 49 m per 30° (p. 721), poi il signore del segno seguente fino al ritorno del Sole; i giorni dal ritorno del Sole (p. 716)",
+          "periods": [
+            {
+              "lord": "mercurio",
+              "sign": "gemelli",
+              "fromDay": 0,
+              "toDay": 237.36896095640355,
+              "start": "2026-03-12T16:07+01:00",
+              "end": "2026-11-05T00:58+01:00"
+            },
+            {
+              "lord": "luna",
+              "sign": "cancro",
+              "fromDay": 237.36896095640355,
+              "toDay": 365.2327361521311,
+              "start": "2026-11-05T00:58+01:00",
+              "end": "2027-03-12T21:42+01:00"
+            }
+          ]
+        }
       }
     },
     "valens": {

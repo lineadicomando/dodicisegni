@@ -14,6 +14,7 @@ import type {
   DirectedProfection,
   LillyDirections,
   LillyProfection,
+  LordOfYearDivision,
   LocalMoment,
   NatalChart,
   ProfectedPoint,
@@ -38,7 +39,9 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   parti uguali, un segno per parte, la prima col segno dell'anno (p. 716).
  *   Il signore dell'anno è il signore del segno che sorge, e due se ne sorge
  *   la metà (p. 720): sotto 15° del segno uno, da 15° due, del segno e del
- *   seguente (scelta del proprietario). I luoghi ilegiaci sono Ascendente,
+ *   seguente (scelta del proprietario). A p. 727 i signori sono invece due
+ *   quasi sempre, e l'anno si divide coi gradi che mancano alla fine del
+ *   segno: le due regole stanno accanto. I luoghi ilegiaci sono Ascendente,
  *   Medio Cielo, Sole, Luna e Parte di Fortuna (p. 718).
  * - **Valente** (*Anthologiae* IV.11, ed. Kroll, pp. 174-175): per segni interi, da
  *   ogni pianeta e dai quattro angoli («τὰ δ' κέντρα χρηματίζειν καὶ ἀπολύειν
@@ -57,6 +60,10 @@ export const LILLY_PROFECTION_SOURCE =
 export const LILLY_LORD_OF_YEAR_RULE =
   'il signore del segno dell\'Ascendente profetto; da 15° del segno in su anche quello del segno seguente ' +
   '(«if the middle of a Signe ascend, then there will be two Lords», p. 720), coi domicili di p. 104';
+export const LILLY_LORD_OF_YEAR_DIVISION_RULE =
+  'l\'anno diviso fra due signori («as usually it will be so», p. 727): il signore del segno dell\'Ascendente ' +
+  'profetto regge per i gradi che mancano alla fine del segno, a 365 g 5 h 49 m per 30° (p. 721), poi il ' +
+  'signore del segno seguente fino al ritorno del Sole; i giorni dal ritorno del Sole (p. 716)';
 export const VALENS_PROFECTION_SOURCE =
   'Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai ' +
   'quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l\'anno a chi sta nel ' +
@@ -233,10 +240,48 @@ function lillyProfection(
       const other = domicileLord(next, 'tradizionale');
       if (!lords.includes(other)) lords.push(other);
     }
-    result.lordOfYear = { lords, ascendantDegree: ascendant.signDegree, rule: LILLY_LORD_OF_YEAR_RULE };
+    result.lordOfYear = {
+      lords,
+      ascendantDegree: ascendant.signDegree,
+      rule: LILLY_LORD_OF_YEAR_RULE,
+      division: lordOfYearDivision(ascendant, start, end, timezone),
+    };
   }
   if (directions) result.directions = lillyDirections(points, result.cusps, start, timezone);
   return result;
+}
+
+/**
+ * L'anno diviso fra i due signori di p. 727. L'esempio di Lilly: ♓ 6°37'
+ * ascendente, 23°23' alla fine del segno, 284 g 16 h 28 m a Giove e il resto
+ * a Marte. Se il primo periodo copre l'anno (l'Ascendente a 0° del segno, con
+ * un anno più corto di 365 g 5 h 49 m) il secondo non c'è.
+ */
+function lordOfYearDivision(ascendant: ProfectedPoint, start: number, end: number, timezone: string): LordOfYearDivision {
+  const year = end - start;
+  const first = Math.min(((30 - ascendant.signDegree) / 30) * DAYS_PER_30, year);
+  const next = signOf(ascendant.longitude + 30);
+  const periods: LordOfYearDivision['periods'] = [
+    {
+      lord: domicileLord(ascendant.sign, 'tradizionale'),
+      sign: ascendant.sign,
+      fromDay: 0,
+      toDay: first,
+      start: julianDayToISO(start, timezone),
+      end: julianDayToISO(start + first, timezone),
+    },
+  ];
+  if (first < year) {
+    periods.push({
+      lord: domicileLord(next, 'tradizionale'),
+      sign: next,
+      fromDay: first,
+      toDay: year,
+      start: julianDayToISO(start + first, timezone),
+      end: julianDayToISO(end, timezone),
+    });
+  }
+  return { rule: LILLY_LORD_OF_YEAR_DIVISION_RULE, periods };
 }
 
 export const LILLY_DIRECTIONS_SOURCE =

@@ -16,7 +16,9 @@ import type { RequestHandler } from './$types';
  *   grado e minuto del radix e avanza di un segno per anno compiuto; l'anno
  *   comincia al ritorno del Sole (p. 716); il mese è un tredicesimo dell'anno
  *   solare; il signore dell'anno è quello del segno dell'Ascendente profetto,
- *   e da 15° del segno anche quello del seguente (p. 720). Le cuspidi sono
+ *   e da 15° del segno anche quello del seguente (p. 720); accanto, in
+ *   `lordOfYear.division`, l'anno diviso fra i due signori per i gradi che
+ *   mancano alla fine del segno (p. 727), coi periodi. Le cuspidi sono
  *   quelle del sistema di case chiesto (`houseSystem`; Lilly usa
  *   `regiomontano`).
  * - **Valente** (*Anthologiae* IV.11): per segni interi dai pianeti e dai

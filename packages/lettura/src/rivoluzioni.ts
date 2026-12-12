@@ -131,8 +131,8 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    dell'Ascendente profetto, e la riga «Signore dell'anno» lo dà, con la regola
    dei due signori di p. 720. A p. 727 Lilly divide l'anno fra il signore del
    segno e quello del segno seguente secondo i gradi che mancano alla fine del
-   segno: quella divisione il motore non la calcola, e tu non ricavarne una
-   data. Per Lilly il suo vigore negli affari dell'anno è molto grande, e lo si
+   segno: la riga «Signori dell'anno diviso» dà i due periodi con le date.
+   Le due pagine non si accordano: dille entrambe, senza sceglierne una. Per Lilly il suo vigore negli affari dell'anno è molto grande, e lo si
    giudica nelle tre figure: forte nel radix ma debole nella rivoluzione,
    sforzi deboli nell'anno; impedito nel radix ma forte nella rivoluzione, un
    bene moderato, senza nulla da temere; impedito nel radix, nella profezione e
