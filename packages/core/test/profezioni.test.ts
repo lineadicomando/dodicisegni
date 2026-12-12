@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { computeNatalChart } from '../src/chart.js';
 import { ChartError } from '../src/errors.js';
 import { ZODIAC_SIGNS } from '../src/constants.js';
-import { degreeInSign, signOf } from '../src/math.js';
-import { computeProfections, profezioniDellaRivoluzione, valensProfection } from '../src/profezioni.js';
+import { degreeInSign, normalize360, signOf } from '../src/math.js';
+import { computeProfections, profezioniDellaRivoluzione, valensLots, valensProfection } from '../src/profezioni.js';
 import { computeReturn } from '../src/rivoluzioni.js';
 import type { BirthData, BodyId, NatalChart, ProfectionPointId } from '../src/types.js';
 
@@ -327,7 +327,93 @@ describe('le profezioni di Valente', () => {
     expect(v.points.map((p) => p.id).slice(0, 4)).toEqual(['ascendente', 'medio-cielo', 'discendente', 'fondo-cielo']);
     expect(v.source).toContain('IV.11');
     expect(v.source).toContain('quattro angoli');
-    expect(v.note).toContain('Demone');
+    expect(v.note).toContain('Ananke');
+  });
+});
+
+describe('il mese, il giorno e l\'ora di Valente (IV.28-29, Pingree pp. 194-195)', () => {
+  const NAPOLI: BirthData = { date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' };
+  const natal = computeNatalChart(NAPOLI);
+  const sposta = (sign: string, by: number) => ZODIAC_SIGNS[(ZODIAC_SIGNS.indexOf(sign as never) + by) % 12];
+
+  it('rifanno a mano il conto del giorno: anni compiuti per 5, più i giorni e gli intercalari', () => {
+    const p = computeProfections(natal, { date: '2026-12-13', time: '10:00', timezone: 'Europe/Rome' });
+    const sub = p.valens.subdivisions!;
+    // 58 anni compiuti × 5 = 290; dal 12 marzo 2026, 14:30, al 13 dicembre, 10:00, 275 giorni
+    // interi; gli intercalari dal 1972 al 2024 sono 14: 579, tolte 48 dozzine resta 3.
+    expect(p.yearsCompleted).toBe(58);
+    expect(sub.day.elapsedDays % 12).toBe((58 * 5 + 275 + 14) % 12);
+    expect(sub.day.offset).toBe(3);
+    expect(sub.day.start).toBe('2026-12-12T14:30+01:00');
+    // Dalle 14:30 alle 10:00 passano 19 ore e mezza: nove coppie intere.
+    expect(sub.hour.offset).toBe(9);
+    expect(sub.hour.start).toBe('2026-12-13T08:30+01:00');
+    expect(sub.source).toContain('Ermeia');
+  });
+
+  it('di giorno contano dal Sole di transito al Sole natale, e avanzano dal segno dell\'anno', () => {
+    expect(natal.sect).toBe('diurna');
+    const p = computeProfections(natal, { date: '2026-12-13', time: '10:00', timezone: 'Europe/Rome' });
+    const sub = p.valens.subdivisions!;
+    // Il Sole di transito nel Sagittario, il natale nei Pesci: tre segni avanti.
+    expect(sub.month).toMatchObject({ luminary: 'sole', transitSign: 'sagittario', natalSign: 'pesci', offset: 3 });
+    for (const punto of p.valens.points) {
+      expect(punto.monthSign).toBe(sposta(punto.sign, 3));
+      expect(punto.daySign).toBe(sposta(punto.monthSign!, 3));
+      expect(punto.hourSign).toBe(sposta(punto.daySign!, 9));
+    }
+    // Alla lettera il mese arretra: un mese dopo il Sole è nel Capricorno, due segni ai Pesci.
+    const dopo = computeProfections(natal, { date: '2027-01-13', time: '10:00', timezone: 'Europe/Rome' });
+    expect(dopo.valens.subdivisions!.month.offset).toBe(2);
+  });
+
+  it('di notte contano dalla Luna', () => {
+    const notte = computeNatalChart({ ...NAPOLI, time: '23:30' });
+    expect(notte.sect).toBe('notturna');
+    const p = computeProfections(notte, { date: '2026-12-13', time: '10:00', timezone: 'Europe/Rome' });
+    const sub = p.valens.subdivisions!;
+    const luna = notte.bodies.find((b) => b.id === 'luna')!;
+    expect(sub.month.luminary).toBe('luna');
+    expect(sub.month.natalSign).toBe(luna.sign);
+    expect(sub.month.offset).toBe((ZODIAC_SIGNS.indexOf(luna.sign) - ZODIAC_SIGNS.indexOf(sub.month.transitSign) + 12) % 12);
+  });
+
+  it('senza ora di nascita non ci sono', () => {
+    const senza = computeNatalChart({ ...NAPOLI, time: undefined });
+    const p = computeProfections(senza, { date: '2026-12-13', timezone: 'Europe/Rome' });
+    expect(p.valens.subdivisions).toBeUndefined();
+    expect(p.valens.points[0]!.monthSign).toBeUndefined();
+  });
+});
+
+describe('i lotti di Valente', () => {
+  const base = computeNatalChart({ date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' });
+  const con = (sect: 'diurna' | 'notturna', moon: number): NatalChart => ({
+    ...base,
+    sect,
+    angles: { ...base.angles!, ascendant: 0, descendant: 180 },
+    bodies: base.bodies.map((b) =>
+      b.id === 'sole' ? { ...b, longitude: 100, sign: signOf(100) } : b.id === 'luna' ? { ...b, longitude: moon, sign: signOf(moon) } : b,
+    ),
+  });
+
+  it('di giorno: la Fortuna dal Sole alla Luna, il Demone dalla Luna al Sole (III.14, II.22)', () => {
+    expect(valensLots(con('diurna', 130))).toEqual({ fortuna: 30, demone: 330 });
+  });
+
+  it('di notte la Fortuna va dalla Luna al Sole finché la Luna è sopra la terra, poi torna dal Sole alla Luna', () => {
+    // Sopra la terra: dal Discendente (180°) all'Ascendente (0°).
+    expect(valensLots(con('notturna', 200))).toEqual({ fortuna: normalize360(100 - 200), demone: 100 });
+    expect(valensLots(con('notturna', 130))).toEqual({ fortuna: 30, demone: 30 });
+  });
+
+  it('sono profetti con gli altri punti, ed Eros e Ananke no', () => {
+    const v = valensProfection(con('diurna', 130), 1);
+    const fortuna = v.points.find((p) => p.id === 'fortuna')!;
+    const demone = v.points.find((p) => p.id === 'demone')!;
+    expect(fortuna).toMatchObject({ radixSign: 'toro', sign: 'gemelli' });
+    expect(demone).toMatchObject({ name: 'Demone', radixSign: 'pesci', sign: 'ariete' });
+    expect(v.note).toMatch(/Eros.*espunge/);
   });
 });
 

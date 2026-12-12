@@ -231,8 +231,8 @@
       }
     },
     "valens": {
-      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
-      "note": "Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
+      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2). Anche dai lotti (IV.11, ed. Pingree p. 165, § 32): la Fortuna di giorno dal Sole alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal Sole alla Luna dopo che è tramontata (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di notte il contrario (II.22, Kroll p. 87); tutti e due contati dall'oroscopo",
+      "note": "Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
       "currentYear": 59,
       "points": [
         {
@@ -243,7 +243,10 @@
           "receivers": [
             "mercurio"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "vergine",
+          "daySign": "toro",
+          "hourSign": "pesci"
         },
         {
           "id": "medio-cielo",
@@ -254,7 +257,10 @@
             "mercurio",
             "venere"
           ],
-          "empty": false
+          "empty": false,
+          "monthSign": "toro",
+          "daySign": "capricorno",
+          "hourSign": "scorpione"
         },
         {
           "id": "discendente",
@@ -264,7 +270,10 @@
           "receivers": [
             "giove"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "pesci",
+          "daySign": "scorpione",
+          "hourSign": "vergine"
         },
         {
           "id": "fondo-cielo",
@@ -275,7 +284,10 @@
             "luna",
             "giove"
           ],
-          "empty": false
+          "empty": false,
+          "monthSign": "scorpione",
+          "daySign": "cancro",
+          "hourSign": "toro"
         },
         {
           "id": "sole",
@@ -285,7 +297,10 @@
           "receivers": [
             "saturno"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "ariete",
+          "daySign": "sagittario",
+          "hourSign": "bilancia"
         },
         {
           "id": "luna",
@@ -295,7 +310,10 @@
           "receivers": [
             "mercurio"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "vergine",
+          "daySign": "toro",
+          "hourSign": "pesci"
         },
         {
           "id": "mercurio",
@@ -305,7 +323,10 @@
           "receivers": [
             "giove"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "pesci",
+          "daySign": "scorpione",
+          "hourSign": "vergine"
         },
         {
           "id": "venere",
@@ -315,7 +336,10 @@
           "receivers": [
             "giove"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "pesci",
+          "daySign": "scorpione",
+          "hourSign": "vergine"
         },
         {
           "id": "marte",
@@ -326,7 +350,10 @@
             "mercurio",
             "venere"
           ],
-          "empty": false
+          "empty": false,
+          "monthSign": "toro",
+          "daySign": "capricorno",
+          "hourSign": "scorpione"
         },
         {
           "id": "giove",
@@ -336,7 +363,10 @@
           "receivers": [
             "mercurio"
           ],
-          "empty": true
+          "empty": true,
+          "monthSign": "vergine",
+          "daySign": "toro",
+          "hourSign": "pesci"
         },
         {
           "id": "saturno",
@@ -347,9 +377,60 @@
             "mercurio",
             "venere"
           ],
-          "empty": false
+          "empty": false,
+          "monthSign": "toro",
+          "daySign": "capricorno",
+          "hourSign": "scorpione"
+        },
+        {
+          "id": "fortuna",
+          "name": "Fortuna",
+          "radixSign": "capricorno",
+          "sign": "scorpione",
+          "receivers": [
+            "marte"
+          ],
+          "empty": true,
+          "monthSign": "acquario",
+          "daySign": "bilancia",
+          "hourSign": "leone"
+        },
+        {
+          "id": "demone",
+          "name": "Demone",
+          "radixSign": "pesci",
+          "sign": "capricorno",
+          "receivers": [
+            "saturno"
+          ],
+          "empty": true,
+          "monthSign": "ariete",
+          "daySign": "sagittario",
+          "hourSign": "bilancia"
         }
-      ]
+      ],
+      "subdivisions": {
+        "source": "Vettio Valente, Anthologiae IV.28-29, ed. Pingree (1986), pp. 194-195, che cita la scuola di Ermeia (IV.27, p. 193): il mese di giorno dal Sole di transito al Sole natale, di notte dalla Luna di transito alla Luna natale (la Luna è di Pingree: il codice S ha «τοῦ παροδικοῦ ἡλίου»), e altrettanti segni dal segno dell'anno; il giorno: gli anni compiuti per 5, più i giorni dal compleanno e gli intercalari, tolte le dozzine, «dando un voto a ciascun segno» dal segno del mese (il «¼» e il conto dalla Luna natale Pingree li espunge); le ore «a due a due dall'ora natale», dal segno del giorno",
+        "note": "Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall'istante di nascita, sicché giorno e ore cominciano all'ora natale, e le ore sono uguali; con l'anno, il primo giorno va al segno del mese. Il segno della sizigia prenatale e l'inizio del mese dall'età della Luna (IV.28 §§ 3-4) non sono calcolati.",
+        "month": {
+          "luminary": "sole",
+          "transitLongitude": 254.32829278254925,
+          "transitSign": "sagittario",
+          "natalSign": "pesci",
+          "offset": 3
+        },
+        "day": {
+          "elapsedDays": 21452,
+          "offset": 8,
+          "start": "2026-12-05T14:30+01:00",
+          "end": "2026-12-06T14:30+01:00"
+        },
+        "hour": {
+          "offset": 10,
+          "start": "2026-12-06T10:30+01:00",
+          "end": "2026-12-06T12:30+01:00"
+        }
+      }
     },
     "warnings": []
   },
@@ -453,8 +534,8 @@
       "cusps": []
     },
     "valens": {
-      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)",
-      "note": "Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
+      "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2). Anche dai lotti (IV.11, ed. Pingree p. 165, § 32): la Fortuna di giorno dal Sole alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal Sole alla Luna dopo che è tramontata (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di notte il contrario (II.22, Kroll p. 87); tutti e due contati dall'oroscopo",
+      "note": "Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
       "currentYear": 59,
       "points": [
         {

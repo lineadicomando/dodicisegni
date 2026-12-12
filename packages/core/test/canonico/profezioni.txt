@@ -22,20 +22,27 @@ Fortuna *      11°21' Cap  11°21' Sco  Leo
 Cuspidi profette (placidus): 1. 10°30' Gem  2. 1°26' Can  3. 27°07' Can  4. 29°04' Leo  5. 5°29' Bil  6. 10°29' Sco  7. 10°30' Sag  8. 1°26' Cap  9. 27°07' Cap  10. 29°04' Acq  11. 5°29' Ari  12. 10°29' Tor
 
 VALENTE
-Fonte: Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2)
+Fonte: Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2). Anche dai lotti (IV.11, ed. Pingree p. 165, § 32): la Fortuna di giorno dal Sole alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal Sole alla Luna dopo che è tramontata (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di notte il contrario (II.22, Kroll p. 87); tutti e due contati dall'oroscopo
 Anno corrente: 59
-Ascendente     Leo → Gem  vuoto, al signore Mercurio
-Medio Cielo    Ari → Acq  a Mercurio, Venere
-Discendente    Acq → Sag  vuoto, al signore Giove
-Fondo Cielo    Bil → Leo  a Luna, Giove
-Sole           Pes → Cap  vuoto, al signore Saturno
-Luna           Leo → Gem  vuoto, al signore Mercurio
-Mercurio       Acq → Sag  vuoto, al signore Giove
-Venere         Acq → Sag  vuoto, al signore Giove
-Marte          Ari → Acq  a Mercurio, Venere
-Giove          Leo → Gem  vuoto, al signore Mercurio
-Saturno        Ari → Acq  a Mercurio, Venere
-Nota: Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.
+Ascendente     Leo → Gem  vuoto, al signore Mercurio | mese Ver, giorno Tor, ora Pes
+Medio Cielo    Ari → Acq  a Mercurio, Venere | mese Tor, giorno Cap, ora Sco
+Discendente    Acq → Sag  vuoto, al signore Giove | mese Pes, giorno Sco, ora Ver
+Fondo Cielo    Bil → Leo  a Luna, Giove | mese Sco, giorno Can, ora Tor
+Sole           Pes → Cap  vuoto, al signore Saturno | mese Ari, giorno Sag, ora Bil
+Luna           Leo → Gem  vuoto, al signore Mercurio | mese Ver, giorno Tor, ora Pes
+Mercurio       Acq → Sag  vuoto, al signore Giove | mese Pes, giorno Sco, ora Ver
+Venere         Acq → Sag  vuoto, al signore Giove | mese Pes, giorno Sco, ora Ver
+Marte          Ari → Acq  a Mercurio, Venere | mese Tor, giorno Cap, ora Sco
+Giove          Leo → Gem  vuoto, al signore Mercurio | mese Ver, giorno Tor, ora Pes
+Saturno        Ari → Acq  a Mercurio, Venere | mese Tor, giorno Cap, ora Sco
+Fortuna        Cap → Sco  vuoto, al signore Marte | mese Acq, giorno Bil, ora Leo
+Demone         Pes → Cap  vuoto, al signore Saturno | mese Ari, giorno Sag, ora Bil
+Nota: Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.
+Mese, giorno e ora (Valente) — Vettio Valente, Anthologiae IV.28-29, ed. Pingree (1986), pp. 194-195, che cita la scuola di Ermeia (IV.27, p. 193): il mese di giorno dal Sole di transito al Sole natale, di notte dalla Luna di transito alla Luna natale (la Luna è di Pingree: il codice S ha «τοῦ παροδικοῦ ἡλίου»), e altrettanti segni dal segno dell'anno; il giorno: gli anni compiuti per 5, più i giorni dal compleanno e gli intercalari, tolte le dozzine, «dando un voto a ciascun segno» dal segno del mese (il «¼» e il conto dalla Luna natale Pingree li espunge); le ore «a due a due dall'ora natale», dal segno del giorno
+Mese: Sole di transito a 14°20' Sag, natale in Pes: 3 segni dal segno dell'anno
+Giorno: 21452 giorni dalla nascita, 8 segni dal segno del mese; dal 2026-12-05 14:30 al 2026-12-06 14:30
+Ora: 10 segni dal segno del giorno; dal 2026-12-06 10:30 al 2026-12-06 12:30
+Nota: Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall'istante di nascita, sicché giorno e ore cominciano all'ora natale, e le ore sono uguali; con l'anno, il primo giorno va al segno del mese. Il segno della sizigia prenatale e l'inizio del mese dall'età della Luna (IV.28 §§ 3-4) non sono calcolati.
 
 AVVERTENZE
 - Tema natale: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

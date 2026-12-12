@@ -38,6 +38,9 @@ export {
   profezioniDellaRivoluzione,
   VALENS_PROFECTION_NOTE,
   VALENS_PROFECTION_SOURCE,
+  VALENS_SUBDIVISIONS_NOTE,
+  VALENS_SUBDIVISIONS_SOURCE,
+  valensLots,
 } from './profezioni.js';
 export {
   computePrimaryDirections,
@@ -476,6 +479,7 @@ export type {
   Profections,
   ValensProfection,
   ValensProfectedPoint,
+  ValensSubdivisions,
   TransitingBody,
   TransitingPointId,
   TransitMoment,

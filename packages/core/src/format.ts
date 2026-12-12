@@ -647,10 +647,27 @@ export function formatProfectionsCompact(natal: NatalChart, profections: Profect
     ...valens.points.map(
       (point) =>
         `${point.name.padEnd(14)} ${SIGN_ABBR[point.radixSign]} → ${SIGN_ABBR[point.sign]}  ` +
-        `${point.empty ? `vuoto, al signore ${bodyName(point.receivers[0] as BodyId)}` : `a ${point.receivers.map(bodyName).join(', ')}`}`,
+        `${point.empty ? `vuoto, al signore ${bodyName(point.receivers[0] as BodyId)}` : `a ${point.receivers.map(bodyName).join(', ')}`}` +
+        (point.monthSign && point.daySign && point.hourSign
+          ? ` | mese ${SIGN_ABBR[point.monthSign]}, giorno ${SIGN_ABBR[point.daySign]}, ora ${SIGN_ABBR[point.hourSign]}`
+          : ''),
     ),
     `Nota: ${valens.note}`,
   );
+  const sub = valens.subdivisions;
+  if (sub) {
+    lines.push(
+      `Mese, giorno e ora (Valente) — ${sub.source}`,
+      `Mese: ${bodyName(sub.month.luminary)} di transito a ${formatZodiacal(sub.month.transitLongitude)}, natale in ` +
+        `${SIGN_ABBR[sub.month.natalSign]}: ${sub.month.offset} segni dal segno dell'anno`,
+      `Giorno: ${sub.day.elapsedDays} giorni dalla nascita, ${sub.day.offset} segni dal segno del mese; ` +
+        `dal ${istanteLocale(sub.day.start)} al ${istanteLocale(sub.day.end)}`,
+      `Ora: ${sub.hour.offset} segni dal segno del giorno; dal ${istanteLocale(sub.hour.start)} al ${istanteLocale(sub.hour.end)}`,
+      `Nota: ${sub.note}`,
+    );
+  } else {
+    lines.push('Mese, giorno e ora (Valente): senza ora di nascita non si calcolano.');
+  }
 
   lines.push(...warningLines(profections.warnings, natal.warnings));
   return lines.join('\n');

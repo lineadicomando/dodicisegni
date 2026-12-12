@@ -4,8 +4,8 @@ import { LILLY_PLANETS } from './dignita-lilly.js';
 import { LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { VALENS_PLANETS } from './dignita-valente.js';
 import { ChartError } from './errors.js';
-import { initEphemeris } from './ephemeris.js';
-import { degreeInSign, normalize360, signOf } from './math.js';
+import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
+import { arcForward, degreeInSign, normalize360, signOf } from './math.js';
 import { julianDayToISO } from './roots.js';
 import { solarReturnAfter } from './rivoluzioni.js';
 import { resolveTime } from './time.js';
@@ -23,6 +23,7 @@ import type {
   ReturnChart,
   ValensProfection,
   ValensProfectedPoint,
+  ValensSubdivisions,
   ZodiacSign,
 } from './types.js';
 import { ZODIAC_SIGNS } from './constants.js';
@@ -48,7 +49,10 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   ἀπ' αὐτῶν τοὺς ἐνιαυτούς», p. 175, rr. 11-12): Discendente e Fondo Cielo
  *   sono i segni opposti all'Ascendente e al Medio Cielo; gli anni correnti tolte le dozzine, il resto contato col segno
  *   di partenza compreso, cioè gli anni compiuti di Lilly; l'anno passa a chi
- *   sta nel segno d'arrivo, e se è vuoto al suo signore.
+ *   sta nel segno d'arrivo, e se è vuoto al suo signore. Si conta anche dai
+ *   lotti della Fortuna e del Demone (IV.11, Pingree p. 165, § 32), con le
+ *   formule di Valente; il mese, il giorno e le ore sono quelli che IV.28-29
+ *   cita dalla scuola di Ermeia (ed. Pingree, pp. 194-195).
  *
  * Niente `async`: passa da `solarReturnAfter`, che chiama il modulo nativo.
  */
@@ -67,11 +71,30 @@ export const LILLY_LORD_OF_YEAR_DIVISION_RULE =
 export const VALENS_PROFECTION_SOURCE =
   'Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai ' +
   'quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l\'anno a chi sta nel ' +
-  'segno d\'arrivo, o al suo signore (domicili I.2)';
+  'segno d\'arrivo, o al suo signore (domicili I.2). Anche dai lotti (IV.11, ed. Pingree p. 165, § 32): la ' +
+  'Fortuna di giorno dal Sole alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal ' +
+  'Sole alla Luna dopo che è tramontata (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di ' +
+  'notte il contrario (II.22, Kroll p. 87); tutti e due contati dall\'oroscopo';
 export const VALENS_PROFECTION_NOTE =
-  'Valente conta anche dai lotti della Fortuna, del Demone, di Eros e di Ananke (IV.11, p. 174): le loro ' +
-  'formule non sono fra le pagine lette, e i lotti non sono profetti. Gli anni compiuti sono quelli di Lilly, ' +
-  'dal ritorno del Sole: Valente non dice da quale istante l\'anno cominci.';
+  'Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree ' +
+  'le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la ' +
+  'terra se sta nel semicerchio dell\'eclittica dal Discendente all\'Ascendente, come il Sole per la setta. ' +
+  'Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l\'anno ' +
+  'cominci.';
+export const VALENS_SUBDIVISIONS_SOURCE =
+  'Vettio Valente, Anthologiae IV.28-29, ed. Pingree (1986), pp. 194-195, che cita la scuola di Ermeia ' +
+  '(IV.27, p. 193): il mese di giorno dal Sole di transito al Sole natale, di notte dalla Luna di transito ' +
+  'alla Luna natale (la Luna è di Pingree: il codice S ha «τοῦ παροδικοῦ ἡλίου»), e altrettanti segni dal ' +
+  'segno dell\'anno; il giorno: gli anni compiuti per 5, più i giorni dal compleanno e gli intercalari, tolte ' +
+  'le dozzine, «dando un voto a ciascun segno» dal segno del mese (il «¼» e il conto dalla Luna natale ' +
+  'Pingree li espunge); le ore «a due a due dall\'ora natale», dal segno del giorno';
+export const VALENS_SUBDIVISIONS_NOTE =
+  'Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra ' +
+  'quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli ' +
+  'intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall\'istante di ' +
+  'nascita, sicché giorno e ore cominciano all\'ora natale, e le ore sono uguali; con l\'anno, il primo ' +
+  'giorno va al segno del mese. Il segno della sizigia prenatale e l\'inizio del mese dall\'età della Luna ' +
+  '(IV.28 §§ 3-4) non sono calcolati.';
 
 /**
  * Le profezioni dell'anno che una rivoluzione solare apre: quelle del giorno
@@ -166,7 +189,7 @@ export function computeProfections(
     yearsCompleted: years,
     year: { start: julianDayToISO(start, timezone), end: julianDayToISO(end, timezone) },
     lilly: lillyProfection(natal, years, start, end, at, timezone, options.directions ?? false),
-    valens: valensProfection(natal, years),
+    valens: valensProfection(natal, years, { at, timezone, context }),
     warnings,
   };
 }
@@ -343,7 +366,16 @@ function lillyDirections(
   return { source: LILLY_DIRECTIONS_SOURCE, note: LILLY_DIRECTIONS_NOTE, list };
 }
 
-export function valensProfection(natal: NatalChart, years: number): ValensProfection {
+/**
+ * Le profezioni di Valente per gli anni compiuti `years`. Con l'istante
+ * (`moment`) anche il mese, il giorno e l'ora di IV.28-29, che vogliono la
+ * setta e l'istante di nascita: senza ora di nascita non ci sono.
+ */
+export function valensProfection(
+  natal: NatalChart,
+  years: number,
+  moment?: { at: number; timezone: string; context: EphemerisContext },
+): ValensProfection {
   const step = years % 12;
   const starts: Array<{ id: ProfectionPointId; sign: ZodiacSign }> = [];
   if (natal.angles) {
@@ -357,11 +389,19 @@ export function valensProfection(natal: NatalChart, years: number): ValensProfec
     return body ? [{ id: id, sign: body.sign }] : [];
   });
   starts.push(...planets);
+  const lots = valensLots(natal);
+  if (lots) {
+    starts.push({ id: 'fortuna', sign: signOf(lots.fortuna) });
+    starts.push({ id: 'demone', sign: signOf(lots.demone) });
+  }
+
+  const subdivisions = moment ? valensSubdivisions(natal, moment.at, moment.timezone, moment.context) : undefined;
+  const shift = (sign: ZodiacSign, by: number): ZodiacSign => ZODIAC_SIGNS[(ZODIAC_SIGNS.indexOf(sign) + by) % 12] ?? sign;
 
   const points: ValensProfectedPoint[] = starts.map(({ id, sign }) => {
-    const arrival = ZODIAC_SIGNS[(ZODIAC_SIGNS.indexOf(sign) + step) % 12] ?? sign;
+    const arrival = shift(sign, step);
     const occupants = planets.filter((planet) => planet.sign === arrival).map((planet) => planet.id);
-    return {
+    const point: ValensProfectedPoint = {
       id,
       name: pointName(natal, id),
       radixSign: sign,
@@ -369,17 +409,89 @@ export function valensProfection(natal: NatalChart, years: number): ValensProfec
       receivers: occupants.length > 0 ? occupants : [domicileLord(arrival, 'tradizionale')],
       empty: occupants.length === 0,
     };
+    if (subdivisions) {
+      point.monthSign = shift(arrival, subdivisions.month.offset);
+      point.daySign = shift(point.monthSign, subdivisions.day.offset);
+      point.hourSign = shift(point.daySign, subdivisions.hour.offset);
+    }
+    return point;
   });
 
-  return {
+  const result: ValensProfection = {
     source: VALENS_PROFECTION_SOURCE,
     note: VALENS_PROFECTION_NOTE,
     currentYear: years + 1,
     points,
   };
+  if (subdivisions) result.subdivisions = subdivisions;
+  return result;
+}
+
+/**
+ * I lotti della Fortuna e del Demone di Valente. La Fortuna di notte segue la
+ * Luna: dalla Luna al Sole finché è sopra la terra, dal Sole alla Luna dopo
+ * (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di notte dal
+ * Sole alla Luna (II.22, p. 87). Vogliono la setta, cioè l'ora di nascita.
+ */
+export function valensLots(natal: NatalChart): { fortuna: number; demone: number } | undefined {
+  const sun = natal.bodies.find((b) => b.id === 'sole');
+  const moon = natal.bodies.find((b) => b.id === 'luna');
+  if (!natal.angles || !natal.sect || !sun || !moon) return undefined;
+  const { ascendant, descendant } = natal.angles;
+  const sunToMoon = normalize360(ascendant + moon.longitude - sun.longitude);
+  const moonToSun = normalize360(ascendant + sun.longitude - moon.longitude);
+  if (natal.sect === 'diurna') return { fortuna: sunToMoon, demone: moonToSun };
+  const moonAbove = arcForward(descendant, moon.longitude) < 180;
+  return { fortuna: moonAbove ? moonToSun : sunToMoon, demone: sunToMoon };
+}
+
+/** Il mese, il giorno e l'ora di IV.28-29 all'istante `at`. */
+function valensSubdivisions(
+  natal: NatalChart,
+  at: number,
+  timezone: string,
+  context: EphemerisContext,
+): ValensSubdivisions | undefined {
+  if (!natal.time.timeKnown || !natal.sect) return undefined;
+  const luminary: 'sole' | 'luna' = natal.sect === 'diurna' ? 'sole' : 'luna';
+  const radix = natal.bodies.find((b) => b.id === luminary);
+  const transit = computeBodies(at, [luminary], context).bodies[0];
+  if (!radix || !transit) return undefined;
+  const transitSign = signOf(transit.longitude);
+  const monthOffset = (ZODIAC_SIGNS.indexOf(radix.sign) - ZODIAC_SIGNS.indexOf(transitSign) + 12) % 12;
+
+  const elapsed = at - natal.time.julianDayUT;
+  const days = Math.floor(elapsed);
+  const dayStart = natal.time.julianDayUT + days;
+  const hourIndex = Math.min(Math.floor((at - dayStart) * 12), 11);
+  const hourStart = dayStart + hourIndex / 12;
+
+  return {
+    source: VALENS_SUBDIVISIONS_SOURCE,
+    note: VALENS_SUBDIVISIONS_NOTE,
+    month: {
+      luminary,
+      transitLongitude: transit.longitude,
+      transitSign,
+      natalSign: radix.sign,
+      offset: monthOffset,
+    },
+    day: {
+      elapsedDays: days,
+      offset: days % 12,
+      start: julianDayToISO(dayStart, timezone),
+      end: julianDayToISO(dayStart + 1, timezone),
+    },
+    hour: {
+      offset: hourIndex,
+      start: julianDayToISO(hourStart, timezone),
+      end: julianDayToISO(hourStart + 1 / 12, timezone),
+    },
+  };
 }
 
 function pointName(natal: NatalChart, id: ProfectionPointId): string {
+  if (id === 'demone') return 'Demone';
   if (id === 'ascendente' || id === 'medio-cielo' || id === 'discendente' || id === 'fondo-cielo' || id === 'fortuna') {
     return NATAL_POINT_NAMES[id];
   }

@@ -2883,7 +2883,8 @@ export interface ReturnChart {
 }
 
 /** Un luogo che si profetta: un corpo, un angolo o la Parte di Fortuna. */
-export type ProfectionPointId = BodyId | 'ascendente' | 'medio-cielo' | 'discendente' | 'fondo-cielo' | 'fortuna';
+/** `demone` è il lotto di Valente: solo nelle sue profezioni. */
+export type ProfectionPointId = BodyId | 'ascendente' | 'medio-cielo' | 'discendente' | 'fondo-cielo' | 'fortuna' | 'demone';
 
 /** Un luogo profetto secondo Lilly: grado e minuto del radix, il segno avanzato. */
 export interface ProfectedPoint {
@@ -2994,15 +2995,56 @@ export interface ValensProfectedPoint {
   receivers: BodyId[];
   /** `true` se il segno d'arrivo è vuoto e l'anno passa al signore. */
   empty: boolean;
+  /** Il segno del mese (IV.28): il segno dell'anno avanzato di `subdivisions.month.offset`. */
+  monthSign?: ZodiacSign;
+  /** Il segno del giorno (IV.29): quello del mese avanzato di `subdivisions.day.offset`. */
+  daySign?: ZodiacSign;
+  /** Il segno dell'ora: quello del giorno avanzato di `subdivisions.hour.offset`. */
+  hourSign?: ZodiacSign;
+}
+
+/**
+ * Il mese, il giorno e l'ora di Valente (IV.28-29): di quanti segni avanzano,
+ * uguali per tutti i punti. Assenti senza ora di nascita.
+ */
+export interface ValensSubdivisions {
+  source: string;
+  /** Come si è letto il conto, e che cosa non è calcolato. */
+  note: string;
+  month: {
+    /** Il Sole nei temi diurni, la Luna nei notturni. */
+    luminary: 'sole' | 'luna';
+    transitLongitude: number;
+    transitSign: ZodiacSign;
+    natalSign: ZodiacSign;
+    /** I segni dal luminare di transito a quello natale, in [0, 12). */
+    offset: number;
+  };
+  day: {
+    /** I giorni di 24 ore passati dall'istante di nascita. */
+    elapsedDays: number;
+    /** `elapsedDays` tolte le dozzine. */
+    offset: number;
+    start: string;
+    end: string;
+  };
+  hour: {
+    /** Le coppie d'ore passate dall'inizio del giorno, in [0, 12). */
+    offset: number;
+    start: string;
+    end: string;
+  };
 }
 
 export interface ValensProfection {
   source: string;
-  /** Che cosa manca e perché: i lotti, e l'istante d'inizio dell'anno. */
+  /** Che cosa manca e perché: Eros e Ananke, e l'istante d'inizio dell'anno. */
   note: string;
   /** L'anno corrente, gli anni compiuti più uno, come lo conta Valente. */
   currentYear: number;
   points: ValensProfectedPoint[];
+  /** Il mese, il giorno e l'ora; assenti senza ora di nascita. */
+  subdivisions?: ValensSubdivisions;
 }
 
 /**
