@@ -32,6 +32,7 @@ import type { OrariaCorso } from '../src/corso.js';
 import type { NatalFigura, OrariaFigura } from '../src/figura.js';
 import type { OrariaRuota, WheelChart } from '../src/wheel.js';
 import { GRAHA, GRAHA_SIGLA, type SquareChart } from '../src/quadro.js';
+import type { LatoSinastria, SinastriaRuota } from '../src/sinastria.js';
 
 /**
  * Vale `true` solo se i due tipi si contengono a vicenda. Un `extends` solo
@@ -52,6 +53,7 @@ describe('i tipi ridichiarati', () => {
     combaciano<Uguali<qui.TransitingPointId, core.TransitingPointId>>();
     combaciano<Uguali<qui.Element, core.Element>>();
     combaciano<Uguali<qui.Modality, core.Modality>>();
+    combaciano<Uguali<LatoSinastria, core.SynastrySide>>();
 
     expect(true).toBe(true);
   });
@@ -81,9 +83,13 @@ describe('i tipi ridichiarati', () => {
     const figura = (chart: core.NatalChart): NatalFigura => chart;
     const ruotaOraria = (horary: core.HoraryLilly): OrariaRuota => horary;
 
+    // E la sinastria, per la bi-ruota.
+    const sinastria = (s: core.Synastry): SinastriaRuota => s;
+
     expect([
       natale, cuspidi, assi, aspetti, fortuna, condizioni, cielo, transiti, quadro, oraria, corso, figura, ruotaOraria,
-    ]).toHaveLength(13);
+      sinastria,
+    ]).toHaveLength(14);
   });
 
   it('danno una sigla a ogni graha, e solo a quelli', () => {

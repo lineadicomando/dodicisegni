@@ -34,10 +34,14 @@ import {
   polar,
   radiiFor,
   spread,
-  transitWheelPoints,
+  anelloDeiTransiti,
+  type AnelloEsterno,
   type PlacedPoint,
   type WheelChart,
 } from './wheel.js';
+
+/** I punti dell'anello esterno che sono sigle e non glifi. */
+const SIGLE_ANGOLO: ReadonlySet<string> = new Set(['ascendente', 'medio-cielo']);
 
 /** Ampiezza minima dell'arco di una congiunzione, in gradi. Vedi `ChartWheel`. */
 const CONJUNCTION_MIN_SPAN = 5;
@@ -54,6 +58,8 @@ const CORPO = {
   glifoTransito: 24,
   /** ⊗ è un operatore matematico e i font lo disegnano più grande dei pianeti. */
   glifoPunto: 21,
+  /** AC e MC del tema di fuori, nella bi-ruota della sinastria: due lettere, non un glifo. */
+  siglaAngolo: 16,
   retrogrado: 13,
   numeroCasa: 15,
   etichettaAsse: 15,
@@ -77,6 +83,11 @@ export interface OpzioniDisegno {
    * centro sono i loro aspetti al tema e non quelli interni al tema.
    */
   transits?: TransitChart | null;
+  /**
+   * Un anello esterno qualsiasi: il secondo tema della sinastria
+   * (`biRuotaSinastria`). Prende il posto dei transiti, e non si somma a loro.
+   */
+  anello?: AnelloEsterno | null;
   /** Descrizione per chi non vede il disegno. */
   label?: string;
   /**
@@ -112,13 +123,15 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
   const {
     palette = CHIARA,
     transits = null,
+    anello = null,
     label: etichetta = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     aspettiMinori = true,
     antiscia = false,
     fondo = true,
   } = opzioni;
 
-  const R = radiiFor(transits !== null);
+  const esterno = anello ?? (transits ? anelloDeiTransiti(transits) : null);
+  const R = radiiFor(esterno !== null);
   // Senza ora di nascita non esiste un Ascendente: si ripiega su 0° Ariete, e
   // le case non vengono disegnate affatto.
   const rotation = chart.angles?.ascendant ?? 0;
@@ -126,7 +139,7 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
 
   const xy = (longitude: number, radius: number) => polar(longitude, radius, rotation);
 
-  const segnati = antiscia && transits === null ? antisciaDi(chart) : [];
+  const segnati = antiscia && esterno === null ? antisciaDi(chart) : [];
   const label = segnati.length > 0 ? `${etichetta}, antiscia e contrantiscia` : etichetta;
 
   const pezzi: string[] = [];
@@ -246,7 +259,7 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
     );
   }
 
-  for (const line of lineeAspetti(chart, transits, aspettiMinori)) {
+  for (const line of lineeAspetti(chart, esterno, aspettiMinori)) {
     const spessore = line.orb < 2 ? 1.8 : 1;
     // L'orbita si legge dalla trasparenza: stretta è netta, larga è sfumata.
     // Il pavimento è 0,7 — vedi `ChartWheel` e i colori in `app.css`, che sono
@@ -274,14 +287,14 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
     }
   }
 
-  if (transits && R.outerBodies !== undefined) {
-    for (const posato of spread(transitWheelPoints(transits), R.outerSeparation)) {
+  if (esterno && R.outerBodies !== undefined) {
+    for (const posato of spread(esterno.punti, R.outerSeparation)) {
       pezzi.push(
         ...corpo(posato, {
           xy,
           raggioGlifo: R.outerBodies,
           raggioTratto: [R.zodiacInner, R.outerBodies + 16],
-          corpoGlifo: CORPO.glifoTransito,
+          corpoGlifo: SIGLE_ANGOLO.has(posato.point.id) ? CORPO.siglaAngolo : CORPO.glifoTransito,
           colore: palette.accento,
           coloreTratto: palette.accento,
           spessoreTratto: 1,
@@ -326,18 +339,18 @@ interface LineaAspetto {
   to: number;
 }
 
-/** Le linee al centro: gli aspetti del tema, o quelli dei transiti a esso. */
+/** Le linee al centro: gli aspetti del tema, o quelli dell'anello esterno a esso. */
 function lineeAspetti(
   chart: WheelChart,
-  transits: TransitChart | null,
+  esterno: AnelloEsterno | null,
   minori: boolean,
 ): LineaAspetto[] {
-  const grezze = transits
-    ? transits.aspects.map((a) => ({
+  const grezze = esterno
+    ? esterno.aspetti.map((a) => ({
         aspect: a.aspect,
         orb: a.orb,
-        from: transits.transiting.find((body) => body.id === a.transiting)?.longitude,
-        to: natalPointLongitude(chart, a.natal),
+        from: esterno.punti.find((punto) => punto.id === a.esterno)?.longitude,
+        to: natalPointLongitude(chart, a.interno),
       }))
     : chart.aspects.map((a) => ({
         aspect: a.aspect,

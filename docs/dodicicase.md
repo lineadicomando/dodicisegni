@@ -25,6 +25,7 @@ pannello è la voce 23 del suo `TODO.md`.
   giorno e ora, `valens.subdivisions` e `monthSign`, `daySign`, `hourSign` (0.57.0); la rivoluzione
   siderale di Bradley, `zodiac=siderale` su `/api/returns`, in Fagan/Bradley e Campano (0.57.1); il
   blocco «DA DOVE VENGONO QUESTI DATI» nei prompt dei transiti e delle relazioni, con `Collegamenti.dati`
-  che può essere un elenco di rotte nominate, e la bi-ruota allegata a `lettura_transiti` (0.58.0).
+  che può essere un elenco di rotte nominate, e la bi-ruota allegata a `lettura_transiti` (0.58.0); la bi-ruota della sinastria,
+  `/api/synastry/wheel` (0.58.1).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.

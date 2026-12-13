@@ -10,6 +10,7 @@ import {
   lineaCorso,
   paletteDi,
   quadroSvg,
+  biRuotaSinastria,
   ruotaOraria,
   ruotaSvg,
   type Figura,
@@ -409,6 +410,12 @@ Sinastria
   --orbita-maggiori <gradi>, --orbita-luminari <gradi>, --orbita-minori <gradi>
                         Le orbite di Davison: 3, +2 coi luminari, 1,5 i minori
                         (con --minor). Si cambiano, e la risposta lo dice
+  --dentro <primo|secondo>
+                        Con --svg o --png, la bi-ruota: il tema scelto al
+                        centro con le sue case (default primo), l'altro
+                        nell'anello esterno, e gli aspetti di Davison fra i
+                        due. Il disegno è nostro: Davison disegna due ruote
+                        separate
   --lettura             Con --sinastria, --composito o --davison, lo stesso
                         testo: i due temi, la sinastria, il composito e il
                         tema di Davison, preceduti dalle istruzioni per
@@ -658,6 +665,7 @@ function main(argv: string[]): number {
       'partner-lon': { type: 'string' },
       'partner-tz': { type: 'string' },
       'residenza-lat': { type: 'string' },
+      dentro: { type: 'string' },
       progressioni: { type: 'boolean', default: false },
       arco: { type: 'string' },
       anno: { type: 'string' },
@@ -1269,6 +1277,18 @@ function main(argv: string[]): number {
     }
     if (values.sinastria) {
       const synastry = computeSynastry(chart, secondo, { orbs: orbiteDavison, minorAspects: values.minor });
+      const dentro = values.dentro ?? 'primo';
+      if (values.dentro !== undefined && !values.svg && !values.png) {
+        process.stderr.write('--dentro sceglie il centro della bi-ruota: aggiungi --svg o --png.\n');
+        return 2;
+      }
+      if (dentro !== 'primo' && dentro !== 'secondo') {
+        process.stderr.write(`--dentro vuole primo o secondo, non "${dentro}".\n`);
+        return 2;
+      }
+      const bi = biRuotaSinastria(chart, secondo, synastry, dentro);
+      const scritto = scriviDisegno(bi.chart, values, { anello: bi.anello, label: bi.label });
+      if (scritto !== null) return scritto;
       process.stdout.write(
         values.json
           ? `${JSON.stringify({ charts: [chart, secondo], synastry }, null, 2)}\n`

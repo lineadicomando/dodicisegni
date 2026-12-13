@@ -12,6 +12,7 @@
     SIGN_GLYPH,
     SIZE,
     ZODIAC_ORDER,
+    anelloDeiTransiti,
     antisciaDi,
     arcPath,
     natalPointLongitude,
@@ -19,7 +20,7 @@
     polar,
     radiiFor,
     spread,
-    transitWheelPoints,
+    type AnelloEsterno,
     type WheelChart,
   } from '@dodicisegni/ruota';
 
@@ -31,6 +32,12 @@
      * sovrapporre le due trame renderebbe illeggibili entrambe.
      */
     transits?: TransitChart | null;
+    /**
+     * Un anello esterno qualsiasi, al posto dei transiti: il secondo tema della
+     * bi-ruota della sinastria (`biRuotaSinastria`). Le linee al centro sono i
+     * suoi aspetti al tema di dentro.
+     */
+    anello?: AnelloEsterno | null;
     /**
      * Il corpo isolato: gli aspetti che non lo toccano vengono attenuati.
      *
@@ -59,6 +66,7 @@
   let {
     chart,
     transits = null,
+    anello = null,
     evidenza,
     label = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     elemento = $bindable(null),
@@ -97,7 +105,10 @@
    */
   const ATTENUATO = 0.7;
 
-  const R = $derived(radiiFor(transits !== null));
+  /** Chi sta fuori: i transiti, o l'anello dato. */
+  const esterno = $derived(anello ?? (transits ? anelloDeiTransiti(transits) : null));
+
+  const R = $derived(radiiFor(esterno !== null));
 
   /**
    * Longitudine dell'eclittica che va posta a sinistra (ore 9).
@@ -115,24 +126,22 @@
   }
 
   const placedBodies = $derived(spread(natalWheelPoints(chart), R.separation));
-  const placedTransits = $derived(
-    transits ? spread(transitWheelPoints(transits), R.outerSeparation) : [],
-  );
+  const placedTransits = $derived(esterno ? spread(esterno.punti, R.outerSeparation) : []);
 
-  const antisciaPosati = $derived(antiscia && !transits ? antisciaDi(chart) : []);
+  const antisciaPosati = $derived(antiscia && !esterno ? antisciaDi(chart) : []);
   /** Isolando un corpo restano i suoi due segni. */
   const antisciaVisti = $derived(antisciaPosati.filter((s) => !highlighted || s.body === highlighted));
 
-  /** Le linee al centro: gli aspetti del tema, o quelli dei transiti a esso. */
+  /** Le linee al centro: gli aspetti del tema, o quelli dell'anello esterno a esso. */
   const lines = $derived.by(() => {
-    const drawn = transits
-      ? transits.aspects
-          .filter((a) => !highlighted || a.transiting === highlighted || a.natal === highlighted)
+    const drawn = esterno
+      ? esterno.aspetti
+          .filter((a) => !highlighted || a.esterno === highlighted || a.interno === highlighted)
           .map((a) => ({
             aspect: a.aspect,
             orb: a.orb,
-            from: transits.transiting.find((body) => body.id === a.transiting)?.longitude,
-            to: natalPointLongitude(chart, a.natal),
+            from: esterno.punti.find((punto) => punto.id === a.esterno)?.longitude,
+            to: natalPointLongitude(chart, a.interno),
           }))
       : chart.aspects
           .filter((a) => !highlighted || a.from === highlighted || a.to === highlighted)
@@ -157,7 +166,9 @@
   viewBox="{-PADDING} {-PADDING} {SIZE + PADDING * 2} {SIZE + PADDING * 2}"
   class="wheel"
   role="img"
-  aria-label={transits
+  aria-label={anello
+    ? label
+    : transits
     ? 'Ruota con il tema natale, i corpi in transito e i loro aspetti'
     : antisciaPosati.length > 0
       ? `${label}, antiscia e contrantiscia`
@@ -409,6 +420,7 @@
           x={glyph.x}
           y={glyph.y}
           class="glifo-corpo glifo-transito"
+          class:glifo-sigla={point.id === 'ascendente' || point.id === 'medio-cielo'}
           text-anchor="middle"
           dominant-baseline="central"
         >
@@ -509,6 +521,12 @@
     font-size: 21px;
   }
 
+  /* AC e MC del tema di fuori, nella bi-ruota della sinastria: due lettere, che
+     alla misura di un glifo coprirebbero i vicini. Come `siglaAngolo` in `svg.ts`. */
+  .glifo-transito.glifo-sigla {
+    font-size: 16px;
+  }
+
   .retrogrado {
     font-size: 13px;
     fill: var(--testo-tenue);
@@ -551,6 +569,10 @@
 
     .glifo-punto {
       font-size: 28px;
+    }
+
+    .glifo-transito.glifo-sigla {
+      font-size: 21px;
     }
 
     .retrogrado,

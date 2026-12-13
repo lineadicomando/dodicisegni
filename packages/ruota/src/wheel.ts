@@ -17,6 +17,7 @@
 import type {
   Angles,
   Aspect,
+  AspectId,
   BodyId,
   CelestialBody,
   ChartPoint,
@@ -456,6 +457,42 @@ export function transitWheelPoints(transits: TransitChart): WheelPoint[] {
 }
 
 /**
+ * L'anello esterno della bi-ruota: i punti di fuori e i loro aspetti ai punti
+ * di dentro.
+ *
+ * Lo portano i transiti (`anelloDeiTransiti`) e il secondo tema della sinastria
+ * (`biRuotaSinastria`): il disegno è lo stesso, e cambia solo chi sta fuori.
+ * Quando c'è, le linee al centro sono questi aspetti e non quelli interni al
+ * tema, che sovrapposti renderebbero illeggibili entrambe le trame.
+ */
+export interface AnelloEsterno {
+  punti: readonly WheelPoint[];
+  aspetti: readonly AspettoAnello[];
+}
+
+/** Un aspetto fra un punto dell'anello esterno e un punto del tema di dentro. */
+export interface AspettoAnello {
+  aspect: AspectId;
+  orb: number;
+  /** L'`id` di uno dei `punti` dell'anello. */
+  esterno: string;
+  interno: NatalPointId;
+}
+
+/** I transiti come anello esterno. */
+export function anelloDeiTransiti(transits: TransitChart): AnelloEsterno {
+  return {
+    punti: transitWheelPoints(transits),
+    aspetti: transits.aspects.map((a) => ({
+      aspect: a.aspect,
+      orb: a.orb,
+      esterno: a.transiting,
+      interno: a.natal,
+    })),
+  };
+}
+
+/**
  * La longitudine di un bersaglio natale, corpo o asse che sia.
  *
  * `undefined` quando il punto non c'è — un asse in un tema senza ora — così
@@ -479,7 +516,7 @@ export function natalPointLongitude(chart: WheelChart, id: NatalPointId): number
  * il ventinovesimo: «trenta gradi acquario» è un posto che non esiste, perché
  * lì comincia il segno dopo.
  */
-function gradiNelSegno(signDegree: number): number {
+export function gradiNelSegno(signDegree: number): number {
   return Math.min(Math.round(signDegree), 29);
 }
 

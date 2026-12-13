@@ -74,6 +74,7 @@ import {
   type SkyEventOptions,
   type HoraryLilly,
   type HoraryQuestion,
+  type NatalChart,
   type SkyMoment,
   type SkyOptions,
   type SkyPassageOptions,
@@ -95,7 +96,16 @@ export const ORBITE_A_CONFRONTO =
   `${orbitaPredefinita(TRANSIT_ORB_CONVENTIONS, DEFAULT_TRANSIT_ORB_CONVENTION)}° contro ` +
   `${orbitaPredefinita(NATAL_ORB_CONVENTIONS, DEFAULT_NATAL_ORB_CONVENTION)}° sulla congiunzione`;
 import { GeoError, getLocation, searchLocations, type Location } from '@dodicisegni/geo';
-import { figuraNatale, figuraOraria, lineaCorso, paletteDi, ruotaOraria, ETICHETTA_RUOTA_ORARIA, type OpzioniDisegno } from '@dodicisegni/ruota';
+import {
+  biRuotaSinastria,
+  figuraNatale,
+  figuraOraria,
+  lineaCorso,
+  paletteDi,
+  ruotaOraria,
+  ETICHETTA_RUOTA_ORARIA,
+  type OpzioniDisegno,
+} from '@dodicisegni/ruota';
 import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
@@ -3149,4 +3159,144 @@ export function describeError(error: unknown): string {
     return `${error.code}: ${error.message}`;
   }
   return `Errore inatteso: ${error instanceof Error ? error.message : String(error)}`;
+}
+
+/** Le due nascite dei disegni delle relazioni: gli stessi campi di compute_synastry. */
+const COPPIA_SCHEMA = {
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
+  time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
+  location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
+  latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
+  longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
+  timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
+  partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
+  partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm.'),
+  partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
+  partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
+  partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
+  partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
+};
+
+/** Il tema e la larghezza dei disegni delle relazioni. */
+const DISEGNO_SCHEMA = {
+  theme: z.enum(['chiaro', 'scuro']).optional().describe('Colori. Default: chiaro.'),
+  width: z
+    .number()
+    .int()
+    .min(LARGHEZZA_MINIMA)
+    .max(LARGHEZZA_MASSIMA)
+    .optional()
+    .describe(`Larghezza in punti, da ${LARGHEZZA_MINIMA} a ${LARGHEZZA_MASSIMA}. Default: ${LARGHEZZA_MCP}.`),
+};
+
+type ArgomentiCoppia = {
+  date: string;
+  time?: string | undefined;
+  location_id?: number | undefined;
+  latitude?: number | undefined;
+  longitude?: number | undefined;
+  timezone?: string | undefined;
+  partner_date: string;
+  partner_time?: string | undefined;
+  partner_location_id?: number | undefined;
+  partner_latitude?: number | undefined;
+  partner_longitude?: number | undefined;
+  partner_timezone?: string | undefined;
+};
+
+/** I due temi di una relazione, calcolati con le stesse opzioni. */
+function dueTemi(
+  args: ArgomentiCoppia,
+  context: ToolContext,
+  options: ChartOptions,
+): { error: string } | { primo: NatalChart; secondo: NatalChart; luoghi: [string | undefined, string | undefined] } {
+  const a = resolvePlace(args, context);
+  if ('error' in a) return { error: a.error };
+  const b = resolvePlace(
+    { location_id: args.partner_location_id, latitude: args.partner_latitude, longitude: args.partner_longitude, timezone: args.partner_timezone },
+    context,
+  );
+  if ('error' in b) return { error: `Seconda nascita: ${b.error}` };
+  const nascitaA: BirthData = { date: args.date, latitude: a.latitude, longitude: a.longitude, timezone: a.timezone };
+  if (args.time !== undefined) nascitaA.time = args.time;
+  const nascitaB: BirthData = { date: args.partner_date, latitude: b.latitude, longitude: b.longitude, timezone: b.timezone };
+  if (args.partner_time !== undefined) nascitaB.time = args.partner_time;
+  const opzioni = { ...options, ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}) };
+  return {
+    primo: computeNatalChart(nascitaA, opzioni),
+    secondo: computeNatalChart(nascitaB, opzioni),
+    luoghi: [a.label, b.label],
+  };
+}
+
+/** «Napoli e Roma», per la didascalia di un disegno di coppia. */
+function coppiaDi(luoghi: [string | undefined, string | undefined], primo: NatalChart, secondo: NatalChart): string {
+  const uno = (chart: NatalChart, luogo: string | undefined) =>
+    `${chart.input.date}${chart.input.time ? ` ${chart.input.time}` : ''}${luogo ? `, ${luogo}` : ''}`;
+  return `I: ${uno(primo, luoghi[0])}; II: ${uno(secondo, luoghi[1])}`;
+}
+
+export function registerDrawSynastryWheel(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'draw_synastry_wheel',
+    {
+      title: 'Disegna la bi-ruota della sinastria',
+      description:
+        "Restituisce la sinastria come IMMAGINE: la bi-ruota, un tema al centro con le sue case e l'altro " +
+        "nell'anello esterno coi suoi corpi, Ascendente (AC) e Medio Cielo (MC), e al centro le linee degli " +
+        "aspetti fra i due con le orbite di Davison. I corpi di fuori cadono nelle case di chi sta dentro. " +
+        'Il disegno è di questo programma, non di Davison, che disegna i due temi in due ruote separate: non ' +
+        'attribuirglielo. I luminari di Tolomeo non ci sono. Sta a compute_synastry come draw_chart_wheel sta ' +
+        'a compute_natal_chart: si chiama dopo e non al posto suo, con gli STESSI parametri e le stesse ' +
+        'orbite, perché **un disegno non contiene le avvertenze del calcolo**. Senza l\'ora di chi sta dentro ' +
+        'la ruota non ha case: non inventarla.',
+      inputSchema: {
+        ...COPPIA_SCHEMA,
+        inner: z
+          .enum(['primo', 'secondo'])
+          .optional()
+          .describe(
+            'Chi sta al centro, con le sue case. Default: primo. Davison legge i corpi nelle case dell\'altro nei ' +
+              'due versi: chiedi il secondo quando la domanda è su come il primo cade nelle sue case.',
+          ),
+        minor_aspects: z.boolean().optional().describe('Disegna anche i minori di Davison. Default: false.'),
+        orb_major: z.number().min(0).max(15).optional().describe('Come in compute_synastry. Default 3.'),
+        orb_luminary_bonus: z.number().min(0).max(15).optional().describe('Come in compute_synastry. Default 2.'),
+        orb_minor: z.number().min(0).max(15).optional().describe('Come in compute_synastry. Default 1,5.'),
+        ...DISEGNO_SCHEMA,
+      },
+    },
+    async (args) => {
+      try {
+        const temi = dueTemi(args, context, {});
+        if ('error' in temi) return fail(temi.error);
+        const { primo, secondo, luoghi } = temi;
+        const synastry = computeSynastry(primo, secondo, {
+          orbs: {
+            ...(args.orb_major !== undefined ? { major: args.orb_major } : {}),
+            ...(args.orb_luminary_bonus !== undefined ? { luminaryBonus: args.orb_luminary_bonus } : {}),
+            ...(args.orb_minor !== undefined ? { minor: args.orb_minor } : {}),
+          },
+          minorAspects: args.minor_aspects ?? false,
+        });
+        const dentro = args.inner ?? 'primo';
+        const bi = biRuotaSinastria(primo, secondo, synastry, dentro);
+        const png = ruotaPng(bi.chart, {
+          anello: bi.anello,
+          label: bi.label,
+          aspettiMinori: args.minor_aspects ?? false,
+          palette: paletteDi(args.theme ?? 'chiaro'),
+          larghezza: args.width ?? LARGHEZZA_MCP,
+        });
+        const senzaCase = bi.chart.houses.length === 0 ? " Chi sta al centro non ha l'ora: la ruota non ha case." : '';
+        return immagine(
+          png,
+          `Bi-ruota della sinastria, ${dentro === 'primo' ? 'I' : 'II'} al centro — ${coppiaDi(luoghi, primo, secondo)}.${senzaCase} ` +
+            'Il disegno è nostro; gli aspetti e le case sono di Davison, e le avvertenze stanno in compute_synastry.',
+        );
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
 }

@@ -118,3 +118,13 @@ un passo solo, che muove la seconda cifra; prima, ogni disegno esce con la terza
 
 **Da scegliere al proprietario**: quali dei tre e in che ordine; se la bi-ruota, dichiarata nostra, si
 fa; un tool o tre; se e quando i disegni entrano nel prompt.
+
+## La scelta del proprietario (13 dicembre 2026)
+
+- L'ordine: **la bi-ruota della sinastria** per prima, poi **la ruota di Davison**, poi **la ruota del
+  composito** fedele a Hand. Fuori i luminari di Tolomeo e le case dell'altro come disegno a sé.
+- **Tre tool** `draw_*`, uno per disegno.
+- I disegni **entrano nel prompt delle relazioni** come per gli altri (`collegamenti.ts`): seconda cifra
+  quando ci entrano.
+- La ruota del composito mostra **il punto medio lontano anche per i corpi** oltre i 150°, non solo per
+  l'Ascendente.

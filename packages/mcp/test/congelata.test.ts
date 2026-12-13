@@ -13,10 +13,10 @@ async function collegato(): Promise<Client> {
 }
 
 describe('il server senza la vedica, come lo avvia chiunque', () => {
-  it('ha venti tool, e nessun testo la nomina', async () => {
+  it('ha ventuno tool, e nessun testo la nomina', async () => {
     const client = await collegato();
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(20);
+    expect(tools).toHaveLength(21);
     for (const tool of tools) expect(VEDICO.exec(JSON.stringify(tool))?.[0], tool.name).toBeUndefined();
     const { prompts } = await client.listPrompts();
     expect(prompts).toHaveLength(5);

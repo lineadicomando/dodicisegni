@@ -549,6 +549,15 @@
   suo testo. Nessun punteggio di compatibilità: non ha un autore.
 </p>
 
+<p>
+  La bi-ruota della sinastria è un disegno nostro: Davison disegna i due temi in due ruote
+  separate (pp. 252-253) e mette i contatti in tabelle. I dati sono suoi: al centro un tema con le
+  sue case, fuori i corpi, l'Ascendente e il Medio Cielo dell'altro, che cadono nelle case di chi
+  sta dentro, come i suoi pianeti nelle case dell'altro (cap. 8), e fra i due le linee degli
+  aspetti con le sue orbite. Chi sta al centro si sceglie, perché Davison legge le case nei due
+  versi. I luminari di Tolomeo non ci sono: sono un'altra scuola.
+</p>
+
 <h2 id="composito">Il composito</h2>
 
 <p>

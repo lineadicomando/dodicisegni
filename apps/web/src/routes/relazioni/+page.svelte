@@ -1,6 +1,7 @@
 <script lang="ts">
-  import type { CompositeChart, DavisonChart, Synastry } from '@dodicisegni/core';
+  import type { CompositeChart, DavisonChart, NatalChart, Synastry } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
+  import { biRuotaSinastria, type LatoSinastria } from '@dodicisegni/ruota';
   import {
     fetchComposite,
     fetchDavison,
@@ -17,14 +18,19 @@
   import { collegamentiRelazione } from '#lib/collegamenti.js';
   import BirthForm from '#lib/components/BirthForm.svelte';
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
+  import ChartWheel from '#lib/components/ChartWheel.svelte';
   import CompositeTable from '#lib/components/CompositeTable.svelte';
   import DavisonTable from '#lib/components/DavisonTable.svelte';
+  import LegendaElementi from '#lib/components/LegendaElementi.svelte';
   import LocationSearch from '#lib/components/LocationSearch.svelte';
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
+  import SceltaFra from '#lib/components/SceltaFra.svelte';
+  import StrumentiDisegno from '#lib/components/StrumentiDisegno.svelte';
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import SynastryTables from '#lib/components/SynastryTables.svelte';
+  import { Evidenza } from '#lib/evidenza.svelte.js';
 
   // La prima nascita è quella condivisa con le altre sezioni; la seconda è di
   // questa pagina, e come la prima vive in memoria e basta.
@@ -37,6 +43,13 @@
   let orbs = $state<DavisonOrbsInput>({ major: 3, luminaryBonus: 2, minor: 1.5 });
 
   let synastry = $state<Synastry | null>(null);
+  /** I due temi natali, per la bi-ruota. */
+  let temi = $state<[NatalChart, NatalChart] | null>(null);
+  /** Quale tema sta al centro della bi-ruota: non ricalcola niente. */
+  let dentro = $state<LatoSinastria>('primo');
+  const evidenzaSinastria = new Evidenza();
+  let disegnoSinastria = $state<SVGSVGElement | null>(null);
+  const biRuota = $derived(synastry && temi ? biRuotaSinastria(temi[0], temi[1], synastry, dentro) : null);
   let composite = $state<CompositeChart | null>(null);
   let davison = $state<DavisonChart | null>(null);
   /**
@@ -89,6 +102,7 @@
       ]);
       if (numero !== ultima) return false;
       synastry = s.synastry;
+      temi = s.charts;
       composite = c.composite;
       davison = d.davison;
       calcolati = scelte;
@@ -212,6 +226,38 @@
         collegamenti={(origine) => collegamentiRelazione(origine, parametri())}
       />
     {/if}
+    {#if biRuota}
+      <section class="disegno" aria-labelledby="titolo-biruota">
+        <h3 class="titolo-sezione" id="titolo-biruota">Davison: la bi-ruota della sinastria</h3>
+        <ChartWheel
+          chart={biRuota.chart}
+          anello={biRuota.anello}
+          label={biRuota.label}
+          evidenza={evidenzaSinastria}
+          bind:elemento={disegnoSinastria}
+        />
+        <SceltaFra
+          bind:valore={dentro}
+          etichetta="Il tema al centro"
+          voci={[
+            { valore: 'primo', testo: 'I al centro' },
+            { valore: 'secondo', testo: 'II al centro' },
+          ]}
+        />
+        <LegendaElementi />
+        <StrumentiDisegno
+          svg={disegnoSinastria}
+          evidenza={evidenzaSinastria}
+          nome={['sinastria', ...etichette, dentro === 'primo' ? 'I al centro' : 'II al centro']}
+        />
+        <p class="suggerimento">
+          Il disegno è nostro: Davison disegna i due temi in due ruote separate. I dati sono suoi:
+          al centro gli aspetti fra i due temi con le sue orbite, e i corpi di fuori nelle case di chi
+          sta dentro. I luminari di Tolomeo stanno nella loro tabella. Il disegno non porta le
+          avvertenze.
+        </p>
+      </section>
+    {/if}
     <SynastryTables {synastry} />
     <CompositeTable {composite} />
     <DavisonTable {davison} />
@@ -237,5 +283,9 @@
 
   .nota {
     margin: 0.5rem 0 0;
+  }
+
+  .disegno {
+    max-width: 38rem;
   }
 </style>

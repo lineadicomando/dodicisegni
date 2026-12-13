@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i ventidue tool con descrizione e schema', async () => {
+  it('espone i ventitré tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -143,7 +143,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('compute_composite');
     expect(names).toContain('compute_synastry');
     expect(names).toContain('compute_davison');
-    expect(names).toHaveLength(22);
+    expect(names).toContain('draw_synastry_wheel');
+    expect(names).toHaveLength(23);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1171,6 +1172,38 @@ describe('la figura di Lilly', () => {
   });
 });
 
+describe('draw_synastry_wheel', () => {
+  const COPPIA = {
+    date: '1968-03-12', time: '14:30', location_id: ROMA_ID,
+    partner_date: '1975-07-20', partner_time: '06:15', partner_location_id: ROMA_ID,
+  };
+
+  it('dice che è un disegno nostro, che viene dopo i dati, e che Tolomeo non c\'è', async () => {
+    const { tools } = await client.listTools();
+    const tool = tools.find((t) => t.name === 'draw_synastry_wheel');
+    expect(tool?.description).toMatch(/compute_synastry/);
+    expect(tool?.description).toMatch(/avvertenze/);
+    expect(tool?.description).toMatch(/non di Davison/);
+    expect(tool?.description).toMatch(/Tolomeo non ci sono/);
+    expect(tool?.inputSchema.required).toEqual(['date', 'partner_date']);
+  });
+
+  it('disegna la bi-ruota, e il centro si sceglie', async () => {
+    const primo = await client.callTool({ name: 'draw_synastry_wheel', arguments: { ...COPPIA, width: 400 } });
+    const secondo = await client.callTool({ name: 'draw_synastry_wheel', arguments: { ...COPPIA, inner: 'secondo', width: 400 } });
+    expect(imageOf(primo)?.mimeType).toBe('image/png');
+    expect(textOf(primo)).toMatch(/Bi-ruota della sinastria, I al centro — I: 1968-03-12 14:30, Roma/);
+    expect(textOf(secondo)).toMatch(/II al centro/);
+    expect(imageOf(secondo)?.data).not.toBe(imageOf(primo)?.data);
+  });
+
+  it('avvisa quando chi sta al centro non ha l\'ora', async () => {
+    const { time: _, ...senzaOra } = COPPIA;
+    const result = await client.callTool({ name: 'draw_synastry_wheel', arguments: { ...senzaOra, width: 300 } });
+    expect(textOf(result)).toMatch(/non ha case/);
+  });
+});
+
 describe('draw_chart_wheel', () => {
   it('restituisce un PNG vero, non un SVG travestito', async () => {
     const result = await client.callTool({
@@ -2166,7 +2199,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
 
   it('la ruota e il quadro accettano le stesse larghezze', async () => {
     const { tools } = await client.listTools();
-    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure', 'draw_horary_course'].map((nome) => {
+    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure', 'draw_horary_course', 'draw_synastry_wheel'].map((nome) => {
       const width = (tools.find((tool) => tool.name === nome)!.inputSchema.properties as Record<string, { minimum: number; maximum: number }>).width!;
       return [width.minimum, width.maximum];
     });
@@ -2174,6 +2207,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
     expect(limiti[0]).toEqual(limiti[1]);
     expect(limiti[0]).toEqual(limiti[2]);
     expect(limiti[0]).toEqual(limiti[3]);
+    expect(limiti[0]).toEqual(limiti[4]);
     expect(limiti[0]).toEqual([200, 4000]);
   });
 

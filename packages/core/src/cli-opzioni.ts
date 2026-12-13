@@ -37,6 +37,8 @@ const COMANDI = {
   '--direzioni': [...TEMA, 'direzioni', 'arco'],
   '--sinastria': [
     ...TEMA,
+    ...DISEGNO,
+    'dentro',
     'sinastria',
     'partner-date',
     'partner-time',
