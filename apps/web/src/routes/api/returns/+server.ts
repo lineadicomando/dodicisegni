@@ -19,12 +19,17 @@ import type { RequestHandler } from './$types';
  * Astrology*, cap. CLXXII) o la Luna (`kind=lunare`, Morin, *Astrologia
  * Gallica* XXIII.9) tornano alla longitudine natale tropicale, al secondo, e
  * la figura eretta in quell'istante. I parametri della nascita e delle opzioni
- * sono quelli di `/api/chart`, `dignitySchool` compreso; `zodiac=siderale` è
- * un `ZODIACO_NON_TROPICALE`: la rivoluzione siderale non ha ancora un autore.
- * Senza `houseSystem` il tema e la rivoluzione sono domificati con
- * `regiomontano`, il sistema di Lilly e di Morin (p. 663), non con Placidus
- * come `/api/chart`: le due figure si confrontano casa per casa, e vanno con
- * lo stesso sistema.
+ * sono quelli di `/api/chart`, `dignitySchool` compreso. Senza `houseSystem`
+ * il tema e la rivoluzione sono domificati con `regiomontano`, il sistema di
+ * Lilly e di Morin (p. 663), non con Placidus come `/api/chart`: le due figure
+ * si confrontano casa per casa, e vanno con lo stesso sistema.
+ *
+ * Con `zodiac=siderale` la solare e la lunare sono di Bradley (*Solar and
+ * Lunar Returns*, 1948, cap. 2): il ritorno alla longitudine siderale, tema e
+ * figura in `fagan-bradley`, che è il default qui e l'unico `ayanamsa`
+ * ammesso (un altro è un `AYANAMSA_NON_VALIDO`), e senza `houseSystem` in
+ * `campano`, il sistema di Bradley (p. 21). Niente aggiunte di Lilly né
+ * `returnSchool` (`ZODIACO_NON_TROPICALE`), niente `dignitySchool`.
  *
  * - `kind`: `solare` oppure `lunare`, obbligatorio.
  * - `year`: con la solare, l'anno del ritorno, dopo quello di nascita. Omesso,
@@ -56,6 +61,11 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const formato = readFormat(parameters);
     const { birth, place } = readBirth(parameters);
     const options = readChartOptions(parameters);
+    if (options.zodiac === 'siderale') {
+      // La siderale è di Bradley, che conta solo da Fagan/Bradley e domifica in Campano.
+      options.ayanamsa ??= 'fagan-bradley';
+      options.houseSystem ??= 'campano';
+    }
     options.houseSystem ??= 'regiomontano';
     const chart = computeNatalChart(birth, options);
 

@@ -25,6 +25,24 @@ function errore(query: string): unknown {
 const NATO = 'date=1985-09-20&time=08:40&timezone=Europe/Rome&latitude=45.0703&longitude=7.6869';
 
 describe('/api/returns', () => {
+  it('nel siderale dà la rivoluzione di Bradley, in Fagan/Bradley e Campano', async () => {
+    const corpo = (await chiama(`${NATO}&kind=solare&year=2026&zodiac=siderale`).risposta.json()) as {
+      chart: NatalChart;
+      return: ReturnChart;
+    };
+    expect(corpo.chart.ayanamsa?.id).toBe('fagan-bradley');
+    expect(corpo.chart.houseSystem).toBe('campano');
+    expect(corpo.return.chart.ayanamsa?.id).toBe('fagan-bradley');
+    expect(corpo.return.chart.houseSystem).toBe('campano');
+    expect(corpo.return.source).toMatch(/Bradley/);
+    expect(corpo.return.lillyPartOfFortune).toBeUndefined();
+    // Più tardi della tropicale: 1985-2026, circa 34 minuti d'arco di precessione.
+    const tropicale = (await chiama(`${NATO}&kind=solare&year=2026`).risposta.json()) as { return: ReturnChart };
+    const giorni = corpo.return.chart.time.julianDayUT - tropicale.return.chart.time.julianDayUT;
+    expect(giorni).toBeGreaterThan(0.5);
+    expect(giorni).toBeLessThan(0.7);
+  });
+
   it('dà il tema e la rivoluzione solare, eretta nel luogo di nascita', async () => {
     const { risposta, intestazioni } = chiama(`${NATO}&kind=solare&year=2026`);
     const corpo = (await risposta.json()) as { chart: NatalChart; return: ReturnChart };
@@ -99,7 +117,9 @@ describe('/api/returns', () => {
     ['&kind=solare&returnLatitude=45', 'LUOGO_INCOMPLETO'],
     ['&kind=solare&returnTimezone=Europe/Rome', 'LUOGO_INCOMPLETO'],
     ['&kind=solare&returnLatitude=45&returnLongitude=9&returnTimezone=Europe/Milano', 'FUSO_ORARIO_NON_VALIDO'],
-    ['&kind=solare&zodiac=siderale', 'ZODIACO_NON_TROPICALE'],
+    ['&kind=solare&zodiac=siderale&ayanamsa=lahiri', 'AYANAMSA_NON_VALIDO'],
+    ['&kind=solare&zodiac=siderale&returnSchool=morin', 'ZODIACO_NON_TROPICALE'],
+    ['&kind=solare&zodiac=siderale&dignitySchool=lilly', 'ZODIACO_NON_TROPICALE'],
   ])('rifiuta %s con %s', (query, code) => {
     expect(errore(`${NATO}${query}`)).toMatchObject({ status: 400, body: { code } });
   });

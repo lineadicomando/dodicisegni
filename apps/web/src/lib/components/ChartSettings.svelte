@@ -108,8 +108,9 @@
 
   <!-- L'ayanamsa compare solo dove serve. Nel tropicale non ce n'è uno, e un
        menù disattivato accanto a uno attivo si legge come una cosa che manca
-       invece che come una che non esiste. -->
-  {#if zodiac === 'siderale'}
+       invece che come una che non esiste. Né dove la pagina non lo lascia
+       scegliere: le rivoluzioni siderali sono di Bradley, in Fagan/Bradley. -->
+  {#if zodiac === 'siderale' && ayanamsa !== undefined}
     <div class="campo">
       <label for="{id}-ayanamsa" class:nascosto={compact}>Ayanamsa</label>
       <select id="{id}-ayanamsa" bind:value={ayanamsa} onchange={() => onchange?.()}>

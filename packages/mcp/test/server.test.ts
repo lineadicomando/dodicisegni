@@ -1306,7 +1306,26 @@ describe('compute_return', () => {
     expect(testo).toMatch(/OMETTILI/);
     expect(testo).toMatch(/non indovinarlo/);
     expect(testo).toMatch(/non dire che cosa porterà/);
-    expect(testo).toMatch(/siderale non è calcolata/);
+    expect(testo).toMatch(/zodiac=siderale, solo se chi scrive la chiede/);
+    expect(testo).toMatch(/Bradley/);
+  });
+
+  it('con zodiac=siderale dà la rivoluzione di Bradley, in Fagan/Bradley e Campano', async () => {
+    const result = await client.callTool({
+      name: 'compute_return',
+      arguments: { ...NASCITA, kind: 'solare', year: 2027, zodiac: 'siderale', format: 'json' },
+    });
+    const corpo = JSON.parse(textOf(result)) as {
+      chart: { zodiac: string; ayanamsa: { id: string } };
+      return: { source: string; chart: { houseSystem: string; ayanamsa: { id: string } }; lillyPartOfFortune?: unknown };
+    };
+    expect(result.isError).toBeFalsy();
+    expect(corpo.chart.zodiac).toBe('siderale');
+    expect(corpo.chart.ayanamsa.id).toBe('fagan-bradley');
+    expect(corpo.return.chart.ayanamsa.id).toBe('fagan-bradley');
+    expect(corpo.return.chart.houseSystem).toBe('campano');
+    expect(corpo.return.source).toMatch(/Bradley/);
+    expect(corpo.return.lillyPartOfFortune).toBeUndefined();
   });
 });
 

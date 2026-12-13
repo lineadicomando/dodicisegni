@@ -6,6 +6,7 @@
     Profections,
     ReturnChart,
     ReturnKind,
+    Zodiac,
   } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
   import type { ScuolaRivoluzione } from '@dodicisegni/lettura';
@@ -27,7 +28,12 @@
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatSignDegree } from '#lib/format.js';
-  import { houseSystemOrDefault, SISTEMA_DELLE_RIVOLUZIONI } from '#lib/house-systems.js';
+  import {
+    houseSystemOrDefault,
+    SISTEMA_DELLE_RIVOLUZIONI,
+    SISTEMA_DELLE_RIVOLUZIONI_SIDERALI,
+  } from '#lib/house-systems.js';
+  import { siderale, zodiacOrDefault } from '#lib/zodiacs.js';
   import { nowMoment, shiftDate } from '#lib/moment.js';
   import { orbConventionOrDefault } from '#lib/orbite.js';
   import { orologioLetto } from '#lib/orologi.js';
@@ -83,13 +89,27 @@
   let orbConvention = $state<NatalOrbConvention>('greene');
   /** La scuola del prompt: non tocca le tavole a schermo, che sono quelle di Lilly. */
   let scuolaLettura = $state<ScuolaRivoluzione>('lilly');
-  // Tropicale e basta: la rivoluzione siderale non ha ancora un autore, e il
-  // menù dello zodiaco non compare.
+  /**
+   * Nel siderale la rivoluzione è di Bradley: l'ayanamsa non si sceglie (è
+   * Fagan/Bradley, e lo mette la rotta), le case partono da Campano, e non ci
+   * sono dignità, lettura né profezioni, che sono tropicali.
+   */
+  let zodiac = $state<Zodiac>('tropicale');
+  const sistemaPredefinito = (z: Zodiac): HouseSystem =>
+    z === 'siderale' ? SISTEMA_DELLE_RIVOLUZIONI_SIDERALI : SISTEMA_DELLE_RIVOLUZIONI;
+  /** Cambiato lo zodiaco, il sistema segue il suo autore, se nessuno l'aveva toccato. */
+  let zodiacPrima: Zodiac = 'tropicale';
+  $effect(() => {
+    if (zodiac === zodiacPrima) return;
+    if (houseSystem === sistemaPredefinito(zodiacPrima)) houseSystem = sistemaPredefinito(zodiac);
+    zodiacPrima = zodiac;
+  });
   const opzioniTema = $derived({
     houseSystem,
     minorAspects,
     orbConvention,
-    ...(dignitySchool ? { dignitySchool } : {}),
+    ...(zodiac === 'siderale' ? { zodiac } : {}),
+    ...(dignitySchool && zodiac === 'tropicale' ? { dignitySchool } : {}),
   });
   const richiesta = $derived<ReturnInput>({ kind, year, from });
 
@@ -126,13 +146,14 @@
       ? ` alle ${natale.input.time} (${orologioLetto(natale.time, natale.input.timezone)})`
       : ' (ora ignota)';
     const domificazione = figura.houses.length > 0 ? ` · case ${figura.houseSystem}` : '';
+    const zodiaco = figura.ayanamsa ? ` · ${siderale(figura.ayanamsa)}` : '';
     const dove =
       rivoluzione.place.convention === 'presenza'
         ? ` · eretta dove il nativo si trova${returnPlaceLabel ? `, ${returnPlaceLabel}` : ''}`
         : ' · eretta nel luogo di nascita';
     return (
       `Rivoluzione ${rivoluzione.kind} del ${figura.input.date}${ora} · ${figura.input.timezone} · UT ${ut}` +
-      ` · su nascita del ${natale.input.date}${nascita}${domificazione}${dove}` +
+      ` · su nascita del ${natale.input.date}${nascita}${domificazione}${zodiaco}${dove}` +
       ` · effemeridi ${figura.ephemerisMode}`
     );
   }
@@ -147,7 +168,9 @@
       if (!luogo) return;
 
       birthStore.value = birthFromParameters(parametri, luogo);
-      houseSystem = houseSystemOrDefault(parametri.get('houseSystem'), SISTEMA_DELLE_RIVOLUZIONI);
+      zodiac = zodiacOrDefault(parametri.get('zodiac'));
+      zodiacPrima = zodiac;
+      houseSystem = houseSystemOrDefault(parametri.get('houseSystem'), sistemaPredefinito(zodiac));
       minorAspects = parametri.get('minorAspects') === 'true';
       dignitySchool = dignitySchoolOrNone(parametri.get('dignitySchool'));
       orbConvention = orbConventionOrDefault(parametri.get('orbConvention'));
@@ -268,7 +291,8 @@
   <p>
     La solare è di Lilly, <em>Christian Astrology</em> (1647); la lunare di Morin,
     <em>Astrologia Gallica</em> (1661). La figura si erige nel luogo di nascita, oppure dove
-    il nativo si trova al ritorno, come vuole Morin: si sceglie qui sotto.
+    il nativo si trova al ritorno, come vuole Morin: si sceglie qui sotto. Nello zodiaco
+    siderale le due rivoluzioni sono di Bradley, <em>Solar and Lunar Returns</em> (1948).
     <a href="/metodo#rivoluzioni">Come si calcolano</a>.
   </p>
 </div>
@@ -338,8 +362,16 @@
         bind:minorAspects
         bind:dignitySchool
         bind:orbConvention
+        bind:zodiac
         housesDisabled={birth.timeUnknown}
       />
+      {#if zodiac === 'siderale'}
+        <p class="suggerimento">
+          La rivoluzione siderale di Bradley conta dal punto vernale di Fagan/Bradley, e da
+          nessun altro ayanamsa; le case partono da Campano, il suo sistema. Non ha le aggiunte
+          di Lilly né di Morin, né le profezioni, che sono tropicali.
+        </p>
+      {/if}
     </div>
 
     <button
@@ -393,7 +425,9 @@
       </div>
 
       <div class="tabelle">
-        {#if mostrati}
+        <!-- Le istruzioni sono di Lilly e di Morin, tropicali: la siderale di
+             Bradley non ha un documento di lettura. -->
+        {#if mostrati && !figuraRitorno.ayanamsa}
           {@const p = mostrati}
           {@const giorno = ret.kind === 'solare' ? shiftDate(figuraRitorno.input.date, 'day', 1) : null}
           <StrumentiLettura
@@ -437,7 +471,7 @@
       </div>
     </div>
 
-    {#if ret.kind === 'solare'}
+    {#if ret.kind === 'solare' && !figuraRitorno.ayanamsa}
       <section class="profezioni">
         {#if profezioni}
           <ProfectionsTable profections={profezioni} />

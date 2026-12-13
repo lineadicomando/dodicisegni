@@ -443,8 +443,19 @@
     valga: il sito dà gli archi, e la soglia resta a chi legge.
   </li>
   <li>
-    <strong>Solo tropicale.</strong> Lilly e Morin lavorano sull'anno tropico. La
-    rivoluzione siderale è di una scuola moderna, e aspetta che se ne legga la fonte.
+    <strong>La siderale è di Bradley.</strong> Lilly e Morin lavorano sull'anno tropico, e
+    Morin non corregge per la precessione (XXIII.5, p. 602). Nello zodiaco siderale le due
+    rivoluzioni sono quelle di Donald Bradley, <em>Solar and Lunar Returns</em> (1948, cap. 2):
+    il Sole o la Luna tornano alla longitudine radicale contata dal punto vernale siderale,
+    con Spica a 29° della Vergine (p. 18), cioè con l'ayanamsa Fagan/Bradley e nessun altro.
+    È un altro istante: più tardi della tropicale di circa un giorno ogni settant'anni di età.
+    Le case partono da Campano, che Bradley preferisce senza farne un obbligo (p. 21); il
+    luogo segue le stesse due convenzioni, e Bradley erige i ritorni di Freud a Londra, dove
+    viveva, senza farne una regola (pp. 24, 26). Non ci sono le aggiunte di Lilly né quelle
+    di Morin, né le profezioni: sono tropicali. Provata sui ritorni di Freud del 1939: la
+    solare quattro minuti dopo quella di Bradley, la lunare allo stesso minuto, perché il
+    punto vernale di Swiss Ephemeris non è più quello del 1948, ma nel ritorno conta solo la
+    precessione fra le due date.
   </li>
 </ul>
 

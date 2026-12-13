@@ -837,7 +837,11 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         "l'arco dal proprio luogo radicale e dal luogo radicale più vicino (cap. CLXXIII): Lilly " +
         'non dà orbite, e quando un pianeta sia «sul» luogo non lo dice il server. Senza ora di ' +
         "nascita l'istante è incerto di circa dodici ore e la figura non ha case: dillo, non " +
-        'leggere case o assi che non ci sono. La rivoluzione siderale non è calcolata. Il ' +
+        'leggere case o assi che non ci sono. Con zodiac=siderale, solo se chi scrive la chiede, ' +
+        'la solare e la lunare sono di Bradley (Solar and Lunar Returns, 1948, cap. 2): il ritorno ' +
+        "alla longitudine siderale col punto vernale di Fagan/Bradley, l'unico ayanamsa ammesso, " +
+        'case di Campano per default (p. 21), e nessuna delle aggiunte di Lilly: è un altro ' +
+        'istante, più tardi della tropicale di circa un giorno ogni settant\'anni di età. Il ' +
         'risultato è astronomico: non dire che cosa porterà l\'anno o il mese. Se chi scrive vuole un ' +
         'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione.',
       inputSchema: {
@@ -868,6 +872,14 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         kind: z
           .enum(['solare', 'lunare'])
           .describe('solare: il ritorno del Sole, uno all\'anno. lunare: il ritorno della Luna, uno al mese.'),
+        zodiac: z
+          .enum(['tropicale', 'siderale'])
+          .optional()
+          .describe(
+            'tropicale (default): Lilly per la solare, Morin per la lunare. siderale: Bradley, con ' +
+              "l'ayanamsa Fagan/Bradley, per tema e figura. Non sceglierlo tu: solo se chi scrive " +
+              'chiede la rivoluzione siderale.',
+          ),
         year: z
           .number()
           .int()
@@ -913,7 +925,8 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
           .optional()
           .describe(
             'Sistema di domificazione del tema e della figura, lo stesso per i due. Default: ' +
-              'regiomontano, quello di Lilly e di Morin. Non cambiarlo se chi scrive non lo chiede.',
+              'regiomontano, quello di Lilly e di Morin; con zodiac=siderale campano, quello di ' +
+              'Bradley. Non cambiarlo se chi scrive non lo chiede.',
           ),
         minor_aspects: z.boolean().optional().describe(MINOR_ASPECTS_TEXT),
         ...ORB_CONVENTION_SCHEMA,
@@ -954,10 +967,13 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         if (args.time !== undefined) birth.time = args.time;
         if (args.clock !== undefined) birth.clock = args.clock;
 
+        const siderale = args.zodiac === 'siderale';
         const options: ChartOptions = {
           minorAspects: args.minor_aspects ?? false,
-          houseSystem: args.house_system ?? 'regiomontano',
+          houseSystem: args.house_system ?? (siderale ? 'campano' : 'regiomontano'),
         };
+        // La siderale è di Bradley, che conta solo dal punto vernale di Fagan/Bradley.
+        if (siderale) Object.assign(options, { zodiac: 'siderale', ayanamsa: 'fagan-bradley' });
         if (args.orb_convention) options.orbConvention = args.orb_convention;
         if (args.dignity_school) options.dignitySchool = args.dignity_school;
         if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;

@@ -49,3 +49,10 @@ export function houseSystemOrDefault(
  * Gallica*, p. 663). Lo stesso default ha `/api/returns`.
  */
 export const SISTEMA_DELLE_RIVOLUZIONI: HouseSystem = 'regiomontano';
+
+/**
+ * Il sistema della rivoluzione siderale quando nessuno lo sceglie: quello di
+ * Bradley (*Solar and Lunar Returns*, 1948, p. 21). Lo stesso default ha
+ * `/api/returns` con `zodiac=siderale`.
+ */
+export const SISTEMA_DELLE_RIVOLUZIONI_SIDERALI: HouseSystem = 'campano';
