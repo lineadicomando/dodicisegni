@@ -22,7 +22,18 @@ relazioni, 0.58.0), 73 (la rivoluzione siderale di Bradley, 0.57.1), 72 (il mese
 (`texts/INDICE.md`); per i prompt prima `docs/decisioni.md`, *I prompt per un'AI*. L'ordine:
 
 1. l'allineamento di dodicicase;
-2. l'**86**, da valutare: i disegni delle relazioni (con una rotta, entrerebbero anche nel prompt);
+2. l'**86**, i disegni delle relazioni: prima **uno studio da fare e da valutare**, senza codice, che
+   finisce in una proposta al proprietario. Lo studio:
+   - **le fonti**: se e come disegnano Davison (*Synastry*, la bi-ruota e il tema di relazione), Hand
+     (*Planets in Composite*, la ruota del composito) e Tolomeo (IV.5), lette sulle immagini; un
+     disegno che nessun autore fa si dice nostro, come la figura di Lilly;
+   - **ciascun candidato** (bi-ruota della sinastria, ruota di Davison, ruota del composito, i
+     luminari di Tolomeo, i corpi nelle case dell'altro): la scuola e la pagina che lo reggono, che
+     cosa di `ruota` si riusa e che cosa va disegnato da capo, quali superfici attraversa (*Le
+     superfici di un disegno*), la cifra;
+   - **la valutazione**: che cosa aggiunge alle tabelle e al prompt, dove rischia di fondere le tre
+     scuole o di tradire il composito; un ordine proposto, e che cosa lasciare fuori.
+   Il proprietario sceglie sulla proposta; solo dopo si apre il lavoro;
 3. l'**87**, il secondo tempo di Morin: le sue direzioni, radicali e revolutive, e il resto che il
    documento dichiara mancante.
 
@@ -35,5 +46,5 @@ relazioni, 0.58.0), 73 (la rivoluzione siderale di Bradley, 0.57.1), 72 (il mese
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 86. I disegni delle relazioni | `86-disegni-delle-relazioni.md` | bassa | da valutare | terza | da valutare: carte relazionali in uso comune (bi-ruota della sinastria, composito, Davison) o grafici rielaborati dai tradizionali |
+| 86. I disegni delle relazioni | `86-disegni-delle-relazioni.md` | bassa | da valutare | terza | studio da fare e da valutare (fonti, candidati, proposta al proprietario), poi il lavoro scelto: carte relazionali in uso comune (bi-ruota della sinastria, composito, Davison) o grafici rielaborati dai tradizionali |
 | 87. Le direzioni di Morin, e il resto del suo giudizio delle rivoluzioni | `87-direzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXII sez. III (il circolo di posizione); prova su Gustavo Adolfo, pp. 660-661 |

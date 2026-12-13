@@ -22,6 +22,10 @@
 
 ## Da decidere aprendo la voce
 
+La voce comincia con uno **studio**, senza codice, che finisce in una proposta al proprietario: i
+suoi tre passi (le fonti, ciascun candidato, la valutazione) sono nel `TODO.md`. La proposta
+risponde a:
+
 1. Quali disegni, e con quali priorità: le carte comuni prima, i grafici rielaborati dopo, o solo
    alcuni.
 2. Per ogni grafico rielaborato, la scuola e la pagina della fonte che lo reggono.
@@ -33,8 +37,8 @@
 - `packages/ruota` non importa da `core`, nemmeno i tipi.
 - Le superfici di un disegno: `docs/lavorare.md`, *Le superfici di un disegno* (ruota, prove, CLI,
   rotta, tool `draw_*`, pagina, conteggi scritti a mano).
-- Le rotte dei disegni servono anche alla voce 85 (gli indirizzi dei prompt): oggi né il composito né
-  il tema di Davison hanno una rotta del disegno.
+- Una rotta del disegno entrerebbe anche nel prompt delle relazioni, che dalla 0.58.0 (voce 85) porta
+  solo gli indirizzi dei dati: oggi nessuna delle tre scuole ha una rotta del disegno.
 
 **Cifra**: la **terza** se arrivano solo rotte e disegni nuovi; la seconda se cambia una risposta che
 c'era (una descrizione MCP, il testo di un prompt). **Verifica**: le prove della procedura dei
