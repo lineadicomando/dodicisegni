@@ -7,9 +7,9 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 13 dicembre 2026: **0.57.1** (tag `v0.57.1`), solo locale: **non pushata né in rete** (in rete la
-0.57.0, anche nel servizio `motore`). Push e deploy li chiede il proprietario (`CLAUDE.local.md`).
-`git status -sb` deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà.
+Al 13 dicembre 2026: **0.57.1** (tag `v0.57.1`), su `origin` e **in rete**, anche nel servizio
+`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
+allineato a `origin`; altro è lavoro lasciato a metà.
 
 Nessuna voce in corso. Le ultime chiuse: 73 (la rivoluzione siderale di Bradley, 0.57.1), 72 (il mese, il giorno e l'ora di Valente e i suoi lotti,
 0.57.0), 81 (i due signori dell'anno di p. 727, 0.56.0), 84 e 80
