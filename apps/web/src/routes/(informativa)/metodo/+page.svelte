@@ -581,7 +581,8 @@
   (p. 247). Il sito mostra ogni passo: il luogo, l'istante medio, il Medio Cielo voluto e di
   quanti minuti l'ora si è spostata. Le case sono di Placido, come le sue, e senza un'ora di
   nascita non ce ne sono. Il calcolo rifà le figure del libro per i Windsor (p. 264) e per
-  Manson e Parent (p. 290) al minuto d'ora.
+  Manson e Parent (p. 290) al minuto d'ora. La sua ruota è quella del tema natale, perché Davison
+  la disegna così: è una figura vera, non una costruzione di punti medi.
 </p>
 
 <h2 id="elezione">L'elezione: le ore planetarie</h2>

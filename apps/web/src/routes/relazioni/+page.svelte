@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { CompositeChart, DavisonChart, NatalChart, Synastry } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
-  import { biRuotaSinastria, type LatoSinastria } from '@dodicisegni/ruota';
+  import { biRuotaSinastria, ruotaDavison, type LatoSinastria } from '@dodicisegni/ruota';
   import {
     fetchComposite,
     fetchDavison,
@@ -52,6 +52,9 @@
   const biRuota = $derived(synastry && temi ? biRuotaSinastria(temi[0], temi[1], synastry, dentro) : null);
   let composite = $state<CompositeChart | null>(null);
   let davison = $state<DavisonChart | null>(null);
+  const evidenzaDavison = new Evidenza();
+  let disegnoDavison = $state<SVGSVGElement | null>(null);
+  const figuraDavison = $derived(davison ? ruotaDavison(davison) : null);
   /**
    * Le scelte con cui sono state calcolate le tabelle a schermo: il prompt
    * rilegge quelle, non il modulo, che può essere già cambiato.
@@ -260,6 +263,28 @@
     {/if}
     <SynastryTables {synastry} />
     <CompositeTable {composite} />
+    {#if figuraDavison}
+      <section class="disegno" aria-labelledby="titolo-ruota-davison">
+        <h3 class="titolo-sezione" id="titolo-ruota-davison">La ruota del tema di Davison</h3>
+        <ChartWheel
+          chart={figuraDavison.chart}
+          label={figuraDavison.label}
+          evidenza={evidenzaDavison}
+          bind:elemento={disegnoDavison}
+        />
+        <LegendaElementi />
+        <StrumentiDisegno
+          svg={disegnoDavison}
+          evidenza={evidenzaDavison}
+          nome={['davison', ...etichette]}
+          stampa={false}
+        />
+        <p class="suggerimento">
+          Davison disegna il tema di relazione come una natale (pp. 264 e 290). I passi del metodo e
+          le avvertenze stanno nella tabella.
+        </p>
+      </section>
+    {/if}
     <DavisonTable {davison} />
   </Risultato>
 {/if}

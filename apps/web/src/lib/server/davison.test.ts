@@ -2,6 +2,7 @@ import type { RequestEvent } from '@sveltejs/kit';
 import type { DavisonChart } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
 import { GET } from '../../routes/api/davison/+server';
+import { GET as ruota } from '../../routes/api/davison/wheel/+server';
 
 function chiama(query: string): Response {
   const event = {
@@ -47,5 +48,31 @@ describe('/api/davison', () => {
     [`&${SECONDO}&zodiac=siderale`, 'ZODIACO_NON_TROPICALE'],
   ])('rifiuta %s con %s', (query, code) => {
     expect(errore(`${PRIMO}${query}`)).toMatchObject({ status: 400, body: { code } });
+  });
+});
+
+describe('/api/davison/wheel', () => {
+  function disegna(query: string): Response {
+    const event = { url: new URL(`http://localhost/api/davison/wheel?${query}`), setHeaders: () => {} } as unknown as RequestEvent;
+    return ruota(event as never) as Response;
+  }
+
+  it('disegna la figura, con le case quando ci sono le ore', async () => {
+    const svg = await disegna(`${PRIMO}&${SECONDO}`).text();
+    expect(svg).toContain('<title>Ruota del tema di relazione di Davison');
+    expect(svg).toContain('>ASC<');
+    const senza = await disegna(`${PRIMO}&${SECONDO.replace('&partnerTime=21:05', '')}`).text();
+    expect(senza).not.toContain('>ASC<');
+    expect(disegna(`${PRIMO}&${SECONDO}&format=png&width=300`).headers.get('content-type')).toBe('image/png');
+  });
+
+  it('rifiuta lo zodiaco siderale come i dati', () => {
+    let sollevato: unknown;
+    try {
+      disegna(`${PRIMO}&${SECONDO}&zodiac=siderale`);
+    } catch (e) {
+      sollevato = e;
+    }
+    expect(sollevato).toMatchObject({ status: 400, body: { code: 'ZODIACO_NON_TROPICALE' } });
   });
 });

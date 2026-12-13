@@ -102,6 +102,7 @@ import {
   figuraOraria,
   lineaCorso,
   paletteDi,
+  ruotaDavison,
   ruotaOraria,
   ETICHETTA_RUOTA_ORARIA,
   type OpzioniDisegno,
@@ -3293,6 +3294,59 @@ export function registerDrawSynastryWheel(server: McpServer, context: ToolContex
           png,
           `Bi-ruota della sinastria, ${dentro === 'primo' ? 'I' : 'II'} al centro — ${coppiaDi(luoghi, primo, secondo)}.${senzaCase} ` +
             'Il disegno è nostro; gli aspetti e le case sono di Davison, e le avvertenze stanno in compute_synastry.',
+        );
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerDrawDavisonWheel(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'draw_davison_wheel',
+    {
+      title: 'Disegna la ruota del tema di relazione di Davison',
+      description:
+        "Restituisce il tema di relazione di Davison (Synastry, 1983, cap. 9) come IMMAGINE: la ruota coi " +
+        'segni, le case, i corpi e le linee degli aspetti, come Davison la disegna (pp. 264 e 290), che è ' +
+        'una figura vera e si disegna come una natale. Sta a compute_davison come draw_chart_wheel sta a ' +
+        'compute_natal_chart: si chiama dopo e non al posto suo, con gli STESSI parametri, perché **un disegno ' +
+        'non contiene le avvertenze del calcolo** né i passi del metodo (luogo medio, istante medio, minuti ' +
+        "di correzione). Con un'ora di nascita ignota la figura non ha case: non inventarla. Per i due temi a " +
+        "confronto c'è draw_synastry_wheel.",
+      inputSchema: {
+        ...COPPIA_SCHEMA,
+        house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Come in compute_davison. Default: placidus, quello di Davison.'),
+        minor_aspects: z.boolean().optional().describe('Disegna anche gli aspetti minori. Default: false.'),
+        ...ORB_CONVENTION_SCHEMA,
+        ...DISEGNO_SCHEMA,
+      },
+    },
+    async (args) => {
+      try {
+        const options: ChartOptions = { minorAspects: args.minor_aspects ?? false };
+        if (args.orb_convention) options.orbConvention = args.orb_convention;
+        if (args.house_system) options.houseSystem = args.house_system;
+        const temi = dueTemi(args, context, options);
+        if ('error' in temi) return fail(temi.error);
+        const { primo, secondo, luoghi } = temi;
+        const davison = computeDavison(primo, secondo, {
+          ...options,
+          ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+        });
+        const figura = ruotaDavison(davison);
+        const png = ruotaPng(figura.chart, {
+          label: figura.label,
+          aspettiMinori: args.minor_aspects ?? false,
+          palette: paletteDi(args.theme ?? 'chiaro'),
+          larghezza: args.width ?? LARGHEZZA_MCP,
+        });
+        const senzaCase = figura.chart.houses.length === 0 ? " Manca un'ora di nascita: la figura non ha case." : '';
+        return immagine(
+          png,
+          `Ruota del tema di Davison — ${coppiaDi(luoghi, primo, secondo)}.${senzaCase} I passi del metodo e le ` +
+            'avvertenze stanno in compute_davison.',
         );
       } catch (error) {
         return fail(describeError(error));

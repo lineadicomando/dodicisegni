@@ -59,7 +59,7 @@ const COMANDI = {
     'partner-tz',
     'residenza-lat',
   ],
-  '--davison': [...TEMA, 'davison', 'partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz'],
+  '--davison': [...TEMA, ...DISEGNO, 'davison', 'partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz'],
   // Il prompt di una relazione porta le tre scuole insieme, come la pagina:
   // legge le opzioni di tutte e tre, da qualunque delle tre lo si chieda.
   '--lettura di una relazione': [

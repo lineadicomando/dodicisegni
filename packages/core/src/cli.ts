@@ -11,6 +11,7 @@ import {
   paletteDi,
   quadroSvg,
   biRuotaSinastria,
+  ruotaDavison,
   ruotaOraria,
   ruotaSvg,
   type Figura,
@@ -441,7 +442,8 @@ Tema di Davison
                         delle due nascite, con l'ora corretta perché il Medio
                         Cielo cada sul punto medio dei due natali. Vuole la
                         seconda nascita (--partner-*); case di Placido se
-                        --houses non dice altro
+                        --houses non dice altro. Con --svg o --png, la sua
+                        ruota: Davison la disegna come una natale
 
 Direzioni
   --direzioni           Le direzioni primarie di Lilly (Christian Astrology,
@@ -1268,6 +1270,9 @@ function main(argv: string[]): number {
     }
     if (values.davison) {
       const davison = computeDavison(chart, secondo, options);
+      const figura = ruotaDavison(davison);
+      const scritto = scriviDisegno(figura.chart, values, { label: figura.label });
+      if (scritto !== null) return scritto;
       process.stdout.write(
         values.json
           ? `${JSON.stringify({ charts: [chart, secondo], davison }, null, 2)}\n`

@@ -103,3 +103,22 @@ describe("l'anello dei transiti", () => {
     expect(ruotaSvg(primo, { anello: anelloDeiTransiti(transiti) })).toBe(ruotaSvg(primo, { transits: transiti }));
   });
 });
+
+describe('la ruota di Davison', () => {
+  it('disegna la figura dei Windsor con gli assi di p. 264', async () => {
+    const { computeDavison } = await import('@dodicisegni/core');
+    const { ruotaDavison } = await import('../src/davison.js');
+    const { polar, radiiFor } = await import('../src/wheel.js');
+    const d = computeDavison(primo, secondo);
+    const { chart, label } = ruotaDavison(d);
+    const svg = ruotaSvg(chart, { label });
+    expect(svg).toContain('<title>Ruota del tema di relazione di Davison');
+    // L'Ascendente a sinistra e il Medio Cielo dove lo mette la ruota: 19°49' Toro e
+    // 26°27' Capricorno (p. 264), entro i minuti che la prova del motore ammette.
+    expect(chart.angles!.ascendant).toBeCloseTo(30 + 19 + 49 / 60, 0);
+    expect(chart.angles!.midheaven).toBeCloseTo(270 + 26 + 27 / 60, 0);
+    const R = radiiFor(false);
+    const mc = polar(chart.angles!.midheaven, R.zodiacOuter + 14, chart.angles!.ascendant);
+    expect(svg).toContain(`x="${Math.round(mc.x * 100) / 100}" y="${Math.round(mc.y * 100) / 100}"`);
+  });
+});

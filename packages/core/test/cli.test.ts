@@ -312,6 +312,14 @@ describe('il tema di Davison', () => {
     expect(out).toContain('Case: placidus');
   });
 
+  it('salva la sua ruota, e stampa lo stesso la tabella', async () => {
+    const file = join(cartella, 'davison.svg');
+    const { out, codice } = await cli(...NASCITA, '--davison', ...PARTNER, '--svg', file);
+    expect(codice).toBe(0);
+    expect(out).toMatch(/^TEMA DI DAVISON/);
+    expect(readFileSync(file, 'utf8')).toContain('<title>Ruota del tema di relazione di Davison');
+  });
+
   it.each([
     [['--davison'], 'mancano'],
     [['--davison', '--composito', ...PARTNER], 'due quadri'],

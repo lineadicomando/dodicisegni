@@ -33,6 +33,7 @@ import type { NatalFigura, OrariaFigura } from '../src/figura.js';
 import type { OrariaRuota, WheelChart } from '../src/wheel.js';
 import { GRAHA, GRAHA_SIGLA, type SquareChart } from '../src/quadro.js';
 import type { LatoSinastria, SinastriaRuota } from '../src/sinastria.js';
+import type { DavisonRuota } from '../src/davison.js';
 
 /**
  * Vale `true` solo se i due tipi si contengono a vicenda. Un `extends` solo
@@ -85,11 +86,13 @@ describe('i tipi ridichiarati', () => {
 
     // E la sinastria, per la bi-ruota.
     const sinastria = (s: core.Synastry): SinastriaRuota => s;
+    // E il tema di Davison, che è una figura come le natali.
+    const davison = (d: core.DavisonChart): DavisonRuota => d;
 
     expect([
       natale, cuspidi, assi, aspetti, fortuna, condizioni, cielo, transiti, quadro, oraria, corso, figura, ruotaOraria,
-      sinastria,
-    ]).toHaveLength(14);
+      sinastria, davison,
+    ]).toHaveLength(15);
   });
 
   it('danno una sigla a ogni graha, e solo a quelli', () => {
