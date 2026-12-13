@@ -79,7 +79,8 @@ export function createServer(context: ToolContext = {}): McpServer {
         'Per il presente ometti sempre la data: la data corrente la mette il server. ' +
         'Per MOSTRARE la carta invece che leggerla c\'è draw_chart_wheel, che ne restituisce ' +
         "l'immagine: si chiama dopo compute_natal_chart e non al posto suo, perché un disegno " +
-        'non contiene le avvertenze del calcolo. ' +
+        'non contiene le avvertenze del calcolo. Allo stesso modo una relazione si mostra con draw_synastry_wheel, ' +
+        'draw_composite_wheel e draw_davison_wheel, dopo i loro compute_*. ' +
         (context.vedica
           ? "Per l'astrologia indiana c'è compute_jyotisha_chart, che non è compute_natal_chart con " +
             "un'opzione: zodiaco siderale, case a segni interi, nakshatra, dasha e drishti. " +

@@ -423,8 +423,9 @@ Sinastria
                         tema di Davison, preceduti dalle istruzioni per
                         leggerli tenendo separate le tre scuole, senza un
                         punteggio di compatibilità. Legge le opzioni di tutti
-                        e tre. Con --origine, una rotta dei dati per tavola:
-                        né pagina né disegni
+                        e tre. Con --origine, una rotta dei dati per tavola
+                        e i tre disegni (la bi-ruota, il composito, Davison);
+                        la pagina no
 
 Composito
   --composito           Il composito dei punti medi di Hand (Planets in
@@ -1242,8 +1243,8 @@ function main(argv: string[]): number {
       };
       const opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {};
       if (values.repository) opzioni.repository = values.repository;
-      // Una rotta per tavola, con le stesse opzioni: la pagina non rilegge un
-      // indirizzo, e nessuna delle tre scuole ha un disegno.
+      // Una rotta per tavola e i tre disegni, con le stesse opzioni: la pagina
+      // non rilegge un indirizzo.
       if (values.origine !== undefined) {
         const coppia = parametriDellaCoppia(birth, partner, options);
         const sinastria = new URLSearchParams(coppia);

@@ -13,7 +13,8 @@
  *
  * Le rotte dei disegni prendono gli stessi parametri della rotta dei dati
  * (`/api/chart/wheel`, `/api/chart/figura`, `/api/horary/wheel`,
- * `/api/horary/figura`, `/api/horary/corso`, `/api/transits/wheel`): non c'è niente da tradurre,
+ * `/api/horary/figura`, `/api/horary/corso`, `/api/transits/wheel`, `/api/synastry/wheel`,
+ * `/api/composite/wheel`, `/api/davison/wheel`): non c'è niente da tradurre,
  * solo da aggiungere il formato.
  */
 
@@ -271,13 +272,26 @@ export interface ParametriRelazione {
 }
 
 /**
+ * I nomi dei tre disegni di una relazione, gli stessi negli indirizzi e nelle
+ * immagini allegate dal server MCP. La bi-ruota dice di chi è il disegno:
+ * Davison disegna due ruote separate, e un modello gliela attribuirebbe.
+ */
+export const IMMAGINI_RELAZIONE = {
+  sinastria: 'La bi-ruota della sinastria, I al centro (un disegno di dodicisegni, non di Davison)',
+  composito: 'La ruota del composito, come la disegna Hand',
+  davison: 'La ruota del tema di Davison',
+} as const;
+
+/**
  * Gli indirizzi di un prompt delle relazioni, o `undefined` se da fuori non
  * si aprono.
  *
- * Solo i dati, una rotta per tavola: la pagina `/relazioni` non rilegge il
- * proprio indirizzo, e nessuna delle tre scuole ha una rotta che la disegni
- * (scelta del proprietario, 13 dicembre 2026). Le due nascite sono fissate
- * per costruzione: non c'è un «adesso» da fissare.
+ * Una rotta per tavola, e i tre disegni (voce 86): la bi-ruota della sinastria
+ * coi parametri della sinastria, il primo tema al centro, che è un disegno
+ * nostro e il nome lo dice; la ruota del composito coi suoi, residenza
+ * compresa; la ruota di Davison coi suoi. La pagina no: `/relazioni` non
+ * rilegge il proprio indirizzo. Le due nascite sono fissate per costruzione:
+ * non c'è un «adesso» da fissare.
  */
 export function collegamentiRelazione(
   origine: string,
@@ -293,6 +307,14 @@ export function collegamentiRelazione(
       { nome: 'La sinastria', url: indirizzo(origine, '/api/synastry', parametri.sinastria) },
       { nome: 'Il composito', url: indirizzo(origine, '/api/composite', parametri.composito) },
       { nome: 'Il tema di Davison', url: indirizzo(origine, '/api/davison', parametri.davison) },
+    ],
+    immagini: [
+      {
+        nome: IMMAGINI_RELAZIONE.sinastria,
+        url: indirizzo(origine, '/api/synastry/wheel', parametri.sinastria, PNG),
+      },
+      { nome: IMMAGINI_RELAZIONE.composito, url: indirizzo(origine, '/api/composite/wheel', parametri.composito, PNG) },
+      { nome: IMMAGINI_RELAZIONE.davison, url: indirizzo(origine, '/api/davison/wheel', parametri.davison, PNG) },
     ],
   };
 }

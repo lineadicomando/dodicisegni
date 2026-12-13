@@ -27,6 +27,7 @@ pannello è la voce 23 del suo `TODO.md`.
   blocco «DA DOVE VENGONO QUESTI DATI» nei prompt dei transiti e delle relazioni, con `Collegamenti.dati`
   che può essere un elenco di rotte nominate, e la bi-ruota allegata a `lettura_transiti` (0.58.0); la bi-ruota della sinastria,
   `/api/synastry/wheel` (0.58.1); la ruota di Davison, `/api/davison/wheel` (0.58.2); la ruota del
-  composito, `/api/composite/wheel` (0.58.3).
+  composito, `/api/composite/wheel` (0.58.3); i tre disegni nel prompt delle relazioni e allegati a
+  `lettura_relazione` (0.59.0).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.

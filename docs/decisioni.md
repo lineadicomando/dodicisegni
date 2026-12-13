@@ -358,7 +358,8 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   casa, e solo col tempo fissato (istante dell'oraria, anno o giorno della rivoluzione,
   `transitDate` e `from` dei transiti). La pagina solo dove la rilegge (`locationId`). Con più rotte,
   `dati` è un elenco nominato. Transiti: pagina, quattro rotte, bi-ruota. Relazioni: le cinque rotte
-  dei dati, né pagina né disegni (scelta del proprietario). Rivoluzioni: pagina e JSON, nessun
+  dei dati e i tre disegni (bi-ruota della sinastria con I al centro, composito, Davison; voce 86,
+  0.59.0), senza pagina. Rivoluzioni: pagina e JSON, nessun
   disegno finché una voce sua non dia una rotta al ritorno. In MCP le immagini si allegano.
   `robots.txt` apre le rotte di `ROTTE_DEL_PROMPT` (`seo.ts`) ai soli agenti su richiesta: aprirne
   un'altra muove la seconda cifra. Che un agente dia gli indirizzi a chi legge invece di aprirli va

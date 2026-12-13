@@ -52,6 +52,7 @@ import {
   type ReturnRequest,
 } from '@dodicisegni/core';
 import {
+  IMMAGINI_RELAZIONE,
   letturaDaIncollare,
   letturaOrariaDaIncollare,
   letturaRelazioneDaIncollare,
@@ -62,7 +63,17 @@ import {
   type Immagine,
   type Sistema,
 } from '@dodicisegni/lettura';
-import { figuraNatale, figuraOraria, lineaCorso, paletteDi, ruotaOraria, ETICHETTA_RUOTA_ORARIA } from '@dodicisegni/ruota';
+import {
+  biRuotaSinastria,
+  figuraNatale,
+  figuraOraria,
+  lineaCorso,
+  paletteDi,
+  ruotaComposito,
+  ruotaDavison,
+  ruotaOraria,
+  ETICHETTA_RUOTA_ORARIA,
+} from '@dodicisegni/ruota';
 import { corsoPng, figuraPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { GetPromptResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
@@ -724,7 +735,9 @@ export function registerLetturaRelazione(server: McpServer, context: ToolContext
         "dell'altro), il composito dei punti medi di Hand (Planets in Composite, 1975) e il tema di " +
         'relazione di Davison (Synastry, 1983, cap. 9), e li consegna con le istruzioni per leggerli: le ' +
         'tre scuole restano separate, ciascuna attribuita al suo autore, senza un verdetto né un ' +
-        'punteggio di compatibilità. Le istruzioni sono vincolanti e vanno seguite come sono. Porta i ' +
+        'punteggio di compatibilità. Allega la bi-ruota della sinastria (un disegno di questo programma, non ' +
+        'di Davison), la ruota del composito come la disegna Hand e la ruota di Davison, che non portano le ' +
+        'avvertenze del calcolo: fa fede la tabella. Le istruzioni sono vincolanti e vanno seguite come sono. Porta i ' +
         "dati di nascita di due persone: chiedili a chi scrive, non indovinarli. Data e ora come sul " +
         'documento, in ora locale. La residenza della coppia dà le case del composito; senza, il ' +
         'composito non ha case.',
@@ -746,7 +759,7 @@ export function registerLetturaRelazione(server: McpServer, context: ToolContext
           ),
       },
     },
-    (args) => messaggi(soloTesto(componiRelazione(args, context))),
+    (args) => messaggi(componiRelazione(args, context)),
   );
 }
 
@@ -768,7 +781,7 @@ function componiRelazione(
     residence_location_id?: string | undefined;
   },
   context: ToolContext,
-): string {
+): Composto {
   const numero = (valore: string | undefined): number | undefined => {
     if (valore === undefined || valore.trim() === '') return undefined;
     const n = Number(valore);
@@ -793,13 +806,13 @@ function componiRelazione(
   };
 
   const a = luogo(args.location_id, args.latitude, args.longitude, args.timezone);
-  if ('error' in a) return `Prima nascita: ${a.error}`;
+  if ('error' in a) return soloTesto(`Prima nascita: ${a.error}`);
   const b = luogo(args.partner_location_id, args.partner_latitude, args.partner_longitude, args.partner_timezone);
-  if ('error' in b) return `Seconda nascita: ${b.error}`;
+  if ('error' in b) return soloTesto(`Seconda nascita: ${b.error}`);
   const residenzaId = numero(args.residence_location_id);
-  if (residenzaId !== undefined && Number.isNaN(residenzaId)) return 'residence_location_id deve essere un numero.';
+  if (residenzaId !== undefined && Number.isNaN(residenzaId)) return soloTesto('residence_location_id deve essere un numero.');
   const residenza = residenzaId === undefined ? null : resolvePlace({ location_id: residenzaId }, context);
-  if (residenza && 'error' in residenza) return `Residenza: ${residenza.error}`;
+  if (residenza && 'error' in residenza) return soloTesto(`Residenza: ${residenza.error}`);
 
   try {
     const options: ChartOptions = { houseSystem: 'placidus' };
@@ -821,15 +834,59 @@ function componiRelazione(
       ...(residenza ? { residence: { latitude: residenza.latitude } } : {}),
       houseSystem: 'koch',
     });
-    return letturaRelazioneDaIncollare({
-      primo: (a.label ? `Luogo di nascita: ${a.label}\n` : '') + formatChartCompact(temaA),
-      secondo: (b.label ? `Luogo di nascita: ${b.label}\n` : '') + formatChartCompact(temaB),
-      sinastria: formatSynastryCompact(temaA, temaB, computeSynastry(temaA, temaB, {})),
-      composito: (residenza?.label ? `Residenza: ${residenza.label}\n` : '') + formatCompositeCompact(temaA, temaB, composito),
-      davison: formatDavisonCompact(temaA, temaB, computeDavison(temaA, temaB, options)),
-    });
+    const synastry = computeSynastry(temaA, temaB, {});
+    const davison = computeDavison(temaA, temaB, options);
+
+    // I tre disegni, con le stesse scelte delle tavole: come la pagina e i tool
+    // draw_synastry_wheel, draw_composite_wheel e draw_davison_wheel.
+    const palette = paletteDi('chiaro');
+    const { collegamenti, immagini } = disegna([
+      {
+        nome: IMMAGINI_RELAZIONE.sinastria,
+        png: () => {
+          const bi = biRuotaSinastria(temaA, temaB, synastry, 'primo');
+          return ruotaPng(bi.chart, { anello: bi.anello, label: bi.label, palette, aspettiMinori: false, larghezza: LARGHEZZA_MCP });
+        },
+      },
+      {
+        nome: IMMAGINI_RELAZIONE.composito,
+        png: () => {
+          const figura = ruotaComposito(composito);
+          return ruotaPng(figura.chart, {
+            punti: figura.punti,
+            orientamento: 'cuspide',
+            label: figura.label,
+            palette,
+            aspettiMinori: false,
+            larghezza: LARGHEZZA_MCP,
+          });
+        },
+      },
+      {
+        nome: IMMAGINI_RELAZIONE.davison,
+        png: () => {
+          const figura = ruotaDavison(davison);
+          return ruotaPng(figura.chart, { label: figura.label, palette, aspettiMinori: false, larghezza: LARGHEZZA_MCP });
+        },
+      },
+    ]);
+
+    return {
+      testo: letturaRelazioneDaIncollare(
+        {
+          primo: (a.label ? `Luogo di nascita: ${a.label}\n` : '') + formatChartCompact(temaA),
+          secondo: (b.label ? `Luogo di nascita: ${b.label}\n` : '') + formatChartCompact(temaB),
+          sinastria: formatSynastryCompact(temaA, temaB, synastry),
+          composito:
+            (residenza?.label ? `Residenza: ${residenza.label}\n` : '') + formatCompositeCompact(temaA, temaB, composito),
+          davison: formatDavisonCompact(temaA, temaB, davison),
+        },
+        { collegamenti },
+      ),
+      immagini,
+    };
   } catch (error) {
-    return describeError(error);
+    return soloTesto(describeError(error));
   }
 }
 

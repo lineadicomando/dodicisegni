@@ -877,11 +877,14 @@ describe('i collegamenti di una relazione', () => {
       'DA DOVE VENGONO',
       '- Il tema della prima nascita (I): https://esempio.it/api/chart?date=1',
       '- Il tema di Davison: https://esempio.it/api/davison?d=1',
+      '- La bi-ruota della sinastria, I al centro (un disegno di dodicisegni, non di Davison): https://esempio.it/api/synastry/wheel?s=1&format=png&width=1200',
+      '- La ruota del composito, come la disegna Hand: https://esempio.it/api/composite/wheel?c=1&format=png',
+      '- La ruota del tema di Davison: https://esempio.it/api/davison/wheel?d=1&format=png',
       'PRIMA NASCITA (I)\nTEMA A',
     ].map((voce) => composto.indexOf(voce));
     expect(indici.every((indice) => indice > -1)).toBe(true);
     expect([...indici].sort((a, b) => a - b)).toEqual(indici);
     expect(composto).not.toContain('La pagina con lo stesso calcolo');
-    expect(composto).not.toContain('PNG');
+    expect(composto).toContain('per i dati fa fede la tabella');
   });
 });

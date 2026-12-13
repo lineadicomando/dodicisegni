@@ -8,6 +8,9 @@ import { GET as transiti } from '../routes/api/transits/+server';
 import { GET as attivi } from '../routes/api/transits/active/+server';
 import { GET as passaggi } from '../routes/api/transits/passages/+server';
 import { GET as biRuota } from '../routes/api/transits/wheel/+server';
+import { GET as biRuotaSinastria } from '../routes/api/synastry/wheel/+server';
+import { GET as ruotaComposito } from '../routes/api/composite/wheel/+server';
+import { GET as ruotaDavison } from '../routes/api/davison/wheel/+server';
 import { GET as ruota } from '../routes/api/chart/wheel/+server';
 import { GET as corso } from '../routes/api/horary/corso/+server';
 import { GET as figuraOraria } from '../routes/api/horary/figura/+server';
@@ -214,10 +217,17 @@ describe('collegamentiTransiti', () => {
 });
 
 describe('collegamentiRelazione', () => {
-  it('dà le cinque rotte dei dati, senza pagina né disegni', () => {
+  it('dà le cinque rotte dei dati e i tre disegni, senza pagina', () => {
     const c = collegamentiRelazione(ORIGINE, RELAZIONE)!;
     expect(c.pagina).toBeUndefined();
-    expect(c.immagini).toBeUndefined();
+    expect(c.immagini!.map(({ url }) => new URL(url!).pathname)).toEqual([
+      '/api/synastry/wheel',
+      '/api/composite/wheel',
+      '/api/davison/wheel',
+    ]);
+    // Ciascun disegno coi parametri della sua tavola: le orbite, la residenza.
+    expect(new URL(c.immagini![0]!.url!).searchParams.get('orbMajor')).toBe('3');
+    expect(new URL(c.immagini![1]!.url!).searchParams.get('residenceLatitude')).toBe('45.07');
     expect((c.dati as readonly { url: string }[]).map(({ url }) => new URL(url).pathname)).toEqual([
       '/api/chart',
       '/api/chart',
@@ -271,6 +281,9 @@ describe('gli indirizzi dei disegni', () => {
     '/api/horary/figura': figuraOraria,
     '/api/horary/corso': corso,
     '/api/transits/wheel': biRuota,
+    '/api/synastry/wheel': biRuotaSinastria,
+    '/api/composite/wheel': ruotaComposito,
+    '/api/davison/wheel': ruotaDavison,
   };
 
   it('rispondono con un PNG', async () => {
@@ -278,8 +291,9 @@ describe('gli indirizzi dei disegni', () => {
       ...collegamentiNatale(ORIGINE, NATO)!.immagini!,
       ...collegamentiOrari(ORIGINE, DOMANDA)!.immagini!,
       ...collegamentiTransiti(ORIGINE, { natale: NATO, quadro: QUADRO })!.immagini!,
+      ...collegamentiRelazione(ORIGINE, RELAZIONE)!.immagini!,
     ];
-    expect(immagini).toHaveLength(6);
+    expect(immagini).toHaveLength(9);
     for (const immagine of immagini) {
       const url = new URL(immagine.url!);
       const rotta = ROTTE[url.pathname];

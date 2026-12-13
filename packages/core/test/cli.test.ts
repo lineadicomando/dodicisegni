@@ -481,13 +481,25 @@ describe('--lettura con una relazione', () => {
     expect(out).toContain('CUSPIDI');
   });
 
-  it('con --origine porta una rotta dei dati per tavola, che il sito rilegge uguale', async () => {
+  it('con --origine porta una rotta dei dati per tavola e i tre disegni, che il sito rilegge uguali', async () => {
     const { out, codice } = await cli(
       ...NASCITA, ...PARTNER, '--davison', '--orbita-maggiori', '4', '--residenza-lat', '45', '--lettura', '--origine', 'https://esempio.it',
     );
     expect(codice).toBe(0);
     const indirizzi = [...out.matchAll(/https:\/\/esempio\.it\S*/g)].map(([url]) => new URL(url));
-    expect(indirizzi.map((url) => url.pathname)).toEqual(['/api/chart', '/api/chart', '/api/synastry', '/api/composite', '/api/davison']);
+    expect(indirizzi.map((url) => url.pathname)).toEqual([
+      '/api/chart',
+      '/api/chart',
+      '/api/synastry',
+      '/api/composite',
+      '/api/davison',
+      '/api/synastry/wheel',
+      '/api/composite/wheel',
+      '/api/davison/wheel',
+    ]);
+    // I disegni con le stesse scelte dei dati: le orbite, la residenza.
+    expect(indirizzi[5]!.searchParams.get('orbMajor')).toBe('4');
+    expect(indirizzi[6]!.searchParams.get('residenceLatitude')).toBe('45');
     expect(indirizzi[2]!.searchParams.get('orbMajor')).toBe('4');
     expect(indirizzi[3]!.searchParams.get('residenceLatitude')).toBe('45');
     expect(indirizzi[1]!.searchParams.get('date')).toBe(indirizzi[4]!.searchParams.get('partnerDate'));

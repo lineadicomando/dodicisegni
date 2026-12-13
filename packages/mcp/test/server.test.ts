@@ -733,10 +733,18 @@ describe('superficie MCP', () => {
         residence_location_id: String(ROMA_ID),
       },
     });
-    expect(result.messages).toHaveLength(1);
+    // Il testo, poi i tre disegni, ciascuno in un messaggio suo.
+    expect(result.messages).toHaveLength(4);
+    for (const messaggio of result.messages.slice(1)) {
+      expect(messaggio.content).toMatchObject({ type: 'image', mimeType: 'image/png' });
+    }
     const testo = testoDi(result.messages[0]?.content);
+    expect(testo).toContain('- La bi-ruota della sinastria, I al centro (un disegno di dodicisegni, non di Davison): allegata a questo messaggio');
+    expect(testo).toContain('- La ruota del composito, come la disegna Hand: allegata a questo messaggio');
+    expect(testo).toContain('- La ruota del tema di Davison: allegata a questo messaggio');
     const ordine = [
       'Il registro è attribuito',
+      'DA DOVE VENGONO QUESTI DATI',
       '\n\nPRIMA NASCITA (I)\n',
       '\n\nSECONDA NASCITA (II)\n',
       '\nSINASTRIA\n',
