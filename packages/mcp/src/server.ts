@@ -24,6 +24,7 @@ import {
   registerComputeTransits,
   registerDrawChartWheel,
   registerDrawHoraryCourse,
+  registerDrawCompositeWheel,
   registerDrawDavisonWheel,
   registerDrawHoraryFigure,
   registerDrawSynastryWheel,
@@ -110,6 +111,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerComputeSynastry(server, context);
   registerDrawSynastryWheel(server, context);
   registerDrawDavisonWheel(server, context);
+  registerDrawCompositeWheel(server, context);
   registerFindTransitPassages(server, context);
   registerFindActiveTransits(server, context);
   registerFindSkyEvents(server, context);

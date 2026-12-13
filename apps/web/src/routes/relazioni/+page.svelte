@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { CompositeChart, DavisonChart, NatalChart, Synastry } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
-  import { biRuotaSinastria, ruotaDavison, type LatoSinastria } from '@dodicisegni/ruota';
+  import { biRuotaSinastria, ruotaComposito, ruotaDavison, type LatoSinastria } from '@dodicisegni/ruota';
   import {
     fetchComposite,
     fetchDavison,
@@ -51,6 +51,9 @@
   let disegnoSinastria = $state<SVGSVGElement | null>(null);
   const biRuota = $derived(synastry && temi ? biRuotaSinastria(temi[0], temi[1], synastry, dentro) : null);
   let composite = $state<CompositeChart | null>(null);
+  const evidenzaComposito = new Evidenza();
+  let disegnoComposito = $state<SVGSVGElement | null>(null);
+  const figuraComposito = $derived(composite ? ruotaComposito(composite) : null);
   let davison = $state<DavisonChart | null>(null);
   const evidenzaDavison = new Evidenza();
   let disegnoDavison = $state<SVGSVGElement | null>(null);
@@ -262,6 +265,33 @@
       </section>
     {/if}
     <SynastryTables {synastry} />
+    {#if figuraComposito}
+      <section class="disegno" aria-labelledby="titolo-ruota-composito">
+        <h3 class="titolo-sezione" id="titolo-ruota-composito">La ruota del composito di Hand</h3>
+        <ChartWheel
+          chart={figuraComposito.chart}
+          punti={figuraComposito.punti}
+          orientamento="cuspide"
+          label={figuraComposito.label}
+          evidenza={evidenzaComposito}
+          bind:elemento={disegnoComposito}
+        />
+        <LegendaElementi />
+        <StrumentiDisegno
+          svg={disegnoComposito}
+          evidenza={evidenzaComposito}
+          nome={['composito', ...etichette]}
+          stampa={false}
+        />
+        <p class="suggerimento">
+          Come la disegna Hand (Figure 4, p. 18): la cuspide della prima a sinistra, che non è
+          l'Ascendente, e l'Ascendente composito come punto, AC. Oltre i 150° i punti medi sono due,
+          N il più vicino e F il più lontano, come Hand segna gli Ascendenti a p. 54. Senza la
+          residenza non ci sono case. Le cuspidi dal Medio Cielo lontano e le avvertenze stanno nella
+          tabella.
+        </p>
+      </section>
+    {/if}
     <CompositeTable {composite} />
     {#if figuraDavison}
       <section class="disegno" aria-labelledby="titolo-ruota-davison">

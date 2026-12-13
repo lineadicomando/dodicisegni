@@ -31,6 +31,7 @@ import {
   arcPath,
   natalPointLongitude,
   natalWheelPoints,
+  orientaRuota,
   polar,
   radiiFor,
   spread,
@@ -38,10 +39,16 @@ import {
   type AnelloEsterno,
   type PlacedPoint,
   type WheelChart,
+  type WheelPoint,
 } from './wheel.js';
 
 /** I punti dell'anello esterno che sono sigle e non glifi. */
-const SIGLE_ANGOLO: ReadonlySet<string> = new Set(['ascendente', 'medio-cielo']);
+const SIGLE_ANGOLO: ReadonlySet<string> = new Set([
+  'ascendente',
+  'medio-cielo',
+  'ascendente-lontano',
+  'medio-cielo-lontano',
+]);
 
 /** Ampiezza minima dell'arco di una congiunzione, in gradi. Vedi `ChartWheel`. */
 const CONJUNCTION_MIN_SPAN = 5;
@@ -88,6 +95,20 @@ export interface OpzioniDisegno {
    * (`biRuotaSinastria`). Prende il posto dei transiti, e non si somma a loro.
    */
   anello?: AnelloEsterno | null;
+  /**
+   * I punti da disegnare al posto dei corpi del tema: quelli del composito, coi
+   * punti medi lontani e l'Ascendente composito (`ruotaComposito`). Le linee
+   * restano ancorate ai corpi della carta.
+   */
+  punti?: readonly WheelPoint[] | null;
+  /**
+   * Su che cosa si orienta la ruota. `ascendente` (default): l'Ascendente a
+   * sinistra, e le sigle dei quattro assi. `cuspide`: la cuspide della prima a
+   * sinistra, e le sole sigle MC e IC sulle cuspidi della decima e della
+   * quarta. È il composito di Hand, dove l'Ascendente non è la cuspide della
+   * prima (Figure 4, p. 18) e chiamarla ASC direbbe il falso.
+   */
+  orientamento?: 'ascendente' | 'cuspide';
   /** Descrizione per chi non vede il disegno. */
   label?: string;
   /**
@@ -124,6 +145,8 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
     palette = CHIARA,
     transits = null,
     anello = null,
+    punti = null,
+    orientamento = 'ascendente',
     label: etichetta = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     aspettiMinori = true,
     antiscia = false,
@@ -132,10 +155,7 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
 
   const esterno = anello ?? (transits ? anelloDeiTransiti(transits) : null);
   const R = radiiFor(esterno !== null);
-  // Senza ora di nascita non esiste un Ascendente: si ripiega su 0° Ariete, e
-  // le case non vengono disegnate affatto.
-  const rotation = chart.angles?.ascendant ?? 0;
-  const hasHouses = chart.houses.length === 12 && chart.angles !== undefined;
+  const { rotation, hasHouses, assi } = orientaRuota(chart, orientamento);
 
   const xy = (longitude: number, radius: number) => polar(longitude, radius, rotation);
 
@@ -216,12 +236,6 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
       );
     }
 
-    const assi: readonly (readonly [string, number])[] = [
-      ['ASC', chart.angles!.ascendant],
-      ['MC', chart.angles!.midheaven],
-      ['DSC', chart.angles!.descendant],
-      ['IC', chart.angles!.imumCoeli],
-    ];
     for (const [sigla, longitude] of assi) {
       const posizione = xy(longitude, R.zodiacOuter + 14);
       pezzi.push(
@@ -304,13 +318,18 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
     }
   }
 
-  for (const posato of spread(natalWheelPoints(chart), R.separation)) {
+  for (const posato of spread(punti ?? natalWheelPoints(chart), R.separation)) {
     pezzi.push(
       ...corpo(posato, {
         xy,
         raggioGlifo: R.bodies,
         raggioTratto: [R.houses, R.bodies + 16],
-        corpoGlifo: posato.point.id === 'fortuna' ? CORPO.glifoPunto : CORPO.glifoCorpo,
+        corpoGlifo:
+          posato.point.id === 'fortuna'
+            ? CORPO.glifoPunto
+            : SIGLE_ANGOLO.has(posato.point.id)
+              ? CORPO.siglaAngolo
+              : CORPO.glifoCorpo,
         colore: palette.testo,
         coloreTratto: palette.quadranteForte,
         spessoreTratto: 1.5,
@@ -387,8 +406,9 @@ function corpo({ point, display }: PlacedPoint, o: OpzioniCorpo): string[] {
   const fuori = o.xy(point.longitude, o.raggioTratto[0]);
   const dentro = o.xy(point.longitude, o.raggioTratto[1]);
 
-  const marchio = point.retrograde
-    ? `<tspan dy="-7" font-size="${CORPO.retrogrado}" fill="${o.palette.testoTenue}">℞</tspan>`
+  const apice = point.retrograde ? '℞' : point.apice;
+  const marchio = apice
+    ? `<tspan dy="-7" font-size="${CORPO.retrogrado}" fill="${o.palette.testoTenue}">${esc(apice)}</tspan>`
     : '';
 
   return [

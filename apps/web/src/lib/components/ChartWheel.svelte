@@ -17,11 +17,13 @@
     arcPath,
     natalPointLongitude,
     natalWheelPoints,
+    orientaRuota,
     polar,
     radiiFor,
     spread,
     type AnelloEsterno,
     type WheelChart,
+    type WheelPoint,
   } from '@dodicisegni/ruota';
 
   interface Props {
@@ -38,6 +40,13 @@
      * suoi aspetti al tema di dentro.
      */
     anello?: AnelloEsterno | null;
+    /**
+     * I punti da disegnare al posto dei corpi del tema: quelli del composito
+     * (`ruotaComposito`), coi punti medi lontani. Come in `svg.ts`.
+     */
+    punti?: readonly WheelPoint[] | null;
+    /** Su che cosa si orienta la ruota: l'Ascendente, o la cuspide della prima (il composito). */
+    orientamento?: 'ascendente' | 'cuspide';
     /**
      * Il corpo isolato: gli aspetti che non lo toccano vengono attenuati.
      *
@@ -67,6 +76,8 @@
     chart,
     transits = null,
     anello = null,
+    punti = null,
+    orientamento = 'ascendente',
     evidenza,
     label = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
     elemento = $bindable(null),
@@ -105,6 +116,9 @@
    */
   const ATTENUATO = 0.7;
 
+  /** I punti che sono sigle (AC, MC) e non glifi: come `SIGLE_ANGOLO` in `svg.ts`. */
+  const SIGLE: ReadonlySet<string> = new Set(['ascendente', 'medio-cielo', 'ascendente-lontano', 'medio-cielo-lontano']);
+
   /** Chi sta fuori: i transiti, o l'anello dato. */
   const esterno = $derived(anello ?? (transits ? anelloDeiTransiti(transits) : null));
 
@@ -115,17 +129,18 @@
    *
    * Con un'ora di nascita nota è l'Ascendente, secondo la convenzione della
    * carta occidentale. Senza ora non esiste un Ascendente: si ripiega su 0°
-   * Ariete, e le case non vengono disegnate affatto.
+   * Ariete, e le case non vengono disegnate affatto. Nel composito è la
+   * cuspide della prima, che non è l'Ascendente (`orientaRuota`).
    */
-  const rotation = $derived(chart.angles?.ascendant ?? 0);
-
-  const hasHouses = $derived(chart.houses.length === 12 && chart.angles !== undefined);
+  const orientata = $derived(orientaRuota(chart, orientamento));
+  const rotation = $derived(orientata.rotation);
+  const hasHouses = $derived(orientata.hasHouses);
 
   function toXY(longitude: number, radius: number): { x: number; y: number } {
     return polar(longitude, radius, rotation);
   }
 
-  const placedBodies = $derived(spread(natalWheelPoints(chart), R.separation));
+  const placedBodies = $derived(spread(punti ?? natalWheelPoints(chart), R.separation));
   const placedTransits = $derived(esterno ? spread(esterno.punti, R.outerSeparation) : []);
 
   const antisciaPosati = $derived(antiscia && !esterno ? antisciaDi(chart) : []);
@@ -282,7 +297,7 @@
     {/each}
 
     <!-- Etichette degli assi -->
-    {#each [['ASC', chart.angles!.ascendant], ['MC', chart.angles!.midheaven], ['DSC', chart.angles!.descendant], ['IC', chart.angles!.imumCoeli]] as const as [label, longitude] (label)}
+    {#each orientata.assi as [label, longitude] (label)}
       {@const position = toXY(longitude, R.zodiacOuter + 14)}
       <text
         x={position.x}
@@ -420,7 +435,7 @@
           x={glyph.x}
           y={glyph.y}
           class="glifo-corpo glifo-transito"
-          class:glifo-sigla={point.id === 'ascendente' || point.id === 'medio-cielo'}
+          class:glifo-sigla={SIGLE.has(point.id)}
           text-anchor="middle"
           dominant-baseline="central"
         >
@@ -474,10 +489,14 @@
         y={glyph.y}
         class="glifo-corpo"
         class:glifo-punto={point.id === 'fortuna'}
+        class:glifo-sigla={SIGLE.has(point.id)}
         text-anchor="middle"
         dominant-baseline="central"
       >
-        {point.glyph}{#if point.retrograde}<tspan class="retrogrado" dy="-7">℞</tspan>{/if}
+        {point.glyph}{#if point.retrograde}<tspan class="retrogrado" dy="-7">℞</tspan>{:else if point.apice}<tspan
+            class="retrogrado"
+            dy="-7">{point.apice}</tspan
+          >{/if}
         <title>{point.label}</title>
       </text>
     </g>
@@ -523,7 +542,8 @@
 
   /* AC e MC del tema di fuori, nella bi-ruota della sinastria: due lettere, che
      alla misura di un glifo coprirebbero i vicini. Come `siglaAngolo` in `svg.ts`. */
-  .glifo-transito.glifo-sigla {
+  .glifo-transito.glifo-sigla,
+  .glifo-corpo.glifo-sigla {
     font-size: 16px;
   }
 
@@ -571,7 +591,8 @@
       font-size: 28px;
     }
 
-    .glifo-transito.glifo-sigla {
+    .glifo-transito.glifo-sigla,
+    .glifo-corpo.glifo-sigla {
       font-size: 21px;
     }
 

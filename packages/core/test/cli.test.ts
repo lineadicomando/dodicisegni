@@ -253,6 +253,15 @@ describe('la sinastria', () => {
 describe('il composito', () => {
   const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
 
+  it('salva la ruota del composito, orientata sulla cuspide della prima', async () => {
+    const file = join(cartella, 'composito.svg');
+    const { codice } = await cli(...NASCITA, '--composito', ...PARTNER, '--residenza-lat', '45', '--svg', file);
+    expect(codice).toBe(0);
+    const svg = readFileSync(file, 'utf8');
+    expect(svg).toContain('<title>Ruota del composito di Hand');
+    expect(svg).not.toContain('>ASC<');
+  });
+
   it('dà i punti medi e le case alla residenza', async () => {
     const { out, codice } = await cli(...NASCITA, '--composito', ...PARTNER, '--residenza-lat', '41.9');
     expect(codice).toBe(0);

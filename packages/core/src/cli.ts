@@ -10,6 +10,7 @@ import {
   lineaCorso,
   paletteDi,
   quadroSvg,
+  ruotaComposito,
   biRuotaSinastria,
   ruotaDavison,
   ruotaOraria,
@@ -435,6 +436,10 @@ Composito
   --residenza-lat <gradi>
                         La latitudine di dove la coppia vive: dà le case (Koch
                         se --houses non dice altro). Senza, niente case
+                        Con --svg o --png, la ruota del composito come la
+                        disegna Hand: orientata sulla cuspide della prima,
+                        l'Ascendente composito come punto, N e F i punti medi
+                        vicino e lontano oltre i 150°
 
 Tema di Davison
   --davison             Il tema di relazione di Davison (Synastry, 1983, cap.
@@ -1302,6 +1307,13 @@ function main(argv: string[]): number {
       return 0;
     }
     const composite = composito();
+    const figura = ruotaComposito(composite);
+    const scritto = scriviDisegno(figura.chart, values, {
+      punti: figura.punti,
+      orientamento: 'cuspide',
+      label: figura.label,
+    });
+    if (scritto !== null) return scritto;
     process.stdout.write(
       values.json
         ? `${JSON.stringify({ charts: [chart, secondo], composite }, null, 2)}\n`

@@ -1,6 +1,6 @@
 import { computeNatalChart, type BirthData, type ChartOptions, type LocalClock, type NatalChart } from '@dodicisegni/core';
 import { error } from '@sveltejs/kit';
-import { LUOGO_PARTNER, resolveOptionalPlace } from './place';
+import { LUOGO_PARTNER, LUOGO_RESIDENZA, resolveOptionalPlace } from './place';
 
 /**
  * La seconda nascita di `/api/synastry` e `/api/composite`: `partnerDate`,
@@ -54,4 +54,22 @@ export function readSynastryOrbs(parameters: URLSearchParams): Partial<Record<'m
     orbs[chiave] = numero;
   }
   return orbs;
+}
+
+/**
+ * La residenza della coppia, che dà le case del composito: `residenceLocationId`
+ * oppure `residenceLatitude`. Hand vuole la sola latitudine: una località la dà
+ * col nome, altrimenti basta il numero. `null` se non c'è.
+ */
+export function readResidence(parameters: URLSearchParams): { latitude: number; label?: string } | null {
+  if (parameters.get(LUOGO_RESIDENZA.locationId)) return resolveOptionalPlace(parameters, LUOGO_RESIDENZA);
+  const grezza = parameters.get('residenceLatitude');
+  if (grezza === null || grezza.trim() === '') return null;
+  const latitude = Number(grezza);
+  if (!Number.isFinite(latitude) || Math.abs(latitude) > 90) {
+    throw error(400, 'Valore di "residenceLatitude" non valido: atteso un numero fra -90 e 90.', {
+      code: 'COORDINATE_NON_VALIDE',
+    });
+  }
+  return { latitude };
 }

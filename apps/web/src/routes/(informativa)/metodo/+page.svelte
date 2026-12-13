@@ -569,6 +569,14 @@
   chiede altro. Hand non dà orbite.
 </p>
 
+<p>
+  La sua ruota è disegnata come la disegna Hand (Figure 4, p. 18): una ruota sola, con le cuspidi
+  dal Medio Cielo più vicino, orientata sulla cuspide della prima e non sull'Ascendente, che nel
+  composito sono due cose diverse. Per questo le sigle sono solo MC e IC, e l'Ascendente composito
+  è un punto, AC. Quando gli Ascendenti natali distano più di 150° Hand ne disegna due, segnati N
+  e F (p. 54); il sito fa lo stesso per ogni corpo che ha anche il punto medio lontano.
+</p>
+
 <h2 id="davison">Il tema di Davison</h2>
 
 <p>

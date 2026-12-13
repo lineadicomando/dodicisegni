@@ -51,6 +51,7 @@ const COMANDI = {
   ],
   '--composito': [
     ...TEMA,
+    ...DISEGNO,
     'composito',
     'partner-date',
     'partner-time',

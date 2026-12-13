@@ -102,6 +102,7 @@ import {
   figuraOraria,
   lineaCorso,
   paletteDi,
+  ruotaComposito,
   ruotaDavison,
   ruotaOraria,
   ETICHETTA_RUOTA_ORARIA,
@@ -3313,8 +3314,8 @@ export function registerDrawDavisonWheel(server: McpServer, context: ToolContext
         'una figura vera e si disegna come una natale. Sta a compute_davison come draw_chart_wheel sta a ' +
         'compute_natal_chart: si chiama dopo e non al posto suo, con gli STESSI parametri, perché **un disegno ' +
         'non contiene le avvertenze del calcolo** né i passi del metodo (luogo medio, istante medio, minuti ' +
-        "di correzione). Con un'ora di nascita ignota la figura non ha case: non inventarla. Per i due temi a " +
-        "confronto c'è draw_synastry_wheel.",
+        "di correzione). Con un'ora di nascita ignota la figura non ha case: non inventarla. Per i punti medi " +
+        "di Hand c'è draw_composite_wheel, per i due temi a confronto draw_synastry_wheel.",
       inputSchema: {
         ...COPPIA_SCHEMA,
         house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Come in compute_davison. Default: placidus, quello di Davison.'),
@@ -3347,6 +3348,80 @@ export function registerDrawDavisonWheel(server: McpServer, context: ToolContext
           png,
           `Ruota del tema di Davison — ${coppiaDi(luoghi, primo, secondo)}.${senzaCase} I passi del metodo e le ` +
             'avvertenze stanno in compute_davison.',
+        );
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerDrawCompositeWheel(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'draw_composite_wheel',
+    {
+      title: 'Disegna la ruota del composito di Hand',
+      description:
+        'Restituisce il composito dei punti medi di Hand (Planets in Composite, 1975) come IMMAGINE, come lo ' +
+        'disegna lui (Figure 4, p. 18): una ruota sola con le case dalla residenza, ORIENTATA SULLA CUSPIDE ' +
+        "DELLA PRIMA, che non è l'Ascendente: le sigle sono solo MC e IC, e l'Ascendente composito è un punto, " +
+        'AC. Oltre i 150° i punti medi sono due, N il più vicino e F il più lontano, come Hand segna gli ' +
+        'Ascendenti a p. 54, e qui per ogni corpo. Niente retrogradi. Le linee sono gli aspetti fra i punti ' +
+        'medi più vicini. Sta a compute_composite come draw_chart_wheel sta a compute_natal_chart: si chiama ' +
+        'dopo e non al posto suo, con gli STESSI parametri, perché **un disegno non contiene le avvertenze del ' +
+        'calcolo** né le cuspidi dal Medio Cielo lontano. Le case vogliono la residenza della coppia: senza, ' +
+        'la ruota non ne ha, e non va presa da uno dei luoghi di nascita.',
+      inputSchema: {
+        ...COPPIA_SCHEMA,
+        residence_location_id: z.number().int().optional().describe('Dove la coppia vive, da search_location: dà le case. FACOLTATIVO.'),
+        residence_latitude: z.number().min(-90).max(90).optional().describe('In alternativa: la sola latitudine della residenza.'),
+        house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Come in compute_composite. Default: koch, quello degli esempi di Hand.'),
+        minor_aspects: z.boolean().optional().describe('Disegna anche gli aspetti minori. Default: false.'),
+        ...ORB_CONVENTION_SCHEMA,
+        ...DISEGNO_SCHEMA,
+      },
+    },
+    async (args) => {
+      try {
+        const temi = dueTemi(args, context, {});
+        if ('error' in temi) return fail(temi.error);
+        const { primo, secondo, luoghi } = temi;
+
+        let residenza: { latitude: number; label?: string } | undefined;
+        if (args.residence_location_id !== undefined) {
+          const r = resolvePlace({ location_id: args.residence_location_id }, context);
+          if ('error' in r) return fail(`Residenza: ${r.error}`);
+          residenza = { latitude: r.latitude, ...(r.label ? { label: r.label } : {}) };
+        } else if (args.residence_latitude !== undefined) {
+          residenza = { latitude: args.residence_latitude };
+        }
+
+        const composite = computeComposite(primo, secondo, {
+          ...(residenza ? { residence: { latitude: residenza.latitude } } : {}),
+          houseSystem: args.house_system ?? 'koch',
+          ...(args.orb_convention ? { orbConvention: args.orb_convention } : {}),
+          minorAspects: args.minor_aspects ?? false,
+        });
+        const figura = ruotaComposito(composite);
+        const png = ruotaPng(figura.chart, {
+          punti: figura.punti,
+          orientamento: 'cuspide',
+          label: figura.label,
+          aspettiMinori: args.minor_aspects ?? false,
+          palette: paletteDi(args.theme ?? 'chiaro'),
+          larghezza: args.width ?? LARGHEZZA_MCP,
+        });
+        const senzaCase =
+          figura.chart.houses.length === 0
+            ? composite.midheaven
+              ? ' Senza la residenza la ruota non ha case: il Medio Cielo è un punto.'
+              : " Manca un'ora di nascita: niente Medio Cielo, Ascendente né case."
+            : '';
+        return immagine(
+          png,
+          `Ruota del composito di Hand — ${coppiaDi(luoghi, primo, secondo)}${
+            residenza?.label ? `; residenza: ${residenza.label}` : ''
+          }.${senzaCase} Le avvertenze stanno in compute_composite.`,
         );
       } catch (error) {
         return fail(describeError(error));

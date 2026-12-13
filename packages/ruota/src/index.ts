@@ -15,6 +15,7 @@
  * deve avere modo di incontrarlo.
  */
 
+export * from './composito.js';
 export * from './corso.js';
 export * from './corso-svg.js';
 export * from './davison.js';

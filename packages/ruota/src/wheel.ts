@@ -221,6 +221,12 @@ export interface WheelPoint {
   /** Longitudine vera: trattini e linee degli aspetti restano ancorati a questa. */
   longitude: number;
   retrograde: boolean;
+  /**
+   * Una lettera piccola accanto al glifo, dove starebbe il ℞: N e F per il punto
+   * medio più vicino e per il più lontano del composito, come li scrive Hand
+   * (p. 54). Non la porta nessun altro disegno.
+   */
+  apice?: string;
   /** Descrizione a parole, per chi non vede il disegno. */
   label: string;
 }
@@ -297,6 +303,45 @@ function fromWidestGap(sorted: readonly WheelPoint[]): WheelPoint[] {
 
 function normalize360(degrees: number): number {
   return ((degrees % 360) + 360) % 360;
+}
+
+/**
+ * Dove sta la sinistra della ruota, se le case si disegnano, e le sigle degli
+ * assi. La condividono il file e la pagina (`ChartWheel`), che non devono
+ * divergere.
+ */
+export function orientaRuota(
+  chart: WheelChart,
+  orientamento: 'ascendente' | 'cuspide',
+): { rotation: number; hasHouses: boolean; assi: readonly (readonly [string, number])[] } {
+  const dodici = chart.houses.length === 12;
+  if (orientamento === 'cuspide') {
+    // Senza case la ruota ripiega su 0° Ariete, come un tema senza ora.
+    if (!dodici) return { rotation: 0, hasHouses: false, assi: [] };
+    return {
+      rotation: chart.houses[0]!.longitude,
+      hasHouses: true,
+      assi: [
+        ['MC', chart.houses[9]!.longitude],
+        ['IC', chart.houses[3]!.longitude],
+      ],
+    };
+  }
+  // Senza ora di nascita non esiste un Ascendente: si ripiega su 0° Ariete, e
+  // le case non vengono disegnate affatto.
+  if (!dodici || chart.angles === undefined) {
+    return { rotation: chart.angles?.ascendant ?? 0, hasHouses: false, assi: [] };
+  }
+  return {
+    rotation: chart.angles.ascendant,
+    hasHouses: true,
+    assi: [
+      ['ASC', chart.angles.ascendant],
+      ['MC', chart.angles.midheaven],
+      ['DSC', chart.angles.descendant],
+      ['IC', chart.angles.imumCoeli],
+    ],
+  };
 }
 
 /** I corpi della carta, con la Parte di Fortuna se è stata calcolata. */

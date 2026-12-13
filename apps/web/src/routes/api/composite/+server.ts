@@ -1,10 +1,9 @@
 import { computeComposite, computeNatalChart, formatCompositeCompact } from '@dodicisegni/core';
-import { error } from '@sveltejs/kit';
 import { placeLabel, readBirth, readChartOptions } from '#lib/server/birth.js';
 import { toHttpError } from '#lib/server/errors.js';
 import { readFormat, testo } from '#lib/server/formato.js';
-import { isHttpError, LUOGO_RESIDENZA, resolveOptionalPlace } from '#lib/server/place.js';
-import { readPartner } from '#lib/server/partner.js';
+import { isHttpError } from '#lib/server/place.js';
+import { readPartner, readResidence } from '#lib/server/partner.js';
 import type { RequestHandler } from './$types';
 
 /**
@@ -40,22 +39,7 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
 
     const { chart: secondo, label: etichettaPartner } = readPartner(parameters, options);
 
-    // Hand vuole la sola latitudine: una località la dà col nome, altrimenti basta `residenceLatitude`.
-    let residenza: { latitude: number; label?: string } | null = null;
-    if (parameters.get(LUOGO_RESIDENZA.locationId)) {
-      residenza = resolveOptionalPlace(parameters, LUOGO_RESIDENZA);
-    } else {
-      const grezza = parameters.get('residenceLatitude');
-      if (grezza !== null && grezza.trim() !== '') {
-        const latitude = Number(grezza);
-        if (!Number.isFinite(latitude) || Math.abs(latitude) > 90) {
-          throw error(400, 'Valore di "residenceLatitude" non valido: atteso un numero fra -90 e 90.', {
-            code: 'COORDINATE_NON_VALIDE',
-          });
-        }
-        residenza = { latitude };
-      }
-    }
+    const residenza = readResidence(parameters);
     const composite = computeComposite(primo, secondo, {
       ...(residenza ? { residence: { latitude: residenza.latitude } } : {}),
       houseSystem: parameters.get('houseSystem') ? options.houseSystem! : 'koch',

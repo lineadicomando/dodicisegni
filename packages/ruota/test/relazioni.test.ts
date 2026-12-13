@@ -122,3 +122,72 @@ describe('la ruota di Davison', () => {
     expect(svg).toContain(`x="${Math.round(mc.x * 100) / 100}" y="${Math.round(mc.y * 100) / 100}"`);
   });
 });
+
+describe('la ruota del composito di Hand', async () => {
+  const { computeComposite, computeNatalChart: tema } = await import('@dodicisegni/core');
+  const { ruotaComposito } = await import('../src/composito.js');
+  const { polar, radiiFor } = await import('../src/wheel.js');
+
+  // I Windsor come li dà Hand (p. 54), con una residenza qualsiasi: le case di
+  // p. 54 non dicono da quale latitudine vengono.
+  const duca = tema({ date: '1894-06-23', time: '22:00', timezone: 'UTC', latitude: gm(51, 26), longitude: -gm(0, 16) });
+  const duchessa = tema({ date: '1896-06-19', time: '05:30', timezone: 'Etc/GMT+5', latitude: gm(39, 15), longitude: -gm(76, 41) });
+  const composito = computeComposite(duca, duchessa, { residence: { latitude: 48.85 } });
+  const { chart, punti, label } = ruotaComposito(composito);
+  const svg = ruotaSvg(chart, { punti, orientamento: 'cuspide', label });
+
+  it('mette a sinistra la cuspide della prima, e non scrive ASC né DSC', () => {
+    expect(svg).toContain('<title>Ruota del composito di Hand');
+    expect(svg).not.toContain('>ASC<');
+    expect(svg).not.toContain('>DSC<');
+    const R = radiiFor(false);
+    const mc = polar(composito.houses[9]!.longitude, R.zodiacOuter + 14, composito.houses[0]!.longitude);
+    expect(svg).toContain(`x="${Math.round(mc.x * 100) / 100}" y="${Math.round(mc.y * 100) / 100}"`);
+    expect(svg).toContain('>MC<');
+    // Il Medio Cielo di p. 54: 25°54' Capricorno.
+    expect(composito.houses[9]!.longitude).toBeCloseTo(270 + 25 + 54 / 60, 1);
+  });
+
+  it('disegna i due Ascendenti compositi, N e F, oltre i 150° (p. 54)', () => {
+    const ac = punti.filter((p) => p.glyph === 'AC');
+    expect(ac.map((p) => p.apice)).toEqual(['N', 'F']);
+    // «comp asc. 21°♈00'N» e «comp. asc. 21°♎00'F».
+    expect(ac[0]!.longitude).toBeCloseTo(21, 0);
+    expect(ac[1]!.longitude).toBeCloseTo(201, 0);
+    expect(svg).toContain('>AC<tspan dy="-7"');
+    expect(svg).toContain('>F</tspan><title>Ascendente composito, punto medio più lontano');
+  });
+
+  it('disegna il punto lontano anche dei corpi, e il Medio Cielo lontano come punto', () => {
+    const lontani = computeComposite(
+      tema({ date: '1950-01-01', time: '12:00', timezone: 'UTC', latitude: 45, longitude: 9 }),
+      tema({ date: '1950-07-05', time: '00:00', timezone: 'UTC', latitude: 45, longitude: 9 }),
+      { residence: { latitude: 45 } },
+    );
+    const conLontano = lontani.bodies.filter((p) => p.farther);
+    expect(conLontano.length).toBeGreaterThan(0);
+    const r = ruotaComposito(lontani);
+    for (const p of conLontano) {
+      expect(r.punti.find((q) => q.id === p.id)?.apice).toBe('N');
+      expect(r.punti.find((q) => q.id === `${p.id}-lontano`)?.longitude).toBe(p.farther!.longitude);
+    }
+    expect(r.punti.some((q) => q.id === 'medio-cielo')).toBe(false);
+    expect(r.punti.some((q) => q.id === 'medio-cielo-lontano')).toBe(lontani.midheaven!.farther !== undefined);
+  });
+
+  it('non segna retrogradi, e tira le linee degli aspetti fra i punti medi', () => {
+    expect(svg).not.toContain('℞');
+    const senza = ruotaSvg({ ...chart, aspects: [] }, { punti, orientamento: 'cuspide' });
+    const linee = (s: string) => s.split('stroke-opacity').length;
+    expect(linee(svg) - linee(senza)).toBe(composito.aspects.length);
+  });
+
+  it('senza residenza non ha case, e il Medio Cielo diventa un punto', () => {
+    const senzaCase = computeComposite(duca, duchessa);
+    const r = ruotaComposito(senzaCase);
+    const s = ruotaSvg(r.chart, { punti: r.punti, orientamento: 'cuspide' });
+    expect(s).not.toContain('>MC<tspan');
+    expect(r.punti.find((p) => p.id === 'medio-cielo')?.glyph).toBe('MC');
+    expect(s).not.toContain('>IC<');
+  });
+});

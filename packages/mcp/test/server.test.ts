@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i ventiquattro tool con descrizione e schema', async () => {
+  it('espone i venticinque tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -145,7 +145,8 @@ describe('superficie MCP', () => {
     expect(names).toContain('compute_davison');
     expect(names).toContain('draw_synastry_wheel');
     expect(names).toContain('draw_davison_wheel');
-    expect(names).toHaveLength(24);
+    expect(names).toContain('draw_composite_wheel');
+    expect(names).toHaveLength(25);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -1229,6 +1230,30 @@ describe('draw_davison_wheel', () => {
   });
 });
 
+describe('draw_composite_wheel', () => {
+  const COPPIA = {
+    date: '1968-03-12', time: '14:30', location_id: ROMA_ID,
+    partner_date: '1975-07-20', partner_time: '06:15', partner_location_id: ROMA_ID,
+  };
+
+  it('dice come la disegna Hand, e che viene dopo i dati', async () => {
+    const { tools } = await client.listTools();
+    const tool = tools.find((t) => t.name === 'draw_composite_wheel');
+    expect(tool?.description).toMatch(/compute_composite/);
+    expect(tool?.description).toMatch(/avvertenze/);
+    expect(tool?.description).toMatch(/CUSPIDE DELLA PRIMA/);
+    expect(tool?.description).toMatch(/N il più vicino e F il più lontano/);
+  });
+
+  it('disegna la ruota con la residenza, e dice quando non ha case', async () => {
+    const con = await client.callTool({ name: 'draw_composite_wheel', arguments: { ...COPPIA, residence_location_id: ROMA_ID, width: 300 } });
+    expect(imageOf(con)?.mimeType).toBe('image/png');
+    expect(textOf(con)).toMatch(/^Ruota del composito di Hand — I: 1968-03-12 14:30, Roma.*residenza: Roma/);
+    const senza = await client.callTool({ name: 'draw_composite_wheel', arguments: { ...COPPIA, width: 300 } });
+    expect(textOf(senza)).toMatch(/Senza la residenza la ruota non ha case/);
+  });
+});
+
 describe('draw_chart_wheel', () => {
   it('restituisce un PNG vero, non un SVG travestito', async () => {
     const result = await client.callTool({
@@ -2224,7 +2249,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
 
   it('la ruota e il quadro accettano le stesse larghezze', async () => {
     const { tools } = await client.listTools();
-    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure', 'draw_horary_course', 'draw_synastry_wheel', 'draw_davison_wheel'].map((nome) => {
+    const limiti = ['draw_chart_wheel', 'draw_jyotisha_chart', 'draw_horary_figure', 'draw_horary_course', 'draw_synastry_wheel', 'draw_davison_wheel', 'draw_composite_wheel'].map((nome) => {
       const width = (tools.find((tool) => tool.name === nome)!.inputSchema.properties as Record<string, { minimum: number; maximum: number }>).width!;
       return [width.minimum, width.maximum];
     });
@@ -2234,6 +2259,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
     expect(limiti[0]).toEqual(limiti[3]);
     expect(limiti[0]).toEqual(limiti[4]);
     expect(limiti[0]).toEqual(limiti[5]);
+    expect(limiti[0]).toEqual(limiti[6]);
     expect(limiti[0]).toEqual([200, 4000]);
   });
 
