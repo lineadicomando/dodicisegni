@@ -21,6 +21,7 @@ pannello è la voce 23 del suo `TODO.md`.
   rivoluzioni di Morin, `returnSchool=morin` su `/api/returns`, `RIVOLUZIONI_MORIN` e l'argomento
   `school` di `lettura_rivoluzione` (0.54.3); `/api/returns` senza `houseSystem` domifica con
   `regiomontano`, non con Placidus (0.55.0); su `/api/profections` l'anno diviso fra due signori di
-  p. 727, `lordOfYear.division` (0.56.0).
+  p. 727, `lordOfYear.division` (0.56.0); i lotti di Valente (`demone` fra i punti) e il suo mese,
+  giorno e ora, `valens.subdivisions` e `monthSign`, `daySign`, `hourSign` (0.57.0).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.

@@ -201,7 +201,14 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
   ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno (p. 720), e
   accanto l'anno diviso di p. 727 coi giorni dal ritorno del Sole, alla misura delle dirette (voce 81); ⊗ di Lilly
-  Asc + ☽ − ☉ sempre (p. 144). In Valente niente lotti finché non se ne leggono le formule (72); gli
+  Asc + ☽ − ☉ sempre (p. 144). In Valente i lotti sono la Fortuna e il Demone con le sue formule
+  (III.14, II.22: la Fortuna notturna segue la Luna sopra o sotto la terra, misurata sull'eclittica
+  come la setta); Eros e Ananke fuori, espunti da Pingree (IV.25, p. 192; scelta del proprietario,
+  voce 72). Il mese, il giorno e l'ora di IV.28-29 dal testo di Pingree, nominati come scuola di
+  Ermeia: il mese alla lettera, dal luminare di transito a quello natale (arretra); il giorno sono i
+  giorni di 24 ore dall'istante di nascita, tolte le dozzine, dal segno del mese (il primo giorno va
+  al segno del mese, come il primo anno al segno di partenza); le ore uguali, a due a due dall'ora
+  natale; sizigia prenatale ed età della Luna (§§ 3-4) non calcolate (voce 72). Gli
   angoli sono quattro (IV.11, p. 175), Discendente e Fondo Cielo i segni opposti ad Ascendente e Medio
   Cielo (il Medio Cielo per grado, come prima); la scelta del punto secondo la domanda (rr. 34-37) non
   si fa: si danno tutti.

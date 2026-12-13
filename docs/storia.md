@@ -90,6 +90,7 @@ porta il nome del file.
 | 77, `77-lettura-dei-transiti.md` | `29e5b71` |
 | 84, `84-rivoluzioni-di-morin.md`, e 80, `80-giudizio-della-lunare-di-morin.md` | `a2f0cab` |
 | 81, `81-due-signori-dell-anno.md` | `0aab892` |
+| 72, `72-mensili-di-valente.md` | `02e63b1` |
 
 ## Le versioni
 

@@ -17,6 +17,17 @@ vecchie, in `docs/archivio/`:
 | `sessioni-6-dicembre-2026.md` | 6-7 dicembre: voci 66-70 e 74, dalla 0.44.1 alla 0.47.1, l'apertura delle 75-77 e le fonti di 72, 73 e 77 |
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 
+- **13 dicembre 2026, voce 72; 0.57.0 (non in rete).** Letti sull'immagine Pingree p. 165 (IV.11 §
+  32, i quattro lotti) e pp. 194-195 (IV.28-29). Le quadre sono espunzioni: la prefazione non lo dice,
+  l'apparato sì (quelle di Kroll segnate «secl. Kroll», le altre di Pingree). Il proprietario lascia
+  fuori Eros e Ananke; Fortuna e Demone entrano con le formule di Valente. Il mese alla lettera, dal
+  luminare di transito al natale, anche se arretra: Pingree, Kroll e Riley dicono così; la Luna
+  notturna è una correzione di Pingree («13 τοῦ παροδικοῦ ἡλίου S»), dichiarata. Pingree espunge il
+  «¼» e il conto dalla Luna natale che Kroll e Riley tengono: col calendario alessandrino gli
+  intercalari si aggiungono a parte, e anni × 5 + giorni + intercalari sono i giorni passati dalla
+  nascita. Rifatto a mano su Napoli 1968 al 13 dicembre 2026: 58 × 5 + 275 + 14 = 579, resto 3, come il
+  motore. Le ore le ha volute il proprietario, uguali e dall'ora natale. Il fascicolo canonico
+  cambia (la fonte e la nota di Valente): la seconda cifra, non la terza che la voce prevedeva.
 - **13 dicembre 2026, voce 81; 0.56.0 (in rete nella sessione).** Riletta sull'immagine p. 727, e p. 722 per la tavola dei
   giorni, che conta il compleanno come primo giorno. Le due regole di Lilly sui signori dell'anno
   stanno accanto, nessuna predefinita: `lords` (p. 720) e `division` (p. 727), che divide l'anno coi

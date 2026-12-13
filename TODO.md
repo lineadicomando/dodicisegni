@@ -7,20 +7,21 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 13 dicembre 2026: **0.56.0** (tag `v0.56.0`), su `origin` e **in rete**, anche nel servizio
-`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git
-status -sb` deve dire `main` allineato a `origin`; altro è lavoro lasciato a metà. Il paragrafo
-delle profezioni in `/metodo`, con la regola di p. 727, è su `origin` ma non ancora in rete: arriva
-col prossimo deploy, senza cambiare versione.
+Al 13 dicembre 2026: **0.57.0** (tag `v0.57.0`), solo locale: né su `origin` né in rete, dove
+resta la **0.56.0**, anche nel servizio `motore`. Push e deploy li chiede il proprietario
+(`CLAUDE.local.md`); fino ad allora `git status -sb` dice `main` avanti a `origin`, e altro è lavoro
+lasciato a metà. Col prossimo deploy arriva anche il paragrafo delle profezioni in `/metodo` con la
+regola di p. 727, che è già su `origin`.
 
-Nessuna voce in corso. Le ultime chiuse: 81 (i due signori dell'anno di p. 727, 0.56.0), 84 e 80
+Nessuna voce in corso. Le ultime chiuse: 72 (il mese, il giorno e l'ora di Valente e i suoi lotti,
+0.57.0), 81 (i due signori dell'anno di p. 727, 0.56.0), 84 e 80
 (il giudizio delle rivoluzioni di Morin, 0.54.3), 77 (il prompt dei transiti, 0.54.2); le altre in
 `docs/storia.md`. Fuori dalle voci, la 0.55.0: le rivoluzioni partono da Regiomontano.
 
 **Da dove si riprende**: ogni voce comincia leggendo sulle immagini le pagine che indica
 (`texts/INDICE.md`); per i prompt prima `docs/decisioni.md`, *I prompt per un'AI*. L'ordine:
 
-1. la **72** e la **73**, piccole;
+1. la **73**, piccola;
 2. l'allineamento di dodicicase;
 3. l'**85**, gli indirizzi nei prompt che non li hanno;
 4. l'**86**, da valutare: i disegni delle relazioni;
@@ -36,7 +37,6 @@ Nessuna voce in corso. Le ultime chiuse: 81 (i due signori dell'anno di p. 727, 
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 72. Le profezioni mensili e diurne di Valente | `72-mensili-di-valente.md` | bassa | piccola | terza | da leggere Pingree, IV.11 e IV.28-29; Eros e Ananke espunti (p. 192) |
 | 73. La rivoluzione siderale | `73-rivoluzione-siderale.md` | bassa | piccola | terza | da leggere Bradley, cap. 2 |
 | 85. Gli indirizzi in tutti i prompt | `85-indirizzi-in-tutti-i-prompt.md` | bassa | media | seconda | da fare: transiti e relazioni, poi i disegni delle rivoluzioni; gli agenti li danno a chi legge, e va bene |
 | 86. I disegni delle relazioni | `86-disegni-delle-relazioni.md` | bassa | da valutare | terza | da valutare: carte relazionali in uso comune (bi-ruota della sinastria, composito, Davison) o grafici rielaborati dai tradizionali |
