@@ -18,6 +18,19 @@ vecchie, in `docs/archivio/`:
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 | `sessioni-11-12-dicembre-2026.md` | voci 84 e 80 (0.54.3), e la 0.55.0 fuori dalle voci |
 
+- **13 dicembre 2026, voce 86; dalla 0.58.1 alla 0.59.0 (non in rete).** Lo studio, letto sulle
+  immagini: Davison disegna due ruote natali separate e il tema di relazione come una natale (pp.
+  252-253, 264, 273, 290), i contatti in tabelle (pp. 266-267, 272-273); Hand una ruota sola del
+  composito con «Comp. Asc.» come punto (p. 18) e due Ascendenti N e F oltre i 150° (pp. 54-55);
+  Tolomeo IV.5 niente. Il proprietario ha scelto l'ordine bi-ruota, Davison, composito, tre tool, i
+  disegni nel prompt, e il punto lontano anche per i corpi. In `ruota` l'anello esterno è generico
+  (`AnelloEsterno`; i transiti disegnano byte per byte come prima, provato) e la ruota ha `punti`,
+  `orientamento` e l'`apice` dei punti. Le prove: le case in cui la bi-ruota disegna i corpi di fuori
+  sono quelle di `overlays`, nei due versi (Windsor); la ruota di Davison dei Windsor ha gli assi di
+  p. 264; il composito dei Windsor dai dati di Hand dà MC 25°54' ♑ e AC 21° ♈ N e 21° ♎ F come p. 54,
+  con Venere e Plutone che sorgono nella prima. Le tre sezioni di `/relazioni` provate a 360 punti,
+  chiaro e scuro, senza scorrimento di lato. A 360 punti la sigla MC del tema esterno può toccare il
+  glifo vicino nell'anello (i glifi crescono, la separazione no): resta aperto, come per i transiti.
 - **13 dicembre 2026, voce 85; 0.58.0 (in rete nella sessione).** Il proprietario ha scelto per le Relazioni i
   soli indirizzi dei dati, cinque rotte senza pagina né disegni, e per le Rivoluzioni di lasciarle
   senza disegni. `Collegamenti.dati` accetta un elenco nominato; `collegamentiTransiti` e

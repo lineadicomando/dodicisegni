@@ -214,6 +214,14 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   Tolomeo per segno sui luminari; Davison con le sue orbite (3°, +2° coi luminari), cambiabili e
   dichiarate; composito di Hand (Koch di default, latitudine della residenza); tema di Davison del suo
   *Synastry* (1983, cap. 9) e nessuna variante senza autore.
+- **I disegni delle relazioni** (voce 86, 0.58.1-0.59.0). Nessuno dei tre autori disegna una
+  bi-ruota: Davison due ruote separate e tabelle (pp. 252-253, 266-267), Hand una ruota sola del
+  composito (Figure 4, p. 18), Tolomeo niente. Il proprietario ha scelto la bi-ruota della sinastria
+  (nostra, e detta tale: solo i dati di Davison, interaspetti e case dell'altro, il centro a scelta,
+  niente Tolomeo), la ruota di Davison come una natale, la ruota del composito come Hand (orientata
+  sulla cuspide della prima, sigle solo MC e IC, AC come punto, N e F oltre i 150° **anche per i
+  corpi**, una serie di cuspidi), tre tool `draw_*`, i tre disegni nel prompt. Fuori i luminari di
+  Tolomeo e le case dell'altro come disegno a sé.
 
 ## Il Jyotisha
 

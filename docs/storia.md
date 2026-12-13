@@ -93,6 +93,7 @@ porta il nome del file.
 | 72, `72-mensili-di-valente.md` | `02e63b1` |
 | 73, `73-rivoluzione-siderale.md` | `8c3f32f` |
 | 85, `85-indirizzi-in-tutti-i-prompt.md` | `e851ccb` |
+| 86, `86-disegni-delle-relazioni.md` | `ad77be7` |
 
 ## Le versioni
 
