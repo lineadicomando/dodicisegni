@@ -18,6 +18,15 @@ vecchie, in `docs/archivio/`:
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 | `sessioni-11-12-dicembre-2026.md` | voci 84 e 80 (0.54.3), e la 0.55.0 fuori dalle voci |
 
+- **13 dicembre 2026, voce 85; 0.58.0 (non in rete).** Il proprietario ha scelto per le Relazioni i
+  soli indirizzi dei dati, cinque rotte senza pagina né disegni, e per le Rivoluzioni di lasciarle
+  senza disegni. `Collegamenti.dati` accetta un elenco nominato; `collegamentiTransiti` e
+  `collegamentiRelazione` in `lettura`, `parametriDellaCoppia` in `core` (riletto da `readPartner`
+  nella prova di `indirizzi.test.ts`). Sul sito le tavole dei transiti scelgono da sé dodici o tre
+  mesi di passaggi, e `StrumentiLettura` compone gli indirizzi dopo averle ricevute. Una prova del
+  web chiama con ogni indirizzo dei transiti e delle relazioni la sua rotta e vuole un 200, e la
+  bi-ruota dà un PNG. Non provato a mano sul sito in rete: da `localhost` gli indirizzi non ci sono
+  per costruzione; si prova dopo il deploy, copiando il prompt da `/transiti` e `/relazioni`.
 - **13 dicembre 2026, voce 73; 0.57.1 (in rete nella sessione).** Letto sulle immagini Bradley, *Solar and Lunar Returns*, cap. 2
   (pp. 18-27), p. 85 e pp. 116-117; trascritto. P. 85 non dà la regola del luogo: Freud è eretto a
   Londra senza dirlo regola. Il proprietario ha scelto solo Fagan/Bradley, Campano come default e il

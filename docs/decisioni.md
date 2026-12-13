@@ -362,9 +362,21 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   Gli indirizzi li compone `collegamenti.ts` di `lettura` (sito e `--origine` della CLI): tolti
   `localhost`, le reti private e i nomi di casa; la figura natale solo con l'ora, tropicale e Lilly;
   l'oraria solo con l'istante fissato; la pagina solo con `locationId`. In MCP le immagini si
-  allegano. `robots.txt` apre `/api/chart`, `/api/horary` e `/api/returns` ai soli agenti su
-  richiesta (`AGENTI_SU_RICHIESTA` in `seo.ts`): aprirne un'altra muove la seconda cifra. Che un
-  agente proponga gli indirizzi invece di scaricarli va bene.
+  allegano. `robots.txt` apre `/api/chart`, `/api/horary`, `/api/returns`, `/api/transits`,
+  `/api/synastry`, `/api/composite` e `/api/davison` ai soli agenti su richiesta
+  (`AGENTI_SU_RICHIESTA` in `seo.ts`): aprirne un'altra muove la seconda cifra. Che un agente
+  proponga gli indirizzi invece di scaricarli va bene (il proprietario, 10 dicembre 2026).
+
+- **Gli indirizzi in ogni prompt** (voce 85, 13 dicembre 2026, 0.58.0). Dove le tavole vengono da
+  rotte diverse, `Collegamenti.dati` è un elenco nominato, una rotta per tavola. **Transiti**: tema,
+  quadro, passaggi o attivi, con `transitDate` e `from` sempre scritti (senza, l'indirizzo dà
+  «adesso»; la CLI li fissa dall'istante calcolato); la pagina col quadro e `locationId`, la bi-ruota
+  col quadro; sul sito i passaggi sono quelli dei mesi arrivati (dodici o tre), per questo gli
+  indirizzi si compongono dopo le tavole. **Relazioni**, scelta del proprietario: solo i dati, cinque
+  rotte, né pagina (`/relazioni` non rilegge il proprio indirizzo) né disegni; una riga accanto al
+  pulsante si aggiunge a quella delle due persone, che resta com'era. **Rivoluzioni**, scelta del
+  proprietario: restano pagina e JSON senza disegni; una rotta della figura del ritorno sarebbe una
+  funzione nuova, da aprire come voce sua.
 
 - **Le rivoluzioni con Lilly, il predefinito** (voci 75, 82, 83; 0.52.0-0.54.0). `RIVOLUZIONI`
   riassume in italiano, con le pagine, Christian Astrology pp. 652-741: il confronto delle figure,
@@ -400,7 +412,7 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   pianeta per pianeta non sono riassunti, e il documento vieta di citarli a memoria. Niente
   punteggio, percentuale, scala né consiglio di sposarsi o lasciarsi; chi è il marito, la donna o il
   tipo di rapporto lo dice chi scrive; con le orbite cambiate il giudizio di Davison non c'è. Cinque
-  tavole (i due temi, sinastria, composito, Davison), **nessun indirizzo** (voce 85). In MCP
+  tavole (i due temi, sinastria, composito, Davison), coi loro cinque indirizzi dalla 0.58.0. In MCP
   `lettura_relazione`, senza disegni; nella CLI `--lettura` con `--sinastria`, `--composito` o
   `--davison`.
 
@@ -410,5 +422,5 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   grado d'orbita della tavola non è di Hand (Rule 2, p. 24): le finestre sono un intervallo di
   calcolo, non la durata di un effetto; la correzione per la precessione (pp. 29-30) non si fa. Il
   prompt porta il tema, il quadro dell'istante e i passaggi di dodici mesi (tre sul sito, oltre le
-  mille righe); `--passages` e `--attivi` la loro tavola. **Nessun indirizzo** (voce 85), niente
-  pulsante nel siderale.
+  mille righe); `--passages` e `--attivi` la loro tavola. Gli indirizzi dalla 0.58.0, e in MCP la
+  bi-ruota allegata; niente pulsante nel siderale.

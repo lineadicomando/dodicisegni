@@ -92,6 +92,7 @@ porta il nome del file.
 | 81, `81-due-signori-dell-anno.md` | `0aab892` |
 | 72, `72-mensili-di-valente.md` | `02e63b1` |
 | 73, `73-rivoluzione-siderale.md` | `8c3f32f` |
+| 85, `85-indirizzi-in-tutti-i-prompt.md` | `e851ccb` |
 
 ## Le versioni
 
