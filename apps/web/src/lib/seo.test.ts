@@ -213,11 +213,18 @@ describe('robotsTxt', () => {
     '/api/horary/figura?date=2026-12-09&format=png',
     '/api/horary/corso?date=2026-12-09&format=png',
     '/api/returns?date=1985-09-20&kind=solare&year=2026',
+    '/api/transits?date=1985-09-20&transitDate=2026-12-13',
+    '/api/transits/wheel?date=1985-09-20&transitDate=2026-12-13&format=png',
+    '/api/transits/passages?date=1985-09-20&from=2026-12-13',
+    '/api/transits/active?date=1985-09-20&from=2026-12-13',
+    '/api/synastry?date=1985-09-20&partnerDate=1987-01-02',
+    '/api/composite?date=1985-09-20&partnerDate=1987-01-02',
+    '/api/davison?date=1985-09-20&partnerDate=1987-01-02',
   ];
 
   it("chiude /api a chi indicizza, e nient'altro", () => {
     for (const agente of ['Googlebot', 'ClaudeBot', 'GPTBot', 'Bingbot']) {
-      for (const percorso of [...DISEGNI, '/api/transits?date=1985-09-20']) {
+      for (const percorso of DISEGNI) {
         expect(permesso(robots, agente, percorso), `${agente} ${percorso}`).toBe(false);
       }
       expect(permesso(robots, agente, '/natale')).toBe(true);
@@ -234,7 +241,7 @@ describe('robotsTxt', () => {
 
   it('e agli stessi agenti non apre le altre rotte', () => {
     for (const agente of AGENTI_SU_RICHIESTA) {
-      for (const percorso of ['/api/transits?date=1', '/api/locations?q=Roma', '/api/sky', '/api/synastry']) {
+      for (const percorso of ['/api/locations?q=Roma', '/api/sky', '/api/election', '/api/profections', '/api/directions']) {
         expect(permesso(robots, agente, percorso), `${agente} ${percorso}`).toBe(false);
       }
       expect(permesso(robots, agente, '/natale')).toBe(true);

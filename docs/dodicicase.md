@@ -23,6 +23,8 @@ pannello è la voce 23 del suo `TODO.md`.
   `regiomontano`, non con Placidus (0.55.0); su `/api/profections` l'anno diviso fra due signori di
   p. 727, `lordOfYear.division` (0.56.0); i lotti di Valente (`demone` fra i punti) e il suo mese,
   giorno e ora, `valens.subdivisions` e `monthSign`, `daySign`, `hourSign` (0.57.0); la rivoluzione
-  siderale di Bradley, `zodiac=siderale` su `/api/returns`, in Fagan/Bradley e Campano (0.57.1).
+  siderale di Bradley, `zodiac=siderale` su `/api/returns`, in Fagan/Bradley e Campano (0.57.1); il
+  blocco «DA DOVE VENGONO QUESTI DATI» nei prompt dei transiti e delle relazioni, con `Collegamenti.dati`
+  che può essere un elenco di rotte nominate, e la bi-ruota allegata a `lettura_transiti` (0.58.0).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.

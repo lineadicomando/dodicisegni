@@ -50,9 +50,9 @@
     /**
      * Le tavole di una relazione: i due temi, la sinastria, il composito e il
      * tema di Davison. Presenti, il prompt usa le istruzioni delle relazioni,
-     * che leggono due nascite e non una. Niente indirizzi: la pagina non ne
-     * ha uno che rifaccia il calcolo, e i dati di due persone non si
-     * moltiplicano in link.
+     * che leggono due nascite e non una. Gli indirizzi sono quelli dei dati,
+     * una rotta per tavola: la pagina non ne ha uno che rifaccia il calcolo,
+     * e nessuna delle tre scuole ha un disegno.
      */
     relazione?: () => Promise<TavoleRelazione>;
     /**
@@ -82,9 +82,10 @@
      * dall'origine della pagina (`#lib/collegamenti.ts`).
      *
      * Una funzione come `tavola`, e per la stessa ragione: gli indirizzi
-     * vengono dai parametri a schermo nel momento della copia. Restituisce
-     * `undefined` dove un'AI da fuori non li aprirebbe, e il prompt esce
-     * senza.
+     * vengono dai parametri a schermo nel momento della copia. Si chiama dopo
+     * che le tavole sono arrivate, perché quelle dei transiti scelgono da sé
+     * quanti mesi di passaggi portare. Restituisce `undefined` dove un'AI da
+     * fuori non li aprirebbe, e il prompt esce senza.
      */
     collegamenti?: (origine: string) => Collegamenti | undefined;
     /**
@@ -125,6 +126,18 @@
     'Contengono gli stessi dati di nascita del prompt; su una rete di casa o sul desktop non ' +
     'ci sono, perché da fuori non si aprono.';
 
+  /** Lo stesso, per i transiti: il disegno è la bi-ruota. */
+  const INDIRIZZI_TRANSITI =
+    "Il prompt porta anche gli indirizzi di questa pagina, dei dati e della bi-ruota in PNG, " +
+    "che un'AI può aprire per mostrarla o metterla in un documento. Contengono gli stessi dati " +
+    'di nascita del prompt; su una rete di casa o sul desktop non ci sono, perché da fuori non ' +
+    'si aprono.';
+
+  /** Lo stesso, per le relazioni: solo i dati, e di due persone. */
+  const INDIRIZZI_RELAZIONE =
+    "Il prompt porta anche gli indirizzi dei dati, che un'AI può aprire: contengono le stesse " +
+    'due nascite. Su una rete di casa o sul desktop non ci sono, perché da fuori non si aprono.';
+
   /**
    * La riga accanto al pulsante delle relazioni, decisa dal proprietario il 6
    * dicembre 2026: il prompt porta anche la nascita di un altro.
@@ -157,23 +170,31 @@
     ripiego = null;
 
     try {
-      // L'indirizzo va passato: il pacchetto non ha modo di sapere da dove sia
-      // servita la copia che sta girando, ed è quella che l'AGPL obbliga a
-      // offrire.
+      // Prima le tavole, poi gli indirizzi: vedi `collegamenti`.
+      type Opzioni = { repository: string; collegamenti?: Collegamenti };
+      let componi: (opzioni: Opzioni) => string;
+      if (transiti) {
+        const tavole = await transiti();
+        componi = (opzioni) => letturaTransitiDaIncollare(tavole, opzioni);
+      } else if (relazione) {
+        const tavole = await relazione();
+        componi = (opzioni) => letturaRelazioneDaIncollare(tavole, opzioni);
+      } else if (rivoluzione) {
+        const tavole = await rivoluzione();
+        componi = (opzioni) => letturaRivoluzioneDaIncollare(tavole, { ...opzioni, scuola });
+      } else {
+        const figura = await tavola!();
+        componi = (opzioni) =>
+          oraria ? letturaOrariaDaIncollare(domanda!, figura, opzioni) : letturaDaIncollare(figura, { sistema, ...opzioni });
+      }
       const indirizzi = collegamenti?.(window.location.origin);
-      const opzioni = {
+      // L'indirizzo del sorgente va passato: il pacchetto non ha modo di sapere
+      // da dove sia servita la copia che sta girando, ed è quella che l'AGPL
+      // obbliga a offrire.
+      const testo = componi({
         repository: REPOSITORY_URL,
         ...(indirizzi ? { collegamenti: indirizzi } : {}),
-      };
-      const testo = transiti
-        ? letturaTransitiDaIncollare(await transiti(), { repository: REPOSITORY_URL })
-        : relazione
-        ? letturaRelazioneDaIncollare(await relazione(), { repository: REPOSITORY_URL })
-        : rivoluzione
-        ? letturaRivoluzioneDaIncollare(await rivoluzione(), { ...opzioni, scuola })
-        : oraria
-          ? letturaOrariaDaIncollare(domanda!, await tavola!(), opzioni)
-          : letturaDaIncollare(await tavola!(), { sistema, ...opzioni });
+      });
 
       try {
         await navigator.clipboard.writeText(testo);
@@ -202,6 +223,9 @@
       solo le date che le tavole portano. Questa pagina non parla con nessuna AI: il prompt
       finisce negli appunti, e dove vada poi lo decidi tu.
     </p>
+    {#if collegamenti}
+      <p>{INDIRIZZI_TRANSITI}</p>
+    {/if}
   {:else if relazione}
     <p>
       Copia un <strong>prompt già pronto</strong> (i due temi, la sinastria di Tolomeo e
@@ -212,6 +236,9 @@
       appunti, e dove vada poi lo decidi tu.
     </p>
     <p>{DUE_PERSONE}</p>
+    {#if collegamenti}
+      <p>{INDIRIZZI_RELAZIONE}</p>
+    {/if}
   {:else if rivoluzione}
     {#if scuola === 'morin'}
       <p>

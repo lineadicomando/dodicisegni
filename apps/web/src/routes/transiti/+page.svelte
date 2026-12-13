@@ -44,6 +44,8 @@
   import StrumentiLettura from '#lib/components/StrumentiLettura.svelte';
   import TransitAspectTable from '#lib/components/TransitAspectTable.svelte';
   import { avvertenzeColTema } from '#lib/avvertenze.js';
+  import { collegamentiTransiti } from '#lib/collegamenti.js';
+  import type { ParametriTransiti } from '@dodicisegni/lettura';
   import { orologioLetto } from '#lib/orologi.js';
   import { isCompleteMoment, nowMoment } from '#lib/moment.js';
 
@@ -119,6 +121,13 @@
    * un'altra nascita sotto il tema vecchio.
    */
   let mostrati = $state<URLSearchParams | null>(null);
+
+  /**
+   * I parametri delle tavole dell'ultimo prompt copiato, per i suoi indirizzi:
+   * li fissa la richiesta delle tavole, che sceglie quanti mesi di passaggi
+   * portare. Non è stato della pagina, e nessuno lo mostra.
+   */
+  let parametriDelPrompt: ParametriTransiti | undefined;
 
   /**
    * A quali condizioni è stato calcolato il quadro che si sta guardando.
@@ -396,7 +405,14 @@
              darebbero una lettura sbagliata di quasi un segno. -->
         {#if mostrati && !transits.ayanamsa}
           {@const p = mostrati}
-          <StrumentiLettura transiti={() => fetchTavoleTransiti(p)} />
+          <StrumentiLettura
+            transiti={async () => {
+              const { tavole, parametri } = await fetchTavoleTransiti(p);
+              parametriDelPrompt = parametri;
+              return tavole;
+            }}
+            collegamenti={(origine) => parametriDelPrompt && collegamentiTransiti(origine, parametriDelPrompt)}
+          />
         {/if}
         <TransitAspectTable aspects={transits.aspects} {evidenza} orbite={transits.orbConvention} />
 

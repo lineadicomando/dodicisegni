@@ -43,7 +43,14 @@ import type {
 } from '@dodicisegni/core';
 import { DEFAULT_ORB_CONVENTION } from './orbite';
 import type { Location } from '@dodicisegni/geo';
-import type { ScuolaRivoluzione, TavoleRelazione, TavoleRivoluzione, TavoleTransiti } from '@dodicisegni/lettura';
+import type {
+  ParametriRelazione,
+  ParametriTransiti,
+  ScuolaRivoluzione,
+  TavoleRelazione,
+  TavoleRivoluzione,
+  TavoleTransiti,
+} from '@dodicisegni/lettura';
 import type { BirthInput } from './birth';
 import { refinedCoordinates } from './birth';
 import type { MomentInput } from './moment';
@@ -801,24 +808,29 @@ export function passageParameters(quadro: URLSearchParams, months: number): URLS
  * Dodici mesi se la tabella li regge; con gli aspetti minori possono passare
  * le righe che la forma compatta accetta, e allora tre. Il documento cita solo
  * date della tavola, e un calendario più corto vale più di nessuno.
+ *
+ * Coi parametri delle tavole arrivate, per gli indirizzi del prompt: quanti
+ * mesi di passaggi si sa solo dopo averli chiesti.
  */
-export async function fetchTavoleTransiti(quadro: URLSearchParams): Promise<TavoleTransiti> {
+export async function fetchTavoleTransiti(
+  quadro: URLSearchParams,
+): Promise<{ tavole: TavoleTransiti; parametri: ParametriTransiti }> {
   const natale = new URLSearchParams(quadro);
   for (const nome of ['transitDate', 'transitTime', 'transitTimezone', 'transitLocationId']) natale.delete(nome);
   const [tema, transiti] = await Promise.all([
     fetchChartCompact(natale),
     requestCompact('/api/transits', quadro, 'Transiti non riletti'),
   ]);
-  let passaggi: string | undefined;
   for (const mesi of [12, 3]) {
+    const arco = passageParameters(quadro, mesi);
     try {
-      passaggi = await requestCompact('/api/transits/passages', passageParameters(quadro, mesi), 'Passaggi non riletti');
-      break;
+      const passaggi = await requestCompact('/api/transits/passages', arco, 'Passaggi non riletti');
+      return { tavole: { natale: tema, transiti, passaggi }, parametri: { natale, quadro, passaggi: arco } };
     } catch (cause) {
       if (mesi === 3 || !(cause instanceof RequestError)) throw cause;
     }
   }
-  return { natale: tema, transiti, ...(passaggi === undefined ? {} : { passaggi }) };
+  return { tavole: { natale: tema, transiti }, parametri: { natale, quadro } };
 }
 
 export async function fetchPassages(
@@ -886,17 +898,18 @@ export async function fetchDavison(parameters: URLSearchParams, signal?: AbortSi
 }
 
 /**
- * Le tavole del prompt di una relazione: i due temi natali e le tre scuole,
- * con gli stessi parametri delle tabelle a schermo (le orbite di Davison, la
- * residenza del composito), nella forma compatta che leggono gli agenti.
+ * I parametri delle cinque tavole del prompt di una relazione: i due temi
+ * natali e le tre scuole, con le opzioni delle tabelle a schermo (le orbite di
+ * Davison, la residenza del composito). Servono due volte, a chiedere le
+ * tavole e a scriverne gli indirizzi, e devono essere gli stessi.
  */
-export async function fetchTavoleRelazione(
+export function parametriDellaRelazione(
   primo: BirthInput,
   secondo: BirthInput,
   options: { houseSystem: HouseSystem; minorAspects: boolean },
   orbs: DavisonOrbsInput,
   residence: Location | null,
-): Promise<TavoleRelazione> {
+): ParametriRelazione {
   const coppia = relationParameters(primo, secondo, options);
   const sinastria = new URLSearchParams(coppia);
   sinastria.set('orbMajor', String(orbs.major));
@@ -905,13 +918,23 @@ export async function fetchTavoleRelazione(
   const composito = new URLSearchParams(coppia);
   composito.delete('houseSystem');
   if (residence) composito.set('residenceLocationId', String(residence.id));
+  return {
+    primo: chartParameters(primo, options),
+    secondo: chartParameters(secondo, options),
+    sinastria,
+    composito,
+    davison: coppia,
+  };
+}
 
+/** Le tavole del prompt di una relazione, nella forma compatta che leggono gli agenti. */
+export async function fetchTavoleRelazione(parametri: ParametriRelazione): Promise<TavoleRelazione> {
   const [temaPrimo, temaSecondo, s, c, d] = await Promise.all([
-    fetchChartCompact(chartParameters(primo, options)),
-    fetchChartCompact(chartParameters(secondo, options)),
-    requestCompact('/api/synastry', sinastria, 'Sinastria non riletta'),
-    requestCompact('/api/composite', composito, 'Composito non riletto'),
-    requestCompact('/api/davison', coppia, 'Tema di Davison non riletto'),
+    fetchChartCompact(parametri.primo),
+    fetchChartCompact(parametri.secondo),
+    requestCompact('/api/synastry', parametri.sinastria, 'Sinastria non riletta'),
+    requestCompact('/api/composite', parametri.composito, 'Composito non riletto'),
+    requestCompact('/api/davison', parametri.davison, 'Tema di Davison non riletto'),
   ]);
   return { primo: temaPrimo, secondo: temaSecondo, sinastria: s, composito: c, davison: d };
 }

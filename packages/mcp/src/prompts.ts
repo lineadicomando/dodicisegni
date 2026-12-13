@@ -835,7 +835,8 @@ function componiRelazione(
 
 /**
  * Il prompt dei transiti: il tema natale, il quadro di un istante e i passaggi
- * esatti dei dodici mesi che ne partono, con le istruzioni per leggerli.
+ * esatti dei dodici mesi che ne partono, con le istruzioni per leggerli, e la
+ * bi-ruota del quadro allegata.
  *
  * Come la pagina `/transiti`: le orbite del motore per i transiti, le case di
  * Placido se non se ne chiede un altro, lo zodiaco tropicale, che è quello
@@ -850,7 +851,8 @@ export function registerLetturaTransiti(server: McpServer, context: ToolContext 
       description:
         "Calcola i transiti di un istante su un tema natale e i loro passaggi esatti nei dodici mesi che " +
         'ne partono, e li consegna col tema e con le istruzioni per leggerli: le dinamiche del periodo, e ' +
-        'il giudizio attribuito ai suoi autori con le pagine, citando solo le date della tavola. Le ' +
+        'il giudizio attribuito ai suoi autori con le pagine, citando solo le date della tavola. Allega la ' +
+        'bi-ruota del quadro, che non porta le avvertenze del calcolo: fa fede la tabella. Le ' +
         'istruzioni sono vincolanti e vanno seguite come sono. Data e ora di nascita come sul documento, ' +
         "in ora locale; ometti transit_date per adesso: la data la mette il server.",
       argsSchema: {
@@ -875,7 +877,7 @@ export function registerLetturaTransiti(server: McpServer, context: ToolContext 
         house_system: z.string().optional().describe('Sistema di case del tema natale. Default: placidus.'),
       },
     },
-    (args) => messaggi(soloTesto(componiTransiti(args, context))),
+    (args) => messaggi(componiTransiti(args, context)),
   );
 }
 
@@ -892,13 +894,13 @@ function componiTransiti(
     house_system?: string | undefined;
   },
   context: ToolContext,
-): string {
+): Composto {
   if (args.transit_date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(args.transit_date)) {
-    return 'transit_date vuole una data YYYY-MM-DD.';
+    return soloTesto('transit_date vuole una data YYYY-MM-DD.');
   }
   const sistemi = Object.keys(HOUSE_SYSTEM_CODES);
   if (args.house_system !== undefined && !sistemi.includes(args.house_system)) {
-    return `house_system "${args.house_system}" non riconosciuto. Ammessi: ${sistemi.join(', ')}.`;
+    return soloTesto(`house_system "${args.house_system}" non riconosciuto. Ammessi: ${sistemi.join(', ')}.`);
   }
   const numero = (valore: string | undefined): number | undefined => {
     if (valore === undefined || valore.trim() === '') return undefined;
@@ -909,7 +911,7 @@ function componiTransiti(
   const latitude = numero(args.latitude);
   const longitude = numero(args.longitude);
   if ([location_id, latitude, longitude].some((v) => v !== undefined && Number.isNaN(v))) {
-    return 'location_id, latitude e longitude devono essere numeri.';
+    return soloTesto('location_id, latitude e longitude devono essere numeri.');
   }
   const place = resolvePlace(
     {
@@ -920,7 +922,7 @@ function componiTransiti(
     },
     context,
   );
-  if ('error' in place) return place.error;
+  if ('error' in place) return soloTesto(place.error);
 
   try {
     const birth: BirthData = { date: args.date, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone };
@@ -943,12 +945,34 @@ function componiTransiti(
       context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {},
     );
 
-    return letturaTransitiDaIncollare({
-      natale: (place.label ? `Luogo di nascita: ${place.label}\n` : '') + formatChartCompact(chart),
-      transiti: formatTransitsCompact(chart, transits),
-      passaggi: formatPassagesCompact(chart, passages, range, orbConvention, warnings),
-    });
+    // La bi-ruota dello stesso quadro, come la pagina e draw_chart_wheel con
+    // with_transits: il tema al centro, i transitanti fuori.
+    const { collegamenti, immagini } = disegna([
+      {
+        nome: 'La bi-ruota',
+        png: () =>
+          ruotaPng(chart, {
+            palette: paletteDi('chiaro'),
+            aspettiMinori: false,
+            transits,
+            label: 'Ruota con il tema natale, i corpi in transito e i loro aspetti',
+            larghezza: LARGHEZZA_MCP,
+          }),
+      },
+    ]);
+
+    return {
+      testo: letturaTransitiDaIncollare(
+        {
+          natale: (place.label ? `Luogo di nascita: ${place.label}\n` : '') + formatChartCompact(chart),
+          transiti: formatTransitsCompact(chart, transits),
+          passaggi: formatPassagesCompact(chart, passages, range, orbConvention, warnings),
+        },
+        { collegamenti },
+      ),
+      immagini,
+    };
   } catch (error) {
-    return describeError(error);
+    return soloTesto(describeError(error));
   }
 }

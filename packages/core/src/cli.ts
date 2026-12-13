@@ -23,7 +23,9 @@ import {
 import { corsoPng, figuraPng, quadroPng, ruotaPng } from '@dodicisegni/ruota/png';
 import {
   collegamentiNatale,
+  collegamentiRelazione,
   collegamentiRivoluzione,
+  collegamentiTransiti,
   letturaDaIncollare,
   letturaRelazioneDaIncollare,
   letturaRivoluzioneDaIncollare,
@@ -31,6 +33,7 @@ import {
   origineRaggiungibile,
   SISTEMI,
   type OpzioniLettura,
+  type ParametriTransiti,
   type Sistema,
   type TavoleRelazione,
   type TavoleRivoluzione,
@@ -93,7 +96,7 @@ import { computeDavison } from './davison.js';
 import { computeSynastry } from './sinastria.js';
 import { currentMoment, resolveTime, systemTimezone } from './time.js';
 import { computeTransits } from './transits.js';
-import { parametriDelTema } from './indirizzi.js';
+import { parametriDelTema, parametriDellaCoppia } from './indirizzi.js';
 import { VERSION } from './version.js';
 import type {
   BirthData,
@@ -301,7 +304,9 @@ Passaggi
                         Hand (Planets in Transit, 1976) e Lilly (Christian
                         Astrology, p. 741) nel registro attribuito, citando
                         solo le date della tavola. Con --transits porta anche
-                        i passaggi dei dodici mesi dal giorno. Niente --origine
+                        i passaggi dei dodici mesi dal giorno. Con --origine,
+                        una rotta dei dati per tavola e, con --transits, la
+                        pagina e la bi-ruota in PNG
 
 Cielo
   --sky                 Il cielo di un istante, senza nessun tema natale.
@@ -409,7 +414,8 @@ Sinastria
                         tema di Davison, preceduti dalle istruzioni per
                         leggerli tenendo separate le tre scuole, senza un
                         punteggio di compatibilità. Legge le opzioni di tutti
-                        e tre; niente --origine
+                        e tre. Con --origine, una rotta dei dati per tavola:
+                        né pagina né disegni
 
 Composito
   --composito           Il composito dei punti medi di Hand (Planets in
@@ -1219,7 +1225,37 @@ function main(argv: string[]): number {
         composito: formatCompositeCompact(chart, secondo, composito()),
         davison: formatDavisonCompact(chart, secondo, computeDavison(chart, secondo, options)),
       };
-      process.stdout.write(letturaRelazioneDaIncollare(tavole, values.repository ? { repository: values.repository } : {}));
+      const opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {};
+      if (values.repository) opzioni.repository = values.repository;
+      // Una rotta per tavola, con le stesse opzioni: la pagina non rilegge un
+      // indirizzo, e nessuna delle tre scuole ha un disegno.
+      if (values.origine !== undefined) {
+        const coppia = parametriDellaCoppia(birth, partner, options);
+        const sinastria = new URLSearchParams(coppia);
+        for (const [chiave, nome] of [
+          ['major', 'orbMajor'],
+          ['luminaryBonus', 'orbLuminaryBonus'],
+          ['minor', 'orbMinor'],
+        ] as const) {
+          const orbita = orbiteDavison[chiave];
+          if (orbita !== undefined) sinastria.set(nome, String(orbita));
+        }
+        const composito = new URLSearchParams(coppia);
+        if (residenza !== undefined) composito.set('residenceLatitude', String(residenza));
+        const collegamenti = collegamentiRelazione(
+          values.origine,
+          {
+            primo: parametriDelTema(birth, options),
+            secondo: parametriDelTema(partner, options),
+            sinastria,
+            composito,
+            davison: coppia,
+          },
+          VERSION,
+        );
+        if (collegamenti) opzioni.collegamenti = collegamenti;
+      }
+      process.stdout.write(letturaRelazioneDaIncollare(tavole, opzioni));
       return 0;
     }
     if (values.davison) {
@@ -1313,7 +1349,12 @@ function main(argv: string[]): number {
     const { transits, warnings, orbConvention } = findActiveTransits(chart, range, passageOptions);
     if (values.lettura) {
       const attivi = formatActiveTransitsCompact(chart, transits, range, orbConvention, warnings);
-      process.stdout.write(letturaTransitiDaIncollare({ natale: formatChartCompact(chart), attivi }, opzioniDeiTransiti(values)));
+      process.stdout.write(
+        letturaTransitiDaIncollare(
+          { natale: formatChartCompact(chart), attivi },
+          opzioniDeiTransiti(values, { natale: parametriDelTema(birth, options), attivi: parametriDellArco(birth, options, range, values.moon) }),
+        ),
+      );
       return 0;
     }
     process.stdout.write(
@@ -1333,7 +1374,12 @@ function main(argv: string[]): number {
     const { passages, warnings, orbConvention } = findTransitPassages(chart, range, passageOptions);
     if (values.lettura) {
       const passaggi = formatPassagesCompact(chart, passages, range, orbConvention, warnings);
-      process.stdout.write(letturaTransitiDaIncollare({ natale: formatChartCompact(chart), passaggi }, opzioniDeiTransiti(values)));
+      process.stdout.write(
+        letturaTransitiDaIncollare(
+          { natale: formatChartCompact(chart), passaggi },
+          opzioniDeiTransiti(values, { natale: parametriDelTema(birth, options), passaggi: parametriDellArco(birth, options, range, values.moon) }),
+        ),
+      );
       return 0;
     }
     process.stdout.write(
@@ -1461,7 +1507,11 @@ function main(argv: string[]): number {
           transiti: formatTransitsCompact(chart, transits),
           passaggi: formatPassagesCompact(chart, passages, range, orbConvention, warnings),
         },
-        opzioniDeiTransiti(values),
+        opzioniDeiTransiti(values, {
+          natale: parametriDelTema(birth, options),
+          quadro: parametriDelQuadro(birth, options, transits.input, transitOptions.place),
+          passaggi: parametriDellArco(birth, options, range, false),
+        }),
       ),
     );
     return 0;
@@ -2245,7 +2295,53 @@ function orbiteDiDavison(values: Readonly<Record<string, string | boolean | unde
   return orbite;
 }
 
-/** La riga di provenienza del prompt dei transiti, se chiesta. */
-function opzioniDeiTransiti(values: { repository?: string | undefined }): { repository?: string } {
-  return values.repository ? { repository: values.repository } : {};
+/** La riga di provenienza e gli indirizzi del prompt dei transiti, se chiesti. */
+function opzioniDeiTransiti(
+  values: { repository?: string | undefined; origine?: string | undefined },
+  parametri: ParametriTransiti,
+): Pick<OpzioniLettura, 'repository' | 'collegamenti'> {
+  const opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {};
+  if (values.repository) opzioni.repository = values.repository;
+  if (values.origine !== undefined) {
+    const collegamenti = collegamentiTransiti(values.origine, parametri, VERSION);
+    if (collegamenti) opzioni.collegamenti = collegamenti;
+  }
+  return opzioni;
+}
+
+/**
+ * Il quadro dei transiti come lo legge `/api/transits`, con l'istante
+ * calcolato scritto per intero: senza `--on` è adesso, e un indirizzo senza
+ * data darebbe domani un altro quadro.
+ */
+function parametriDelQuadro(
+  birth: BirthData,
+  options: ChartOptions,
+  istante: TransitMoment,
+  luogo: TransitOptions['place'],
+): URLSearchParams {
+  const parametri = parametriDelTema(birth, options);
+  parametri.set('transitDate', istante.date);
+  if (istante.time) parametri.set('transitTime', istante.time);
+  parametri.set('transitTimezone', istante.timezone);
+  if (luogo) {
+    parametri.set('transitLatitude', String(luogo.latitude));
+    parametri.set('transitLongitude', String(luogo.longitude));
+  }
+  return parametri;
+}
+
+/** Un arco di passaggi o di transiti attivi, come lo leggono le loro rotte. */
+function parametriDellArco(
+  birth: BirthData,
+  options: ChartOptions,
+  range: PassageRange,
+  luna: boolean | undefined,
+): URLSearchParams {
+  const parametri = parametriDelTema(birth, options);
+  parametri.set('from', range.from);
+  parametri.set('to', range.to);
+  parametri.set('transitTimezone', range.timezone);
+  if (luna) parametri.set('moon', 'true');
+  return parametri;
 }

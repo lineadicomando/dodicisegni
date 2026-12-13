@@ -13,11 +13,11 @@
  *
  * Le rotte dei disegni prendono gli stessi parametri della rotta dei dati
  * (`/api/chart/wheel`, `/api/chart/figura`, `/api/horary/wheel`,
- * `/api/horary/figura`, `/api/horary/corso`): non c'è niente da tradurre, solo da aggiungere il
- * formato.
+ * `/api/horary/figura`, `/api/horary/corso`, `/api/transits/wheel`): non c'è niente da tradurre,
+ * solo da aggiungere il formato.
  */
 
-import type { Collegamenti, Immagine } from './lettura.js';
+import type { Collegamenti, Immagine, Indirizzo } from './lettura.js';
 
 /**
  * La larghezza dei PNG. Abbastanza per leggere i glifi in un documento
@@ -197,5 +197,102 @@ export function collegamentiRivoluzione(
     versione,
     ...(conPagina ? { pagina: indirizzo(origine, '/rivoluzioni', parametri) } : {}),
     dati: indirizzo(origine, '/api/returns', parametri),
+  };
+}
+
+/**
+ * I parametri delle tavole di un prompt dei transiti, scritti come li leggono
+ * le rotte: il tema sempre, e del periodo quelle che il prompt porta.
+ */
+export interface ParametriTransiti {
+  /** Il tema natale, per `/api/chart`. */
+  natale: URLSearchParams;
+  /** Il quadro di un istante, per `/api/transits` e la sua bi-ruota. */
+  quadro?: URLSearchParams;
+  /** I passaggi esatti di un arco (`from`, `to`), per `/api/transits/passages`. */
+  passaggi?: URLSearchParams;
+  /** I transiti attivi di un arco (`from`, `to`), per `/api/transits/active`. */
+  attivi?: URLSearchParams;
+}
+
+/**
+ * Gli indirizzi di un prompt dei transiti, o `undefined` se da fuori non si
+ * aprono o se non fissano il tempo.
+ *
+ * Una rotta per tavola, nell'ordine del prompt. Senza `transitDate` il quadro
+ * è quello di adesso, e senza `from` l'arco parte da oggi: un indirizzo aperto
+ * domani darebbe altri transiti sotto la tabella di oggi. La bi-ruota c'è col
+ * quadro, che è ciò che disegna; la pagina, col quadro e un luogo di GeoNames,
+ * perché `/transiti` rilegge solo quello.
+ */
+export function collegamentiTransiti(
+  origine: string,
+  parametri: ParametriTransiti,
+  versione: string,
+): Collegamenti | undefined {
+  if (!origineRaggiungibile(origine)) return undefined;
+  const { natale, quadro, passaggi, attivi } = parametri;
+  if (quadro && !quadro.get('transitDate')) return undefined;
+  if ([passaggi, attivi].some((arco) => arco && !arco.get('from'))) return undefined;
+
+  const dati: Indirizzo[] = [{ nome: 'Il tema natale', url: indirizzo(origine, '/api/chart', natale) }];
+  if (quadro) dati.push({ nome: "I transiti dell'istante", url: indirizzo(origine, '/api/transits', quadro) });
+  if (passaggi) {
+    dati.push({ nome: 'I passaggi esatti', url: indirizzo(origine, '/api/transits/passages', passaggi) });
+  }
+  if (attivi) dati.push({ nome: 'I transiti attivi', url: indirizzo(origine, '/api/transits/active', attivi) });
+
+  const conPagina = quadro !== undefined && quadro.has('locationId');
+  return {
+    versione,
+    ...(conPagina ? { pagina: indirizzo(origine, '/transiti', quadro) } : {}),
+    dati,
+    ...(quadro
+      ? { immagini: [{ nome: 'La bi-ruota', url: indirizzo(origine, '/api/transits/wheel', quadro, PNG) }] }
+      : {}),
+  };
+}
+
+/**
+ * I parametri delle cinque tavole di un prompt delle relazioni, scritti come
+ * li leggono le rotte: la seconda nascita coi nomi `partner…`.
+ */
+export interface ParametriRelazione {
+  /** Il tema della prima nascita, per `/api/chart`. */
+  primo: URLSearchParams;
+  /** Il tema della seconda nascita, per `/api/chart`. */
+  secondo: URLSearchParams;
+  /** Per `/api/synastry`, con le orbite di Davison. */
+  sinastria: URLSearchParams;
+  /** Per `/api/composite`, con la residenza se c'è. */
+  composito: URLSearchParams;
+  /** Per `/api/davison`. */
+  davison: URLSearchParams;
+}
+
+/**
+ * Gli indirizzi di un prompt delle relazioni, o `undefined` se da fuori non
+ * si aprono.
+ *
+ * Solo i dati, una rotta per tavola: la pagina `/relazioni` non rilegge il
+ * proprio indirizzo, e nessuna delle tre scuole ha una rotta che la disegni
+ * (scelta del proprietario, 13 dicembre 2026). Le due nascite sono fissate
+ * per costruzione: non c'è un «adesso» da fissare.
+ */
+export function collegamentiRelazione(
+  origine: string,
+  parametri: ParametriRelazione,
+  versione: string,
+): Collegamenti | undefined {
+  if (!origineRaggiungibile(origine)) return undefined;
+  return {
+    versione,
+    dati: [
+      { nome: 'Il tema della prima nascita (I)', url: indirizzo(origine, '/api/chart', parametri.primo) },
+      { nome: 'Il tema della seconda nascita (II)', url: indirizzo(origine, '/api/chart', parametri.secondo) },
+      { nome: 'La sinastria', url: indirizzo(origine, '/api/synastry', parametri.sinastria) },
+      { nome: 'Il composito', url: indirizzo(origine, '/api/composite', parametri.composito) },
+      { nome: 'Il tema di Davison', url: indirizzo(origine, '/api/davison', parametri.davison) },
+    ],
   };
 }

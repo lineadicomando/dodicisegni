@@ -15,7 +15,7 @@ import { RELAZIONI } from '../src/relazioni.js';
 import { RIVOLUZIONI } from '../src/rivoluzioni.js';
 import { RIVOLUZIONI_MORIN } from '../src/rivoluzioni-morin.js';
 import { TRANSITI } from '../src/transiti.js';
-import { collegamentiRivoluzione } from '../src/collegamenti.js';
+import { collegamentiRelazione, collegamentiRivoluzione, collegamentiTransiti } from '../src/collegamenti.js';
 
 const TEMA = 'TEMA NATALE — 1985-09-20 08:40 (Europe/Rome, UTC+02:00)\n\nCORPI\nSole 27°15\' Ver';
 
@@ -468,6 +468,17 @@ describe('i collegamenti', () => {
     expect(testo).not.toContain('scaricale');
   });
 
+  it('con più rotte, una riga per tavola', () => {
+    const dati = [
+      { nome: 'La sinastria', url: 'https://esempio.it/api/synastry?date=1985-09-20' },
+      { nome: 'Il composito', url: 'https://esempio.it/api/composite?date=1985-09-20' },
+    ];
+    const testo = bloccoCollegamenti({ dati });
+    expect(testo).toContain('Gli stessi dati, in JSON, una tavola per indirizzo:');
+    for (const { nome, url } of dati) expect(testo).toContain(`- ${nome}: ${url}`);
+    expect(bloccoCollegamenti({ versione: '0.58.0', dati: [] })).toBe('');
+  });
+
   it("l'avvertenza sulle immagini non c'è senza immagini", () => {
     const testo = bloccoCollegamenti({ pagina: COLLEGAMENTI.pagina! });
     expect(testo).toContain('DA DOVE VENGONO');
@@ -825,5 +836,52 @@ describe('il documento dei transiti', () => {
     expect(indici.every((indice) => indice > -1)).toBe(true);
     expect([...indici].sort((a, b) => a - b)).toEqual(indici);
     expect(letturaTransitiDaIncollare({ natale: 'TEMA X', attivi: 'ATTIVI W' })).toContain('TEMA X\n\nATTIVI W\n');
+  });
+
+  it('porta gli indirizzi fra la provenienza e il tema (voce 85)', () => {
+    const base = 'date=1985-09-20&time=08:40&latitude=45&longitude=7&timezone=Europe/Rome';
+    const collegamenti = collegamentiTransiti(
+      'https://esempio.it',
+      {
+        natale: new URLSearchParams(base),
+        quadro: new URLSearchParams(`${base}&transitDate=2026-12-13&locationId=1`),
+      },
+      '0.58.0',
+    )!;
+    const composto = letturaTransitiDaIncollare(
+      { natale: 'TEMA X', transiti: 'QUADRO Y' },
+      { repository: 'https://esempio.it/src', collegamenti },
+    );
+    const indici = ['https://esempio.it/src', 'DA DOVE VENGONO', 'https://esempio.it/transiti?', '- La bi-ruota: ', '\n\nTEMA X'].map(
+      (voce) => composto.indexOf(voce),
+    );
+    expect(indici.every((indice) => indice > -1)).toBe(true);
+    expect([...indici].sort((a, b) => a - b)).toEqual(indici);
+  });
+});
+
+describe('i collegamenti di una relazione', () => {
+  it('stanno fra la provenienza e i due temi, una rotta per tavola', () => {
+    const p = (q: string): URLSearchParams => new URLSearchParams(q);
+    const collegamenti = collegamentiRelazione(
+      'https://esempio.it',
+      { primo: p('date=1'), secondo: p('date=2'), sinastria: p('s=1'), composito: p('c=1'), davison: p('d=1') },
+      '0.58.0',
+    )!;
+    const composto = letturaRelazioneDaIncollare(
+      { primo: 'TEMA A', secondo: 'TEMA B', sinastria: 'S', composito: 'C', davison: 'D' },
+      { repository: 'https://esempio.it/src', collegamenti },
+    );
+    const indici = [
+      'https://esempio.it/src',
+      'DA DOVE VENGONO',
+      '- Il tema della prima nascita (I): https://esempio.it/api/chart?date=1',
+      '- Il tema di Davison: https://esempio.it/api/davison?d=1',
+      'PRIMA NASCITA (I)\nTEMA A',
+    ].map((voce) => composto.indexOf(voce));
+    expect(indici.every((indice) => indice > -1)).toBe(true);
+    expect([...indici].sort((a, b) => a - b)).toEqual(indici);
+    expect(composto).not.toContain('La pagina con lo stesso calcolo');
+    expect(composto).not.toContain('PNG');
   });
 });

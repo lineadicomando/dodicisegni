@@ -766,10 +766,14 @@ describe('superficie MCP', () => {
       name: 'lettura_transiti',
       arguments: { date: '1968-03-12', time: '14:30', location_id: String(ROMA_ID), transit_date: '2026-12-10' },
     });
-    expect(result.messages).toHaveLength(1);
+    // Il testo, poi la bi-ruota del quadro in un messaggio suo.
+    expect(result.messages).toHaveLength(2);
+    expect(result.messages[1]?.content).toMatchObject({ type: 'image', mimeType: 'image/png' });
     const testo = testoDi(result.messages[0]?.content);
+    expect(testo).toContain('- La bi-ruota: allegata a questo messaggio');
     const ordine = [
       'Il registro è attribuito',
+      'DA DOVE VENGONO QUESTI DATI',
       '\nTEMA NATALE —',
       '\nTRANSITI — 2026-12-10',
       '\nPASSAGGI — dal 2026-12-10 al 2027-12-10',

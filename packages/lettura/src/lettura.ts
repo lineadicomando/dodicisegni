@@ -84,6 +84,13 @@ export interface OpzioniLettura {
   collegamenti?: Collegamenti;
 }
 
+/** Una parte dei dati: il suo nome, e la rotta che la dà in JSON. */
+export interface Indirizzo {
+  /** Come la si chiama nel testo, es. «La sinastria». */
+  nome: string;
+  url: string;
+}
+
 /** Un'immagine dei dati: il suo nome, e dove scaricarla. */
 export interface Immagine {
   /** Come la si chiama nel testo, es. «La ruota». */
@@ -108,8 +115,12 @@ export interface Collegamenti {
   versione?: string;
   /** La pagina che rifà lo stesso calcolo. */
   pagina?: string;
-  /** La rotta che dà gli stessi dati, in JSON. */
-  dati?: string;
+  /**
+   * La rotta che dà gli stessi dati, in JSON; oppure una rotta per tavola,
+   * quando le tavole del prompt vengono da rotte diverse (le relazioni, i
+   * transiti).
+   */
+  dati?: string | readonly Indirizzo[];
   /** I disegni degli stessi dati. */
   immagini?: readonly Immagine[];
 }
@@ -129,12 +140,18 @@ export function bloccoCollegamenti(collegamenti: Collegamenti | undefined): stri
   if (!collegamenti) return '';
   const { versione, pagina, dati } = collegamenti;
   const immagini = collegamenti.immagini ?? [];
-  if (!pagina && !dati && immagini.length === 0) return '';
+  const unico = typeof dati === 'string' ? dati : '';
+  const parti = typeof dati === 'string' ? [] : (dati ?? []);
+  if (!pagina && !unico && parti.length === 0 && immagini.length === 0) return '';
 
   const righe = ['DA DOVE VENGONO QUESTI DATI'];
   if (versione) righe.push(`Calcolati da dodicisegni ${versione}.`);
   if (pagina) righe.push(`La pagina con lo stesso calcolo: ${pagina}`);
-  if (dati) righe.push(`Gli stessi dati, in JSON: ${dati}`);
+  if (unico) righe.push(`Gli stessi dati, in JSON: ${unico}`);
+  if (parti.length > 0) {
+    righe.push('Gli stessi dati, in JSON, una tavola per indirizzo:');
+    for (const parte of parti) righe.push(`- ${parte.nome}: ${parte.url}`);
+  }
 
   if (immagini.length > 0) {
     righe.push('', 'Le immagini, in PNG:');
@@ -284,13 +301,14 @@ export interface TavoleRelazione {
  */
 export function letturaRelazioneDaIncollare(
   tavole: TavoleRelazione,
-  opzioni: Pick<OpzioniLettura, 'repository'> = {},
+  opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {},
 ): string {
   const provenienza = opzioni.repository
     ? `\n\nTavole calcolate da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
     : '';
+  const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
   return (
-    `${RELAZIONI}${provenienza}\n\nPRIMA NASCITA (I)\n${tavole.primo}\n\nSECONDA NASCITA (II)\n${tavole.secondo}` +
+    `${RELAZIONI}${provenienza}${collegamenti}\n\nPRIMA NASCITA (I)\n${tavole.primo}\n\nSECONDA NASCITA (II)\n${tavole.secondo}` +
     `\n\n${tavole.sinastria}\n\n${tavole.composito}\n\n${tavole.davison}\n`
   );
 }
@@ -320,7 +338,7 @@ export interface TavoleTransiti {
  */
 export function letturaTransitiDaIncollare(
   tavole: TavoleTransiti,
-  opzioni: Pick<OpzioniLettura, 'repository'> = {},
+  opzioni: Pick<OpzioniLettura, 'repository' | 'collegamenti'> = {},
 ): string {
   const provenienza = opzioni.repository
     ? `\n\nTavole calcolate da dodicisegni, con le effemeridi Swiss Ephemeris: ${opzioni.repository}`
@@ -329,5 +347,6 @@ export function letturaTransitiDaIncollare(
     .filter((tavola): tavola is string => tavola !== undefined)
     .map((tavola) => `\n\n${tavola}`)
     .join('');
-  return `${TRANSITI}${provenienza}\n\n${tavole.natale}${periodo}\n`;
+  const collegamenti = bloccoCollegamenti(opzioni.collegamenti);
+  return `${TRANSITI}${provenienza}${collegamenti}\n\n${tavole.natale}${periodo}\n`;
 }

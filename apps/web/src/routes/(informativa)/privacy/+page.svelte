@@ -9,7 +9,7 @@
    * a ogni ricostruzione, e un'informativa che si dice aggiornata senza
    * esserlo dice il falso proprio sul punto in cui deve essere credibile.
    */
-  const AGGIORNAMENTO = '9 dicembre 2026';
+  const AGGIORNAMENTO = '13 dicembre 2026';
 
   /**
    * Giorni di conservazione del log degli errori del server.
@@ -132,8 +132,9 @@
 
 <p>
   Lo stesso vale per il pulsante <em>Copia il prompt</em>, sul Tema natale,
-  sull'Astrologia oraria e sulle Rivoluzioni. Il testo che copia contiene già data, ora e
-  luogo, e in più gli indirizzi di quella pagina, dei dati e dei disegni in PNG, perché
+  sull'Astrologia oraria, sulle Rivoluzioni, sui Transiti e sulle Relazioni. Il testo che
+  copia contiene già data, ora e luogo, e in più gli indirizzi di quella pagina, dei dati
+  e dei disegni in PNG, quelli che ci sono, perché
   l'AI a cui lo dai possa mostrarli o metterli in un documento. Il sito non lo manda a
   nessuno. Se però l'AI apre quegli indirizzi, è il suo fornitore a chiedere i
   disegni a questo sito: la richiesta passa da
@@ -143,9 +144,9 @@
 </p>
 
 <p>
-  Sulle Relazioni il prompt porta la nascita di due persone, e nessun indirizzo. Il sito
-  non la trattiene; chi copia il prompt ne fa quello che vuole, e ne risponde. Anche sui
-  Transiti il prompt porta la nascita senza indirizzi.
+  Sulle Relazioni il prompt porta la nascita di due persone, e i suoi indirizzi, quelli dei
+  soli dati, le portano tutte e due. Il sito non le trattiene; chi copia il prompt ne fa
+  quello che vuole, e ne risponde.
 </p>
 
 <h2>Il log degli errori del server</h2>

@@ -149,8 +149,9 @@ export function sitemapXml(origin: string): string {
  * **Gli agenti che aprono un link per una persona** (`AGENTI_SU_RICHIESTA`)
  * hanno un gruppo loro. Non indicizzano: aprono l'indirizzo che qualcuno ha
  * dato loro, e il prompt per un'AI ne porta (`@dodicisegni/lettura`,
- * `collegamenti.ts`): i dati del tema e dell'oraria e i loro disegni in PNG, e
- * i dati di una rivoluzione.
+ * `collegamenti.ts`): i dati del tema e dell'oraria e i loro disegni in PNG,
+ * i dati di una rivoluzione, i transiti con la bi-ruota, i passaggi e gli
+ * attivi, la sinastria, il composito e il tema di Davison (voce 85).
  * Col solo gruppo `*` Claude non li apriva (prova del 9 dicembre 2026, voce
  * 78). Per loro si aprono quelle rotte e le loro sottorotte, nient'altro;
  * il `Disallow` va ripetuto, perché chi ha un gruppo suo ignora quello `*`, e
@@ -160,7 +161,15 @@ export function sitemapXml(origin: string): string {
 export const AGENTI_SU_RICHIESTA = ['Claude-User', 'ChatGPT-User', 'Perplexity-User'] as const;
 
 /** Le rotte che il prompt per un'AI porta, aperte agli agenti su richiesta. */
-export const ROTTE_DEL_PROMPT = ['/api/chart', '/api/horary', '/api/returns'] as const;
+export const ROTTE_DEL_PROMPT = [
+  '/api/chart',
+  '/api/horary',
+  '/api/returns',
+  '/api/transits',
+  '/api/synastry',
+  '/api/composite',
+  '/api/davison',
+] as const;
 
 export function robotsTxt(origin: string): string {
   return [

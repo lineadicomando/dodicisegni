@@ -37,3 +37,23 @@ export function parametriDelTema(birth: BirthData, options: ChartOptions = {}): 
 
   return parametri;
 }
+
+/**
+ * Due nascite scritte come i parametri di `/api/synastry`, `/api/composite` e
+ * `/api/davison`: la prima coi nomi del tema, la seconda coi nomi `partner…`,
+ * le opzioni una volta sola, perché le rotte le applicano a entrambe.
+ */
+export function parametriDellaCoppia(
+  primo: BirthData,
+  secondo: BirthData,
+  options: ChartOptions = {},
+): URLSearchParams {
+  const parametri = parametriDelTema(primo, options);
+  parametri.set('partnerDate', secondo.date);
+  parametri.set('partnerLatitude', String(secondo.latitude));
+  parametri.set('partnerLongitude', String(secondo.longitude));
+  parametri.set('partnerTimezone', secondo.timezone);
+  if (secondo.time) parametri.set('partnerTime', secondo.time);
+  if (secondo.clock) parametri.set('partnerClock', secondo.clock);
+  return parametri;
+}

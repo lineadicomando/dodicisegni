@@ -94,7 +94,8 @@ figura e la linea del corso della domanda. `lettura_relazione` porta due nascite
 la sinastria di Tolomeo e di Davison, il composito di Hand e il tema di Davison, da leggere
 tenendo separate le tre scuole e senza un punteggio di compatibilità; `lettura_transiti` il tema, i
 transiti di un istante e i passaggi esatti dei dodici mesi seguenti, da leggere con Hand e con Lilly
-citando solo le date della tavola. Questi due non allegano disegni. Due risorse,
+citando solo le date della tavola, con la bi-ruota del quadro allegata; `lettura_relazione` non ha
+disegni da allegare. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 
@@ -231,13 +232,16 @@ metterli in un documento; non ci sono quando il sito gira su `localhost` o in
 una rete privata, da dove un'AI esterna non li aprirebbe. La riga di comando li
 aggiunge con `--lettura --origine <url>`.
 
-Sulle Relazioni il prompt porta la nascita di due persone, e nessun indirizzo; una riga
-accanto al pulsante lo dice. La riga di comando lo stampa con `--sinastria`, `--composito` o
+Sulle Relazioni il prompt porta la nascita di due persone, e gli indirizzi dei soli dati, una
+rotta per tavola (i due temi, la sinastria, il composito, il tema di Davison): la pagina non
+rilegge il proprio indirizzo e le tre scuole non hanno un disegno. Le righe accanto al pulsante
+lo dicono. La riga di comando lo stampa con `--sinastria`, `--composito` o
 `--davison` e `--lettura`, che danno lo stesso testo: le tre scuole insieme.
 
 Sui Transiti il prompt porta il tema, il quadro dell'istante e i passaggi esatti dei dodici mesi
-seguenti (tre, se con gli aspetti minori i dodici passano le righe che la tavola regge), senza
-indirizzi; la riga di comando lo stampa con `--transits`, `--passages` o `--attivi` e `--lettura`.
+seguenti (tre, se con gli aspetti minori i dodici passano le righe che la tavola regge), con gli
+indirizzi della pagina, di una rotta dei dati per tavola e della bi-ruota; la riga di comando lo
+stampa con `--transits`, `--passages` o `--attivi` e `--lettura`, e gli indirizzi con `--origine`.
 
 Quel prompt è il riferimento unico per la lettura, e vive in
 `packages/lettura`, un pacchetto a sé perché non lo vuole solo il sito: la

@@ -6,6 +6,7 @@
     fetchDavison,
     fetchSynastry,
     fetchTavoleRelazione,
+    parametriDellaRelazione,
     relationParameters,
     RequestError,
     type DavisonOrbsInput,
@@ -13,6 +14,7 @@
   import { emptyBirthInput, isComplete, missingBirthFields, type BirthInput } from '#lib/birth.js';
   import { birthStore } from '#lib/birth-store.svelte.js';
   import { avvertenzeColTema } from '#lib/avvertenze.js';
+  import { collegamentiRelazione } from '#lib/collegamenti.js';
   import BirthForm from '#lib/components/BirthForm.svelte';
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
   import CompositeTable from '#lib/components/CompositeTable.svelte';
@@ -197,15 +199,17 @@
   <Risultato titolo={etichette.join(' e ')} meta="I è la prima nascita, II la seconda" {avvertenze}>
     {#if calcolati}
       {@const c = calcolati}
+      {@const parametri = () =>
+        parametriDellaRelazione(
+          c.primo,
+          c.secondo,
+          { houseSystem: 'placidus', minorAspects: c.minorAspects },
+          c.orbs,
+          c.residenza,
+        )}
       <StrumentiLettura
-        relazione={() =>
-          fetchTavoleRelazione(
-            c.primo,
-            c.secondo,
-            { houseSystem: 'placidus', minorAspects: c.minorAspects },
-            c.orbs,
-            c.residenza,
-          )}
+        relazione={() => fetchTavoleRelazione(parametri())}
+        collegamenti={(origine) => collegamentiRelazione(origine, parametri())}
       />
     {/if}
     <SynastryTables {synastry} />

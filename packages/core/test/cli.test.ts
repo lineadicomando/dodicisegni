@@ -451,10 +451,25 @@ describe('--lettura con una relazione', () => {
     expect(out).toContain('CUSPIDI');
   });
 
-  it('non porta indirizzi', async () => {
-    const { codice, err } = await cli(...NASCITA, ...PARTNER, '--sinastria', '--lettura', '--origine', 'https://esempio.it');
-    expect(codice).toBe(2);
-    expect(err).toContain('--origine');
+  it('con --origine porta una rotta dei dati per tavola, che il sito rilegge uguale', async () => {
+    const { out, codice } = await cli(
+      ...NASCITA, ...PARTNER, '--davison', '--orbita-maggiori', '4', '--residenza-lat', '45', '--lettura', '--origine', 'https://esempio.it',
+    );
+    expect(codice).toBe(0);
+    const indirizzi = [...out.matchAll(/https:\/\/esempio\.it\S*/g)].map(([url]) => new URL(url));
+    expect(indirizzi.map((url) => url.pathname)).toEqual(['/api/chart', '/api/chart', '/api/synastry', '/api/composite', '/api/davison']);
+    expect(indirizzi[2]!.searchParams.get('orbMajor')).toBe('4');
+    expect(indirizzi[3]!.searchParams.get('residenceLatitude')).toBe('45');
+    expect(indirizzi[1]!.searchParams.get('date')).toBe(indirizzi[4]!.searchParams.get('partnerDate'));
+    expect(out).not.toContain('La pagina con lo stesso calcolo');
+    expect(out.indexOf('DA DOVE VENGONO')).toBeLessThan(out.indexOf('\n\nPRIMA NASCITA (I)\n'));
+  });
+
+  it('non porta indirizzi senza --origine, né verso una rete di casa', async () => {
+    const senza = await cli(...NASCITA, ...PARTNER, '--sinastria', '--lettura');
+    expect(senza.out).not.toContain('DA DOVE VENGONO');
+    const casa = await cli(...NASCITA, ...PARTNER, '--sinastria', '--lettura', '--origine', 'http://192.168.1.20:3000');
+    expect(casa.codice).toBe(2);
   });
 });
 
@@ -478,9 +493,34 @@ describe('--lettura con i transiti', () => {
     expect(attivi.out.indexOf('\nTRANSITI ATTIVI —')).toBeGreaterThan(attivi.out.indexOf('\nTEMA NATALE —'));
   });
 
-  it('non porta indirizzi, e non si legge nel siderale', async () => {
-    const origine = await cli(...NASCITA, '--transits', '--lettura', '--origine', 'https://esempio.it');
-    expect(origine.codice).toBe(2);
+  it("con --origine porta il tema, il quadro con l'istante fissato, i passaggi e la bi-ruota", async () => {
+    // Senza --on: l'istante è adesso, e l'indirizzo lo scrive per intero.
+    const { out, codice } = await cli(...NASCITA, '--transits', '--lettura', '--origine', 'https://esempio.it');
+    expect(codice).toBe(0);
+    const indirizzi = [...out.matchAll(/https:\/\/esempio\.it\S*/g)].map(([url]) => new URL(url));
+    expect(indirizzi.map((url) => url.pathname)).toEqual([
+      '/api/chart',
+      '/api/transits',
+      '/api/transits/passages',
+      '/api/transits/wheel',
+    ]);
+    expect(indirizzi[1]!.searchParams.get('transitDate')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(indirizzi[1]!.searchParams.get('transitTime')).toMatch(/^\d{2}:\d{2}/);
+    expect(indirizzi[2]!.searchParams.get('from')).toBe(indirizzi[1]!.searchParams.get('transitDate'));
+    // Le coordinate e non un luogo di GeoNames: la pagina non le rilegge.
+    expect(out).not.toContain('La pagina con lo stesso calcolo');
+  });
+
+  it('con --passages e --attivi porta la rotta del suo arco, con la Luna se chiesta', async () => {
+    const { out } = await cli(...NASCITA, '--attivi', '--from', '2027-01-01', '--to', '2027-03-01', '--moon', '--lettura', '--origine', 'https://esempio.it');
+    const indirizzi = [...out.matchAll(/https:\/\/esempio\.it\S*/g)].map(([url]) => new URL(url));
+    expect(indirizzi.map((url) => url.pathname)).toEqual(['/api/chart', '/api/transits/active']);
+    expect(indirizzi[1]!.searchParams.get('to')).toBe('2027-03-01');
+    expect(indirizzi[1]!.searchParams.get('moon')).toBe('true');
+    expect(out).not.toContain('PNG');
+  });
+
+  it('non si legge nel siderale', async () => {
     const siderale = await cli(...NASCITA, '--transits', '--lettura', '--zodiaco', 'siderale');
     expect(siderale.codice).toBe(2);
   });
