@@ -1,0 +1,133 @@
+RIVOLUZIONE SOLARE — 2026-03-13 11:40:47 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Ritorno del Sole a 27°45' Acq (anno 2026) | Bradley, Solar and Lunar Returns (1948), cap. 2, pp. 18-26: il ritorno alla longitudine siderale, col punto vernale di Fagan/Bradley (Spica a 29°00' della Vergine, p. 18)
+Luogo: nascita — il luogo di nascita: l'uso comune («Neoterici … ad latitudinem loci natalitii»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600; e l'esempio di Lilly, Christian Astrology (1647), p. 735, alla latitudine della natività; Bradley non dà una regola per il luogo del ritorno
+Case: campano | Zodiaco: siderale (Fagan/Bradley 25°06') | Effemeridi: moshier | UT: 2026-03-13T10:40:47Z
+Tempo siderale locale: 23:02:11 | Settore: diurna
+
+CORPI
+Sole        27°45' Acq    casa 10
+Luna        20°15' Sag    casa  7
+Mercurio    16°11' Acq  R casa  9
+Venere      13°35' Pes    casa 10
+Marte       13°26' Acq    casa  9
+Giove       19°59' Gem    casa  1
+Saturno     8°08' Pes     casa 10
+Urano       2°57' Tor     casa 12
+Nettuno     6°24' Pes     casa 10
+Plutone     9°44' Cap     casa  8
+Nodo Nord   13°17' Acq  R casa  9
+Nodo Sud    13°17' Leo  R casa  3
+Fortuna     4°09' Ari     casa 11  (formula: settore)
+
+ASSI
+ASC 11°40' Gem   MC  19°12' Acq
+DSC 11°40' Sag   IC  19°12' Leo
+
+CUSPIDI
+ 1. 11°40' Gem   2. 9°17' Can    3. 29°16' Can 
+ 4. 19°12' Leo   5. 16°34' Ver   6. 28°59' Bil 
+ 7. 11°40' Sag   8. 9°17' Cap    9. 29°16' Cap 
+10. 19°12' Acq  11. 16°34' Pes  12. 28°59' Ari 
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Marte       congiunzione    Nodo Nord     0°10'  separativo
+Marte       opposizione     Nodo Sud      0°10'  separativo
+Luna        opposizione     Giove         0°15'  separativo
+Saturno     sestile         Plutone       1°37'  applicativo
+Saturno     congiunzione    Nettuno       1°44'  separativo
+Mercurio    congiunzione    Marte         2°45'  applicativo
+Mercurio    congiunzione    Nodo Nord     2°54'  applicativo
+Mercurio    opposizione     Nodo Sud      2°54'  applicativo
+Nettuno     sestile         Plutone       3°21'  applicativo
+Urano       sestile         Nettuno       3°26'  separativo
+Mercurio    trigono         Giove         3°48'  separativo
+Venere      sestile         Plutone       3°51'  separativo
+Luna        sestile         Mercurio      4°04'  separativo
+Saturno     sestile         Urano         5°10'  separativo
+Sole        sestile         Urano         5°12'  applicativo
+Venere      congiunzione    Saturno       5°28'  separativo
+Venere      quadrato        Giove         6°24'  applicativo
+Marte       trigono         Giove         6°33'  applicativo
+Luna        quadrato        Venere        6°39'  separativo
+Urano       trigono         Plutone       6°47'  applicativo
+Venere      congiunzione    Nettuno       7°12'  separativo
+Sole        trigono         Giove         7°46'  separativo
+Sole        congiunzione    Nettuno       8°39'  applicativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 1  terra 2  aria 4  acqua 3      | cardinale 1  fisso 4  mutevole 5
+Punti    fuoco 2  terra 0  aria 1  acqua 0      | cardinale 1  fisso 2  mutevole 0
+Assi     fuoco 0  terra 0  aria 2  acqua 0      | cardinale 0  fisso 1  mutevole 1
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
+RIVOLUZIONE LUNARE — 2026-11-02 22:21:06 (Europe/Rome, UTC+01:00) — 41.9028N 12.4964E
+Tema natale: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
+Ritorno della Luna a 28°35' Can (primo ritorno dal 2026-10-20) | Bradley, Solar and Lunar Returns (1948), cap. 2, pp. 18-26: il ritorno alla longitudine siderale, col punto vernale di Fagan/Bradley (Spica a 29°00' della Vergine, p. 18)
+Luogo: presenza — il luogo dove il nativo si trova al ritorno («ego autem ad latitudinem loci in quo reperitur Natus»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600; e così Bradley, senza farne una regola: i ritorni di Freud, nato a Freiberg, eretti a Londra dove viveva (Solar and Lunar Returns, 1948, pp. 24 e 26)
+Case: campano | Zodiaco: siderale (Fagan/Bradley 25°07') | Effemeridi: moshier | UT: 2026-11-02T21:21:06Z
+Tempo siderale locale: 00:59:44 | Settore: notturna
+
+CORPI
+Sole        15°21' Bil    casa  4
+Luna        28°35' Can    casa  1
+Mercurio    19°17' Bil  R casa  4
+Venere      0°15' Bil   R casa  4
+Marte       24°27' Can    casa  1
+Giove       29°26' Can    casa  1
+Saturno     14°03' Pes  R casa  9
+Urano       9°29' Tor   R casa 11
+Nettuno     6°56' Pes   R casa  9
+Plutone     8°02' Cap     casa  7
+Nodo Nord   0°51' Acq   R casa  7
+Nodo Sud    0°51' Leo   R casa  1
+Fortuna     23°12' Ver    casa 4  (formula: settore)
+
+ASSI
+ASC 6°26' Can   MC  21°06' Pes
+DSC 6°26' Cap   IC  21°06' Ver
+
+CUSPIDI
+ 1. 6°26' Can    2. 4°00' Leo    3. 27°02' Leo 
+ 4. 21°06' Ver   5. 21°42' Bil   6. 0°16' Sag  
+ 7. 6°26' Cap    8. 4°00' Acq    9. 27°02' Acq 
+10. 21°06' Pes  11. 21°42' Ari  12. 0°16' Gem  
+
+ASPETTI
+Orbite: Liz Greene (predefinita di Astrodienst)
+Venere      trigono         Nodo Nord     0°37'  separativo
+Venere      sestile         Nodo Sud      0°37'  separativo
+Venere      sestile         Giove         0°49'  applicativo
+Luna        congiunzione    Giove         0°50'  applicativo
+Nettuno     sestile         Plutone       1°06'  separativo
+Giove       congiunzione    Nodo Sud      1°25'  applicativo
+Giove       opposizione     Nodo Nord     1°25'  applicativo
+Urano       trigono         Plutone       1°28'  applicativo
+Luna        sestile         Venere        1°39'  applicativo
+Luna        opposizione     Nodo Nord     2°16'  applicativo
+Luna        congiunzione    Nodo Sud      2°16'  applicativo
+Urano       sestile         Nettuno       2°34'  applicativo
+Sole        congiunzione    Mercurio      3°56'  applicativo
+Luna        congiunzione    Marte         4°08'  separativo
+Saturno     sestile         Urano         4°34'  applicativo
+Marte       congiunzione    Giove         4°59'  applicativo
+Mercurio    quadrato        Marte         5°10'  separativo
+Venere      sestile         Marte         5°48'  applicativo
+Saturno     congiunzione    Nettuno       7°07'  applicativo
+Sole        quadrato        Plutone       7°19'  separativo
+Venere      quadrato        Plutone       7°47'  separativo
+Sole        quadrato        Marte         9°06'  applicativo
+Luna        quadrato        Mercurio      9°19'  separativo
+
+DISTRIBUZIONE
+Pianeti  fuoco 0  terra 2  aria 3  acqua 5      | cardinale 7  fisso 1  mutevole 2
+Punti    fuoco 1  terra 1  aria 1  acqua 0      | cardinale 0  fisso 2  mutevole 1
+Assi     fuoco 0  terra 0  aria 0  acqua 2      | cardinale 1  fisso 0  mutevole 1
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

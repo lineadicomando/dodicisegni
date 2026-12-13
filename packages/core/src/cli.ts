@@ -206,7 +206,8 @@ Opzioni
                         entra nel conto dell'ora di nascita
   --houses <sistema>    placidus (default), koch, segni-interi, equale,
                         regiomontano, campano, porfirio, topocentrico, alcabizio.
-                        Con --figura e --rivoluzione il default è regiomontano
+                        Con --figura e --rivoluzione il default è regiomontano;
+                        con --rivoluzione e --zodiaco siderale, campano
   --minor               Includi anche gli aspetti minori
   --orbite <scuola>     Le orbite degli aspetti del tema e del cielo: greene
                         (default, la predefinita di Astrodienst), leo (How to
@@ -349,7 +350,12 @@ Rivoluzioni
                         secondo. Vuole i dati di nascita; con l'ora ha case e
                         assi, e la solare la Parte di Fortuna di Lilly, il
                         radix nelle case della rivoluzione e i pianeti sui
-                        luoghi radicali. Anche con --svg, --png e --json
+                        luoghi radicali. Anche con --svg, --png e --json.
+                        Con --zodiaco siderale, solare e lunare sono di Bradley
+                        (Solar and Lunar Returns, 1948, cap. 2): il ritorno alla
+                        longitudine siderale, solo con --ayanamsa fagan-bradley
+                        (il default qui), le case di Campano (p. 21) e nessuna
+                        aggiunta di Lilly o di Morin: niente --scuola né --lettura
   --anno <YYYY>         Con la solare: l'anno del ritorno. Se omesso, il
                         corrente
   --on <YYYY-MM-DD>     Con la lunare: il giorno dalla cui mezzanotte si cerca
@@ -850,6 +856,13 @@ function main(argv: string[]): number {
     process.stderr.write(`--scuola vuole "lilly" oppure "morin", non "${values.scuola}".\n`);
     return 2;
   }
+  if (values.lettura && values.rivoluzione !== undefined && values.zodiaco === 'siderale') {
+    process.stderr.write(
+      '--lettura con --rivoluzione porta le istruzioni di Lilly o di Morin, che sono tropicali: la rivoluzione ' +
+        'siderale di Bradley si calcola, non ha un documento di lettura.\n',
+    );
+    return 2;
+  }
   if (values.lettura && values.rivoluzione !== undefined && values.scuola === 'morin') {
     // Morin pesa con domicilio, esaltazione, esilio e caduta, le dignità
     // comuni; le tavole di una scuola porterebbero termini e facce, che lui
@@ -1142,10 +1155,14 @@ function main(argv: string[]): number {
   const orbite = orbiteDa(values.orbite);
   if (orbite === null) return 2;
   const options: ChartOptions = { minorAspects: values.minor, ...zodiaco };
+  // La rivoluzione siderale è di Bradley, che conta solo da Fagan/Bradley.
+  if (values.rivoluzione !== undefined && options.zodiac === 'siderale') options.ayanamsa ??= 'fagan-bradley';
   if (orbite) options.orbConvention = orbite;
   if (scuolaDignita) options.dignitySchool = scuolaDignita;
   if (values.houses) options.houseSystem = values.houses as HouseSystem;
-  // La figura di Lilly e le rivoluzioni (Lilly e Morin) domificano così.
+  // La siderale di Bradley in Campano (p. 21); la figura di Lilly e le
+  // rivoluzioni di Lilly e di Morin in Regiomontano.
+  else if (values.rivoluzione !== undefined && options.zodiac === 'siderale') options.houseSystem = 'campano';
   else if (values.figura || values.rivoluzione !== undefined) options.houseSystem = 'regiomontano';
   if (values.ephe) options.ephemerisPath = values.ephe;
   if (values.fortuna) {

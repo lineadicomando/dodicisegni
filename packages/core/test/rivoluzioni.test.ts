@@ -40,6 +40,16 @@ function longitudeOf(chart: NatalChart, id: string): number {
   return body.longitude;
 }
 
+function houseOf(chart: NatalChart, id: string): number | undefined {
+  return chart.bodies.find((b) => b.id === id)?.house;
+}
+
+function aspectOf(chart: NatalChart, a: string, b: string) {
+  const aspect = chart.aspects.find((x) => (x.from === a && x.to === b) || (x.from === b && x.to === a));
+  if (!aspect) throw new Error(`${a}-${b} assente`);
+  return aspect;
+}
+
 /** Gradi e primi di un segno, in longitudine. */
 function at(sign: number, degrees: number, minutes: number): number {
   return sign * 30 + degrees + minutes / 60;
@@ -246,13 +256,125 @@ describe('una nascita senza ora', () => {
   });
 });
 
+/**
+ * Freud secondo Bradley (*Solar and Lunar Returns*, 1948, pp. 20-26): nato a
+ * Freiberg alle 9:23 del 6 maggio 1856, tempo medio locale, a 49°38' nord e
+ * 1h12m32s a est di Greenwich. I ritorni sono eretti a Londra.
+ */
+const FREUD: BirthData = {
+  date: '1856-05-06',
+  time: '09:23',
+  clock: 'tempo-medio-locale',
+  latitude: 49 + 38 / 60,
+  longitude: (1 + 12 / 60 + 32 / 3600) * 15,
+  timezone: 'Europe/Vienna',
+};
+const LONDRA = { latitude: 51.5085, longitude: -0.1257, timezone: 'Europe/London' };
+const FAGAN_BRADLEY = { zodiac: 'siderale', ayanamsa: 'fagan-bradley', houseSystem: 'campano' } as const;
+
+describe('la rivoluzione siderale di Bradley', () => {
+  const natal = computeNatalChart(FREUD, FAGAN_BRADLEY);
+
+  it('trova la solare di Freud del 1939 entro i minuti della precisione di Bradley', () => {
+    // «2h44m38s past Greenwich Noon on May 8th, 1939» (p. 24). Il punto vernale
+    // del 1948 è 6' indietro a quello di Swiss Ephemeris, ma nel ritorno conta
+    // solo la precessione fra le due date: 1°09'42" in Bradley, 1°09'50" qui,
+    // e il Sole radicale 2" più avanti. Lo scarto è di quattro minuti.
+    const solare = computeReturn(natal, { kind: 'solare', year: 1939, place: LONDRA });
+
+    expect(solare.source).toContain('Bradley');
+    expect(solare.chart.zodiac).toBe('siderale');
+    expect(solare.chart.ayanamsa?.id).toBe('fagan-bradley');
+    expect(solare.chart.houseSystem).toBe('campano');
+    expect(solare.place.source).toMatch(/Freud/);
+    const bradley = Date.UTC(1939, 4, 8, 14, 44, 38);
+    const minutes = (Date.parse(solare.chart.time.utc) - bradley) / 60_000;
+    expect(Math.abs(minutes)).toBeLessThan(5);
+    // Il Sole radicale siderale di Bradley è 23°06'33" dell'Ariete (p. 21).
+    expect(Math.abs(signedDifference(solare.natalLongitude, at(0, 23, 6 + 33 / 60)))).toBeLessThan(10 / 60);
+    // La figura di p. 25: MC 3° dei Gemelli; «The Sun and Uranus are conjunct
+    // in the 8th house, applying by 0°40', while the planets Mars and Saturn
+    // are within 0°14' partile square […] Also in the foreground is the Moon
+    // in the 4th house».
+    expect(solare.chart.angles?.midheaven).toBeGreaterThan(at(2, 3, 0));
+    expect(solare.chart.angles?.midheaven).toBeLessThan(at(2, 4, 0));
+    expect(houseOf(solare.chart, 'sole')).toBe(8);
+    expect(houseOf(solare.chart, 'urano')).toBe(8);
+    expect(houseOf(solare.chart, 'luna')).toBe(4);
+    const soleUrano = aspectOf(solare.chart, 'sole', 'urano');
+    expect(soleUrano.aspect).toBe('congiunzione');
+    expect(Math.round(soleUrano.orb * 60)).toBe(40);
+    expect(soleUrano.applying).toBe(true);
+    const marteSaturno = aspectOf(solare.chart, 'marte', 'saturno');
+    expect(marteSaturno.aspect).toBe('quadrato');
+    expect(Math.abs(marteSaturno.orb * 60 - 14)).toBeLessThan(2);
+    // Le aggiunte di Lilly e di Morin sono tropicali.
+    expect(solare.lillyPartOfFortune).toBeUndefined();
+    expect(solare.houseOverlay).toBeUndefined();
+    expect(solare.planetReturns).toBeUndefined();
+    expect(solare.morin).toBeUndefined();
+  });
+
+  it('trova la lunare di Freud del settembre 1939 al minuto di Bradley', () => {
+    // «3:01 P. M., G. M. T., September 6th, 1939» (p. 26).
+    const lunare = computeReturn(natal, { kind: 'lunare', from: '1939-09-01', place: LONDRA });
+    const minutes = (Date.parse(lunare.chart.time.utc) - Date.UTC(1939, 8, 6, 15, 1)) / 60_000;
+    expect(Math.abs(minutes)).toBeLessThan(2);
+    // La figura di p. 25 e il commento di p. 26: MC 8° della Bilancia,
+    // Ascendente 3° del Sagittario, «the Sun resides in the 8th house, while
+    // the Moon in the 6th […] Saturn conjunct the Nadir, Mars rising, and
+    // Pluto in the 7th».
+    expect(Math.floor((lunare.chart.angles?.midheaven ?? 0) - 180)).toBe(8);
+    expect(Math.floor((lunare.chart.angles?.ascendant ?? 0) - 240)).toBe(3);
+    expect(houseOf(lunare.chart, 'sole')).toBe(8);
+    expect(houseOf(lunare.chart, 'luna')).toBe(6);
+    expect(houseOf(lunare.chart, 'marte')).toBe(1);
+    expect(houseOf(lunare.chart, 'plutone')).toBe(7);
+    expect(Math.abs(signedDifference(longitudeOf(lunare.chart, 'saturno'), lunare.chart.angles?.imumCoeli ?? 0))).toBeLessThan(2);
+    expect(Math.abs(signedDifference(longitudeOf(lunare.chart, 'luna'), longitudeOf(natal, 'luna')))).toBeLessThan(
+      0.01 / 3600,
+    );
+  });
+
+  it('è un altro istante della tropicale: la precessione dell\'età', () => {
+    const tropicale = computeReturn(computeNatalChart(FREUD, { houseSystem: 'campano' }), {
+      kind: 'solare',
+      year: 1939,
+      place: LONDRA,
+    });
+    const siderale = computeReturn(natal, { kind: 'solare', year: 1939, place: LONDRA });
+    // 1°09' di precessione in 83 anni, a un grado al giorno: più di un giorno dopo.
+    const days = siderale.chart.time.julianDayUT - tropicale.chart.time.julianDayUT;
+    expect(days).toBeGreaterThan(1.1);
+    expect(days).toBeLessThan(1.3);
+  });
+
+  it('dice che Bradley non dà una regola per il luogo di nascita', () => {
+    const solare = computeReturn(natal, { kind: 'solare', year: 1939 });
+    expect(solare.place.convention).toBe('nascita');
+    expect(solare.place.source).toMatch(/Bradley non dà una regola/);
+  });
+
+  it('rifiuta un altro ayanamsa e le scuole tropicali', () => {
+    const lahiri = computeNatalChart(FREUD, { zodiac: 'siderale' });
+    expect(() => computeReturn(lahiri, { kind: 'solare', year: 1939 })).toThrow(/fagan-bradley/);
+    expect(() => computeReturn(natal, { kind: 'solare', year: 1939 }, { ayanamsa: 'lahiri' })).toThrow(
+      /fagan-bradley/,
+    );
+    expect(() => computeReturn(natal, { kind: 'solare', year: 1939, school: 'morin' })).toThrow(/Bradley/);
+    expect(() => computeReturn(natal, { kind: 'lunare', from: '1939-09-01', school: 'lilly' })).toThrow(/Bradley/);
+  });
+});
+
 describe('i limiti', () => {
-  it('rifiuta lo zodiaco siderale, che non ha ancora un autore', () => {
-    const siderale = computeNatalChart(NAPOLI, { zodiac: 'siderale' });
-    expect(() => computeReturn(siderale, { kind: 'solare', year: 2026 })).toThrow(/tropicale/);
+  it('vuole il tema e la rivoluzione nello stesso zodiaco', () => {
     const tropicale = computeNatalChart(NAPOLI);
     expect(() => computeReturn(tropicale, { kind: 'solare', year: 2026 }, { zodiac: 'siderale' })).toThrow(
       ChartError,
+    );
+    const siderale = computeNatalChart(NAPOLI, FAGAN_BRADLEY);
+    expect(() => computeReturn(siderale, { kind: 'solare', year: 2026 }, { zodiac: 'tropicale' })).toThrow(
+      /stesso zodiaco/,
     );
   });
 

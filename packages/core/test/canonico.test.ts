@@ -188,6 +188,8 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   // Morin dove il nativo si trova; la solare senza ora, senza case.
   rivoluzioni: () => rivoluzioni(),
   'rivoluzioni-morin': () => rivoluzioniDiMorin(),
+  // La siderale di Bradley, in Fagan/Bradley e Campano (voce 73).
+  'rivoluzioni-siderali': () => rivoluzioniSiderali(),
   // L'anno 58 di Napoli nel decimo mese; e senza ora, senza Ascendente.
   profezioni: () => profezioni(),
   // Le dirette in un file loro: un'opzione chiesta per nome aggiunge un file.
@@ -282,6 +284,20 @@ function rivoluzioni() {
       computeNatalChart({ ...NAPOLI, time: undefined }, E),
       { kind: 'solare', year: 2026 },
       E,
+    ),
+  };
+}
+
+/** La siderale di Bradley (voce 73): la solare nel luogo di nascita, la lunare a Roma. */
+function rivoluzioniSiderali() {
+  const opzioni = { ...E, zodiac: 'siderale', ayanamsa: 'fagan-bradley', houseSystem: 'campano' } as const;
+  const natale = computeNatalChart(NAPOLI, opzioni);
+  return {
+    'solare 2026, luogo di nascita': computeReturn(natale, { kind: 'solare', year: 2026 }, opzioni),
+    'lunare dal 2026-10-20, a Roma': computeReturn(
+      natale,
+      { kind: 'lunare', from: '2026-10-20', place: { ...ROMA, timezone: 'Europe/Rome' } },
+      opzioni,
     ),
   };
 }
@@ -383,6 +399,16 @@ describe('il fascicolo canonico', () => {
       formatReturnCompact(natale, r['lunare dal 2026-10-20, a Roma']),
     ].join('\n\n════════\n\n');
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/rivoluzioni-morin.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto delle rivoluzioni siderali', async () => {
+    const natale = computeNatalChart(NAPOLI, { ...E, zodiac: 'siderale', ayanamsa: 'fagan-bradley', houseSystem: 'campano' });
+    const r = rivoluzioniSiderali();
+    const testo = [
+      formatReturnCompact(natale, r['solare 2026, luogo di nascita']),
+      formatReturnCompact(natale, r['lunare dal 2026-10-20, a Roma']),
+    ].join('\n\n════════\n\n');
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/rivoluzioni-siderali.txt');
   });
 
   it('dà le risposte del fascicolo: il testo compatto delle profezioni', async () => {

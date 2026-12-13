@@ -2703,6 +2703,8 @@ export interface ElectionResult {
 /**
  * Il corpo che torna: `solare` è la rivoluzione dell'anno (Lilly, cap.
  * CLXXII), `lunare` quella del mese (Morin, *Astrologia Gallica* XXIII.9).
+ * Nello zodiaco siderale tutte e due sono di Bradley (*Solar and Lunar
+ * Returns*, 1948).
  */
 export type ReturnKind = 'solare' | 'lunare';
 
@@ -2714,6 +2716,9 @@ export type ReturnKind = 'solare' | 'lunare';
  *   dell'esempio di Lilly;
  * - `presenza`: il luogo in cui il nativo si trova al ritorno, la regola di
  *   Morin.
+ *
+ * Nella siderale le convenzioni sono le stesse: Bradley non dà una regola, ed
+ * erige i ritorni di Freud dove viveva (pp. 24, 26), e la fonte lo aggiunge.
  */
 export type ReturnPlaceConvention = 'nascita' | 'presenza';
 
@@ -2732,7 +2737,8 @@ export interface ReturnRequest {
    * La scuola delle aggiunte al ritorno. `lilly`, il default, dà alla solare la
    * Fortuna di p. 736, il radix nelle case e i ritorni del cap. CLXXIII, e alla
    * lunare niente; `morin` dà a tutte e due il confronto del libro XXIII
-   * (`ReturnChart.morin`) e niente di Lilly. Le due non si mescolano.
+   * (`ReturnChart.morin`) e niente di Lilly. Le due non si mescolano. Tutte e
+   * due sono tropicali: nella siderale, che è di Bradley, si omette.
    */
   school?: ReturnSchool;
 }
@@ -2845,7 +2851,10 @@ export interface ReturnChart {
   body: 'sole' | 'luna';
   /** La scuola del ritorno, con la pagina. */
   source: string;
-  /** La longitudine radicale del corpo, tropicale: quella a cui torna. */
+  /**
+   * La longitudine radicale del corpo, quella a cui torna, nello zodiaco del
+   * tema: tropicale, o siderale di Fagan/Bradley.
+   */
   natalLongitude: number;
   /** Ciò che è stato chiesto: l'anno della solare o il giorno da cui si è cercata la lunare. */
   request: { year?: number; from?: string };

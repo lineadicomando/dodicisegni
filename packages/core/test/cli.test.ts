@@ -268,6 +268,23 @@ describe('la rivoluzione', () => {
     expect(placido.out).toContain('Case: placidus');
     expect(placido.out).not.toContain('Case: regiomontano');
   });
+
+  it('siderale è quella di Bradley: Fagan/Bradley e Campano, se non si dice altro', async () => {
+    const siderale = await cli(...NASCITA, '--rivoluzione', 'solare', '--anno', '2027', '--zodiaco', 'siderale');
+    expect(siderale.codice).toBe(0);
+    expect(siderale.out).toContain('Bradley, Solar and Lunar Returns');
+    expect(siderale.out).toContain('Case: campano');
+    expect(siderale.out).toContain('Zodiaco: siderale (Fagan/Bradley');
+    expect(siderale.out).not.toContain('FORTUNA DI LILLY');
+
+    const lahiri = await cli(...NASCITA, '--rivoluzione', 'solare', '--anno', '2027', '--zodiaco', 'siderale', '--ayanamsa', 'lahiri');
+    expect(lahiri.codice).toBe(1);
+    expect(lahiri.err).toContain('AYANAMSA_NON_VALIDO');
+
+    const lettura = await cli(...NASCITA, '--rivoluzione', 'solare', '--zodiaco', 'siderale', '--lettura');
+    expect(lettura.codice).toBe(2);
+    expect(lettura.err).toContain('non ha un documento di lettura');
+  });
 });
 
 describe('il tema di Davison', () => {

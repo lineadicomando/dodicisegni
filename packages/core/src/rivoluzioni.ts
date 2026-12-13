@@ -1,4 +1,5 @@
 import { DateTime, IANAZone } from 'luxon';
+import { findAyanamsa, zodiacContext } from './ayanamsa.js';
 import { computeChartAt } from './chart.js';
 import { LILLY_PLANETS } from './dignita-lilly.js';
 import { domicileLord } from './dignita.js';
@@ -24,6 +25,7 @@ import type {
   ReturnPlace,
   ReturnPlaceConvention,
   ReturnRequest,
+  Zodiac,
 } from './types.js';
 
 /**
@@ -39,9 +41,14 @@ import type {
  *   torna al suo luogo «in Ecliptica, non habita ratione ejus latitudinis
  *   radicalis», cioè in longitudine.
  *
+ * - La **siderale**, solare e lunare, è di Bradley (*Solar and Lunar Returns*,
+ *   1948, cap. 2, pp. 18-26): il ritorno alla longitudine radicale contata dal
+ *   punto vernale siderale, cioè con l'ayanamsa Fagan/Bradley e nessun altro.
+ *   Si chiede con lo zodiaco siderale, e non porta le aggiunte di Lilly né
+ *   quelle di Morin, che sono tropicali.
+ *
  * Il luogo ha due convenzioni nominate (`ReturnPlaceConvention`), e la
- * risposta dice quale ha eretto la figura. Lo zodiaco è il tropicale dei due
- * autori: la rivoluzione siderale non ha ancora un autore in questo motore.
+ * risposta dice quale ha eretto la figura.
  *
  * Niente `async`: la catena passa dal modulo nativo (vedi `CLAUDE.md`).
  */
@@ -50,6 +57,12 @@ export const SOLAR_RETURN_SOURCE =
   'Lilly, Christian Astrology (1647), cap. CLXXII, pp. 734-736';
 export const LUNAR_RETURN_SOURCE =
   'Morin, Astrologia Gallica (1661), libro XXIII, cap. 9, p. 634';
+export const SIDEREAL_RETURN_SOURCE =
+  'Bradley, Solar and Lunar Returns (1948), cap. 2, pp. 18-26: il ritorno alla longitudine siderale, ' +
+  'col punto vernale di Fagan/Bradley (Spica a 29°00\' della Vergine, p. 18)';
+/** Il sistema di case di Bradley, che le superfici danno alla siderale quando non se ne chiede un altro. */
+export const SIDEREAL_RETURN_HOUSES_SOURCE =
+  'Bradley, Solar and Lunar Returns (1948), p. 21: Campano, «desirable in all instances» ma «not absolutely essential»';
 export const RETURN_PLACE_SOURCES: Readonly<Record<ReturnPlaceConvention, string>> = {
   nascita:
     "il luogo di nascita: l'uso comune («Neoterici … ad latitudinem loci natalitii»), " +
@@ -58,6 +71,13 @@ export const RETURN_PLACE_SOURCES: Readonly<Record<ReturnPlaceConvention, string
   presenza:
     'il luogo dove il nativo si trova al ritorno («ego autem ad latitudinem loci in quo ' +
     'reperitur Natus»), Morin, Astrologia Gallica (1661), XXIII.4, p. 600',
+};
+/** Ciò che Bradley aggiunge alle due convenzioni del luogo, nella siderale. */
+export const SIDEREAL_RETURN_PLACE_NOTES: Readonly<Record<ReturnPlaceConvention, string>> = {
+  nascita: 'Bradley non dà una regola per il luogo del ritorno',
+  presenza:
+    'e così Bradley, senza farne una regola: i ritorni di Freud, nato a Freiberg, eretti a Londra dove ' +
+    'viveva (Solar and Lunar Returns, 1948, pp. 24 e 26)',
 };
 export const LILLY_RETURN_FORTUNE_SOURCE =
   'Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale';
@@ -78,6 +98,8 @@ const MEAN_LUNAR_MOTION = 13.176;
 const SIDEREAL_MONTH = 27.321_66;
 /** L'anno tropico in giorni: la prima stima della solare. */
 const TROPICAL_YEAR = 365.242_19;
+/** L'anno siderale in giorni: la prima stima della solare siderale. */
+const SIDEREAL_YEAR = 365.256_36;
 /** Un millisecondo, in giorni: la ricerca si ferma quando il passo è più corto. */
 const PRECISION_DAYS = 1 / 86_400_000;
 
@@ -87,7 +109,9 @@ const PRECISION_DAYS = 1 / 86_400_000;
  * Prende il tema e non i dati di nascita, come `computeTransits`: il luogo
  * radicale a cui il corpo torna è quello del tema che si ha sotto gli occhi.
  * Le opzioni sono quelle della figura (case, orbite, dignità): il sistema di
- * case, se non è detto, è quello del tema.
+ * case, se non è detto, è quello del tema. Lo zodiaco è quello del tema, e
+ * le opzioni non possono cambiarlo: siderale vuol dire la rivoluzione di
+ * Bradley, con l'ayanamsa `fagan-bradley`.
  *
  * @example
  * ```ts
@@ -100,13 +124,7 @@ export function computeReturn(
   request: ReturnRequest,
   options: ChartOptions = {},
 ): ReturnChart {
-  if (natal.zodiac !== 'tropicale' || (options.zodiac !== undefined && options.zodiac !== 'tropicale')) {
-    throw new ChartError(
-      'ZODIACO_NON_TROPICALE',
-      'Le rivoluzioni si calcolano nello zodiaco tropicale, quello di Lilly e di Morin: ' +
-        'la rivoluzione siderale non ha ancora un autore in questo motore.',
-    );
-  }
+  const zodiac = returnZodiac(natal, options);
   const kind: unknown = request.kind;
   if (kind !== 'solare' && kind !== 'lunare') {
     throw new ChartError('DATA_NON_VALIDA', `Rivoluzione "${String(kind)}" sconosciuta: ammesse solare e lunare.`);
@@ -121,13 +139,28 @@ export function computeReturn(
     );
   }
 
-  const place = returnPlace(natal, request.place);
-  const context = initEphemeris(options.ephemerisPath);
+  const school: unknown = request.school ?? (zodiac === 'siderale' ? undefined : 'lilly');
+  if (school !== undefined && school !== 'lilly' && school !== 'morin') {
+    throw new ChartError('DATA_NON_VALIDA', `Scuola "${String(school)}" sconosciuta: ammesse lilly e morin.`);
+  }
+  if (zodiac === 'siderale' && school !== undefined) {
+    throw new ChartError(
+      'ZODIACO_NON_TROPICALE',
+      `Le aggiunte di ${school === 'lilly' ? 'Lilly' : 'Morin'} sono tropicali: la rivoluzione siderale è di ` +
+        'Bradley, e le scuole non si mescolano.',
+    );
+  }
+
+  const place = returnPlace(natal, request.place, zodiac);
+  const context =
+    zodiac === 'siderale'
+      ? zodiacContext(initEphemeris(options.ephemerisPath), { zodiac, ayanamsa: 'fagan-bradley' })
+      : initEphemeris(options.ephemerisPath);
   const warnings: string[] = [];
 
   const julianDay =
     kind === 'solare'
-      ? solarReturn(natal, radical.longitude, request.year, context)
+      ? solarReturn(natal, radical.longitude, request.year, zodiac, context)
       : lunarReturn(natal, radical.longitude, request.from, place.timezone, context);
 
   const timeKnown = natal.time.timeKnown;
@@ -142,7 +175,12 @@ export function computeReturn(
   const { birth, time } = figureMoment(julianDay, place, timeKnown);
   const chart = computeChartAt(
     birth,
-    { ...options, zodiac: 'tropicale', houseSystem: options.houseSystem ?? natal.houseSystem },
+    {
+      ...options,
+      zodiac,
+      ...(zodiac === 'siderale' ? { ayanamsa: 'fagan-bradley' as const } : {}),
+      houseSystem: options.houseSystem ?? natal.houseSystem,
+    },
     {
       resolution: { time, warnings: [] },
       missingTimeWarning:
@@ -153,7 +191,8 @@ export function computeReturn(
   const result: ReturnChart = {
     kind,
     body: bodyId,
-    source: kind === 'solare' ? SOLAR_RETURN_SOURCE : LUNAR_RETURN_SOURCE,
+    source:
+      zodiac === 'siderale' ? SIDEREAL_RETURN_SOURCE : kind === 'solare' ? SOLAR_RETURN_SOURCE : LUNAR_RETURN_SOURCE,
     natalLongitude: radical.longitude,
     request: kind === 'solare' ? { year: request.year } : { from: request.from },
     place,
@@ -161,29 +200,56 @@ export function computeReturn(
     warnings,
   };
 
-  const school: unknown = request.school ?? 'lilly';
-  if (school !== 'lilly' && school !== 'morin') {
-    throw new ChartError('DATA_NON_VALIDA', `Scuola "${String(school)}" sconosciuta: ammesse lilly e morin.`);
-  }
   if (school === 'morin') {
     const morin = morinComparison(natal, chart);
     if (morin) result.morin = morin;
-  } else if (kind === 'solare') {
+  } else if (school === 'lilly' && kind === 'solare') {
     Object.assign(result, lillyAdditions(natal, chart));
   }
 
   return result;
 }
 
+/**
+ * Lo zodiaco della rivoluzione: quello del tema, che le opzioni non possono
+ * cambiare. Il siderale è solo quello di Bradley, che conta dal punto vernale
+ * di Fagan/Bradley (p. 18): un altro ayanamsa darebbe un ritorno che nessun
+ * autore calcola.
+ */
+function returnZodiac(natal: NatalChart, options: ChartOptions): Zodiac {
+  if (options.zodiac !== undefined && options.zodiac !== natal.zodiac) {
+    throw new ChartError(
+      'ZODIACO_NON_TROPICALE',
+      `Il tema è nello zodiaco ${natal.zodiac} e la rivoluzione è chiesta nel ${options.zodiac}: ` +
+        'vanno calcolati nello stesso zodiaco.',
+    );
+  }
+  if (natal.zodiac === 'tropicale') return 'tropicale';
+  const ayanamsa = options.ayanamsa ?? natal.ayanamsa?.id;
+  if (ayanamsa !== 'fagan-bradley' || natal.ayanamsa?.id !== 'fagan-bradley') {
+    throw new ChartError(
+      'AYANAMSA_NON_VALIDO',
+      `La rivoluzione siderale è di Bradley, che conta dal punto vernale di ${findAyanamsa('fagan-bradley').name} ` +
+        `(Solar and Lunar Returns, 1948, p. 18): il tema e la rivoluzione vogliono l'ayanamsa fagan-bradley, non ` +
+        `${ayanamsa ?? natal.ayanamsa?.id ?? 'quello predefinito'}.`,
+    );
+  }
+  return 'siderale';
+}
+
 /** Il luogo della figura: quello dove il nativo si trova, se dato, o quello di nascita. */
-function returnPlace(natal: NatalChart, presence: ReturnRequest['place']): ReturnPlace {
+function returnPlace(natal: NatalChart, presence: ReturnRequest['place'], zodiac: Zodiac): ReturnPlace {
+  const source = (convention: ReturnPlaceConvention): string =>
+    zodiac === 'siderale'
+      ? `${RETURN_PLACE_SOURCES[convention]}; ${SIDEREAL_RETURN_PLACE_NOTES[convention]}`
+      : RETURN_PLACE_SOURCES[convention];
   if (presence === undefined) {
     return {
       latitude: natal.input.latitude,
       longitude: natal.input.longitude,
       timezone: natal.input.timezone,
       convention: 'nascita',
-      source: RETURN_PLACE_SOURCES.nascita,
+      source: source('nascita'),
     };
   }
   validatePlace(presence);
@@ -198,7 +264,7 @@ function returnPlace(natal: NatalChart, presence: ReturnRequest['place']): Retur
     longitude: presence.longitude,
     timezone: presence.timezone,
     convention: 'presenza',
-    source: RETURN_PLACE_SOURCES.presenza,
+    source: source('presenza'),
   };
 }
 
@@ -207,6 +273,7 @@ function solarReturn(
   natal: NatalChart,
   target: number,
   year: number | undefined,
+  zodiac: Zodiac,
   context: EphemerisContext,
 ): number {
   const birthYear = Number(natal.input.date.slice(0, 4));
@@ -215,6 +282,9 @@ function solarReturn(
       'DATA_NON_VALIDA',
       `La rivoluzione solare vuole un anno intero dopo quello di nascita (${birthYear}), al più 9999.`,
     );
+  }
+  if (zodiac === 'siderale') {
+    return converge('sole', target, natal.time.julianDayUT + (year - birthYear) * SIDEREAL_YEAR, context);
   }
   return solarReturnAfter(natal, target, year - birthYear, context);
 }
