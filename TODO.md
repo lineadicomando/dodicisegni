@@ -7,10 +7,9 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 13 dicembre 2026: **0.58.0** (tag `v0.58.0`), **solo in locale**: non ancora su `origin` né in
-rete, dove gira la 0.57.1, anche nel servizio `motore`. Push e deploy li chiede il proprietario
-(`CLAUDE.local.md`); dopo il deploy si prova a mano il prompt di `/transiti` e di `/relazioni`.
-`git status -sb` deve dire `main` avanti di due commit su `origin`; altro è lavoro lasciato a metà.
+Al 13 dicembre 2026: **0.58.0** (tag `v0.58.0`), su `origin` e **in rete**, anche nel servizio
+`motore`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`). `git status -sb` deve dire `main`
+allineato a `origin`; altro è lavoro lasciato a metà.
 
 Nessuna voce in corso. Le ultime chiuse: 85 (gli indirizzi nei prompt dei transiti e delle
 relazioni, 0.58.0), 73 (la rivoluzione siderale di Bradley, 0.57.1), 72 (il mese, il giorno e l'ora di Valente e i suoi lotti,
