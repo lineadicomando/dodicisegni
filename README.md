@@ -29,7 +29,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 |---|---|
 | `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP |
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
-| `packages/ruota` | i disegni: la ruota, il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
+| `packages/ruota` | i disegni: la ruota (anche bi-ruota dei transiti e della sinastria, ruota di Davison e del composito), il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico o per tecnica |
 | `packages/mcp` | server MCP: ventitré tool, cinque prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
@@ -94,8 +94,8 @@ figura e la linea del corso della domanda. `lettura_relazione` porta due nascite
 la sinastria di Tolomeo e di Davison, il composito di Hand e il tema di Davison, da leggere
 tenendo separate le tre scuole e senza un punteggio di compatibilità; `lettura_transiti` il tema, i
 transiti di un istante e i passaggi esatti dei dodici mesi seguenti, da leggere con Hand e con Lilly
-citando solo le date della tavola, con la bi-ruota del quadro allegata; `lettura_relazione` non ha
-disegni da allegare. Due risorse,
+citando solo le date della tavola, con la bi-ruota del quadro allegata; `lettura_relazione` allega
+la bi-ruota della sinastria, la ruota del composito e quella di Davison. Due risorse,
 `riferimento/aspetti` e `riferimento/sistemi-case`, danno gli angoli, le orbite
 e i sistemi di case che il motore usa.
 
@@ -232,10 +232,10 @@ metterli in un documento; non ci sono quando il sito gira su `localhost` o in
 una rete privata, da dove un'AI esterna non li aprirebbe. La riga di comando li
 aggiunge con `--lettura --origine <url>`.
 
-Sulle Relazioni il prompt porta la nascita di due persone, e gli indirizzi dei soli dati, una
-rotta per tavola (i due temi, la sinastria, il composito, il tema di Davison): la pagina non
-rilegge il proprio indirizzo e le tre scuole non hanno un disegno. Le righe accanto al pulsante
-lo dicono. La riga di comando lo stampa con `--sinastria`, `--composito` o
+Sulle Relazioni il prompt porta la nascita di due persone, gli indirizzi dei dati, una rotta per
+tavola (i due temi, la sinastria, il composito, il tema di Davison), e dei tre disegni (la bi-ruota
+della sinastria, nostra, la ruota del composito di Hand e quella di Davison); non quello della
+pagina, che non rilegge il proprio indirizzo. Le righe accanto al pulsante lo dicono. La riga di comando lo stampa con `--sinastria`, `--composito` o
 `--davison` e `--lettura`, che danno lo stesso testo: le tre scuole insieme.
 
 Sui Transiti il prompt porta il tema, il quadro dell'istante e i passaggi esatti dei dodici mesi

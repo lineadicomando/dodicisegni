@@ -204,7 +204,7 @@ Dove è passata la figura di Lilly (voce 52), nell'ordine:
 - le prove: i dati stampati della fonte, una prova a tappeto a seme fisso
   che nessun testo esca dal suo spazio (le larghezze sono stimate per
   eccesso su DejaVu Sans), un PNG vero;
-- la CLI (`scriviResa` in `cli.ts`), la rotta (`wheel-response.ts`, e
+- la CLI (`scriviResa` o `scriviDisegno` in `cli.ts`), la rotta (`wheel-response.ts`, e
   `computeHoraryFrom` per l'oraria), il tool `draw_*` con la frase sulle
   avvertenze e la sua larghezza nella prova delle larghezze;
 - la pagina: un componente con `{@html}`, `PALETTE_PAGINA`, `fondo: false`
