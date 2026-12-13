@@ -83,6 +83,11 @@
         <th>Da</th>
         <th>Segno</th>
         <th>L'anno passa a</th>
+        {#if valens.subdivisions}
+          <th>Mese</th>
+          <th>Giorno</th>
+          <th>Ora</th>
+        {/if}
       </tr>
     </thead>
     <tbody>
@@ -97,9 +102,25 @@
           <td>
             {point.receivers.map((id) => BODY_LABEL[id]).join(', ')}{#if point.empty}<span class="tenue"> (segno vuoto: il signore)</span>{/if}
           </td>
+          {#if point.monthSign && point.daySign && point.hourSign}
+            <td><span class="glifo-piccolo" title={SIGN_LABEL[point.monthSign]}>{SIGN_GLYPH[point.monthSign]}</span></td>
+            <td><span class="glifo-piccolo" title={SIGN_LABEL[point.daySign]}>{SIGN_GLYPH[point.daySign]}</span></td>
+            <td><span class="glifo-piccolo" title={SIGN_LABEL[point.hourSign]}>{SIGN_GLYPH[point.hourSign]}</span></td>
+          {/if}
         </tr>
       {/each}
     </tbody>
   </table>
   <p class="suggerimento">{valens.source}. {valens.note}</p>
+  {#if valens.subdivisions}
+    {@const sub = valens.subdivisions}
+    <p class="suggerimento">
+      Mese: {BODY_LABEL[sub.month.luminary]} di transito in {SIGN_LABEL[sub.month.transitSign]}, natale in
+      {SIGN_LABEL[sub.month.natalSign]}, {sub.month.offset} segni dal segno dell'anno. Giorno:
+      {sub.day.elapsedDays} giorni dalla nascita, {sub.day.offset} segni dal segno del mese. Ora:
+      {sub.hour.offset} segni dal segno del giorno. {sub.source}. {sub.note}
+    </p>
+  {:else}
+    <p class="suggerimento">Mese, giorno e ora di Valente: senza ora di nascita non si calcolano.</p>
+  {/if}
 </section>

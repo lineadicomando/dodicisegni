@@ -463,10 +463,25 @@
   regola di Lilly, che non si accorda con questa: due signori quasi sempre, e l'anno
   diviso fra loro secondo i gradi che mancano alla fine del segno (p. 727), con le
   date. Nessuna delle due è scelta per l'altra. Per Valente
-  (<em>Anthologiae</em> IV.11) si conta per segni interi, dai pianeti e dai quattro
-  angoli (p. 175), e l'anno passa ai pianeti
-  del segno d'arrivo o, se è vuoto, al suo signore. Lilly stesso avverte che le
-  profezioni da sole valgono poco (p. 719).
+  (<em>Anthologiae</em> IV.11) si conta per segni interi, dai pianeti, dai quattro
+  angoli (p. 175) e dai lotti della Fortuna e del Demone, con le sue formule, e l'anno
+  passa ai pianeti del segno d'arrivo o, se è vuoto, al suo signore. Eros e Ananke, che
+  IV.11 nomina, restano fuori: nell'edizione di Pingree le loro formule sono espunte.
+  Lilly stesso avverte che le profezioni da sole valgono poco (p. 719).
+</p>
+
+<p id="mese-di-valente">
+  Valente dà anche il <strong>mese, il giorno e l'ora</strong> (IV.28-29, letti
+  nell'edizione di Pingree, pp. 194-195), citando la scuola di Ermeia. Il mese: tanti
+  segni quanti ce ne sono dal Sole di transito al Sole natale, di notte dalla Luna di
+  transito alla Luna natale, contati dal segno dell'anno. Il testo dice proprio così, e
+  il sito lo prende alla lettera: il segno del mese arretra mentre il luminare avanza, e
+  con la Luna cambia ogni due o tre giorni. Il giorno: gli anni compiuti per cinque, più
+  i giorni dal compleanno e gli intercalari, tolte le dozzine, contati dal segno del
+  mese; sono i giorni passati dalla nascita, e il sito li conta a giorni di
+  ventiquattr'ore dall'istante di nascita. Le ore, a due a due dall'ora natale, dal
+  segno del giorno. Il segno della sizigia prenatale e l'inizio del mese dall'età della
+  Luna, che il capitolo aggiunge, non si calcolano.
 </p>
 
 <h2 id="direzioni">Le direzioni primarie</h2>

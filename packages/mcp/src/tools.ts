@@ -1030,8 +1030,12 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
         "del segno, coi due periodi e le date: le due regole di Lilly non si accordano, e nessuna è " +
         "predefinita; i luoghi ilegiaci (Ascendente, " +
         'Medio Cielo, Sole, Luna, Parte di Fortuna) sono segnati. VALENTE (Anthologiae IV.11): per ' +
-        "segni interi dai pianeti e dai quattro angoli (p. 175), e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
-        'se è vuoto; i suoi lotti non sono calcolati. Vuole i dati di nascita come ' +
+        "segni interi dai pianeti, dai quattro angoli (p. 175) e dai lotti della Fortuna e del Demone, " +
+        "con le formule di Valente, e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
+        'se è vuoto; Eros e Ananke no, Pingree li espunge. Con l\'ora di nascita, anche il mese, il ' +
+        'giorno e l\'ora di Valente (IV.28-29, che cita la scuola di Ermeia): il mese dal luminare di ' +
+        'transito a quello natale, contato alla lettera, sicché arretra; il giorno dai giorni passati ' +
+        'dalla nascita; le ore a due a due dall\'ora natale. Vuole i dati di nascita come ' +
         "compute_natal_chart. OMETTI at_date per adesso: la data corrente la mette il server. Senza ora " +
         "di nascita restano i corpi: niente Ascendente, cuspidi, Parte di Fortuna né signore dell'anno. " +
         "Lilly stesso dice che le profezioni senza direzioni valgono poco (p. 719): non dire che cosa " +
@@ -1070,7 +1074,7 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
           .string()
           .regex(/^\d{2}:\d{2}(:\d{2})?$/)
           .optional()
-          .describe("Ora del giorno chiesto, HH:mm. Conta solo a ridosso del ritorno del Sole o di un cambio di mese."),
+          .describe("Ora del giorno chiesto, HH:mm. Conta a ridosso del ritorno del Sole o di un cambio di mese, e per il giorno e l'ora di Valente, che cambiano con l'ora."),
         house_system: z
           .enum(HOUSE_SYSTEMS)
           .optional()

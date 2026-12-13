@@ -21,9 +21,14 @@ import type { RequestHandler } from './$types';
  *   mancano alla fine del segno (p. 727), coi periodi. Le cuspidi sono
  *   quelle del sistema di case chiesto (`houseSystem`; Lilly usa
  *   `regiomontano`).
- * - **Valente** (*Anthologiae* IV.11): per segni interi dai pianeti e dai
- *   quattro angoli (p. 175), e a chi passa l'anno. I lotti non sono
- *   profetti: la risposta lo dice.
+ * - **Valente** (*Anthologiae* IV.11): per segni interi dai pianeti, dai
+ *   quattro angoli (p. 175) e dai lotti della Fortuna e del Demone, con le
+ *   sue formule, e a chi passa l'anno; Eros e Ananke no (Pingree li espunge:
+ *   la risposta lo dice). Con l'ora di nascita, in `valens.subdivisions` e
+ *   in `monthSign`, `daySign`, `hourSign` di ogni punto, il mese, il giorno
+ *   e l'ora di IV.28-29 (ed. Pingree, pp. 194-195): il mese dal luminare di
+ *   transito a quello natale, alla lettera; il giorno dai giorni passati
+ *   dalla nascita; le ore a due a due dall'ora natale.
  *
  * I parametri della nascita sono quelli di `/api/chart`; `zodiac=siderale` è
  * un `ZODIACO_NON_TROPICALE`. L'istante: `profectionDate`, `profectionTime`,
