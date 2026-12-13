@@ -193,10 +193,18 @@ nominata; pagine e prove nel codice e in `docs/storia.md`.
   si trova (Morin), sempre dichiarato. Le aggiunte di Lilly (⊗ di p. 736, case incrociate di p. 737,
   ritorni del cap. CLXXIII come archi senza soglia) solo alla solare; quelle di Morin (il confronto
   del libro XXIII) alla solare e alla lunare, solo chieste per nome e mai insieme a quelle di Lilly
-  (voce 84). Senza ora, nessuna casa. La siderale aspetta un autore (73). Senza un sistema chiesto,
+  (voce 84). Senza ora, nessuna casa. Senza un sistema chiesto,
   tema e rivoluzione in Regiomontano tutti e due, su ogni superficie (0.55.0): è il sistema di Lilly e
   di Morin (p. 663), e Morin confronta le case delle due figure. Il tema natale da solo resta in
   Placido.
+- **La rivoluzione siderale** (voce 73, 0.57.1) è di Bradley, *Solar and Lunar Returns* (1948, cap. 2),
+  solare e lunare, e si chiede con lo zodiaco siderale. Scelte del proprietario il 13 dicembre 2026:
+  **solo Fagan/Bradley** (un altro ayanamsa è un `AYANAMSA_NON_VALIDO`: la scuola entra intera); **Campano**
+  senza un sistema chiesto, il suo (p. 21), su ogni superficie; il **luogo come le tropicali**, nascita o
+  presenza, e nella siderale la fonte aggiunge che Bradley non dà una regola ed erige Freud a Londra
+  (pp. 24, 26). Niente aggiunte di Lilly o di Morin, né `returnSchool`, `dignitySchool`, profezioni o
+  prompt di lettura: sono tropicali. Lo scarto di 6' fra il punto vernale del 1948 e quello di Swiss
+  Ephemeris non si corregge: nel ritorno si annulla, e conta solo la precessione fra le due date.
 - **Profezioni** (`profezioni.ts`): Lilly e Valente accanto. Gli anni sono i ritorni del Sole passati
   (vale anche per Valente, che non lo dice: dichiarato); il mese di Lilly è 1/13 dell'anno fra i due
   ritorni, e il tredicesimo ha il segno del primo; due signori dell'anno da 15° del segno (p. 720), e

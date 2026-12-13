@@ -18,6 +18,18 @@ vecchie, in `docs/archivio/`:
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 | `sessioni-11-12-dicembre-2026.md` | voci 84 e 80 (0.54.3), e la 0.55.0 fuori dalle voci |
 
+- **13 dicembre 2026, voce 73; 0.57.1.** Letto sulle immagini Bradley, *Solar and Lunar Returns*, cap. 2
+  (pp. 18-27), p. 85 e pp. 116-117; trascritto. P. 85 non dà la regola del luogo: Freud è eretto a
+  Londra senza dirlo regola. Il proprietario ha scelto solo Fagan/Bradley, Campano come default e il
+  luogo come le tropicali. Il punto vernale del 1948 è circa 6' indietro a quello di Swiss Ephemeris
+  (l'ayanamsa fu ritoccato), ma nel ritorno lo scarto fisso si annulla: la precessione fra nascita e
+  ritorno è 1°09'42" in Bradley e 1°09'50" qui. Freud (nato alle 08:10:28 UT): solare 14:48:24 UT
+  contro le 14:44:38 di Bradley, lunare 15:01:16 contro le 15:01. Le figure tornano con i commenti di pp.
+  25-26: Sole e Urano in ottava a 0°40' applicativi, Marte quadrato Saturno a 0°15' (Bradley 0°14'), la
+  Luna in quarta; nella lunare MC 8° Bilancia, Ascendente 3° Sagittario, Marte che sorge, Saturno sul
+  Fondo Cielo, Plutone in settima. Le cuspidi intermedie del radix di Freud non sono di Campano
+  (`docs/esaminato.md`); l'esempio di p. 117 sì. Il fascicolo canonico ha un file nuovo e nessuno
+  cambiato: la terza cifra, come la voce prevedeva.
 - **13 dicembre 2026, voce 72; 0.57.0 (in rete nella sessione).** Letti sull'immagine Pingree p. 165 (IV.11 §
   32, i quattro lotti) e pp. 194-195 (IV.28-29). Le quadre sono espunzioni: la prefazione non lo dice,
   l'apparato sì (quelle di Kroll segnate «secl. Kroll», le altre di Pingree). Il proprietario lascia

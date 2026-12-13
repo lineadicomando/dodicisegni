@@ -91,6 +91,7 @@ porta il nome del file.
 | 84, `84-rivoluzioni-di-morin.md`, e 80, `80-giudizio-della-lunare-di-morin.md` | `a2f0cab` |
 | 81, `81-due-signori-dell-anno.md` | `0aab892` |
 | 72, `72-mensili-di-valente.md` | `02e63b1` |
+| 73, `73-rivoluzione-siderale.md` | `8c3f32f` |
 
 ## Le versioni
 

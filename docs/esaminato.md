@@ -125,6 +125,14 @@ Zodiac* (due articoli di *Solunars*, 1959 e 1967) tratta l'ayanamsa, e i ritorni
 «Notes on Solar Returns» di Scribd sono appunti anonimi su un libro di «JE», forse Eshelman. «Lunar» è un
 report di Matrix Software. Nessuno dà la regola: basta Bradley (voce 73).
 
+**Le cuspidi del Freud di Bradley e il resto del suo libro (13 dicembre 2026, voce 73).** Le cuspidi
+intermedie del radix di Freud (p. 22) non sono di Campano né di un altro sistema del motore, mentre
+l'esempio di Campano di p. 117 torna al decimo di grado: la prova delle case è quella, non Freud
+(trascrizioni di Bradley). Non entrano: l'effemeride del punto vernale (pp. 88-115), sostituita da
+Swiss Ephemeris; la tavola della precessione e la regola dell'«età meno un sesto» (p. 23), una stima
+per cercare il giorno; l'arrotondamento dei gradi al grado «in cui si è» (p. 27), una convenzione di
+scrittura; i capitoli d'interpretazione (3-5), che il motore non fa.
+
 ## Il motore e le case
 
 **Le fonti per le cuspidi che sembrano indipendenti e non lo sono.** Da non
