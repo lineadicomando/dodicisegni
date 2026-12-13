@@ -211,6 +211,10 @@ Dove è passata la figura di Lilly (voce 52), nell'ordine:
   (*La pagina nel browser*), i `data-corpo`
   per `Evidenza` e `StrumentiDisegno`, provato a 360 punti nei due temi e
   con «Scarica SVG» (nel file non devono restare `var()`);
+- il prompt, se il disegno è di dati che un prompt porta: l'immagine in
+  `collegamenti.ts` di `lettura` (con la prova che l'indirizzo risponde in
+  `apps/web/src/lib/collegamenti.test.ts`), allegata nel prompt MCP, e la rotta
+  in `ROTTE_DEL_PROMPT` di `seo.ts` se non c'è già (seconda cifra);
 - i conteggi scritti a mano: `grep -rniE '[a-z]+ tool|endpoint sono|rotte di calcolo|tutte e [a-z]+ quelle|[a-z]+ sezioni'`
   su `README.md`, `CLAUDE.md`, `seo.ts`, `lib/server/formato.ts` e la skill `nuova-funzione`.
 
