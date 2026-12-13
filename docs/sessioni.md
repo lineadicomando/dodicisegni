@@ -18,7 +18,7 @@ vecchie, in `docs/archivio/`:
 | `sessioni-9-10-dicembre-2026.md` | voci 78, 79, 75, 82, 83, 76 e 77, dalla 0.48.0 alla 0.54.2, e l'apertura delle 82-86 |
 | `sessioni-11-12-dicembre-2026.md` | voci 84 e 80 (0.54.3), e la 0.55.0 fuori dalle voci |
 
-- **13 dicembre 2026, voce 72; 0.57.0 (non in rete).** Letti sull'immagine Pingree p. 165 (IV.11 §
+- **13 dicembre 2026, voce 72; 0.57.0 (in rete nella sessione).** Letti sull'immagine Pingree p. 165 (IV.11 §
   32, i quattro lotti) e pp. 194-195 (IV.28-29). Le quadre sono espunzioni: la prefazione non lo dice,
   l'apparato sì (quelle di Kroll segnate «secl. Kroll», le altre di Pingree). Il proprietario lascia
   fuori Eros e Ananke; Fortuna e Demone entrano con le formule di Valente. Il mese alla lettera, dal
@@ -29,6 +29,7 @@ vecchie, in `docs/archivio/`:
   nascita. Rifatto a mano su Napoli 1968 al 13 dicembre 2026: 58 × 5 + 275 + 14 = 579, resto 3, come il
   motore. Le ore le ha volute il proprietario, uguali e dall'ora natale. Il fascicolo canonico
   cambia (la fonte e la nota di Valente): la seconda cifra, non la terza che la voce prevedeva.
+  Nella revisione dei documenti le sessioni dell'11 e del 12 dicembre sono passate in `docs/archivio/`.
 - **13 dicembre 2026, voce 81; 0.56.0 (in rete nella sessione).** Riletta sull'immagine p. 727, e p. 722 per la tavola dei
   giorni, che conta il compleanno come primo giorno. Le due regole di Lilly sui signori dell'anno
   stanno accanto, nessuna predefinita: `lords` (p. 720) e `division` (p. 727), che divide l'anno coi
