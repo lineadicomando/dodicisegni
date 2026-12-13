@@ -31,3 +31,8 @@ pannello è la voce 23 del suo `TODO.md`.
   `lettura_relazione` (0.59.0).
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.
+
+**Allineato alla 0.59.0** il 13 dicembre 2026 (voce 24 di dodicicase): la carta del pannello si
+chiede con le convenzioni della pagina del tema (case, zodiaco e ayanamsa, orbite, scuola delle
+dignità, aspetti minori, antiscia, figura di Lilly) e la nascita porta `clock` e le coordinate
+corrette; le rotte nuove dell'elenco qui sopra sono mappate ma non ancora chiamate.
