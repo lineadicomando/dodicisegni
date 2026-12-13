@@ -29,7 +29,9 @@ vecchie, in `docs/archivio/`:
   Luna in quarta; nella lunare MC 8° Bilancia, Ascendente 3° Sagittario, Marte che sorge, Saturno sul
   Fondo Cielo, Plutone in settima. Le cuspidi intermedie del radix di Freud non sono di Campano
   (`docs/esaminato.md`); l'esempio di p. 117 sì. Il fascicolo canonico ha un file nuovo e nessuno
-  cambiato: la terza cifra, come la voce prevedeva.
+  cambiato: la terza cifra, come la voce prevedeva. Nella revisione dei documenti la sezione *Le
+  tecniche del tema natale* di `decisioni.md` è passata in forma breve, il testo intero in
+  `docs/archivio/`.
 - **13 dicembre 2026, voce 72; 0.57.0 (in rete nella sessione).** Letti sull'immagine Pingree p. 165 (IV.11 §
   32, i quattro lotti) e pp. 194-195 (IV.28-29). Le quadre sono espunzioni: la prefazione non lo dice,
   l'apparato sì (quelle di Kroll segnate «secl. Kroll», le altre di Pingree). Il proprietario lascia
