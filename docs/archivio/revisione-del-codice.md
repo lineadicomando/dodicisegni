@@ -67,3 +67,14 @@ con antiscia e fondo, da −60° a 70°, senza `NaN` né gruppi aperti; la posa 
 sintetiche attraverso 0°/360°; `background` validato e senza iniezione; `tipi.test.ts` sui campi
 nuovi; i vincoli degli import, `cache-control`, `TabellaLarga`, `SceltaDisegno` e `CONTACT_EMAIL`. I
 difetti sono nella 0.44.0.
+
+## La revisione del 24 dicembre 2026, la produzione (voce 92)
+
+Sulla build della 0.62.0, **a posto**: le pagine e i rinvii; 17 risposte di `/api` uguali alla CLI; nel client
+nessuna traccia di `sweph`; il pool, 28 richieste lente e 6088 brevi insieme, uguali a quelle da sole (oltre la
+coda, 503 `SERVER_OCCUPATO`); l'immagine (286 MB): `swisseph`, sei PNG identici byte per byte a quelli locali,
+23 tool, 5 prompt e 2 risorse. In Chrome, Firefox e WebKit: il service worker (niente `/api` né query nelle
+chiavi, l'aggiornamento fra due build, fuori rete), le pagine a 360 punti chiare e scure coi risultati, il menù
+a cinque larghezze, la console pulita. Il tocco sui pianeti in Chrome e WebKit. Il desktop dall'AppImage
+montata: avvio, seconda istanza, chiusura, Rivoluzioni e Relazioni, gli appunti (il prompt porta solo
+l'indirizzo del sorgente), il salvataggio di SVG e PNG. Non provato: Windows.

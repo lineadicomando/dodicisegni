@@ -49,3 +49,9 @@ vecchie, in `docs/archivio/`:
   vuole `paint-order` fra le proprietà di `esporta.ts`. La stessa etichetta con le case di troppo l'aveva anche
   la ruota del tema senza ora. Provati dal vivo `/natale` e `/transiti`: niente da correggere. Il fascicolo
   canonico non cambia.
+
+- **24 dicembre 2026, voce 92; nessuna versione.** La build, l'immagine, il desktop e gli schermi stretti. Tre
+  difetti piccoli, corretti: a 360 punti la tabella di Valente allargava `/rivoluzioni` a 424 e quella dei
+  significatori usciva dal riquadro (ora in `TabellaLarga`); la prima pagina aperta non entrava nella scorta del
+  service worker, e fuori rete era l'unica visitata a non riaprirsi. Uno più largo è la voce 95: le effemeridi
+  si prendono da `master`, e Astrodienst le ha ripubblicate a novembre.

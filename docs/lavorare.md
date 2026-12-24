@@ -163,6 +163,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `dist`, `preload.cjs`, `splash.html` e un modulo che risponde ai dialoghi e poi importa
   `dist/main.js`; `weston --backend=headless`, `--ozone-platform=wayland --no-sandbox`,
   `XDG_CONFIG_HOME` a parte, `GEONAMES_BASE_URL` su un server locale.
+- in alternativa a `weston`, l'AppImage intera nella VM (`cmdln-vm-test`), con `GEONAMES_DB_PATH` e
+  `--remote-debugging-port`: i file passano da `vmt ssh 'cat > …' < file`. Playwright intercetta i download: il
+  dialogo di salvataggio si prova col CDP grezzo e `xdotool`. La VM vuole 6 GiB: niente build né container
+  insieme, o il kernel la chiude (24 dicembre 2026).
 - un deploy ricostruisce anche il servizio `motore` (l'istanza interna per dodicicase),
   con la stessa immagine: la versione che gira la dice l'header `x-dodicisegni-version`.
 - Cloudflare tiene per ore i file senza impronta (`/service-worker.js`): per questo la

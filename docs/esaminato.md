@@ -231,8 +231,13 @@ dell'oraria l'avvertenza della figura si legge due volte; la CLI non ha un tetto
 `⚺ ⚻ ⚼` mancano in DejaVu Sans, e nessun disegno li usa; `/api/transits/wheel` ignora
 `antiscia` invece di rifiutarlo (il tool MCP e la CLI lo rifiutano).
 
-**Mai provati**: gli appunti e il dialogo di salvataggio nel desktop, l'AppImage montata,
-Windows; i rapporti NEL in un browser vero; la certificazione di Cloudflare sul sito del
+**Visto il 24 dicembre 2026 (voce 92), lasciato com'è**: a 360 punti il modulo chiuso resta fisso in
+testa, e su `/natale` è alto 267 punti su 760 (155-206 altrove); il dialogo di salvataggio del desktop ha per
+titolo l'indirizzo `blob:`, ma il nome del file è quello giusto; ASC e DSC toccano il bordo della ruota; il
+font di ripiego fa i glifi dei pianeti più piccoli in Chrome che in Firefox e WebKit; dopo un aggiornamento
+le sezioni vanno riaperte una volta per averle fuori rete.
+
+**Mai provati**: il desktop su Windows (non c'è una macchina); i rapporti NEL in un browser vero; la certificazione di Cloudflare sul sito del
 Data Privacy Framework. Non guastati per misurare le prove: `mcp`, `lettura`, `cli.ts`, i
 componenti Svelte. Dei 491 guasti provati altrove, quelli rimasti invisibili sono equivalenti,
 irraggiungibili o gusto del disegno.

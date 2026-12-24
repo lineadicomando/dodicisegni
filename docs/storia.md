@@ -98,6 +98,7 @@ porta il nome del file.
 | 89, `89-revisione-motore.md` | `1cce63c` |
 | 90, `90-revisione-mcp-cli-lettura.md` | `5eeb9e2` |
 | 91, `91-revisione-web-disegni.md` | `55252d0` |
+| 92, `92-build-desktop-schermi.md` | `986862a` |
 
 ## Le versioni
 
