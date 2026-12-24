@@ -208,11 +208,7 @@
       mostrati = parametri;
       chart = body.chart;
       ret = body.return;
-      // Il ripiego vale per una risposta rimasta nella cache del browser da prima della 0.60.0.
-      giornoProfezioni =
-        body.return.kind === 'solare'
-          ? (body.profectionDate ?? shiftDate(body.return.chart.input.date, 'day', 1))
-          : null;
+      giornoProfezioni = body.profectionDate ?? null;
       placeLabel = body.place?.label ?? null;
       returnPlaceLabel = body.returnPlace?.label ?? null;
       dimenticaProfezioni();
