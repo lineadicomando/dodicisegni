@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  computeComposite,
+  computeDavison,
   computeNatalChart,
+  computeReturn,
   computeSky,
+  computeSynastry,
   computeTransits,
   findActiveTransits,
   findElectionHours,
@@ -12,12 +16,16 @@ import {
   findTransitPassages,
   formatActiveTransitsCompact,
   formatChartCompact,
+  formatCompositeCompact,
+  formatDavisonCompact,
   formatElectionCompact,
   formatPassagesCompact,
+  formatReturnCompact,
   formatSignCourseCompact,
   formatSkyCompact,
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
+  formatSynastryCompact,
   formatTransitsCompact,
   resolveTime,
 } from '../src/index.js';
@@ -192,5 +200,40 @@ describe("l'intestazione", () => {
     );
     expect(testo).toContain("senza l'ora e il luogo la setta manca");
     expect(testo).not.toMatch(/senza l'ora (la|le|l')/);
+  });
+});
+
+describe('le tavole delle relazioni', () => {
+  const roma1880 = computeNatalChart({ date: '1880-05-10', time: '08:00', latitude: 41.9, longitude: 12.5, timezone: 'Europe/Rome' });
+  const altro = computeNatalChart({ date: '1950-01-01', time: '12:00', latitude: 45, longitude: 9, timezone: 'UTC' });
+
+  it('portano le avvertenze dei due temi, ciascuna col suo', () => {
+    expect(roma1880.warnings.length).toBeGreaterThan(0);
+    const tavole = [
+      formatSynastryCompact(altro, roma1880, computeSynastry(altro, roma1880)),
+      formatCompositeCompact(altro, roma1880, computeComposite(altro, roma1880)),
+      formatDavisonCompact(altro, roma1880, computeDavison(altro, roma1880)),
+    ];
+    for (const tavola of tavole) {
+      for (const avviso of roma1880.warnings) expect(tavola).toContain(`- Tema II: ${avviso}`);
+    }
+    expect(tavole[0]).toContain('Case: I placidus | II placidus');
+  });
+
+  it("scrivono l'emisfero della residenza", () => {
+    const con = (latitude: number) =>
+      formatCompositeCompact(altro, altro, computeComposite(altro, altro, { residence: { latitude } }));
+    expect(con(-33.87)).toContain("alla residenza 33°52' S (geocentrica 33°42' S)");
+    expect(con(33.87)).toContain("alla residenza 33°52' N (geocentrica 33°42' N)");
+  });
+
+  it('non danno il segno meno allo zero', () => {
+    const davison = computeDavison(altro, altro);
+    const correzione = { ...davison.midheavenCorrection!, minutes: -0.01 };
+    expect(formatDavisonCompact(altro, altro, { ...davison, midheavenCorrection: correzione })).toContain('+0.0 minuti');
+    const lunare = computeReturn(altro, { kind: 'lunare', from: '2026-01-01', school: 'morin' });
+    const luna = lunare.morin!.planets.find((p) => p.id === 'luna')!;
+    luna.ownArc = -0.001;
+    expect(formatReturnCompact(altro, lunare)).not.toContain("-0°00'");
   });
 });

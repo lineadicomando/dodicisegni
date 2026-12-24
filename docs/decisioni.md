@@ -96,7 +96,8 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   non l'arco solare; familiarità come archi senza soglia.
 - **Relazioni** (`sinastria.ts`, `composito.ts`, `davison.ts`): scuole mai mescolate, nessun punteggio.
   Tolomeo per segno sui luminari; Davison con le sue orbite (3°, +2° coi luminari), cambiabili e
-  dichiarate; composito di Hand (Koch di default, latitudine della residenza); tema di Davison del suo
+  dichiarate; composito di Hand (Koch di default, latitudine della residenza; il siderale
+  si rifiuta, come per Davison: scelto dal proprietario il 24 dicembre 2026); tema di Davison del suo
   *Synastry* (1983, cap. 9) e nessuna variante senza autore.
 - **I disegni delle relazioni** (voce 86, 0.58.1-0.59.0). Nessuno dei tre autori disegna una
   bi-ruota: Davison due ruote separate e tabelle (pp. 252-253, 266-267), Hand una ruota sola del

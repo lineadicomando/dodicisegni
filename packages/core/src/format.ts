@@ -273,14 +273,13 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
     );
   }
   if (ret.planetReturns) {
-    const segno = (arc: number): string => `${arc < 0 ? '-' : '+'}${formatDegrees(Math.abs(arc))}`;
     lines.push(
       '',
       `I PIANETI SUI LUOGHI RADICALI (${ret.planetReturns.source}; arco = rivoluzione − radix)`,
       ...ret.planetReturns.planets.map(
         ({ body, ownArc, nearest }) =>
-          `${bodyName(body).padEnd(11)} dal suo luogo ${segno(ownArc).padStart(8)}` +
-          (nearest.body === body ? '' : `  |  più vicino: ${bodyName(nearest.body)} ${segno(nearest.arc)}`),
+          `${bodyName(body).padEnd(11)} dal suo luogo ${formatArc(ownArc).padStart(8)}` +
+          (nearest.body === body ? '' : `  |  più vicino: ${bodyName(nearest.body)} ${formatArc(nearest.arc)}`),
       ),
     );
   }
@@ -293,8 +292,7 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
 
 /** Il confronto di Morin fra rivoluzione e radix: le sezioni del libro XXIII, senza giudizio. */
 function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
-  const arco = (arc: number): string => `${arc < 0 ? '-' : '+'}${formatDegrees(Math.abs(arc))}`;
-  const contatto = (c: MorinRadicalContact): string => `${bodyName(c.body)} ${c.aspect} ${arco(c.arc)}`;
+  const contatto = (c: MorinRadicalContact): string => `${bodyName(c.body)} ${c.aspect} ${formatArc(c.arc)}`;
   const angolo = (nome: string, a: MorinAngle): string =>
     `${nome} ${formatZodiacal(a.longitude).padEnd(11)} nella casa ${a.radixHouse} del radix | ${nome} del radix ` +
     `${formatZodiacal(a.radixLongitude)}: ${a.relation ?? 'nessuna relazione nominata'} | più vicino: ${contatto(a.nearest)}`;
@@ -311,7 +309,7 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
       (p) =>
         `${bodyName(p.id).padEnd(9)} ${SIGN_ABBR[p.sign]} casa ${String(p.house).padStart(2)} | casa ${String(p.radixHouse).padStart(2)} ` +
         `del radix | nel radix ${SIGN_ABBR[p.radixSign]} casa ${String(p.natalHouse).padStart(2)} | dispositore ` +
-        `${bodyName(p.dispositor)}, nel radix ${bodyName(p.radixDispositor)} | dal suo luogo ${arco(p.ownArc)} | ` +
+        `${bodyName(p.dispositor)}, nel radix ${bodyName(p.radixDispositor)} | dal suo luogo ${formatArc(p.ownArc)} | ` +
         `più vicino: ${contatto(p.nearest)}`,
     ),
     '',
@@ -343,6 +341,7 @@ export function formatSynastryCompact(a: NatalChart, b: NatalChart, synastry: Sy
     'SINASTRIA',
     birthLine(a).replace('Tema natale', 'Primo tema (I)'),
     birthLine(b).replace('Tema natale', 'Secondo tema (II)'),
+    `Case: I ${houseLabel(a)} | II ${houseLabel(b)}`,
     '',
     'TOLOMEO (per segno)',
     `Fonte: ${ptolemy.source}`,
@@ -373,7 +372,7 @@ export function formatSynastryCompact(a: NatalChart, b: NatalChart, synastry: Sy
       ...davison.overlays.map((o) => `${`${punto(o.id)} ${lato(o.side)}`.padEnd(14)} casa ${o.houseOfOther} di ${o.side === 'primo' ? 'II' : 'I'}`),
     );
   }
-  lines.push(...warningLines(synastry.warnings));
+  lines.push(...warningLines([...synastry.warnings, ...pairWarnings(a, b)]));
   return lines.join('\n');
 }
 
@@ -389,7 +388,7 @@ export function formatCompositeCompact(a: NatalChart, b: NatalChart, composite: 
     birthLine(b).replace('Tema natale', 'Secondo tema'),
     `Fonte: ${composite.source}`,
     composite.residence
-      ? `Case: ${composite.houseSystem} alla residenza ${formatDegrees(composite.residence.latitude)} (geocentrica ${formatDegrees(composite.residence.geocentricLatitude)}) | obliquità ${formatDegrees(composite.obliquity)}`
+      ? `Case: ${composite.houseSystem} alla residenza ${formatLatitude(composite.residence.latitude)} (geocentrica ${formatLatitude(composite.residence.geocentricLatitude)}) | obliquità ${formatDegrees(composite.obliquity)}`
       : 'Case: nessuna (manca la residenza della coppia)',
     '',
     'PUNTI MEDI',
@@ -404,7 +403,7 @@ export function formatCompositeCompact(a: NatalChart, b: NatalChart, composite: 
     lines.push(`${bodyName(x.from).padEnd(11)} ${x.aspect.padEnd(15)} ${bodyName(x.to).padEnd(11)} ${formatDegrees(x.orb).padStart(7)}`);
   }
   lines.push('', `Nota: ${composite.note}`);
-  lines.push(...warningLines(composite.warnings));
+  lines.push(...warningLines([...composite.warnings, ...pairWarnings(a, b)]));
   return lines.join('\n');
 }
 
@@ -426,18 +425,18 @@ export function formatDavisonCompact(a: NatalChart, b: NatalChart, davison: Davi
     `Istante medio: ${istanteLocale(davison.meanMoment.localMeanTime)} tempo medio locale = ${istanteLocale(davison.meanMoment.utc)} UT`,
   ];
   if (correzione) {
-    const minuti = correzione.minutes;
+    const minuti = Math.abs(correzione.minutes).toFixed(1);
     lines.push(
       `Medio Cielo all'istante medio ${formatZodiacal(correzione.atMeanMoment.longitude)}; punto medio dei Medi Cieli natali ` +
         `${formatZodiacal(correzione.target.longitude)} (scartato l'opposto ${formatZodiacal(correzione.other.longitude)})`,
-      `Correzione dell'ora: ${minuti < 0 ? '-' : '+'}${Math.abs(minuti).toFixed(1)} minuti`,
+      `Correzione dell'ora: ${correzione.minutes < 0 && minuti !== '0.0' ? '-' : '+'}${minuti} minuti`,
     );
   }
   // La figura è un tema: se ne toglie solo la riga di testa, detta sopra, e le
   // avvertenze, che vanno in fondo con quelle del metodo.
   lines.push(...formatChartCompact({ ...chart, warnings: [] }).split('\n').slice(1));
   lines.push('', `Nota: ${davison.note}`);
-  lines.push(...warningLines([...davison.warnings, ...chart.warnings]));
+  lines.push(...warningLines([...davison.warnings, ...chart.warnings, ...pairWarnings(a, b)]));
   return lines.join('\n');
 }
 
@@ -458,7 +457,7 @@ function familiaritaLines(list: readonly PlacidusFamiliarity[]): string[] {
       f.yearsToExact === undefined
         ? 'fermo'.padEnd(18)
         : `${(f.yearsToExact >= 0 ? '+' : '') + f.yearsToExact.toFixed(2)} a  ${istanteLocale(f.date ?? '').slice(0, 10)}`;
-    const arco = `${f.arc < 0 ? '-' : '+'}${formatDegrees(Math.abs(f.arc))}`;
+    const arco = formatArc(f.arc);
     return (
       `${NOMI_SIGNIFICATORI[f.significator].padEnd(12)} ${f.aspect.padEnd(12)} ${bodyName(f.promittor.body).padEnd(9)} ` +
       `${f.promittor.of.padEnd(7)} ${arco.padStart(8)}  ${quando}`
@@ -887,7 +886,7 @@ export function formatHoraryCompact(horary: HoraryLilly): string {
     lines.push(
       `${(r.house === undefined ? 'Parte di Fortuna' : `cuspide ${r.house}`).padEnd(16)} ` +
         `${bodyName(r.body)} ${r.aspect}${r.side ? ` ${r.side}` : ''}, scarto ` +
-        `${r.offset < 0 ? '-' : '+'}${formatDegrees(r.offset)} entro ${formatDegrees(r.moiety)}, ` +
+        `${formatArc(r.offset)} entro ${formatDegrees(r.moiety)}, ` +
         (r.applying ? 'applica' : 'separa') +
         (r.ascension ? `; ascensione ${ascensione(r.ascension)}` : ''),
     );
@@ -2104,6 +2103,25 @@ function formatGrahaStatesCompact(stati: GrahaStates): string {
  * di nascita ambigua sposta i punti bersagliati quanto il tema, e chi legge i
  * transiti il tema non ce l'ha davanti.
  */
+/** Le avvertenze dei due temi di una relazione, ciascuna col suo tema: valgono anche per ciò che se ne ricava. */
+function pairWarnings(a: NatalChart, b: NatalChart): string[] {
+  return [...a.warnings.map((w) => `Tema I: ${w}`), ...b.warnings.map((w) => `Tema II: ${w}`)];
+}
+
+function houseLabel(chart: NatalChart): string {
+  return chart.houses.length > 0 ? chart.houseSystem : 'non calcolate';
+}
+
+/** Un arco col segno. Lo zero non ne ha uno meno: «-0°00'» direbbe un verso che i primi non mostrano. */
+function formatArc(arc: number): string {
+  const valore = formatDegrees(arc);
+  return `${arc < 0 && valore !== "0°00'" ? '-' : '+'}${valore}`;
+}
+
+function formatLatitude(latitude: number): string {
+  return `${formatDegrees(latitude)} ${latitude < 0 ? 'S' : 'N'}`;
+}
+
 function warningLines(warnings: readonly string[], natal: readonly string[] = []): string[] {
   const righe = [
     ...warnings,
@@ -2171,7 +2189,7 @@ function clockLabel(timezone: string, time: ResolvedTime): string {
     const secondi = Math.round(Math.abs(equazione) * 60);
     return (
       `tempo vero locale, ${scarto}, equazione del tempo ` +
-      `${equazione < 0 ? '-' : '+'}${Math.floor(secondi / 60)}m${String(secondi % 60).padStart(2, '0')}s`
+      `${equazione < 0 && secondi > 0 ? '-' : '+'}${Math.floor(secondi / 60)}m${String(secondi % 60).padStart(2, '0')}s`
     );
   }
   return `${timezone}, ${scarto}`;

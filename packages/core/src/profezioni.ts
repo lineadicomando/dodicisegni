@@ -1,7 +1,7 @@
 import { NATAL_POINT_NAMES } from './constants.js';
 import { domicileLord } from './dignita.js';
 import { LILLY_PLANETS } from './dignita-lilly.js';
-import { LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
+import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { VALENS_PLANETS } from './dignita-valente.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
@@ -97,6 +97,17 @@ export const VALENS_SUBDIVISIONS_NOTE =
   '(IV.28 §§ 3-4) non sono calcolati.';
 
 /**
+ * Il giorno da chiedere per le profezioni dell'anno che una rivoluzione solare
+ * apre: un giorno dopo l'istante del ritorno, letto nel fuso di **nascita**,
+ * quello in cui `computeProfections` lo rilegge a mezzogiorno. La data scritta
+ * sulla figura è nel fuso del ritorno, che molto più a ovest è ancora il giorno
+ * prima: quel mezzogiorno verrebbe prima del ritorno, nell'anno vecchio.
+ */
+export function giornoDelleProfezioni(natal: NatalChart, ret: ReturnChart): string {
+  return julianDayToISO(ret.chart.time.julianDayUT + 1, natal.input.timezone).slice(0, 10);
+}
+
+/**
  * Le profezioni dell'anno che una rivoluzione solare apre: quelle del giorno
  * dopo il ritorno, nel fuso di nascita, con le dirette.
  *
@@ -114,12 +125,7 @@ export function profezioniDellaRivoluzione(
   if (ret.kind !== 'solare') {
     throw new ChartError('DATA_NON_VALIDA', "Le profezioni dell'anno vanno con la rivoluzione solare, non con la lunare.");
   }
-  const [anno, mese, giorno] = ret.chart.input.date.split('-').map(Number) as [number, number, number];
-  // `setUTCFullYear` e non `Date.UTC`, che legge gli anni da 0 a 99 come Novecento.
-  const dopo = new Date(0);
-  dopo.setUTCFullYear(anno, mese - 1, giorno + 1);
-  const date = dopo.toISOString().slice(0, 10);
-  return computeProfections(natal, { date, timezone: natal.input.timezone }, { ...options, directions: true });
+  return computeProfections(natal, { date: giornoDelleProfezioni(natal, ret), timezone: natal.input.timezone }, { ...options, directions: true });
 }
 
 /** I luoghi ilegiaci di Lilly (p. 718). */
@@ -344,8 +350,7 @@ function lillyDirections(
       // Il significatore non incontra sé stesso, né la cuspide su cui sta.
       if (promittor.kind === 'corpo' && promittor.body === significator.id) continue;
       if (promittor.kind === 'cuspide') {
-        if (significator.id === 'ascendente' && promittor.house === 1) continue;
-        if (significator.id === 'medio-cielo' && promittor.house === 10) continue;
+        if (cuspideDellAngolo(significator.id, significator.longitude, longitude)) continue;
       }
       const arc = normalize360(longitude - significator.longitude);
       if (arc >= 30) continue;

@@ -3,6 +3,7 @@ import {
   computeReturn,
   currentMoment,
   formatReturnCompact,
+  giornoDelleProfezioni,
   type ReturnRequest,
 } from '@dodicisegni/core';
 import { error } from '@sveltejs/kit';
@@ -52,7 +53,9 @@ import type { RequestHandler } from './$types';
  * la Parte di Fortuna di Lilly, il radix nelle case della rivoluzione e gli
  * archi dei sette dai luoghi radicali; la lunare no, perché è di Morin.
  *
- * Risponde con il tema natale **e** la rivoluzione. Con `format=compact` la
+ * Risponde con il tema natale **e** la rivoluzione; la solare tropicale porta
+ * anche `profectionDate`, il giorno da dare a `/api/profections` per l'anno che
+ * apre, nel fuso di nascita. Con `format=compact` la
  * tabella di testo che il server MCP dà ai suoi agenti, `text/plain`.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {
@@ -142,6 +145,9 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     return Response.json({
       chart,
       return: ret,
+      ...(kind === 'solare' && ret.chart.zodiac === 'tropicale'
+        ? { profectionDate: giornoDelleProfezioni(chart, ret) }
+        : {}),
       place: placeLabel(place),
       returnPlace: placeLabel(returnPlace),
     });

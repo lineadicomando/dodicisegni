@@ -21,7 +21,7 @@ import type { RequestHandler } from './$types';
  * aspetti fra i punti medi più vicini.
  *
  * Gli stessi parametri di `/api/composite` (residenza compresa: senza, la ruota
- * non ha case e il Medio Cielo è un punto) e quelli del disegno di
+ * non ha case e il Medio Cielo è un punto; il siderale è rifiutato) e quelli del disegno di
  * `/api/chart/wheel` (`format`, `theme`, `width`, `background`). Le cuspidi dal
  * Medio Cielo lontano e le avvertenze stanno nei dati.
  */

@@ -56,6 +56,21 @@ describe('/api/returns', () => {
     expect(intestazioni['cache-control']).toBe('private, max-age=86400');
   });
 
+  it("dà il giorno per le profezioni dell'anno nel fuso di nascita, non in quello del ritorno", async () => {
+    const auckland = 'date=1980-05-10&time=08:00&timezone=Pacific/Auckland&latitude=-36.85&longitude=174.76';
+    const losAngeles = 'returnLatitude=34.05&returnLongitude=-118.24&returnTimezone=America/Los_Angeles';
+    const corpo = (await chiama(`${auckland}&${losAngeles}&kind=solare&year=1990`).risposta.json()) as {
+      return: ReturnChart;
+      profectionDate?: string;
+    };
+    // Il ritorno è il 9 maggio a Los Angeles e il 10 ad Auckland: il giorno dopo è l'11.
+    expect(corpo.return.chart.input.date).toBe('1990-05-09');
+    expect(corpo.profectionDate).toBe('1990-05-11');
+
+    const lunare = (await chiama(`${NATO}&kind=lunare&from=2026-07-01`).risposta.json()) as object;
+    expect(lunare).not.toHaveProperty('profectionDate');
+  });
+
   it('domifica tema e rivoluzione con Regiomontano, se non si chiede altro', async () => {
     const senza = (await chiama(`${NATO}&kind=lunare&from=2026-07-01`).risposta.json()) as {
       chart: NatalChart;

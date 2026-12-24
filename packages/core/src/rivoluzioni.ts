@@ -100,6 +100,14 @@ const SIDEREAL_MONTH = 27.321_66;
 const TROPICAL_YEAR = 365.242_19;
 /** L'anno siderale in giorni: la prima stima della solare siderale. */
 const SIDEREAL_YEAR = 365.256_36;
+/**
+ * Dove le effemeridi finiscono: il 28 aprile 3003, provato su Moshier, che
+ * risponde anche dove i file di Swiss Ephemeris non arrivano. Un ritorno
+ * oltre è una data che non si può chiedere, non un guasto del calcolo.
+ */
+const EPHEMERIS_END = 2_818_000;
+/** L'ultimo anno in cui un ritorno del Sole può cadere, per chi compie gli anni prima di `EPHEMERIS_END`. */
+export const LAST_RETURN_YEAR = 3003;
 /** Un millisecondo, in giorni: la ricerca si ferma quando il passo è più corto. */
 const PRECISION_DAYS = 1 / 86_400_000;
 
@@ -277,10 +285,10 @@ function solarReturn(
   context: EphemerisContext,
 ): number {
   const birthYear = Number(natal.input.date.slice(0, 4));
-  if (year === undefined || !Number.isInteger(year) || year <= birthYear || year > 9999) {
+  if (year === undefined || !Number.isInteger(year) || year <= birthYear || year > LAST_RETURN_YEAR) {
     throw new ChartError(
       'DATA_NON_VALIDA',
-      `La rivoluzione solare vuole un anno intero dopo quello di nascita (${birthYear}), al più 9999.`,
+      `La rivoluzione solare vuole un anno intero dopo quello di nascita (${birthYear}), al più ${LAST_RETURN_YEAR}.`,
     );
   }
   if (zodiac === 'siderale') {
@@ -332,7 +340,14 @@ function lunarReturn(
   return julianDay;
 }
 
+function withinEphemeris(julianDay: number): void {
+  if (julianDay > EPHEMERIS_END) {
+    throw new ChartError('DATA_NON_VALIDA', 'Le effemeridi arrivano al 28 aprile 3003: il ritorno cercato cade dopo.');
+  }
+}
+
 function moonAt(julianDay: number, context: EphemerisContext): { longitude: number; speed: number } {
+  withinEphemeris(julianDay);
   const body = computeBodies(julianDay, ['luna'], context).bodies[0];
   if (!body) throw new ChartError('ERRORE_EFFEMERIDI', 'La Luna non è calcolabile per questo istante.');
   return body;
@@ -346,6 +361,7 @@ function moonAt(julianDay: number, context: EphemerisContext): { longitude: numb
 function converge(bodyId: 'sole' | 'luna', target: number, guess: number, context: EphemerisContext): number {
   let julianDay = guess;
   for (let step = 0; step < 50; step += 1) {
+    withinEphemeris(julianDay);
     const body = computeBodies(julianDay, [bodyId], context).bodies[0];
     if (!body || body.speed <= 0) {
       throw new ChartError('ERRORE_EFFEMERIDI', `Il ritorno non è calcolabile: ${bodyId} senza posizione.`);

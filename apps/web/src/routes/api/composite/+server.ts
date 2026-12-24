@@ -24,6 +24,7 @@ import type { RequestHandler } from './$types';
  * - la residenza della coppia, che dà le case: `residenceLocationId` oppure
  *   `residenceLatitude`. Senza, il composito non ha case.
  * - `houseSystem`: default `koch`, il sistema degli esempi di Hand.
+ * - `zodiac=siderale` è rifiutato (`ZODIACO_NON_TROPICALE`), come su `/api/davison`.
  *
  * Il tema di Davison è su `/api/davison`. Le due date di nascita viaggiano
  * nell'indirizzo: la risposta si conserva solo nella cache privata.

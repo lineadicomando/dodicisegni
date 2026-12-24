@@ -36,6 +36,11 @@ function mercanteDiLilly(): NatalChart {
       return longitude === undefined ? body : { ...body, longitude, sign: signOf(longitude), signDegree: degreeInSign(longitude) };
     }),
     angles: { ...moderno.angles!, ascendant: at(9, 6, 37), midheaven: at(7, 14, 39) },
+    // La prima e la decima sono gli angoli: col radix di Lilly seguono i suoi.
+    houses: moderno.houses.map((casa) => {
+      const longitude = casa.number === 1 ? at(9, 6, 37) : casa.number === 10 ? at(7, 14, 39) : casa.longitude;
+      return { ...casa, longitude, sign: signOf(longitude), signDegree: degreeInSign(longitude) };
+    }),
   };
 }
 
@@ -171,5 +176,35 @@ describe("le direzioni dell'anno di una rivoluzione", () => {
     expect(() => primaryDirectionsOfYear(natal, 1616)).toThrow(ChartError);
     const senzaOra = computeNatalChart({ ...MERCANTE, time: undefined }, { houseSystem: 'regiomontano' });
     expect(() => primaryDirectionsOfYear(senzaOra, 1628)).toThrow(/ora di nascita/);
+  });
+});
+
+describe('le cuspidi come promittori', () => {
+  const nascita: BirthData = { date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome' };
+  const cuspidi = (houseSystem: 'regiomontano' | 'equale' | 'segni-interi') => {
+    const natal = computeNatalChart(nascita, { houseSystem });
+    const trovate = (s: string) =>
+      computePrimaryDirections(natal, { maxArc: 180 }).list.flatMap((d) =>
+        d.significator === s && d.promittor.kind === 'cuspide' ? [d] : [],
+      );
+    return { natal, asc: trovate('ascendente'), mc: trovate('medio-cielo') };
+  };
+
+  it("escludono l'angolo su cui stanno, e nessun'altra: con le case uguali la decima si incontra", () => {
+    for (const sistema of ['regiomontano', 'equale', 'segni-interi'] as const) {
+      const { natal, asc, mc } = cuspidi(sistema);
+      expect(asc.every((d) => Math.abs(d.longitude - natal.angles!.ascendant) > 1e-6)).toBe(true);
+      expect(mc.every((d) => Math.abs(d.longitude - natal.angles!.midheaven) > 1e-6)).toBe(true);
+    }
+    const numeri = (l: PrimaryDirection[]) => l.map((d) => (d.promittor.kind === 'cuspide' ? d.promittor.house : 0));
+    expect(numeri(cuspidi('regiomontano').mc)).not.toContain(10);
+    // La decima è davanti o dietro al Medio Cielo secondo l'ora: fra le ventiquattro, davanti a qualcuna.
+    const conDecima = Array.from({ length: 24 }, (_, ora) => {
+      const natal = computeNatalChart({ ...nascita, time: `${String(ora).padStart(2, '0')}:00` }, { houseSystem: 'equale' });
+      return numeri(
+        computePrimaryDirections(natal, { maxArc: 180 }).list.filter((d) => d.significator === 'medio-cielo'),
+      ).includes(10);
+    });
+    expect(conDecima).toContain(true);
   });
 });

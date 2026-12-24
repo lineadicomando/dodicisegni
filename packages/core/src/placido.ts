@@ -271,6 +271,7 @@ export function computePlacidusSecondary(
   const significatori: PlacidusSignificator[] = conAngoli
     ? ['sole', 'luna', 'ascendente', 'medio-cielo']
     : ['sole', 'luna'];
+  const cardini = conAngoli ? cardiniDellaFigura(chart, eps) : undefined;
   const posizioni = (t: number) => {
     const { bodies } = computeBodies(t, [...LILLY_PLANETS], context);
     const sig = new Map<PlacidusSignificator, Punto>();
@@ -278,13 +279,16 @@ export function computePlacidusSecondary(
       const b = bodies.find((x) => x.id === id);
       if (b) sig.set(id, { longitude: b.longitude, latitude: b.latitude });
     }
-    if (conAngoli) {
+    if (cardini) {
       // I cardini dell'istante d'effemeride: l'ascensione retta del Medio Cielo
       // cresce col tempo siderale, e quella del Medio Cielo di `t` la dà il
       // tema calcolato, spostata del moto siderale da `jd` a `t`.
-      const ramc = ascensioneRetta(chart.angles!.midheaven, eps) + (t - jd) * 360.985_647;
-      sig.set('medio-cielo', { longitude: longitudineDaAR(ramc, eps), latitude: 0 });
-      sig.set('ascendente', { longitude: ascendenteDaRAMC(ramc, natal.input.latitude, eps), latitude: 0 });
+      const ramc = cardini.ramc + (t - jd) * MOTO_SIDERALE;
+      sig.set('medio-cielo', { longitude: normalize360(longitudineDaAR(ramc, eps) + cardini.giroMC), latitude: 0 });
+      sig.set('ascendente', {
+        longitude: normalize360(ascendenteDaRAMC(ramc, natal.input.latitude, eps) + cardini.giroAsc),
+        latitude: 0,
+      });
     }
     return { sig, mobili: settePianeti(bodies) };
   };
@@ -301,6 +305,28 @@ export function computePlacidusSecondary(
     familiarities: familiarita(significatori, posizioni, settePianeti(natal.bodies), jd, 1 / 1440, 1, eps, dataDellaVita),
     warnings,
   };
+}
+
+/** Il giro del cielo in un giorno, in gradi. */
+const MOTO_SIDERALE = 360.985_647;
+
+/**
+ * L'ascensione retta del meridiano, e di quanto la figura rovescia i cardini.
+ *
+ * Oltre il circolo polare Swiss Ephemeris tiene l'Ascendente a est del Medio
+ * Cielo: con Placido, Koch e Porfirio gira il solo Ascendente, con Regiomontano
+ * e Campano anche il Medio Cielo. Le familiarità devono seguire i cardini della
+ * figura che accompagnano, e l'Ascendente si calcola dal meridiano vero: quale
+ * delle due metà sia, lo dice il tempo siderale, che qui basta approssimato.
+ */
+function cardiniDellaFigura(chart: NatalChart, eps: number): { ramc: number; giroMC: number; giroAsc: number } {
+  const { midheaven, ascendant } = chart.angles!;
+  const siderale = 280.460_618 + 360.985_647_366 * (chart.time.julianDayUT - 2_451_545) + chart.input.longitude;
+  const delMedioCielo = ascensioneRetta(midheaven, eps);
+  const giroMC = Math.abs(signedDifference(siderale, delMedioCielo)) > 90 ? 180 : 0;
+  const ramc = delMedioCielo + giroMC;
+  const formula = ascendenteDaRAMC(ramc, chart.input.latitude, eps);
+  return { ramc, giroMC, giroAsc: Math.abs(signedDifference(formula, ascendant)) > 90 ? 180 : 0 };
 }
 
 function longitudineDaAR(ra: number, eps: number): number {

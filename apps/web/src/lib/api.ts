@@ -516,6 +516,8 @@ export async function fetchTransits(parameters: URLSearchParams): Promise<Transi
 
 export interface ReturnsResponse extends ChartResponse {
   return: ReturnChart;
+  /** Con la solare tropicale: il giorno, nel fuso di nascita, per le profezioni dell'anno che apre. */
+  profectionDate?: string;
   returnPlace?: { label: string; refined: boolean };
 }
 

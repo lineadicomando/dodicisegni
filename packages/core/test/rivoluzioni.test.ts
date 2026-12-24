@@ -479,3 +479,21 @@ describe('il confronto di Morin (libro XXIII, voce 84)', () => {
     expect(() => computeReturn(natal, { kind: 'solare', year: 2027, school: 'bonatti' as never })).toThrow(ChartError);
   });
 });
+
+describe('la fine delle effemeridi', () => {
+  const natal = computeNatalChart({
+    date: '1968-03-12', time: '14:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome',
+  });
+
+  it('il 3003 ha ancora la solare di marzo, e gli anni dopo sono una data non valida', () => {
+    expect(computeReturn(natal, { kind: 'solare', year: 3003 }).chart.bodies.length).toBeGreaterThan(6);
+    for (const year of [3004, 5000, 9999]) {
+      expect(() => computeReturn(natal, { kind: 'solare', year })).toThrow(/al più 3003/);
+    }
+    for (const from of ['3003-06-01', '9999-12-31']) {
+      expect(() => computeReturn(natal, { kind: 'lunare', from })).toThrow(
+        expect.objectContaining({ code: 'DATA_NON_VALIDA' }) as Error,
+      );
+    }
+  });
+});

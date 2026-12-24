@@ -436,7 +436,8 @@ Composito
                         La seconda nascita, come la prima
   --residenza-lat <gradi>
                         La latitudine di dove la coppia vive: dà le case (Koch
-                        se --houses non dice altro). Senza, niente case
+                        se --houses non dice altro). Senza, niente case.
+                        Solo nello zodiaco tropicale
                         Con --svg o --png, la ruota del composito come la
                         disegna Hand: orientata sulla cuspide della prima,
                         l'Ascendente composito come punto, N e F i punti medi

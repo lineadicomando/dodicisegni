@@ -82,7 +82,7 @@ export function geocentricLatitude(latitude: number): number {
 }
 
 /** Le dodici cuspidi da un Medio Cielo e una latitudine, senza istante. */
-function caseDalMedioCielo(midheaven: number, latitude: number, eps: number, system: HouseSystem): House[] {
+function caseDalMedioCielo(midheaven: number, latitude: number, eps: number, system: HouseSystem, warnings: string[]): House[] {
   const code = HOUSE_SYSTEM_CODES[system];
   if (!code) {
     throw new ChartError('SISTEMA_CASE_NON_VALIDO', `Sistema di case "${system}" non riconosciuto.`);
@@ -92,6 +92,23 @@ function caseDalMedioCielo(midheaven: number, latitude: number, eps: number, sys
   if (result.data.houses.length !== 12 || !result.data.houses.every((c) => Number.isFinite(c))) {
     throw new ChartError('ERRORE_EFFEMERIDI', 'Le case del composito non sono calcolabili per questo luogo.');
   }
+  // Qui `error` è vuoto, a differenza di `houses_ex2`: il ripiego lo dice solo `flag`.
+  const avvisi: string[] = [];
+  if (result.flag < 0) {
+    avvisi.push(
+      `Domificazione: ${system} non è definito a questa latitudine, oltre il circolo polare; Swiss Ephemeris ripiega ` +
+        'sulle case di Porfirio.',
+    );
+  }
+  // Regiomontano e Campano si rovesciano interi quando l'Ascendente sarebbe a ovest: la decima è l'opposto.
+  const decima = result.data.houses[9];
+  if (Math.abs(Math.abs(signedDifference(decima, midheaven)) - 180) < 1e-3) {
+    avvisi.push(
+      'Domificazione: a questa latitudine, oltre il circolo polare, Swiss Ephemeris rovescia le case, e la cuspide ' +
+        'della decima è opposta al Medio Cielo composito.',
+    );
+  }
+  for (const avviso of avvisi) if (!warnings.includes(avviso)) warnings.push(avviso);
   return result.data.houses.map((cusp, i) => ({ number: i + 1, ...punto(cusp) }));
 }
 
@@ -109,8 +126,12 @@ export function computeComposite(
     minorAspects?: boolean;
   } = {},
 ): CompositeChart {
-  if (a.zodiac !== b.zodiac) {
-    throw new ChartError('ZODIACO_NON_TROPICALE', 'I due temi del composito vanno calcolati nello stesso zodiaco.');
+  if (a.zodiac !== 'tropicale' || b.zodiac !== 'tropicale') {
+    throw new ChartError(
+      'ZODIACO_NON_TROPICALE',
+      'Il composito di Hand si calcola nello zodiaco tropicale: le case si erigono dal Medio Cielo composito, ' +
+        'e la sua ascensione retta si conta dall\'equinozio.',
+    );
   }
   const warnings: string[] = [];
   const soleA = a.bodies.find((x) => x.id === 'sole');
@@ -150,9 +171,9 @@ export function computeComposite(
       const geocentrica = geocentricLatitude(lat);
       chart.residence = { latitude: lat, geocentricLatitude: geocentrica };
       chart.houseSystem = system;
-      chart.houses = caseDalMedioCielo(chart.midheaven.longitude, geocentrica, eps, system);
+      chart.houses = caseDalMedioCielo(chart.midheaven.longitude, geocentrica, eps, system, warnings);
       if (chart.midheaven.farther) {
-        chart.housesFarther = caseDalMedioCielo(chart.midheaven.farther.longitude, geocentrica, eps, system);
+        chart.housesFarther = caseDalMedioCielo(chart.midheaven.farther.longitude, geocentrica, eps, system, warnings);
       }
       for (const p of [...bodies, chart.ascendant]) {
         const house = houseOf(p.longitude, chart.houses);

@@ -468,6 +468,25 @@ describe('profezioniDellaRivoluzione', () => {
     expect(profezioni.yearsCompleted).toBe(58);
   });
 
+  it('sono quelle dell\'anno aperto anche se il ritorno è eretto molto più a ovest', () => {
+    // La data della figura, a Los Angeles, è ancora quella del giorno prima di Auckland.
+    const natal = computeNatalChart({
+      date: '1980-05-10', time: '08:00', latitude: -36.85, longitude: 174.76, timezone: 'Pacific/Auckland',
+    });
+    const place = { latitude: 34.05, longitude: -118.24, timezone: 'America/Los_Angeles' };
+    for (let year = 1990; year < 2030; year += 1) {
+      const ret = computeReturn(natal, { kind: 'solare', year, place });
+      expect(profezioniDellaRivoluzione(natal, ret).yearsCompleted, String(year)).toBe(year - 1980);
+    }
+  });
+
+  it('oltre la fine delle effemeridi sono una data non valida, non un guasto', () => {
+    const natal = computeNatalChart(NAPOLI);
+    expect(() => computeProfections(natal, { date: '9999-12-31', timezone: 'Europe/Rome' })).toThrow(
+      expect.objectContaining({ code: 'DATA_NON_VALIDA' }) as Error,
+    );
+  });
+
   it('con la lunare non ci sono', () => {
     const natal = computeNatalChart(NAPOLI);
     const ret = computeReturn(natal, { kind: 'lunare', from: '2026-12-01' });

@@ -103,3 +103,41 @@ describe('il composito di Hand', () => {
     expect(c.warnings.join(' ')).toMatch(/senza ora/);
   });
 });
+
+describe('il composito ai bordi', () => {
+  it('rifiuta lo zodiaco siderale, con o senza residenza', () => {
+    const nascita = { date: '1950-01-01', time: '12:00', latitude: 42, longitude: -71, timezone: 'UTC' };
+    const siderale = computeNatalChart(nascita, { zodiac: 'siderale' });
+    for (const options of [{}, { residence: { latitude: 45 } }]) {
+      expect(() => computeComposite(siderale, siderale, options)).toThrow(
+        expect.objectContaining({ code: 'ZODIACO_NON_TROPICALE' }) as Error,
+      );
+    }
+  });
+
+  it('oltre il circolo polare dice che le case sono di Porfirio', () => {
+    const ripieghi = (latitude: number, houseSystem?: 'placidus' | 'equale') =>
+      computeComposite(persona1, persona2, { residence: { latitude }, ...(houseSystem ? { houseSystem } : {}) })
+        .warnings.filter((w) => w.includes('Porfirio')).length;
+    for (const latitudine of [69.65, -75, 90]) {
+      expect(ripieghi(latitudine)).toBe(1);
+      expect(ripieghi(latitudine, 'placidus')).toBe(1);
+    }
+    expect(ripieghi(45)).toBe(0);
+    expect(ripieghi(69.65, 'equale')).toBe(0);
+  });
+
+  it('dice quando la decima di Regiomontano è opposta al Medio Cielo composito', () => {
+    let rovesciate = 0;
+    for (let mc = 0; mc < 360; mc += 15) {
+      const c = computeComposite(tema({ sole: 10 }, mc, 90), tema({ sole: 20 }, mc, 90), {
+        residence: { latitude: 75 },
+        houseSystem: 'regiomontano',
+      });
+      const opposta = Math.abs(signedDifference(c.houses[9]!.longitude, mc)) > 90;
+      if (opposta) rovesciate += 1;
+      expect(c.warnings.some((w) => w.includes('opposta al Medio Cielo'))).toBe(opposta);
+    }
+    expect(rovesciate).toBeGreaterThan(0);
+  });
+});

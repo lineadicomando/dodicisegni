@@ -32,6 +32,9 @@ pannello è la voce 23 del suo `TODO.md`.
 
 Quando un allineamento si fa, qui si scrive fino a quale versione.
 
+**Dopo la 0.59.0**: `/api/returns` con la solare tropicale dà `profectionDate`, il giorno da chiedere a
+`/api/profections`, e `/api/composite` rifiuta `zodiac=siderale` con `ZODIACO_NON_TROPICALE` (0.60.0).
+
 **Allineato alla 0.59.0** il 13 dicembre 2026 (voce 24 di dodicicase): la carta del pannello si
 chiede con le convenzioni della pagina del tema (case, zodiaco e ayanamsa, orbite, scuola delle
 dignità, aspetti minori, antiscia, figura di Lilly) e la nascita porta `clock` e le coordinate

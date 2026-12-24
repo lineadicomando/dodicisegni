@@ -99,3 +99,16 @@ describe('la sinastria di Davison (cap. 6)', () => {
     expect(s.warnings.join(' ')).toMatch(/Luna può cambiare segno/);
   });
 });
+
+describe('le orbite larghe della sinastria', () => {
+  it("prendono l'aspetto più stretto, non il primo che ci sta", () => {
+    // Con 15° più 15° ai luminari gli intervalli si sovrappongono: a 80° ci sono il sestile e il quadrato.
+    for (let distanza = 0; distanza <= 180; distanza += 1) {
+      const a = { ...base, angles: undefined, houses: [], bodies: [{ ...base.bodies[0]!, longitude: 0 }] } as NatalChart;
+      const b = { ...a, bodies: [{ ...base.bodies[0]!, longitude: distanza }] } as NatalChart;
+      const [x] = computeSynastry(a, b, { orbs: { major: 15, luminaryBonus: 15 } }).davison.aspects;
+      const minimo = Math.min(...[0, 60, 90, 120, 180].map((angolo) => Math.abs(distanza - angolo)));
+      expect(x!.orb, String(distanza)).toBeCloseTo(minimo, 9);
+    }
+  });
+});

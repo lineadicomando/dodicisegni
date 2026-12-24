@@ -1,6 +1,6 @@
 import { ZODIAC_SIGNS } from './constants.js';
 import { lillyTerms } from './dignita-lilly.js';
-import { normalize360 } from './math.js';
+import { normalize360, signedDifference } from './math.js';
 import type { BodyId, DirectionPromittor } from './types.js';
 
 /**
@@ -41,6 +41,19 @@ export const LILLY_PROMITTORS_RULE =
   'destri tolti, l\'opposizione, antiscia e contrantiscia; l\'inizio dei termini di p. 104 al grado che segue ' +
   'la fine del termine prima, come Lilly li scrive e li calcola (pp. 510, 515, 709); le cuspidi; tutti senza ' +
   'latitudine. Né Nodi né Parte di Fortuna, che non gettano raggi (p. 511), né gli aspetti di Keplero';
+
+/**
+ * Se una cuspide è l'angolo stesso che si dirige: allora non si incontra.
+ * Decide la longitudine e non il numero della casa, perché con le case uguali
+ * la decima cuspide non è il Medio Cielo, e a segni interi neanche la prima è
+ * l'Ascendente: quelle sono promittori come le altre.
+ */
+export function cuspideDellAngolo(significator: string, angolo: number, cuspide: number): boolean {
+  return (
+    (significator === 'ascendente' || significator === 'medio-cielo') &&
+    Math.abs(signedDifference(angolo, cuspide)) < 1e-6
+  );
+}
 
 export function lillyPromittors(
   planets: ReadonlyArray<{ id: BodyId; name: string; longitude: number }>,

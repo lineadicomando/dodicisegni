@@ -118,3 +118,29 @@ describe('i limiti', () => {
     expect(sec.warnings.join(' ')).toMatch(/cardini/);
   });
 });
+
+describe('le secondarie oltre il circolo polare', () => {
+  it('hanno le familiarità dei cardini della figura, anche quando Swiss Ephemeris li rovescia', () => {
+    const ANGOLI: Record<string, number> = { congiunzione: 0, sestile: 60, quadrato: 90, trigono: 120, opposizione: 180 };
+    for (const latitude of [69.65, -69.65]) {
+      for (const houseSystem of ['placidus', 'regiomontano'] as const) {
+        for (let ora = 0; ora < 24; ora += 1) {
+          const nato = computeNatalChart(
+            { date: '1970-06-10', time: `${String(ora).padStart(2, '0')}:00`, latitude, longitude: 18.95, timezone: 'Europe/Oslo' },
+            { houseSystem },
+          );
+          const { chart, familiarities } = computePlacidusSecondary(nato, { date: '2010-01-01', timezone: 'Europe/Oslo' });
+          const cardini = { ascendente: chart.angles!.ascendant, 'medio-cielo': chart.angles!.midheaven };
+          for (const f of familiarities) {
+            if (f.aspect === 'parallelo' || !(f.significator in cardini)) continue;
+            const figura = f.promittor.of === 'natale' ? nato : chart;
+            const corpo = figura.bodies.find((b) => b.id === f.promittor.body)!.longitude;
+            const sep = Math.abs(signedDifference(cardini[f.significator as keyof typeof cardini], corpo));
+            const dove = `${latitude} ${houseSystem} ${ora}h ${f.significator} ${f.aspect} ${f.promittor.body} ${f.promittor.of}`;
+            expect(Math.abs(sep - ANGOLI[f.aspect]! - f.arc), dove).toBeLessThan(0.1);
+          }
+        }
+      }
+    }
+  });
+});

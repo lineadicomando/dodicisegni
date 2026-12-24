@@ -1,6 +1,7 @@
 SINASTRIA
 Primo tema (I): 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
 Secondo tema (II): 1975-07-20 06:15 (Europe/Rome, UTC+02:00) — 41.9028N 12.4964E
+Case: I placidus | II placidus
 
 TOLOMEO (per segno)
 Fonte: Tolomeo, Tetrabiblos IV.5, ed. Robbins (Loeb 1940), pp. 397-399, con la nota 1 di Robbins dal commentatore anonimo: i luminari dei due temi, Sole con Sole, Luna con Luna e in scambio, per segno
@@ -87,3 +88,7 @@ Nettuno II     casa 5 di I
 Plutone II     casa 3 di I
 Nodo Nord II   casa 4 di I
 Nodo Sud II    casa 10 di I
+
+AVVERTENZE
+- Tema I: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+- Tema II: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

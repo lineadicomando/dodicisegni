@@ -3,9 +3,9 @@ import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris } from './ephemeris.js';
 import { normalize360 } from './math.js';
 import { placidusYears } from './placido.js';
-import { LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
+import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { julianDayToISO } from './roots.js';
-import { solarReturnAfter } from './rivoluzioni.js';
+import { LAST_RETURN_YEAR, solarReturnAfter } from './rivoluzioni.js';
 import type {
   DirectionMeasure,
   NatalChart,
@@ -114,8 +114,8 @@ export function computePrimaryDirections(
     const base = significator === 'medio-cielo' ? ramc : oaAsc;
     for (const { promittor, longitude } of promittors) {
       if (promittor.kind === 'cuspide') {
-        if (significator === 'ascendente' && promittor.house === 1) continue;
-        if (significator === 'medio-cielo' && promittor.house === 10) continue;
+        const angolo = significator === 'medio-cielo' ? natal.angles.midheaven : natal.angles.ascendant;
+        if (cuspideDellAngolo(significator, angolo, longitude)) continue;
       }
       const ascension = significator === 'medio-cielo' ? retta(longitude) : obliqua(longitude);
       if (ascension === undefined) {
@@ -192,10 +192,10 @@ export function primaryDirectionsOfYear(
   options: { ephemerisPath?: string } = {},
 ): PrimaryDirectionsOfYear {
   const birthYear = Number(natal.input.date.slice(0, 4));
-  if (!Number.isInteger(year) || year <= birthYear || year > 9999) {
+  if (!Number.isInteger(year) || year <= birthYear || year > LAST_RETURN_YEAR) {
     throw new ChartError(
       'DATA_NON_VALIDA',
-      `Le direzioni dell'anno vogliono un anno intero dopo quello di nascita (${birthYear}), al più 9999.`,
+      `Le direzioni dell'anno vogliono un anno intero dopo quello di nascita (${birthYear}), al più ${LAST_RETURN_YEAR}.`,
     );
   }
   const sun = natal.bodies.find((body) => body.id === 'sole');

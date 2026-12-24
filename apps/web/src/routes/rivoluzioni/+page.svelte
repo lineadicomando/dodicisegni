@@ -115,6 +115,8 @@
 
   let chart = $state<NatalChart | null>(null);
   let ret = $state<ReturnChart | null>(null);
+  /** Il giorno delle profezioni dell'anno, come lo dà la rotta: nel fuso di nascita, non in quello della figura. */
+  let giornoProfezioni = $state<string | null>(null);
   let placeLabel = $state<string | null>(null);
   let returnPlaceLabel = $state<string | null>(null);
   let loading = $state(false);
@@ -206,6 +208,11 @@
       mostrati = parametri;
       chart = body.chart;
       ret = body.return;
+      // Il ripiego vale per una risposta rimasta nella cache del browser da prima della 0.60.0.
+      giornoProfezioni =
+        body.return.kind === 'solare'
+          ? (body.profectionDate ?? shiftDate(body.return.chart.input.date, 'day', 1))
+          : null;
       placeLabel = body.place?.label ?? null;
       returnPlaceLabel = body.returnPlace?.label ?? null;
       dimenticaProfezioni();
@@ -216,6 +223,7 @@
         cause instanceof RequestError ? cause.message : 'Calcolo della rivoluzione non riuscito.';
       chart = null;
       ret = null;
+      giornoProfezioni = null;
       return false;
     } finally {
       if (numero === ultima) loading = false;
@@ -234,13 +242,12 @@
   const corsaProfezioni = new Corsa();
 
   async function caricaProfezioni(): Promise<void> {
-    if (!mostrati || ret?.kind !== 'solare') return;
+    if (!mostrati || giornoProfezioni === null) return;
     const segnale = corsaProfezioni.parti();
     loadingProfezioni = true;
     profezioniError = null;
     try {
-      const giorno = shiftDate(ret.chart.input.date, 'day', 1);
-      const body = await fetchProfections(profectionParameters(mostrati, giorno), segnale);
+      const body = await fetchProfections(profectionParameters(mostrati, giornoProfezioni), segnale);
       if (segnale.aborted) return;
       profezioni = body.profections;
     } catch (cause) {
@@ -308,7 +315,7 @@
     <div class="campo">
       {#if kind === 'solare'}
         <label for="anno-{compatta}" class:nascosto={compatta}>Anno</label>
-        <input id="anno-{compatta}" type="number" min="1" max="9999" step="1" bind:value={year} inputmode="numeric" />
+        <input id="anno-{compatta}" type="number" min="1" max="3003" step="1" bind:value={year} inputmode="numeric" />
       {:else}
         <label for="da-{compatta}" class:nascosto={compatta}>Il primo ritorno dal</label>
         <input id="da-{compatta}" type="date" bind:value={from} />
@@ -429,7 +436,7 @@
              Bradley non ha un documento di lettura. -->
         {#if mostrati && !figuraRitorno.ayanamsa}
           {@const p = mostrati}
-          {@const giorno = ret.kind === 'solare' ? shiftDate(figuraRitorno.input.date, 'day', 1) : null}
+          {@const giorno = giornoProfezioni}
           <StrumentiLettura
             bind:scuola={scuolaLettura}
             rivoluzione={() => fetchTavoleRivoluzione(p, giorno, scuolaLettura)}

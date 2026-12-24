@@ -158,14 +158,16 @@ export function computeSynastry(
     for (const q of punti(b)) {
       const sep = angularSeparation(p.longitude, q.longitude);
       const luminari = ['sole', 'luna'].includes(p.id) || ['sole', 'luna'].includes(q.id);
+      // Le orbite di Davison non si sovrappongono; quelle di chi consulta possono, e vince il più stretto.
+      let stretto: SynastryAspect | undefined;
       for (const def of aspetti) {
         const allowed = def.major ? orbs.major + (luminari ? orbs.luminaryBonus : 0) : orbs.minor;
         const orb = Math.abs(sep - def.angle);
-        if (orb <= allowed) {
-          aspects.push({ from: { side: 'primo', id: p.id }, to: { side: 'secondo', id: q.id }, aspect: def.id, orb, allowed });
-          break;
+        if (orb <= allowed && (stretto === undefined || orb < stretto.orb)) {
+          stretto = { from: { side: 'primo', id: p.id }, to: { side: 'secondo', id: q.id }, aspect: def.id, orb, allowed };
         }
       }
+      if (stretto) aspects.push(stretto);
     }
   }
   aspects.sort((x, y) => x.orb - y.orb);

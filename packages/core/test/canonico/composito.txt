@@ -2,7 +2,7 @@ COMPOSITO (HAND)
 Primo tema: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
 Secondo tema: 1975-07-20 06:15 (Europe/Rome, UTC+02:00) — 41.9028N 12.4964E
 Fonte: Robert Hand, Planets in Composite (Para Research, 1975): il punto medio più vicino e i due oltre i 150° (p. 12), Mercurio e Venere (p. 12), il Medio Cielo composito come cuspide della decima e le case alla latitudine geocentrica della residenza (p. 15), l'Ascendente medio come punto a sé (p. 15)
-Case: koch alla residenza 41°54' (geocentrica 41°43') | obliquità 23°27'
+Case: koch alla residenza 41°54' N (geocentrica 41°43' N) | obliquità 23°27'
 
 PUNTI MEDI
 Sole        24°27' Tor  casa 10  (distanza 124°49')
@@ -50,3 +50,5 @@ Nota: Hand calcola i suoi esempi con le case di Koch e dice che si può usare qu
 
 AVVERTENZE
 - Un'opposizione fra Sole, Mercurio e Venere nel composito «should be treated like a conjunction, not a true opposition» (Hand, p. 12).
+- Tema I: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+- Tema II: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
