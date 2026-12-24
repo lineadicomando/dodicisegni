@@ -93,7 +93,8 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
         code: 'PARAMETRO_NON_VALIDO',
       });
     }
-    if (school === 'morin') request.school = 'morin';
+    // Anche `lilly` scritto per esteso: con la siderale il motore lo rifiuta.
+    if (school !== null) request.school = school;
     if (returnPlace) {
       const timezone = returnPlace.timezone ?? returnTimezone;
       if (!timezone) {

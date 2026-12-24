@@ -134,6 +134,7 @@ describe('/api/returns', () => {
     ['&kind=solare&returnLatitude=45&returnLongitude=9&returnTimezone=Europe/Milano', 'FUSO_ORARIO_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&ayanamsa=lahiri', 'AYANAMSA_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&returnSchool=morin', 'ZODIACO_NON_TROPICALE'],
+    ['&kind=solare&zodiac=siderale&returnSchool=lilly', 'ZODIACO_NON_TROPICALE'],
     ['&kind=solare&zodiac=siderale&dignitySchool=lilly', 'ZODIACO_NON_TROPICALE'],
   ])('rifiuta %s con %s', (query, code) => {
     expect(errore(`${NATO}${query}`)).toMatchObject({ status: 400, body: { code } });

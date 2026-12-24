@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
+import { currentMoment } from '../src/index.js';
 
 /** Lancia la CLI: importarla la esegue, con gli argomenti di `process.argv`. */
 async function cli(...argomenti: string[]) {
@@ -281,6 +282,53 @@ describe('il composito', () => {
   });
 });
 
+describe("l'orologio della seconda nascita", () => {
+  const PARTNER = ['--partner-date', '1880-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
+
+  it.each(['--sinastria', '--composito', '--davison'])('%s lo legge, e --orologio resta della prima', async (quadro) => {
+    const di = async (...altri: string[]) => {
+      const { out, codice } = await cli(...NASCITA, ...PARTNER, quadro, '--json', ...altri);
+      expect(codice).toBe(0);
+      return (JSON.parse(out) as { charts: { input: { clock?: string }; time: { utc: string } }[] }).charts;
+    };
+    const [primo, secondo] = await di();
+    const [primoCol, secondoCol] = await di('--partner-orologio', 'tempo-medio-locale');
+    expect(primoCol).toEqual(primo);
+    expect(secondoCol!.input.clock).toBe('tempo-medio-locale');
+    expect(secondoCol).not.toEqual(secondo);
+  });
+
+  it("passa negli indirizzi del prompt, e senza una seconda nascita si rifiuta", async () => {
+    const { out } = await cli(
+      ...NASCITA, ...PARTNER, '--sinastria', '--partner-orologio', 'tempo-medio-locale', '--lettura', '--origine', 'https://esempio.it',
+    );
+    expect(out).toContain('partnerClock=tempo-medio-locale');
+    const orfana = await cli(...NASCITA, '--partner-orologio', 'fuso');
+    expect(orfana.codice).toBe(2);
+    expect(orfana.err).toContain('--partner-orologio richiede');
+  });
+});
+
+describe('--at senza --on', () => {
+  it.each(['--profezioni', '--secondarie', '--progressioni'])("con %s è l'ora di oggi, non adesso", async (quadro) => {
+    const { out, codice } = await cli(...NASCITA, quadro, '--at', '03:07', '--json');
+    expect(codice).toBe(0);
+    const oggi = currentMoment('Europe/Rome').date;
+    const alle = async (ora: string): Promise<unknown> =>
+      JSON.parse((await cli(...NASCITA, quadro, '--on', oggi, '--at', ora, '--json')).out);
+    expect(JSON.parse(out)).toEqual(await alle('03:07'));
+    expect(JSON.parse(out)).not.toEqual(await alle('15:07'));
+  });
+
+  it('senza un quadro che li legga, dice quali li leggono', async () => {
+    const { err, codice } = await cli(...NASCITA, '--at', '03:07');
+    expect(codice).toBe(2);
+    expect(err).toContain('--at vale con --transits');
+    for (const quadro of ['--sky', '--oraria', '--profezioni', '--secondarie', '--progressioni']) expect(err).toContain(quadro);
+    expect(err).not.toContain('--rivoluzione');
+  });
+});
+
 describe('la rivoluzione', () => {
   it('domifica con Regiomontano, se --houses non dice altro', async () => {
     const senza = await cli(...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01');
@@ -418,6 +466,16 @@ describe('--lettura con --origine', () => {
   });
 });
 
+describe('--scuola con la rivoluzione siderale', () => {
+  it.each(['lilly', 'morin'])('%s si rifiuta: la siderale è di Bradley', async (scuola) => {
+    const { err, codice } = await cli(
+      ...NASCITA, '--rivoluzione', 'solare', '--anno', '2026', '--zodiaco', 'siderale', '--scuola', scuola,
+    );
+    expect(codice).toBe(1);
+    expect(err).toContain('ZODIACO_NON_TROPICALE');
+  });
+});
+
 describe('--lettura con --rivoluzione', () => {
   it('porta il tema natale, la rivoluzione e le profezioni, con le dignità di Lilly', async () => {
     const { out, codice } = await cli(
@@ -524,6 +582,16 @@ describe('--lettura con i transiti', () => {
     );
     expect(ordine.every((indice) => indice > -1)).toBe(true);
     expect([...ordine].sort((a, b) => a - b)).toEqual(ordine);
+  });
+
+  it('con --png scrive anche la bi-ruota, e ne controlla i valori', async () => {
+    const file = join(cartella, 'transiti-lettura.png');
+    const { out, codice } = await cli(...NASCITA, '--transits', '--on', '2026-12-10', '--lettura', '--png', file, '--larghezza', '400');
+    expect(codice).toBe(0);
+    expect(out).toContain('\nTRANSITI — 2026-12-10');
+    expect(readFileSync(file).subarray(1, 4).toString()).toBe('PNG');
+    const stretta = await cli(...NASCITA, '--transits', '--on', '2026-12-10', '--lettura', '--png', file, '--larghezza', '3');
+    expect(stretta.codice).toBe(2);
   });
 
   it('con --passages e con --attivi porta la sua tavola sotto il tema', async () => {

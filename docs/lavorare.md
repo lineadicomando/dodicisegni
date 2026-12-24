@@ -44,7 +44,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 - per fare prima di `npm test` (un minuto e mezzo): `npm test -w @dodicisegni/core -- --maxWorkers=4` e lo
   stesso per `ruota` in parallelo, partiti a qualche secondo l'uno dall'altro (due `vitest` insieme si
-  pestano `node_modules/.vitest-cache`), poi `web` da solo, dieci secondi. Tutti insieme no: su dodici
+  pestano `node_modules/.vitest-cache`), e `mcp` con due per terzo: ottanta secondi in tutto. Poi `web`
+  da solo, dieci secondi. Tutti insieme no: su dodici
   thread scadono i tempi di `web` (24 dicembre 2026).
 - **la premessa di una voce si verifica prima di lavorarci**, anche quando
   non è marcata *dedotto*: la 46 dava per necessaria una reimportazione del

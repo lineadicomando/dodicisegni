@@ -43,7 +43,14 @@ import {
 } from '@dodicisegni/lettura';
 import { AYANAMSAS } from './ayanamsa.js';
 import { computeNatalChart } from './chart.js';
-import { coordinateNegative, erroreDiParse, opzioneVuota, opzioniEstranee, type Comando } from './cli-opzioni.js';
+import {
+  comandiCheLeggono,
+  coordinateNegative,
+  erroreDiParse,
+  opzioneVuota,
+  opzioniEstranee,
+  type Comando,
+} from './cli-opzioni.js';
 import { ChartError } from './errors.js';
 import {
   formatChartCompact,
@@ -108,6 +115,7 @@ import type {
   HoraryQuestion,
   NatalChart,
   ReturnRequest,
+  ReturnSchool,
   ChartOptions,
   DignitySchool,
   ElectionOptions,
@@ -379,9 +387,10 @@ Rivoluzioni
                         figure, gli angoli, i luoghi e gli aspetti radicali più
                         vicini, i dispositori, la sua Fortuna) e niente di Lilly
   --lettura             Con --rivoluzione: il tema natale, la rivoluzione e, con
-                        la solare, le profezioni dell'anno, precedute dalle
+                        la solare, le profezioni e (con l'ora di nascita) le
+                        direzioni primarie dell'anno, precedute dalle
                         istruzioni per giudicarle con Lilly (Christian
-                        Astrology, pp. 719-741) nel registro attribuito; la
+                        Astrology, pp. 652-741) nel registro attribuito; la
                         lunare la descrivono e non la giudicano. Porta le
                         dignità di Lilly: non si combina con un'altra --dignita.
                         Con --scuola morin, il tema e la rivoluzione col
@@ -432,8 +441,9 @@ Composito
                         Composite, 1975): il punto medio più vicino di ogni
                         coppia, il più lontano accanto oltre i 150°, le case
                         dal Medio Cielo composito. Vuole la seconda nascita
-  --partner-date, --partner-time, --partner-lat, --partner-lon, --partner-tz
-                        La seconda nascita, come la prima
+  --partner-date, --partner-time, --partner-lat, --partner-lon, --partner-tz,
+  --partner-orologio    La seconda nascita, come la prima: --orologio vale solo
+                        per la prima, --partner-orologio per la seconda
   --residenza-lat <gradi>
                         La latitudine di dove la coppia vive: dà le case (Koch
                         se --houses non dice altro). Senza, niente case.
@@ -457,8 +467,9 @@ Direzioni
                         1647, pp. 509-515 e 708-714): l'Ascendente per
                         ascensioni oblique, il Medio Cielo per ascensioni
                         rette, ai promittori dello speculum, con gli anni
-                        nelle misure di Tolomeo, Naibod e Magini. Vogliono
-                        l'ora di nascita; Sole e Luna non si dirigono
+                        nelle misure di Tolomeo, Naibod e Magini e, accanto,
+                        in quella di Placido. Vogliono l'ora di nascita; Sole
+                        e Luna non si dirigono
   --arco <gradi>        Con --direzioni: fin dove dirigere. Default 90
   --secondarie          Le direzioni secondarie di Placido (Tabulae primi
                         mobilis, 1657, canone XXXIX): la figura del giorno
@@ -673,6 +684,7 @@ function main(argv: string[]): number {
       'partner-lat': { type: 'string' },
       'partner-lon': { type: 'string' },
       'partner-tz': { type: 'string' },
+      'partner-orologio': { type: 'string' },
       'residenza-lat': { type: 'string' },
       dentro: { type: 'string' },
       progressioni: { type: 'boolean', default: false },
@@ -751,7 +763,7 @@ function main(argv: string[]): number {
       }
       if (!origineRaggiungibile(values.origine)) {
         process.stderr.write(
-          `--origine "${values.origine}": un'AI da fuori non lo aprirebbe. Serve l'indirizzo pubblico di un sito dodicisegni, es. https://dodicisegni.it.\n`,
+          `--origine "${values.origine}": un'AI da fuori non lo aprirebbe. Serve l'indirizzo pubblico di un sito dodicisegni, senza percorso, es. https://dodicisegni.it.\n`,
         );
         return 2;
       }
@@ -1055,6 +1067,7 @@ function main(argv: string[]): number {
       'partner-lat',
       'partner-lon',
       'partner-tz',
+      'partner-orologio',
       'residenza-lat',
       'orbita-maggiori',
       'orbita-luminari',
@@ -1118,9 +1131,9 @@ function main(argv: string[]): number {
       (key) => values[key],
     );
     if (orphans.length > 0) {
-      process.stderr.write(
-        `${orphans.map((o) => `--${o}`).join(', ')} richiede --transits oppure --sky.\n`,
-      );
+      for (const orfana of orphans) {
+        process.stderr.write(`--${orfana} vale con ${comandiCheLeggono(orfana).join(', ')}.\n`);
+      }
       return 2;
     }
   }
@@ -1217,6 +1230,7 @@ function main(argv: string[]): number {
       timezone: values['partner-tz'] as string,
     };
     if (values['partner-time']) partner.time = values['partner-time'];
+    if (values['partner-orologio']) partner.clock = values['partner-orologio'] as LocalClock;
     const secondo = computeNatalChart(partner, options);
     const orbiteDavison = orbiteDiDavison(values);
     if (orbiteDavison === null) return 2;
@@ -1325,9 +1339,7 @@ function main(argv: string[]): number {
   }
 
   if (values.secondarie || values.progressioni) {
-    const moment: TransitMoment = values.on
-      ? { date: values.on, timezone: birth.timezone, ...(values.at ? { time: values.at } : {}) }
-      : currentMoment(birth.timezone);
+    const moment: TransitMoment = momentFrom(values, birth.timezone);
     if (values.secondarie) {
       const sec = computePlacidusSecondary(chart, moment, options);
       process.stdout.write(
@@ -1364,9 +1376,7 @@ function main(argv: string[]): number {
 
   if (values.profezioni) {
     // L'istante si legge nel fuso di nascita; senza --on, adesso.
-    const moment: TransitMoment = values.on
-      ? { date: values.on, timezone: birth.timezone, ...(values.at ? { time: values.at } : {}) }
-      : currentMoment(birth.timezone);
+    const moment: TransitMoment = momentFrom(values, birth.timezone);
     const profezioni = computeProfections(chart, moment, {
       ...(values.ephe ? { ephemerisPath: values.ephe } : {}),
       directions: values.dirette,
@@ -1532,6 +1542,14 @@ function main(argv: string[]): number {
 
   const transits = computeTransits(chart, moment, transitOptions);
 
+  // Con i transiti la ruota diventa una bi-ruota: i transitanti fuori, e al
+  // centro i loro aspetti al tema invece di quelli interni al tema.
+  const disegno = scriviDisegno(chart, values, {
+    transits,
+    label: 'Ruota con il tema natale, i corpi in transito e i loro aspetti',
+  });
+  if (disegno !== null) return disegno;
+
   if (values.lettura) {
     // Come sulla pagina: il quadro dell'istante e il calendario dei dodici
     // mesi che ne partono, perché il documento cita solo date della tavola.
@@ -1555,14 +1573,6 @@ function main(argv: string[]): number {
     );
     return 0;
   }
-
-  // Con i transiti la ruota diventa una bi-ruota: i transitanti fuori, e al
-  // centro i loro aspetti al tema invece di quelli interni al tema.
-  const disegno = scriviDisegno(chart, values, {
-    transits,
-    label: 'Ruota con il tema natale, i corpi in transito e i loro aspetti',
-  });
-  if (disegno !== null) return disegno;
 
   process.stdout.write(
     values.json
@@ -1828,7 +1838,8 @@ function printReturn(
   const request: ReturnRequest = { kind };
   if (place) request.place = place;
   const morin = values.scuola === 'morin';
-  if (morin) request.school = 'morin';
+  // Anche `lilly` scritto per esteso: con la siderale il motore lo rifiuta.
+  if (values.scuola !== undefined) request.school = values.scuola as ReturnSchool;
   if (kind === 'solare') {
     const anno = values.anno ?? currentMoment(timezone).date.slice(0, 4);
     if (!/^\d{1,4}$/.test(anno)) {

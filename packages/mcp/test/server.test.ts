@@ -764,6 +764,34 @@ describe('superficie MCP', () => {
     );
   });
 
+  it('un argomento facoltativo vuoto vale assente, in tutti i prompt', async () => {
+    const minimi: Record<string, Record<string, string>> = {
+      lettura_del_tema: { date: '1968-03-12' },
+      lettura_oraria: { domanda: 'Otterrò il lavoro?', casa: '10', date: '2026-10-27', time: '22:15' },
+      lettura_rivoluzione: { date: '1968-03-12', kind: 'solare', year: '2026' },
+      lettura_relazione: { date: '1968-03-12', partner_date: '1975-07-20', partner_location_id: String(ROMA_ID) },
+      lettura_transiti: { date: '1968-03-12', transit_date: '2026-12-10' },
+    };
+    const { prompts } = await client.listPrompts();
+    expect(prompts.map((prompt) => prompt.name).sort()).toEqual(Object.keys(minimi).sort());
+    for (const { name, arguments: argomenti } of prompts) {
+      const scritti = { ...minimi[name], location_id: String(ROMA_ID) };
+      const vuoti = Object.fromEntries(
+        argomenti!.filter((argomento) => !argomento.required && !(argomento.name in scritti)).map((argomento) => [argomento.name, '']),
+      );
+      expect(Object.keys(vuoti).length, name).toBeGreaterThan(2);
+      for (const argomento of argomenti!) expect(argomento.description, `${name}.${argomento.name}`).toBeTruthy();
+      const senza = await client.getPrompt({ name, arguments: scritti });
+      const con = await client.getPrompt({ name, arguments: { ...vuoti, ...scritti } });
+      expect(testoDi(con.messages[0]?.content), name).toBe(testoDi(senza.messages[0]?.content));
+      expect(testoDi(con.messages[0]?.content).length, name).toBeGreaterThan(2000);
+    }
+    // Un valore sbagliato resta un errore, col suo messaggio.
+    await expect(
+      client.getPrompt({ name: 'lettura_del_tema', arguments: { date: '1968-03-12', time: 'le due', location_id: String(ROMA_ID) } }),
+    ).rejects.toThrow(/HH:mm/);
+  });
+
   it('la relazione dice quale nascita ha un luogo sbagliato', async () => {
     const result = await client.getPrompt({
       name: 'lettura_relazione',
@@ -2329,6 +2357,45 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
         await client.callTool({ name: 'compute_jyotisha_chart', arguments: { ...LECCE, clock: 'tempo-vero-locale' } }),
       );
       expect(vero).toMatch(/tempo vero locale, UTC\+01:15:17, equazione del tempo \+2m35s/);
+    });
+
+    const COPPIA = {
+      date: '1968-03-12', time: '14:30', location_id: ROMA_ID,
+      partner_date: '1880-07-20', partner_time: '06:15', partner_location_id: ROMA_ID,
+    };
+
+    it('nelle relazioni ciascuna nascita ha il suo', async () => {
+      for (const nome of ['compute_synastry', 'compute_composite', 'compute_davison']) {
+        const temi = async (orologi: Record<string, string>) => {
+          const testo = textOf(await client.callTool({ name: nome, arguments: { ...COPPIA, ...orologi, format: 'json' } }));
+          return (JSON.parse(testo) as { charts: { input: { clock?: string } }[] }).charts;
+        };
+        const [primo, secondo] = await temi({});
+        const [primoCol, secondoCol] = await temi({ partner_clock: 'tempo-medio-locale' });
+        expect(primoCol, nome).toEqual(primo);
+        expect(secondoCol!.input.clock, nome).toBe('tempo-medio-locale');
+        expect(secondoCol, nome).not.toEqual(secondo);
+      }
+    });
+
+    it('lo offrono anche i sei tool e il prompt delle relazioni', async () => {
+      const { tools } = await client.listTools();
+      const conCoppia = tools.filter((tool) => 'partner_date' in (tool.inputSchema.properties ?? {}));
+      expect(conCoppia).toHaveLength(6);
+      for (const tool of conCoppia) {
+        const properties = tool.inputSchema.properties as Record<string, { enum?: string[]; description?: string }>;
+        expect(properties.clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);
+        expect(properties.partner_clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);
+        expect(properties.partner_clock?.description, tool.name).toMatch(/^Seconda nascita: su quale orologio/);
+        expect(properties, tool.name).toHaveProperty('minor_aspects');
+      }
+      const { location_id: _, partner_location_id: __, ...nascite } = COPPIA;
+      const { messages } = await client.getPrompt({
+        name: 'lettura_relazione',
+        arguments: { ...nascite, location_id: String(ROMA_ID), partner_location_id: String(ROMA_ID), partner_clock: 'tempo-medio-locale' },
+      });
+      const testo = messages[0]?.content.type === 'text' ? messages[0].content.text : '';
+      expect(testo.slice(testo.indexOf('SECONDA NASCITA (II)'))).toContain('(tempo medio locale, UTC+00:50');
     });
 
     it('lo offrono tutti i tool che partono da una nascita, con i valori del motore', async () => {

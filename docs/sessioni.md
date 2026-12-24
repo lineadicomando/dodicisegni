@@ -29,3 +29,12 @@ vecchie, in `docs/archivio/`:
   solo tre tavole di testo, nessun numero.
   Il deploy è passato da `srv-deploy`, perché l'alias SSH mancava (`CLAUDE.local.md`). Dopo, senza
   versione, tolto dalla pagina Rivoluzioni un ripiego per le risposte in cache: ci pensa già `chiedi`.
+
+- **24 dicembre 2026, voce 90; la 0.61.0 (non pubblicata).** I dieci punti di MCP, CLI e letture, e il punto 5
+  della 91, che andava insieme. I tre `compute_*` delle relazioni avevano ciascuno una copia dello schema e del
+  calcolo dei due temi: ora passano da `COPPIA_SCHEMA` e `dueTemi`, come i disegni, e l'orologio è entrato in un
+  punto solo. Misurato su due nascite del 1880 in tempo medio locale: CLI e MCP danno lo stesso testo per
+  sinastria, composito e Davison, con e senza minori; Napoli e Roma escono a UTC+00:57:05 e UTC+00:50, non
+  +00:49:56 per entrambe. Il messaggio di `--on` e `--at` fuori posto si ricava dalla tavola di
+  `cli-opzioni.ts`, così non invecchia. IPv6: si dà per raggiungibile solo 2000::/3. Il fascicolo canonico
+  non cambia.

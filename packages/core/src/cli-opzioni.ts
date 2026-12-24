@@ -10,6 +10,7 @@ import { OPZIONI_VEDICHE } from './congelata.js';
 
 const NASCITA = ['date', 'time', 'lat', 'lon', 'tz', 'orologio'];
 const TEMA = [...NASCITA, 'houses', 'minor', 'orbite', 'zodiaco', 'ayanamsa', 'fortuna'];
+const PARTNER = ['partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz', 'partner-orologio'];
 const DISEGNO = ['svg', 'png', 'tema', 'larghezza'];
 const ISTANTE = ['on', 'at', 'tz'];
 const ARCO = ['from', 'to', 'moon'];
@@ -40,11 +41,7 @@ const COMANDI = {
     ...DISEGNO,
     'dentro',
     'sinastria',
-    'partner-date',
-    'partner-time',
-    'partner-lat',
-    'partner-lon',
-    'partner-tz',
+    ...PARTNER,
     'orbita-maggiori',
     'orbita-luminari',
     'orbita-minori',
@@ -53,14 +50,10 @@ const COMANDI = {
     ...TEMA,
     ...DISEGNO,
     'composito',
-    'partner-date',
-    'partner-time',
-    'partner-lat',
-    'partner-lon',
-    'partner-tz',
+    ...PARTNER,
     'residenza-lat',
   ],
-  '--davison': [...TEMA, ...DISEGNO, 'davison', 'partner-date', 'partner-time', 'partner-lat', 'partner-lon', 'partner-tz'],
+  '--davison': [...TEMA, ...DISEGNO, 'davison', ...PARTNER],
   // Il prompt di una relazione porta le tre scuole insieme, come la pagina:
   // legge le opzioni di tutte e tre, da qualunque delle tre lo si chieda.
   '--lettura di una relazione': [
@@ -68,11 +61,7 @@ const COMANDI = {
     'sinastria',
     'composito',
     'davison',
-    'partner-date',
-    'partner-time',
-    'partner-lat',
-    'partner-lon',
-    'partner-tz',
+    ...PARTNER,
     'orbita-maggiori',
     'orbita-luminari',
     'orbita-minori',
@@ -97,6 +86,13 @@ export type Comando = keyof typeof COMANDI;
 
 /** Valgono per tutti. Le vediche hanno i loro controlli, e restano come sono. */
 const OVUNQUE: ReadonlySet<string> = new Set([...OPZIONI_VEDICHE, 'json', 'ephe', 'help', 'version']);
+
+/** I comandi che leggono un'opzione, per dire dove va a chi l'ha scritta altrove. */
+export function comandiCheLeggono(nome: string): string[] {
+  return Object.entries(COMANDI)
+    .filter(([comando, lette]) => /^--\S+$/.test(comando) && (lette as readonly string[]).includes(nome))
+    .map(([comando]) => comando);
+}
 
 /** `true` se l'opzione è stata scritta: una casella spenta vale `false`. */
 function scritta(valore: string | boolean | undefined): boolean {

@@ -118,9 +118,10 @@ export interface Collegamenti {
   /**
    * La rotta che dà gli stessi dati, in JSON; oppure una rotta per tavola,
    * quando le tavole del prompt vengono da rotte diverse (le relazioni, i
-   * transiti).
+   * transiti). Un indirizzo solo col suo nome quando non dà tutte le tavole:
+   * «gli stessi dati» sarebbe falso.
    */
-  dati?: string | readonly Indirizzo[];
+  dati?: string | Indirizzo | readonly Indirizzo[];
   /** I disegni degli stessi dati. */
   immagini?: readonly Immagine[];
 }
@@ -140,14 +141,19 @@ export function bloccoCollegamenti(collegamenti: Collegamenti | undefined): stri
   if (!collegamenti) return '';
   const { versione, pagina, dati } = collegamenti;
   const immagini = collegamenti.immagini ?? [];
-  const unico = typeof dati === 'string' ? dati : '';
-  const parti = typeof dati === 'string' ? [] : (dati ?? []);
-  if (!pagina && !unico && parti.length === 0 && immagini.length === 0) return '';
+  const unico =
+    typeof dati === 'string'
+      ? { nome: 'Gli stessi dati', url: dati }
+      : dati !== undefined && 'url' in dati
+        ? dati
+        : undefined;
+  const parti = dati === undefined || typeof dati === 'string' || 'url' in dati ? [] : dati;
+  if (!pagina && !unico?.url && parti.length === 0 && immagini.length === 0) return '';
 
   const righe = ['DA DOVE VENGONO QUESTI DATI'];
   if (versione) righe.push(`Calcolati da dodicisegni ${versione}.`);
   if (pagina) righe.push(`La pagina con lo stesso calcolo: ${pagina}`);
-  if (unico) righe.push(`Gli stessi dati, in JSON: ${unico}`);
+  if (unico?.url) righe.push(`${unico.nome}, in JSON: ${unico.url}`);
   if (parti.length > 0) {
     righe.push('Gli stessi dati, in JSON, una tavola per indirizzo:');
     for (const parte of parti) righe.push(`- ${parte.nome}: ${parte.url}`);

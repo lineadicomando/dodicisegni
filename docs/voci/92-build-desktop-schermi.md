@@ -2,7 +2,7 @@
 
 **Priorità media, taglia media. Aperta il 24 dicembre 2026**: la revisione della 0.59.0 ha provato solo
 il server di sviluppo. La 88 ha poi aggiornato `vite` a 8.4 e `rolldown` a 1.6, e del server compilato
-ha provato solo quattro pagine, i loro script e qualche rotta. Dopo le voci 90 e 91, così si guarda ciò che si pubblica. È un controllo: un difetto
+ha provato solo quattro pagine, i loro script e qualche rotta. Dopo la voce 91, così si guarda ciò che si pubblica. È un controllo: un difetto
 piccolo si corregge qui, uno grande apre una voce.
 
 ## La build di produzione

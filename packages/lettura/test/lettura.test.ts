@@ -696,6 +696,20 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
   });
 });
 
+describe("le rivoluzioni senza l'ora di nascita", () => {
+  it.each([
+    ['Lilly', undefined, ['IL RADIX NELLA RIVOLUZIONE', "il signore dell'anno", 'le direzioni primarie']],
+    ['Morin', 'morin' as const, ['CONFRONTO DI MORIN manca', 'i punti 2, 5, 7, 9 e 10']],
+  ])('%s: il documento dice che cosa manca, e di non supplirlo', (_nome, scuola, manca) => {
+    const testo = letturaRivoluzioneDaIncollare({ natale: 'N', rivoluzione: 'R' }, scuola ? { scuola } : {});
+    const limiti = testo.slice(testo.indexOf('\nLIMITI\n')).replace(/\s+/g, ' ');
+    expect(limiti).toContain('«ora ignota»');
+    expect(limiti).toContain('non supplirli');
+    expect(limiti).toContain('AVVERTENZE');
+    for (const voce of manca) expect(limiti).toContain(voce);
+  });
+});
+
 describe('i collegamenti di una rivoluzione', () => {
   const base = 'date=1985-09-20&time=08%3A40&locationId=3173435&houseSystem=placidus&minorAspects=false';
 
@@ -706,8 +720,21 @@ describe('i collegamenti di una rivoluzione', () => {
       '0.51.1',
     );
     expect(collegamenti?.pagina).toBe(`https://esempio.it/rivoluzioni?${base}&kind=solare&year=2026`);
-    expect(collegamenti?.dati).toBe(`https://esempio.it/api/returns?${base}&kind=solare&year=2026`);
+    const url = `https://esempio.it/api/returns?${base}&kind=solare&year=2026`;
+    expect(collegamenti?.dati).toMatchObject({ url });
     expect(collegamenti?.immagini).toBeUndefined();
+    // La rotta non dà le profezioni né le direzioni che il prompt porta, e il testo lo dice.
+    expect(bloccoCollegamenti(collegamenti)).toContain(
+      `Il tema natale e la rivoluzione, senza le profezioni e le direzioni, in JSON: ${url}`,
+    );
+  });
+
+  it('dicono «gli stessi dati» dove la rotta li dà tutti: con Morin e con la lunare', () => {
+    for (const quale of ['kind=solare&year=2026&returnSchool=morin', 'kind=lunare&from=2026-12-01']) {
+      const url = `https://esempio.it/api/returns?${base}&${quale}`;
+      const collegamenti = collegamentiRivoluzione('https://esempio.it', new URLSearchParams(`${base}&${quale}`), 'x');
+      expect(bloccoCollegamenti(collegamenti), quale).toContain(`Gli stessi dati, in JSON: ${url}`);
+    }
   });
 
   it('vogliono il ritorno fissato: un anno per la solare, un giorno per la lunare', () => {

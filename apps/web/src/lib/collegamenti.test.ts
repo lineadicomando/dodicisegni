@@ -79,6 +79,8 @@ describe('origineRaggiungibile', () => {
     'http://172.32.0.1',
     'http://100.128.0.1',
     'http://[2001:db8::1]',
+    'https://dodicisegni.it/',
+    'https://dodicisegni.it.',
   ])('apre %s', (origine) => {
     expect(origineRaggiungibile(origine)).toBe(true);
   });
@@ -103,6 +105,13 @@ describe('origineRaggiungibile', () => {
     'http://nas.lan',
     'http://router.home.arpa',
     'non un indirizzo',
+    'https://localhost.',
+    'http://foo.local.',
+    'https://[::7f00:1]',
+    'ftp://dodicisegni.it',
+    'https://dodicisegni.it/app',
+    'https://dodicisegni.it/?a=1',
+    'https://chi:segreto@dodicisegni.it',
   ])('non apre %s', (origine) => {
     expect(origineRaggiungibile(origine)).toBe(false);
   });

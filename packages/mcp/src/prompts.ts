@@ -78,6 +78,7 @@ import { corsoPng, figuraPng, ruotaPng } from '@dodicisegni/ruota/png';
 import type { GetPromptResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import {
+  CLOCK_COPPIA_SCHEMA,
   CLOCK_SCHEMA,
   describeError,
   LARGHEZZA_LINEA,
@@ -154,6 +155,21 @@ function messaggi({ testo, immagini }: Composto): GetPromptResult {
 /** Un errore, o un argomento sbagliato: il testo solo, senza disegni. */
 const soloTesto = (testo: string): Composto => ({ testo, immagini: [] });
 
+/**
+ * Un argomento facoltativo di un prompt, dove il vuoto vale assente.
+ *
+ * Molti client mostrano gli argomenti come un modulo e mandano `""` per i
+ * campi lasciati bianchi: chi non ha scritto niente non ha sbagliato niente.
+ * Una regola sola, qui, e non un controllo per argomento.
+ */
+function facoltativo<T extends z.ZodType>(schema: T) {
+  const descrizione = schema.description;
+  const esito = z
+    .preprocess((valore) => (typeof valore === 'string' && valore.trim() === '' ? undefined : valore), schema.optional())
+    .optional();
+  return descrizione === undefined ? esito : esito.describe(descrizione);
+}
+
 export function registerLetturaDelTema(server: McpServer, context: ToolContext = {}): void {
   server.registerPrompt(
     'lettura_del_tema',
@@ -174,25 +190,16 @@ export function registerLetturaDelTema(server: McpServer, context: ToolContext =
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
           .describe('Data di nascita locale, formato YYYY-MM-DD.'),
-        ...CLOCK_SCHEMA,
-        time: z
-          .string()
-          .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
-          .optional()
+        clock: facoltativo(CLOCK_SCHEMA.clock),
+        time: facoltativo(z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.'))
           .describe("Ora di nascita locale, formato HH:mm. Ometti se ignota: non indovinarla."),
-        location_id: z
-          .string()
-          .optional()
+        location_id: facoltativo(z.string())
           .describe('Identificatore GeoNames da search_location. Alternativo alla terna.'),
-        latitude: z.string().optional().describe('Latitudine in gradi decimali, positiva a Nord.'),
-        longitude: z.string().optional().describe('Longitudine in gradi decimali, positiva a Est.'),
-        timezone: z
-          .string()
-          .optional()
+        latitude: facoltativo(z.string()).describe('Latitudine in gradi decimali, positiva a Nord.'),
+        longitude: facoltativo(z.string()).describe('Longitudine in gradi decimali, positiva a Est.'),
+        timezone: facoltativo(z.string())
           .describe('Fuso orario IANA, es. "Europe/Rome". Obbligatorio senza location_id.'),
-        sistema: z
-          .string()
-          .optional()
+        sistema: facoltativo(z.string())
           .describe(
             `Sistema astrologico della lettura. Ammessi: ${sistemiDi(context).join(', ')}. ` +
               `Default: ${SISTEMA_PREDEFINITO}, che è l'astrologia occidentale.` +
@@ -359,18 +366,18 @@ export function registerLetturaOraria(server: McpServer, context: ToolContext = 
         'istruzioni per giudicarlo, nel registro attribuito («secondo il metodo di Lilly la figura ' +
         'indica…»). Le istruzioni sono vincolanti e chiedono di ricordare, sulle questioni mediche, ' +
         'legali e finanziarie, che la lettura non sostituisce il parere di professionisti. Ometti date e time per l\'istante presente. ' +
-        'Arrivano allegate, in PNG, la figura di Lilly e la linea del corso della stessa figura: un disegno non porta ' +
+        'Arrivano allegate, in PNG, la ruota, la figura di Lilly e la linea del corso della stessa domanda: un disegno non porta ' +
         'le avvertenze, e per i dati fa fede la tabella.',
       argsSchema: {
         domanda: z.string().min(1).describe('La domanda, come l\'ha posta chi chiede.'),
         casa: z.string().describe('La casa del quesito, 1-12, scelta dalla domanda.'),
-        derivata_da: z.string().optional().describe('Per le case derivate: la casa da cui contare.'),
-        date: z.string().optional().describe('Giorno della domanda, YYYY-MM-DD. Ometti per adesso.'),
-        time: z.string().optional().describe('Ora della domanda, HH:mm. Ometti per adesso.'),
-        location_id: z.string().optional().describe('Dove si trova chi chiede, da search_location.'),
-        latitude: z.string().optional().describe('Latitudine, positiva a Nord.'),
-        longitude: z.string().optional().describe('Longitudine, positiva a Est.'),
-        timezone: z.string().optional().describe('Fuso IANA. Obbligatorio senza location_id.'),
+        derivata_da: facoltativo(z.string()).describe('Per le case derivate: la casa da cui contare.'),
+        date: facoltativo(z.string()).describe('Giorno della domanda, YYYY-MM-DD. Ometti per adesso.'),
+        time: facoltativo(z.string()).describe('Ora della domanda, HH:mm. Ometti per adesso.'),
+        location_id: facoltativo(z.string()).describe('Dove si trova chi chiede, da search_location.'),
+        latitude: facoltativo(z.string()).describe('Latitudine, positiva a Nord.'),
+        longitude: facoltativo(z.string()).describe('Longitudine, positiva a Est.'),
+        timezone: facoltativo(z.string()).describe('Fuso IANA. Obbligatorio senza location_id.'),
       },
     },
     (args) => messaggi(componiOraria(args, context)),
@@ -502,36 +509,25 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
           .describe('Data di nascita locale, formato YYYY-MM-DD.'),
-        ...CLOCK_SCHEMA,
-        time: z
-          .string()
-          .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
-          .optional()
+        clock: facoltativo(CLOCK_SCHEMA.clock),
+        time: facoltativo(z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.'))
           .describe("Ora di nascita locale, HH:mm. Ometti se ignota: non indovinarla."),
-        location_id: z.string().optional().describe('Luogo di nascita, da search_location. Alternativo alla terna.'),
-        latitude: z.string().optional().describe('Latitudine di nascita, positiva a Nord.'),
-        longitude: z.string().optional().describe('Longitudine di nascita, positiva a Est.'),
-        timezone: z.string().optional().describe('Fuso IANA della nascita. Obbligatorio senza location_id.'),
+        location_id: facoltativo(z.string()).describe('Luogo di nascita, da search_location. Alternativo alla terna.'),
+        latitude: facoltativo(z.string()).describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: facoltativo(z.string()).describe('Longitudine di nascita, positiva a Est.'),
+        timezone: facoltativo(z.string()).describe('Fuso IANA della nascita. Obbligatorio senza location_id.'),
         kind: z.string().describe('solare (uno all\'anno, Lilly) oppure lunare (uno al mese, Morin).'),
-        year: z.string().optional().describe("Con la solare, l'anno del ritorno. Ometti per l'anno corrente."),
-        from: z
-          .string()
-          .optional()
+        year: facoltativo(z.string()).describe("Con la solare, l'anno del ritorno. Ometti per l'anno corrente."),
+        from: facoltativo(z.string())
           .describe('Con la lunare, il giorno YYYY-MM-DD da cui cercare il primo ritorno. Ometti per oggi.'),
-        return_location_id: z
-          .string()
-          .optional()
+        return_location_id: facoltativo(z.string())
           .describe(
             'Dove il nativo si trova al ritorno, da search_location (Morin). Facoltativo: senza, la ' +
               'figura si erige nel luogo di nascita. Non indovinarlo.',
           ),
-        house_system: z
-          .string()
-          .optional()
+        house_system: facoltativo(z.string())
           .describe('Sistema di case del tema e della rivoluzione. Default: regiomontano, quello di Lilly e di Morin.'),
-        school: z
-          .string()
-          .optional()
+        school: facoltativo(z.string())
           .describe(
             'La scuola che giudica: lilly (default) oppure morin, solo se chi chiede la nomina. Con ' +
               'morin (Astrologia Gallica, 1661, libro XXIII, pp. 607-671) il prompt giudica la solare e ' +
@@ -703,9 +699,8 @@ function componiRivoluzione(
  * Come la pagina `/relazioni`: case di Placido nei temi e nel tema di Davison,
  * Koch nel composito, le orbite di Davison come le dà lui. Chi vuole orbite
  * sue ha `compute_synastry`; qui si prendono quelle del libro, e il documento
- * non deve spiegare uno scarto che nessuno ha chiesto. Niente disegni: il
- * composito non ha una ruota, e il prompt non deve mostrarne una sola delle
- * tre scuole.
+ * non deve spiegare uno scarto che nessuno ha chiesto. I disegni sono tre, uno
+ * per tavola: mostrarne uno solo darebbe più peso a una scuola.
  */
 export function registerLetturaRelazione(server: McpServer, context: ToolContext = {}): void {
   const nascita = (chi: string) => ({
@@ -713,15 +708,12 @@ export function registerLetturaRelazione(server: McpServer, context: ToolContext
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
       .describe(`${chi}: data di nascita locale, formato YYYY-MM-DD.`),
-    time: z
-      .string()
-      .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
-      .optional()
+    time: facoltativo(z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.'))
       .describe(`${chi}: ora di nascita locale, HH:mm. Ometti se ignota: non indovinarla.`),
-    location_id: z.string().optional().describe(`${chi}: luogo di nascita, da search_location. Alternativo alla terna.`),
-    latitude: z.string().optional().describe(`${chi}: latitudine di nascita, positiva a Nord.`),
-    longitude: z.string().optional().describe(`${chi}: longitudine di nascita, positiva a Est.`),
-    timezone: z.string().optional().describe(`${chi}: fuso IANA della nascita. Obbligatorio senza location_id.`),
+    location_id: facoltativo(z.string()).describe(`${chi}: luogo di nascita, da search_location. Alternativo alla terna.`),
+    latitude: facoltativo(z.string()).describe(`${chi}: latitudine di nascita, positiva a Nord.`),
+    longitude: facoltativo(z.string()).describe(`${chi}: longitudine di nascita, positiva a Est.`),
+    timezone: facoltativo(z.string()).describe(`${chi}: fuso IANA della nascita. Obbligatorio senza location_id.`),
   });
   const primo = nascita('Prima persona');
   const secondo = nascita('Seconda persona');
@@ -743,16 +735,15 @@ export function registerLetturaRelazione(server: McpServer, context: ToolContext
         'composito non ha case.',
       argsSchema: {
         ...primo,
-        ...CLOCK_SCHEMA,
+        clock: facoltativo(CLOCK_COPPIA_SCHEMA.clock),
         partner_date: secondo.date,
         partner_time: secondo.time,
+        partner_clock: facoltativo(CLOCK_COPPIA_SCHEMA.partner_clock),
         partner_location_id: secondo.location_id,
         partner_latitude: secondo.latitude,
         partner_longitude: secondo.longitude,
         partner_timezone: secondo.timezone,
-        residence_location_id: z
-          .string()
-          .optional()
+        residence_location_id: facoltativo(z.string())
           .describe(
             'Dove la coppia vive, da search_location: dà le case del composito (Hand, p. 15). Facoltativo; non ' +
               'usare uno dei luoghi di nascita al suo posto.',
@@ -774,6 +765,7 @@ function componiRelazione(
     timezone?: string | undefined;
     partner_date: string;
     partner_time?: string | undefined;
+    partner_clock?: LocalClock | undefined;
     partner_location_id?: string | undefined;
     partner_latitude?: string | undefined;
     partner_longitude?: string | undefined;
@@ -827,6 +819,7 @@ function componiRelazione(
       timezone: b.timezone,
     };
     if (args.partner_time !== undefined) secondo.time = args.partner_time;
+    if (args.partner_clock !== undefined) secondo.clock = args.partner_clock;
     const temaA = computeNatalChart(primo, options);
     const temaB = computeNatalChart(secondo, options);
 
@@ -917,21 +910,16 @@ export function registerLetturaTransiti(server: McpServer, context: ToolContext 
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato atteso: YYYY-MM-DD.')
           .describe('Data di nascita locale, formato YYYY-MM-DD.'),
-        ...CLOCK_SCHEMA,
-        time: z
-          .string()
-          .regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.')
-          .optional()
+        clock: facoltativo(CLOCK_SCHEMA.clock),
+        time: facoltativo(z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/, 'Formato atteso: HH:mm.'))
           .describe('Ora di nascita locale, HH:mm. Ometti se ignota: non indovinarla.'),
-        location_id: z.string().optional().describe('Luogo di nascita, da search_location. Alternativo alla terna.'),
-        latitude: z.string().optional().describe('Latitudine di nascita, positiva a Nord.'),
-        longitude: z.string().optional().describe('Longitudine di nascita, positiva a Est.'),
-        timezone: z.string().optional().describe('Fuso IANA della nascita. Obbligatorio senza location_id.'),
-        transit_date: z
-          .string()
-          .optional()
+        location_id: facoltativo(z.string()).describe('Luogo di nascita, da search_location. Alternativo alla terna.'),
+        latitude: facoltativo(z.string()).describe('Latitudine di nascita, positiva a Nord.'),
+        longitude: facoltativo(z.string()).describe('Longitudine di nascita, positiva a Est.'),
+        timezone: facoltativo(z.string()).describe('Fuso IANA della nascita. Obbligatorio senza location_id.'),
+        transit_date: facoltativo(z.string())
           .describe('Giorno del transito, YYYY-MM-DD. OMETTILO per adesso, invece di scrivere una data che credi corrente.'),
-        house_system: z.string().optional().describe('Sistema di case del tema natale. Default: placidus.'),
+        house_system: facoltativo(z.string()).describe('Sistema di case del tema natale. Default: placidus.'),
       },
     },
     (args) => messaggi(componiTransiti(args, context)),

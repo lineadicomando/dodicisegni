@@ -194,6 +194,9 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   scarsi del lavoro più lungo, l'ultimo della coda aspetta una decina di
   secondi. Si riguarda con la concorrenza vera del sito.
 
+- **Negli argomenti dei prompt il vuoto vale assente** (0.61.0): i client mandano `""` per i campi lasciati
+  bianchi. La regola sta in un punto, `facoltativo` in `prompts.ts`; un valore sbagliato resta un errore.
+
 ## Il sito, la lingua e il progetto
 
 Le ragioni e le alternative scartate: `docs/archivio/decisioni-sito-fino-al-13-dicembre-2026.md`.
@@ -252,7 +255,8 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   `transitDate` e `from` dei transiti). La pagina solo dove la rilegge (`locationId`). Con più rotte,
   `dati` è un elenco nominato. Transiti: pagina, quattro rotte, bi-ruota. Relazioni: le cinque rotte
   dei dati e i tre disegni (bi-ruota della sinastria con I al centro, composito, Davison; voce 86,
-  0.59.0), senza pagina. Rivoluzioni: pagina e JSON, nessun
+  0.59.0), senza pagina. Rivoluzioni: pagina e JSON, che con la solare di Lilly si dice senza profezioni né direzioni
+  (0.61.0, il proprietario: si precisa la frase, nessuna rotta in più), nessun
   disegno finché una voce sua non dia una rotta al ritorno. In MCP le immagini si allegano.
   `robots.txt` apre le rotte di `ROTTE_DEL_PROMPT` (`seo.ts`) ai soli agenti su richiesta: aprirne
   un'altra muove la seconda cifra. Che un agente dia gli indirizzi a chi legge invece di aprirli va
@@ -267,6 +271,8 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   due figure e niente di Lilly (né profezioni, né termini, né la sua ⊗, né la figura allegata);
   `RIVOLUZIONI_MORIN` giudica solare e lunare e vieta le date. Le direzioni di Morin e il resto
   dichiarato mancante sono la voce 87.
+- **L'ora ignota** (voce 90, 0.61.0): ogni documento dice in LIMITI che cosa manca senza l'ora di nascita e
+  che non si supplisce; quelli delle rivoluzioni nominano anche i punti che non si fanno e quelli che restano.
 - **Relazioni** (voce 76, 0.54.1): Tolomeo IV.5, Davison (*Synastry*, pp. 297-299) e Hand (pp.
   33-37) separati; cataloghi non riassunti e vietati a memoria; niente punteggio né consiglio; i ruoli
   li dice chi scrive; con le orbite cambiate il giudizio di Davison non c'è. Cinque tavole.

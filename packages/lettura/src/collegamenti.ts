@@ -35,15 +35,22 @@ export const LARGHEZZA_PNG = 1200;
  * installate in casa, e un indirizzo che l'AI non apre è peggio di nessuno,
  * perché la manda a cercare. Il resto si dà per raggiungibile: un'origine
  * pubblica che non risponde non si riconosce dal nome.
+ *
+ * No anche per ciò che non è un'origine: un altro schema, un percorso dopo
+ * l'host o una query, che gli indirizzi perderebbero senza dirlo.
  */
 export function origineRaggiungibile(origine: string): boolean {
-  let host: string;
+  let url: URL;
   try {
-    host = new URL(origine).hostname.toLowerCase();
+    url = new URL(origine);
   } catch {
     return false;
   }
-  if (host === '') return false;
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
+  if (url.href !== `${url.origin}/`) return false;
+
+  // Il punto finale è la radice del DNS: `localhost.` è `localhost`.
+  const host = url.hostname.toLowerCase().replace(/\.$/, '');
 
   if (host.startsWith('[')) return ipv6Pubblico(host.slice(1, -1));
 
@@ -70,17 +77,16 @@ function ipv4Pubblico([a, b]: number[]): boolean {
 }
 
 function ipv6Pubblico(indirizzo: string): boolean {
-  if (indirizzo === '::' || indirizzo === '::1') return false;
-  // fc00::/7 (locali uniche) e fe80::/10 (di collegamento).
-  if (/^f[cd][0-9a-f]{0,2}:/.test(indirizzo)) return false;
-  if (/^fe[89ab][0-9a-f]?:/.test(indirizzo)) return false;
   // Un IPv4 dentro un IPv6, che l'URL scrive in esadecimale.
   const mappato = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(indirizzo);
   if (mappato) {
     const alto = parseInt(mappato[1]!, 16);
     return ipv4Pubblico([alto >> 8, alto & 0xff]);
   }
-  return true;
+  // Fuori di qui si arriva solo agli indirizzi globali, 2000::/3: restano
+  // fuori `::1`, le locali uniche, quelle di collegamento e `::7f00:1`, che è
+  // 127.0.0.1 nella vecchia forma compatibile.
+  return /^[23][0-9a-f]{3}:/.test(indirizzo);
 }
 
 /** Un indirizzo assoluto, coi parametri e quelli in più. */
@@ -183,6 +189,9 @@ export function collegamentiOrari(
  * calcola il ritorno di oggi: un indirizzo aperto l'anno prossimo ne darebbe un
  * altro, sotto la tabella di questo. La pagina, come per il tema, solo da un
  * luogo di GeoNames.
+ *
+ * Con la solare di Lilly il prompt porta anche le profezioni e le direzioni,
+ * che questa rotta non dà: l'indirizzo dice che cosa ci si trova.
  */
 export function collegamentiRivoluzione(
   origine: string,
@@ -194,10 +203,14 @@ export function collegamentiRivoluzione(
   if (!fissato) return undefined;
 
   const conPagina = parametri.has('locationId') && !parametri.has('partOfFortuneFormula');
+  const dati = indirizzo(origine, '/api/returns', parametri);
+  const conProfezioni = parametri.get('kind') === 'solare' && parametri.get('returnSchool') !== 'morin';
   return {
     versione,
     ...(conPagina ? { pagina: indirizzo(origine, '/rivoluzioni', parametri) } : {}),
-    dati: indirizzo(origine, '/api/returns', parametri),
+    dati: conProfezioni
+      ? { nome: 'Il tema natale e la rivoluzione, senza le profezioni e le direzioni', url: dati }
+      : dati,
   };
 }
 

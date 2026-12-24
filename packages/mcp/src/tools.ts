@@ -52,6 +52,7 @@ import {
   formatSkyEventsCompact,
   formatSkyPassagesCompact,
   formatTransitsCompact,
+  LOCAL_CLOCKS,
   type BirthData,
   computeJyotisha,
   computeVarga,
@@ -80,6 +81,7 @@ import {
   type SkyPassageOptions,
   type TransitMoment,
   type TransitOptions,
+  type LocalClock,
 } from '@dodicisegni/core';
 
 /**
@@ -166,22 +168,30 @@ const AYANAMSAS = nonEmpty<AyanamsaId>(AYANAMSA_DEFINITIONS.map((ayanamsa) => ay
 
 /**
  * L'orologio dell'ora di nascita, uguale per ogni tool che parta da una
- * nascita. Una definizione sola, come per lo zodiaco qui sotto.
+ * nascita. Una definizione sola, come per lo zodiaco qui sotto. Dove le
+ * nascite sono due, `chi` dice di quale si parla: ciascuna ha il suo.
  */
-export const CLOCK_SCHEMA = {
-  clock: z
-    .enum(['fuso', 'tempo-medio-locale', 'tempo-vero-locale'])
+const orologio = (chi?: string) =>
+  z
+    .enum(nonEmpty<LocalClock>(LOCAL_CLOCKS))
     .optional()
     .describe(
-      "Su quale orologio è stata letta l'ora di nascita. OMETTILO quasi sempre: il default, " +
-        'fuso, è l\'ora civile con le regole storiche del fuso. Gli altri due servono alle ' +
+      `${chi === undefined ? 'Su' : `${chi}: su`} quale orologio è stata letta l'ora di nascita. OMETTILO quasi ` +
+        "sempre: il default, fuso, è l'ora civile con le regole storiche del fuso. Gli altri due servono alle " +
         "nascite di prima dell'ora unica (in Italia prima del 1893), quando ogni città teneva " +
         "l'ora del proprio meridiano: tempo-medio-locale conta quattro minuti per grado di " +
         'longitudine del luogo, tempo-vero-locale è l\'ora della meridiana (il medio più ' +
         "l'equazione del tempo). Non sceglierlo tu: usalo solo se chi chiede dice quale " +
         "orologio segnava l'ora, o dopo averglielo chiesto quando il tool avverte che l'ora " +
         'è stata letta come tempo medio della città del fuso.',
-    ),
+    );
+
+export const CLOCK_SCHEMA = { clock: orologio() };
+
+/** Gli orologi delle due nascite di una relazione. */
+export const CLOCK_COPPIA_SCHEMA = {
+  clock: orologio('Prima nascita'),
+  partner_clock: orologio('Seconda nascita'),
 };
 
 /**
@@ -1365,49 +1375,23 @@ export function registerComputeComposite(server: McpServer, context: ToolContext
         'compute_synastry, e per il tema di relazione di Davison compute_davison. Il ' +
         'composito descrive la relazione come una carta, non dice se funzionerà.',
       inputSchema: {
-        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
-        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
-        location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
-        latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
-        longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
-        timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
-        partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
+        ...COPPIA_SCHEMA,
         partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm. Senza, niente angoli né case.'),
-        partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
-        partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
-        partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
-        partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
         residence_location_id: z.number().int().optional().describe('Dove la coppia vive, da search_location: dà le case. FACOLTATIVO.'),
         residence_latitude: z.number().min(-90).max(90).optional().describe('In alternativa: la sola latitudine della residenza.'),
         house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Sistema delle case del composito. Default: koch, quello degli esempi di Hand.'),
+        minor_aspects: z.boolean().optional().describe('Includi anche gli aspetti minori. Default: false.'),
         ...ORB_CONVENTION_SCHEMA,
         format: z.enum(['compact', 'json']).optional().describe('compact (default): tabella densa. json: i due temi e il composito.'),
       },
     },
     async (args) => {
       try {
-        const primo = resolvePlace(args, context);
-        if ('error' in primo) return fail(primo.error);
-        const secondo = resolvePlace(
-          {
-            location_id: args.partner_location_id,
-            latitude: args.partner_latitude,
-            longitude: args.partner_longitude,
-            timezone: args.partner_timezone,
-          },
-          context,
-        );
-        if ('error' in secondo) return fail(`Seconda nascita: ${secondo.error}`);
-
-        const options: ChartOptions = {};
+        const options: ChartOptions = { minorAspects: args.minor_aspects ?? false };
         if (args.orb_convention) options.orbConvention = args.orb_convention;
-        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
-        const a: BirthData = { date: args.date, latitude: primo.latitude, longitude: primo.longitude, timezone: primo.timezone };
-        if (args.time !== undefined) a.time = args.time;
-        const b: BirthData = { date: args.partner_date, latitude: secondo.latitude, longitude: secondo.longitude, timezone: secondo.timezone };
-        if (args.partner_time !== undefined) b.time = args.partner_time;
-        const temaA = computeNatalChart(a, options);
-        const temaB = computeNatalChart(b, options);
+        const temi = dueTemi(args, context, options);
+        if ('error' in temi) return fail(temi.error);
+        const { primo: temaA, secondo: temaB, luoghi } = temi;
 
         let residenza: { latitude: number; label?: string } | undefined;
         if (args.residence_location_id !== undefined) {
@@ -1422,11 +1406,11 @@ export function registerComputeComposite(server: McpServer, context: ToolContext
           ...(residenza ? { residence: { latitude: residenza.latitude } } : {}),
           houseSystem: args.house_system ?? 'koch',
           ...(args.orb_convention ? { orbConvention: args.orb_convention } : {}),
+          minorAspects: args.minor_aspects ?? false,
         });
         if (args.format === 'json') return ok(JSON.stringify({ charts: [temaA, temaB], composite }, null, 2));
         const header =
-          (primo.label ? `Primo luogo: ${primo.label}\n` : '') +
-          (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '') +
+          intestazioneDellaCoppia(luoghi) +
           (residenza?.label ? `Residenza: ${residenza.label}\n` : '');
         return ok(header + formatCompositeCompact(temaA, temaB, composite));
       } catch (error) {
@@ -1453,54 +1437,27 @@ export function registerComputeDavison(server: McpServer, context: ToolContext =
         'medio non è un luogo da cercare con search_location. Il tema descrive la relazione come una carta, ' +
         'non dice se funzionerà.',
       inputSchema: {
-        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
-        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
-        location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
-        latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
-        longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
-        timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
-        partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
+        ...COPPIA_SCHEMA,
         partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm. Senza, niente correzione né case.'),
-        partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
-        partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
-        partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
-        partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
         house_system: z.enum(HOUSE_SYSTEMS).optional().describe('Sistema delle case della figura. Default: placidus, quello di Davison.'),
+        minor_aspects: z.boolean().optional().describe('Includi anche gli aspetti minori. Default: false.'),
         ...ORB_CONVENTION_SCHEMA,
         format: z.enum(['compact', 'json']).optional().describe('compact (default): tabella densa. json: i due temi e il tema di Davison.'),
       },
     },
     async (args) => {
       try {
-        const primo = resolvePlace(args, context);
-        if ('error' in primo) return fail(primo.error);
-        const secondo = resolvePlace(
-          {
-            location_id: args.partner_location_id,
-            latitude: args.partner_latitude,
-            longitude: args.partner_longitude,
-            timezone: args.partner_timezone,
-          },
-          context,
-        );
-        if ('error' in secondo) return fail(`Seconda nascita: ${secondo.error}`);
-
-        const options: ChartOptions = {};
+        const options: ChartOptions = { minorAspects: args.minor_aspects ?? false };
         if (args.orb_convention) options.orbConvention = args.orb_convention;
         if (args.house_system) options.houseSystem = args.house_system;
         if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
-        const a: BirthData = { date: args.date, latitude: primo.latitude, longitude: primo.longitude, timezone: primo.timezone };
-        if (args.time !== undefined) a.time = args.time;
-        const b: BirthData = { date: args.partner_date, latitude: secondo.latitude, longitude: secondo.longitude, timezone: secondo.timezone };
-        if (args.partner_time !== undefined) b.time = args.partner_time;
-        const temaA = computeNatalChart(a, options);
-        const temaB = computeNatalChart(b, options);
+        const temi = dueTemi(args, context, options);
+        if ('error' in temi) return fail(temi.error);
+        const { primo: temaA, secondo: temaB, luoghi } = temi;
 
         const davison = computeDavison(temaA, temaB, options);
         if (args.format === 'json') return ok(JSON.stringify({ charts: [temaA, temaB], davison }, null, 2));
-        const header =
-          (primo.label ? `Primo luogo: ${primo.label}\n` : '') + (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '');
-        return ok(header + formatDavisonCompact(temaA, temaB, davison));
+        return ok(intestazioneDellaCoppia(luoghi) + formatDavisonCompact(temaA, temaB, davison));
       } catch (error) {
         return fail(describeError(error));
       }
@@ -1524,18 +1481,7 @@ export function registerComputeSynastry(server: McpServer, context: ToolContext 
         'lo vuole, e la risposta dice se escono da Davison. Vuole le due nascite; senza ora la Luna e le case ' +
         "sono incerte o assenti. Non dire se la relazione funzionerà né dare un punteggio di compatibilità.",
       inputSchema: {
-        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
-        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
-        location_id: z.number().int().optional().describe('Prima nascita: luogo da search_location.'),
-        latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
-        longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
-        timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
-        partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
-        partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm.'),
-        partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
-        partner_latitude: z.number().min(-90).max(90).optional().describe('Seconda nascita: latitudine.'),
-        partner_longitude: z.number().min(-180).max(180).optional().describe('Seconda nascita: longitudine.'),
-        partner_timezone: z.string().optional().describe('Seconda nascita: fuso IANA, se non usi partner_location_id.'),
+        ...COPPIA_SCHEMA,
         minor_aspects: z.boolean().optional().describe('Includi i minori di Davison: semisestile, semiquadrato, sesquiquadrato, quinconce.'),
         orb_major: z.number().min(0).max(15).optional().describe('Orbita dei cinque maggiori. Default 3 (Davison: due o tre).'),
         orb_luminary_bonus: z.number().min(0).max(15).optional().describe('Gradi in più coi luminari. Default 2 (Davison: uno o due).'),
@@ -1545,21 +1491,10 @@ export function registerComputeSynastry(server: McpServer, context: ToolContext 
     },
     async (args) => {
       try {
-        const primo = resolvePlace(args, context);
-        if ('error' in primo) return fail(primo.error);
-        const secondo = resolvePlace(
-          { location_id: args.partner_location_id, latitude: args.partner_latitude, longitude: args.partner_longitude, timezone: args.partner_timezone },
-          context,
-        );
-        if ('error' in secondo) return fail(`Seconda nascita: ${secondo.error}`);
         const options: ChartOptions = {};
-        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
-        const a: BirthData = { date: args.date, latitude: primo.latitude, longitude: primo.longitude, timezone: primo.timezone };
-        if (args.time !== undefined) a.time = args.time;
-        const b: BirthData = { date: args.partner_date, latitude: secondo.latitude, longitude: secondo.longitude, timezone: secondo.timezone };
-        if (args.partner_time !== undefined) b.time = args.partner_time;
-        const temaA = computeNatalChart(a, options);
-        const temaB = computeNatalChart(b, options);
+        const temi = dueTemi(args, context, options);
+        if ('error' in temi) return fail(temi.error);
+        const { primo: temaA, secondo: temaB, luoghi } = temi;
         const synastry = computeSynastry(temaA, temaB, {
           orbs: {
             ...(args.orb_major !== undefined ? { major: args.orb_major } : {}),
@@ -1569,8 +1504,7 @@ export function registerComputeSynastry(server: McpServer, context: ToolContext 
           minorAspects: args.minor_aspects ?? false,
         });
         if (args.format === 'json') return ok(JSON.stringify({ charts: [temaA, temaB], synastry }, null, 2));
-        const header = (primo.label ? `Primo luogo: ${primo.label}\n` : '') + (secondo.label ? `Secondo luogo: ${secondo.label}\n` : '');
-        return ok(header + formatSynastryCompact(temaA, temaB, synastry));
+        return ok(intestazioneDellaCoppia(luoghi) + formatSynastryCompact(temaA, temaB, synastry));
       } catch (error) {
         return fail(describeError(error));
       }
@@ -3163,7 +3097,7 @@ export function describeError(error: unknown): string {
   return `Errore inatteso: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-/** Le due nascite dei disegni delle relazioni: gli stessi campi di compute_synastry. */
+/** Le due nascite di una relazione, uguali per i tre calcoli e i tre disegni. */
 const COPPIA_SCHEMA = {
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Prima nascita: data locale, YYYY-MM-DD.'),
   time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Prima nascita: ora locale, HH:mm.'),
@@ -3171,6 +3105,7 @@ const COPPIA_SCHEMA = {
   latitude: z.number().min(-90).max(90).optional().describe('Prima nascita: latitudine.'),
   longitude: z.number().min(-180).max(180).optional().describe('Prima nascita: longitudine.'),
   timezone: z.string().optional().describe('Prima nascita: fuso IANA, se non usi location_id.'),
+  ...CLOCK_COPPIA_SCHEMA,
   partner_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Seconda nascita: data locale, YYYY-MM-DD.'),
   partner_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).optional().describe('Seconda nascita: ora locale, HH:mm.'),
   partner_location_id: z.number().int().optional().describe('Seconda nascita: luogo da search_location.'),
@@ -3198,8 +3133,10 @@ type ArgomentiCoppia = {
   latitude?: number | undefined;
   longitude?: number | undefined;
   timezone?: string | undefined;
+  clock?: LocalClock | undefined;
   partner_date: string;
   partner_time?: string | undefined;
+  partner_clock?: LocalClock | undefined;
   partner_location_id?: number | undefined;
   partner_latitude?: number | undefined;
   partner_longitude?: number | undefined;
@@ -3221,14 +3158,21 @@ function dueTemi(
   if ('error' in b) return { error: `Seconda nascita: ${b.error}` };
   const nascitaA: BirthData = { date: args.date, latitude: a.latitude, longitude: a.longitude, timezone: a.timezone };
   if (args.time !== undefined) nascitaA.time = args.time;
+  if (args.clock !== undefined) nascitaA.clock = args.clock;
   const nascitaB: BirthData = { date: args.partner_date, latitude: b.latitude, longitude: b.longitude, timezone: b.timezone };
   if (args.partner_time !== undefined) nascitaB.time = args.partner_time;
+  if (args.partner_clock !== undefined) nascitaB.clock = args.partner_clock;
   const opzioni = { ...options, ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}) };
   return {
     primo: computeNatalChart(nascitaA, opzioni),
     secondo: computeNatalChart(nascitaB, opzioni),
     luoghi: [a.label, b.label],
   };
+}
+
+/** I nomi dei due luoghi in testa alla tavola, quelli che ne hanno uno. */
+function intestazioneDellaCoppia([primo, secondo]: [string | undefined, string | undefined]): string {
+  return (primo ? `Primo luogo: ${primo}\n` : '') + (secondo ? `Secondo luogo: ${secondo}\n` : '');
 }
 
 /** «Napoli e Roma», per la didascalia di un disegno di coppia. */
