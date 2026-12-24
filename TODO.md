@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 24 dicembre 2026: **0.63.0** (tag `v0.63.0`), non ancora pubblicata: in rete c'è la 0.60.0.
+Al 24 dicembre 2026: **0.63.0** (tag `v0.63.0`), pubblicata lo stesso giorno.
 Il deploy lo chiede il proprietario (`CLAUDE.local.md`).
 
 In corso la **revisione della 0.59.0**, sotto: chiuse le voci 88-92, si riprende dalla **93**. Che cosa ha
