@@ -172,6 +172,15 @@ il «fix» che `npm audit` propone è una versione 0.0.x di SvelteKit, cioè un
 ritorno indietro di anni. Non si segue; si aspetta un aggiornamento di
 `vite-plugin-svelte`, e `npm audit` dice quando.
 
+**Gli avvisi sotto `electron-builder`.** Dalla voce 88, chiusa il 24 dicembre 2026: dopo
+`npm audit fix` ne restano otto, tutti sotto `electron-builder` 26.18.1 (la più recente della 26) salvo
+`semver`, che serve anche al lint: sette moderati (`minimatch`, `semver` e la catena di
+`app-builder-lib`) e uno alto, `tar`, corretto solo dopo la 8.0.1, mentre `app-builder-lib` e
+`node-gyp` chiedono la 7. `npm audit fix` dice di poterlo correggere e non cambia niente; con
+`--force` propone `electron-builder` 25.1.0, un ritorno indietro. Non si segue, e la 8 di `tar` non si
+impone con un `overrides`: girano solo costruendo l'AppImage o col lint, su archivi e modelli nostri, e
+`npm audit --omit=dev` dà zero. Si riguarda quando esce la 27 di `electron-builder`.
+
 **L'avviso di Chrome sui campi di modulo senza `id` né `name`.** Compare in
 console come *issue*, «A form field element should have an id or name
 attribute». Contati il 30 ottobre 2026: le due caselle di

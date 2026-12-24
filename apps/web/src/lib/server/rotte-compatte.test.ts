@@ -279,7 +279,7 @@ describe("l'arco dell'elezione", () => {
     // Dal 10 gennaio al 10 febbraio sono trentadue giorni: prima passava il
     // controllo della rotta e lo fermava il motore, con un altro codice.
     const troppi = await Promise.resolve()
-      .then(() => chiama(election as Rotta, `${LUOGO_Q}&from=2026-01-10&to=2026-02-10`))
+      .then(() => chiama(election, `${LUOGO_Q}&from=2026-01-10&to=2026-02-10`))
       .catch((sollevato: unknown) => sollevato);
     expect(troppi).toMatchObject({ status: 400, body: { code: 'INTERVALLO_TROPPO_LUNGO' } });
 

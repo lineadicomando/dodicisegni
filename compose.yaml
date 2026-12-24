@@ -112,8 +112,10 @@ services:
       - sh
       - -c
       - npm run build -w @dodicisegni/ruota -w @dodicisegni/lettura -w @dodicisegni/core -w @dodicisegni/geo && npm run dev -w @dodicisegni/web -- --host 0.0.0.0 --port 5173
+    # Solo da questa macchina: il server di sviluppo di Vite non è fatto per
+    # stare in rete, e `--host 0.0.0.0` qui sopra vale dentro il container.
     ports:
-      - "${DEV_PORT:-5173}:5173"
+      - "127.0.0.1:${DEV_PORT:-5173}:5173"
     volumes:
       - .:/app:z
       - "${GEONAMES_DATA:-geonames}:/data:ro,z"
