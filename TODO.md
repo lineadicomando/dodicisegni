@@ -7,8 +7,8 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 24 dicembre 2026: **0.60.0** (tag `v0.60.0`), **non ancora pubblicata**: il sito mostra la 0.59.0, e
-`main` è avanti a `origin`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`).
+Al 24 dicembre 2026: **0.60.0** (tag `v0.60.0`), pubblicata: il sito la mostra, e `main` è pari a
+`origin`. Il deploy lo chiede il proprietario (`CLAUDE.local.md`).
 
 In corso la **revisione della 0.59.0** (voci 88-93), sotto: chiuse la 88 e la 89. Le ultime chiuse: 89 (la revisione del motore, 0.60.0),
 88 (le dipendenze vulnerabili), 86 (i disegni delle relazioni: la bi-ruota della
