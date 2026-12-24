@@ -9,7 +9,7 @@
    * a ogni ricostruzione, e un'informativa che si dice aggiornata senza
    * esserlo dice il falso proprio sul punto in cui deve essere credibile.
    */
-  const AGGIORNAMENTO = '13 dicembre 2026';
+  const AGGIORNAMENTO = '24 dicembre 2026';
 
   /**
    * Giorni di conservazione del log degli errori del server.
@@ -145,7 +145,7 @@
 
 <p>
   Sulle Relazioni il prompt porta la nascita di due persone, e i suoi indirizzi, quelli dei
-  soli dati, le portano tutte e due. Il sito non le trattiene; chi copia il prompt ne fa
+  dati e dei tre disegni, le portano tutte e due. Il sito non le trattiene; chi copia il prompt ne fa
   quello che vuole, e ne risponde.
 </p>
 

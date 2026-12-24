@@ -141,7 +141,7 @@
     location = await fetchLocation(id);
     if (!location) return;
 
-    from = parametri.get('from') ?? from;
+    from = parametri.get('from') || from;
     const reggitore = parametri.get('rulers');
     if (reggitore && REGGITORI.includes(reggitore as BodyId)) ruler = reggitore as BodyId;
     skipMoonVoid = parametri.get('skipMoonVoid') === 'true';

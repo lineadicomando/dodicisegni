@@ -48,15 +48,19 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const options = readChartOptions(parameters);
     const chart = computeNatalChart(birth, options);
     const { moment, explicit } = resolveLifeMoment(parameters, birth.timezone);
-    setHeaders({ 'cache-control': explicit ? 'private, max-age=86400' : 'no-store' });
+    // Dopo il calcolo, nei due rami: un errore non si conserva.
+    const conserva = (): void =>
+      setHeaders({ 'cache-control': explicit ? 'private, max-age=86400' : 'no-store' });
     const intestazione = place.label && `Luogo di nascita: ${place.label}`;
 
     if (kind === 'secondary') {
       const secondary = computePlacidusSecondary(chart, moment, options);
+      conserva();
       if (formato === 'compact') return testo(formatPlacidusSecondaryCompact(chart, secondary), intestazione);
       return Response.json({ chart, secondary, place: placeLabel(place) });
     }
     const progression = computePlacidusProgression(chart, moment);
+    conserva();
     if (formato === 'compact') return testo(formatPlacidusProgressionCompact(chart, progression), intestazione);
     return Response.json({ chart, progression, place: placeLabel(place) });
   } catch (cause) {

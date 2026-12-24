@@ -53,6 +53,7 @@ import {
   chartParameters,
   electionParameters,
   jyotishaParameters,
+  parametriDellaRelazione,
   passageParameters,
   skyCalendarParameters,
   skyParameters,
@@ -490,5 +491,18 @@ describe('l’indirizzo condiviso ricalcola lo stesso tema', () => {
     const { birth } = readBirth(passageParameters(transitParameters(nascita(), OPZIONI, ISTANTE, TOKYO), 2));
     expect(birth.date).toBe('1968-03-12');
     expect(birth.timezone).toBe('Europe/Rome');
+  });
+});
+
+describe('le orbite di Davison', () => {
+  const opzioni = { houseSystem: 'placidus', minorAspects: false } as const;
+
+  it('un campo svuotato non si manda, e decide il motore', () => {
+    const { sinastria } = parametriDellaRelazione(
+      nascita(), nascita(), opzioni, { major: null, luminaryBonus: 0, minor: 1 }, null,
+    );
+    expect(sinastria.has('orbMajor')).toBe(false);
+    expect(sinastria.get('orbLuminaryBonus')).toBe('0');
+    expect(sinastria.get('orbMinor')).toBe('1');
   });
 });

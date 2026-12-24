@@ -1,13 +1,16 @@
 <script lang="ts">
   import type { TransitChart } from '@dodicisegni/core';
+  import type { SVGAttributes } from 'svelte/elements';
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import {
     ASPECT_COLOR,
     ASSE_ANTISCIA,
     CENTER,
+    CONTORNO_SIGLA,
     ELEMENT_COLOR,
     PADDING,
     RAGGIO_ANTISCIA,
+    SIGLE_ANGOLO,
     SIGN_ELEMENT,
     SIGN_GLYPH,
     SIZE,
@@ -15,6 +18,7 @@
     anelloDeiTransiti,
     antisciaDi,
     arcPath,
+    etichettaRuota,
     natalPointLongitude,
     natalWheelPoints,
     orientaRuota,
@@ -22,6 +26,7 @@
     radiiFor,
     spread,
     type AnelloEsterno,
+    type NatalPointId,
     type WheelChart,
     type WheelPoint,
   } from '@dodicisegni/ruota';
@@ -79,7 +84,7 @@
     punti = null,
     orientamento = 'ascendente',
     evidenza,
-    label = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
+    label = etichettaRuota(chart),
     elemento = $bindable(null),
     antiscia = false,
   }: Props = $props();
@@ -99,6 +104,20 @@
     evidenza.commuta(id);
   }
 
+  /** Ciò che fa di un corpo un pulsante. Chi non ha aspetti da isolare non lo riceve. */
+  function comando(point: WheelPoint): SVGAttributes<SVGGElement> {
+    return {
+      role: 'button',
+      tabindex: 0,
+      'aria-pressed': evidenza.fissato === point.id,
+      'aria-label': `${point.label}. Isola i suoi aspetti.`,
+      onclick: () => evidenza.commuta(point.id),
+      onkeydown: (event) => daTastiera(event, point.id),
+      onmouseenter: () => evidenza.sorvola(point.id),
+      onmouseleave: () => evidenza.sorvola(null),
+    };
+  }
+
   /** Ampiezza minima dell'arco di una congiunzione, in gradi. */
   const CONJUNCTION_MIN_SPAN = 5;
 
@@ -115,9 +134,6 @@
    * che non lo toccano — quelle non sono attenuate, non vengono disegnate.
    */
   const ATTENUATO = 0.7;
-
-  /** I punti che sono sigle (AC, MC) e non glifi: come `SIGLE_ANGOLO` in `svg.ts`. */
-  const SIGLE: ReadonlySet<string> = new Set(['ascendente', 'medio-cielo', 'ascendente-lontano', 'medio-cielo-lontano']);
 
   /** Chi sta fuori: i transiti, o l'anello dato. */
   const esterno = $derived(anello ?? (transits ? anelloDeiTransiti(transits) : null));
@@ -435,7 +451,7 @@
           x={glyph.x}
           y={glyph.y}
           class="glifo-corpo glifo-transito"
-          class:glifo-sigla={SIGLE.has(point.id)}
+          class:glifo-sigla={SIGLE_ANGOLO.has(point.id)}
           text-anchor="middle"
           dominant-baseline="central"
         >
@@ -451,23 +467,22 @@
     {@const glyph = toXY(display, R.bodies)}
     {@const tickOuter = toXY(point.longitude, R.houses)}
     {@const tickInner = toXY(point.longitude, R.bodies + 16)}
+    <!-- Isolabile è un punto a cui una linea si può attaccare: nel composito
+         l'Ascendente e i punti medi lontani non hanno aspetti. -->
+    {@const isolabile = natalPointLongitude(chart, point.id as NatalPointId) !== undefined}
     {@const dimmed = highlighted !== null && highlighted !== point.id}
     <g
       class="corpo"
       class:attenuato={dimmed}
       class:scelto={evidenza.fissato === point.id}
       opacity={dimmed ? ATTENUATO : 1}
-      role="button"
-      tabindex="0"
-      aria-pressed={evidenza.fissato === point.id}
-      aria-label="{point.label}. Isola i suoi aspetti."
-      onclick={() => evidenza.commuta(point.id)}
-      onkeydown={(event) => daTastiera(event, point.id)}
-      onmouseenter={() => evidenza.sorvola(point.id)}
-      onmouseleave={() => evidenza.sorvola(null)}
+      class:fermo={!isolabile}
+      {...isolabile ? comando(point) : { role: 'img', 'aria-label': point.label }}
     >
       <!-- Il bersaglio del dito: vedi il gemello nell'anello dei transiti. -->
-      <circle cx={glyph.x} cy={glyph.y} r="26" fill="transparent" data-bersaglio />
+      {#if isolabile}
+        <circle cx={glyph.x} cy={glyph.y} r="26" fill="transparent" data-bersaglio />
+      {/if}
       <!-- Trattino alla longitudine reale: il glifo può essere stato spostato.
            È l'unica cosa che dica dov'è davvero il corpo, e va vista. -->
       <line
@@ -489,7 +504,8 @@
         y={glyph.y}
         class="glifo-corpo"
         class:glifo-punto={point.id === 'fortuna'}
-        class:glifo-sigla={SIGLE.has(point.id)}
+        class:glifo-sigla={SIGLE_ANGOLO.has(point.id)}
+        style:stroke-width={SIGLE_ANGOLO.has(point.id) ? CONTORNO_SIGLA : undefined}
         text-anchor="middle"
         dominant-baseline="central"
       >
@@ -545,6 +561,13 @@
   .glifo-transito.glifo-sigla,
   .glifo-corpo.glifo-sigla {
     font-size: 16px;
+  }
+
+  /* Fra i corpi la sigla può cadere su una cuspide: vedi `SIGLE_ANGOLO` in `ruota`. */
+  .glifo-corpo.glifo-sigla:not(.glifo-transito) {
+    stroke: var(--sfondo);
+    stroke-linejoin: round;
+    paint-order: stroke;
   }
 
   .retrogrado {
@@ -622,6 +645,10 @@
   .corpo {
     transition: opacity 0.15s ease;
     cursor: pointer;
+  }
+
+  .corpo.fermo {
+    cursor: default;
   }
 
   /* Il fuoco della tastiera si vede attorno al glifo e non attorno al gruppo,

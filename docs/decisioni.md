@@ -196,6 +196,9 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
 
 - **Negli argomenti dei prompt il vuoto vale assente** (0.61.0): i client mandano `""` per i campi lasciati
   bianchi. La regola sta in un punto, `facoltativo` in `prompts.ts`; un valore sbagliato resta un errore.
+- **Anche su `/api` il vuoto vale assente** (0.62.0), per ogni rotta: lo toglie l'hook (`togliVuoti` in
+  `lib/server/vuoti.ts`) prima che la rotta legga. Una prova che chiama la `GET` direttamente non ci passa. Di
+  un parametro ripetuto vale il primo.
 
 ## Il sito, la lingua e il progetto
 

@@ -176,15 +176,15 @@
         />
         <div class="campo">
           <label for="orbita-maggiori">Orbita dei maggiori</label>
-          <input id="orbita-maggiori" type="number" min="0" max="15" step="0.5" bind:value={orbs.major} />
+          <input id="orbita-maggiori" type="number" min="0" max="15" step="0.5" placeholder="3" bind:value={orbs.major} />
         </div>
         <div class="campo">
           <label for="orbita-luminari">In più coi luminari</label>
-          <input id="orbita-luminari" type="number" min="0" max="15" step="0.5" bind:value={orbs.luminaryBonus} />
+          <input id="orbita-luminari" type="number" min="0" max="15" step="0.5" placeholder="2" bind:value={orbs.luminaryBonus} />
         </div>
         <div class="campo">
           <label for="orbita-minori">Orbita dei minori</label>
-          <input id="orbita-minori" type="number" min="0" max="15" step="0.5" bind:value={orbs.minor} />
+          <input id="orbita-minori" type="number" min="0" max="15" step="0.5" placeholder="1.5" bind:value={orbs.minor} />
         </div>
         <div class="casella">
           <label class="interruttore">
@@ -195,7 +195,7 @@
       </div>
       <p class="nota">
         Davison: «about two or three degrees» ai maggiori, «a degree or two more» coi luminari, un
-        grado e mezzo ai minori. Cambiarle è una scelta di chi consulta, e il risultato lo dice.
+        grado e mezzo ai minori: un campo vuoto vale questi. Cambiarle è una scelta di chi consulta, e il risultato lo dice.
       </p>
     </section>
 
@@ -315,7 +315,7 @@
         </p>
       </section>
     {/if}
-    <DavisonTable {davison} />
+    <DavisonTable {davison} evidenza={evidenzaDavison} />
   </Risultato>
 {/if}
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { DavisonChart } from '@dodicisegni/core';
-  import { Evidenza } from '#lib/evidenza.svelte.js';
+  import type { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatDegrees, formatLocalInstant, formatMinutes, formatSignDegree } from '#lib/format.js';
   import { SIGN_GLYPH, SIGN_LABEL } from '@dodicisegni/ruota';
   import AngleTable from './AngleTable.svelte';
@@ -13,10 +13,11 @@
    */
   interface Props {
     davison: DavisonChart;
+    /** Condivisa con la ruota: vedi `evidenza.svelte.ts`. */
+    evidenza: Evidenza;
   }
 
-  let { davison }: Props = $props();
-  const evidenza = new Evidenza();
+  let { davison, evidenza }: Props = $props();
   const figura = $derived(davison.chart);
   const correzione = $derived(davison.midheavenCorrection);
 

@@ -108,7 +108,7 @@ export function biRuotaSinastria(
     chart: interno,
     anello: { punti, aspetti },
     label:
-      `Bi-ruota della sinastria: il ${NOME_LATO[dentro]} al centro con le sue case, il ${NOME_LATO[fuori]} ` +
+      `Bi-ruota della sinastria: il ${NOME_LATO[dentro]} al centro${interno.houses.length === 12 ? ' con le sue case' : ''}, il ${NOME_LATO[fuori]} ` +
       "nell'anello esterno, e gli aspetti di Davison fra i due",
   };
 }

@@ -24,11 +24,14 @@ import { CHIARA, type Palette } from './palette.js';
 import {
   ASSE_ANTISCIA,
   CENTER,
+  CONTORNO_SIGLA,
   PADDING,
   RAGGIO_ANTISCIA,
+  SIGLE_ANGOLO,
   SIZE,
   antisciaDi,
   arcPath,
+  etichettaRuota,
   natalPointLongitude,
   natalWheelPoints,
   orientaRuota,
@@ -41,14 +44,6 @@ import {
   type WheelChart,
   type WheelPoint,
 } from './wheel.js';
-
-/** I punti dell'anello esterno che sono sigle e non glifi. */
-const SIGLE_ANGOLO: ReadonlySet<string> = new Set([
-  'ascendente',
-  'medio-cielo',
-  'ascendente-lontano',
-  'medio-cielo-lontano',
-]);
 
 /** Ampiezza minima dell'arco di una congiunzione, in gradi. Vedi `ChartWheel`. */
 const CONJUNCTION_MIN_SPAN = 5;
@@ -147,7 +142,7 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
     anello = null,
     punti = null,
     orientamento = 'ascendente',
-    label: etichetta = 'Ruota del tema natale con posizioni planetarie, case e aspetti',
+    label: etichetta = etichettaRuota(chart),
     aspettiMinori = true,
     antiscia = false,
     fondo = true,
@@ -330,6 +325,7 @@ export function ruotaSvg(chart: WheelChart, opzioni: OpzioniDisegno = {}): strin
             : SIGLE_ANGOLO.has(posato.point.id)
               ? CORPO.siglaAngolo
               : CORPO.glifoCorpo,
+        contorno: SIGLE_ANGOLO.has(posato.point.id),
         colore: palette.testo,
         coloreTratto: palette.quadranteForte,
         spessoreTratto: 1.5,
@@ -394,6 +390,8 @@ interface OpzioniCorpo {
   colore: string;
   coloreTratto: string;
   spessoreTratto: number;
+  /** Il contorno che stacca una sigla dalla cuspide: vedi `SIGLE_ANGOLO`. */
+  contorno?: boolean;
   palette: Palette;
 }
 
@@ -410,12 +408,15 @@ function corpo({ point, display }: PlacedPoint, o: OpzioniCorpo): string[] {
   const marchio = apice
     ? `<tspan dy="-7" font-size="${CORPO.retrogrado}" fill="${o.palette.testoTenue}">${esc(apice)}</tspan>`
     : '';
+  const contorno = o.contorno
+    ? ` stroke="${o.palette.sfondo}" stroke-width="${CONTORNO_SIGLA}" stroke-linejoin="round" paint-order="stroke"`
+    : '';
 
   return [
     linea(fuori, dentro, o.coloreTratto, o.spessoreTratto),
     `<text x="${n(glifo.x)}" y="${n(glifo.y)}" font-size="${o.corpoGlifo}" fill="${
       o.colore
-    }" text-anchor="middle" dominant-baseline="central">${esc(
+    }"${contorno} text-anchor="middle" dominant-baseline="central">${esc(
       point.glyph,
     )}${marchio}<title>${esc(point.label)}</title></text>`,
   ];

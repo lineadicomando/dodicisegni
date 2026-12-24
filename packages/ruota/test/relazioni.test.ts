@@ -95,6 +95,15 @@ describe('la bi-ruota della sinastria', () => {
     expect(svg).toContain('<title>Bi-ruota della sinastria: il secondo tema al centro');
     expect(svg).toContain('>AC<title>Ascendente del primo tema');
   });
+
+  it('senza l\'ora del tema al centro non nomina le case', () => {
+    const { time: _ora, ...senzaOra } = DUCA;
+    const p = computeNatalChart(senzaOra);
+    const s = computeSynastry(p, secondo);
+    expect(biRuotaSinastria(p, secondo, s, 'primo').label).not.toContain('case');
+    expect(biRuotaSinastria(p, secondo, s, 'secondo').label).toContain('al centro con le sue case');
+    expect(ruotaSvg(p)).toContain('<title>Ruota del tema natale con posizioni planetarie e aspetti</title>');
+  });
 });
 
 describe("l'anello dei transiti", () => {
@@ -189,5 +198,22 @@ describe('la ruota del composito di Hand', async () => {
     expect(s).not.toContain('>MC<tspan');
     expect(r.punti.find((p) => p.id === 'medio-cielo')?.glyph).toBe('MC');
     expect(s).not.toContain('>IC<');
+    // La descrizione non nomina le case che non ci sono.
+    expect(r.label).not.toContain('case');
+    expect(label).toContain('le case dalla residenza');
+  });
+
+  it('stacca la sigla del Medio Cielo lontano dalla cuspide su cui cade sempre', () => {
+    const c = computeComposite(
+      tema({ date: '1944-06-19', time: '12:00', timezone: 'UTC', latitude: 45, longitude: 9 }),
+      tema({ date: '1919-08-14', time: '21:00', timezone: 'UTC', latitude: 45, longitude: 9 }),
+      { residence: { latitude: 45 } },
+    );
+    const r = ruotaComposito(c);
+    expect(r.punti.find((p) => p.id === 'medio-cielo-lontano')?.longitude).toBeCloseTo(c.houses[3]!.longitude, 6);
+    const disegno = ruotaSvg(r.chart, { punti: r.punti, orientamento: 'cuspide' });
+    expect(disegno).toMatch(/<text [^>]*paint-order="stroke"[^>]*>MC<tspan/);
+    // I glifi dei pianeti restano senza contorno.
+    expect(disegno).not.toMatch(/<text [^>]*paint-order="stroke"[^>]*>[☉☽]/u);
   });
 });

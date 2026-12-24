@@ -46,8 +46,14 @@ export interface CompositoRuota {
   aspects: readonly Aspect[];
 }
 
-export const ETICHETTA_RUOTA_COMPOSITO =
-  "Ruota del composito di Hand: i punti medi dei due temi, le case dalla residenza e l'Ascendente composito come punto";
+/** Come la ruota si annuncia a chi non la vede: nomina solo ciò che c'è. */
+function etichetta(composito: CompositoRuota): string {
+  const parti = ['i punti medi dei due temi'];
+  if (composito.houses.length === 12) parti.push('le case dalla residenza');
+  if (composito.ascendant) parti.push("l'Ascendente composito come punto");
+  const ultima = parti.pop()!;
+  return `Ruota del composito di Hand: ${parti.length > 0 ? `${parti.join(', ')} e ` : ''}${ultima}`;
+}
 
 /** Le sigle dei due angoli, che non hanno un glifo. */
 const SIGLA = { ascendente: 'AC', 'medio-cielo': 'MC' } as const;
@@ -124,6 +130,6 @@ export function ruotaComposito(composito: CompositoRuota): {
   return {
     chart: { bodies, houses: composito.houses, aspects: composito.aspects },
     punti,
-    label: ETICHETTA_RUOTA_COMPOSITO,
+    label: etichetta(composito),
   };
 }

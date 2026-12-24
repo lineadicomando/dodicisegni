@@ -46,13 +46,13 @@
      * rivoluzioni, che leggono un anno e non una nascita, e per questo non
      * sono un valore di `Sistema`, come l'oraria.
      */
-    rivoluzione?: () => Promise<TavoleRivoluzione>;
+    rivoluzione?: (scuola: ScuolaRivoluzione) => Promise<TavoleRivoluzione>;
     /**
      * Le tavole di una relazione: i due temi, la sinastria, il composito e il
      * tema di Davison. Presenti, il prompt usa le istruzioni delle relazioni,
      * che leggono due nascite e non una. Gli indirizzi sono quelli dei dati,
-     * una rotta per tavola: la pagina non ne ha uno che rifaccia il calcolo,
-     * e nessuna delle tre scuole ha un disegno.
+     * una rotta per tavola, e dei tre disegni: la pagina non ne ha uno che
+     * rifaccia il calcolo.
      */
     relazione?: () => Promise<TavoleRelazione>;
     /**
@@ -82,16 +82,16 @@
      * dall'origine della pagina (`#lib/collegamenti.ts`).
      *
      * Una funzione come `tavola`, e per la stessa ragione: gli indirizzi
-     * vengono dai parametri a schermo nel momento della copia. Si chiama dopo
-     * che le tavole sono arrivate, perché quelle dei transiti scelgono da sé
-     * quanti mesi di passaggi portare. Restituisce `undefined` dove un'AI da
-     * fuori non li aprirebbe, e il prompt esce senza.
+     * vengono dai parametri a schermo nel momento della copia. Si chiama al
+     * clic, insieme alle tavole; coi transiti dopo che sono arrivate, perché
+     * scelgono da sé quanti mesi di passaggi portare. Restituisce `undefined`
+     * dove un'AI da fuori non li aprirebbe, e il prompt esce senza.
      */
-    collegamenti?: (origine: string) => Collegamenti | undefined;
+    collegamenti?: (origine: string, scuola: ScuolaRivoluzione) => Collegamenti | undefined;
     /**
      * Con `rivoluzione`, la scuola che la giudica: Lilly, la predefinita, o
-     * Morin. Si lega alla pagina, che ne ha bisogno per chiedere le tavole
-     * giuste e gli indirizzi.
+     * Morin. Alle tavole e agli indirizzi arriva come argomento, quella del
+     * clic: chi la rileggesse dopo l'attesa mescolerebbe due scuole.
      */
     scuola?: ScuolaRivoluzione;
   }
@@ -133,10 +133,10 @@
     'di nascita del prompt; su una rete di casa o sul desktop non ci sono, perché da fuori non ' +
     'si aprono.';
 
-  /** Lo stesso, per le relazioni: solo i dati, e di due persone. */
+  /** Lo stesso, per le relazioni: i dati e i tre disegni, di due persone. */
   const INDIRIZZI_RELAZIONE =
-    "Il prompt porta anche gli indirizzi dei dati, che un'AI può aprire: contengono le stesse " +
-    'due nascite. Su una rete di casa o sul desktop non ci sono, perché da fuori non si aprono.';
+    "Il prompt porta anche gli indirizzi dei dati e dei tre disegni in PNG, che un'AI può " +
+    'aprire: contengono le stesse due nascite. Su una rete di casa o sul desktop non ci sono, perché da fuori non si aprono.';
 
   /**
    * La riga accanto al pulsante delle relazioni, decisa dal proprietario il 6
@@ -170,24 +170,32 @@
     ripiego = null;
 
     try {
-      // Prima le tavole, poi gli indirizzi: vedi `collegamenti`.
+      // Tutto ciò che può cambiare durante l'attesa si ferma qui: le tavole
+      // sono quelle del clic, e il resto del prompt deve esserlo con loro.
+      const scelta = scuola;
+      const quesito = domanda;
+      const documento = sistema;
+      const componiIndirizzi = (): Collegamenti | undefined => collegamenti?.(window.location.origin, scelta);
+      let indirizzi = transiti ? undefined : componiIndirizzi();
       type Opzioni = { repository: string; collegamenti?: Collegamenti };
       let componi: (opzioni: Opzioni) => string;
       if (transiti) {
         const tavole = await transiti();
+        indirizzi = componiIndirizzi();
         componi = (opzioni) => letturaTransitiDaIncollare(tavole, opzioni);
       } else if (relazione) {
         const tavole = await relazione();
         componi = (opzioni) => letturaRelazioneDaIncollare(tavole, opzioni);
       } else if (rivoluzione) {
-        const tavole = await rivoluzione();
-        componi = (opzioni) => letturaRivoluzioneDaIncollare(tavole, { ...opzioni, scuola });
+        const tavole = await rivoluzione(scelta);
+        componi = (opzioni) => letturaRivoluzioneDaIncollare(tavole, { ...opzioni, scuola: scelta });
       } else {
         const figura = await tavola!();
         componi = (opzioni) =>
-          oraria ? letturaOrariaDaIncollare(domanda!, figura, opzioni) : letturaDaIncollare(figura, { sistema, ...opzioni });
+          quesito !== undefined
+            ? letturaOrariaDaIncollare(quesito, figura, opzioni)
+            : letturaDaIncollare(figura, { sistema: documento, ...opzioni });
       }
-      const indirizzi = collegamenti?.(window.location.origin);
       // L'indirizzo del sorgente va passato: il pacchetto non ha modo di sapere
       // da dove sia servita la copia che sta girando, ed è quella che l'AGPL
       // obbliga a offrire.

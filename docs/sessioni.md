@@ -38,3 +38,14 @@ vecchie, in `docs/archivio/`:
   +00:49:56 per entrambe. Il messaggio di `--on` e `--at` fuori posto si ricava dalla tavola di
   `cli-opzioni.ts`, così non invecchia. IPv6: si dà per raggiungibile solo 2000::/3. Il fascicolo canonico
   non cambia.
+
+- **24 dicembre 2026, voce 91; la 0.62.0 (non pubblicata).** I nove punti rimasti del sito e dei disegni. Nel
+  prompt il difetto era più largo della scuola: anche domanda e indirizzi si rileggevano dopo l'attesa, e ora si
+  fermano al clic (coi transiti gli indirizzi vengono dalle tavole stesse). Provato nel browser con `fetch`
+  ritardata di 250 ms, Morin scelto dopo 100: istruzioni e tavole di Lilly. Le frecce lunari si mettono in fila,
+  perché dove cade il ritorno lo dice la risposta: dal 15 gennaio 2026 due clic avanti danno il 10 marzo, due
+  indietro il 15 gennaio; col 10 giugno 2027 scritto a mano, il 17 giugno e il 21 maggio. «MC F»: un contorno
+  del colore del fondo e non uno scarto, che avrebbe allontanato la sigla dal suo grado; nell'SVG scaricato
+  vuole `paint-order` fra le proprietà di `esporta.ts`. La stessa etichetta con le case di troppo l'aveva anche
+  la ruota del tema senza ora. Provati dal vivo `/natale` e `/transiti`: niente da correggere. Il fascicolo
+  canonico non cambia.

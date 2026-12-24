@@ -97,6 +97,7 @@ porta il nome del file.
 | 88, `88-dipendenze-vulnerabili.md` | `7559ddb` |
 | 89, `89-revisione-motore.md` | `1cce63c` |
 | 90, `90-revisione-mcp-cli-lettura.md` | `5eeb9e2` |
+| 91, `91-revisione-web-disegni.md` | `55252d0` |
 
 ## Le versioni
 
@@ -111,5 +112,6 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.62.0 | la revisione del sito e dei disegni. Su `/api` un parametro vuoto vale assente, su tutte le rotte: `year=`, `from=`, `returnSchool=`, `directions=`, `inner=` davano 400. Le descrizioni delle ruote non nominano le case che non ci sono; le sigle AC e MC fra i corpi hanno un contorno, e «MC F» si legge sulla cuspide della quarta. Un errore di `/api/placidus` non resta più un giorno in cache. Nel sito: il prompt tiene scuola, domanda e indirizzi del clic; le frecce della rivoluzione lunare contano ogni clic e partono dal giorno scritto a mano; un'orbita svuotata vale la predefinita; la tabella di Davison illumina la sua ruota; nel composito si isolano solo i punti con aspetti; l'informativa dice che gli indirizzi delle relazioni portano anche i tre disegni | 91 |
 | 0.61.0 | la revisione di MCP, CLI e letture. Nelle relazioni ogni nascita ha il suo orologio: `clock` e `partner_clock` nei sei tool e in `lettura_relazione`, `--partner-orologio` nella CLI. `minor_aspects` in `compute_composite` e `compute_davison`. `--at` senza `--on` vale per profezioni, secondarie e progressioni; `--transits --lettura` scrive anche il disegno. `returnSchool=lilly` e `--scuola lilly` con la rivoluzione siderale si rifiutano (`ZODIACO_NON_TROPICALE`). I prompt delle rivoluzioni dicono che cosa manca senza l'ora di nascita, e quello solare di Lilly che il JSON non ha le profezioni né le direzioni; negli argomenti dei prompt MCP il vuoto vale assente; `--origine` rifiuta un percorso, altri schemi e i nomi di casa col punto finale | 90 |
 | 0.60.0 | la revisione del motore. Le profezioni dell'anno di una rivoluzione eretta molto più a ovest erano quelle dell'anno prima: il giorno si legge nel fuso di nascita (`giornoDelleProfezioni`, `profectionDate` su `/api/returns`). Il composito rifiuta il siderale (`ZODIACO_NON_TROPICALE`) e oltre il circolo polare avverte del ripiego su Porfirio e delle case rovesciate; le secondarie di Placido vi seguono i cardini della figura. Le direzioni incontrano la decima cuspide dove non è il Medio Cielo (case uguali, segni interi); la sinastria con orbite larghe prende l'aspetto più stretto; oltre il 28 aprile 3003 le rivoluzioni, le profezioni e le direzioni dell'anno danno `DATA_NON_VALIDA`, non un 500. Nelle tavole di testo delle relazioni le avvertenze dei due temi, i sistemi di case e l'emisfero della residenza; niente «-0°00'» | 89 |

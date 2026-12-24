@@ -3,8 +3,7 @@ import type { PlacidusProgression, PlacidusSecondary } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
 import { GET } from '../../routes/api/placidus/+server';
 
-function chiama(query: string): { risposta: Response; intestazioni: Record<string, string> } {
-  const intestazioni: Record<string, string> = {};
+function chiama(query: string, intestazioni: Record<string, string> = {}): { risposta: Response; intestazioni: Record<string, string> } {
   const event = {
     url: new URL(`http://localhost/api/placidus?${query}`),
     setHeaders: (h: Record<string, string>) => Object.assign(intestazioni, h),
@@ -39,12 +38,15 @@ describe('/api/placidus', () => {
     ['&kind=secondary&atDate=15-07-2026', 'DATA_NON_VALIDA'],
     ['&kind=progression&zodiac=siderale', 'ZODIACO_NON_TROPICALE'],
   ])('rifiuta %s con %s', (query, code) => {
+    const intestazioni: Record<string, string> = {};
     let sollevato: unknown;
     try {
-      chiama(`${NATO}${query}`);
+      chiama(`${NATO}${query}`, intestazioni);
     } catch (e) {
       sollevato = e;
     }
     expect(sollevato).toMatchObject({ status: 400, body: { code } });
+    // Un errore non si conserva un giorno nel browser di chi l'ha avuto.
+    expect(intestazioni).toEqual({});
   });
 });

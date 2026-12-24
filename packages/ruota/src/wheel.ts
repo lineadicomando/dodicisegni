@@ -45,6 +45,11 @@ export interface WheelChart {
   dignities?: { lilly?: { conditions: { bodies: readonly AntisciaDiUnCorpo[] } } };
 }
 
+/** Come la ruota di un tema si annuncia a chi non la vede. Senza l'ora non ci sono case da nominare. */
+export function etichettaRuota(chart: WheelChart): string {
+  return `Ruota del tema natale con posizioni planetarie${chart.houses.length === 12 ? ', case' : ''} e aspetti`;
+}
+
 /**
  * Quel che la ruota chiede di un tema orario. `HoraryLilly` lo soddisfa.
  *
@@ -343,6 +348,22 @@ export function orientaRuota(
     ],
   };
 }
+
+/**
+ * I punti che sono sigle (AC, MC) e non glifi. Si scrivono più piccoli e, fra i
+ * corpi, con un contorno del colore del fondo: il Medio Cielo lontano del
+ * composito sta sempre sulla cuspide della quarta, e la sua linea passerebbe
+ * fra le lettere.
+ */
+export const SIGLE_ANGOLO: ReadonlySet<string> = new Set([
+  'ascendente',
+  'medio-cielo',
+  'ascendente-lontano',
+  'medio-cielo-lontano',
+]);
+
+/** Quanto è spesso quel contorno, metà fuori dalla lettera. */
+export const CONTORNO_SIGLA = 8;
 
 /** I corpi della carta, con la Parte di Fortuna se è stata calcolata. */
 export function natalWheelPoints(chart: WheelChart): WheelPoint[] {

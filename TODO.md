@@ -7,16 +7,16 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 24 dicembre 2026: **0.61.0** (tag `v0.61.0`), non ancora pubblicata: in rete c'è la 0.60.0.
+Al 24 dicembre 2026: **0.62.0** (tag `v0.62.0`), non ancora pubblicata: in rete c'è la 0.60.0.
 Il deploy lo chiede il proprietario (`CLAUDE.local.md`).
 
-In corso la **revisione della 0.59.0**, sotto: chiuse la 88, la 89 e la 90, si riprende dalla **91**. Che cosa ha
+In corso la **revisione della 0.59.0**, sotto: chiuse le voci 88-91, si riprende dalla **92**. Che cosa ha
 portato ogni versione e dove si rilegge una voce chiusa: `docs/storia.md`.
 
 **Da dove si riprende**: ogni voce comincia leggendo sulle immagini le pagine che indica
 (`texts/INDICE.md`); per i prompt prima `docs/decisioni.md`, *I prompt per un'AI*. L'ordine:
 
-1. la revisione, voci **91-93**, nell'ordine del piano;
+1. la revisione, voci **92 e 93**, nell'ordine del piano;
 2. l'allineamento di dodicicase, in una sessione sua: che cosa non conosce, in `docs/dodicicase.md`;
 3. la **94**, che aspetta una scelta del proprietario, e l'**87**, il secondo tempo di Morin.
 
@@ -28,11 +28,10 @@ come si riproducono e si correggono, nel file della voce, e **si spuntano lì**.
 
 | Passo | Voce | Che cosa | Versione |
 |---|---|---|---|
-| 4 | 91 | il sito e i disegni: l'informativa e le scuole mescolate nel prompt; poi cache degli errori, frecce, parametri vuoti, etichette, «MC F» | seconda |
 | 5 | 92 | **controllare** la build di produzione, il desktop e gli schermi stretti | nessuna, se non esce niente |
 | 6 | 93 | **controllare** le citazioni sulle fonti, un'opera per sessione, da Placido | seconda, se cambia un testo |
 
-I passi da 1 a 3 (voci 88, 89 e 90) sono fatti; il 6 vuole più d'una sessione.
+I passi da 1 a 4 (voci 88-91) sono fatti; il 6 vuole più d'una sessione.
 
 **Fuori dalla revisione**: i lettori di schermo; la vedica, congelata. **Alla fine**: in
 `docs/archivio/revisione-del-codice.md` che cosa è risultato a posto. Fin qui: nessun `async` nel motore; gli
@@ -45,8 +44,7 @@ casi; default uguali fra le superfici; `cache-control`, service worker e `robots
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 91. La revisione: il sito e i disegni | `91-revisione-web-disegni.md` | alta | media | seconda | da fare |
-| 92. Build di produzione, desktop, schermi stretti | `92-build-desktop-schermi.md` | media | media | nessuna | dopo la 91 |
+| 92. Build di produzione, desktop, schermi stretti | `92-build-desktop-schermi.md` | media | media | nessuna | da fare |
 | 93. Le citazioni sulle fonti | `93-citazioni.md` | media | grande | seconda | da fare, un'opera per sessione |
 | 87. Le direzioni di Morin, e il resto del suo giudizio delle rivoluzioni | `87-direzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXII sez. III (il circolo di posizione); prova su Gustavo Adolfo, pp. 660-661 |
 | 94. Le direzioni primarie oltre il circolo polare | `94-direzioni-oltre-il-circolo-polare.md` | bassa | piccola | seconda | da scegliere col proprietario |

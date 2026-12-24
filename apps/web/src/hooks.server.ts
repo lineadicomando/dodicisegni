@@ -1,6 +1,7 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { apiCongelata, CODICE_CONGELATO, MESSAGGIO_CONGELATO, VEDICA } from '#lib/congelata.js';
 import { rinvio } from '#lib/rinvii.js';
+import { togliVuoti } from '#lib/server/vuoti.js';
 import { VERSION, VERSION_HEADER } from '#lib/version.js';
 
 /**
@@ -25,9 +26,13 @@ import { VERSION, VERSION_HEADER } from '#lib/version.js';
  * Poi le rotte della vedica, congelata (`lib/congelata.ts`): da spento
  * rispondono 404 qui, con la stessa forma degli altri errori, e le rotte non
  * ne sanno niente.
+ *
+ * E i parametri vuoti di `/api`, che valgono assenti: si tolgono qui, prima
+ * che una rotta li legga (`lib/server/vuoti.ts`).
  */
 export const handle: Handle = async ({ event, resolve }) => {
   const altrove = rinvio(event.url);
+  if (event.url.pathname.startsWith('/api/')) togliVuoti(event.url.searchParams);
   const response = altrove
     ? new Response(null, { status: 301, headers: { location: altrove } })
     : !VEDICA && apiCongelata(event.url.pathname)

@@ -52,3 +52,23 @@ describe('i rinvii', () => {
     expect(uscita.headers.get('referrer-policy')).toBe('same-origin');
   });
 });
+
+describe('i parametri vuoti', () => {
+  async function letti(percorso: string): Promise<string> {
+    const event = { url: new URL(`http://localhost${percorso}`) } as RequestEvent;
+    await handle({ event, resolve: () => Promise.resolve(new Response('ok')) });
+    return event.url.search;
+  }
+
+  it('valgono assenti su /api, anche fatti di soli spazi', async () => {
+    expect(await letti('/api/returns?date=1968-03-12&year=&returnSchool=&from=%20')).toBe('?date=1968-03-12');
+  });
+
+  it('fra due valori dello stesso nome si toglie solo quello vuoto', async () => {
+    expect(await letti('/api/chart?date=&date=1968-03-12')).toBe('?date=1968-03-12');
+  });
+
+  it('sulle pagine restano come sono', async () => {
+    expect(await letti('/natale?date=1968-03-12&houseSystem=')).toBe('?date=1968-03-12&houseSystem=');
+  });
+});

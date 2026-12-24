@@ -179,8 +179,8 @@
       if (parametri.get('returnSchool') === 'morin') scuolaLettura = 'morin';
 
       if (parametri.get('kind') === 'lunare') kind = 'lunare';
-      year = parametri.get('year') ?? year;
-      from = parametri.get('from') ?? from;
+      year = parametri.get('year') || year;
+      from = parametri.get('from') || from;
 
       const presenza = Number(parametri.get('returnLocationId'));
       if (Number.isInteger(presenza) && presenza > 0) returnLocation = await fetchLocation(presenza);
@@ -266,15 +266,32 @@
    * Il ritorno prima o dopo quello a schermo. La solare cambia anno; la
    * lunare riparte dal giorno dopo il ritorno, o da trenta giorni prima, che
    * è più di un mese siderale e meno di due.
+   *
+   * Dove cade la lunare lo dice la risposta, e perciò i clic si mettono in
+   * fila: due veloci fanno due ritorni, non due volte lo stesso.
    */
   function passo(verso: 1 | -1): void {
+    if (!completa) return;
     if (kind === 'solare') {
       year = String(Number(year) + verso);
+      void calcola();
     } else {
-      const giorno = ret?.kind === 'lunare' ? ret.chart.input.date : from;
-      from = shiftDate(giorno, 'day', verso === 1 ? 1 : -30);
+      passiLunari = passiLunari.then(() => passoLunare(verso));
     }
-    void calcola();
+  }
+
+  let passiLunari: Promise<void> = Promise.resolve();
+
+  async function passoLunare(verso: 1 | -1): Promise<void> {
+    if (kind !== 'lunare') return;
+    // Un giorno scritto a mano e non ancora calcolato comanda lui: il ritorno
+    // seguente è il primo da lì, il precedente quello prima del primo.
+    if (ret?.kind !== 'lunare' || from !== mostrati?.get('from')) {
+      if (!(await calcola()) || verso === 1) return;
+    }
+    if (ret?.kind !== 'lunare') return;
+    from = shiftDate(ret.chart.input.date, 'day', verso === 1 ? 1 : -30);
+    await calcola();
   }
 </script>
 
@@ -413,7 +430,12 @@
         {#if figura}
           <FiguraLilly {figura} titolo="Figura della rivoluzione, come la stampa Lilly" {evidenza} bind:elemento={disegno} />
         {:else}
-          <ChartWheel chart={figuraRitorno} {evidenza} bind:elemento={disegno} />
+          <ChartWheel
+            chart={figuraRitorno}
+            label="Ruota della rivoluzione con le posizioni planetarie e i loro aspetti"
+            {evidenza}
+            bind:elemento={disegno}
+          />
         {/if}
         {#if conFigura}
           <SceltaDisegno bind:disegno={quale} />
@@ -435,8 +457,8 @@
           {@const giorno = giornoProfezioni}
           <StrumentiLettura
             bind:scuola={scuolaLettura}
-            rivoluzione={() => fetchTavoleRivoluzione(p, giorno, scuolaLettura)}
-            collegamenti={(origine) => collegamentiRivoluzione(origine, parametriDellaLettura(p, scuolaLettura))}
+            rivoluzione={(scuola) => fetchTavoleRivoluzione(p, giorno, scuola)}
+            collegamenti={(origine, scuola) => collegamentiRivoluzione(origine, parametriDellaLettura(p, scuola))}
           />
         {/if}
 

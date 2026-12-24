@@ -722,10 +722,18 @@ export interface DavisonResponse {
 }
 
 /** Le orbite di Davison che chi consulta può cambiare. */
+/** Un campo svuotato è `null`, come lo dà `bind:value`: vale l'orbita predefinita. */
 export interface DavisonOrbsInput {
-  major: number;
-  luminaryBonus: number;
-  minor: number;
+  major: number | null;
+  luminaryBonus: number | null;
+  minor: number | null;
+}
+
+/** Scrive le orbite che ci sono; per le altre decide il motore. */
+function mettiOrbite(parameters: URLSearchParams, orbs: DavisonOrbsInput): void {
+  if (orbs.major !== null) parameters.set('orbMajor', String(orbs.major));
+  if (orbs.luminaryBonus !== null) parameters.set('orbLuminaryBonus', String(orbs.luminaryBonus));
+  if (orbs.minor !== null) parameters.set('orbMinor', String(orbs.minor));
 }
 
 /**
@@ -758,9 +766,7 @@ export async function fetchSynastry(
   signal?: AbortSignal,
 ): Promise<SynastryResponse> {
   const p = new URLSearchParams(parameters);
-  p.set('orbMajor', String(orbs.major));
-  p.set('orbLuminaryBonus', String(orbs.luminaryBonus));
-  p.set('orbMinor', String(orbs.minor));
+  mettiOrbite(p, orbs);
   return request<SynastryResponse>(`/api/synastry?${p}`, 'Calcolo della sinastria non riuscito', signal);
 }
 
@@ -914,9 +920,7 @@ export function parametriDellaRelazione(
 ): ParametriRelazione {
   const coppia = relationParameters(primo, secondo, options);
   const sinastria = new URLSearchParams(coppia);
-  sinastria.set('orbMajor', String(orbs.major));
-  sinastria.set('orbLuminaryBonus', String(orbs.luminaryBonus));
-  sinastria.set('orbMinor', String(orbs.minor));
+  mettiOrbite(sinastria, orbs);
   const composito = new URLSearchParams(coppia);
   composito.delete('houseSystem');
   if (residence) composito.set('residenceLocationId', String(residence.id));
