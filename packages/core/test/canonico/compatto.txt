@@ -39,8 +39,8 @@ Giove       quadrato        Nettuno       1°46'  applicativo
 Mercurio    congiunzione    Venere        1°47'  separativo
 Venere      opposizione     Giove         1°56'  applicativo
 Mercurio    quadrato        Nettuno       1°57'  applicativo
-Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        opposizione     Venere        3°25'  applicativo
 Luna        quadrato        Nettuno       3°35'  applicativo
 Mercurio    opposizione     Giove         3°43'  applicativo
@@ -113,8 +113,8 @@ Orbite: Liz Greene (predefinita di Astrodienst)
 Venere      quadrato        Nettuno       0°18'  applicativo
 Sole        opposizione     Plutone       0°25'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
-Luna        sestile         Nodo Sud      1°15'  separativo
 Luna        trigono         Nodo Nord     1°15'  separativo
+Luna        sestile         Nodo Sud      1°15'  separativo
 Mercurio    congiunzione    Venere        1°45'  separativo
 Marte       congiunzione    Nodo Nord     1°46'  applicativo
 Marte       opposizione     Nodo Sud      1°46'  applicativo
@@ -279,8 +279,8 @@ Giove       quadrato        Nettuno       1°46'  applicativo
 Mercurio    congiunzione    Venere        1°47'  separativo
 Venere      opposizione     Giove         1°56'  applicativo
 Mercurio    quadrato        Nettuno       1°57'  applicativo
-Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        opposizione     Venere        3°25'  applicativo
 Luna        quadrato        Nettuno       3°35'  applicativo
 Mercurio    opposizione     Giove         3°43'  applicativo
@@ -417,8 +417,8 @@ Giove       quadrato        Nettuno       1°46'  applicativo
 Mercurio    congiunzione    Venere        1°47'  separativo
 Venere      opposizione     Giove         1°56'  applicativo
 Mercurio    quadrato        Nettuno       1°57'  applicativo
-Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        opposizione     Venere        3°25'  applicativo
 Luna        quadrato        Nettuno       3°35'  applicativo
 Mercurio    opposizione     Giove         3°43'  applicativo
@@ -525,8 +525,8 @@ Giove       quadrato        Nettuno       1°46'  applicativo
 Mercurio    congiunzione    Venere        1°47'  separativo
 Venere      opposizione     Giove         1°56'  applicativo
 Mercurio    quadrato        Nettuno       1°57'  applicativo
-Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        opposizione     Venere        3°25'  applicativo
 Luna        quadrato        Nettuno       3°35'  applicativo
 Mercurio    opposizione     Giove         3°43'  applicativo
@@ -633,8 +633,8 @@ Giove       quadrato        Nettuno       1°46'  applicativo
 Mercurio    congiunzione    Venere        1°47'  separativo
 Venere      opposizione     Giove         1°56'  applicativo
 Mercurio    quadrato        Nettuno       1°57'  applicativo
-Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        trigono         Nodo Nord     2°41'  separativo
+Luna        sestile         Nodo Sud      2°41'  separativo
 Luna        opposizione     Venere        3°25'  applicativo
 Luna        quadrato        Nettuno       3°35'  applicativo
 Mercurio    opposizione     Giove         3°43'  applicativo
@@ -856,8 +856,8 @@ Orbite: Robert Hand
 Mercurio    quadrato        Nodo Nord     0°20'  applicativo
 Mercurio    quadrato        Nodo Sud      0°20'  applicativo
 Marte       sestile         Luna          0°28'  separativo
-Medio Cielo quadrato        Nodo Sud      0°38'  separativo
 Medio Cielo quadrato        Nodo Nord     0°38'  separativo
+Medio Cielo quadrato        Nodo Sud      0°38'  separativo
 Medio Cielo sestile         Plutone       0°42'  applicativo
 Ascendente  opposizione     Marte         0°53'  applicativo
 

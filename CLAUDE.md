@@ -65,7 +65,7 @@ Un server lanciato in sottofondo si spegne per porta (`fuser -k 5173/tcp`), **ma
 `pkill -f`, che chiude anche la shell.
 
 `npm run geo:import -w @dodicisegni/geo` scarica **~215 MB**: solo se la ricerca delle località non
-funziona. `npm run ephe:download -w @dodicisegni/core` (~2 MB) è opzionale: senza, il motore usa Moshier.
+funziona. `npm run ephe:download -w @dodicisegni/core` (~2,5 MB) è opzionale: senza, il motore usa Moshier.
 
 ## Vincoli
 

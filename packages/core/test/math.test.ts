@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDegrees, formatZodiacal } from '../src/math.js';
+import { confrontaScarti, formatDegrees, formatZodiacal } from '../src/math.js';
 
 describe('formatDegrees', () => {
   it('formatta gradi e minuti', () => {
@@ -49,5 +49,18 @@ describe('formatZodiacal', () => {
   it('arrotonda come sempre quando il bordo non c\'entra', () => {
     expect(formatZodiacal(12.9999)).toBe("13°00' Ari");
     expect(formatZodiacal(42.05)).toBe("12°03' Tor");
+  });
+});
+
+describe('confrontaScarti', () => {
+  it("lascia nell'ordine trovato gli scarti pari a meno del rumore", () => {
+    const righe = [{ id: 'nord', orb: 2.6834 + 6e-12 }, { id: 'sud', orb: 2.6834 }, { id: 'stretto', orb: 1 }];
+    expect(righe.sort((a, b) => confrontaScarti(a.orb, b.orb)).map((r) => r.id)).toEqual(['stretto', 'nord', 'sud']);
+  });
+
+  it('separa due scarti diversi, e regge gli infiniti', () => {
+    expect(confrontaScarti(1, 1.00001)).toBeLessThan(0);
+    expect(confrontaScarti(Infinity, Infinity)).toBe(0);
+    expect(confrontaScarti(3, Infinity)).toBeLessThan(0);
   });
 });

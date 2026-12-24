@@ -105,8 +105,8 @@ Venere      sestile         Nodo Sud      0°37'  separativo
 Venere      sestile         Giove         0°49'  applicativo
 Luna        congiunzione    Giove         0°50'  applicativo
 Nettuno     sestile         Plutone       1°06'  separativo
-Giove       congiunzione    Nodo Sud      1°25'  applicativo
 Giove       opposizione     Nodo Nord     1°25'  applicativo
+Giove       congiunzione    Nodo Sud      1°25'  applicativo
 Urano       trigono         Plutone       1°28'  applicativo
 Luna        sestile         Venere        1°39'  applicativo
 Luna        opposizione     Nodo Nord     2°16'  applicativo

@@ -139,8 +139,8 @@ Luna         trigono      Marte     mobile   +16°49'  -1.20 a  2025-09-25
 Sole         parallelo    Luna      natale    -0°20'  +1.25 a  2028-03-06
 Luna         opposizione  Venere    mobile   -20°36'  +1.52 a  2028-06-15
 Luna         opposizione  Sole      natale   -25°58'  -1.76 a  2025-03-03
-Luna         trigono      Sole      mobile   +28°20'  -2.06 a  2024-11-15
 Sole         trigono      Luna      mobile   +28°20'  -2.06 a  2024-11-15
+Luna         trigono      Sole      mobile   +28°20'  -2.06 a  2024-11-15
 Sole         quadrato     Luna      natale    +3°12'  +3.32 a  2030-03-31
 Sole         quadrato     Mercurio  natale    -4°50'  +5.01 a  2031-12-09
 Sole         quadrato     Venere    natale    -6°37'  +6.85 a  2033-10-13

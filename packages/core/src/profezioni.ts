@@ -5,7 +5,7 @@ import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './pro
 import { VALENS_PLANETS } from './dignita-valente.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
-import { arcForward, degreeInSign, normalize360, signOf } from './math.js';
+import { arcForward, confrontaScarti, degreeInSign, normalize360, signOf } from './math.js';
 import { julianDayToISO } from './roots.js';
 import { solarReturnAfter } from './rivoluzioni.js';
 import { resolveTime } from './time.js';
@@ -366,7 +366,7 @@ function lillyDirections(
     }
   }
   const ordine = points.map((point) => point.id);
-  list.sort((a, b) => ordine.indexOf(a.significator) - ordine.indexOf(b.significator) || a.days - b.days);
+  list.sort((a, b) => ordine.indexOf(a.significator) - ordine.indexOf(b.significator) || confrontaScarti(a.days, b.days));
 
   return { source: LILLY_DIRECTIONS_SOURCE, note: LILLY_DIRECTIONS_NOTE, list };
 }

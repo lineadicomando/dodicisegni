@@ -368,19 +368,19 @@
           "applying": false
         },
         {
-          "aspect": "opposizione",
-          "angle": 180,
-          "from": "mercurio",
-          "to": "nodo-sud",
-          "orb": 3.501929594220485,
-          "applying": true
-        },
-        {
           "aspect": "congiunzione",
           "angle": 0,
           "from": "mercurio",
           "to": "nodo-nord",
           "orb": 3.5019295942205417,
+          "applying": true
+        },
+        {
+          "aspect": "opposizione",
+          "angle": 180,
+          "from": "mercurio",
+          "to": "nodo-sud",
+          "orb": 3.501929594220485,
           "applying": true
         },
         {

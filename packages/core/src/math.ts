@@ -34,6 +34,22 @@ export function signedDifference(a: number, b: number): number {
 }
 
 /**
+ * Il confronto di due scarti (gradi, giorni, anni) per metterli in ordine, dove
+ * una differenza sotto il milionesimo è una parità.
+ *
+ * Certe righe sono pari per costruzione, e a separarle c'è solo il rumore
+ * dell'ultima cifra: un corpo dista lo stesso arco dai due Nodi. Senza questa
+ * soglia il loro ordine cambierebbe con la macchina o coi file di effemeridi;
+ * così resta quello in cui sono state trovate, perché `sort` è stabile. Si
+ * arrotonda ciascuno, invece di guardare la differenza, perché l'ordine sia
+ * transitivo.
+ */
+export function confrontaScarti(a: number, b: number): number {
+  if (a === b) return 0;
+  return Math.round(a * 1e6) - Math.round(b * 1e6);
+}
+
+/**
  * Arco percorso in senso zodiacale (antiorario) da `from` a `to`, in [0, 360).
  * Serve per stabilire in quale casa cade un pianeta.
  */

@@ -841,19 +841,19 @@
           "applying": false
         },
         {
-          "aspect": "congiunzione",
-          "angle": 0,
-          "from": "giove",
-          "to": "nodo-sud",
-          "orb": 1.4247540361355817,
-          "applying": true
-        },
-        {
           "aspect": "opposizione",
           "angle": 180,
           "from": "giove",
           "to": "nodo-nord",
           "orb": 1.424754036135596,
+          "applying": true
+        },
+        {
+          "aspect": "congiunzione",
+          "angle": 0,
+          "from": "giove",
+          "to": "nodo-sud",
+          "orb": 1.4247540361355817,
           "applying": true
         },
         {

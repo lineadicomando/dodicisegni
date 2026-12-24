@@ -39,7 +39,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 
 ```sh
 npm install
-npm run ephe:download -w @dodicisegni/core   # opzionale, ~2 MB
+npm run ephe:download -w @dodicisegni/core   # opzionale, ~2,5 MB
 npm run geo:import   -w @dodicisegni/geo     # ricerca località, ~215 MB
 npm test
 ```

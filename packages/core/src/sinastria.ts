@@ -1,7 +1,7 @@
 import { ASPECTS } from './constants.js';
 import { ChartError } from './errors.js';
 import { houseOf } from './houses.js';
-import { angularSeparation } from './math.js';
+import { angularSeparation, confrontaScarti } from './math.js';
 import type {
   BodyId,
   DavisonOrbs,
@@ -170,7 +170,7 @@ export function computeSynastry(
       if (stretto) aspects.push(stretto);
     }
   }
-  aspects.sort((x, y) => x.orb - y.orb);
+  aspects.sort((x, y) => confrontaScarti(x.orb, y.orb));
 
   const overlays: Synastry['davison']['overlays'] = [];
   for (const [side, altro] of [

@@ -20986,19 +20986,19 @@
         "applying": true
       },
       {
-        "aspect": "sestile",
-        "angle": 60,
-        "from": "luna",
-        "to": "nodo-sud",
-        "orb": 2.681958773566933,
-        "applying": false
-      },
-      {
         "aspect": "trigono",
         "angle": 120,
         "from": "luna",
         "to": "nodo-nord",
         "orb": 2.6819587735669757,
+        "applying": false
+      },
+      {
+        "aspect": "sestile",
+        "angle": 60,
+        "from": "luna",
+        "to": "nodo-sud",
+        "orb": 2.681958773566933,
         "applying": false
       },
       {
@@ -21381,19 +21381,19 @@
           "applying": true
         },
         {
-          "aspect": "sestile",
-          "angle": 60,
-          "from": "luna",
-          "to": "nodo-sud",
-          "orb": 1.249294710233002,
-          "applying": false
-        },
-        {
           "aspect": "trigono",
           "angle": 120,
           "from": "luna",
           "to": "nodo-nord",
           "orb": 1.2492947102330731,
+          "applying": false
+        },
+        {
+          "aspect": "sestile",
+          "angle": 60,
+          "from": "luna",
+          "to": "nodo-sud",
+          "orb": 1.249294710233002,
           "applying": false
         },
         {

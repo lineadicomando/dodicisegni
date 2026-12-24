@@ -473,19 +473,6 @@
           },
           "to": {
             "side": "secondo",
-            "id": "nodo-sud"
-          },
-          "aspect": "semiquadrato",
-          "orb": 0.5601323515918963,
-          "allowed": 1.5
-        },
-        {
-          "from": {
-            "side": "primo",
-            "id": "saturno"
-          },
-          "to": {
-            "side": "secondo",
             "id": "nodo-nord"
           },
           "aspect": "sesquiquadrato",
@@ -495,15 +482,15 @@
         {
           "from": {
             "side": "primo",
-            "id": "urano"
+            "id": "saturno"
           },
           "to": {
             "side": "secondo",
             "id": "nodo-sud"
           },
-          "aspect": "trigono",
-          "orb": 0.5919181107721556,
-          "allowed": 3
+          "aspect": "semiquadrato",
+          "orb": 0.5601323515918963,
+          "allowed": 1.5
         },
         {
           "from": {
@@ -516,6 +503,19 @@
           },
           "aspect": "sestile",
           "orb": 0.591918110772184,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "urano"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "nodo-sud"
+          },
+          "aspect": "trigono",
+          "orb": 0.5919181107721556,
           "allowed": 3
         },
         {
@@ -759,10 +759,10 @@
           },
           "to": {
             "side": "secondo",
-            "id": "nodo-sud"
+            "id": "nodo-nord"
           },
-          "aspect": "opposizione",
-          "orb": 1.520899644511303,
+          "aspect": "congiunzione",
+          "orb": 1.5208996445113314,
           "allowed": 3
         },
         {
@@ -772,10 +772,10 @@
           },
           "to": {
             "side": "secondo",
-            "id": "nodo-nord"
+            "id": "nodo-sud"
           },
-          "aspect": "congiunzione",
-          "orb": 1.5208996445113314,
+          "aspect": "opposizione",
+          "orb": 1.520899644511303,
           "allowed": 3
         },
         {
@@ -798,10 +798,10 @@
           },
           "to": {
             "side": "secondo",
-            "id": "nodo-sud"
+            "id": "nodo-nord"
           },
           "aspect": "quadrato",
-          "orb": 1.6941274276011313,
+          "orb": 1.6941274276011598,
           "allowed": 3
         },
         {
@@ -811,10 +811,10 @@
           },
           "to": {
             "side": "secondo",
-            "id": "nodo-nord"
+            "id": "nodo-sud"
           },
           "aspect": "quadrato",
-          "orb": 1.6941274276011598,
+          "orb": 1.6941274276011313,
           "allowed": 3
         },
         {
@@ -911,19 +911,6 @@
         {
           "from": {
             "side": "primo",
-            "id": "nodo-sud"
-          },
-          "to": {
-            "side": "secondo",
-            "id": "saturno"
-          },
-          "aspect": "quadrato",
-          "orb": 2.890540396404319,
-          "allowed": 3
-        },
-        {
-          "from": {
-            "side": "primo",
             "id": "nodo-nord"
           },
           "to": {
@@ -932,6 +919,19 @@
           },
           "aspect": "quadrato",
           "orb": 2.890540396404333,
+          "allowed": 3
+        },
+        {
+          "from": {
+            "side": "primo",
+            "id": "nodo-sud"
+          },
+          "to": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "aspect": "quadrato",
+          "orb": 2.890540396404319,
           "allowed": 3
         },
         {

@@ -23,7 +23,7 @@ import { lillyRulersAt, lillyTriplicityRuler } from './dignita-lilly.js';
 import { LILLY_HOUSE_POINTS, lillyHouse } from './condizioni-lilly.js';
 import { computeBodies, initEphemeris } from './ephemeris.js';
 import { ChartError } from './errors.js';
-import { normalize360, signedDifference } from './math.js';
+import { confrontaScarti, normalize360, signedDifference } from './math.js';
 import { LILLY_MOIETIES } from './orbite.js';
 import { computeSky } from './sky.js';
 import type {
@@ -566,7 +566,7 @@ export function raggiDiLilly(
           ];
         });
       })
-      .sort((x, y) => Math.abs(x.offset) - Math.abs(y.offset));
+      .sort((x, y) => confrontaScarti(Math.abs(x.offset), Math.abs(y.offset)));
 
   return [
     ...cusps.flatMap((cusp) => verso(cusp.longitude, { to: 'cuspide', house: cusp.number, page: 208 })),

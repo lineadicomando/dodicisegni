@@ -1,5 +1,5 @@
 import { ASPECTS, NON_ASPECTING_PAIRS, type AspectDefinition } from './constants.js';
-import { angularSeparation, signedDifference } from './math.js';
+import { angularSeparation, confrontaScarti, signedDifference } from './math.js';
 import { checkOrbs, natalOrbConvention, pairOrb, type OrbConventionDefinition } from './orbite.js';
 import type { Aspect, AspectId, AspectPoint, BodyId, CelestialBody, PointAspect } from './types.js';
 
@@ -142,7 +142,7 @@ export function aspectsOf(
 
 /** L'aspetto più stretto per primo: è quello che pesa di più nella lettura. */
 function sortByOrb<T extends { orb: number }>(aspects: T[]): T[] {
-  return aspects.sort((x, y) => x.orb - y.orb);
+  return aspects.sort((x, y) => confrontaScarti(x.orb, y.orb));
 }
 
 /**

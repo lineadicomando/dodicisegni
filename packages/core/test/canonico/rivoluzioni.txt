@@ -45,8 +45,8 @@ Luna        trigono         Nodo Sud      2°56'  applicativo
 Mercurio    trigono         Giove         3°09'  separativo
 Nettuno     sestile         Plutone       3°21'  applicativo
 Urano       sestile         Nettuno       3°26'  separativo
-Mercurio    opposizione     Nodo Sud      3°30'  applicativo
 Mercurio    congiunzione    Nodo Nord     3°30'  applicativo
+Mercurio    opposizione     Nodo Sud      3°30'  applicativo
 Luna        quadrato        Nettuno       4°01'  separativo
 Mercurio    congiunzione    Marte         4°02'  applicativo
 Venere      congiunzione    Saturno       4°33'  separativo

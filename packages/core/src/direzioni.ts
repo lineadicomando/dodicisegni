@@ -1,7 +1,7 @@
 import { LILLY_PLANETS } from './dignita-lilly.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris } from './ephemeris.js';
-import { normalize360 } from './math.js';
+import { confrontaScarti, normalize360 } from './math.js';
 import { placidusYears } from './placido.js';
 import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { julianDayToISO } from './roots.js';
@@ -147,7 +147,7 @@ export function computePrimaryDirections(
       });
     }
   }
-  list.sort((a, b) => (a.significator === b.significator ? a.arc - b.arc : a.significator === 'medio-cielo' ? -1 : 1));
+  list.sort((a, b) => (a.significator === b.significator ? confrontaScarti(a.arc, b.arc) : a.significator === 'medio-cielo' ? -1 : 1));
   if (polari > 0) {
     warnings.push(
       `${polari} promittori non hanno ascensione obliqua a questa latitudine (non sorgono né tramontano): ` +

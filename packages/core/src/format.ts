@@ -2,7 +2,7 @@ import { DEFAULT_AYANAMSA, findAyanamsa } from './ayanamsa.js';
 import { BODIES, NATAL_POINT_NAMES, SIGN_ABBR, ZODIAC_SIGNS } from './constants.js';
 import { ChartError } from './errors.js';
 import { PARASHARA_GRAHAS, PARASHARA_NODES, parasharaExaltation, parasharaNodeSigns } from './dignita-parashara.js';
-import { formatDegrees, formatZodiacal } from './math.js';
+import { confrontaScarti, formatDegrees, formatZodiacal } from './math.js';
 import { grahaName, nakshatraOf, requireSidereal } from './nakshatra.js';
 import type {
   ResolvedTime,
@@ -450,7 +450,7 @@ const NOMI_SIGNIFICATORI: Record<PlacidusFamiliarity['significator'], string> = 
 /** Le familiarità di Placido, una per riga, in ordine di anni all'esatto. */
 function familiaritaLines(list: readonly PlacidusFamiliarity[]): string[] {
   const ordinate = [...list].sort(
-    (a, b) => Math.abs(a.yearsToExact ?? Infinity) - Math.abs(b.yearsToExact ?? Infinity),
+    (a, b) => confrontaScarti(Math.abs(a.yearsToExact ?? Infinity), Math.abs(b.yearsToExact ?? Infinity)),
   );
   return ordinate.map((f) => {
     const quando =
