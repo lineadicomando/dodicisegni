@@ -10,6 +10,7 @@
   import type { Evidenza } from '#lib/evidenza.svelte.js';
   import { formatSignDegree } from '#lib/format.js';
   import { BODY_GLYPH, BODY_LABEL, SIGN_GLYPH, SIGN_LABEL } from '@dodicisegni/ruota';
+  import TabellaLarga from './TabellaLarga.svelte';
 
   interface Props {
     significators: HorarySignificator[];
@@ -32,38 +33,40 @@
 </script>
 
 <section>
-  <h3 class="titolo-sezione">Significatori</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Per</th>
-        <th><span class="nascosto">Glifo</span></th>
-        <th>Pianeta</th>
-        <th>Perché</th>
-        <th>Dove</th>
-        <th>Casa</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each significators as s (s.role)}
-        <tr
-          onmouseenter={() => evidenza?.sorvola(s.body)}
-          onmouseleave={() => evidenza?.sorvola(null)}
-          class:evidenziato={evidenza?.attivo === s.body}
-        >
-          <td>{RUOLO[s.role]}</td>
-          <td class="glifo">{BODY_GLYPH[s.body]}</td>
-          <td>{BODY_LABEL[s.body]}</td>
-          <td class="tenue">{governa(s)}</td>
-          <td>
-            {formatSignDegree(s.longitude % 30)}
-            <span class="glifo-piccolo" title={SIGN_LABEL[s.sign]}>{SIGN_GLYPH[s.sign]}</span>
-          </td>
-          <td>{s.house ?? '—'}</td>
+  <h3 class="titolo-sezione" id="titolo-significatori">Significatori</h3>
+  <TabellaLarga titolo="titolo-significatori">
+    <table>
+      <thead>
+        <tr>
+          <th>Per</th>
+          <th><span class="nascosto">Glifo</span></th>
+          <th>Pianeta</th>
+          <th>Perché</th>
+          <th>Dove</th>
+          <th>Casa</th>
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each significators as s (s.role)}
+          <tr
+            onmouseenter={() => evidenza?.sorvola(s.body)}
+            onmouseleave={() => evidenza?.sorvola(null)}
+            class:evidenziato={evidenza?.attivo === s.body}
+          >
+            <td>{RUOLO[s.role]}</td>
+            <td class="glifo">{BODY_GLYPH[s.body]}</td>
+            <td>{BODY_LABEL[s.body]}</td>
+            <td class="tenue">{governa(s)}</td>
+            <td>
+              {formatSignDegree(s.longitude % 30)}
+              <span class="glifo-piccolo" title={SIGN_LABEL[s.sign]}>{SIGN_GLYPH[s.sign]}</span>
+            </td>
+            <td>{s.house ?? '—'}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </TabellaLarga>
   <p class="fonti">
     Lilly, pp. 123-124. La casa in cui sta un pianeta segue la regola dei cinque gradi
     (p. 33): entro cinque gradi dalla cuspide successiva conta già per quella.

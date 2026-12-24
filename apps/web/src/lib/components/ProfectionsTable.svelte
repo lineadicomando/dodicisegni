@@ -75,42 +75,44 @@
 </section>
 
 <section>
-  <h3 class="titolo-sezione">Profezioni di Valente</h3>
+  <h3 class="titolo-sezione" id="titolo-profezioni-valente">Profezioni di Valente</h3>
   <p>Anno corrente: {valens.currentYear}.</p>
-  <table>
-    <thead>
-      <tr>
-        <th>Da</th>
-        <th>Segno</th>
-        <th>L'anno passa a</th>
-        {#if valens.subdivisions}
-          <th>Mese</th>
-          <th>Giorno</th>
-          <th>Ora</th>
-        {/if}
-      </tr>
-    </thead>
-    <tbody>
-      {#each valens.points as point (point.id)}
+  <TabellaLarga titolo="titolo-profezioni-valente">
+    <table>
+      <thead>
         <tr>
-          <td>{point.name}</td>
-          <td>
-            <span class="glifo-piccolo">{SIGN_GLYPH[point.radixSign]}</span> →
-            <span class="glifo-piccolo">{SIGN_GLYPH[point.sign]}</span>
-            <span class="tenue">{SIGN_LABEL[point.sign]}</span>
-          </td>
-          <td>
-            {point.receivers.map((id) => BODY_LABEL[id]).join(', ')}{#if point.empty}<span class="tenue"> (segno vuoto: il signore)</span>{/if}
-          </td>
-          {#if point.monthSign && point.daySign && point.hourSign}
-            <td><span class="glifo-piccolo" title={SIGN_LABEL[point.monthSign]}>{SIGN_GLYPH[point.monthSign]}</span></td>
-            <td><span class="glifo-piccolo" title={SIGN_LABEL[point.daySign]}>{SIGN_GLYPH[point.daySign]}</span></td>
-            <td><span class="glifo-piccolo" title={SIGN_LABEL[point.hourSign]}>{SIGN_GLYPH[point.hourSign]}</span></td>
+          <th>Da</th>
+          <th>Segno</th>
+          <th>L'anno passa a</th>
+          {#if valens.subdivisions}
+            <th>Mese</th>
+            <th>Giorno</th>
+            <th>Ora</th>
           {/if}
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each valens.points as point (point.id)}
+          <tr>
+            <td>{point.name}</td>
+            <td>
+              <span class="glifo-piccolo">{SIGN_GLYPH[point.radixSign]}</span> →
+              <span class="glifo-piccolo">{SIGN_GLYPH[point.sign]}</span>
+              <span class="tenue">{SIGN_LABEL[point.sign]}</span>
+            </td>
+            <td>
+              {point.receivers.map((id) => BODY_LABEL[id]).join(', ')}{#if point.empty}<span class="tenue"> (segno vuoto: il signore)</span>{/if}
+            </td>
+            {#if point.monthSign && point.daySign && point.hourSign}
+              <td><span class="glifo-piccolo" title={SIGN_LABEL[point.monthSign]}>{SIGN_GLYPH[point.monthSign]}</span></td>
+              <td><span class="glifo-piccolo" title={SIGN_LABEL[point.daySign]}>{SIGN_GLYPH[point.daySign]}</span></td>
+              <td><span class="glifo-piccolo" title={SIGN_LABEL[point.hourSign]}>{SIGN_GLYPH[point.hourSign]}</span></td>
+            {/if}
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </TabellaLarga>
   <p class="suggerimento">{valens.source}. {valens.note}</p>
   {#if valens.subdivisions}
     {@const sub = valens.subdivisions}

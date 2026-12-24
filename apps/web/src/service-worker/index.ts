@@ -134,6 +134,16 @@ sw.addEventListener('activate', (event) => {
       // i suoi li ha chiesti con altri nomi. `claim` qui vale per la prima
       // installazione, dove non c'è nessuna pagina vecchia da rovinare.
       await sw.clients.claim();
+
+      // La prima pagina aperta è arrivata prima del worker, che quindi non
+      // l'ha vista passare: senza questo passo è l'unica, fra quelle visitate,
+      // che fuori rete non si riapre. Si richiede per percorso, senza la query
+      // coi dati di nascita. Se non arriva, l'attivazione riesce lo stesso.
+      const cache = await caches.open(CACHE);
+      const aperte = (await sw.clients.matchAll({ type: 'window' }))
+        .map((finestra) => new URL(finestra.url))
+        .filter((url) => !isApiRequest(url));
+      await Promise.allSettled([...new Set(aperte.map(cacheKey))].map((chiave) => cache.add(chiave)));
     })(),
   );
 });
