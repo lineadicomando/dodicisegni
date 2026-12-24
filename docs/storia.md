@@ -94,6 +94,8 @@ porta il nome del file.
 | 73, `73-rivoluzione-siderale.md` | `8c3f32f` |
 | 85, `85-indirizzi-in-tutti-i-prompt.md` | `e851ccb` |
 | 86, `86-disegni-delle-relazioni.md` | `ad77be7` |
+| 88, `88-dipendenze-vulnerabili.md` | `7559ddb` |
+| 89, `89-revisione-motore.md` | `1cce63c` |
 
 ## Le versioni
 

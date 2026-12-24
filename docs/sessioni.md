@@ -32,3 +32,11 @@ vecchie, in `docs/archivio/`:
   con Venere e Plutone che sorgono nella prima. Le tre sezioni di `/relazioni` provate a 360 punti,
   chiaro e scuro, senza scorrimento di lato. A 360 punti la sigla MC del tema esterno può toccare il
   glifo vicino nell'anello (i glifi crescono, la separazione no): resta aperto, come per i transiti.
+- **24 dicembre 2026, voci 88 e 89; la 0.60.0 (non in rete).** `npm audit fix` porta gli avvisi da 18 a 8, e
+  a zero senza le dipendenze di sviluppo; resta `tar`, alto, sotto `electron-builder`
+  (`docs/esaminato.md`). Dei dieci punti del motore, ognuno ha la prova che prima cadeva (dodici prove nuove
+  cadono sul motore vecchio). Le profezioni: Auckland con la solare a Los Angeles, 40 anni su 40 giusti, prima 29. Il
+  punto 5 era più largo: a 69,65° Regiomontano e Campano rovesciano in Swiss Ephemeris anche il Medio Cielo (4
+  ore su 24), e il meridiano si riconosce ora dal tempo siderale; lo stesso difetto nelle direzioni primarie è
+  la voce 94. Il limite delle effemeridi, misurato su Moshier: 28 aprile 3003. Nel fascicolo canonico cambiano
+  solo tre tavole di testo, nessun numero.

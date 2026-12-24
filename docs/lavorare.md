@@ -42,6 +42,9 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Le prove e il lint
 
+- i workspace si possono provare insieme, ma coi worker contati: `core` e `ruota` in parallelo con
+  `--maxWorkers=4`, e `web` da solo (dieci secondi). Tutti insieme si contendono la CPU, e in `web` e
+  `figura` scadono i tempi; due `vitest` partiti nello stesso istante si pestano `node_modules/.vitest-cache`;
 - **la premessa di una voce si verifica prima di lavorarci**, anche quando
   non è marcata *dedotto*: la 46 dava per necessaria una reimportazione del
   database che non serviva, la 43 riportava un numero che non si riproduceva,
