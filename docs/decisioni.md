@@ -163,6 +163,14 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   cambierebbe una risposta che oggi usa senza danno. Il numero, mille, è
   nostro: tiene la risposta sotto i centomila caratteri.
 
+- **Le effemeridi si prendono da un commit fissato, con l'impronta.** 0.63.0, 24 dicembre 2026 (voce 95):
+  Astrodienst le ripubblica con lo stesso nome, e da `master` due macchine davano istanti diversi. Aggiornarle è
+  una scelta: si cambiano `COMMIT` e le impronte in `download-ephe.mjs`, e muove la seconda cifra anche se il
+  fascicolo canonico, che gira con Moshier, non lo vede. Il successore, `swisseph3`, porta file `.se3`, che la
+  libreria di oggi non legge.
+- **Gli scarti si ordinano con `confrontaScarti`** (`math.ts`), non con una sottrazione: sotto il milionesimo
+  sono pari, e resta l'ordine in cui sono stati trovati.
+
 ## Il pool e il server MCP
 
 - **Il server MCP non ha un pool, e non gli serve**: è un processo per client,

@@ -70,7 +70,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   (`ricerche.json`) e il testo compatto (`compatto.txt`).
 - i test che leggono le stelle fisse vogliono `packages/core/ephe/sefstars.txt`,
   che `npm run ephe:download -w @dodicisegni/core` scarica (133 KB); senza,
-  vengono saltati e non falliscono.
+  vengono saltati e non falliscono. Lo stesso comando si rilancia prima di impacchettare il desktop, che
+  porta con sé le effemeridi di questa macchina: se l'impronta è giusta non scarica niente.
 - **le prove lente e la macchina carica** (un `pdftoppm`, una build, altri agenti): `core`,
   `ruota` e `mcp` hanno un `vitest.config.js` con 20 secondi di default (voce 71), perché
   un'oraria costa un paio di secondi e quattro volte tanto sotto carico; le più lunghe hanno

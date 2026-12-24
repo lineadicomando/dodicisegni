@@ -55,3 +55,8 @@ vecchie, in `docs/archivio/`:
   significatori usciva dal riquadro (ora in `TabellaLarga`); la prima pagina aperta non entrava nella scorta del
   service worker, e fuori rete era l'unica visitata a non riaprirsi. Uno più largo è la voce 95: le effemeridi
   si prendono da `master`, e Astrodienst le ha ripubblicate a novembre.
+
+- **24 dicembre 2026, voce 95; la 0.63.0 (non pubblicata).** Le righe scambiate erano parità vere: Sole trigono
+  Luna mobile e Luna trigono Sole mobile distano 6 su 10¹² di anno. Il fascicolo canonico cambia in dodici file,
+  e un confronto senza l'ordine dice che nessun valore è cambiato. L'immagine e questa macchina danno le stesse
+  8474 righe, su 78 tavole di sei nascite.
