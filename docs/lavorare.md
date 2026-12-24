@@ -42,9 +42,10 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Le prove e il lint
 
-- i workspace si possono provare insieme, ma coi worker contati: `core` e `ruota` in parallelo con
-  `--maxWorkers=4`, e `web` da solo (dieci secondi). Tutti insieme si contendono la CPU, e in `web` e
-  `figura` scadono i tempi; due `vitest` partiti nello stesso istante si pestano `node_modules/.vitest-cache`;
+- per fare prima di `npm test` (un minuto e mezzo): `npm test -w @dodicisegni/core -- --maxWorkers=4` e lo
+  stesso per `ruota` in parallelo, partiti a qualche secondo l'uno dall'altro (due `vitest` insieme si
+  pestano `node_modules/.vitest-cache`), poi `web` da solo, dieci secondi. Tutti insieme no: su dodici
+  thread scadono i tempi di `web` (24 dicembre 2026).
 - **la premessa di una voce si verifica prima di lavorarci**, anche quando
   non è marcata *dedotto*: la 46 dava per necessaria una reimportazione del
   database che non serviva, la 43 riportava un numero che non si riproduceva,

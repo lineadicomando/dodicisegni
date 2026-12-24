@@ -92,8 +92,8 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
 - **Direzioni** (`direzioni.ts`, `promittori.ts`): le primarie di Lilly (Asc per oblique, MC per rette,
   p. 709; Sole e Luna no), solo dirette fino a 90°, quattro misure del tempo accanto (Tolomeo, Naibod,
   Magini, Placido); promittori dello speculum senza latitudine, termini al grado dopo la fine del
-  precedente. **Secondarie e progressioni** di Placido (`placido.ts`): i cardini del cielo dell'istante,
-  non l'arco solare; familiarità come archi senza soglia.
+  precedente; una cuspide si esclude se è l'angolo stesso, non per il numero (0.60.0). **Secondarie e progressioni** di Placido (`placido.ts`): i cardini del cielo dell'istante,
+  non l'arco solare, e oltre il circolo polare quelli della figura, anche rovesciati (0.60.0); familiarità come archi senza soglia.
 - **Relazioni** (`sinastria.ts`, `composito.ts`, `davison.ts`): scuole mai mescolate, nessun punteggio.
   Tolomeo per segno sui luminari; Davison con le sue orbite (3°, +2° coi luminari), cambiabili e
   dichiarate; composito di Hand (Koch di default, latitudine della residenza; il siderale

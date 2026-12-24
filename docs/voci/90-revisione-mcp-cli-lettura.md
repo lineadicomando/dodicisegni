@@ -2,7 +2,7 @@
 
 **Priorità alta per il punto 1, media il resto; taglia media. Aperta il 24 dicembre 2026.** Trovati da
 un agente; riprodotti una seconda volta i punti segnati (✓), gli altri si riproducono prima di
-correggere. Dopo la 89, che tocca `format.ts`.
+correggere.
 
 - [ ] **1. L'orologio di nascita nelle relazioni** (✓ mancano i parametri). `compute_synastry`,
       `compute_composite`, `compute_davison` e i tre `draw_*` non hanno `clock` né `partner_clock`: se

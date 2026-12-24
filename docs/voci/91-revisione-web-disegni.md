@@ -2,7 +2,7 @@
 
 **Priorità alta per i punti 1 e 2, media o bassa il resto; taglia media. Aperta il 24 dicembre 2026.**
 Riprodotti da un agente; (✓) dove il controllo è stato ripetuto. Le profezioni dell'anno sbagliato
-stanno nella 89, pagina compresa.
+sono già corrette, pagina compresa (0.60.0).
 
 - [ ] **1. L'informativa** (✓): in `/privacy` il prompt delle relazioni ha «gli indirizzi dei soli dati»;
       dalla 0.59.0 porta anche tre PNG, con le due nascite. Correggere la frase, `INDIRIZZI_RELAZIONE` e il
