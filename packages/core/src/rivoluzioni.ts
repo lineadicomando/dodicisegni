@@ -84,7 +84,7 @@ export const LILLY_RETURN_FORTUNE_SOURCE =
   'Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale';
 export const MORIN_RETURN_SOURCE =
   'Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; ' +
-  'cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-7, p. 666), i ritorni ai luoghi ' +
+  'cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi ' +
   'e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe';
 export const MORIN_RETURN_FORTUNE_SOURCE =
   'Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, ' +
@@ -494,7 +494,7 @@ function lillyAdditions(
 /** I sette pianeti, gli unici che Morin confronta: il libro XXIII non nomina altri corpi. */
 const MORIN_PLANETS: readonly BodyId[] = ['sole', 'luna', 'mercurio', 'venere', 'marte', 'giove', 'saturno'];
 
-/** Gli angoli degli aspetti che le leggi di Morin nominano. */
+/** Gli aspetti che il libro XXIII nomina: le leggi quattro, il sestile a p. 645 e negli esempi. */
 const MORIN_ASPECTS: ReadonlyArray<readonly [MorinAspect, number]> = [
   ['congiunzione', 0],
   ['sestile', 60],
@@ -503,7 +503,11 @@ const MORIN_ASPECTS: ReadonlyArray<readonly [MorinAspect, number]> = [
   ['opposizione', 180],
 ];
 
-/** La relazione per segno nominata dalle leggi 5-7, dalla distanza in segni. */
+/**
+ * La relazione per segno fra i due angoli, dalla distanza in segni. Le leggi 5-6
+ * e il cap. XIX nominano l'opposizione, il trigono e il quadrato, la legge 3 lo
+ * stesso grado; il sestile no, e il documento di lettura lo dice.
+ */
 const MORIN_SIGN_RELATIONS: Readonly<Record<number, MorinSignRelation>> = {
   0: 'stesso segno',
   2: 'sestile',

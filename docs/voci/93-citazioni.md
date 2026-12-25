@@ -42,8 +42,13 @@ trascrizione. Conviene quindi:
       sole direzioni primarie; fuori gli aspetti di Keplero, la latitudine e le stelle fisse.
 - [ ] **Da confermare, il proprietario**: la ⊗ come promittore. Alla scelta era stata data per senza effetti nel testo,
       ed è falso: pp. 665 (Ascendente), 687 (Sole), 700 (Luna), oltre allo speculum di p. 509.
-- [ ] **Morin** 1661, libro XXIII (**si riprende da qui**): `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Serve anche alla 87.
-- [ ] **Valente**, Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.
+- [x] **Morin** 1661, libro XXIII (0.71.0): `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Lette sull'immagine pp.
+      558-559, 600, 602, 607-609, 616, 633, 634, 636, 644-646, 651 e 663-671 (di 670 la metà superiore); pp. 647 e
+      652-659 solo nella trascrizione. Due rimandi da correggere (leggi 5-6 e non 5-7; il mese a p. 633 e non 636) e
+      una dozzina di riassunti con condizioni perse.
+- [ ] **Da scegliere, il proprietario**: il sestile fra gli angoli in `MORIN_SIGN_RELATIONS`. Le leggi 5-6 nominano
+      opposizione, trigono e quadrato, non il sestile. Oggi il motore lo dà e il prompt avverte.
+- [ ] **Valente** (**si riprende da qui**), Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.
 - [ ] **Davison** 1977 e 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5: `sinastria.ts`, `composito.ts`,
       `davison.ts`, `lettura/relazioni.ts`.
 - [ ] **Hand** *Transit* 1976: `lettura/transiti.ts`.

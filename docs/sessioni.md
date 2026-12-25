@@ -61,3 +61,9 @@ vecchie, in `docs/archivio/`:
   Poi la 0.70.0: il proprietario ha scelto di aggiungere i corpi dei Nodi alle primarie. A p. 766 l'ascensione del ☊ è
   stampata 350.2 per 350.20 (le righe accanto tornano), e l'arco 37.52 ne viene. Nelle profezioni dirette i Nodi restano
   fuori: nelle tavole di pp. 723-725 nessun luogo può arrivarci.
+- **25 dicembre 2026, voce 93, Morin, libro XXIII; la 0.71.0.** Rilette sull'immagine le leggi universali (pp. 665-669) e
+  le pagine citate dal prompt, tranne pp. 647 e 652-659, confrontate solo con la trascrizione. Le trascrizioni sono
+  giuste; come per Lilly gli sbagli stavano nel riassunto. Legge 4: la promessa forte del radix si compie anche con
+  una solare debole. Leggi 5-8: trigono e quadrato fra gli Ascendenti non bastano senza lo stato dei signori. Legge 13:
+  la casa è quella dello stesso numero nelle due figure. Legge 18: senza direzione il transito fa poco o niente. P. 608:
+  il luogo radicale viene prima del pianeta mosso. Il sestile fra gli angoli Morin non lo nomina, e resta da scegliere.

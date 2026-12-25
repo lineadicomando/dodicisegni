@@ -698,6 +698,20 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).toContain('La solare in corso non è in queste tavole');
   });
 
+  it('tiene le condizioni delle leggi, rilette sull\'immagine (voce 93)', () => {
+    // Legge 4: a mancare è l'effetto debole con la solare debole, non ogni effetto con una solare debole.
+    expect(testo).toContain('promette con forza può compiersi anche con una solare debole');
+    // Legge 6: il trigono è bene e il quadrato male, ma non bastano.
+    expect(testo).toContain('In trigono è bene per le cose della prima casa, in quadrato male; ma non basta');
+    // Legge 13: la casa è quella con lo stesso numero nella rivoluzione.
+    expect(testo).toContain('La casa è quella con lo stesso numero nelle due figure');
+    // Legge 18: senza direzione, «aut nihil, aut parum efficit».
+    expect(testo).toContain('senza direzione è poco o niente (legge 18)');
+    // Il luogo radicale viene prima del pianeta mosso (p. 608).
+    expect(testo).toContain('quel luogo viene prima, ed è più efficace');
+    expect(testo).toContain('meno confusione e più verità (cap. XI, p. 645)');
+  });
+
   it('non annuncia morti, nemmeno quelle che Morin giudica negli esempi', () => {
     expect(testo).toContain('Non annunciare la morte di nessuno, nemmeno attribuita a Morin');
     expect(testo).toContain('non nominare malattie');

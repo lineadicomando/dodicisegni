@@ -2746,7 +2746,7 @@ export interface ReturnRequest {
 /** La scuola che giudica un ritorno: Lilly (Christian Astrology) o Morin (Astrologia Gallica). */
 export type ReturnSchool = 'lilly' | 'morin';
 
-/** Gli aspetti che il confronto di Morin misura: i cinque che le leggi del libro XXIII nominano. */
+/** Gli aspetti che il confronto di Morin misura: i cinque che il libro XXIII nomina (il sestile a p. 645, non nelle leggi). */
 export type MorinAspect = 'congiunzione' | 'sestile' | 'quadrato' | 'trigono' | 'opposizione';
 
 /**

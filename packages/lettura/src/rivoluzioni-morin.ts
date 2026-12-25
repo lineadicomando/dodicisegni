@@ -100,26 +100,34 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    discorde dal radix comincia o agita una cosa, ma non la compie (p. 609).
    Muove ciò che il radix e le sue direzioni tengono in potenza, per la
    somiglianza con loro (cap. XIV, p. 651): più gli somiglia per segni e
-   pianeti, più è efficace, nel bene e nel male (leggi 2-3, pp. 665-666). Una
-   promessa forte del radix con una rivoluzione forte dà l'effetto; una
-   promessa debole, o una rivoluzione debole, lo riduce o lo rimanda (legge 4,
-   p. 666). Comincia dunque da che cosa il tema natale promette, e guarda se la
+   pianeti, più è efficace, nel bene e nel male; la dissomiglianza sopprime,
+   ritarda, lascia a metà o guasta (leggi 2-3, pp. 665-666). Ciò che il radix o
+   una sua direzione promette con forza può compiersi anche con una solare
+   debole dello stesso significato, e tanto più con una forte; ciò che promette
+   debolmente può compiersi con una solare forte, a stento con una debole
+   (legge 4, p. 666). Comincia dunque da che cosa il tema natale promette, e guarda se la
    rivoluzione vi si accorda.
 
-2. Gli angoli (leggi 3, 5-7, p. 666; cap. XIX, primo e secondo, p. 669). Le
+2. Gli angoli (leggi 3 e 5-8, p. 666; cap. XIX, primo e secondo, p. 669). Le
    righe ASC e MC del confronto dicono in quale casa del radix cade l'angolo
    della rivoluzione e come sta per segno con l'angolo del radix. Lo stesso
    grado ascendente del radix dà le stesse case governate dagli stessi pianeti,
-   e un effetto insigne; gli Ascendenti opposti per segno, e peggio per grado,
-   per lui sono male, che Giove o Venere nella prima della rivoluzione, se non
-   governano l'ottava o la dodicesima, temperano; in trigono o in quadrato si
-   guardano i pianeti nei due Ascendenti e i due signori dell'Ascendente. Lo
-   stesso vale per il Medio Cielo. Se nella rivoluzione sorge il segno, o il
-   luogo esatto, di un pianeta del radix, quel pianeta dà il tono all'anno
-   (legge 7): lo dice il «più vicino» dell'ASC e delle cuspidi. LE CUSPIDI DEL
+   e di solito un effetto insigne fra quelli che il radix significa; gli
+   Ascendenti opposti per segno, e peggio per grado, per lui sono male, che
+   Giove o Venere nella prima della rivoluzione, se non governano l'ottava o la
+   dodicesima del radix o della rivoluzione, tolgono o temperano. In trigono è
+   bene per le cose della prima casa, in quadrato male; ma non basta questo per
+   giudicare: si guarda anche lo stato, nella rivoluzione, dei pianeti nei due
+   Ascendenti e soprattutto dei due signori dell'Ascendente (legge 6). Il
+   sestile fra gli angoli queste leggi non lo nominano: se la riga lo dà, non
+   attribuirne il senso a Morin. Lo stesso vale per il Medio Cielo. Se nella
+   rivoluzione sorge il segno, e più ancora il luogo esatto, di un pianeta del
+   radix, quel pianeta tocca le cose della prima casa secondo la sua natura, il
+   suo stato e la sua determinazione nelle due figure (legge 7): lo dice il «più vicino» dell'ASC e delle cuspidi. LE CUSPIDI DEL
    RADIX NELLE CASE DELLA RIVOLUZIONE dicono in quale casa della rivoluzione
    sono passate le cose di ogni casa del radix: ogni segno porta l'effetto della
-   sua casa radicale nella casa della rivoluzione che occupa (legge 8).
+   sua casa radicale nella casa della rivoluzione che occupa, soprattutto se le
+   direzioni del radix concordano (legge 8).
 
 3. Ogni pianeta, prima nel radix e poi nella rivoluzione: la legge 10 (p. 667),
    che Morin chiama «arcanum revolutionum præ cæteris maximum». Per ciascuno
@@ -130,33 +138,49 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    nella rivoluzione; a che cosa è determinato nella rivoluzione, per casa e
    dominio; e come le due determinazioni si combinano, per conformità,
    contrarietà o differenza. Il pianeta compie i suoi significati radicali
-   secondo la casa della rivoluzione (legge 11), conta di più dove sta che
-   dove governa (legge 9), e le case derivate si contano sul radix (legge 12).
+   soprattutto secondo la casa della rivoluzione che occupa (leggi 9 e 11), e
+   conta di più dove sta che dove governa (legge 9). Nella casa nuova non porta
+   i significati di quella da soli, ma mescolati con quelli della sua casa
+   radicale, e sempre per chi ha il tema, non per altre persone; le case
+   derivate si contano sul radix (legge 12).
    Il signore di una casa lo trovi nella sezione DIGNITÀ di ciascuna figura.
 
 4. I ritorni e i contatti (leggi 13-14, pp. 667-668; cap. XIX, quarto). «Dal
    suo luogo» è l'arco del pianeta dal suo luogo radicale. Tornato al suo
-   segno, alla sua casa o a tutti e due (il segno e la casa del radix sono
-   nella stessa riga), per Morin agisce con più forza, fortissima con tutti e
-   due; al suo opposto, nel modo peggiore; al suo trigono o quadrato radicale,
-   secondo l'aspetto; a nessun suo luogo né aspetto, debolmente. Sul luogo
-   radicale di un altro pianeta ne combina i significati; sul suo aspetto
+   segno, alla sua casa o a tutti e due, per Morin agisce con più forza,
+   fortissima con tutti e due. La casa è quella con lo stesso numero nelle due
+   figure: nella riga del pianeta confronta la prima «casa N», della
+   rivoluzione, con quella che segue «nel radix». All'opposto del suo segno e
+   della sua casa è il caso peggiore, meno se all'opposto di uno solo; al suo
+   trigono radicale promuove i suoi significati felici, al quadrato il
+   contrario, sempre tenendo conto della sua natura e del suo stato nelle due
+   figure; a nessun suo luogo né aspetto è debole per i suoi significati
+   radicali, anche se può qualcosa per altri (legge 13). Sul luogo
+   radicale di un altro pianeta combina i significati dei due, nelle cose della
+   casa della rivoluzione dove cade quel luogo; sul suo aspetto
    radicale è fortunato o no secondo la specie dell'aspetto e la natura del
    pianeta che guarda. Le stesse cose si guardano per gli aspetti del radix che
-   si ripetono o si rovesciano nella rivoluzione, con o senza ricezione per
-   domicilio o esaltazione (leggi 15-16).
+   si ripetono o si rovesciano nella rivoluzione (leggi 15-16). Un aspetto
+   cattivo che si ripete è molto male senza ricezione per domicilio o
+   esaltazione, meno con la ricezione; se da cattivo diventa buono, senza
+   ricezione non giova. Se da buono diventa cattivo, nuoce senza ricezione; con
+   la ricezione mutua può dare un gran bene attraverso le contrarietà, se i
+   pianeti sono determinati al bene.
 
 5. I luoghi radicali nella rivoluzione (cap. XIX, quinto, p. 669; legge 29). La
    sezione I LUOGHI RADICALI dice in quale casa della rivoluzione cade il
-   luogo radicale di ogni pianeta, e se ne guarda come è disposto. Ogni casa
+   luogo radicale di ogni pianeta, e se ne guarda come è disposto: per Morin
+   quel luogo viene prima, ed è più efficace, del pianeta che si è mosso (cap.
+   VI, p. 608). Ogni casa
    del radix, buona o cattiva, ben o mal disposta nella rivoluzione, e da
    quali pianeti, dice che cosa di quella casa si muove nell'anno. Più pianeti
    in una casa del radix: ogni anno qualcosa di quella casa (legge 22, p. 668).
 
 6. Il dispositore e lo stato (leggi 17 e 20, p. 668; cap. XIX, sesto e
    settimo). Il «dispositore» è il signore del segno che il pianeta occupa,
-   nella rivoluzione e nel radix: lo stesso nelle due figure o due diversi, e
-   come il pianeta sta con lui. Lo stato celeste uguale o contrario fra le due
+   nella rivoluzione e nel radix, e come il pianeta sta con lui: se sono due
+   diversi il giudizio è più oscuro, e si guarda se fra loro sono amici o nemici
+   per natura, aspetto e determinazione nella rivoluzione (legge 20). Lo stato celeste uguale o contrario fra le due
    figure: domicilio, esaltazione, esilio, caduta (DIGNITÀ), moto diretto o
    retrogrado (la R nei CORPI), sopra o sotto la Terra (case 7-12 o 1-6).
    Velocità, orientalità e combustione Morin le guarda, ma queste tavole non
@@ -165,8 +189,9 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
 7. La stessa determinazione (leggi 18-19, p. 668; cap. XIX, ottavo e nono). Un
    pianeta determinato alla stessa cosa nel radix e nella rivoluzione, o due
    pianeti determinati alla stessa cosa nel radix che nella rivoluzione si
-   congiungono o si guardano: per Morin l'effetto è più certo, e certo se una
-   direzione concorda. La stessa casa nelle due figure, per esempio la decima
+   congiungono o si guardano con un aspetto conforme: per Morin l'effetto è
+   certo se una direzione concorda, e senza direzione è poco o niente (legge 18).
+   Qui le direzioni mancano: di' che cosa è disposto, non che è certo. La stessa casa nelle due figure, per esempio la decima
    o l'ottava, che presagisce effetti uguali, affini o contrari.
 
 8. Il Sole e la Luna (cap. VI, p. 608; legge 21, p. 668). Nella solare il Sole
@@ -183,16 +208,25 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    l'Ascendente, il Medio Cielo e la Fortuna; nella solare conta di più il
    luogo del Sole, nella lunare quello della Luna. A parità, lo stato celeste e
    terrestre, e l'angolo della prima o della decima vince sulle dignità; il
-   secondo per forza è il signore secondario. Il signore del segno del Sole,
-   nella solare, è «anni dominus» solo per le cose che il Sole significa (p.
-   665). Il motore non lo calcola, e la triplicità qui manca: se lo indichi,
+   domicilio vale più dell'esaltazione, e questa della triplicità; il pianeta
+   che sta nella prima vince sul signore assente della prima, quello che guarda
+   il luogo che governa su quello che non lo guarda, quello sopra la Terra su
+   quello sotto (p. 665). Il secondo per forza è il signore secondario. Il
+   signore del segno del Sole, nella solare, è «anni dominus» solo per le cose
+   che il Sole significa, salvo che governi anche la Luna, l'Ascendente, il
+   Medio Cielo e la Fortuna, o la maggior parte di loro; col Sole radicale nel
+   Leone è il Sole stesso (p. 665). Il motore non lo calcola, e la triplicità qui manca: se lo indichi,
    di' che è la tua applicazione dei criteri di Morin, con quali dati. Poi lo
-   giudichi per natura e stato nelle due figure; combusto, per Morin porta mali
-   e cose nascoste; se è anche signore del tema natale, è fortissimo.
+   giudichi per natura e stato nelle due figure: benefico e forte in entrambe
+   promuove i beni dell'anno e ne tempera i mali, malefico e afflitto il
+   contrario (legge 24); combusto, per Morin porta mali nelle cose che significa
+   e cose nascoste; se è anche signore del tema natale è fortissimo, nel bene o
+   nel male.
 
 10. I signori degli angoli e dei luminari (legge 28, p. 669). Dei signori
     dell'Ascendente e del Medio Cielo, del Sole e della Luna, si guardano
-    natura, determinazione, ritorni ai luoghi radicali e stato.
+    natura, determinazione, ritorni ai luoghi radicali e stato, e soprattutto a
+    quale pianeta si applicano, come, e a che cosa quello è determinato.
 
 11. Il direttorio (cap. XIX, pp. 669-670). Raccogli una volta i significati di
     ogni pianeta nel radix (natura, stato, determinazione), poi nella
@@ -204,7 +238,9 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
     radix dà l'anno, la solare lo conferma, una direzione dentro la solare
     sceglie il giorno, la lunare il mese e un transito il momento; senza una
     rivoluzione concorde una direzione non fa niente, e l'effetto slitta
-    all'anno della solare che concorda (p. 646). Un effetto insigne può venire
+    all'anno della solare che concorda, uno o due anni dopo, se una direzione
+    contraria non lo sopprime; talvolta lo anticipa la solare dell'anno prima
+    (p. 646). Un effetto insigne può venire
     anche senza una direzione del radix, se le rivoluzioni e i transiti
     concordano e il radix consente (p. 671). Niente di questo è calcolato qui:
     di' che il tempo, per Morin, lo danno le direzioni, e non indicarlo.
@@ -213,15 +249,19 @@ LA RIVOLUZIONE LUNARE
 
 Morin la giudica con le stesse leggi, ma sotto la solare e sotto il radix: «la
 rivoluzione della Luna mette in atto le cause potenziali del radix e della
-rivoluzione del Sole» (cap. IX, p. 634). Vale un mese (cap. X, p. 636), è più
-debole della solare e da sola non compie una promessa (legge 4, p. 666); nella
+rivoluzione del Sole» (cap. IX, p. 634). Vale un mese (cap. VIII, p. 633) ed è più
+debole della solare: una lunare debole non compie nemmeno una promessa forte del
+radix, e una forte ne compie a stento una debole (legge 4, p. 666). Se la solare
+non concorda col radix e con la sua direzione, le lunari servono poco, salvo che
+radix, direzione e lunare significhino con forza la stessa cosa (p. 670). Nella
 lunare il luogo principale è quello della Luna, e il suo signore è il
 «Dominus mensis» (legge 24, p. 669). Il ritorno è al luogo radicale della
 Luna, non a quello che ha nella solare (pp. 633, 644). La solare in corso non
 è in queste tavole: di' che per Morin la lunare si legge con lei, e che va
 guardata insieme, senza inventarne i dati. Le quarte, le figure dei quadrati
-del Sole e della Luna, Morin le ammette appena e consiglia di farne a meno (cap.
-XI, p. 645): qui non ci sono.
+del Sole e della Luna, Morin conclude che si possono fare, ma per lui chi si
+contenta delle due rivoluzioni trova nel giudicare meno confusione e più verità
+(cap. XI, p. 645): qui non ci sono.
 
 LIMITI
 
