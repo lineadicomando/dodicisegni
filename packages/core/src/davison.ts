@@ -17,18 +17,19 @@ import type { BirthData, ChartOptions, DavisonChart, DavisonPoint, NatalChart, R
  *    horoscope»: è la media dei due istanti in Tempo Universale, letta sul
  *    meridiano medio.
  * 2. **Il luogo** (p. 247): la media aritmetica delle due latitudini e delle
- *    due longitudini, col segno («If one Longitude is East and the other
- *    West, the same procedure applies»). Non un punto della sfera: «it is
+ *    due longitudini, col segno («If one Longitude is East of Greenwich and
+ *    the other West, the same procedure as in the case of North and South
+ *    Latitude applies»). Non un punto della sfera: «it is
  *    purely symbolic and a spacial median».
- * 3. **Il Medio Cielo** (p. 247): l'istante medio «does not exactly coincide
- *    with the mid-point between the two natal Midheavens»; serve a scegliere
+ * 3. **Il Medio Cielo** (p. 247): di solito il Medio Cielo dell'istante medio
+ *    non coincide col punto medio dei due Medi Cieli natali; l'istante serve a scegliere
  *    quale dei due punti medi opposti dei Medi Cieli natali vale, e l'ora si
  *    sposta «by the small amount necessary to produce the required
  *    Midheaven». Qui: il punto medio più vicino al Medio Cielo dell'istante
  *    medio, e l'istante più vicino a quello medio che lo porta in decima.
  *
  * Le case sono quelle chieste, di Placido se non si dice: è il sistema di
- * Davison (p. 262, «the Placidian fifth house»). Lo zodiaco è il tropicale
+ * Davison (p. 160, e «the Placidian fifth house» a p. 261). Lo zodiaco è il tropicale
  * del libro.
  *
  * L'esempio del libro, i Windsor, ha due conti che non coincidono: a p. 248 la
@@ -40,7 +41,7 @@ import type { BirthData, ChartOptions, DavisonChart, DavisonPoint, NatalChart, R
 export const DAVISON_SOURCE =
   'Ronald C. Davison, Synastry: Understanding Human Relations through Astrology (Aurora Press, 1983), ' +
   'cap. 9, pp. 244-248: il punto medio nel tempo (p. 246), nel luogo (p. 247) e la correzione dell\'ora sul ' +
-  'punto medio dei due Medi Cieli natali (p. 247); le case di Placido (p. 262)';
+  'punto medio dei due Medi Cieli natali (p. 247); le case di Placido (pp. 160, 261)';
 export const DAVISON_NOTE =
   'Il luogo è la media aritmetica delle coordinate, non un punto medio sulla sfera, e può cadere in mare ' +
   '(p. 247). L\'ora è in tempo medio locale del meridiano medio, come la dà Davison. Nell\'esempio dei ' +

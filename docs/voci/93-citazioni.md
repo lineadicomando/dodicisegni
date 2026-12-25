@@ -15,7 +15,7 @@ con quello. Un errore di pagina si corregge subito; uno di dottrina si porta al 
 frase sta spesso in più posti (`core`, `lettura`, `tools.ts`, `/metodo`): si corregge dappertutto.
 
 **Che cosa hanno insegnato le prime tre**: le pagine sono quasi sempre giuste; sbagliano la dottrina (Placido) e il
-riassunto del prompt, che perde le condizioni (Lilly e Morin). Quindi:
+riassunto del prompt, che perde le condizioni (Lilly, Morin, e poi Tolomeo, Davison e Hand). Quindi:
 
 - il riassunto del prompt si confronta con la pagina condizione per condizione («se», «a meno che», a quale aspetto);
 - si rilegge sull'immagine anche il passo già trascritto: in Placido due letture erano sbagliate;
@@ -35,11 +35,13 @@ Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessi
 - [x] **Valente** (0.74.0): i sette luoghi citati riletti, le pagine tutte giuste; mancavano una condizione (IV.11 § 31) e un
       capitolo intero, V.4, a cui rimanda l'apparato di Pingree: ora è calcolato (0.75.0).
 
+- [x] **Davison** 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5 (0.76.0): `sinastria.ts`, `composito.ts`, `davison.ts`,
+      `relazioni.ts`. Corrette tre collocazioni (le orbite sono nel cap. 7, p. 97; Placido a pp. 160 e 261), due citazioni
+      alterate nei commenti e nove passi del prompt; `composito.ts` era giusto. Fuori: il confronto di Tolomeo IV.7, voce 96.
+
 Da fare:
 
-- [ ] **Davison** (**si riprende da qui**) 1977 e 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5: `sinastria.ts`, `composito.ts`,
-      `davison.ts`, `relazioni.ts` di `lettura`.
-- [ ] **Hand** *Transit* 1976: `transiti.ts` di `lettura`.
+- [ ] **Hand** (**si riprende da qui**) *Transit* 1976: `transiti.ts` di `lettura`.
 - [ ] **Bradley** 1948: la siderale in `rivoluzioni.ts`.
 - [ ] Le copie che stanno altrove: `/metodo`, `tools.ts`, i commenti di `types.ts` e delle rotte.
 - [ ] Un campione delle citazioni più vecchie (oraria, dignità): se ne cade una, si allarga.

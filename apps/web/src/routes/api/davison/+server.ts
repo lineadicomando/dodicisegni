@@ -28,7 +28,7 @@ import type { RequestHandler } from './$types';
  * - la prima nascita: i parametri di `/api/chart`, con le sue opzioni della
  *   figura (`houseSystem`, `minorAspects`, `orbConvention`…);
  * - la seconda: i parametri `partner…` (vedi `/api/composite`);
- * - `houseSystem`: default `placidus`, il sistema di Davison (p. 262);
+ * - `houseSystem`: default `placidus`, il sistema di Davison (pp. 160, 261);
  * - lo zodiaco è il tropicale: `zodiac=siderale` si rifiuta.
  *
  * Le due date di nascita viaggiano nell'indirizzo: la risposta si conserva

@@ -1482,7 +1482,7 @@ export function registerComputeSynastry(server: McpServer, context: ToolContext 
         '(Tetrabiblos IV.5): le quattro coppie di luminari dei due temi (Sole-Sole, Luna-Luna, e in scambio ' +
         'Sole-Luna) per segno, armoniche (trigono, sestile), disarmoniche (quadrato, opposizione) o disgiunte, e i ' +
         'pianeti che guardano i luminari per segno; Tolomeo parla di marito e moglie, qui ci sono il primo e il ' +
-        'secondo tema: chi è chi lo sai tu dalla domanda, non presumerlo. DAVISON (Synastry, 1977): gli aspetti ' +
+        'secondo tema: chi è chi lo sai tu dalla domanda, non presumerlo. DAVISON (Synastry, 1983, p. 97): gli aspetti ' +
         "fra i punti dei due temi e i corpi di ciascuno nelle case dell'altro, con orbite 3° ai maggiori, +2° coi " +
         'luminari, 1°30\' ai minori; si cambiano con orb_major, orb_luminary_bonus, orb_minor, solo se chi chiede ' +
         'lo vuole, e la risposta dice se escono da Davison. Vuole le due nascite; senza ora la Luna e le case ' +
@@ -3198,8 +3198,8 @@ export function registerDrawSynastryWheel(server: McpServer, context: ToolContex
         "Restituisce la sinastria come IMMAGINE: la bi-ruota, un tema al centro con le sue case e l'altro " +
         "nell'anello esterno coi suoi corpi, Ascendente (AC) e Medio Cielo (MC), e al centro le linee degli " +
         "aspetti fra i due con le orbite di Davison. I corpi di fuori cadono nelle case di chi sta dentro. " +
-        'Il disegno è di questo programma, non di Davison, che disegna i due temi in due ruote separate: non ' +
-        'attribuirglielo. I luminari di Tolomeo non ci sono. Sta a compute_synastry come draw_chart_wheel sta ' +
+        'Il disegno è di questo programma, non di Davison: lui consiglia di mettere i pianeti dell\'altro in un anello esterno ' +
+        '(p. 159), ma nel libro disegna i due temi in due ruote separate; non attribuirglielo. I luminari di Tolomeo non ci sono. Sta a compute_synastry come draw_chart_wheel sta ' +
         'a compute_natal_chart: si chiama dopo e non al posto suo, con gli STESSI parametri e le stesse ' +
         'orbite, perché **un disegno non contiene le avvertenze del calcolo**. Senza l\'ora di chi sta dentro ' +
         'la ruota non ha case: non inventarla.',

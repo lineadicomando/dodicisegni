@@ -39,3 +39,11 @@ vecchie, in `docs/archivio/`:
   La 0.75.0: il proprietario ha voluto V.4 accanto a IV.28-29. Il conto è per segni interi, come il resto delle
   profezioni; i mesi sono dati come passaggi del Sole con le date, e non come un giudizio su quali operino. Il giorno
   rifà l'esempio di p. 205 (dalla Vergine al Leone).
+- **25 dicembre 2026, voce 93, Tolomeo, Davison e Hand; la 0.76.0.** Rilette sull'immagine tutte le pagine citate da
+  `sinastria.ts`, `composito.ts`, `davison.ts` e dal prompt delle relazioni. Le orbite stavano al «cap. 6» perché la copia del
+  1977 ha perso l'intestazione del cap. 7: ora si cita solo l'edizione del 1983. Nel prompt mancavano le condizioni: in
+  Tolomeo il testimone si giudica secondo come stanno i luminari fra loro (p. 399), e di due casi su quattro non si diceva
+  niente; in Davison l'opposizione dello stesso pianeta è una forza *a meno che* un terzo non la quadri (p. 96). Hand non
+  ha un'opinione ferma sui segni (p. 31), e fra gli esterni mette Saturno (p. 32). «Il solo passo del Tetrabiblos sui
+  legami» era falso: c'è IV.7, ora voce 96. A p. 159 Davison consiglia l'anello esterno: la bi-ruota resta nostra, ma
+  l'idea è sua.

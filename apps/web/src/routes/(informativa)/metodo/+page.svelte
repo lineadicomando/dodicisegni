@@ -561,15 +561,16 @@
   IV.5) guarda i luminari: Sole con Sole, Luna con Luna, e in scambio il Sole dell'uno con la Luna
   dell'altro, per segno; armonici il trigono e il sestile, disarmonici il quadrato e
   l'opposizione, e i segni disgiunti. Tolomeo parla di marito e moglie: il sito dice primo e
-  secondo, e chi è chi lo sa chi legge. Davison (<em>Synastry</em>, 1977) guarda gli aspetti fra
+  secondo, e chi è chi lo sa chi legge. L'altro suo confronto fra due temi, per l'amicizia e
+  l'inimicizia (IV.7), il sito non lo calcola. Davison (<em>Synastry</em>, 1983, p. 97) guarda gli aspetti fra
   tutti i punti dei due temi, con orbite strette, «two or three degrees» ai maggiori e uno o due
   in più coi luminari: il sito parte da 3° e 5° e lascia cambiarle, dicendo quando si esce dal
   suo testo. Nessun punteggio di compatibilità: non ha un autore.
 </p>
 
 <p>
-  La bi-ruota della sinastria è un disegno nostro: Davison disegna i due temi in due ruote
-  separate (pp. 252-253) e mette i contatti in tabelle. I dati sono suoi: al centro un tema con le
+  La bi-ruota della sinastria è un disegno nostro: Davison consiglia di mettere i pianeti dell'altro
+  in un anello esterno (p. 159), ma disegna i due temi in due ruote separate (pp. 252-253) e mette i contatti in tabelle. I dati sono suoi: al centro un tema con le
   sue case, fuori i corpi, l'Ascendente e il Medio Cielo dell'altro, che cadono nelle case di chi
   sta dentro, come i suoi pianeti nelle case dell'altro (cap. 8), e fra i due le linee degli
   aspetti con le sue orbite. Chi sta al centro si sceglie, perché Davison legge le case nei due

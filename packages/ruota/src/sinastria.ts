@@ -2,8 +2,9 @@
  * La bi-ruota della sinastria: un tema dentro, l'altro nell'anello esterno, e
  * al centro gli aspetti fra i due.
  *
- * **Il disegno è nostro.** Davison, *Synastry* (1983), disegna i due temi in
- * due ruote separate (pp. 252-253) e mette i contatti in tabelle (pp. 266-267,
+ * **Il disegno è nostro.** Davison, *Synastry* (1983), consiglia di mettere i
+ * pianeti dell'altro «in an outside ring round the chart» (p. 159), ma nel libro
+ * disegna i due temi in due ruote separate (pp. 252-253) e mette i contatti in tabelle (pp. 266-267,
  * 272-273); nessuno degli autori letti disegna una bi-ruota. I dati invece
  * sono tutti suoi: le linee sono i suoi interaspetti, con le sue orbite (cap.
  * 7), e i corpi di fuori cadono nelle case di dentro, che è la sua lettura dei

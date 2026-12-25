@@ -16,7 +16,7 @@ import type { RequestHandler } from './$types';
  *   sestile), disarmoniche (quadrato, opposizione) o disgiunte; e i pianeti
  *   che guardano i luminari, per segno. Il marito e la moglie di Tolomeo li
  *   assegna chi legge: qui ci sono il primo e il secondo tema.
- * - **Davison**, *Synastry* (1977), cap. 6: gli aspetti fra i punti dei due
+ * - **Davison**, *Synastry* (1983), cap. 7, p. 97: gli aspetti fra i punti dei due
  *   temi (corpi, Ascendente, Medio Cielo) e i corpi di ciascuno nelle case
  *   dell'altro. Orbite predefinite 3° ai maggiori, +2° coi luminari, 1°30' ai
  *   minori (semisestile, semiquadrato, sesquiquadrato, quinconce, con

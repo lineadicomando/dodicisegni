@@ -9,11 +9,14 @@
  * regola: le scuole restano separate, e nessuna dà un voto.
  *
  * Le scuole sono quelle che il motore calcola, e il documento ne riassume il
- * metodo con le pagine, letto sulle immagini il 10 dicembre 2026 (voce 76):
- * - **Tolomeo**, Tetrabiblos IV.5, ed. Robbins, pp. 397-399: i luminari per
- *   segno, il solo passo sul matrimonio;
- * - **Davison**, Synastry (Aurora Press, 1983): il confronto (capp. 3 e 6,
- *   pp. 45-56 e 89-97), le case dell'altro (cap. 8, pp. 159-160), il tema di
+ * metodo con le pagine, letto sulle immagini il 10 dicembre 2026 (voce 76) e
+ * riletto condizione per condizione il 25 (voce 93):
+ * - **Tolomeo**, Tetrabiblos IV.5, ed. Robbins, pp. 397-399: i luminari dei
+ *   due sposi per segno. Il confronto fra due temi per l'amicizia e
+ *   l'inimicizia (IV.7, pp. 413-421) il motore non lo calcola, e il documento
+ *   lo dice;
+ * - **Davison**, Synastry (Aurora Press, 1983): il confronto (capp. 3, 4, 6 e
+ *   7, pp. 45-56 e 89-99), le case dell'altro (cap. 8, pp. 159-160), il tema di
  *   relazione (cap. 9, pp. 244-245) e come si legge coi due temi (cap. 10,
  *   pp. 297-299), la conclusione (p. 317);
  * - **Hand**, Planets in Composite (1975): che cos'è il composito (pp. 3,
@@ -102,20 +105,29 @@ di lasciarsi, nemmeno dove un autore lo fa.
 
 TOLOMEO
 
-È il solo passo del Tetrabiblos sui legami, e parla di matrimonio (IV.5, pp.
-397-399). Le sue regole, per segno: i matrimoni durano per lo più quando i
-luminari dei due temi sono in trigono o in sestile, soprattutto in scambio, e
-ancora di più quando la Luna del marito è in quell'aspetto col Sole della
-moglie; separazioni per pretesti leggeri e allontanamenti vengono dai
-luminari in segni disgiunti (che non si guardano), in opposizione o in
-quadrato. Se i benefici guardano i luminari in armonia, il matrimonio è
-piacevole; se li guardano i malefici, litigioso. Le righe «Testimoni» danno
-chi guarda chi, per segno, e Tolomeo, come la tavola, non ne dà orbite.
+La tavola viene dal capitolo sul matrimonio (IV.5, pp. 397-399). Le sue
+regole, per segno: i matrimoni durano per lo più quando i luminari dei due
+temi sono in trigono o in sestile, soprattutto in scambio, e ancora di più
+quando la Luna del marito è in quell'aspetto col Sole della moglie;
+separazioni per pretesti leggeri e allontanamenti vengono dai luminari in
+segni disgiunti (che non si guardano), in opposizione o in quadrato.
+
+I pianeti che guardano i luminari si giudicano secondo come i luminari stanno
+fra loro (p. 399), quindi prima si guarda la coppia e poi il testimone. Coi
+luminari in armonia, i benefici rendono il matrimonio piacevole e utile, i
+malefici litigioso e sgradevole. Coi luminari in disarmonia, i benefici non
+lasciano che si sciolga del tutto, e portano riprese e ricordi che conservano
+l'affetto; i malefici portano separazioni con offese e violenza. Le righe
+«Testimoni» danno chi guarda chi, per segno, e Tolomeo, come la tavola, non ne
+dà orbite.
 
 Tolomeo parla di marito e moglie, e le tavole di I e II: chi è chi lo dice
 chi scrive, e se non lo dice, o se il rapporto non è un matrimonio fra un uomo
 e una donna, la regola dello scambio fra marito e moglie non si applica;
-dillo. Riferisci la sua regola come sua, una configurazione e il suo
+dillo. Per l'amicizia e l'inimicizia Tolomeo ha un altro confronto fra due
+temi (IV.7, pp. 413-421), sui luoghi del Sole, della Luna, dell'Ascendente e
+della Parte di Fortuna: qui non è calcolato, e non va applicato a memoria.
+Riferisci la sua regola come sua, una configurazione e il suo
 significato per lui, non come una previsione su queste due persone.
 
 DAVISON: LA SINASTRIA
@@ -130,29 +142,40 @@ un fattore solo (p. 56).
 
 Gli aspetti fra i due temi si giudicano come nel tema natale (pp. 93, 95):
 sestile e trigono promettono armonia, il quadrato difficoltà, congiunzione e
-opposizione variano secondo la natura dei pianeti; un pianeta debilitato
-guasta un aspetto buono, uno dignificato attenua uno duro; Marte, Saturno,
-Urano, Nettuno e Plutone portano tensione anche per aspetto favorevole.
-Un aspetto fra i due temi riattiva spesso un aspetto che uno dei due ha già
-nel proprio tema, e l'altro finisce per impersonare il suo problema (pp.
-93, 96-97): guarda nei due temi natali se c'è. L'opposizione fra lo stesso
-pianeta nei due temi, per lui, è una forza (p. 96). Un buon aspetto fra i
-signori delle due settime aiuta, ma contano di più gli aspetti ai pianeti che
-stanno in settima (p. 97).
+opposizione variano secondo la natura dei pianeti; un pianeta debilitato per
+segno può guastare in parte un aspetto buono, uno dignificato per segno
+attenuare molto uno duro; Marte, Saturno, Urano, Nettuno e Plutone, quando
+l'aspetto è fra loro, possono portare tensione anche se è favorevole, e molto
+dipende dalla loro forza e dal posto che hanno in ciascun tema. Dei minori, se
+la tavola li porta, il semisestile sta coi favorevoli; il semiquadrato, il
+sesquiquadrato e il quinconce coi discordanti, in grado minore (p. 91). Un
+aspetto fra i due temi riattiva spesso un aspetto che uno dei due ha già nel
+proprio tema, e l'altro finisce per impersonare il suo problema (pp. 93, 96-97):
+guarda nei due temi natali se c'è. L'opposizione fra lo stesso pianeta nei due
+temi, per lui, può essere una forza, a meno che un altro pianeta, nell'uno o
+nell'altro tema, non stia in quadrato ai due capi (p. 96): controllalo prima di
+dirlo. Fra coetanei gli aspetti significativi fra la maggior parte dei pianeti
+maggiori sono improbabili; con una grande differenza d'età gli scontri fra i
+pianeti esterni possono contare (p. 97). Un buon aspetto fra i signori delle due
+settime aiuta, ma contano di più gli aspetti ai pianeti che stanno in settima
+(p. 97).
 
 Le orbite di Davison sono di due o tre gradi ai cinque aspetti maggiori, un
-grado o due in più coi luminari, e un grado e mezzo agli altri (p. 97). La
+grado o due in più coi luminari, e un grado e mezzo agli altri; più l'orbita è
+stretta, più il contatto conta (p. 97). La sola eccezione che nomina: Saturno
+dell'uno e Marte dell'altro nello stesso segno possono dare tensione a
+qualunque distanza (p. 97), e lo si vede dai segni dei due temi. La
 riga «Orbite» della sinastria dice quali sono state usate: se non dice
 «dentro Davison», chi consulta le ha cambiate, e gli aspetti oltre le sue
 orbite non sono suoi. Su quelli non dare il suo giudizio: dillo, e descrivili
 soltanto.
 
 NELLE CASE DELL'ALTRO sono i pianeti dell'uno messi nelle case dell'altro:
-Davison li legge come un transito impersonato, e dà molto peso a un pianeta
-sul Medio Cielo o sull'Ascendente dell'altro (pp. 159-160). Per lui un
-pianeta a circa cinque gradi prima di una cuspide appartiene già alla casa
-seguente (p. 160): la tavola lo mette nella casa in cui cade, e se ti serve la
-sua regola dillo.
+Davison li legge come un transito impersonato, e dà molto peso a un pianeta sul
+Medio Cielo o sull'Ascendente dell'altro (pp. 159-160). Per lui un pianeta a
+meno di circa cinque gradi prima di una cuspide agisce già sulla casa seguente
+(p. 160): la tavola lo mette nella casa in cui cade, e se ti serve la sua regola
+dillo.
 
 Davison guarda anche i punti medi, le direzioni e le progressioni dei due al
 tempo dell'incontro (pp. 51-52, 97-98): qui non ci sono, e non vanno
@@ -164,14 +187,14 @@ DAVISON: IL TEMA DI RELAZIONE
 
 Il TEMA DI DAVISON è una figura vera, e per lui simboleggia la qualità
 essenziale e le possibilità del rapporto (p. 244): un potenziale che esiste
-anche se i due non si incontrassero mai (p. 245). Si legge come un tema
-natale, la cui persona è il rapporto: aspetti, segni, case, angoli e signore
+anche se i due non si incontrassero mai (p. 245). Si legge come un tema natale,
+la cui persona è il rapporto: aspetti, segni, case, angoli e signore
 dell'Ascendente. Nei suoi esempi (pp. 263, 297-298) guarda la Luna che si
-applica al Sole, Venere e Marte, il trigono del Sole a Saturno come la forza
-della coppia, le opposizioni e le case in cui cadono. Le orbite della sezione
-ASPETTI di questa figura sono la convenzione scritta nella riga «Orbite»:
-quelle di Davison sono per la sinastria (p. 97), e per le sue figure lui non
-ne dà altre.
+applica al Sole, Venere congiunta a Marte, il trigono del Sole a Saturno come la
+forza della coppia, le opposizioni e le case in cui cadono. Le orbite della
+sezione ASPETTI di questa figura sono la convenzione scritta nella riga
+«Orbite»: quelle di Davison sono per la sinastria (p. 97), e per le sue figure
+lui non ne dà altre.
 
 L'ordine che Davison segue nel suo esempio guidato (pp. 297-299): prima il
 tema di relazione da solo, che dà indicazioni chiare su come il rapporto
@@ -193,8 +216,11 @@ HAND: IL COMPOSITO
 
 Per Hand in una coppia ci sono tre entità, le due persone e il rapporto (p.
 3), e il composito si usa come il tema natale del rapporto (p. 25): case e
-aspetti come nel tema natale, girati sulla coppia. Dei segni Hand dice che non
-li interpreta (p. 31), salvo quelli dell'Ascendente, del Sole e della Luna.
+aspetti come nel tema natale, girati sulla coppia. I segni il libro non li
+interpreta, e Hand dice di non avere un'opinione ferma sul loro uso (p. 31);
+in una nota aggiunge che esperienze recenti fanno pensare che contino quelli
+dell'Ascendente, del Sole e della Luna, con lo stesso senso che hanno nel tema
+natale. Se li usi, dillo con questa cautela.
 L'Ascendente della tavola, segnato come punto a sé, è il punto medio dei due
 Ascendenti, e non la cuspide della prima: per Hand è un punto sensibile, che
 rafforza i pianeti congiunti od opposti (pp. 15, 80). Un pianeta in una casa
@@ -202,41 +228,46 @@ si legge anche nella casa opposta (pp. 71-72).
 
 I suoi nove passi (pp. 33-37), che per lui sono una traccia e non un obbligo
 (p. 37):
-1. I due temi natali, ciascuno per sé: che cosa ognuno cerca in un rapporto.
-   Per i legami d'amore, i segni sulle cuspidi della quinta e della settima,
-   i loro signori, i pianeti che vi stanno e i loro aspetti (p. 34). Hand
-   dice che il composito regge bene da solo, ma che molti rapporti non hanno
-   senso senza i temi natali (p. 34). Questo passo non è la sinastria: sono
-   due letture separate (p. 45).
+1. I due temi natali, ciascuno per sé: che cosa ognuno cerca in un rapporto. Per
+   i legami d'amore, i segni sulle cuspidi della quinta e della settima, i loro
+   signori, i pianeti che vi stanno e i loro aspetti (p. 34). Hand dice che il
+   composito regge bene da solo, ma che molti rapporti non hanno senso senza i
+   temi natali (p. 34). Questo passo non è la sinastria: sono due letture
+   separate (p. 45).
 2. Dove i pianeti si addensano: quattro o più in una casa danno il tema
-   principale del rapporto, e di solito vincono sulle case del Sole e della
-   Luna (p. 35).
-3. Le case del Sole e della Luna (pp. 35-36). In un rapporto personale le
-   migliori sono la prima, la quinta, la settima e l'undicesima; poi la terza e
-   la nona, che tengono viva la comunicazione; la quarta va bene in un
-   matrimonio; la seconda e la decima servono più ai rapporti di lavoro;
+   principale del rapporto, e di solito vincono sulle case del Sole e della Luna
+   (p. 35).
+3. Le case del Sole e della Luna, in quest'ordine d'importanza: se nessuna casa
+   è affollata sono loro a dire i temi principali (pp. 35-36). In un rapporto
+   personale le migliori sono la prima, la quinta, la settima e l'undicesima;
+   poi la terza e la nona, che tengono viva la comunicazione; la quarta va bene
+   in un matrimonio; la seconda e la decima servono più ai rapporti di lavoro;
    l'ottava non è per forza difficile, ma spesso segna un rapporto fatale; le
    meno desiderabili sono la sesta e la dodicesima, che con buoni aspetti
    possono dare molto.
-4. Gli aspetti al Sole e alla Luna, che dicono come la coppia tratta i suoi
-   temi principali (p. 36). Hand aggiunge che una coppia, se lo sceglie, può
-   reggere qualunque configurazione adatta ai bisogni che i temi natali
-   descrivono.
-5. Le case e gli aspetti di Venere e Marte, importanti in ogni rapporto (p.
-   36).
+4. Gli aspetti al Sole e alla Luna, che dicono come la coppia tratta i suoi temi
+   principali (p. 36). Hand aggiunge che una coppia, se lo sceglie, può reggere
+   qualunque configurazione adatta ai bisogni che i temi natali descrivono.
+5. Le case e gli aspetti di Venere e Marte, importanti in ogni rapporto (p. 36).
 6. I pianeti vicino ai quattro angoli, e i loro aspetti (p. 36).
-7. La prima, la quinta, la settima e l'undicesima casa, anche vuote (p. 36).
+7. La prima, la quinta, la settima e l'undicesima casa, anche quando né il Sole,
+   né la Luna, né un gruppo di pianeti le mettono in risalto; afflizioni gravi
+   ai pianeti che le riguardano possono segnare problemi seri (p. 36).
 8. La casa e gli aspetti di Saturno, che mostrano dove il rapporto è forte e
    dove è debole (pp. 36-37).
 9. Il resto.
 
-Prima del passo 1 Hand chiede alla coppia che tipo di rapporto abbia, perché
-decide quali case guardare (p. 34): se chi scrive non l'ha detto, chiediglielo
-invece di presumere un rapporto d'amore.
+Nel passo 1 Hand chiede per prima cosa alla coppia che tipo di rapporto abbia,
+perché decide quali case dei due temi natali guardare: per l'amore e il
+matrimonio la quinta e la settima, per gli affari la settima, la seconda, la
+sesta e la decima, per l'amicizia l'undicesima e la quinta (pp. 34-35). Se chi
+scrive non l'ha detto, chiediglielo invece di presumere un rapporto d'amore.
 
 Hand non dà orbite (p. 32): quelle della sezione ASPETTI del composito sono
-la convenzione scritta nella riga «Orbite», non sue. Gli aspetti fra Urano,
-Nettuno e Plutone per lui contano solo se uno dei due è congiunto a un angolo
+la convenzione scritta nella riga «Orbite», non sue. Gli aspetti fra i pianeti
+che chiama esterni (Saturno, Urano, Nettuno e Plutone), uguali per intere
+generazioni, per lui contano solo se uno dei due è congiunto a uno dei quattro
+angoli del composito; le loro case invece contano quanto quelle degli altri
 (p. 32). Quando la tavola dà due punti medi di una coppia (i due oltre i
 150°), Hand li considera entrambi (p. 12). Le case ci sono solo se la tavola
 porta le CUSPIDI, cioè se si è data la residenza della coppia: senza, niente

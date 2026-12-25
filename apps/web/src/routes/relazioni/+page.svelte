@@ -143,7 +143,7 @@
   <p>
     Due nascite a confronto, in due scuole tenute separate: Tolomeo guarda i luminari dei due
     temi per segno (<em>Tetrabiblos</em> IV.5), Davison gli aspetti fra tutti i punti, con orbite
-    strette che qui si possono cambiare (<em>Synastry</em>, 1977). Accanto, due figure della coppia:
+    strette che qui si possono cambiare (<em>Synastry</em>, 1983). Accanto, due figure della coppia:
     il composito dei punti medi di Hand (<em>Planets in Composite</em>, 1975) e il tema di relazione
     di Davison, il cielo del punto medio nel tempo e nel luogo delle due nascite.
   </p>
@@ -257,7 +257,8 @@
           nome={['sinastria', ...etichette, dentro === 'primo' ? 'I al centro' : 'II al centro']}
         />
         <p class="suggerimento">
-          Il disegno è nostro: Davison disegna i due temi in due ruote separate. I dati sono suoi:
+          Il disegno è nostro: Davison consiglia di mettere i pianeti dell'altro in un anello esterno
+          (p. 159), ma disegna i due temi in due ruote separate. I dati sono suoi:
           al centro gli aspetti fra i due temi con le sue orbite, e i corpi di fuori nelle case di chi
           sta dentro. I luminari di Tolomeo stanno nella loro tabella. Il disegno non porta le
           avvertenze.

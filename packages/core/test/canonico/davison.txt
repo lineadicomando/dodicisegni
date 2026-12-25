@@ -1,7 +1,7 @@
 TEMA DI DAVISON — 1971-11-15 09:45:50 (tempo medio locale, UTC+00:53:32) = 1971-11-15 08:52 UT — 41.3773N 13.3822E
 Primo tema: 1968-03-12 14:30 (Europe/Rome, UTC+01:00) — 40.8518N 14.2681E
 Secondo tema: 1975-07-20 06:15 (Europe/Rome, UTC+02:00) — 41.9028N 12.4964E
-Fonte: Ronald C. Davison, Synastry: Understanding Human Relations through Astrology (Aurora Press, 1983), cap. 9, pp. 244-248: il punto medio nel tempo (p. 246), nel luogo (p. 247) e la correzione dell'ora sul punto medio dei due Medi Cieli natali (p. 247); le case di Placido (p. 262)
+Fonte: Ronald C. Davison, Synastry: Understanding Human Relations through Astrology (Aurora Press, 1983), cap. 9, pp. 244-248: il punto medio nel tempo (p. 246), nel luogo (p. 247) e la correzione dell'ora sul punto medio dei due Medi Cieli natali (p. 247); le case di Placido (pp. 160, 261)
 Luogo medio: media aritmetica delle coordinate, 41.3773N 13.3822E
 Istante medio: 1971-11-15 09:46 tempo medio locale = 1971-11-15 08:52 UT
 Medio Cielo all'istante medio 21°58' Bil; punto medio dei Medi Cieli natali 21°55' Bil (scartato l'opposto 21°55' Ari)

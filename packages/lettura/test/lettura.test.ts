@@ -825,6 +825,19 @@ describe('il documento delle relazioni', () => {
     expect(testo).toContain('in cataloghi che qui non sono riassunti: non citarli a memoria');
   });
 
+  it('tiene le condizioni degli autori, e non solo le conclusioni (voce 93)', () => {
+    // Tolomeo, p. 399: il testimone vale secondo come stanno i luminari fra loro.
+    expect(testo).toContain('Coi luminari in disarmonia, i benefici non lasciano che si sciolga del tutto');
+    expect(testo).toContain('IV.7, pp. 413-421');
+    // Davison, pp. 95-97.
+    expect(testo).toContain('quando l\'aspetto è fra loro, possono portare tensione');
+    expect(testo).toContain('non stia in quadrato ai due capi (p. 96)');
+    // Hand, pp. 31-32 e 34-35.
+    expect(testo).toContain("di non avere un'opinione ferma sul loro uso (p. 31)");
+    expect(testo).toContain('(Saturno, Urano, Nettuno e Plutone)');
+    expect(testo).toContain("per l'amicizia l'undicesima e la quinta (pp. 34-35)");
+  });
+
   it('dice che le orbite cambiate non sono più di Davison', () => {
     expect(testo).toContain('se non dice «dentro Davison», chi consulta le ha cambiate');
     expect(testo).toContain('non sono suoi');

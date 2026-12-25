@@ -23,8 +23,9 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   Luna (la nota di Robbins dal commentatore anonimo), per segno; armonici il
  *   trigono e il sestile, disarmonici il quadrato e l'opposizione, e i segni
  *   disgiunti. E i pianeti che guardano i luminari, per segno: che cosa ne
- *   segua è giudizio.
- * - **Davison**, *Synastry* (1977), cap. 6: gli aspetti fra i punti dei due
+ *   segua è giudizio. L'altro confronto di Tolomeo fra due geniture, per
+ *   l'amicizia e l'inimicizia (IV.7, pp. 413-421), non è calcolato.
+ * - **Davison**, *Synastry* (1983), cap. 7, p. 97: gli aspetti fra i punti dei due
  *   temi entro «about two or three degrees of orb» per i cinque maggiori, «a
  *   degree or two more if the luminaries are involved», e «about a degree and
  *   a half» per i minori, che sono il semisestile, il semiquadrato, il
@@ -39,11 +40,12 @@ export const PTOLEMY_SYNASTRY_NOTE =
   'Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la ' +
   'Luna del marito in quell\'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione ' +
   'o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici ' +
-  'che guardano i luminari sono dati per segno, senza leggerli.';
+  'che guardano i luminari sono dati per segno, senza leggerli. Il confronto di IV.7 (pp. 413-421), per ' +
+  "l'amicizia e l'inimicizia, qui non è calcolato.";
 export const DAVISON_SYNASTRY_SOURCE =
-  'Ronald C. Davison, Synastry (1977), cap. 6: «not to allow more than about two or three degrees of orb for the ' +
+  'Ronald C. Davison, Synastry (Aurora Press, 1983), cap. 7, p. 97: «not to allow more than about two or three degrees of orb for the ' +
   'conjunction, sextile, square, trine and opposition adding perhaps a degree or two more if the luminaries are ' +
-  'involved. All other aspects should be within about a degree and a half»; i minori sono semisestile, ' +
+  'involved. All other aspects should be within about a degree and a half of exactitude»; i minori sono semisestile, ' +
   'semiquadrato, sesquiquadrato e quinconce';
 
 /** I predefiniti della convenzione di Davison, scelti dal proprietario dentro gli intervalli del testo. */

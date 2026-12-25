@@ -56,7 +56,7 @@ describe('la sinastria di Tolomeo (IV.5)', () => {
   });
 });
 
-describe('la sinastria di Davison (cap. 6)', () => {
+describe('la sinastria di Davison (cap. 7, p. 97)', () => {
   it('usa 3° ai maggiori, 5° coi luminari e 1°30\' ai minori, e lo dichiara', () => {
     const s = computeSynastry(
       tema({ sole: 10, marte: 100, venere: 200, saturno: 300 }),

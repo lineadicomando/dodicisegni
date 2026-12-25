@@ -111,7 +111,7 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   si rifiuta, come per Davison: scelto dal proprietario il 24 dicembre 2026); tema di Davison del suo
   *Synastry* (1983, cap. 9) e nessuna variante senza autore.
 - **I disegni delle relazioni** (voce 86, 0.58.1-0.59.0). Nessuno dei tre autori disegna una
-  bi-ruota: Davison due ruote separate e tabelle (pp. 252-253, 266-267), Hand una ruota sola del
+  bi-ruota: Davison due ruote separate e tabelle (pp. 252-253, 266-267), benché consigli l'anello esterno (p. 159), Hand una ruota sola del
   composito (Figure 4, p. 18), Tolomeo niente. Il proprietario ha scelto la bi-ruota della sinastria
   (nostra, e detta tale: solo i dati di Davison, interaspetti e case dell'altro, il centro a scelta,
   niente Tolomeo), la ruota di Davison come una natale, la ruota del composito come Hand (orientata

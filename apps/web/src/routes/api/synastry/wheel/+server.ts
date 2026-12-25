@@ -17,7 +17,7 @@ import type { RequestHandler } from './$types';
  * e al centro le linee degli aspetti di Davison fra i due, con le sue orbite.
  * I corpi di fuori cadono nelle case di dentro: è la sua lettura dei pianeti
  * nelle case dell'altro. **Il disegno è nostro**: Davison, *Synastry* (1983),
- * disegna i due temi in due ruote separate (pp. 252-253) e i contatti in
+ * consiglia l'anello esterno coi pianeti dell'altro (p. 159) ma disegna i due temi in due ruote separate (pp. 252-253) e i contatti in
  * tabelle. I luminari di Tolomeo non ci sono: sono un'altra scuola, e stanno
  * nei dati.
  *

@@ -416,7 +416,7 @@ Profezioni
 Sinastria
   --sinastria           Due temi a confronto, in due scuole: Tolomeo
                         (Tetrabiblos IV.5), i luminari per segno, e Davison
-                        (Synastry, 1977), gli aspetti fra i due temi e i corpi
+                        (Synastry, 1983), gli aspetti fra i due temi e i corpi
                         di ciascuno nelle case dell'altro. Vuole la seconda
                         nascita (--partner-*), come --composito
   --orbita-maggiori <gradi>, --orbita-luminari <gradi>, --orbita-minori <gradi>
@@ -426,8 +426,8 @@ Sinastria
                         Con --svg o --png, la bi-ruota: il tema scelto al
                         centro con le sue case (default primo), l'altro
                         nell'anello esterno, e gli aspetti di Davison fra i
-                        due. Il disegno è nostro: Davison disegna due ruote
-                        separate
+                        due. Il disegno è nostro: Davison consiglia l'anello
+                        esterno (p. 159), ma disegna due ruote separate
   --lettura             Con --sinastria, --composito o --davison, lo stesso
                         testo: i due temi, la sinastria, il composito e il
                         tema di Davison, preceduti dalle istruzioni per
