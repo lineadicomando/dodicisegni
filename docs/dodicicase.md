@@ -1,7 +1,7 @@
 # Allineare dodicicase
 
 dodicicase (progetto chiuso, `~/Progetti/it-dodicicase`) chiama il motore solo in rete, dal servizio `motore`, che si
-ricostruisce a ogni deploy di dodicisegni. **Allineato alla 0.88.0** il 25 dicembre 2026 (prova di contratto 40 su 40).
+ricostruisce a ogni deploy di dodicisegni. **Allineato alla 0.89.0** il 25 dicembre 2026 (prova di contratto 40 su 40).
 
 **Prima di un deploy che muove la seconda cifra**: build, `PORT=3187 node apps/web/build/index.js` (porta libera: `docs/lavorare.md`,
 *Compilare e avviare*), e nel repo di dodicicase `MOTORE_URL=http://localhost:3187 npm run test:contratto`. Il `motore` di produzione si ricostruisce insieme
