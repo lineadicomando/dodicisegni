@@ -13,7 +13,7 @@ dove si rilegge una voce chiusa: `docs/storia.md`.
 
 **Da dove si riprende**: nessuna voce è aperta, e niente aspetta il proprietario. Le domande su Morin rimaste senza
 risposta stanno in `docs/esaminato.md`, *Le rivoluzioni di Morin*: si cercano solo se si tocca il suo prompt. dodicicase è allineato
-alla 0.85.0, e le versioni dopo non lo riguardano (`docs/dodicicase.md`).
+alla 0.88.0 (`docs/dodicicase.md`).
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
 `docs/decisioni.md`, *I prompt per un'AI*.
