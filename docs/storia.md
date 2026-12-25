@@ -104,6 +104,7 @@ porta il nome del file.
 | 94, `94-direzioni-oltre-il-circolo-polare.md` | `d9d84bb` |
 | 93, `93-citazioni.md` | `49cbb33` |
 | 87, `87-direzioni-di-morin.md` | `01249e2` |
+| 97, `97-aspetti-ai-luoghi-di-morin.md` | `4a6bc9f` |
 
 ## Le versioni
 
@@ -120,3 +121,4 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 | Versione | Che cosa | Voce |
 |---|---|---|
 | 0.88.0 | Il prompt delle rivoluzioni di Morin dà le significazioni delle dodici case (XVII, pp. 387-389), coi significati per accidente della casa opposta, e la natura dei benefici e dei malefici coi loro aspetti (XXI, pp. 522-523) | 87 |
+| 0.89.0 | Il confronto di Morin dà gli aspetti dei sette ai cinque luoghi principali delle due figure, coi suoi orbi (XXIII.17, p. 664; XVI, p. 367); il suo prompt dà la natura benefica dei luminari e di Mercurio (XIII, pp. 294-295), le amicizie (XV, p. 348) e la qualità dell'antiscio (XVI, p. 369) | 97 |

@@ -121,11 +121,14 @@ dei quadrati del Sole e della Luna Morin le ammette appena e consiglia di farne 
 (pp. 633, 670). Non si calcolano. Il signore della rivoluzione non si calcola: Morin dà i criteri
 senza pesi (p. 664), e un totale sarebbe un peso senza autore.
 
-**Le rivoluzioni di Morin: ciò che la fonte non ha ancora risposto (25 dicembre 2026, voce 87).** Dalle letture di prova, da cercare se si
-tocca `RIVOLUZIONI_MORIN`: gli aspetti ad Ascendente, Medio Cielo e Fortuna dentro una figura, che p. 664 chiede e le tavole non hanno; se le leggi
-13 e 15-16 contino gli aspetti per segno o per grado, in quale figura si guardi la ricezione, e che valga un aspetto che diventa congiunzione; quali
-pianeti siano amici per natura (legge 20); che cosa conti come direzione che «concorda» (legge 18); l'effetto di «sotto i raggi»; il valore di
-un antiscio; la natura del Sole, della Luna e di Mercurio, che XXI, p. 522 non mette né fra i benefici né fra i malefici.
+**Le rivoluzioni di Morin: ciò che la fonte non ha ancora risposto (25 dicembre 2026, voci 87 e 97).** Dalle letture di prova, da cercare se si
+tocca `RIVOLUZIONI_MORIN`. Cercate e non trovate: in quale figura si guardi la ricezione delle leggi 15-16, e che valga un aspetto che diventa
+congiunzione; se il trigono e il quadrato al proprio luogo (legge 13) siano per segno o per grado; l'orbe di un aspetto alla Fortuna (p. 367 dice
+solo gli angoli, p. 559 solo che la ⊗ è efficace); l'effetto dello stare sotto i raggi fuori dalla combustione (la regola di p. 380 è di
+Cardano, che Morin confuta). Non ancora cercate: se «all'opposto della sua casa» (legge 13) si conti sulla casa della rivoluzione o su quella del radix; quando
+un pianeta sia «mal disposto», e in quale figura; che effetto abbia l'essere peregrino; che cosa significhi la Fortuna; quale valga, di un semisestile e un
+quinconce che un arco solo fa ai due capi di un asse; se la legge 8 segua il segno o il grado della cuspide; come si misuri la forza di una
+promessa del radix.
 
 **Le fonti scartate per la rivoluzione siderale (6 dicembre 2026).** Fagan, *A Study of the Sidereal
 Zodiac* (due articoli di *Solunars*, 1959 e 1967) tratta l'ayanamsa, e i ritorni solo di passaggio. Le

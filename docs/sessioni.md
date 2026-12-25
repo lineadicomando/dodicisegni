@@ -24,3 +24,9 @@ vecchie, in `docs/archivio/`:
 | `sessioni-25-dicembre-2026-voce-87.md` | voce 87 (Morin), dalla 0.82.0 alla 0.88.0 |
 
 Da qui in giù le sessioni nuove.
+
+- **25 dicembre 2026, voce 97, gli aspetti ai cinque luoghi di Morin; la 0.89.0.** La voce 87 li aveva lasciati fuori, con le domande delle sue letture di
+  prova. L'orbe agli angoli era già nella pagina letta (p. 367: «idemque censendum de aspectibus»). Quattro domande avevano risposta in libri che la 87 non aveva
+  aperto: XIII, dove nessun pianeta è indifferente e i luminari e Mercurio sono benefici, che il prompt vietava di dire; XV.14, le amicizie; XVI.15, l'antiscio; e la
+  legge 18 stessa. Una lettura di prova della solare ha usato aspetti e amicizie con le pagine giuste, e ha corretto il prompt: la Luna alla Fortuna ripete il Sole
+  all'Ascendente solo entro i 12° del suo orbe, e nella solare gli aspetti del Sole agli angoli stanno in due tavole. Le domande nuove sono in `docs/esaminato.md`.

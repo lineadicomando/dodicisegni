@@ -871,7 +871,7 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         'risultato è astronomico: non dire che cosa porterà l\'anno o il mese. Se chi scrive vuole un ' +
         'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione. Con ' +
         'school=morin, solo se chi scrive nomina Morin, al posto delle aggiunte di Lilly c\'è il confronto fra le ' +
-        'due figure del libro XXIII, coi signori dei luoghi principali e la triplicità di Morin (XV.7), che non è quella ' +
+        'due figure del libro XXIII, coi signori dei luoghi principali, gli aspetti che ricevono e la triplicità di Morin (XV.7), che non è quella ' +
         'di Lilly: chi sia il signore della rivoluzione non lo dice; e il moto, la combustione e l\'orientalità dei sette, con le ' +
         'soglie di Morin; i luoghi e gli aspetti radicali completi secondo i suoi orbi, e a parte semisestile e quinconce entro 2°. E, con directions_date, dove sono arrivati per direzione i significatori ' +
         'della rivoluzione e quali direzioni si compiono quel giorno (capp. XV-XVI). La lunare di Morin si giudica con la solare in ' +

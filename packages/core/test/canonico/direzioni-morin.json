@@ -1591,6 +1591,7 @@
         "principalPlaces": {
           "source": "Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345",
           "peregrineSource": "Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno",
+          "aspectsSource": "Morin, Astrologia Gallica (1661): gli aspetti dei sette della stessa figura, che XXIII.17, p. 664 chiede; al Sole e alla Luna quelli completi, con l'arco negli orbi di virtù di tutti e due i pianeti, all'Ascendente e al Medio Cielo quelli nell'orbe del pianeta (XVI, sez. I, cap. XIV, p. 367); semisestile e quinconce entro 2° (p. 368). Per la Fortuna Morin non dice un orbe: qui vale quello del pianeta, come agli angoli. Archi in longitudine, del luogo meno il punto dove cade l'aspetto; Morin misura sul circolo massimo",
           "revolution": {
             "sect": "diurna",
             "places": [
@@ -1622,6 +1623,13 @@
                     "house": 7,
                     "aboveEarth": true
                   }
+                ],
+                "aspects": [
+                  {
+                    "body": "giove",
+                    "aspect": "trigono",
+                    "arc": 6.9543885700335295
+                  }
                 ]
               },
               {
@@ -1652,6 +1660,28 @@
                     "house": 8,
                     "aboveEarth": true
                   }
+                ],
+                "aspects": [
+                  {
+                    "body": "venere",
+                    "aspect": "quadrato",
+                    "arc": -2.1891263688989397
+                  },
+                  {
+                    "body": "saturno",
+                    "aspect": "quadrato",
+                    "arc": 2.3580362825003363
+                  },
+                  {
+                    "body": "marte",
+                    "aspect": "sestile",
+                    "arc": -2.411294745375244
+                  },
+                  {
+                    "body": "mercurio",
+                    "aspect": "sestile",
+                    "arc": -6.438433725086952
+                  }
                 ]
               },
               {
@@ -1680,6 +1710,13 @@
                     "inTrigon": false,
                     "house": 11,
                     "aboveEarth": true
+                  }
+                ],
+                "aspects": [
+                  {
+                    "body": "luna",
+                    "aspect": "trigono",
+                    "arc": -7.112235282546294
                   }
                 ]
               },
@@ -1711,6 +1748,18 @@
                     "house": 8,
                     "aboveEarth": true
                   }
+                ],
+                "aspects": [
+                  {
+                    "body": "sole",
+                    "aspect": "sestile",
+                    "arc": -0.11750868607680331
+                  },
+                  {
+                    "body": "giove",
+                    "aspect": "sestile",
+                    "arc": 6.836879883956669
+                  }
                 ]
               },
               {
@@ -1739,6 +1788,28 @@
                     "inTrigon": false,
                     "house": 7,
                     "aboveEarth": true
+                  }
+                ],
+                "aspects": [
+                  {
+                    "body": "mercurio",
+                    "aspect": "quadrato",
+                    "arc": -0.10156288194565377
+                  },
+                  {
+                    "body": "marte",
+                    "aspect": "quadrato",
+                    "arc": 3.9255760977660543
+                  },
+                  {
+                    "body": "venere",
+                    "aspect": "sestile",
+                    "arc": 4.147744474242344
+                  },
+                  {
+                    "body": "sole",
+                    "aspect": "quadrato",
+                    "arc": -10.21402303117111
                   }
                 ]
               }
@@ -1782,6 +1853,13 @@
                     "house": 9,
                     "aboveEarth": true
                   }
+                ],
+                "aspects": [
+                  {
+                    "body": "luna",
+                    "aspect": "quinconce",
+                    "arc": -0.8405176318001395
+                  }
                 ]
               },
               {
@@ -1811,6 +1889,33 @@
                     "house": 1,
                     "aboveEarth": false
                   }
+                ],
+                "aspects": [
+                  {
+                    "body": "sole",
+                    "aspect": "quinconce",
+                    "arc": 0.8405176318001111
+                  },
+                  {
+                    "body": "mercurio",
+                    "aspect": "opposizione",
+                    "arc": -1.6323264486752578
+                  },
+                  {
+                    "body": "venere",
+                    "aspect": "opposizione",
+                    "arc": -3.416223674396292
+                  },
+                  {
+                    "body": "marte",
+                    "aspect": "trigono",
+                    "arc": 4.361335416615873
+                  },
+                  {
+                    "body": "giove",
+                    "aspect": "congiunzione",
+                    "arc": -5.355978732028348
+                  }
                 ]
               },
               {
@@ -1839,6 +1944,13 @@
                     "inTrigon": true,
                     "house": 1,
                     "aboveEarth": false
+                  }
+                ],
+                "aspects": [
+                  {
+                    "body": "saturno",
+                    "aspect": "trigono",
+                    "arc": -1.9329238819249213
                   }
                 ]
               },
@@ -1870,6 +1982,28 @@
                     "house": 1,
                     "aboveEarth": false
                   }
+                ],
+                "aspects": [
+                  {
+                    "body": "giove",
+                    "aspect": "trigono",
+                    "arc": 0.829860610677315
+                  },
+                  {
+                    "body": "venere",
+                    "aspect": "sestile",
+                    "arc": 2.7696156683093704
+                  },
+                  {
+                    "body": "mercurio",
+                    "aspect": "sestile",
+                    "arc": 4.553512894030405
+                  },
+                  {
+                    "body": "luna",
+                    "aspect": "trigono",
+                    "arc": 6.185839342705634
+                  }
                 ]
               },
               {
@@ -1899,6 +2033,18 @@
                     "inTrigon": false,
                     "house": 7,
                     "aboveEarth": true
+                  }
+                ],
+                "aspects": [
+                  {
+                    "body": "saturno",
+                    "aspect": "quadrato",
+                    "arc": -1.0924062501247818
+                  },
+                  {
+                    "body": "sole",
+                    "aspect": "sestile",
+                    "arc": -10.701669867919179
                   }
                 ]
               }

@@ -135,20 +135,21 @@ LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)
 
 I LUOGHI PRINCIPALI E I LORO SIGNORI (Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345)
 Nella rivoluzione (figura diurna):
-Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (nel trigono, casa 11, sopra), di notte Luna (fuori, casa 5, sotto), partecipe Marte (nel trigono, casa 7, sopra)
-Luna    5°30' Cap   domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 8, sopra), partecipe Venere (fuori, casa 8, sopra)
-ASC     29°27' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 7, sopra), di notte Marte (fuori, casa 7, sopra), partecipe Giove (fuori, casa 11, sopra)
-MC      23°40' Tor  domicilio Venere | esaltazione Luna | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 8, sopra), partecipe Venere (fuori, casa 8, sopra)
-Fortuna 12°54' Gem  domicilio Mercurio | esaltazione nessuna | triplicità: di giorno Saturno (fuori, casa 8, sopra), di notte Venere (fuori, casa 8, sopra), partecipe Mercurio (fuori, casa 7, sopra)
+Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (nel trigono, casa 11, sopra), di notte Luna (fuori, casa 5, sotto), partecipe Marte (nel trigono, casa 7, sopra) | aspetti: Giove trigono +6°57'
+Luna    5°30' Cap   domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 8, sopra), partecipe Venere (fuori, casa 8, sopra) | aspetti: Venere quadrato -2°11', Saturno quadrato +2°21', Marte sestile -2°25', Mercurio sestile -6°26'
+ASC     29°27' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 7, sopra), di notte Marte (fuori, casa 7, sopra), partecipe Giove (fuori, casa 11, sopra) | aspetti: Luna trigono -6°03'
+MC      23°40' Tor  domicilio Venere | esaltazione Luna | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 8, sopra), partecipe Venere (fuori, casa 8, sopra) | aspetti: Sole sestile +1°37'
+Fortuna 12°54' Gem  domicilio Mercurio | esaltazione nessuna | triplicità: di giorno Saturno (fuori, casa 8, sopra), di notte Venere (fuori, casa 8, sopra), partecipe Mercurio (fuori, casa 7, sopra) | aspetti: Mercurio quadrato +0°58', Marte quadrato +5°00', Venere sestile +5°13', Sole quadrato -9°09'
 Peregrini: Sole, Luna, Mercurio, Venere, Saturno
 Nel radix (figura diurna):
-Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 1, sotto), di notte Luna (fuori, casa 1, sotto), partecipe Marte (fuori, casa 9, sopra)
-Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
-ASC     10°30' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
-MC      29°04' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
-Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 9, sopra), partecipe Venere (fuori, casa 7, sopra)
+Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 1, sotto), di notte Luna (fuori, casa 1, sotto), partecipe Marte (fuori, casa 9, sopra) | aspetti: Luna quinconce -0°50'
+Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto) | aspetti: Sole quinconce +0°50', Mercurio opposizione -1°38', Venere opposizione -3°25', Marte trigono +4°22', Giove congiunzione -5°21'
+ASC     10°30' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto) | aspetti: Saturno trigono -1°56'
+MC      29°04' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto) | aspetti: Giove trigono +0°50', Venere sestile +2°46', Mercurio sestile +4°33', Luna trigono +6°11'
+Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 9, sopra), partecipe Venere (fuori, casa 7, sopra) | aspetti: Saturno quadrato -1°06', Sole sestile -10°42'
 Peregrini: Sole, Luna, Saturno
 Peregrino: Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno.
+Aspetti: Morin, Astrologia Gallica (1661): gli aspetti dei sette della stessa figura, che XXIII.17, p. 664 chiede; al Sole e alla Luna quelli completi, con l'arco negli orbi di virtù di tutti e due i pianeti, all'Ascendente e al Medio Cielo quelli nell'orbe del pianeta (XVI, sez. I, cap. XIV, p. 367); semisestile e quinconce entro 2° (p. 368). Per la Fortuna Morin non dice un orbe: qui vale quello del pianeta, come agli angoli. Archi in longitudine, del luogo meno il punto dove cade l'aspetto; Morin misura sul circolo massimo.
 
 IL MOTO E IL SOLE (Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425))
 Nella rivoluzione:
@@ -306,20 +307,21 @@ LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)
 
 I LUOGHI PRINCIPALI E I LORO SIGNORI (Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345)
 Nella rivoluzione (figura notturna):
-Sole    10°24' Sco  domicilio Marte | esaltazione nessuna | triplicità: di giorno Giove (fuori, casa 2, sotto), di notte Luna (fuori, casa 2, sotto), partecipe Marte (fuori, casa 2, sotto)
-Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 5, sotto), di notte Marte (nel trigono, casa 2, sotto), partecipe Giove (nel trigono, casa 2, sotto)
-ASC     14°01' Can  domicilio Luna | esaltazione Giove | triplicità: di giorno Giove (fuori, casa 2, sotto), di notte Luna (fuori, casa 2, sotto), partecipe Marte (fuori, casa 2, sotto)
-MC      22°34' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 2, sotto), di notte Luna (fuori, casa 2, sotto), partecipe Marte (fuori, casa 2, sotto)
-Fortuna 26°30' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 5, sotto), di notte Marte (nel trigono, casa 2, sotto), partecipe Giove (nel trigono, casa 2, sotto)
+Sole    10°24' Sco  domicilio Marte | esaltazione nessuna | triplicità: di giorno Giove (fuori, casa 2, sotto), di notte Luna (fuori, casa 2, sotto), partecipe Marte (fuori, casa 2, sotto) | aspetti: Saturno quinconce +1°14', Mercurio congiunzione -4°04'
+Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 5, sotto), di notte Marte (nel trigono, casa 2, sotto), partecipe Giove (nel trigono, casa 2, sotto) | aspetti: Giove congiunzione -1°39', Venere sestile -2°30', Marte congiunzione +3°21'
+ASC     14°01' Can  domicilio Luna | esaltazione Giove | triplicità: di giorno Giove (fuori, casa 2, sotto), di notte Luna (fuori, casa 2, sotto), partecipe Marte (fuori, casa 2, sotto) | aspetti: Mercurio trigono -0°27', Sole trigono +3°37', Saturno quadrato +4°51', Venere quadrato -11°22'
+MC      22°34' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 2, sotto), di notte Luna (fuori, casa 2, sotto), partecipe Marte (fuori, casa 2, sotto) | aspetti: Luna quinconce -0°19', Giove quinconce -1°58', Sole trigono +12°10'
+Fortuna 26°30' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 5, sotto), di notte Marte (nel trigono, casa 2, sotto), partecipe Giove (nel trigono, casa 2, sotto) | aspetti: Venere opposizione +1°06', Giove trigono +1°57', Luna trigono +3°37', Sole opposizione -13°55'
 Peregrini: Sole, Luna, Mercurio, Saturno
 Nel radix (figura diurna):
-Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 1, sotto), di notte Luna (fuori, casa 1, sotto), partecipe Marte (fuori, casa 9, sopra)
-Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
-ASC     10°30' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
-MC      29°04' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
-Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 9, sopra), partecipe Venere (fuori, casa 7, sopra)
+Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 1, sotto), di notte Luna (fuori, casa 1, sotto), partecipe Marte (fuori, casa 9, sopra) | aspetti: Luna quinconce -0°50'
+Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto) | aspetti: Sole quinconce +0°50', Mercurio opposizione -1°38', Venere opposizione -3°25', Marte trigono +4°22', Giove congiunzione -5°21'
+ASC     10°30' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto) | aspetti: Saturno trigono -1°56'
+MC      29°04' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto) | aspetti: Giove trigono +0°50', Venere sestile +2°46', Mercurio sestile +4°33', Luna trigono +6°11'
+Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 9, sopra), partecipe Venere (fuori, casa 7, sopra) | aspetti: Saturno quadrato -1°06', Sole sestile -10°42'
 Peregrini: Sole, Luna, Saturno
 Peregrino: Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno.
+Aspetti: Morin, Astrologia Gallica (1661): gli aspetti dei sette della stessa figura, che XXIII.17, p. 664 chiede; al Sole e alla Luna quelli completi, con l'arco negli orbi di virtù di tutti e due i pianeti, all'Ascendente e al Medio Cielo quelli nell'orbe del pianeta (XVI, sez. I, cap. XIV, p. 367); semisestile e quinconce entro 2° (p. 368). Per la Fortuna Morin non dice un orbe: qui vale quello del pianeta, come agli angoli. Archi in longitudine, del luogo meno il punto dove cade l'aspetto; Morin misura sul circolo massimo.
 
 IL MOTO E IL SOLE (Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425))
 Nella rivoluzione:

@@ -24,6 +24,8 @@
  * cinque punte dei suoi esempi è il quinconce, e il quintile lo rifiuta. **Le case e la
  * natura dei pianeti** (0.88.0) dal XVII, capp. V-VI (pp. 387-389), e dal XXI, cap. X (pp.
  * 522-523): senza, un modello le metteva a memoria, con le malattie nella sesta.
+ * **Le amicizie, gli antisci e la natura dei luminari e di Mercurio** (voce 97, 0.89.0)
+ * dal XV, cap. XIV (p. 348), dal XVI, cap. XV (pp. 368-369), e dal XIII (pp. 294-295).
  *
  * **Le direzioni di Morin** (voce 87, libro XXII) ci sono con l'ora: quelle
  * della nascita che si compiono nell'anno, che per lui la solare deve
@@ -106,8 +108,10 @@ Nelle tavole ci sono cose che non sono di Morin, e che non usi:
   quella che si fa con la Luna e il Sole del radix (p. 607);
 - Urano, Nettuno, Plutone e i Nodi: Morin confronta i sette pianeti;
 - le orbite della sezione ASPETTI, che sono moderne: un aspetto dentro una
-  figura (leggi 15-16) misuralo con gli orbi di Morin qui sopra. Uno che quella
-  sezione non elenca, perché la sua orbita è più stretta, non aggiungerlo; di'
+  figura (leggi 15-16) misuralo con gli orbi di Morin qui sopra. Quelli al Sole, alla
+  Luna, all'Ascendente, al Medio Cielo e alla Fortuna prendili invece dalla sezione I
+  LUOGHI PRINCIPALI E I LORO SIGNORI, che li dà tutti già misurati così. Fra gli altri pianeti, uno che ASPETTI
+  non elenca, perché la sua orbita è più stretta, non aggiungerlo; di'
   una volta che gli aspetti larghi che Morin ammetterebbe possono mancare, e così
   il semisestile e il quinconce, se la sezione non li ha. Se ha quintile, biquintile,
   semiquadrato o sesquiquadrato non usarli: per Morin, fuori dalla divisione del
@@ -129,7 +133,9 @@ lunare, nell'anno della solare in corso (libro XXII). In ogni riga il primo term
 cioè la cosa della vita toccata, secondo la casa di cui è cuspide o la
 determinazione del pianeta nel radix; il secondo è il promittore, il pianeta
 che agisce, con il suo aspetto o antiscio (pp. 537-541); con la latitudine un
-pianeta ha due antisci, i punti dell'eclittica con la sua declinazione (p. 368). Fra due pianeti chi
+pianeta ha due antisci, i punti dell'eclittica con la sua declinazione (p. 368). L'antiscio
+non è buono o cattivo di suo come un aspetto: segue sempre la qualità del pianeta, buono
+quello di un benefico e cattivo quello di un malefico (p. 369). Fra due pianeti chi
 sia il promittore lo decidi tu dal giudizio (p. 543), e lo dici. «Con lat.» e
 «senza lat.» sono due modi della stessa direzione: Morin guarda sempre tutti e
 due, li confronta con la solare, e si fida di più di quello con la latitudine
@@ -176,8 +182,11 @@ cosa parla la regola, e nella lettura valgono i LIMITI in fondo: un pianeta nell
 leggilo per le ricchezze, che la casa significa per accidente, e di' una volta che
 il resto di quella casa in questa lettura non si giudica.
 
-Per natura sono benefici Giove e Venere, malefici Saturno e Marte (libro XXI, p. 522). Del
-Sole, della Luna e di Mercurio quel passo non dice né l'uno né l'altro: non attribuirglielo.
+Per natura sono benefici Giove e Venere, malefici Saturno e Marte (libro XXI, p. 522).
+Anche il Sole, la Luna e Mercurio per Morin sono benefici per influenza (libro XIII, p. 295),
+contro i più che li dicono ambigui: nessun pianeta per natura è indifferente (p. 294).
+Dove sembrano malefici, dice, la causa è la mescolanza con Saturno o Marte o un altro
+accidente; di Mercurio aggiunge che per le qualità elementali tende un poco al malefico (p. 294).
 Il benefico coi suoi aspetti buoni dà il bene facilmente e in abbondanza, coi cattivi
 porta solo difficoltà e impedimenti da superare; il malefico coi cattivi nuoce molto, coi buoni dà
 un bene che si acquista fra le difficoltà (pp. 522-523). Se il benefico è mal disposto
@@ -186,6 +195,19 @@ malefico, nuocciono anche i buoni. Un malefico che governa il luogo guardato, se
 casa è buona, fa bene anche col cattivo, ma con violenza. Un elenco delle case buone quel passo non
 lo dà; cattive per la vita sono l'ottava e la dodicesima (libro XVI, p. 365). L'aspetto agisce di più per la casa dove il pianeta sta che per
 quella che governa (p. 522), e di più se si applica che se si separa (p. 523).
+
+Amici e nemici (libro XV, p. 348), che le leggi 14 e 20 chiedono. Amici: il Sole e Giove
+per la vita e gli onori; Giove e Venere per la fortuna, le ricchezze, i figli e gli amici;
+Venere e la Luna per il matrimonio e l'amore; Giove e Saturno per la prudenza e le cose
+grandi; Saturno e Mercurio per la profondità dell'ingegno; Marte e Mercurio per la
+diligenza; e, per i domicili in buon aspetto, Marte e il Sole, Giove e la Luna.
+Nemici: Saturno col Sole, con la Luna, con Venere e con Marte; Marte con Venere, col Sole e con la
+Luna; Giove con Mercurio; la Luna con Mercurio per l'incostanza, Marte con Mercurio per la
+frode. In somma Saturno e Marte sono quasi in tutto nemici del Sole e della Luna, e Giove è il loro
+più grande amico. La stessa coppia può essere amica per una cosa e nemica per un'altra: in
+un tema non si dice prima di aver visto se i due sono determinati alla stessa cosa, e
+quale: nel radix per la legge 14, nella rivoluzione per la legge 20. Se una coppia è amica e
+nemica insieme e la determinazione non sceglie, dille tutte e due. Una coppia che qui non c'è non dirla né amica né nemica.
 
 UN AVVISO
 
@@ -271,7 +293,10 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    casa della rivoluzione dove cade quel luogo; sul suo aspetto
    radicale è fortunato o no secondo la specie dell'aspetto e la natura del
    pianeta che guarda. Le stesse cose si guardano per gli aspetti del radix che
-   si ripetono o si rovesciano nella rivoluzione (leggi 15-16). Un aspetto
+   si ripetono o si rovesciano nella rivoluzione (leggi 15-16). Un aspetto per Morin si
+   conta per grado, negli orbi detti sopra (p. 367); il segno e la casa bastano da soli solo dove la
+   legge 13 li nomina, nel ritorno e nell'opposto. In quale delle due figure si guardi la ricezione, e che
+   valga un aspetto che diventa congiunzione, non lo dice: se ti serve, di' che la scelta è tua. Un aspetto
    cattivo che si ripete è molto male senza ricezione per domicilio o
    esaltazione, meno con la ricezione; se da cattivo diventa buono, senza
    ricezione non giova. Se da buono diventa cattivo, nuoce senza ricezione; con
@@ -291,7 +316,7 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
 6. Il dispositore e lo stato (leggi 17 e 20, p. 668; cap. XIX, sesto e
    settimo). Il «dispositore» è il signore del segno che il pianeta occupa,
    nella rivoluzione e nel radix, e come il pianeta sta con lui: se sono due
-   diversi il giudizio è più oscuro, e si guarda se fra loro sono amici o nemici
+   diversi il giudizio è più oscuro, e si guarda se i due dispositori sono fra loro amici o nemici
    per natura, aspetto e determinazione nella rivoluzione (legge 20). Lo stato celeste uguale o contrario fra le due
    figure: domicilio, esaltazione, esilio, caduta (DIGNITÀ), peregrino o no (I
    LUOGHI PRINCIPALI E I LORO SIGNORI), moto diretto o
@@ -302,8 +327,9 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    Morin nega agli antichi che la combustione tolga al pianeta la sua influenza
    (pp. 380-383): agisce ancora secondo natura, segno, casa e dominio, ma le cose
    che significa restano in gran parte nascoste (p. 383). Non scrivere dunque che un
-   pianeta combusto è annullato. «Sotto i raggi» è oltre quel termine ma entro 18°: qui
-   non c'è che effetto Morin gli dia, e non attribuirgliene uno. Se la distanza è a
+   pianeta combusto è annullato. «Sotto i raggi» è oltre quel termine ma entro 18°: la
+   legge 17 mette l'essere libero dai raggi fra le condizioni di uno stato buono (p. 668), e di più
+   Morin non ne dice: non attribuirgli un altro effetto. Se la distanza è a
    pochi primi dal termine, dillo. L'orientale rende le cose più illustri e visibili
    dell'occidentale (pp. 424-425) e ne affretta gli effetti, l'occidentale li
    ritarda (p. 652), ma non è sempre un bene: dipende dalla natura e dallo stato
@@ -320,7 +346,8 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    pianeta determinato alla stessa cosa nel radix e nella rivoluzione, o due
    pianeti determinati alla stessa cosa nel radix che nella rivoluzione si
    congiungono o si guardano con un aspetto conforme: per Morin l'effetto è
-   certo se una direzione concorda, e senza direzione è poco o niente (legge 18).
+   certo se una direzione concorda, e senza direzione è poco o niente (legge 18). Concorda
+   la direzione di quel pianeta, o un'altra di significato simile o congruo (p. 668).
    Cerca la direzione che concorda nella tavola DIREZIONI PRIMARIE (MORIN); se
    non c'è, o se manca la tavola, di' che cosa è disposto, non che è certo. E
    anche quando c'è, «certo» è la parola di Morin, non la tua. La stessa casa nelle due figure, per esempio la decima
@@ -349,10 +376,19 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    Medio Cielo e la Fortuna, o la maggior parte di loro; col Sole radicale nel
    Leone è il Sole stesso (p. 665). La sezione I LUOGHI PRINCIPALI E I LORO
    SIGNORI dà, per ognuno dei cinque luoghi delle due figure, il signore del
-   domicilio, quello dell'esaltazione e i tre della triplicità. Degli aspetti a
-   quei luoghi la sezione ASPETTI ha solo quelli al Sole e alla Luna; quelli
-   all'Ascendente, al Medio Cielo e alla Fortuna non ci sono: non aggiungerli, e
-   di' che al giudizio mancano. L'ordine «di giorno, di notte,
+   domicilio, quello dell'esaltazione e i tre della triplicità, e in fondo alla
+   riga gli «aspetti» che il luogo riceve dai pianeti della stessa figura, dal più
+   stretto. Al Sole e alla Luna sono quelli completi; all'Ascendente e al Medio Cielo vale l'orbe
+   del solo pianeta (libro XVI, p. 367), e così alla Fortuna, per la quale però Morin
+   un orbe non lo dice: se vi appoggi qualcosa, dillo. Dove è scritto «nessuno» non
+   aggiungerne. L'arco si legge come nel confronto, ma qui chi getta l'aspetto è un pianeta della
+   stessa figura. L'aspetto della Luna alla Fortuna ripete quello del Sole
+   all'Ascendente, con lo stesso arco, perché la Fortuna è costruita così: non sono due
+   conferme, e se l'arco supera i 12° della Luna resta scritto solo quello del Sole. Quello
+   fra il Sole e la Luna sta in due righe, ed è uno solo. Nella solare il Sole è allo stesso
+   luogo nelle due figure: i suoi aspetti agli angoli stanno qui e fra i «contatti» del
+   confronto, e contano una volta (nella lunare così la Luna). Un aspetto a un luogo
+   che il pianeta non governa conta anch'esso per la forza (p. 664), ma quanto Morin non lo dice. L'ordine «di giorno, di notte,
    partecipe» non è una graduatoria. Per scegliere fra i tre Morin guarda (libro
    XV, p. 345): chi è nel trigono prima di chi è fuori; chi è sopra la Terra
    prima di chi è sotto; di giorno il diurno e di notte il notturno, se è sopra

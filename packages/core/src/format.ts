@@ -360,6 +360,7 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
           ...luoghiPrincipali('Nella rivoluzione', morin.principalPlaces.revolution),
           ...luoghiPrincipali('Nel radix', morin.principalPlaces.radix),
           `Peregrino: ${morin.principalPlaces.peregrineSource}.`,
+          `Aspetti: ${morin.principalPlaces.aspectsSource}.`,
         ]
       : []),
     '',
@@ -404,7 +405,8 @@ function luoghiPrincipali(titolo: string, figura: MorinPrincipalPlaces): string[
               `${RUOLO_TRIPLICITA[s.role]} ${bodyName(s.body)} (${s.inTrigon ? 'nel trigono' : 'fuori'}, casa ${s.house}, ` +
               `${s.aboveEarth ? 'sopra' : 'sotto'})`,
           )
-          .join(', '),
+          .join(', ') +
+        ` | aspetti: ${luogo.aspects.map((a) => `${bodyName(a.body)} ${a.aspect} ${formatArc(a.arc)}`).join(', ') || 'nessuno'}`,
     ),
     `Peregrini: ${figura.peregrine.map(bodyName).join(', ') || 'nessuno'}`,
   ];

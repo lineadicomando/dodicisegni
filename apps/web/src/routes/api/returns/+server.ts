@@ -50,7 +50,7 @@ import type { RequestHandler } from './$types';
  *   367, e, in `minors`, i semisestili e quinconci radicali entro 2°, XVI, pp.
  *   352-353 e 367-368, i dispositori; `principalPlaces`: sui cinque luoghi principali delle due
  *   figure i signori del domicilio, dell'esaltazione e della triplicità di
- *   Morin, XV.7, e i peregrini; `celestialStates`: nelle due figure il moto
+ *   Morin, XV.7, gli aspetti che ricevono (`aspects`, negli orbi di XVI, p. 367) e i peregrini; `celestialStates`: nelle due figure il moto
  *   dei sette in gradi al giorno, la combustione coi termini di Morin, XVI, p.
  *   379, e l'orientalità), e niente di Lilly. Solo con l'ora di nascita.
  * - `directionsOn`, solo con `returnSchool=morin`: un giorno `YYYY-MM-DD`

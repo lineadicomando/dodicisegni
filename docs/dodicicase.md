@@ -17,6 +17,7 @@ di Lilly; le profezioni di Lilly con le dirette; le direzioni primarie di Lilly,
 - le rivoluzioni lunari, quelle di Morin (`returnSchool=morin`, `directionsOn`, `solar…`) e la siderale di Bradley;
 - `school=morin` su `/api/directions`; Valente su `/api/profections`;
 - nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il cartiglio della figura;
+- gli `aspects` dei luoghi principali di Morin (0.89.0), un campo in più che non lo riguarda finché non usa quelle rivoluzioni;
 - i prompt per un'AI di `lettura` e quelli MCP: dodicicase ha i suoi.
 
 Quando una versione cambia o aggiunge qualcosa che lo riguarda si scrive qui, e a che versione è l'allineamento. Il conto versione per versione fino

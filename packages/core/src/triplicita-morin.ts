@@ -1,3 +1,4 @@
+import { morinPlaceAspects } from './aspetti-morin.js';
 import { SIGN_ELEMENT, ZODIAC_SIGNS } from './constants.js';
 import { DOMICILES, domicileLord, exaltationOf } from './dignita.js';
 import { houseOf } from './houses.js';
@@ -62,7 +63,7 @@ export function isMorinPeregrine(body: BodyId, sign: ZodiacSign): boolean {
 }
 
 /**
- * I cinque luoghi principali di una figura coi loro signori. `fortune` è la ⊗ di
+ * I cinque luoghi principali di una figura coi loro signori e gli aspetti che ricevono. `fortune` è la ⊗ di
  * Morin della stessa figura. Vuole gli angoli e le dodici case.
  */
 export function morinPrincipalPlaces(
@@ -81,7 +82,7 @@ export function morinPrincipalPlaces(
     return [{ body: id, role, inTrigon: SIGN_ELEMENT[signOf(body.longitude)] === element, house, aboveEarth: house >= 7 }];
   };
 
-  const place = (id: MorinPrincipalPlace['id'], longitude: number): MorinPrincipalPlace => {
+  const place = (id: MorinPrincipalPlace['id'], longitude: number, own?: BodyId): MorinPrincipalPlace => {
     const sign = signOf(longitude);
     const element = SIGN_ELEMENT[sign];
     const { diurno, notturno, partecipe } = morinTriplicityLords(sign);
@@ -97,14 +98,15 @@ export function morinPrincipalPlaces(
         ...lord(notturno, 'notturno', element),
         ...lord(partecipe, 'partecipe', element),
       ],
+      aspects: morinPlaceAspects(longitude, bodies, own),
     };
   };
 
   return {
     sect: chart.sect,
     places: [
-      place('sole', sole.longitude),
-      place('luna', luna.longitude),
+      place('sole', sole.longitude, 'sole'),
+      place('luna', luna.longitude, 'luna'),
       place('ascendente', chart.angles.ascendant),
       place('medio-cielo', chart.angles.midheaven),
       place('fortuna', fortune),

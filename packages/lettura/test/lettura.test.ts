@@ -703,7 +703,7 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).not.toContain('la soglia è tua');
     expect(testo).not.toContain('non stimarl');
     // Dalla lettura di prova: che cosa non si supplisce.
-    expect(testo).toContain('non c\'è che effetto Morin gli dia, e non attribuirgliene uno');
+    expect(testo).toContain('l\'essere libero dai raggi fra le condizioni di uno stato buono (p. 668)');
     expect(testo).toContain('tu non chiamarla orientale né occidentale');
     expect(testo).toContain('La tavola elenca solo i completi');
     expect(testo).not.toContain('la tavola non lo dice');
@@ -727,14 +727,30 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).toContain('il resto di quella casa in questa lettura non si giudica');
   });
 
+  it('spiega gli aspetti ai cinque luoghi, e che cosa vi si conta due volte (voce 97, XXIII.17 e XVI.14)', () => {
+    expect(testo).toContain('gli «aspetti» che il luogo riceve dai pianeti della stessa figura');
+    expect(testo).toContain('per la quale però Morin un orbe non lo dice');
+    expect(testo).toContain("L'aspetto della Luna alla Fortuna ripete quello del Sole all'Ascendente");
+    expect(testo).toContain('se l\'arco supera i 12° della Luna resta scritto solo quello del Sole');
+    expect(testo).not.toContain('al giudizio mancano');
+  });
+
+  it('dà la natura dei luminari e di Mercurio, le amicizie e gli antisci (voce 97, XIII, XV.14 e XVI.15)', () => {
+    expect(testo).toContain('Anche il Sole, la Luna e Mercurio per Morin sono benefici per influenza (libro XIII, p. 295)');
+    expect(testo).not.toContain('non attribuirglielo');
+    expect(testo).toContain('Amici e nemici (libro XV, p. 348)');
+    expect(testo).toContain('Una coppia che qui non c\'è non dirla né amica né nemica');
+    expect(testo).toContain('segue sempre la qualità del pianeta');
+    expect(testo).toContain("Concorda la direzione di quel pianeta, o un'altra di significato simile o congruo (p. 668)");
+  });
+
   it('rimanda alla triplicità di Morin, e vieta quelle che rifiuta (voce 87, XV.6-9)', () => {
-    expect(testo.match(/I LUOGHI PRINCIPALI E I LORO SIGNORI/g)).toHaveLength(3);
+    expect(testo.match(/I LUOGHI PRINCIPALI E I LORO SIGNORI/g)).toHaveLength(4);
     expect(testo).toContain('perciò non assegnarne altre a memoria');
     expect(testo).toContain('L\'ordine «di giorno, di notte, partecipe» non è una graduatoria');
     expect(testo).toContain('quale regola vinca quando si contraddicono Morin non lo dice');
     expect(testo).not.toContain('qui non è calcolata');
-    // Dalla lettura di prova: le tavole non hanno aspetti agli assi, e il signore del mese non è quello della Luna.
-    expect(testo).toContain('non ci sono: non aggiungerli, e di\' che al giudizio mancano');
+    // Dalla lettura di prova: il signore del mese non è quello della Luna.
     expect(testo).toContain('Il «Dominus mensis» è il signore di tutta la rivoluzione lunare (legge 24, p. 669)');
   });
 

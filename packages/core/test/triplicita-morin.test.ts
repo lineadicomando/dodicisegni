@@ -5,6 +5,7 @@ import {
   DOMICILES,
   exaltationOf,
   isMorinPeregrine,
+  morinPlaceAspects,
   morinTriplicityLords,
   SIGN_ELEMENT,
   SIGN_MODALITY,
@@ -100,5 +101,48 @@ describe('i luoghi principali di una rivoluzione di Morin (XXIII.17, p. 664)', (
         SETTE.filter((id) => isMorinPeregrine(id, tema.bodies.find((b) => b.id === id)!.sign)),
       );
     }
+  });
+
+  it('di ogni luogo danno tutti gli aspetti dei sette negli orbi di Morin, e solo quelli (XVI, p. 367)', () => {
+    const orbi = { sole: 18, luna: 12, mercurio: 8, venere: 13, marte: 6.5, giove: 8, saturno: 7 } as Record<string, number>;
+    const distanza = (a: number, b: number) => Math.abs(((((a - b) % 360) + 540) % 360) - 180);
+    let agliAngoli = 0;
+    for (const [figura, tema] of [
+      [luoghi.revolution, chart],
+      [luoghi.radix, natal],
+    ] as const) {
+      for (const p of figura.places) {
+        const attesi = SETTE.filter((id) => id !== p.id).flatMap((id) => {
+          const lon = tema.bodies.find((b) => b.id === id)!.longitude;
+          return [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
+            .filter((a) => distanza(p.longitude, lon + a) <= (a % 180 === 30 || a % 180 === 150 ? 2 : Math.min(orbi[p.id] ?? 360, orbi[id]!)))
+            .map((a) => `${id} ${Math.min(a, 360 - a)}`);
+        });
+        const gradi = { congiunzione: 0, semisestile: 30, sestile: 60, quadrato: 90, trigono: 120, quinconce: 150, opposizione: 180 };
+        expect(p.aspects.map((a) => `${a.body} ${gradi[a.aspect]}`).sort()).toEqual(attesi.sort());
+        const archi = p.aspects.map(({ arc }) => Math.abs(arc));
+        expect(archi).toEqual([...archi].sort((a, b) => a - b));
+        if (!(p.id in orbi)) agliAngoli += p.aspects.length;
+      }
+    }
+    expect(agliAngoli).toBeGreaterThan(0);
+  });
+
+  it("l'arco dice chi precede e chi segue, come nell'esempio di p. 365", () => {
+    // Ascendente a 3° dell'Ariete, il quadrato di Saturno a 2°, il trigono di Giove a 4°.
+    const aspetti = morinPlaceAspects(3, [
+      { id: 'saturno', longitude: 272 },
+      { id: 'giove', longitude: 124 },
+    ]);
+    expect(aspetti).toContainEqual({ body: 'saturno', aspect: 'quadrato', arc: 1 });
+    expect(aspetti).toContainEqual({ body: 'giove', aspect: 'trigono', arc: -1 });
+    expect(aspetti).toHaveLength(2);
+  });
+
+  it("fra due pianeti vuole l'orbe di tutti e due, a un angolo il solo orbe di chi guarda", () => {
+    // Giove e Venere a 12°: per Morin la congiunzione è incompleta (p. 367).
+    const venere = [{ id: 'venere' as const, longitude: 112 }];
+    expect(morinPlaceAspects(100, venere, 'giove')).toEqual([]);
+    expect(morinPlaceAspects(100, venere)).toEqual([{ body: 'venere', aspect: 'congiunzione', arc: -12 }]);
   });
 });

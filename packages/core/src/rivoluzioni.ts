@@ -7,15 +7,22 @@ import { domicileLord } from './dignita.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
 import { houseOf } from './houses.js';
-import { confrontaScarti, degreeInSign, normalize360, signedDifference, signOf } from './math.js';
+import { degreeInSign, normalize360, signedDifference, signOf } from './math.js';
 import { julianDayToISO } from './roots.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
+import {
+  MORIN_ASPECTS,
+  MORIN_MINOR_ASPECTS,
+  MORIN_MINOR_ORB,
+  MORIN_PLACE_ASPECTS_SOURCE,
+  morinArcs,
+  morinOrb,
+} from './aspetti-morin.js';
 import { morinRevolutionDirections } from './revolutive-morin.js';
 import {
   MORIN_CELESTIAL_STATE_NOTE,
   MORIN_CELESTIAL_STATE_SOURCE,
-  MORIN_ORBS_OF_VIRTUE,
   morinCelestialStates,
 } from './stato-morin.js';
 import { MORIN_PEREGRINE_SOURCE, MORIN_PRINCIPAL_PLACES_SOURCE, morinPrincipalPlaces } from './triplicita-morin.js';
@@ -24,8 +31,6 @@ import type {
   BodyId,
   ChartOptions,
   MorinAngle,
-  MorinAspect,
-  MorinMinorAspect,
   MorinMinorContact,
   MorinRadicalContact,
   MorinReturn,
@@ -579,15 +584,6 @@ function lillyAdditions(
 /** I sette pianeti, gli unici che Morin confronta: il libro XXIII non nomina altri corpi. */
 const MORIN_PLANETS: readonly BodyId[] = ['sole', 'luna', 'mercurio', 'venere', 'marte', 'giove', 'saturno'];
 
-/** Gli aspetti che il libro XXIII nomina: le leggi quattro, il sestile a p. 645 e negli esempi. */
-const MORIN_ASPECTS: ReadonlyArray<readonly [MorinAspect, number]> = [
-  ['congiunzione', 0],
-  ['sestile', 60],
-  ['quadrato', 90],
-  ['trigono', 120],
-  ['opposizione', 180],
-];
-
 /**
  * La relazione per segno fra i due angoli, dalla distanza in segni. Le leggi 5-6
  * e il cap. XIX nominano l'opposizione, il trigono e il quadrato, la legge 3 lo
@@ -601,30 +597,6 @@ const MORIN_SIGN_RELATIONS: Readonly<Record<number, MorinSignRelation>> = {
   8: 'trigono',
   9: 'quadrato',
 };
-
-type Radicale = { id: BodyId; longitude: number };
-
-/** Gli archi di `longitude` da ogni luogo e aspetto dei radicali, dal più stretto. */
-function radicalArcs<A extends string>(
-  longitude: number,
-  radix: readonly Radicale[],
-  aspects: ReadonlyArray<readonly [A, number]>,
-): Array<{ body: BodyId; aspect: A; arc: number }> {
-  return radix
-    .flatMap((body) =>
-      aspects.flatMap(([aspect, angle]) =>
-        (angle === 0 || angle === 180 ? [angle] : [angle, -angle]).map((side) => ({
-          body: body.id,
-          aspect,
-          arc: signedDifference(longitude, normalize360(body.longitude + side)),
-        })),
-      ),
-    )
-    .sort((a, b) => confrontaScarti(Math.abs(a.arc), Math.abs(b.arc)));
-}
-
-/** L'orbe di virtù di uno dei sette (XVI, cap. XIII, pp. 366-367). */
-const orbeDi = (id: BodyId): number => (MORIN_ORBS_OF_VIRTUE as Partial<Record<BodyId, number>>)[id] ?? 0;
 
 /** Il luogo o aspetto radicale dei sette più vicino a `longitude`. */
 function nearestRadicalContact(
@@ -643,15 +615,6 @@ function nearestRadicalContact(
   return best;
 }
 
-/** Gli aspetti che Morin aggiunge a quelli di Tolomeo (XVI, cap. IV, p. 352). */
-const MORIN_MINOR_ASPECTS: ReadonlyArray<readonly [MorinMinorAspect, number]> = [
-  ['semisestile', 30],
-  ['quinconce', 150],
-];
-
-/** «Non esse efficaces sed tantùm partiles, saltem ad 2 graduum distantiam» (XVI, cap. XIV, pp. 367-368). */
-const MORIN_MINOR_ORB = 2;
-
 /**
  * Gli aspetti minori radicali entro 2° da `longitude`, dal più stretto. Stanno
  * a parte dal più vicino: lì un minore a 5°, che per Morin non agisce,
@@ -661,7 +624,7 @@ function minorRadicalContacts(
   longitude: number,
   radix: ReadonlyArray<{ id: BodyId; longitude: number }>,
 ): MorinMinorContact[] {
-  return radicalArcs(longitude, radix, MORIN_MINOR_ASPECTS).filter(({ arc }) => Math.abs(arc) <= MORIN_MINOR_ORB);
+  return morinArcs(longitude, radix, MORIN_MINOR_ASPECTS).filter(({ arc }) => Math.abs(arc) <= MORIN_MINOR_ORB);
 }
 
 /**
@@ -685,7 +648,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
 
   // Fra due pianeti l'aspetto è completo se ciascuno è nell'orbe dell'altro; un angolo un orbe non ce l'ha.
   const contacts = (longitude: number, own = Infinity): MorinRadicalContact[] =>
-    radicalArcs(longitude, radix, MORIN_ASPECTS).filter(({ body, arc }) => Math.abs(arc) <= Math.min(own, orbeDi(body)));
+    morinArcs(longitude, radix, MORIN_ASPECTS).filter(({ body, arc }) => Math.abs(arc) <= Math.min(own, morinOrb(body)));
   const minors = (longitude: number): MorinMinorContact[] => minorRadicalContacts(longitude, radix);
 
   const sun = revolution.find((body) => body.id === 'sole');
@@ -740,7 +703,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
         radixDispositor: domicileLord(signOf(own.longitude), 'tradizionale'),
         ownArc: signedDifference(body.longitude, own.longitude),
         nearest: contact(body.longitude),
-        contacts: contacts(body.longitude, orbeDi(body.id)),
+        contacts: contacts(body.longitude, morinOrb(body.id)),
         minors: minors(body.longitude),
       };
     }),
@@ -762,6 +725,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
           principalPlaces: {
             source: MORIN_PRINCIPAL_PLACES_SOURCE,
             peregrineSource: MORIN_PEREGRINE_SOURCE,
+            aspectsSource: MORIN_PLACE_ASPECTS_SOURCE,
             revolution: ofRevolution,
             radix: ofRadix,
           },

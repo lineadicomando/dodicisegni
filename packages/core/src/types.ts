@@ -2839,6 +2839,17 @@ export interface MorinTriplicityLord {
   aboveEarth: boolean;
 }
 
+/**
+ * Un aspetto di uno dei sette a un luogo principale della stessa figura, negli
+ * orbi di Morin (XVI, p. 367). `arc` è il luogo meno il punto dove cade
+ * l'aspetto: negativo se l'aspetto segue il luogo nello zodiaco (p. 365).
+ */
+export interface MorinPlaceAspect {
+  body: BodyId;
+  aspect: MorinAspect | MorinMinorAspect;
+  arc: number;
+}
+
 /** Un luogo principale di una figura, coi signori che Morin vi cerca (XXIII.17, p. 664). */
 export interface MorinPrincipalPlace {
   id: 'sole' | 'luna' | 'ascendente' | 'medio-cielo' | 'fortuna';
@@ -2849,6 +2860,8 @@ export interface MorinPrincipalPlace {
   exaltation?: BodyId;
   /** Sempre nell'ordine diurno, notturno, partecipe: non è una graduatoria. */
   triplicity: MorinTriplicityLord[];
+  /** Gli aspetti dei sette a questo luogo, dal più stretto; vuoto se non ce n'è. */
+  aspects: MorinPlaceAspect[];
 }
 
 /** I cinque luoghi principali di una figura: i componenti, non il signore. */
@@ -2914,7 +2927,14 @@ export interface MorinReturn {
    * I luoghi su cui Morin cerca il signore della rivoluzione e quello della
    * genitura, che si trovano allo stesso modo (cap. XVII, p. 664).
    */
-  principalPlaces?: { source: string; peregrineSource: string; revolution: MorinPrincipalPlaces; radix: MorinPrincipalPlaces };
+  principalPlaces?: {
+    source: string;
+    peregrineSource: string;
+    /** Con quali orbi sono misurati gli `aspects`, e che cosa la fonte non dice. */
+    aspectsSource: string;
+    revolution: MorinPrincipalPlaces;
+    radix: MorinPrincipalPlaces;
+  };
   /** Il moto e lo stato rispetto al Sole dei sette nelle due figure (legge 17, p. 668). */
   celestialStates: { source: string; note: string; revolution: MorinCelestialState[]; radix: MorinCelestialState[] };
   /** Le direzioni della rivoluzione (capp. XV-XVI), solo se la richiesta dà `directionsAt`. */

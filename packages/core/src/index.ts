@@ -69,6 +69,7 @@ export {
   morinCombustionLimit,
   morinSolarState,
 } from './stato-morin.js';
+export { MORIN_PLACE_ASPECTS_SOURCE, morinPlaceAspects } from './aspetti-morin.js';
 export { MORIN_REVOLUTION_DIRECTIONS_NOTE, MORIN_REVOLUTION_DIRECTIONS_SOURCE } from './revolutive-morin.js';
 export { computeMorinDirections, MORIN_DIRECTIONS_NOTE, MORIN_DIRECTIONS_SOURCE } from './direzioni-morin.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
@@ -473,6 +474,7 @@ export type {
   MorinDirection,
   MorinDirectionAspect,
   MorinDirections,
+  MorinPlaceAspect,
   MorinPrincipalPlace,
   MorinPrincipalPlaces,
   MorinPromittor,

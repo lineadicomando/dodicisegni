@@ -93,6 +93,11 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   - *La solare in corso* sotto la lunare: il luogo del nativo **si chiede sempre** (scelta del proprietario); senza, un avviso e nessuna figura.
   - *Triplicità* (`triplicita-morin.ts`): la sua tavola (p. 343), sui cinque luoghi di p. 664, e il suo peregrino. Non è una
     `dignitySchool`. Chi prevalga e chi sia il signore **non si calcola**: Morin non dà pesi.
+  - *Aspetti ai cinque luoghi* (`aspetti-morin.ts`, voce 97, 0.89.0): quelli che p. 664 chiede, dentro ciascuna figura, in `principalPlaces`. Al Sole
+    e alla Luna i completi, agli angoli nell'orbe del solo pianeta (p. 367), i minori entro 2°. Alla Fortuna Morin non dà un orbe: vale la regola degli
+    angoli, e la fonte lo dichiara. Restano componenti: nessun conto di chi sia più forte.
+  - *Natura e amicizie* (voce 97, solo nel prompt): Sole, Luna e Mercurio benefici per influenza (XIII, p. 295); le coppie di XV.14 (p. 348) per la cosa a cui i due
+    sono determinati, mai come tavola fissa, ed è per questo che il motore non le calcola; l'antiscio segue il pianeta (XVI.15, p. 369).
   - *Moto e Sole* (`stato-morin.ts`): un termine di combustione per pianeta; il moto è un numero, mai «veloce»; della Luna solo se
     precede o segue il Sole.
   - *Contatti* (`contacts` in `rivoluzioni.ts`): tutti i completi secondo gli orbi di virtù (p. 367); agli angoli l'orbe del
