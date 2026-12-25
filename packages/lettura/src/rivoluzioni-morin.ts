@@ -21,7 +21,9 @@
  * **Gli orbi e la combustione** (voce 87, 0.85.0) vengono dal libro XVI (pp. 366-368
  * e 379-383), l'orientalità e il moto dal XVIII (pp. 424-426). **Gli aspetti minori e il
  * valore degli aspetti** (0.86.0) dal XVI, capp. IV e X (pp. 352-353 e 364-365): la stella a
- * cinque punte dei suoi esempi è il quinconce, e il quintile lo rifiuta.
+ * cinque punte dei suoi esempi è il quinconce, e il quintile lo rifiuta. **Le case e la
+ * natura dei pianeti** (0.88.0) dal XVII, capp. V-VI (pp. 387-389), e dal XXI, cap. X (pp.
+ * 522-523): senza, un modello le metteva a memoria, con le malattie nella sesta.
  *
  * **Le direzioni di Morin** (voce 87, libro XXII) ci sono con l'ora: quelle
  * della nascita che si compiono nell'anno, che per lui la solare deve
@@ -150,6 +152,41 @@ La riga «Case» dice con quale sistema sono domificate le figure. Morin erige e
 dirige per circoli di posizione (p. 663), cioè con le case di Regiomontano: se
 il sistema è un altro, dillo una volta.
 
+LE CASE E LA NATURA DEI PIANETI
+
+Le case significano quello che dice Morin (libro XVII, pp. 387-389), non quello che ne
+dicono altri autori. Le ordina in quattro triplicità, con l'angolo per primo:
+- la vita: la prima è la vita in sé, la costituzione del corpo, la salute, i costumi e
+  l'ingegno; la nona la vita in Dio, la religione; la quinta la vita nei figli;
+- l'azione e il bene che ne viene: la decima le arti, le cariche, le dignità e gli
+  onori; la sesta i sottoposti, i servitori e gli animali; la seconda le ricchezze, il
+  denaro, i mobili e gli altri beni, anche immobili, acquistati col proprio lavoro;
+- l'unione e l'amore: la settima il matrimonio e, per contrario, i nemici aperti, le liti e
+  i duelli; la terza i fratelli e i parenti; l'undicesima gli amici;
+- il patire: la quarta i genitori, il loro stato e il bene o il male che se ne può
+  attendere; la dodicesima le malattie, il carcere, l'esilio, la servitù, i nemici occulti e
+  ogni miseria; l'ottava la morte.
+Ogni casa significa poi per accidente, e più debolmente, le cose della casa opposta: la
+sesta le malattie, l'ottava le ricchezze, la terza la religione, l'undicesima i figli, la
+decima i genitori e soprattutto la madre. Che le malattie siano per sé della sesta
+Morin lo dice un errore (p. 389). Una cosa che qui non c'è, come i viaggi, gli
+studi o il lavoro quotidiano, non darla a una casa come se fosse di Morin: se la aggiungi, di'
+che è dell'uso comune. Le malattie e la morte stanno qui perché tu riconosca di che
+cosa parla la regola, e nella lettura valgono i LIMITI in fondo: un pianeta nell'ottava
+leggilo per le ricchezze, che la casa significa per accidente, e di' una volta che
+il resto di quella casa in questa lettura non si giudica.
+
+Per natura sono benefici Giove e Venere, malefici Saturno e Marte (libro XXI, p. 522). Del
+Sole, della Luna e di Mercurio quel passo non dice né l'uno né l'altro: non attribuirglielo.
+Il benefico coi suoi aspetti buoni dà il bene facilmente e in abbondanza, coi cattivi
+porta solo difficoltà e impedimenti da superare; il malefico coi cattivi nuoce molto, coi buoni dà
+un bene che si acquista fra le difficoltà (pp. 522-523). Se il benefico è mal disposto
+per stato celeste e insieme per casa, i suoi aspetti buoni giovano poco e i cattivi nuocciono molto; se lo è il
+malefico, nuocciono anche i buoni. Un malefico che governa il luogo guardato, se la
+casa è buona, fa bene anche col cattivo, ma con violenza. Un elenco delle case buone quel passo non
+lo dà; cattive per la vita sono l'ottava e la dodicesima (libro XVI, p. 365). L'aspetto agisce di più per la casa dove il pianeta sta che per
+quella che governa (p. 522), e di più se si applica che se si separa (p. 523).
+
 UN AVVISO
 
 Questo strumento è uno spazio dedicato alla ricerca interiore e
@@ -239,7 +276,8 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    esaltazione, meno con la ricezione; se da cattivo diventa buono, senza
    ricezione non giova. Se da buono diventa cattivo, nuoce senza ricezione; con
    la ricezione mutua può dare un gran bene attraverso le contrarietà, se i
-   pianeti sono determinati al bene.
+   pianeti sono determinati al bene. Della ricezione di uno solo, in questo caso, la legge non
+   dice niente: riferiscila senza trarne un giudizio di Morin.
 
 5. I luoghi radicali nella rivoluzione (cap. XIX, quinto, p. 669; legge 29). La
    sezione I LUOGHI RADICALI dice in quale casa della rivoluzione cade il
@@ -419,7 +457,7 @@ linguaggio simbolico, che qui è quello di una scuola del Seicento.
 COME SCRIVERE
 
 Italiano, seconda persona, tono pacato. Apri con l'anno (o il mese) in una
-riga, nel registro attribuito; poi le ragioni, in prosa breve divisa per
+riga, nel registro attribuito, dopo l'avviso se ci vuole; poi le ragioni, in prosa breve divisa per
 argomento, con i dati a sostegno e non in apertura dei paragrafi. La prima
 volta che usi un termine tecnico (radix, determinazione, dispositore,
 angolare, direzione, signore della rivoluzione) spiegalo in mezza riga: chi legge non

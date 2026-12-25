@@ -7,12 +7,13 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 25 dicembre 2026: **0.87.0** (tag `v0.87.0`). Quale versione è in rete lo dice il piè di pagina di
+Al 25 dicembre 2026: **0.88.0** (tag `v0.88.0`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
-**Da dove si riprende**: l'**87**, dal punto 6 (le significazioni delle case), l'ultimo: dove
-cercare è scritto nella voce. dodicicase è allineato alla 0.85.0 (`docs/dodicicase.md`). Nient'altro è aperto, e niente aspetta il proprietario.
+**Da dove si riprende**: nessuna voce è aperta, e niente aspetta il proprietario. Le domande su Morin rimaste senza
+risposta stanno in `docs/esaminato.md`, *Le rivoluzioni di Morin*: si cercano solo se si tocca il suo prompt. dodicicase è allineato
+alla 0.85.0, e le versioni dopo non lo riguardano (`docs/dodicicase.md`).
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
 `docs/decisioni.md`, *I prompt per un'AI*.
@@ -23,4 +24,4 @@ Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.m
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 87. Il resto del giudizio delle rivoluzioni di Morin | `87-direzioni-di-morin.md` | bassa | media | seconda o terza | fatte le direzioni (0.82.0) e la solare in corso (0.83.0) e le triplicità (0.84.0), moto, orientalità e combustione (0.85.0), gli aspetti minori (0.86.0) e tutti i contatti (0.87.0); restano le case; i libri da leggere sono nella voce |
+| nessuna aperta | | | | | |

@@ -121,6 +121,12 @@ dei quadrati del Sole e della Luna Morin le ammette appena e consiglia di farne 
 (pp. 633, 670). Non si calcolano. Il signore della rivoluzione non si calcola: Morin dà i criteri
 senza pesi (p. 664), e un totale sarebbe un peso senza autore.
 
+**Le rivoluzioni di Morin: ciò che la fonte non ha ancora risposto (25 dicembre 2026, voce 87).** Dalle letture di prova, da cercare se si
+tocca `RIVOLUZIONI_MORIN`: gli aspetti ad Ascendente, Medio Cielo e Fortuna dentro una figura, che p. 664 chiede e le tavole non hanno; se le leggi
+13 e 15-16 contino gli aspetti per segno o per grado, in quale figura si guardi la ricezione, e che valga un aspetto che diventa congiunzione; quali
+pianeti siano amici per natura (legge 20); che cosa conti come direzione che «concorda» (legge 18); l'effetto di «sotto i raggi»; il valore di
+un antiscio; la natura del Sole, della Luna e di Mercurio, che XXI, p. 522 non mette né fra i benefici né fra i malefici.
+
 **Le fonti scartate per la rivoluzione siderale (6 dicembre 2026).** Fagan, *A Study of the Sidereal
 Zodiac* (due articoli di *Solunars*, 1959 e 1967) tratta l'ayanamsa, e i ritorni solo di passaggio. Le
 «Notes on Solar Returns» di Scribd sono appunti anonimi su un libro di «JE», forse Eshelman. «Lunar» è un

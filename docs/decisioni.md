@@ -117,6 +117,9 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   negli orbi di virtù di tutti e due i pianeti; agli angoli l'orbe del pianeta; alle altre cuspidi le sole congiunzioni. Gli incompleti, che per
   lui hanno effetto oscuro, non si elencano, e la fonte lo dice. Alle cuspidi non ci sono i minori, che la 0.86.0 vi metteva. `nearest` resta nei dati. Gli orbi sono dati per una figura: fra radix e
   rivoluzione sono un'estensione, dichiarata nel prompt.
+- **Le case e la natura dei pianeti di Morin** (voce 87, 0.88.0; solo in `RIVOLUZIONI_MORIN`, XVII, pp. 387-389; XXI, pp. 522-523): le case sono le
+  sue, con le malattie nella dodicesima e non nella sesta (p. 389). Viaggi, studi e altri significati comuni, che lì non nomina, non si danno
+  per suoi. È testo per chi legge: il motore non dice che cosa significhi una casa.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,

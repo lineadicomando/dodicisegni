@@ -718,6 +718,15 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).not.toContain('non c\'è che valore dia loro');
   });
 
+  it('dà le case e la natura dei pianeti di Morin, con le malattie nella dodicesima (voce 87, XVII e XXI)', () => {
+    expect(testo).toContain('LE CASE E LA NATURA DEI PIANETI');
+    expect(testo).toContain('la dodicesima le malattie, il carcere');
+    expect(testo).toContain('Morin lo dice un errore (p. 389)');
+    expect(testo).toContain('benefici Giove e Venere, malefici Saturno e Marte');
+    expect(testo).toContain('valgono i LIMITI in fondo');
+    expect(testo).toContain('il resto di quella casa in questa lettura non si giudica');
+  });
+
   it('rimanda alla triplicità di Morin, e vieta quelle che rifiuta (voce 87, XV.6-9)', () => {
     expect(testo.match(/I LUOGHI PRINCIPALI E I LORO SIGNORI/g)).toHaveLength(3);
     expect(testo).toContain('perciò non assegnarne altre a memoria');

@@ -50,3 +50,8 @@ vecchie, in `docs/archivio/`:
   dice completi (p. 367, riletta sull'immagine), e gli incompleti no. Una seconda lettura di prova ha usato la congiunzione che la prima non
   vedeva, e ha trovato l'intestazione che diceva ancora «archi senza orbe» e i minori alle cuspidi, dove Morin ammette la sola congiunzione
   (p. 434): tolti.
+- **25 dicembre 2026, voce 87 chiusa, le case di Morin; la 0.88.0.** Letti sull'immagine XVII, capp. V-VI (pp. 387-389), e XXI, cap. X (pp. 522-523).
+  Le malattie per lui sono della dodicesima, e della sesta solo per accidente. Lo stesso passo del XXI ha dato i benefici e i malefici, che le
+  letture supplivano a memoria. Una lettura di prova ha preso ogni casa dal documento, e ha mostrato l'urto dell'ottava, la cui sola
+  cosa propria è la morte, coi divieti: il prompt ora la fa leggere per le ricchezze, dicendolo. Le domande rimaste sono in
+  `docs/esaminato.md`.

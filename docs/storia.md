@@ -103,6 +103,7 @@ porta il nome del file.
 | 96, `96-tolomeo-iv7.md` | `63bfff2` |
 | 94, `94-direzioni-oltre-il-circolo-polare.md` | `d9d84bb` |
 | 93, `93-citazioni.md` | `49cbb33` |
+| 87, `87-direzioni-di-morin.md` | `01249e2` |
 
 ## Le versioni
 
@@ -123,3 +124,4 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 | 0.85.0 | Il confronto di Morin dà, nelle due figure, il moto dei sette, la combustione coi suoi termini (XVI, p. 379) e l'orientalità (XVIII.8, p. 425): `return.morin.celestialStates` su `/api/returns`, nella CLI, in MCP e nel prompt, che ora misura i contatti con gli orbi di virtù di Morin (pp. 366-368) | 87 |
 | 0.86.0 | Il confronto di Morin elenca a parte i semisestili e i quinconci dei luoghi radicali entro 2° (XVI, pp. 352-353 e 367-368): `minors` accanto a ogni `nearest` di `return.morin` su `/api/returns`, nella CLI, in MCP e nel prompt, che ora dà il valore degli aspetti e della congiunzione (pp. 364-365) | 87 |
 | 0.87.0 | Il confronto di Morin elenca tutti i luoghi e gli aspetti radicali completi secondo i suoi orbi di virtù (XVI, pp. 366-367; alle cuspidi le congiunzioni, XVIII, p. 434, e non più i minori), non solo il più vicino: `contacts` su `/api/returns`, nella CLI, in MCP e nel prompt | 87 |
+| 0.88.0 | Il prompt delle rivoluzioni di Morin dà le significazioni delle dodici case (XVII, pp. 387-389), coi significati per accidente della casa opposta, e la natura dei benefici e dei malefici coi loro aspetti (XXI, pp. 522-523) | 87 |
