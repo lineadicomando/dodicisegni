@@ -12,7 +12,7 @@ https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`).
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
 **Da dove si riprende**: l'**87**, dal punto 7 (velocità, orientalità e combustione) o dal 4 (gli aspetti minori): dove
-cercare è scritto nella voce. dodicicase è allineato alla 0.83.0, e la 0.84.0 non tocca niente di ciò che chiama (`docs/dodicicase.md`). Nient'altro è aperto, e niente aspetta il proprietario.
+cercare è scritto nella voce. dodicicase è allineato alla 0.84.0 (`docs/dodicicase.md`). Nient'altro è aperto, e niente aspetta il proprietario.
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
 `docs/decisioni.md`, *I prompt per un'AI*.
