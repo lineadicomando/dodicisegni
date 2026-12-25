@@ -1098,7 +1098,8 @@
             "body": "giove",
             "aspect": "congiunzione",
             "arc": 0.14037447942021686
-          }
+          },
+          "minors": []
         },
         "midheaven": {
           "longitude": 51.927847156466186,
@@ -1108,7 +1109,8 @@
             "body": "sole",
             "aspect": "sestile",
             "arc": -0.11750868596948294
-          }
+          },
+          "minors": []
         },
         "planets": [
           {
@@ -1125,7 +1127,14 @@
               "body": "sole",
               "aspect": "congiunzione",
               "arc": 1.0732037480920553e-10
-            }
+            },
+            "minors": [
+              {
+                "body": "luna",
+                "aspect": "quinconce",
+                "arc": -0.8405176316928191
+              }
+            ]
           },
           {
             "id": "luna",
@@ -1141,7 +1150,8 @@
               "body": "saturno",
               "aspect": "quadrato",
               "arc": -6.94163025641069
-            }
+            },
+            "minors": []
           },
           {
             "id": "mercurio",
@@ -1157,7 +1167,14 @@
               "body": "sole",
               "aspect": "congiunzione",
               "arc": -10.112460149118135
-            }
+            },
+            "minors": [
+              {
+                "body": "saturno",
+                "aspect": "semisestile",
+                "arc": -0.5031965313237379
+              }
+            ]
           },
           {
             "id": "venere",
@@ -1173,7 +1190,8 @@
               "body": "saturno",
               "aspect": "congiunzione",
               "arc": -4.75250388751175
-            }
+            },
+            "minors": []
           },
           {
             "id": "marte",
@@ -1189,7 +1207,8 @@
               "body": "giove",
               "aspect": "opposizione",
               "arc": 9.663904507341726
-            }
+            },
+            "minors": []
           },
           {
             "id": "giove",
@@ -1205,7 +1224,8 @@
               "body": "saturno",
               "aspect": "quadrato",
               "arc": 2.6548750478682166
-            }
+            },
+            "minors": []
           },
           {
             "id": "saturno",
@@ -1221,7 +1241,8 @@
               "body": "saturno",
               "aspect": "congiunzione",
               "arc": -9.299666538911026
-            }
+            },
+            "minors": []
           }
         ],
         "radixPlaces": [
@@ -1312,7 +1333,8 @@
               "body": "giove",
               "aspect": "congiunzione",
               "arc": 0.14037447942021686
-            }
+            },
+            "minors": []
           },
           {
             "house": 2,
@@ -1321,7 +1343,14 @@
               "body": "sole",
               "aspect": "opposizione",
               "arc": -1.1172659783827612
-            }
+            },
+            "minors": [
+              {
+                "body": "luna",
+                "aspect": "semisestile",
+                "arc": -1.9577836101829007
+              }
+            ]
           },
           {
             "house": 3,
@@ -1330,7 +1359,8 @@
               "body": "marte",
               "aspect": "opposizione",
               "arc": 0.22295203060062363
-            }
+            },
+            "minors": []
           },
           {
             "house": 4,
@@ -1339,7 +1369,8 @@
               "body": "sole",
               "aspect": "trigono",
               "arc": -0.11750868596948294
-            }
+            },
+            "minors": []
           },
           {
             "house": 5,
@@ -1348,7 +1379,8 @@
               "body": "giove",
               "aspect": "trigono",
               "arc": -0.8737406427395058
-            }
+            },
+            "minors": []
           },
           {
             "house": 6,
@@ -1357,7 +1389,14 @@
               "body": "sole",
               "aspect": "sestile",
               "arc": 8.076497128093479
-            }
+            },
+            "minors": [
+              {
+                "body": "giove",
+                "aspect": "quinconce",
+                "arc": 1.8800007642650485
+              }
+            ]
           },
           {
             "house": 7,
@@ -1366,7 +1405,8 @@
               "body": "giove",
               "aspect": "opposizione",
               "arc": 0.14037447942024528
-            }
+            },
+            "minors": []
           },
           {
             "house": 8,
@@ -1375,7 +1415,14 @@
               "body": "sole",
               "aspect": "congiunzione",
               "arc": -1.1172659783827612
-            }
+            },
+            "minors": [
+              {
+                "body": "luna",
+                "aspect": "quinconce",
+                "arc": -1.9577836101829007
+              }
+            ]
           },
           {
             "house": 9,
@@ -1384,7 +1431,8 @@
               "body": "marte",
               "aspect": "congiunzione",
               "arc": 0.2229520306006343
-            }
+            },
+            "minors": []
           },
           {
             "house": 10,
@@ -1393,7 +1441,8 @@
               "body": "sole",
               "aspect": "sestile",
               "arc": -0.11750868596948294
-            }
+            },
+            "minors": []
           },
           {
             "house": 11,
@@ -1402,7 +1451,8 @@
               "body": "giove",
               "aspect": "sestile",
               "arc": -0.8737406427395626
-            }
+            },
+            "minors": []
           },
           {
             "house": 12,
@@ -1411,9 +1461,17 @@
               "body": "sole",
               "aspect": "trigono",
               "arc": 8.076497128093479
-            }
+            },
+            "minors": [
+              {
+                "body": "giove",
+                "aspect": "semisestile",
+                "arc": 1.8800007642650485
+              }
+            ]
           }
         ],
+        "minorsSource": "Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e sesquiquadrato li rifiuta (p. 353)",
         "principalPlaces": {
           "source": "Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345",
           "peregrineSource": "Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno",

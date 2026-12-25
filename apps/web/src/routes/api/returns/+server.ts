@@ -45,8 +45,9 @@ import type { RequestHandler } from './$types';
  *   `morin`. Con `morin`, alla solare e alla lunare il confronto col radix del
  *   libro XXIII di Morin (`return.morin`: la sua Fortuna, gli angoli, i pianeti
  *   della rivoluzione nelle case del radix, i luoghi radicali nelle case della
- *   rivoluzione, le cuspidi incrociate, i luoghi o aspetti radicali più vicini,
- *   i dispositori; `principalPlaces`: sui cinque luoghi principali delle due
+ *   rivoluzione, le cuspidi incrociate, i luoghi o aspetti radicali più vicini
+ *   e, in `minors`, i semisestili e quinconci radicali entro 2°, XVI, pp.
+ *   352-353 e 367-368, i dispositori; `principalPlaces`: sui cinque luoghi principali delle due
  *   figure i signori del domicilio, dell'esaltazione e della triplicità di
  *   Morin, XV.7, e i peregrini; `celestialStates`: nelle due figure il moto
  *   dei sette in gradi al giorno, la combustione coi termini di Morin, XVI, p.

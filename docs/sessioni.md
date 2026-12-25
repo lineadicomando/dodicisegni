@@ -42,3 +42,7 @@ vecchie, in `docs/archivio/`:
   pianeta: ne nasconde le cose. Per «veloce» non c'è misura, e il motore dà il numero. Gli stessi orbi misurano i contatti,
   che il prompt prima lasciava alla soglia di chi legge. Una lettura di prova della solare li ha applicati bene, e ha fatto dire al
   prompt che cosa non si supplisce («sotto i raggi», la Luna, gli aspetti larghi che le tavole non elencano).
+- **25 dicembre 2026, voce 87, gli aspetti minori di Morin; la 0.86.0.** Letti sull'immagine XVI, capp. IV e X (pp. 352-353 e 364-365), e XIX (p.
+  439). La stella a cinque punte, che le trascrizioni scioglievano con «quintile», è il quinconce: il quintile lo rifiuta. I due minori
+  agiscono solo entro 2°, perciò stanno in un elenco a parte. Una lettura di prova della solare li ha usati bene, ha fatto dire al prompt chi
+  getta l'aspetto, e ha trovato che il «più vicino», essendo uno solo, tace una congiunzione a 0°38': è il punto 8 della voce.

@@ -65,6 +65,7 @@ import type {
   MorinCelestialState,
   MorinDirections,
   MorinPrincipalPlaces,
+  MorinMinorContact,
   MorinRadicalContact,
   MorinReturn,
   MorinRevolutionDirections,
@@ -312,15 +313,18 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
 
 /** Il confronto di Morin fra rivoluzione e radix: le sezioni del libro XXIII, senza giudizio. */
 function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
-  const contatto = (c: MorinRadicalContact): string => `${bodyName(c.body)} ${c.aspect} ${formatArc(c.arc)}`;
+  const contatto = (c: MorinRadicalContact | MorinMinorContact): string => `${bodyName(c.body)} ${c.aspect} ${formatArc(c.arc)}`;
+  const contatti = (c: { nearest: MorinRadicalContact; minors: MorinMinorContact[] }): string =>
+    `più vicino: ${contatto(c.nearest)}${c.minors.length > 0 ? ` | minori: ${c.minors.map(contatto).join(', ')}` : ''}`;
   const angolo = (nome: string, a: MorinAngle): string =>
     `${nome} ${formatZodiacal(a.longitude).padEnd(11)} nella casa ${a.radixHouse} del radix | ${nome} del radix ` +
-    `${formatZodiacal(a.radixLongitude)}: ${a.relation ?? 'nessuna relazione nominata'} | più vicino: ${contatto(a.nearest)}`;
+    `${formatZodiacal(a.radixLongitude)}: ${a.relation ?? 'nessuna relazione nominata'} | ${contatti(a)}`;
   const fortuna = morin.partOfFortune;
   return [
     `IL CONFRONTO DI MORIN (${morin.source}; arco = punto della rivoluzione − luogo dell'aspetto radicale)`,
     `Fortuna di Morin ${formatZodiacal(fortuna.longitude)}  casa ${fortuna.house} della rivoluzione, casa ` +
       `${fortuna.radixHouse} del radix  (${fortuna.source})`,
+    `«Minori»: ${morin.minorsSource}. Dove la riga non li nomina, non ce ne sono.`,
     angolo('ASC', morin.ascendant),
     angolo('MC ', morin.midheaven),
     '',
@@ -330,7 +334,7 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
         `${bodyName(p.id).padEnd(9)} ${SIGN_ABBR[p.sign]} casa ${String(p.house).padStart(2)} | casa ${String(p.radixHouse).padStart(2)} ` +
         `del radix | nel radix ${SIGN_ABBR[p.radixSign]} casa ${String(p.natalHouse).padStart(2)} | dispositore ` +
         `${bodyName(p.dispositor)}, nel radix ${bodyName(p.radixDispositor)} | dal suo luogo ${formatArc(p.ownArc)} | ` +
-        `più vicino: ${contatto(p.nearest)}`,
+        contatti(p),
     ),
     '',
     'I LUOGHI RADICALI NELLE CASE DELLA RIVOLUZIONE (cap. XIX, quinto, p. 669)',
@@ -341,8 +345,7 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
     '',
     'LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)',
     ...morin.revolutionCusps.map(
-      ({ house, radixHouse, nearest }) =>
-        `${String(house).padStart(2)}. nella casa ${String(radixHouse).padStart(2)} del radix | più vicino: ${contatto(nearest)}`,
+      (c) => `${String(c.house).padStart(2)}. nella casa ${String(c.radixHouse).padStart(2)} del radix | ${contatti(c)}`,
     ),
     ...(morin.principalPlaces
       ? [

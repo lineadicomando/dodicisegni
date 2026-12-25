@@ -7,7 +7,7 @@ import { domicileLord } from './dignita.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
 import { houseOf } from './houses.js';
-import { degreeInSign, normalize360, signedDifference, signOf } from './math.js';
+import { confrontaScarti, degreeInSign, normalize360, signedDifference, signOf } from './math.js';
 import { julianDayToISO } from './roots.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
@@ -20,6 +20,8 @@ import type {
   ChartOptions,
   MorinAngle,
   MorinAspect,
+  MorinMinorAspect,
+  MorinMinorContact,
   MorinRadicalContact,
   MorinReturn,
   MorinSignRelation,
@@ -94,6 +96,10 @@ export const MORIN_RETURN_SOURCE =
   'Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; ' +
   'cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi ' +
   'e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe';
+export const MORIN_MINORS_SOURCE =
+  'Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei ' +
+  'luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e ' +
+  'sesquiquadrato li rifiuta (p. 353)';
 export const MORIN_RETURN_FORTUNE_SOURCE =
   'Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, ' +
   'pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna';
@@ -602,6 +608,38 @@ function nearestRadicalContact(
   return best;
 }
 
+/** Gli aspetti che Morin aggiunge a quelli di Tolomeo (XVI, cap. IV, p. 352). */
+const MORIN_MINOR_ASPECTS: ReadonlyArray<readonly [MorinMinorAspect, number]> = [
+  ['semisestile', 30],
+  ['quinconce', 150],
+];
+
+/** «Non esse efficaces sed tantùm partiles, saltem ad 2 graduum distantiam» (XVI, cap. XIV, pp. 367-368). */
+const MORIN_MINOR_ORB = 2;
+
+/**
+ * Gli aspetti minori radicali entro 2° da `longitude`, dal più stretto. Stanno
+ * a parte dal più vicino: lì un minore a 5°, che per Morin non agisce,
+ * toglierebbe il posto a un maggiore a 6°, che agisce.
+ */
+function minorRadicalContacts(
+  longitude: number,
+  radix: ReadonlyArray<{ id: BodyId; longitude: number }>,
+): MorinMinorContact[] {
+  return radix
+    .flatMap((body) =>
+      MORIN_MINOR_ASPECTS.flatMap(([aspect, angle]) =>
+        [angle, -angle].map((side) => ({
+          body: body.id,
+          aspect,
+          arc: signedDifference(longitude, normalize360(body.longitude + side)),
+        })),
+      ),
+    )
+    .filter(({ arc }) => Math.abs(arc) <= MORIN_MINOR_ORB)
+    .sort((a, b) => confrontaScarti(Math.abs(a.arc), Math.abs(b.arc)));
+}
+
 /**
  * Il confronto di Morin fra la rivoluzione e il radix (libro XXIII, capp.
  * XVIII-XIX). Vale per la solare e per la lunare, che Morin giudica con le
@@ -620,6 +658,8 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
   const radixHouse = (longitude: number): number => houseOf(longitude, natal.houses)!;
   const revolutionHouse = (longitude: number): number => houseOf(longitude, chart.houses)!;
   const contact = (longitude: number): MorinRadicalContact => nearestRadicalContact(longitude, radix)!;
+
+  const minors = (longitude: number): MorinMinorContact[] => minorRadicalContacts(longitude, radix);
 
   const sun = revolution.find((body) => body.id === 'sole');
   const moon = revolution.find((body) => body.id === 'luna');
@@ -643,6 +683,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
       ...(relation ? { relation } : {}),
       radixHouse: radixHouse(longitude),
       nearest: contact(longitude),
+      minors: minors(longitude),
     };
   };
 
@@ -671,6 +712,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
         radixDispositor: domicileLord(signOf(own.longitude), 'tradizionale'),
         ownArc: signedDifference(body.longitude, own.longitude),
         nearest: contact(body.longitude),
+        minors: minors(body.longitude),
       };
     }),
     radixPlaces: radix.map((body) => ({ id: body.id, house: revolutionHouse(body.longitude) })),
@@ -682,7 +724,9 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
       house: index + 1,
       radixHouse: radixHouse(house.longitude),
       nearest: contact(house.longitude),
+      minors: minors(house.longitude),
     })),
+    minorsSource: MORIN_MINORS_SOURCE,
     ...(ofRevolution && ofRadix
       ? {
           principalPlaces: {

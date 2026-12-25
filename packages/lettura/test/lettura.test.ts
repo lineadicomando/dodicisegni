@@ -708,6 +708,15 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).toContain('l\'orbe può esserci, e la tavola non lo dice');
   });
 
+  it('dà il valore degli aspetti e dei due minori, e vieta il quintile (voce 87, XVI.4 e 10)', () => {
+    expect(testo).toContain('di tutti, il quinconce. La congiunzione da sé è indifferente');
+    expect(testo).toContain('non agiscono per orbe ma solo entro 2°');
+    expect(testo).toContain('Se ha quintile, biquintile,');
+    expect(testo).toContain("l'aspetto è il pianeta del radix");
+    expect(testo).toContain('uguali a ogni ritorno, e non una novità del periodo');
+    expect(testo).not.toContain('non c\'è che valore dia loro');
+  });
+
   it('rimanda alla triplicità di Morin, e vieta quelle che rifiuta (voce 87, XV.6-9)', () => {
     expect(testo.match(/I LUOGHI PRINCIPALI E I LORO SIGNORI/g)).toHaveLength(3);
     expect(testo).toContain('perciò non assegnarne altre a memoria');

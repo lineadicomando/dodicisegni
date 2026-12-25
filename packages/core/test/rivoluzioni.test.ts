@@ -502,6 +502,37 @@ describe('il confronto di Morin (libro XXIII, voce 84)', () => {
     }
   });
 
+  it('elenca a parte tutti i minori radicali entro 2°, e solo quelli (XVI, pp. 352-353 e 367-368)', () => {
+    let trovati = 0;
+    for (let year = 2000; year < 2010; year += 1) {
+      const ritorno = computeReturn(natal, { kind: 'solare', year, school: 'morin' });
+      const m = ritorno.morin!;
+      const punti = [
+        ...m.planets.map((p) => ({ lon: longitudeOf(ritorno.chart, p.id), minors: p.minors })),
+        ...m.revolutionCusps.map((c) => ({ lon: ritorno.chart.houses[c.house - 1]!.longitude, minors: c.minors })),
+        { lon: m.ascendant.longitude, minors: m.ascendant.minors },
+        { lon: m.midheaven.longitude, minors: m.midheaven.minors },
+      ];
+      for (const { lon, minors } of punti) {
+        const attesi = m.planets
+          .flatMap(({ id }) =>
+            [30, 150, 210, 330].map((a) => ({
+              body: id,
+              aspect: a === 30 || a === 330 ? 'semisestile' : 'quinconce',
+              arc: Math.abs(signedDifference(lon, longitudeOf(natal, id) + a)),
+            })),
+          )
+          .filter(({ arc }) => arc <= 2)
+          .sort((a, b) => a.arc - b.arc);
+        expect(minors.map(({ body, aspect }) => `${body} ${aspect}`)).toEqual(attesi.map(({ body, aspect }) => `${body} ${aspect}`));
+        minors.forEach(({ arc }, i) => expect(Math.abs(arc)).toBeCloseTo(attesi[i]!.arc, 9));
+        trovati += minors.length;
+      }
+    }
+    expect(trovati).toBeGreaterThan(0);
+    expect(morin.minorsSource).toContain('p. 353');
+  });
+
   it('dà i dispositori per domicilio, e la relazione per segno degli angoli', () => {
     // Marte in Leone nella rivoluzione: il dispositore è il Sole.
     const marte = morin.planets.find((p) => p.id === 'marte')!;

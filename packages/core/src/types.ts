@@ -2774,6 +2774,16 @@ export interface MorinRadicalContact {
   arc: number;
 }
 
+/** I due aspetti che Morin aggiunge a quelli di Tolomeo (XVI, sez. I, cap. IV, pp. 352-353): 30° e 150°. */
+export type MorinMinorAspect = 'semisestile' | 'quinconce';
+
+/** Un aspetto minore radicale entro i 2° in cui per Morin è efficace (XVI, cap. XIV, p. 368). `arc` come sopra. */
+export interface MorinMinorContact {
+  body: BodyId;
+  aspect: MorinMinorAspect;
+  arc: number;
+}
+
 /** Un pianeta della rivoluzione nelle due figure (Morin, legge 10 e cap. XIX). */
 export interface MorinRevolutionPlanet {
   id: BodyId;
@@ -2793,6 +2803,8 @@ export interface MorinRevolutionPlanet {
   ownArc: number;
   /** Il luogo o aspetto radicale più vicino, il suo compreso (legge 13 e 14). */
   nearest: MorinRadicalContact;
+  /** I minori radicali entro 2°, dal più stretto; vuoto se non ce n'è. */
+  minors: MorinMinorContact[];
 }
 
 /** La relazione per segno fra due angoli, come la nominano le leggi 3 e 5-6 (p. 666): il sestile no. */
@@ -2807,6 +2819,8 @@ export interface MorinAngle {
   /** La casa del radix in cui cade l'angolo della rivoluzione. */
   radixHouse: number;
   nearest: MorinRadicalContact;
+  /** I minori radicali entro 2°, dal più stretto; vuoto se non ce n'è. */
+  minors: MorinMinorContact[];
 }
 
 /** Uno dei tre signori della triplicità di un luogo, con ciò che guardano le regole di Morin (XV.9, p. 345). */
@@ -2881,7 +2895,9 @@ export interface MorinReturn {
   /** Le cuspidi del radix nelle case della rivoluzione (cap. XIX, primo; legge 8). */
   radixCusps: Array<{ house: number; revolutionHouse: number }>;
   /** Le cuspidi della rivoluzione: la casa del radix e il luogo o aspetto radicale più vicino (cap. XIX, secondo). */
-  revolutionCusps: Array<{ house: number; radixHouse: number; nearest: MorinRadicalContact }>;
+  revolutionCusps: Array<{ house: number; radixHouse: number; nearest: MorinRadicalContact; minors: MorinMinorContact[] }>;
+  /** Da dove vengono i `minors`, e perché stanno a parte dal più vicino. */
+  minorsSource: string;
   /**
    * I luoghi su cui Morin cerca il signore della rivoluzione e quello della
    * genitura, che si trovano allo stesso modo (cap. XVII, p. 664).

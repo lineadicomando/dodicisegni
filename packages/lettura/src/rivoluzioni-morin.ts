@@ -19,7 +19,9 @@
  * ricostruirebbe a memoria.
  *
  * **Gli orbi e la combustione** (voce 87, 0.85.0) vengono dal libro XVI (pp. 366-368
- * e 379-383), l'orientalità e il moto dal XVIII (pp. 424-426).
+ * e 379-383), l'orientalità e il moto dal XVIII (pp. 424-426). **Gli aspetti minori e il
+ * valore degli aspetti** (0.86.0) dal XVI, capp. IV e X (pp. 352-353 e 364-365): la stella a
+ * cinque punte dei suoi esempi è il quinconce, e il quintile lo rifiuta.
  *
  * **Le direzioni di Morin** (voce 87, libro XXII) ci sono con l'ora: quelle
  * della nascita che si compiono nell'anno, che per lui la solare deve
@@ -64,13 +66,31 @@ lo è solo del maggiore; oltre il maggiore, benché sotto la somma, Morin non di
 quale dei due sia, e non appoggiarvi niente. All'Ascendente e al Medio Cielo
 vale l'orbe del solo pianeta, e così per la congiunzione a ogni altra cuspide
 (libro XVIII, p. 434). Il «più vicino» è uno solo: un altro contatto entro
-l'orbe può esserci, e la tavola non lo dice. È
+l'orbe può esserci, e la tavola non lo dice. «Minori» sono il semisestile (30°) e il
+quinconce (150°) dei pianeti del radix, che Morin aggiunge a quelli di Tolomeo (libro XVI,
+pp. 352-353): per lui, a differenza degli altri, non agiscono per orbe ma solo entro 2° (pp.
+367-368), e la tavola li elenca tutti entro quel limite. Il Sole nella solare e la
+Luna nella lunare stanno al loro luogo radicale: i loro contatti sono aspetti del
+radix, uguali a ogni ritorno, e non una novità del periodo. Un contatto è
 «partile», e molto più forte, solo se l'arco non supera la somma dei
 semidiametri apparenti: il Sole 17', la Luna 15', gli altri 1' o poco più. Più
 l'arco è piccolo più la virtù è forte (p. 366). Morin misura sul circolo massimo,
 con la latitudine, e la tavola in longitudine: presso il limite dillo. E dà
 queste misure per gli aspetti di una figura: usarle fra il radix e la rivoluzione è
 un'estensione, e la prima volta dillo.
+
+Il valore degli aspetti (libro XVI, pp. 364-365): per natura sono buoni il trigono, il
+sestile e, meno di tutti, il semisestile; cattivi l'opposizione, il quadrato e, meno
+di tutti, il quinconce. La congiunzione da sé è indifferente, e prende il bene o il
+male dalla natura del pianeta. Per accidente ognuno può rovesciarsi, secondo la natura
+del pianeta che lo getta, il suo stato e la sua determinazione: il sestile e il trigono di un Marte
+nell'ottava o nella dodicesima, o loro signore, sono cattivi per la vita, il
+quadrato e l'opposizione di un Giove nella seconda o nella decima, o loro signore e ben
+posto, buoni per ricchezze e onori. Un aspetto cattivo è peggiore se segue il
+significatore nello zodiaco che se lo precede, uno buono è ottimo se lo segue, e
+allora libera dal cattivo che precede o lo mitiga. Nelle tavole del confronto chi getta
+l'aspetto è il pianeta del radix, e il punto della rivoluzione lo riceve: l'arco
+negativo vuol dire che il luogo dell'aspetto segue il punto, il positivo che lo precede.
 
 Nelle tavole ci sono cose che non sono di Morin, e che non usi:
 - la Fortuna fra i CORPI, che ha un'altra formula: la sua è la «Fortuna di
@@ -81,7 +101,10 @@ Nelle tavole ci sono cose che non sono di Morin, e che non usi:
 - le orbite della sezione ASPETTI, che sono moderne: un aspetto dentro una
   figura (leggi 15-16) misuralo con gli orbi di Morin qui sopra. Uno che quella
   sezione non elenca, perché la sua orbita è più stretta, non aggiungerlo; di'
-  una volta che gli aspetti larghi che Morin ammetterebbe possono mancare.
+  una volta che gli aspetti larghi che Morin ammetterebbe possono mancare, e così
+  il semisestile e il quinconce, se la sezione non li ha. Se ha quintile, biquintile,
+  semiquadrato o sesquiquadrato non usarli: per Morin, fuori dalla divisione del
+  cerchio in dodici, gli aspetti sono fittizi (libro XVI, p. 353).
 Le DIGNITÀ dicono domicilio, esaltazione, esilio e caduta, quelle che Morin
 usa (pp. 616, 665, 668); i termini e le facce non li usa. La triplicità, che
 nomina (p. 664), sta nella sezione I LUOGHI PRINCIPALI E I LORO SIGNORI, ed è la
@@ -114,9 +137,8 @@ manca, dillo e non supplirla. Due righe della stessa data su due cuspidi
 opposte, con lo stesso pianeta (l'Ascendente e la settima, per esempio), sono
 un arco solo visto dai due capi: non sono due conferme. Nella solare il Sole
 della rivoluzione e quello del radix stanno nello stesso luogo, e anche lì la
-riga doppia è una. Il semisestile e il quinconce per Morin sono aspetti che
-agiscono (p. 537), ma qui non c'è che valore dia loro: non attribuirgliene
-uno. Le sole date che puoi dare sono quelle scritte
+riga doppia è una. Il semisestile e il quinconce per Morin sono promittori come
+gli altri aspetti (p. 537), col valore detto sopra. Le sole date che puoi dare sono quelle scritte
 nelle tavole: non calcolarne altre.
 
 La riga «Case» dice con quale sistema sono domificate le figure. Morin erige e
