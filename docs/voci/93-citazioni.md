@@ -50,8 +50,13 @@ Da fare:
 - [x] Il **campione** delle più vecchie (0.79.0): Lilly pp. 33, 104, 107, 110-115, 122-126, 145 e 446 riletti sull'immagine. Tavole,
       soglie e pagine tutte giuste; ne sono caduti i testi: la collezione rovesciata, le eccezioni di p. 122 perse, due
       letture non dichiarate. Quindi si allarga.
-- [ ] (**si riprende da qui**) Il **campione allargato**: Lilly pp. 90-92, 108, 121, 141, 144, 176-181, 208, 233, 250, 401-402 e 471
-      (`oraria-lilly.ts`, `condizioni-lilly.ts`, `corso.ts`); poi le dignità di Tolomeo I.17-21, Bonatti e Valente.
+- [x] Il **campione allargato**, Lilly (0.81.0): pp. 90-92, 108, 121, 141, 144, 176-181, 208, 233, 250, 401-402 e 471 rilette,
+      più 110, 130, 175, 267, 410 e 742-745. Pagine e parole giuste; il Saturno di p. 178 non provava la nota sul retrogrado
+      lento (la prova p. 744); il secondo conto svolto, pp. 744-745, non era mai stato confrontato col motore.
+- [x] Il campione allargato, le dignità (0.81.0): Tolomeo pp. 79-91, 96 e 103-107, Bonatti ff. 17v, 19v, 20r e PDF pp. 158, 159,
+      167 e 168, Valente (Kroll) pp. 55-56, 80, 126 e 140. Tavole e citazioni giuste; corretta l'estensione di I.18 (pp. 83-87, in
+      un commento), e la nota di Bonatti dice ora che p. 167 ammette la ricezione «a quocunque aspectu». I termini di
+      Valente in Pingree non sono stati riletti: lo erano già, tutti, il 15 novembre 2026.
 - [x] Le due scelte del proprietario (0.80.0): la frustrazione solo per corpo (p. 112; pp. 305 e 373 dicono che l'incontro
       frustrato può essere anche un aspetto); la traslazione resta, e dice se manca la separazione di p. 126.
 

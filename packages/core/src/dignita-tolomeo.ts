@@ -10,7 +10,7 @@
  *   opposto (I.19, pp. 89-91): anche queste sono quelle di `dignita.ts`, che
  *   le cita da qui;
  * - **le triplicità**, cioè i signori dei quattro triangoli (I.18, pp.
- *   83-89): due per triangolo, uno che governa di giorno e uno di notte, e
+ *   83-87): due per triangolo, uno che governa di giorno e uno di notte, e
  *   nell'acqua Marte con Venere di giorno e la Luna di notte come
  *   co-reggenti;
  * - **i termini «secondo Tolomeo»** (I.21, pp. 105-107), dalla tavola greca

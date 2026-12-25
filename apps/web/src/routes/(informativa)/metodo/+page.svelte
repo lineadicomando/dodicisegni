@@ -774,13 +774,13 @@
   entro 8°30', sotto i raggi entro 17°), il moto rispetto al suo moto medio,
   l'essere orientale o occidentale, l'assedio fra Saturno e Marte, la vicinanza
   a Regolo, Spica e Algol. Il sito dà i punti uno per uno, le fortezze, le
-  debilità e la differenza, come Lilly li somma nell'esempio di pp. 177-181.
+  debilità e la differenza, come Lilly li somma negli esempi di pp. 177-181 e 744-745.
   Non dice la seconda metà della sua frase, che il pianeta «is therefore
-  unfortunate». Dove l'esempio svolto non segue la sua stessa tavola, il sito
+  unfortunate». Dove un esempio svolto non segue la sua stessa tavola, il sito
   segue la tavola, e lo dice. La Parte di Fortuna ha una tavola sua, a p.
   145: i segni in cui è forte o debole, gli aspetti con Giove, Venere, Saturno
   e Marte (qui entro la metà dell'orbita del pianeta, perché la Parte una sua
-  non ce l'ha), le case, le stelle, la combustione. È la Parte di p. 144,
+  non ce l'ha), i Nodi (entro 5°: Lilly non dà un'orbita, ma a p. 745 ne conta uno a 4°06'), le case, le stelle, la combustione. È la Parte di p. 144,
   Ascendente più Luna meno Sole di giorno e di notte, come Lilly la prende
   «with whom all Practicioners at this day consent».
 </p>

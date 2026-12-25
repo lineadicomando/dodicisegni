@@ -67,3 +67,14 @@ vecchie, in `docs/archivio/`:
   congiunzione del più pesante con uno più pesante ancora (p. 112); cercati gli altri usi, p. 373 («frustrate their ☌») e p. 305
   («who frustrates their aspect»): l'incontro frustrato resta quindi di qualunque specie. La traslazione segue p. 111 e
   una nota dice se manca la separazione fra i significatori di p. 126.
+- **25 dicembre 2026, voce 93, il campione allargato di Lilly; la 0.81.0.** Rilette diciannove pagine dell'oraria e delle
+  condizioni: numeri e citazioni giusti. Il conto del Mercante (pp. 744-745), mai confrontato, torna riga per riga per
+  Saturno, Giove, Marte e la Luna. Conferma che un retrogrado è lento anche quando arretra più della media (Saturno, 3'41"),
+  cosa che p. 178 non provava. Lascia le tavole in tre punti: l'ottava vale 4 e non 2, la ⊗ è
+  congiunta al Nodo Sud a 4°06', la ⊗ in Vergine prende 2 nel termine di Mercurio. Il proprietario ha scelto i 5° per i
+  Nodi e la tavola per l'ottava. Nel prompt mancava l'osservazione di p. 176 sulle ricezioni, e il tempo secondo le case
+  aveva una regola sola: a pp. 110 e 267 gli angoli affrettano, a pp. 175-176 danno i mesi.
+- **25 dicembre 2026, voce 93, il campione delle dignità; ancora la 0.81.0.** Riletti Tolomeo I.17-21, i fogli di Bonatti e le
+  pagine di Valente in Kroll: le tavole coincidono cella per cella. In Bonatti non era trascritta la frase in fondo a p. 167,
+  per cui chi riceve dà la disposizione «a quocunque aspectu quam a coniunctione»: l'opposizione resta fuori dal calcolo,
+  perché non la nominano né il cap. 4 né gli esempi di p. 168, e la nota della fonte ora riporta anche p. 167.

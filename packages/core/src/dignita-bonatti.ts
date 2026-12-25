@@ -285,7 +285,12 @@ export const BONATTI_WEIGHT_ORDER = [
  */
 export const BONATTI_APPLICATION_LIMIT = 6;
 
-/** Gli aspetti per cui ci si applica, dalla distanza in segni: l'opposizione il passo non la nomina. */
+/**
+ * Gli aspetti per cui ci si applica, dalla distanza in segni. L'opposizione non
+ * la nominano né il cap. 4 (PDF p. 158) né gli esempi della ricezione (p. 168);
+ * p. 167, in fondo, dice però «a quocunque aspectu quam a coniunctione», e la
+ * nota della fonte lo dichiara.
+ */
 const ASPETTO_PER_SEGNI: Readonly<Record<number, NonNullable<Reception['application']>['aspect']>> = {
   0: 'congiunzione',
   2: 'sestile',
@@ -366,7 +371,8 @@ export const BONATTI_RECEPTION_SOURCE =
   'ricevuto dal signore del domicilio, dell\'esaltazione o di due dignità minori insieme (termine e triplicità, ' +
   'termine e faccia, faccia e triplicità), mai di una sola; la triplicità per tutti e tre i signori. ' +
   'L\'applicazione come il cap. 4 (p. 158): il più leggero, nell\'ordine delle sfere dalla Luna a Saturno, ' +
-  'per corpo nello stesso segno o per sestile, quadrato e trigono (l\'opposizione il passo non la nomina), con ' +
+  'per corpo nello stesso segno o per sestile, quadrato e trigono (l\'opposizione non è calcolata: non la nominano né il ' +
+  'passo né gli esempi di p. 168, benché p. 167 dica «a quocunque aspectu», da qualunque aspetto), con ' +
   'meno gradi nel suo segno del più pesante e sei gradi o meno fra i due; il moto retrogrado non conta. Le ' +
   'orbite che Bonatti dà a p. 159 (Saturno 9, Giove 9, Marte 8, Sole 15, Venere 7, Mercurio 7, Luna 12, ' +
   'tratt. III, parte 1) non sono usate. Non ci sono ricezioni mutue: l\'applicazione va in un verso solo.';

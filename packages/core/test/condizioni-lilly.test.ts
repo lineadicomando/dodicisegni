@@ -187,6 +187,36 @@ describe('le regole, sugli esempi di Lilly', () => {
  */
 const conStelle = initEphemeris().starsAvailable;
 
+describe('la natività del Mercante (Christian Astrology, pp. 742-745)', () => {
+  const chart = computeNatalChart(
+    { date: '1616-09-29', time: '14:24:30', clock: 'tempo-vero-locale', latitude: 53, longitude: -0.1, timezone: 'Europe/London' },
+    { houseSystem: 'regiomontano', dignitySchool: 'lilly' },
+  );
+  const pianeta = (id: BodyId): LillyBodyConditions =>
+    chart.dignities!.lilly!.conditions.bodies.find((body) => body.id === id)!;
+
+  it('dà per lento Saturno, che arretra più in fretta della sua media', () => {
+    // p. 744: «In the third house 1, Free from Combustion 5, Orientall 2» = 8;
+    // «Peregrine 5, Retrograde 5, Slow in motion 2» = 12.
+    const saturno = pianeta('saturno');
+    expect(Math.abs(saturno.motion.speed)).toBeGreaterThan(saturno.motion.mean);
+    expect(saturno.motion.pace).toBe('lento');
+    expect(saturno.score.totals).toEqual({ fortitudes: 8, debilities: 12, net: -4 });
+  });
+
+  it('dà a Giove, a Marte e alla Luna le somme di pp. 744-745', () => {
+    expect(pianeta('giove').score.totals).toEqual({ fortitudes: 16, debilities: 7, net: 9 });
+    expect(pianeta('marte').score.totals).toEqual({ fortitudes: 17, debilities: 5, net: 12 });
+    expect(pianeta('luna').score.totals).toEqual({ fortitudes: 10, debilities: 7, net: 3 });
+  });
+
+  it("segue la tavola di p. 115 per l'ottava, dove il conto di Lilly dà 4", () => {
+    for (const id of ['sole', 'venere', 'mercurio'] as const) {
+      expect(righe(pianeta(id).score.debilities)).toContain('casa8 2');
+    }
+  });
+});
+
 describe.skipIf(!conStelle)("la figura di Lilly del 16 luglio 1634 (Christian Astrology, pp. 177-180)", () => {
   // La figura di p. 177: «16. July 1634, 11 H 6 A M», Londra. La data è
   // giuliana, il 26 luglio nel gregoriano del motore. Lilly erigeva col
@@ -339,9 +369,14 @@ describe('la Parte di Fortuna, p. 145', () => {
     expect([...raggi.score.fortitudes, ...raggi.score.debilities].map((r) => r.item)).not.toContain('libero');
   });
 
-  it('coi Nodi conta solo il contatto partile', () => {
-    const f = fortuna(40.5, [corpo('nodo-nord', 40.9)]);
-    expect(f.score.fortitudes).toContainEqual({ item: 'partile', aspect: 'congiunzione', with: 'nodo-nord', points: 3 });
+  it('conta la congiunzione coi Nodi entro 5°, come a p. 745', () => {
+    // «⊗ in 1. 44. ♍ … In conjunction with ☋ 3»: a p. 742 il Nodo Sud è a 5°50' ♍.
+    const mercante = fortuna(150 + 1 + 44 / 60, [corpo('nodo-sud', 150 + 5 + 50 / 60)]);
+    expect(mercante.score.debilities).toContainEqual({ item: 'aspetto', aspect: 'congiunzione', with: 'nodo-sud', points: 3 });
+    const nodi = (nodo: number) =>
+      fortuna(40, [corpo('nodo-nord', nodo)]).score.fortitudes.filter((riga) => riga.with === 'nodo-nord');
+    expect(nodi(45)).toEqual([{ item: 'aspetto', aspect: 'congiunzione', with: 'nodo-nord', points: 3 }]);
+    expect(nodi(45.1)).toEqual([]);
   });
 
   it("senza l'ora non c'è, e il conto lo dice", () => {

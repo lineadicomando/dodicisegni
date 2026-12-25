@@ -23,7 +23,9 @@ la forma breve; pagine, misure e alternative scartate in
 - **La Luna cosignificatrice non proibisce** (p. 124): proibisce solo quando è uno dei due; resta
   traslatrice (p. 182).
 - **La Parte di Fortuna segue la tavola di p. 145** (Asc + ☽ − ☉ di giorno e di notte, la casa coi
-  cinque gradi, «Not Combust» come stampato).
+  cinque gradi, «Not Combust» come stampato); i Nodi entro 5° (voce 93: p. 745 ne conta uno a 4°06').
+- **L'ottava vale 2, come a p. 115** (voce 93), anche se a pp. 744-745 Lilly ne conta 4: dove un conto svolto lascia la
+  tavola si segue la tavola, e una nota lo dice.
 - **Le condizioni di qualità di p. 125**: case buone quelle con punti positivi a p. 115 (non 6, 8,
   12); la congiunzione nella casa del grado in cui si compie; «have dignity» = non peregrino;
   «well dignified» e «strong» non si calcolano.
@@ -64,7 +66,8 @@ la forma breve; pagine, misure e alternative scartate in
 - **`valente`** porta i termini dell'edizione di Pingree (1986, pp. 13-18); Doroteo fuori finché non
   c'è un suo testo libero.
 - **Bonatti**: le sue ricezioni (pp. 167-168) da un'applicazione del cap. 4 entro sei gradi, senza
-  opposizione né moto retrogrado; nessun punteggio; le sentenze di Alcabizio fuori.
+  opposizione (p. 167 dice «a quocunque aspectu», e la nota lo dichiara) né moto retrogrado; nessun punteggio; le
+  sentenze di Alcabizio fuori.
 - **Tolomeo**: la tavola greca di Robbins (p. 106) com'è stampata, Giove primo nel Leone; niente
   facce, esilio e punteggio; le ricezioni restano quelle comuni.
 - **Le orbite sono convenzioni nominate** (voce 18): Greene per tema e cielo, Leo e Lilly in

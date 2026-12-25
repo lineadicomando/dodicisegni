@@ -40,7 +40,8 @@ posizioni, e i paralleli portano `regions`, `stessa` od `opposte` (0.64.0); in
 oltre il circolo polare un avviso dice se il Medio Cielo è rovesciato, in tema, cielo, transiti e direzioni (0.68.0); fra i
 promittori di `/api/directions` ci sono i corpi dei Nodi (0.70.0) e la Parte di Fortuna, di specie `fortuna` e senza `body` (0.72.0). Nel confronto
 di Morin la `relation` degli angoli non è più `sestile` (0.73.0); in `/api/profections` ci sono `valens.ownTimes`, i mesi e il
-giorno di V.4, e `transiting` nei punti di segno vuoto (0.75.0). La 0.65.0, 0.67.0, 0.69.0 e 0.71.0 cambiano solo i
+giorno di V.4, e `transiting` nei punti di segno vuoto (0.75.0). Nell'oraria
+frustra solo una congiunzione (0.80.0) e la Parte di Fortuna conta i Nodi entro 5° (0.81.0). La 0.65.0, 0.67.0, 0.69.0 e 0.71.0 cambiano solo i
 testi dei prompt, note e `source`.
 
 **Allineato alla 0.59.0** il 13 dicembre 2026 (voce 24 di dodicicase): la carta del pannello si

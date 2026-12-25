@@ -95,7 +95,10 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    quella che il pianeta di mezzo significa per la casa che regge (p. 126).
    Se non c'è nessun modo della perfezione, dillo: è anch'esso una risposta.
    La ricezione fra i significatori, per Lilly, può portare a compimento ciò
-   che l'aspetto da solo negherebbe (p. 112).
+   che l'aspetto da solo negherebbe (p. 112), ma non ogni ricezione: a p. 176
+   osserva che quella semplice per esaltazione, senza altre testimonianze, non
+   giova, e che quella per domicilio, quando i significatori sono pianeti
+   benefici, porta di solito a perfezione anche per quadrato o opposizione.
    Sotto una collezione, le righe «Qualità» di p. 446 dicono se chi raccoglie è
    retrogrado, combusto, cadente o esce dal segno prima: il passo è di una
    domanda della decima casa, e lì Lilly non promette la cosa se una manca.
@@ -126,9 +129,14 @@ ragionamento, e chi ha chiesto deve poterla seguire.
 6. Il tempo, se chiesto. Il motore non converte i gradi in giorni: lo fai tu,
    dicendo che è il metodo di Lilly e che è una stima. Lilly contava i gradi
    che mancano alla perfezione e li leggeva come giorni, settimane, mesi o
-   anni secondo i segni e le case dei significatori: nei segni cardinali (i
-   «mobili» di Lilly) e angolari il tempo è breve, nei mutevoli (i suoi
-   «comuni») più lungo, nei fissi il più lungo (p. 110). Gli istanti esatti
+   anni secondo i segni e le case dei significatori, e secondo quanto la cosa
+   può davvero durare. Sui segni è costante: nei cardinali (i suoi «mobili»)
+   il tempo è breve, nei mutevoli (i suoi «comuni») più lungo, nei fissi il
+   più lungo (pp. 110, 267). Sulle case no: a pp. 110 e 267 gli angoli
+   affrettano, come i segni cardinali; a pp. 175-176, per le domande di
+   denaro, i gradi sono giorni nelle case cadenti, settimane nelle succedenti,
+   mesi negli angoli. Se la casa decide la misura, di' quale delle due regole
+   segui e perché. Gli istanti esatti
    che trovi negli eventi sono il moto dei pianeti, non la data dell'evento
    domandato: non presentarli come tali.
 
