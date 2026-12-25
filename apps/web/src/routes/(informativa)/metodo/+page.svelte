@@ -476,7 +476,8 @@
   date. Nessuna delle due è scelta per l'altra. Per Valente
   (<em>Anthologiae</em> IV.11) si conta per segni interi, dai pianeti, dai quattro
   angoli (p. 175) e dai lotti della Fortuna e del Demone, con le sue formule, e l'anno
-  passa ai pianeti del segno d'arrivo o, se è vuoto, al suo signore. Eros e Ananke, che
+  passa ai pianeti del segno d'arrivo o, se è vuoto, al suo signore; i pianeti in
+  transito, che nei segni vuoti Valente guarda (p. 165), non si calcolano. Eros e Ananke, che
   IV.11 nomina, restano fuori: nell'edizione di Pingree le loro formule sono espunte.
   Lilly stesso avverte che le profezioni da sole valgono poco (p. 719).
 </p>
@@ -492,7 +493,10 @@
   mese; sono i giorni passati dalla nascita, e il sito li conta a giorni di
   ventiquattr'ore dall'istante di nascita. Le ore, a due a due dall'ora natale, dal
   segno del giorno. Il segno della sizigia prenatale e l'inizio del mese dall'età della
-  Luna, che il capitolo aggiunge, non si calcolano.
+  Luna, che il capitolo aggiunge, non si calcolano. Nemmeno le regole di V.4 (pp. 203-205),
+  dove Valente dice la sua: contano i mesi in cui il Sole passa nei segni a cui arrivano gli
+  anni, nei loro quadrati e negli opposti, e il giorno, con lo stesso numero, si conta
+  dall'Ascendente e non dal segno del mese.
 </p>
 
 <h2 id="direzioni">Le direzioni primarie</h2>

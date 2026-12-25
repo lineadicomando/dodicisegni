@@ -52,7 +52,8 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   sta nel segno d'arrivo, e se è vuoto al suo signore. Si conta anche dai
  *   lotti della Fortuna e del Demone (IV.11, Pingree p. 165, § 32), con le
  *   formule di Valente; il mese, il giorno e le ore sono quelli che IV.28-29
- *   cita dalla scuola di Ermeia (ed. Pingree, pp. 194-195).
+ *   cita dalla scuola di Ermeia (ed. Pingree, pp. 194-195). In V.4 (pp.
+ *   203-205) Valente dice i suoi, che qui non sono calcolati.
  *
  * Niente `async`: passa da `solarReturnAfter`, che chiama il modulo nativo.
  */
@@ -79,6 +80,8 @@ export const VALENS_PROFECTION_NOTE =
   'Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree ' +
   'le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la ' +
   'terra se sta nel semicerchio dell\'eclittica dal Discendente all\'Ascendente, come il Sole per la setta. ' +
+  'Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, ' +
+  'p. 165): qui i transiti non sono calcolati, e l\'anno va al signore del segno (§ 28). ' +
   'Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l\'anno ' +
   'cominci.';
 export const VALENS_SUBDIVISIONS_SOURCE =
@@ -94,7 +97,11 @@ export const VALENS_SUBDIVISIONS_NOTE =
   'intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall\'istante di ' +
   'nascita, sicché giorno e ore cominciano all\'ora natale, e le ore sono uguali; con l\'anno, il primo ' +
   'giorno va al segno del mese. Il segno della sizigia prenatale e l\'inizio del mese dall\'età della Luna ' +
-  '(IV.28 §§ 3-4) non sono calcolati.';
+  '(IV.28 §§ 3-4) non sono calcolati. In V.4 (pp. 203-205) Valente dà altre regole, che qui non sono calcolate: ' +
+  'il mese del «re», dal Sole di transito alla Luna natale, e i giorni, dalla Luna di transito al Sole natale, tutti e ' +
+  'due dall\'Ascendente (§§ 1-3); per esperienza sua, i mesi in cui il Sole passa nei segni a cui arrivano gli anni, ' +
+  'nei loro quadrati e negli opposti (§ 8); e il giorno con lo stesso numero di IV.29, ma contato dall\'Ascendente ' +
+  'e non dal segno del mese (§ 12).';
 
 /**
  * Il giorno da chiedere per le profezioni dell'anno che una rivoluzione solare

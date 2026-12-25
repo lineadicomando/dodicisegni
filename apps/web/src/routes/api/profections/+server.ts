@@ -28,7 +28,8 @@ import type { RequestHandler } from './$types';
  *   in `monthSign`, `daySign`, `hourSign` di ogni punto, il mese, il giorno
  *   e l'ora di IV.28-29 (ed. Pingree, pp. 194-195): il mese dal luminare di
  *   transito a quello natale, alla lettera; il giorno dai giorni passati
- *   dalla nascita; le ore a due a due dall'ora natale.
+ *   dalla nascita; le ore a due a due dall'ora natale. Le regole di Valente
+ *   stesso, in V.4, non sono calcolate: la risposta lo dice.
  *
  * I parametri della nascita sono quelli di `/api/chart`; `zodiac=siderale` è
  * un `ZODIACO_NON_TROPICALE`. L'istante: `profectionDate`, `profectionTime`,

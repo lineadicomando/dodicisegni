@@ -1071,10 +1071,10 @@ export function registerComputeProfections(server: McpServer, context: ToolConte
         'Medio Cielo, Sole, Luna, Parte di Fortuna) sono segnati. VALENTE (Anthologiae IV.11): per ' +
         "segni interi dai pianeti, dai quattro angoli (p. 175) e dai lotti della Fortuna e del Demone, " +
         "con le formule di Valente, e l'anno passa ai pianeti nel segno d'arrivo, o al suo signore " +
-        'se è vuoto; Eros e Ananke no, Pingree li espunge. Con l\'ora di nascita, anche il mese, il ' +
+        'se è vuoto (i pianeti in transito, che Valente vi guarda, non sono calcolati); Eros e Ananke no, Pingree li espunge. Con l\'ora di nascita, anche il mese, il ' +
         'giorno e l\'ora di Valente (IV.28-29, che cita la scuola di Ermeia): il mese dal luminare di ' +
         'transito a quello natale, contato alla lettera, sicché arretra; il giorno dai giorni passati ' +
-        'dalla nascita; le ore a due a due dall\'ora natale. Vuole i dati di nascita come ' +
+        'dalla nascita; le ore a due a due dall\'ora natale; le regole di Valente stesso in V.4 non sono calcolate. Vuole i dati di nascita come ' +
         "compute_natal_chart. OMETTI at_date per adesso: la data corrente la mette il server. Senza ora " +
         "di nascita restano i corpi: niente Ascendente, cuspidi, Parte di Fortuna né signore dell'anno. " +
         "Lilly stesso dice che le profezioni senza direzioni valgono poco (p. 719): non dire che cosa " +

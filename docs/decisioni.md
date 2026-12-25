@@ -87,7 +87,8 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
 - **Profezioni** (`profezioni.ts`): Lilly e Valente accanto; gli anni sono i ritorni del Sole (anche
   per Valente, dichiarato). Lilly: mese di 1/13 dell'anno; due signori dell'anno (p. 720) e accanto
   l'anno diviso di p. 727 (voce 81); ⊗ Asc + ☽ − ☉ sempre. Valente: Fortuna e Demone con le sue formule,
-  Eros e Ananke fuori (espunti da Pingree); mese, giorno e ora di IV.28-29 alla lettera (voce 72);
+  Eros e Ananke fuori (espunti da Pingree); mese, giorno e ora di IV.28-29 alla lettera (voce 72),
+  che sono di Ermeia: quelli di V.4 sono da scegliere (voce 93);
   quattro angoli (IV.11); si danno tutti i punti, la scelta secondo la domanda non si fa. Sul sito
   sotto la rivoluzione solare.
 - **Direzioni** (`direzioni.ts`, `promittori.ts`): le primarie di Lilly (Asc per oblique, MC per rette,

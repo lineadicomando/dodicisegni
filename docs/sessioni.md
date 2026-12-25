@@ -31,3 +31,8 @@ vecchie, in `docs/archivio/`:
   corpo solo. Non nelle profezioni dirette, per la ragione dei Nodi: nelle tavole di pp. 723-725 (Ascendente, Medio Cielo,
   Sole, Luna) la ⊗ a 1°44' ♍ sta oltre i 30° da tutti. Gli effetti ci sono per l'Ascendente (p. 665), non per il Medio Cielo.
   La 0.73.0: via il sestile dalle relazioni fra gli angoli di Morin; resta fra gli aspetti ai luoghi radicali (p. 645).
+- **25 dicembre 2026, voce 93, Valente; la 0.74.0.** Riletti sull'immagine II.22, III.14 e IV.11 in Kroll, IV.11, IV.25 e IV.27-29 in
+  Pingree: pagine, parole e formule giuste. Mancava una condizione (IV.11 § 31: nel segno vuoto ricevono i pianeti che
+  vi transitano), e l'apparato di IV.28 portava a V.4 (pp. 203-205), mai letto: il mese e il giorno secondo Valente
+  stesso. Il suo esempio (nascita dell'8 febbraio 120) prova il conto dei giorni del motore: 72 dalla Vergine, il Leone.
+  A V.4 § 3 Riley traduce «for day births»: il greco dice «τὰς δὲ ἡμέρας», i giorni.

@@ -351,6 +351,23 @@ describe('il mese, il giorno e l\'ora di Valente (IV.28-29, Pingree pp. 194-195)
     expect(sub.source).toContain('Ermeia');
   });
 
+  it('contano i giorni come l\'esempio di Valente in V.4, §§ 18-21 (Pingree p. 205)', () => {
+    // Dal 13 Mechir di Adriano 4 (8 febbraio 120) al 10 Phaophi di Antonino 20 (7 ottobre 156), giuliani:
+    // 13391 giorni passati. Valente: 36 × 5¼ + 243 = 432, tolti 360 resta 72, e dalla Vergine finisce nel Leone.
+    const giorno = (y: number, m: number, d: number) => {
+      const [anno, mese] = m < 3 ? [y - 1, m + 12] : [y, m];
+      return Math.floor(365.25 * (anno + 4716)) + Math.floor(30.6001 * (mese + 1)) + d;
+    };
+    const passati = giorno(156, 10, 7) - giorno(120, 2, 8);
+    expect(passati).toBe(13391);
+    const data = new Date(Date.UTC(1968, 2, 12 + passati)).toISOString().slice(0, 10);
+    const { day } = computeProfections(natal, { date: data, time: '15:00', timezone: 'Europe/Rome' }).valens.subdivisions!;
+    expect(day.elapsedDays).toBe(passati);
+    // Il conto di Valente comprende il segno di partenza: il settantaduesimo è undici segni più avanti.
+    expect(day.offset).toBe((36 * 5.25 + 243 - 1) % 12);
+    expect(sposta('vergine', day.offset)).toBe('leone');
+  });
+
   it('di giorno contano dal Sole di transito al Sole natale, e avanzano dal segno dell\'anno', () => {
     expect(natal.sect).toBe('diurna');
     const p = computeProfections(natal, { date: '2026-12-13', time: '10:00', timezone: 'Europe/Rome' });
