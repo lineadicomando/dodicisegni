@@ -154,6 +154,8 @@
       event.preventDefault();
       choose(results[activeIndex]!);
     } else if (event.key === 'Escape') {
+      // Speso qui: lo stesso tasto spegne la neve (`Neve.svelte`).
+      event.preventDefault();
       open = false;
     }
   }

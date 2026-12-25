@@ -85,6 +85,12 @@
      Il favicon tiene l'oro pieno e il riquadro scuro: un'icona non ha temi. */
   --oro: light-dark(#9a6608, #fab219);
 
+  /* I fiocchi di `Neve.svelte`. L'opacità è il tetto, e la fissa il testo che ci
+     sta sopra attraverso il velo del guscio: sullo scuro il fiocco schiarisce il
+     fondo, e oltre 0,5 `--accento` scende sotto 4,5:1 (a 0,5 vale 4,51). Sul
+     chiaro, a 0,75, il testo tenue sta a 5,06:1 e l'accento a 5,18:1. */
+  --neve: light-dark(rgb(91 155 224 / 0.75), rgb(235 231 222 / 0.5));
+
   /* La voce delle intestazioni.
 
      Georgia compariva in due punti soli e per il resto tutto era `system-ui`:

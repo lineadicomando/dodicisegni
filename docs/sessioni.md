@@ -30,3 +30,9 @@ Da qui in giù le sessioni nuove.
   aperto: XIII, dove nessun pianeta è indifferente e i luminari e Mercurio sono benefici, che il prompt vietava di dire; XV.14, le amicizie; XVI.15, l'antiscio; e la
   legge 18 stessa. Una lettura di prova della solare ha usato aspetti e amicizie con le pagine giuste, e ha corretto il prompt: la Luna alla Fortuna ripete il Sole
   all'Ascendente solo entro i 12° del suo orbe, e nella solare gli aspetti del Sole agli angoli stanno in due tavole. Le domande nuove sono in `docs/esaminato.md`.
+- **26 dicembre 2026, la neve dietro la pagina; la 0.89.1, fuori dalle voci.** Chiesta dal proprietario sul modello di shipan (`87d4737`, `fb77968`, `db810be`).
+  Il colore è il suo, ma sullo scuro l'opacità si ferma a 0,5: a 0,75 l'accento, sotto il velo, scendeva a 4,08:1. Il terzo pulsante fa andare a capo la barra
+  sotto i 730 punti utili, e a 320 finiva sul marchio: nei giorni della neve il posto esce dagli spazi, e la soglia dei 45rem resta. A densità 1,25
+  l'ultima riga della tela, cancellata a metà, accumulava i fiocchi fino a farli opachi: si cancella un punto oltre il bordo. Senza foglio di stile
+  (provato togliendolo) i fiocchi nascono neri: il colore si rilegge a ogni fotogramma. Visto e lasciato: le stelle più luminose del cielo
+  stellato, sullo scuro, portano l'accento a circa 3,7:1 sotto il velo (calcolato), mentre il commento di `+layout.svelte` dice che regge sempre.

@@ -229,6 +229,8 @@ Le ragioni e le alternative scartate: `docs/archivio/decisioni-sito-fino-al-13-d
   esadecimale, per ruota, bi-ruota, figure di Lilly e corso; non per il quadro vedico
   (`FONDO_NON_VALIDO`), non nella CLI né in MCP. Cambia solo il fondo, e nessun controllo di
   contrasto.
+- **La neve cade dal 21 dicembre al 6 gennaio, e comincia accesa** (0.89.1): `lib/stagione.ts`, sul fuso di Roma per tutti, date nel codice e
+  non nell'ambiente. Neve e cielo stellato non stanno insieme; niente si salva nel browser, quindi un ricaricamento la riaccende.
 - **`ruota` e `lettura` restano AGPL** (voce 34). Per riaprire la doppia licenza si ricontrolla
   che l'autore sia uno solo (`git shortlog -sne HEAD -- packages/ruota packages/lettura`).
 

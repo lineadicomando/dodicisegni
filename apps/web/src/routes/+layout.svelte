@@ -1,18 +1,26 @@
 <script lang="ts">
   import { dev, version } from '$app/env';
   import { page } from '$app/state';
-  import { cielo } from '#lib/cielo.svelte.js';
+  import { cielo, neve } from '#lib/cielo.svelte.js';
   import CieloStellato from '#lib/components/CieloStellato.svelte';
   import CieloToggle from '#lib/components/CieloToggle.svelte';
   import ColorSchemeToggle from '#lib/components/ColorSchemeToggle.svelte';
   import Marchio from '#lib/components/Marchio.svelte';
+  import Neve from '#lib/components/Neve.svelte';
+  import NeveToggle from '#lib/components/NeveToggle.svelte';
   import { isActive, SECTIONS } from '#lib/navigation.js';
   import { CONTACT_EMAIL, REPOSITORY_URL } from '#lib/project.js';
+  import { stagioneDellaNeve } from '#lib/stagione.js';
   import { ALPHA, VERSION } from '#lib/version.js';
   import { onMount } from 'svelte';
   import '../app.css';
 
   let { children } = $props();
+
+  // Chiesto una volta per caricamento, sul server e poi nel browser, a un
+  // orologio che i due leggono allo stesso modo.
+  const inStagione = stagioneDellaNeve(new Date());
+  const nevica = $derived(inStagione && neve.accesa);
 
   /**
    * Il service worker si registra da qui, e non da SvelteKit, perché ci sono
@@ -47,8 +55,9 @@
 </script>
 
 <CieloStellato {cielo} />
+{#if nevica}<Neve {neve} />{/if}
 
-<div class="guscio" class:velato={cielo.acceso}>
+<div class="guscio" class:velato={cielo.acceso || nevica}>
   <header>
     <a class="marchio" href="/"><Marchio /></a>
 
@@ -57,7 +66,7 @@
          tutta loro, che sopra i 90rem sarebbe una riga vuota con dentro due
          glifi — là il marchio se n'è andato nel margine e non gli fa più
          compagnia. -->
-    <div class="barra">
+    <div class="barra" class:tre={inStagione}>
       <nav aria-label="Sezioni">
         <ul>
           {#each SECTIONS as section (section.href)}
@@ -72,6 +81,7 @@
       </nav>
 
       <div class="comandi">
+        {#if inStagione}<NeveToggle {neve} />{/if}
         <CieloToggle {cielo} />
         <ColorSchemeToggle />
       </div>
@@ -198,6 +208,14 @@
        scuro restano i valori di `app.css`. */
     --testo-tenue: light-dark(#666158, #9d968a);
     --accento: light-dark(#a63e26, #d9704f);
+  }
+
+  /* Su carta il velo non vela niente, e tingerebbe il foglio. */
+  @media print {
+    .guscio.velato {
+      background: none;
+      min-height: 0;
+    }
   }
 
   header {
@@ -384,6 +402,26 @@
     nav li:nth-child(-n + 3) a {
       padding-bottom: 0.2rem;
       margin-bottom: 0;
+    }
+  }
+
+  /* Nei giorni della neve i pulsanti sono tre, e il posto del terzo esce dagli
+     spazi e non dalle voci: appena sopra la soglia la barra andrebbe a capo, e
+     sui telefoni più stretti i pulsanti finirebbero sul marchio. */
+  @media (min-width: 45.01rem) and (max-width: 48rem) {
+    .barra.tre {
+      column-gap: 1rem;
+    }
+
+    .barra.tre nav ul {
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 22.49rem) {
+    .barra.tre .comandi {
+      gap: 0.2rem;
+      --comando-aria: 0.15rem;
     }
   }
 

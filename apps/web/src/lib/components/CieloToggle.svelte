@@ -54,7 +54,7 @@
     background: none;
     border: 1px solid var(--linea);
     border-radius: var(--raggio);
-    padding: 0.3rem;
+    padding: var(--comando-aria, 0.3rem);
     color: var(--testo-tenue);
     cursor: pointer;
   }

@@ -151,7 +151,7 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sette
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
   a 360, 560, 700, 710 e 730 punti, guardando che nessuna voce vada a capo dentro di sé
-  e che i pulsanti non scendano sotto il menù.
+  e che i pulsanti non scendano sotto il menù. Nei giorni della neve i pulsanti sono tre: si prova anche a 320 e 721.
 - una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`;
   la griglia che la contiene vuole `minmax(0, 1fr)`, perché `1fr` si allarga con lei, e un
   testo `.nascosto` in una cella vuole un antenato `position: relative`, o allarga la pagina.
