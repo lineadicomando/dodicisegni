@@ -134,7 +134,7 @@
 <p>
   Tre impedimenti all'incontro dei significatori. Nella
   proibizione un terzo pianeta arriva prima; nella frustrazione il
-  significatore più lento si incontra prima con un altro ancora più lento;
+  significatore più lento si congiunge prima a un altro ancora più lento;
   nella refranazione il più veloce si ferma e torna indietro prima di
   arrivare.
 </p>

@@ -52,8 +52,8 @@ Da fare:
       letture non dichiarate. Quindi si allarga.
 - [ ] (**si riprende da qui**) Il **campione allargato**: Lilly pp. 90-92, 108, 121, 141, 144, 176-181, 208, 233, 250, 401-402 e 471
       (`oraria-lilly.ts`, `condizioni-lilly.ts`, `corso.ts`); poi le dignità di Tolomeo I.17-21, Bonatti e Valente.
-- [ ] Due scelte del proprietario, oggi solo dichiarate nelle letture: se la frustrazione debba contare solo le congiunzioni
-      (p. 112), e se la traslazione debba chiedere i due significatori già separati (p. 126).
+- [x] Le due scelte del proprietario (0.80.0): la frustrazione solo per corpo (p. 112; pp. 305 e 373 dicono che l'incontro
+      frustrato può essere anche un aspetto); la traslazione resta, e dice se manca la separazione di p. 126.
 
 **Cifra**: la seconda se cambia un `source`, una nota o il testo di un prompt, che sono risposte; nessuna
 se cambiano solo i commenti. **Verifica**: per ogni opera, qui, quante citazioni lette e quante corrette;

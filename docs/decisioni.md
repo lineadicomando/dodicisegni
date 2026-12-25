@@ -46,6 +46,9 @@ la forma breve; pagine, misure e alternative scartate in
   segno (tornano 18 cartigli su 28). Vale anche per il natale con la scuola di Lilly, senza il corso
   della Luna. Significatori e casa evidenziati sono nostri; la scelta del disegno non sta
   nell'indirizzo.
+- **La frustrazione è solo per corpo, la traslazione segue p. 111** (voce 93, 0.80.0): frustra la congiunzione del
+  più pesante con uno più pesante ancora (p. 112), qualunque sia l'incontro frustrato (p. 305); la separazione fra i
+  significatori che p. 126 chiede alla traslazione è una nota quando manca, non un requisito.
 - **La ruota dell'oraria porta la Fortuna delle condizioni** (p. 145; voce 79): una funzione sola,
   `ruotaOraria`, per pagina, rotta, tool, CLI e prompt.
 - **La linea del corso** (voce 53) è nostra: scala per eventi comune a tutte le linee, verticale,

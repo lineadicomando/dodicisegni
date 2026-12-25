@@ -993,10 +993,42 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
 });
 
 describe('le letture di pp. 112 e 126 (voce 93)', () => {
-  it('dichiara ciò che la frustrazione estende e ciò che la traslazione non guarda', () => {
+  it('dichiara come legge la frustrazione e la traslazione', () => {
     const letture = HORARY_LILLY_READINGS.join('\n');
-    expect(letture).toContain('Lilly parla solo di congiunzioni («would corporally joyne»)');
+    expect(letture).toContain('Solo per corpo');
     expect(letture).toContain('P. 126 vuole anche che i due significatori siano separati');
+  });
+
+  it('frustra per corpo, e non per aspetto', () => {
+    const con = (aspect: AspectId) =>
+      classifyLilly(
+        input('mercurio', 'marte', [
+          corso('mercurio', [aspetto('marte', 'trigono', 6), ingresso(20)]),
+          corso('marte', [aspetto('giove', aspect, 3), aspetto('mercurio', 'trigono', 6)]),
+        ]),
+      ).impediments;
+    // P. 305, «who frustrates their aspect»: l'incontro può essere un aspetto.
+    expect(con('congiunzione')).toMatchObject([{ mode: 'frustrazione', by: 'giove' }]);
+    for (const aspect of ['sestile', 'quadrato', 'trigono', 'opposizione'] as const) expect(con(aspect)).toEqual([]);
+  });
+
+  it('dice se nella traslazione i due significatori non si sono separati, come vuole p. 126', () => {
+    const nota = (fraLoro: CourseEvent[]) =>
+      classifyLilly(
+        input(
+          'marte',
+          'saturno',
+          [
+            corso('marte', [ingresso(25)], fraLoro),
+            corso('saturno', []),
+            corso('mercurio', [aspetto('saturno', 'congiunzione', 4)], [aspetto('marte', 'congiunzione', 1)]),
+          ],
+          { applyingAtStart: false },
+        ),
+      ).perfections.find((p) => p.mode === 'traslazione')?.note ?? '';
+    expect(nota([])).toContain('separati da una congiunzione, un sestile o un trigono fra loro: qui no');
+    expect(nota([aspetto('saturno', 'quadrato', 1)])).toContain('fra loro: qui no');
+    expect(nota([aspetto('saturno', 'sestile', 1)])).not.toContain('fra loro');
   });
 });
 

@@ -72,12 +72,14 @@ export const HORARY_LILLY_READINGS: readonly string[] = [
     '(pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with ' +
     'the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si ' +
     'mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.',
-  'Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113). Lilly ' +
-    'parla solo di congiunzioni («would corporally joyne»): contare anche gli aspetti, come nella proibizione, è una lettura.',
+  'Frustrazione: il significatore più pesante si congiunge prima a un pianeta ancora più pesante (pp. 112-113, «is joyned to ' +
+    'another»). Solo per corpo: un suo aspetto a un pianeta più pesante non frustra e non proibisce, e non si elenca. L\'incontro ' +
+    'frustrato può essere una congiunzione, come a pp. 112 e 373, o un aspetto («who frustrates their aspect», p. 305).',
   'Refranazione: il più leggero applica in orbita all\'istante e si ferma retrogrado prima di perfezionare (p. 111).',
   'Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione ' +
     'è all\'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa. P. 126 vuole anche che i ' +
-    'due significatori siano separati da una congiunzione, un sestile o un trigono fra loro: p. 111 non lo chiede, e qui non si guarda.',
+    'due significatori siano separati da una congiunzione, un sestile o un trigono fra loro, e p. 111 no: la traslazione resta, e se ' +
+    'manca lo si dice. Si guarda l\'ultimo aspetto esatto fra i due da quando uno di loro è nel segno.',
   'Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più ' +
     'pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.',
   'Qualità della collezione (p. 446): chi raccoglie non sia «Retrograde, Combust or Cadent», né esca dal segno prima che i due ' +
@@ -647,10 +649,12 @@ export function classifyLilly(input: LillyClassifierInput): { perfections: Horar
       if (terzo === input.cosignificator) continue;
       const frustra = peso(terzo) > peso(pesante);
       const corpo = event.kind === 'aspetto' && event.aspect === 'congiunzione';
+      // Frustra solo il corpo («is joyned to another», p. 112).
+      if (frustra && !corpo) continue;
       impediments.push({
         mode: frustra ? 'frustrazione' : 'proibizione',
         definition: frustra
-          ? 'Prima che il più veloce raggiunga il più pesante, il più pesante perfeziona con un altro ancora più pesante (pp. 112-113).'
+          ? 'Prima che il più veloce raggiunga il più pesante, il più pesante si congiunge a un altro ancora più pesante (pp. 112-113).'
           : `Prima che i due si incontrino un altro pianeta interpone ${corpo ? 'il suo corpo' : 'il suo aspetto'} (pp. 110-111).`,
         page: frustra ? 112 : 110,
         by: terzo,
@@ -680,6 +684,15 @@ export function classifyLilly(input: LillyClassifierInput): { perfections: Horar
     }
   }
 
+  // L'ultimo aspetto esatto fra i due prima dell'istante: p. 126 li vuole
+  // separati da congiunzione, sestile o trigono.
+  const fraLoro = [
+    ...(courses.get(leggero)?.separations ?? []).filter((e) => e.kind === 'aspetto' && e.with === pesante),
+    ...(courses.get(pesante)?.separations ?? []).filter((e) => e.kind === 'aspetto' && e.with === leggero),
+  ].sort((x, y) => y.exact.localeCompare(x.exact))[0];
+  const separati =
+    fraLoro?.kind === 'aspetto' && ['congiunzione', 'sestile', 'trigono'].includes(fraLoro.aspect);
+
   // Traslazione: un terzo più leggero dei due, separato da uno, che come
   // primo aspetto raggiunge l'altro.
   for (const terzo of SETTE) {
@@ -705,9 +718,16 @@ export function classifyLilly(input: LillyClassifierInput): { perfections: Horar
       events: [{ ...separazione, body: terzo }, prima],
       reception: [{ by: da, of: terzo, dignities: dignita }],
     };
-    if (dignita.length === 0) {
-      finding.note = `A p. 126 chi trasferisce è ricevuto da chi lascia, per domicilio, triplicità o termine: qui no.`;
+    const mancano: string[] = [];
+    if (!separati) {
+      mancano.push(
+        'A p. 126 i due significatori sono separati da una congiunzione, un sestile o un trigono fra loro: qui no. A p. 111 non è chiesto.',
+      );
     }
+    if (dignita.length === 0) {
+      mancano.push('A p. 126 chi trasferisce è ricevuto da chi lascia, per domicilio, triplicità o termine: qui no.');
+    }
+    if (mancano.length > 0) finding.note = mancano.join(' ');
     perfections.push(finding);
   }
 

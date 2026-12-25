@@ -63,3 +63,7 @@ vecchie, in `docs/archivio/`:
   definizione della collezione diceva che chi raccoglie riceve i due, mentre «they both receive him» (il calcolo era
   giusto); quattro considerazioni di p. 122 avevano perso il loro «unlesse». La frustrazione, in Lilly solo per corpo, e la
   traslazione, che a p. 126 vuole i significatori separati, sono ora dichiarate: se cambiare il calcolo lo sceglie il proprietario.
+- **25 dicembre 2026, voce 93, le due scelte sull'oraria; la 0.80.0.** Il proprietario segue Lilly. Frustra solo la
+  congiunzione del più pesante con uno più pesante ancora (p. 112); cercati gli altri usi, p. 373 («frustrate their ☌») e p. 305
+  («who frustrates their aspect»): l'incontro frustrato resta quindi di qualunque specie. La traslazione segue p. 111 e
+  una nota dice se manca la separazione fra i significatori di p. 126.

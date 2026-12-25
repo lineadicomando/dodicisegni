@@ -809,7 +809,10 @@
   Il calcolo dice chi sono i significatori (pp. 123-124) e come la figura porta
   al loro incontro secondo le definizioni di Lilly: per aspetto, per
   traslazione o per collezione di luce (pp. 125-126), o come lo impedisce, per
-  proibizione, frustrazione o refranazione (pp. 110-113). La Luna, che Lilly dà
+  proibizione, frustrazione o refranazione (pp. 110-113). La frustrazione è solo per
+  corpo: il più pesante dei due si congiunge prima a un altro più pesante ancora (p. 112). Per la
+  traslazione p. 126 vuole anche i due significatori separati da una congiunzione, un sestile o un
+  trigono fra loro, e p. 111 no: il calcolo la riporta, e dice quando quella condizione manca. La Luna, che Lilly dà
   come cosignificatrice di chi chiede (p. 124), non conta come proibitore
   quando è tale: il suo incontro col significatore della cosa chiesta è la
   parte di chi chiede, non un terzo che si mette in mezzo. Per la congiunzione

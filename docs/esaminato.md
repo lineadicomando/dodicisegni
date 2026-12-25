@@ -49,9 +49,10 @@ sono state confrontate una per una con l'immagine della pagina e combaciano
 con `dignita-lilly.ts`, `condizioni-lilly.ts` e `oraria-lilly.ts`; il
 dettaglio è in
 `docs/archivio/sessioni-voce-49-riga-1.md`. Non vanno ricontrollate finché quei file
-non cambiano. La frustrazione estesa a ogni aspetto e la ricezione mutua
-mista che non conta sono letture dichiarate, non sviste: le farebbe riaprire
-un luogo del libro II in cui Lilly le applica diversamente.
+non cambiano. La ricezione mutua
+mista che non conta è una lettura dichiarata, non una svista: la farebbe riaprire
+un luogo del libro II in cui Lilly la applica diversamente. La frustrazione estesa a ogni
+aspetto l'ha chiusa il proprietario il 25 dicembre 2026: solo per corpo (voce 93).
 
 **Le rappresentazioni grafiche in *Christian Astrology*.** Cercate il 30
 novembre 2026 su tutte le 894 pagine del PDF, a miniatura, guardando poi da

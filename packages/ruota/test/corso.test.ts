@@ -19,12 +19,12 @@ function finta(parti: Partial<OrariaCorso>): OrariaCorso {
 }
 
 describe('la linea del corso', () => {
-  // Una figura per modo, trovate a tappeto su Roma 2026.
+  // Una figura per modo, trovate a tappeto su Roma 2026; la frustrazione, solo per corpo, su Marte e Giove del 2024.
   it.each([
     ['congiunzione', '2026-01-01', '00:10', 2],
     ['aspetto', '2026-01-02', '07:10', 7],
     ['proibizione', '2026-01-03', '14:10', 12],
-    ['frustrazione', '2026-01-03', '14:10', 12],
+    ['frustrazione', '2024-08-13', '10:00', 7],
     ['traslazione', '2026-01-13', '12:10', 7],
     ['collezione', '2026-03-10', '20:10', 12],
     ['refranazione', '2026-06-13', '13:10', 3],

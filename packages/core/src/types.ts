@@ -2509,6 +2509,7 @@ export interface HoraryFinding {
   quality?: HoraryConsideration[];
   /** Solo per l'aspetto: l'ascensione dei due segni all'istante esatto, dove Lilly la nomina. */
   ascension?: HoraryAscension;
+  /** Che cosa chiede p. 126 e qui manca: per la traslazione e per la collezione. */
   note?: string;
 }
 
