@@ -388,8 +388,8 @@ Rivoluzioni
                         confronto col radix delle sue leggi (le case delle due
                         figure, gli angoli, i luoghi e gli aspetti radicali più
                         vicini, i dispositori, la sua Fortuna, i signori dei
-                        luoghi principali con la sua triplicità) e niente di
-                        Lilly
+                        luoghi principali con la sua triplicità, il moto e la
+                        combustione dei sette) e niente di Lilly
   --solare-lat, --solare-lon, --solare-tz
                         Con --rivoluzione lunare e --scuola morin: dove il nativo
                         si trovava al ritorno del Sole che ha aperto l'anno. Dà

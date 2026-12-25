@@ -12,6 +12,7 @@ import { julianDayToISO } from './roots.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
 import { morinRevolutionDirections } from './revolutive-morin.js';
+import { MORIN_CELESTIAL_STATE_NOTE, MORIN_CELESTIAL_STATE_SOURCE, morinCelestialStates } from './stato-morin.js';
 import { MORIN_PEREGRINE_SOURCE, MORIN_PRINCIPAL_PLACES_SOURCE, morinPrincipalPlaces } from './triplicita-morin.js';
 import type {
   BirthData,
@@ -692,5 +693,11 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
           },
         }
       : {}),
+    celestialStates: {
+      source: MORIN_CELESTIAL_STATE_SOURCE,
+      note: MORIN_CELESTIAL_STATE_NOTE,
+      revolution: morinCelestialStates(revolution),
+      radix: morinCelestialStates(radix),
+    },
   };
 }

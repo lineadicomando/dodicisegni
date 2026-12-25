@@ -37,3 +37,8 @@ vecchie, in `docs/archivio/`:
   motore dà le condizioni, non il vincitore. Una lettura di prova della lunare con la solare in corso ha usato bene la
   triplicità, e ha fatto correggere due punti del prompt: gli aspetti agli assi e alla Fortuna, che le tavole non hanno, e il
   «Dominus mensis», che è il signore di tutta la lunare e non quello del segno della Luna.
+- **25 dicembre 2026, voce 87, moto e combustione di Morin; la 0.85.0.** Letti sull'immagine XVI (pp. 366-368 e 379-383) e XVIII
+  (pp. 425-426 e 434). La combustione ha un termine per pianeta, da 5° di Venere a 11°30' di Marte, e per Morin non toglie forza al
+  pianeta: ne nasconde le cose. Per «veloce» non c'è misura, e il motore dà il numero. Gli stessi orbi misurano i contatti,
+  che il prompt prima lasciava alla soglia di chi legge. Una lettura di prova della solare li ha applicati bene, e ha fatto dire al
+  prompt che cosa non si supplisce («sotto i raggi», la Luna, gli aspetti larghi che le tavole non elencano).

@@ -234,6 +234,10 @@ describe('le tavole delle relazioni', () => {
     const lunare = computeReturn(altro, { kind: 'lunare', from: '2026-01-01', school: 'morin' });
     const luna = lunare.morin!.planets.find((p) => p.id === 'luna')!;
     luna.ownArc = -0.001;
-    expect(formatReturnCompact(altro, lunare)).not.toContain("-0°00'");
+    // Un moto retrogrado di pochi secondi al giorno il meno ce l'ha: è lo zero intero che non deve averlo.
+    lunare.morin!.celestialStates.revolution[3]!.speed = -0.00001;
+    const testo = formatReturnCompact(altro, lunare);
+    expect(testo).toContain(`moto 0°00'00" al giorno`);
+    expect(testo).not.toMatch(/-0°00'(?!\d)|-0°00'00"/);
   });
 });

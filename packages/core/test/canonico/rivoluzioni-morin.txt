@@ -148,6 +148,25 @@ Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di gio
 Peregrini: Sole, Luna, Saturno
 Peregrino: Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno.
 
+IL MOTO E IL SOLE (Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425))
+Nella rivoluzione:
+Sole      moto 0°59'53" al giorno
+Luna      moto 12°01'25" al giorno | libero dai raggi, a 76°36' dal Sole (il termine è 6°00') | precede il Sole
+Mercurio  moto -0°49'12" al giorno | sotto i raggi, a 10°31' dal Sole (il termine è 10°00') | orientale
+Venere    moto 1°14'30" al giorno | sotto i raggi, a 15°41' dal Sole (il termine è 5°00') | occidentale
+Marte     moto 0°47'15" al giorno | sotto i raggi, a 14°11' dal Sole (il termine è 11°30') | orientale
+Giove     moto 0°00'17" al giorno | libero dai raggi, a 113°03' dal Sole (il termine è 10°00') | occidentale
+Saturno   moto 0°07'24" al giorno | sotto i raggi, a 11°17' dal Sole (il termine è 11°00') | occidentale
+Nel radix:
+Sole      moto 0°59'50" al giorno
+Luna      moto 13°43'15" al giorno | libero dai raggi, a 150°33' dal Sole (il termine è 6°00') | segue il Sole
+Mercurio  moto 0°58'47" al giorno | libero dai raggi, a 27°32' dal Sole (il termine è 10°00') | orientale
+Venere    moto 1°13'56" al giorno | libero dai raggi, a 25°46' dal Sole (il termine è 5°00') | orientale
+Marte     moto 0°44'59" al giorno | libero dai raggi, a 26°29' dal Sole (il termine è 11°30') | occidentale
+Giove     moto -0°06'40" al giorno | libero dai raggi, a 156°10' dal Sole (il termine è 10°00') | occidentale
+Saturno   moto 0°07'15" al giorno | libero dai raggi, a 20°30' dal Sole (il termine è 11°00') | occidentale
+Nota: Morin distingue veloci, lenti e medi (XVIII.9, pp. 425-426) senza dare una misura: qui c'è il moto, in gradi al giorno, e nessun giudizio. Della Luna dice il contrario che degli altri (p. 425), e non è chiaro se del nome o della forza: qui c'è solo se precede o segue il Sole.
+
 AVVERTENZE
 - File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
 
@@ -297,6 +316,25 @@ MC      29°04' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno
 Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 9, sopra), partecipe Venere (fuori, casa 7, sopra)
 Peregrini: Sole, Luna, Saturno
 Peregrino: Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno.
+
+IL MOTO E IL SOLE (Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425))
+Nella rivoluzione:
+Sole      moto 1°00'04" al giorno
+Luna      moto 13°39'36" al giorno | libero dai raggi, a 77°31' dal Sole (il termine è 6°00') | precede il Sole
+Mercurio  moto -1°15'55" al giorno | combusto, a 4°11' dal Sole (il termine è 10°00') | occidentale
+Venere    moto -0°26'22" al giorno | sotto i raggi, a 15°38' dal Sole (il termine è 5°00') | orientale
+Marte     moto 0°29'51" al giorno | libero dai raggi, a 80°52' dal Sole (il termine è 11°30') | orientale
+Giove     moto 0°07'02" al giorno | libero dai raggi, a 75°52' dal Sole (il termine è 10°00') | orientale
+Saturno   moto -0°03'39" al giorno | libero dai raggi, a 148°40' dal Sole (il termine è 11°00') | occidentale
+Nel radix:
+Sole      moto 0°59'50" al giorno
+Luna      moto 13°43'15" al giorno | libero dai raggi, a 150°33' dal Sole (il termine è 6°00') | segue il Sole
+Mercurio  moto 0°58'47" al giorno | libero dai raggi, a 27°32' dal Sole (il termine è 10°00') | orientale
+Venere    moto 1°13'56" al giorno | libero dai raggi, a 25°46' dal Sole (il termine è 5°00') | orientale
+Marte     moto 0°44'59" al giorno | libero dai raggi, a 26°29' dal Sole (il termine è 11°30') | occidentale
+Giove     moto -0°06'40" al giorno | libero dai raggi, a 156°10' dal Sole (il termine è 10°00') | occidentale
+Saturno   moto 0°07'15" al giorno | libero dai raggi, a 20°30' dal Sole (il termine è 11°00') | occidentale
+Nota: Morin distingue veloci, lenti e medi (XVIII.9, pp. 425-426) senza dare una misura: qui c'è il moto, in gradi al giorno, e nessun giudizio. Della Luna dice il contrario che degli altri (p. 425), e non è chiaro se del nome o della forza: qui c'è solo se precede o segue il Sole.
 
 LA SOLARE IN CORSO (Morin, Astrologia Gallica (1661), XXIII.9, p. 634: la lunare attua le cause del radix e della rivoluzione del Sole; la figura nel luogo dove il nativo si trova al ritorno, XXIII.4, p. 600)
 Il ritorno del Sole del 2026-03-12 16:07 apre l'anno in cui cade questa lunare.

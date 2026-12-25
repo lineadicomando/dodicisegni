@@ -102,6 +102,12 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   p. 664, nella rivoluzione e nel radix (il signore della genitura si cerca allo stesso modo), col domicilio, l'esaltazione e
   le condizioni che le regole di p. 345 guardano. Chi dei tre prevalga e chi sia il signore **non si calcola**: le regole non
   dicono quale vinca quando si contraddicono. Peregrino, solo qui, è quello di Morin (p. 343), non quello di Lilly.
+- **Moto, orientalità e combustione di Morin** (voce 87, 0.85.0; `stato-morin.ts`, XVI, pp. 366-367 e 379; XVIII, pp. 425-426), solo
+  nel confronto delle sue rivoluzioni e nelle due figure. La combustione ha un termine per pianeta, 18° meno il suo orbe di
+  virtù, sul circolo massimo: non è quella di Lilly. Dove il testo tace o è ambiguo non si sceglie: il moto è il numero, senza
+  «veloce» né la media di Lilly, che è di un'altra scuola; della Luna, per cui Morin dice «il contrario», c'è solo se precede o
+  segue il Sole. Gli orbi sono nel prompt come misura dei contatti; nelle tavole «più vicino» resta un arco senza verdetto. Non ci
+  sono i raggi combusti (p. 380) né le fortezze in gradi del libro XVIII.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,

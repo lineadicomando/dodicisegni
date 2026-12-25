@@ -1539,6 +1539,152 @@
             "saturno"
           ]
         }
+      },
+      "celestialStates": {
+        "source": "Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425)",
+        "note": "Morin distingue veloci, lenti e medi (XVIII.9, pp. 425-426) senza dare una misura: qui c'è il moto, in gradi al giorno, e nessun giudizio. Della Luna dice il contrario che degli altri (p. 425), e non è chiaro se del nome o della forza: qui c'è solo se precede o segue il Sole.",
+        "revolution": [
+          {
+            "id": "sole",
+            "speed": 0.9981418973591552
+          },
+          {
+            "id": "luna",
+            "speed": 12.023496349954453,
+            "sun": {
+              "distance": 76.59726267848092,
+              "limit": 6,
+              "state": "libero",
+              "arc": -76.55089387431241
+            }
+          },
+          {
+            "id": "mercurio",
+            "speed": -0.8198755430236285,
+            "sun": {
+              "distance": 10.524527641005175,
+              "limit": 10,
+              "state": "sotto-i-raggi",
+              "arc": -10.112460149225456,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "venere",
+            "speed": 1.2417411217195025,
+            "sun": {
+              "distance": 15.676802089916182,
+              "limit": 5,
+              "state": "sotto-i-raggi",
+              "arc": 15.638232494586532,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "marte",
+            "speed": 0.7874912786856929,
+            "sun": {
+              "distance": 14.180625747658123,
+              "limit": 11.5,
+              "state": "sotto-i-raggi",
+              "arc": -14.139599128937164,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "giove",
+            "speed": 0.004839813370108147,
+            "sun": {
+              "distance": 113.0451420005071,
+              "limit": 10,
+              "state": "libero",
+              "arc": 113.0456114299665,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "saturno",
+            "speed": 0.12333930173945447,
+            "sun": {
+              "distance": 11.29013455399737,
+              "limit": 11,
+              "state": "sotto-i-raggi",
+              "arc": 11.091069843187256,
+              "phase": "occidentale"
+            }
+          }
+        ],
+        "radix": [
+          {
+            "id": "sole",
+            "speed": 0.9971853236538153
+          },
+          {
+            "id": "luna",
+            "speed": 13.720766474163318,
+            "sun": {
+              "distance": 150.54777675106138,
+              "limit": 6,
+              "state": "libero",
+              "arc": 150.8405176318001
+            }
+          },
+          {
+            "id": "mercurio",
+            "speed": 0.9796743265869761,
+            "sun": {
+              "distance": 27.53546889119235,
+              "limit": 10,
+              "state": "libero",
+              "arc": -27.52715591952466,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "venere",
+            "speed": 1.2321357492505685,
+            "sun": {
+              "distance": 25.758629358767813,
+              "limit": 5,
+              "state": "libero",
+              "arc": -25.743258693803625,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "marte",
+            "speed": 0.7497691602668399,
+            "sun": {
+              "distance": 26.480402571698377,
+              "limit": 11.5,
+              "state": "libero",
+              "arc": 26.47918221518421,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "giove",
+            "speed": -0.11119936168465015,
+            "sun": {
+              "distance": 156.16566056393253,
+              "limit": 10,
+              "state": "libero",
+              "arc": 156.19649636382843,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "saturno",
+            "speed": 0.12080439939554112,
+            "sun": {
+              "distance": 20.508042141071336,
+              "limit": 11,
+              "state": "libero",
+              "arc": 20.390736382205603,
+              "phase": "occidentale"
+            }
+          }
+        ]
       }
     }
   },
@@ -2984,6 +3130,152 @@
             "saturno"
           ]
         }
+      },
+      "celestialStates": {
+        "source": "Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425)",
+        "note": "Morin distingue veloci, lenti e medi (XVIII.9, pp. 425-426) senza dare una misura: qui c'è il moto, in gradi al giorno, e nessun giudizio. Della Luna dice il contrario che degli altri (p. 425), e non è chiaro se del nome o della forza: qui c'è solo se precede o segue il Sole.",
+        "revolution": [
+          {
+            "id": "sole",
+            "speed": 1.001077842462011
+          },
+          {
+            "id": "luna",
+            "speed": 13.659921407986417,
+            "sun": {
+              "distance": 77.52164055769747,
+              "limit": 6,
+              "state": "libero",
+              "arc": -77.52139384074678
+            }
+          },
+          {
+            "id": "mercurio",
+            "speed": -1.2652741267354004,
+            "sun": {
+              "distance": 4.184482951443794,
+              "limit": 10,
+              "state": "combusto",
+              "arc": 4.069518273934591,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "venere",
+            "speed": -0.4394837032905996,
+            "sun": {
+              "distance": 15.639888508333987,
+              "limit": 5,
+              "state": "sotto-i-raggi",
+              "arc": -15.017383220645911,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "marte",
+            "speed": 0.49759972387819085,
+            "sun": {
+              "distance": 80.87344145281676,
+              "limit": 11.5,
+              "state": "libero",
+              "arc": -80.869675990176,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "giove",
+            "speed": 0.1172400339276412,
+            "sun": {
+              "distance": 75.86662811962658,
+              "limit": 10,
+              "state": "libero",
+              "arc": -75.86556323612518,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "saturno",
+            "speed": -0.06090465678970574,
+            "sun": {
+              "distance": 148.6626431993475,
+              "limit": 11,
+              "state": "libero",
+              "arc": 148.7658571814498,
+              "phase": "occidentale"
+            }
+          }
+        ],
+        "radix": [
+          {
+            "id": "sole",
+            "speed": 0.9971853236538153
+          },
+          {
+            "id": "luna",
+            "speed": 13.720766474163318,
+            "sun": {
+              "distance": 150.54777675106138,
+              "limit": 6,
+              "state": "libero",
+              "arc": 150.8405176318001
+            }
+          },
+          {
+            "id": "mercurio",
+            "speed": 0.9796743265869761,
+            "sun": {
+              "distance": 27.53546889119235,
+              "limit": 10,
+              "state": "libero",
+              "arc": -27.52715591952466,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "venere",
+            "speed": 1.2321357492505685,
+            "sun": {
+              "distance": 25.758629358767813,
+              "limit": 5,
+              "state": "libero",
+              "arc": -25.743258693803625,
+              "phase": "orientale"
+            }
+          },
+          {
+            "id": "marte",
+            "speed": 0.7497691602668399,
+            "sun": {
+              "distance": 26.480402571698377,
+              "limit": 11.5,
+              "state": "libero",
+              "arc": 26.47918221518421,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "giove",
+            "speed": -0.11119936168465015,
+            "sun": {
+              "distance": 156.16566056393253,
+              "limit": 10,
+              "state": "libero",
+              "arc": 156.19649636382843,
+              "phase": "occidentale"
+            }
+          },
+          {
+            "id": "saturno",
+            "speed": 0.12080439939554112,
+            "sun": {
+              "distance": 20.508042141071336,
+              "limit": 11,
+              "state": "libero",
+              "arc": 20.390736382205603,
+              "phase": "occidentale"
+            }
+          }
+        ]
       }
     },
     "solarInForce": {

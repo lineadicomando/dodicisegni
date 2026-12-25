@@ -62,6 +62,7 @@ import type {
   ZodiacOptions,
   ReturnChart,
   MorinAngle,
+  MorinCelestialState,
   MorinDirections,
   MorinPrincipalPlaces,
   MorinRadicalContact,
@@ -352,7 +353,28 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
           `Peregrino: ${morin.principalPlaces.peregrineSource}.`,
         ]
       : []),
+    '',
+    `IL MOTO E IL SOLE (${morin.celestialStates.source})`,
+    ...statiCelesti('Nella rivoluzione', morin.celestialStates.revolution),
+    ...statiCelesti('Nel radix', morin.celestialStates.radix),
+    `Nota: ${morin.celestialStates.note}`,
     ...(morin.directions ? ['', ...morinRevolutionDirectionsLines(morin.directions)] : []),
+  ];
+}
+
+const STATO_SOLARE = { cazimi: 'cazimi', combusto: 'combusto', 'sotto-i-raggi': 'sotto i raggi', libero: 'libero dai raggi' } as const;
+
+/** Il moto e lo stato rispetto al Sole dei sette in una figura: il moto senza dire se è veloce. */
+function statiCelesti(titolo: string, stati: readonly MorinCelestialState[]): string[] {
+  return [
+    `${titolo}:`,
+    ...stati.map(({ id, speed, sun }) => {
+      const grado = formatDegrees(Math.abs(speed), true);
+      const moto = `${bodyName(id).padEnd(9)} moto ${speed < 0 && grado !== '0°00\'00"' ? '-' : ''}${grado} al giorno`;
+      if (!sun) return moto;
+      const verso = sun.phase ?? (sun.arc < 0 ? 'precede il Sole' : 'segue il Sole');
+      return `${moto} | ${STATO_SOLARE[sun.state]}, a ${formatDegrees(sun.distance)} dal Sole (il termine è ${formatDegrees(sun.limit)}) | ${verso}`;
+    }),
   ];
 }
 

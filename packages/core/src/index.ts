@@ -59,6 +59,14 @@ export {
   MORIN_PRINCIPAL_PLACES_SOURCE,
   morinTriplicityLords,
 } from './triplicita-morin.js';
+export {
+  MORIN_CELESTIAL_STATE_NOTE,
+  MORIN_CELESTIAL_STATE_SOURCE,
+  MORIN_ORBS_OF_VIRTUE,
+  morinCelestialStates,
+  morinCombustionLimit,
+  morinSolarState,
+} from './stato-morin.js';
 export { MORIN_REVOLUTION_DIRECTIONS_NOTE, MORIN_REVOLUTION_DIRECTIONS_SOURCE } from './revolutive-morin.js';
 export { computeMorinDirections, MORIN_DIRECTIONS_NOTE, MORIN_DIRECTIONS_SOURCE } from './direzioni-morin.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
@@ -459,6 +467,7 @@ export type {
   ReturnSchool,
   MorinAngle,
   MorinAspect,
+  MorinCelestialState,
   MorinDirection,
   MorinDirectionAspect,
   MorinDirections,
@@ -472,6 +481,7 @@ export type {
   MorinRevolutionPlanet,
   MorinSignificator,
   MorinSignRelation,
+  MorinSolarState,
   MorinTriplicityLord,
   LillyProfection,
   ProfectedPoint,

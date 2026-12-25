@@ -48,7 +48,9 @@ import type { RequestHandler } from './$types';
  *   rivoluzione, le cuspidi incrociate, i luoghi o aspetti radicali più vicini,
  *   i dispositori; `principalPlaces`: sui cinque luoghi principali delle due
  *   figure i signori del domicilio, dell'esaltazione e della triplicità di
- *   Morin, XV.7, e i peregrini), e niente di Lilly. Solo con l'ora di nascita.
+ *   Morin, XV.7, e i peregrini; `celestialStates`: nelle due figure il moto
+ *   dei sette in gradi al giorno, la combustione coi termini di Morin, XVI, p.
+ *   379, e l'orientalità), e niente di Lilly. Solo con l'ora di nascita.
  * - `directionsOn`, solo con `returnSchool=morin`: un giorno `YYYY-MM-DD`
  *   dentro la rivoluzione, nel fuso della figura, con `directionsTime` (`HH:mm`,
  *   facoltativa). Aggiunge `return.morin.directions`: i luoghi raggiunti dai

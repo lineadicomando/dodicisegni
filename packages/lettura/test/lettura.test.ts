@@ -695,6 +695,19 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).toContain('Il motore il signore della rivoluzione non lo calcola, perché Morin non dà pesi');
   });
 
+  it('dà gli orbi e la combustione di Morin, e non gli fa dire che un combusto è annullato (voce 87, XVI e XVIII)', () => {
+    expect(testo).toContain('Sole 18°, Venere 13°, Luna 12°, Giove e Mercurio 8°, Saturno 7°, Marte');
+    expect(testo.match(/IL MOTO E IL SOLE/g)).toHaveLength(2);
+    expect(testo).toContain('pianeta combusto è annullato');
+    expect(testo).toContain('«veloce» Morin non lo misura');
+    expect(testo).not.toContain('la soglia è tua');
+    expect(testo).not.toContain('non stimarl');
+    // Dalla lettura di prova: che cosa non si supplisce.
+    expect(testo).toContain('non c\'è che effetto Morin gli dia, e non attribuirgliene uno');
+    expect(testo).toContain('tu non chiamarla orientale né occidentale');
+    expect(testo).toContain('l\'orbe può esserci, e la tavola non lo dice');
+  });
+
   it('rimanda alla triplicità di Morin, e vieta quelle che rifiuta (voce 87, XV.6-9)', () => {
     expect(testo.match(/I LUOGHI PRINCIPALI E I LORO SIGNORI/g)).toHaveLength(3);
     expect(testo).toContain('perciò non assegnarne altre a memoria');

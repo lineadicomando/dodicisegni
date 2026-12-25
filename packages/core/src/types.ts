@@ -2842,6 +2842,28 @@ export interface MorinPrincipalPlaces {
   peregrine: BodyId[];
 }
 
+/** Lo stato di un pianeta rispetto al Sole secondo Morin (XVI, sez. III, cap. I, p. 379). */
+export type MorinSolarState = 'cazimi' | 'combusto' | 'sotto-i-raggi' | 'libero';
+
+/** Il moto di un pianeta e il suo stato rispetto al Sole, come Morin li definisce. */
+export interface MorinCelestialState {
+  id: BodyId;
+  /** Il moto in longitudine, in gradi al giorno, negativo se retrogrado. Morin non dà una misura per dirlo veloce. */
+  speed: number;
+  /** Manca al Sole. */
+  sun?: {
+    /** La distanza dal Sole sul circolo massimo, in gradi. */
+    distance: number;
+    /** Il termine della combustione di quel pianeta: 18° meno il suo orbe di virtù. */
+    limit: number;
+    state: MorinSolarState;
+    /** La longitudine del pianeta meno quella del Sole, in (−180, 180]: negativa se lo precede. */
+    arc: number;
+    /** Orientale se precede il Sole (XVIII.8, p. 425). Manca alla Luna, per cui Morin dice il contrario. */
+    phase?: 'orientale' | 'occidentale';
+  };
+}
+
 /**
  * Il confronto fra la rivoluzione e il radix come lo vuole Morin, *Astrologia
  * Gallica* (1661), libro XXIII, capp. XVIII-XIX: i dati, nessun giudizio. Solo
@@ -2865,6 +2887,8 @@ export interface MorinReturn {
    * genitura, che si trovano allo stesso modo (cap. XVII, p. 664).
    */
   principalPlaces?: { source: string; peregrineSource: string; revolution: MorinPrincipalPlaces; radix: MorinPrincipalPlaces };
+  /** Il moto e lo stato rispetto al Sole dei sette nelle due figure (legge 17, p. 668). */
+  celestialStates: { source: string; note: string; revolution: MorinCelestialState[]; radix: MorinCelestialState[] };
   /** Le direzioni della rivoluzione (capp. XV-XVI), solo se la richiesta dà `directionsAt`. */
   directions?: MorinRevolutionDirections;
 }

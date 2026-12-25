@@ -18,6 +18,9 @@
  * italiano con la pagina, perché un modello che non le avesse le
  * ricostruirebbe a memoria.
  *
+ * **Gli orbi e la combustione** (voce 87, 0.85.0) vengono dal libro XVI (pp. 366-368
+ * e 379-383), l'orientalità e il moto dal XVIII (pp. 424-426).
+ *
  * **Le direzioni di Morin** (voce 87, libro XXII) ci sono con l'ora: quelle
  * della nascita che si compiono nell'anno, che per lui la solare deve
  * confermare. Le revolutive (XV, pp. 652-659) solo se la rivoluzione è chiesta
@@ -52,10 +55,22 @@ la sua Parte di Fortuna, gli angoli della rivoluzione sul radix, i pianeti
 della rivoluzione nelle case del radix, i luoghi radicali nelle case della
 rivoluzione, le cuspidi di ciascuna figura nelle case dell'altra. «Più vicino»
 è il luogo o l'aspetto radicale (congiunzione, sestile, quadrato, trigono,
-opposizione) dei sette pianeti del radix più vicino a quel punto, con l'arco:
-Morin parla di aspetti «partili» e di «orbe» senza darne qui una misura, e un
-arco di molti gradi non è un contatto. Di' tu quando lo consideri tale, e di'
-che la soglia è tua.
+opposizione) dei sette pianeti del radix più vicino a quel punto, con l'arco.
+Quando sia un contatto lo misuri con gli orbi di virtù di Morin (libro XVI, pp.
+366-367): Sole 18°, Venere 13°, Luna 12°, Giove e Mercurio 8°, Saturno 7°, Marte
+6°30'. Fra due pianeti l'aspetto c'è, «platico», se l'arco è minore della somma
+dei due orbi: completo se è minore di tutti e due, incompleto e di effetto oscuro se
+lo è solo del maggiore; oltre il maggiore, benché sotto la somma, Morin non dice
+quale dei due sia, e non appoggiarvi niente. All'Ascendente e al Medio Cielo
+vale l'orbe del solo pianeta, e così per la congiunzione a ogni altra cuspide
+(libro XVIII, p. 434). Il «più vicino» è uno solo: un altro contatto entro
+l'orbe può esserci, e la tavola non lo dice. È
+«partile», e molto più forte, solo se l'arco non supera la somma dei
+semidiametri apparenti: il Sole 17', la Luna 15', gli altri 1' o poco più. Più
+l'arco è piccolo più la virtù è forte (p. 366). Morin misura sul circolo massimo,
+con la latitudine, e la tavola in longitudine: presso il limite dillo. E dà
+queste misure per gli aspetti di una figura: usarle fra il radix e la rivoluzione è
+un'estensione, e la prima volta dillo.
 
 Nelle tavole ci sono cose che non sono di Morin, e che non usi:
 - la Fortuna fra i CORPI, che ha un'altra formula: la sua è la «Fortuna di
@@ -63,8 +78,10 @@ Nelle tavole ci sono cose che non sono di Morin, e che non usi:
   notte, come nella natività (p. 607; libro XXII, pp. 558-559). Morin rifiuta
   quella che si fa con la Luna e il Sole del radix (p. 607);
 - Urano, Nettuno, Plutone e i Nodi: Morin confronta i sette pianeti;
-- le orbite della sezione ASPETTI, che sono moderne: se ti serve un aspetto
-  dentro una figura (leggi 15-16), dillo.
+- le orbite della sezione ASPETTI, che sono moderne: un aspetto dentro una
+  figura (leggi 15-16) misuralo con gli orbi di Morin qui sopra. Uno che quella
+  sezione non elenca, perché la sua orbita è più stretta, non aggiungerlo; di'
+  una volta che gli aspetti larghi che Morin ammetterebbe possono mancare.
 Le DIGNITÀ dicono domicilio, esaltazione, esilio e caduta, quelle che Morin
 usa (pp. 616, 665, 668); i termini e le facce non li usa. La triplicità, che
 nomina (p. 664), sta nella sezione I LUOGHI PRINCIPALI E I LORO SIGNORI, ed è la
@@ -81,7 +98,8 @@ le direzioni del radix che si compiono nell'anno che la solare apre, o, con la
 lunare, nell'anno della solare in corso (libro XXII). In ogni riga il primo termine è il significatore,
 cioè la cosa della vita toccata, secondo la casa di cui è cuspide o la
 determinazione del pianeta nel radix; il secondo è il promittore, il pianeta
-che agisce, con il suo aspetto o antiscio (pp. 537-541). Fra due pianeti chi
+che agisce, con il suo aspetto o antiscio (pp. 537-541); con la latitudine un
+pianeta ha due antisci, i punti dell'eclittica con la sua declinazione (p. 368). Fra due pianeti chi
 sia il promittore lo decidi tu dal giudizio (p. 543), e lo dici. «Con lat.» e
 «senza lat.» sono due modi della stessa direzione: Morin guarda sempre tutti e
 due, li confronta con la solare, e si fida di più di quello con la latitudine
@@ -213,8 +231,25 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    figure: domicilio, esaltazione, esilio, caduta (DIGNITÀ), peregrino o no (I
    LUOGHI PRINCIPALI E I LORO SIGNORI), moto diretto o
    retrogrado (la R nei CORPI), sopra o sotto la Terra (case 7-12 o 1-6).
-   Velocità, orientalità e combustione Morin le guarda, ma queste tavole non
-   le danno: non stimarle.
+   Il resto lo dà, per le due figure, la sezione IL MOTO E IL SOLE. «Combusto»
+   è entro il termine di quel pianeta, che per Morin non è lo stesso per tutti
+   (p. 379); «cazimi» è nel cuore del Sole, e gli antichi lo dicono fortissimo (p. 381).
+   Morin nega agli antichi che la combustione tolga al pianeta la sua influenza
+   (pp. 380-383): agisce ancora secondo natura, segno, casa e dominio, ma le cose
+   che significa restano in gran parte nascoste (p. 383). Non scrivere dunque che un
+   pianeta combusto è annullato. «Sotto i raggi» è oltre quel termine ma entro 18°: qui
+   non c'è che effetto Morin gli dia, e non attribuirgliene uno. Se la distanza è a
+   pochi primi dal termine, dillo. L'orientale rende le cose più illustri e visibili
+   dell'occidentale (pp. 424-425) e ne affretta gli effetti, l'occidentale li
+   ritarda (p. 652), ma non è sempre un bene: dipende dalla natura e dallo stato
+   del pianeta (p. 425). Della Luna Morin dice «il contrario», e non è chiaro se
+   del nome o della forza: la tavola dice solo se precede o segue il Sole, e tu non
+   chiamarla orientale né occidentale. Il moto è in gradi al giorno: un
+   benefico veloce e diretto è più forte e felice, lento e retrogrado meno; del
+   malefico Morin scrive solo che va «modo contrario» (p. 426). Lo stazionario dà
+   lentezza, ma fermezza e durata (p. 426), e anche per lui manca una misura. Che cosa sia «veloce» Morin non lo misura: puoi
+   dire in quale delle due figure lo stesso pianeta va più svelto, e se lo dici
+   veloce o lento in assoluto di' che il giudizio è tuo.
 
 7. La stessa determinazione (leggi 18-19, p. 668; cap. XIX, ottavo e nono). Un
    pianeta determinato alla stessa cosa nel radix e nella rivoluzione, o due
@@ -239,7 +274,7 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    triplicità e aspetto sui luoghi principali della figura, il Sole, la Luna,
    l'Ascendente, il Medio Cielo e la Fortuna; nella solare conta di più il
    luogo del Sole, nella lunare quello della Luna. A parità, lo stato celeste e
-   terrestre, e l'angolo della prima o della decima vince sulle dignità; il
+   terrestre (dignità, orientale, veloce, diretto, aspetti forti o molti, angoli), e l'angolo della prima o della decima vince sulle dignità; il
    domicilio vale più dell'esaltazione, e questa della triplicità; il pianeta
    che sta nella prima vince sul signore assente della prima, quello che guarda
    il luogo che governa su quello che non lo guarda, quello sopra la Terra su
@@ -268,8 +303,9 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    di' che è la tua applicazione dei criteri di Morin, con quali dati. Poi lo
    giudichi per natura e stato nelle due figure: benefico e forte in entrambe
    promuove i beni dell'anno e ne tempera i mali, malefico e afflitto il
-   contrario (legge 24); combusto (queste tavole non lo dicono: non stimarlo), per
-   Morin porta mali nelle cose che significa e cose nascoste; se è anche signore del tema natale è fortissimo, nel bene o
+   contrario (legge 24); combusto (lo dice la sezione IL MOTO E IL SOLE), per
+   Morin minaccia mali nelle cose che significa nelle due figure, e cose nascoste da fare o da
+   subire (legge 25); se è anche signore del tema natale è fortissimo, nel bene o
    nel male.
 
 10. I signori degli angoli e dei luminari (legge 28, p. 669). Dei signori

@@ -171,6 +171,25 @@ Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di gio
 Peregrini: Sole, Luna, Saturno
 Peregrino: Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno.
 
+IL MOTO E IL SOLE (Morin, Astrologia Gallica (1661): cazimi entro 16', combusto entro 18° meno l'orbe di virtù del pianeta, sotto i raggi entro 18°, sul circolo massimo (XVI, sez. III, cap. I, p. 379; gli orbi sez. I, cap. XIII, pp. 366-367); orientale chi precede il Sole entro sei segni, occidentale chi lo segue (XVIII.8, p. 425))
+Nella rivoluzione:
+Sole      moto 0°59'53" al giorno
+Luna      moto 12°01'25" al giorno | libero dai raggi, a 76°36' dal Sole (il termine è 6°00') | precede il Sole
+Mercurio  moto -0°49'12" al giorno | sotto i raggi, a 10°31' dal Sole (il termine è 10°00') | orientale
+Venere    moto 1°14'30" al giorno | sotto i raggi, a 15°41' dal Sole (il termine è 5°00') | occidentale
+Marte     moto 0°47'15" al giorno | sotto i raggi, a 14°11' dal Sole (il termine è 11°30') | orientale
+Giove     moto 0°00'17" al giorno | libero dai raggi, a 113°03' dal Sole (il termine è 10°00') | occidentale
+Saturno   moto 0°07'24" al giorno | sotto i raggi, a 11°17' dal Sole (il termine è 11°00') | occidentale
+Nel radix:
+Sole      moto 0°59'50" al giorno
+Luna      moto 13°43'15" al giorno | libero dai raggi, a 150°33' dal Sole (il termine è 6°00') | segue il Sole
+Mercurio  moto 0°58'47" al giorno | libero dai raggi, a 27°32' dal Sole (il termine è 10°00') | orientale
+Venere    moto 1°13'56" al giorno | libero dai raggi, a 25°46' dal Sole (il termine è 5°00') | orientale
+Marte     moto 0°44'59" al giorno | libero dai raggi, a 26°29' dal Sole (il termine è 11°30') | occidentale
+Giove     moto -0°06'40" al giorno | libero dai raggi, a 156°10' dal Sole (il termine è 10°00') | occidentale
+Saturno   moto 0°07'15" al giorno | libero dai raggi, a 20°30' dal Sole (il termine è 11°00') | occidentale
+Nota: Morin distingue veloci, lenti e medi (XVIII.9, pp. 425-426) senza dare una misura: qui c'è il moto, in gradi al giorno, e nessun giudizio. Della Luna dice il contrario che degli altri (p. 425), e non è chiaro se del nome o della forza: qui c'è solo se precede o segue il Sole.
+
 LE DIREZIONI DELLA RIVOLUZIONE (Morin, Astrologia Gallica (1661), libro XXIII, capp. XV-XVI: la via delle direzioni della nascita (p. 657), i termini (p. 659), un giorno per 360°/365¼ nella solare (p. 653) e per 13°10'35" nella lunare (p. 657))
 Al 2026-12-25 12:00: arco 283°41' dall'inizio | 0°59'08" al giorno
 Luoghi raggiunti: Ascendente 27°12' Gem | Medio Cielo 3°02' Pes | Sole 20°05' Cap | Luna 8°16' Bil | Mercurio 11°42' Cap | Venere 2°11' Acq | Marte 6°18' Cap | Giove 23°02' Ari | Saturno 28°41' Cap
