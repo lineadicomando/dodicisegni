@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ChartError } from '../src/errors.js';
 import { formatHoraryCompact } from '../src/format.js';
-import { ascensioneDellIncontro, ascensioneDiLilly, classiDiAscensione, classifyLilly, computeHoraryLilly, qualitaDellaCollezione, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
+import { ascensioneDellIncontro, ascensioneDiLilly, classiDiAscensione, classifyLilly, computeHoraryLilly, HORARY_LILLY_READINGS, qualitaDellaCollezione, raggiDiLilly, type LillyClassifierInput } from '../src/oraria-lilly.js';
 import { computeSky } from '../src/sky.js';
 import { ZODIAC_SIGNS } from '../src/constants.js';
 import type { AspectId, BodyId, CourseEvent, HoraryFinding, HoraryRay, SignCourse, ZodiacSign } from '../src/types.js';
@@ -992,6 +992,14 @@ describe('gli aspetti nei segni di ascensione lunga e breve (p. 92)', () => {
   });
 });
 
+describe('le letture di pp. 112 e 126 (voce 93)', () => {
+  it('dichiara ciò che la frustrazione estende e ciò che la traslazione non guarda', () => {
+    const letture = HORARY_LILLY_READINGS.join('\n');
+    expect(letture).toContain('Lilly parla solo di congiunzioni («would corporally joyne»)');
+    expect(letture).toContain('P. 126 vuole anche che i due significatori siano separati');
+  });
+});
+
 describe('oltre il segno, e le condizioni di chi raccoglie (voce 63)', () => {
   const erigi = (date: string, time: string, house: number, roma = false) =>
     computeHoraryLilly(
@@ -1039,6 +1047,8 @@ describe('oltre il segno, e le condizioni di chi raccoglie (voce 63)', () => {
 
   it('riporta accanto alla collezione le quattro condizioni di p. 446', () => {
     const f = erigi('2026-03-10', '20:10', 12, true).perfections.find((p) => p.mode === 'collezione')!;
+    // P. 126: «they both receive him», i due ricevono chi raccoglie.
+    expect(f.definition).toContain('che ricevono in qualche loro dignità (p. 126)');
     expect(f.page).toBe(126);
     expect(f.quality?.map((c) => [c.id, c.page, typeof c.holds])).toEqual([
       ['raccoglie-diretto', 446, 'boolean'],

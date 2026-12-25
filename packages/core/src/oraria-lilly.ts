@@ -72,10 +72,12 @@ export const HORARY_LILLY_READINGS: readonly string[] = [
     '(pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with ' +
     'the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si ' +
     'mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.',
-  'Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113).',
+  'Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113). Lilly ' +
+    'parla solo di congiunzioni («would corporally joyne»): contare anche gli aspetti, come nella proibizione, è una lettura.',
   'Refranazione: il più leggero applica in orbita all\'istante e si ferma retrogrado prima di perfezionare (p. 111).',
   'Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione ' +
-    'è all\'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa.',
+    'è all\'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa. P. 126 vuole anche che i ' +
+    'due significatori siano separati da una congiunzione, un sestile o un trigono fra loro: p. 111 non lo chiede, e qui non si guarda.',
   'Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più ' +
     'pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.',
   'Qualità della collezione (p. 446): chi raccoglie non sia «Retrograde, Combust or Cadent», né esca dal segno prima che i due ' +
@@ -648,7 +650,7 @@ export function classifyLilly(input: LillyClassifierInput): { perfections: Horar
       impediments.push({
         mode: frustra ? 'frustrazione' : 'proibizione',
         definition: frustra
-          ? 'Prima che il più veloce raggiunga il più pesante, il più pesante si congiunge a un altro (pp. 112-113).'
+          ? 'Prima che il più veloce raggiunga il più pesante, il più pesante perfeziona con un altro ancora più pesante (pp. 112-113).'
           : `Prima che i due si incontrino un altro pianeta interpone ${corpo ? 'il suo corpo' : 'il suo aspetto'} (pp. 110-111).`,
         page: frustra ? 112 : 110,
         by: terzo,
@@ -723,7 +725,7 @@ export function classifyLilly(input: LillyClassifierInput): { perfections: Horar
       const finding: HoraryFinding = {
         mode: 'collezione',
         definition:
-          'I due significatori non si guardano, ma si applicano tutti e due a un pianeta più pesante che li riceve (p. 126).',
+          'I due significatori non si guardano, ma si applicano tutti e due a un pianeta più pesante, che ricevono in qualche loro dignità (p. 126).',
         page: 126,
         by: terzo,
         exact: ultimo.exact,
@@ -993,14 +995,18 @@ function considerationsOf(
     out.push({
       id: 'ascendente-presto',
       page: 122,
-      text: "Ascendono 0, 1 o 2 gradi di un segno, soprattutto nei segni di ascensione breve.",
+      text:
+        'Ascendono 0, 1 o 2 gradi di un segno, soprattutto nei segni di ascensione breve; salvo che chi chiede sia ' +
+        'molto giovane, e il suo corpo e i suoi nei si accordino col segno.',
       holds: conditions.ascendant.early,
       detail: `${segnoAsc} a ${grado.toFixed(2)}°${classi[segnoAsc] === 'breve' ? ', segno di ascensione breve' : ''}.`,
     });
     out.push({
       id: 'ascendente-tardi',
       page: 122,
-      text: 'Ascendono 27, 28 o 29 gradi di un segno.',
+      text:
+        'Ascendono 27, 28 o 29 gradi di un segno; salvo che chi chiede abbia tanti anni quanti sono i gradi, o che la ' +
+        'figura sia di un fatto accaduto a un\'ora certa e non di una domanda.',
       holds: conditions.ascendant.late,
     });
   }
@@ -1023,7 +1029,9 @@ function considerationsOf(
   out.push({
     id: 'luna-vuota',
     page: 122,
-    text: 'La Luna vuota di corso, secondo la definizione di p. 112.',
+    text:
+      'La Luna vuota di corso, secondo la definizione di p. 112; salvo che i significatori siano molto forti, e meno ' +
+      'grave se è in Toro, Cancro, Sagittario o Pesci.',
     ...(vuota ? { holds: vuota.void } : {}),
     ...(vuota?.applyingNow
       ? { detail: `Applica a ${nome(vuota.applyingNow.with)} per ${vuota.applyingNow.aspect}.` }
@@ -1037,7 +1045,7 @@ function considerationsOf(
   out.push({
     id: 'settima',
     page: 122,
-    text: 'La cuspide della settima afflitta, o il suo signore retrogrado o impedito.',
+    text: 'La cuspide della settima afflitta, o il suo signore retrogrado o impedito, quando la domanda non è della settima.',
     ...(condSettimo ? { holds: condSettimo.motion.direction === 'retrogrado' } : {}),
     detail:
       `Signore della settima: ${nome(settimo)}${condSettimo?.motion.direction === 'retrogrado' ? ', retrogrado' : ', diretto'}. ` +

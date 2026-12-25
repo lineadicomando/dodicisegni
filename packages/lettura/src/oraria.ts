@@ -64,7 +64,9 @@ ragionamento, e chi ha chiesto deve poterla seguire.
    traeva (figura non radicale, Ascendente troppo presto o troppo tardi, Luna
    vuota di corso, Saturno in prima o in settima, signore dell'Ascendente
    combusto), ma non rifiutare il giudizio per questo: una considerazione è
-   un'avvertenza, non un divieto. Quelle «non calcolate» non le dedurre tu.
+   un'avvertenza, non un divieto. Quattro hanno un'eccezione che Lilly scrive
+   nella stessa riga (p. 122), e che trovi nel loro testo: guardala prima di
+   farle valere. Quelle «non calcolate» non le dedurre tu.
 
 3. I significatori e il loro stato. Chi rappresenta chi ha chiesto, chi la
    cosa chiesta, e la Luna accanto. Prendi il loro stato dalla figura: casa,

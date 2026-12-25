@@ -45,8 +45,15 @@ Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessi
 
 Da fare:
 
-- [ ] (**si riprende da qui**) Le copie che stanno altrove: `/metodo`, `tools.ts`, i commenti di `types.ts` e delle rotte.
-- [ ] Un campione delle citazioni più vecchie (oraria, dignità): se ne cade una, si allarga.
+- [x] Le copie altrove (0.79.0): `/metodo`, `tools.ts`, `types.ts`, `cli.ts` e le rotte ripetono le pagine già rilette opera
+      per opera; confrontate col codice, non di nuovo con le immagini.
+- [x] Il **campione** delle più vecchie (0.79.0): Lilly pp. 33, 104, 107, 110-115, 122-126, 145 e 446 riletti sull'immagine. Tavole,
+      soglie e pagine tutte giuste; ne sono caduti i testi: la collezione rovesciata, le eccezioni di p. 122 perse, due
+      letture non dichiarate. Quindi si allarga.
+- [ ] (**si riprende da qui**) Il **campione allargato**: Lilly pp. 90-92, 108, 121, 141, 144, 176-181, 208, 233, 250, 401-402 e 471
+      (`oraria-lilly.ts`, `condizioni-lilly.ts`, `corso.ts`); poi le dignità di Tolomeo I.17-21, Bonatti e Valente.
+- [ ] Due scelte del proprietario, oggi solo dichiarate nelle letture: se la frustrazione debba contare solo le congiunzioni
+      (p. 112), e se la traslazione debba chiedere i due significatori già separati (p. 126).
 
 **Cifra**: la seconda se cambia un `source`, una nota o il testo di un prompt, che sono risposte; nessuna
 se cambiano solo i commenti. **Verifica**: per ogni opera, qui, quante citazioni lette e quante corrette;

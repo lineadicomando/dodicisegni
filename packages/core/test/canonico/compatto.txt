@@ -1132,9 +1132,9 @@ Lettura: Il più leggero è il più veloce nel moto medio, nell'ordine caldeo: �
 Lettura: La finestra finisce quando il più leggero dei due significatori cambia segno: oltre, perfezioni e impedimenti non si cercano. Lilly non ha una regola generale: chiudono al segno la vuota di corso (p. 112), la Luna e il Sole di p. 141, l'ultima applicazione di p. 233 e chi raccoglie a p. 446; guardano oltre le pp. 250, 401-402 e 471, e per il tempo o per un'intenzione le pp. 418 e 443.
 Lettura: Oltre il segno: si elencano a parte gli aspetti fra significatori, la Luna compresa, che all'istante applicano in orbita e si compiono mentre il più leggero attraversa il segno dopo, come la Luna di pp. 401-402 e 471, su cui Lilly decide; p. 250 conta l'aspetto trovato passando da un segno all'altro. Non si elenca se prima il più leggero si ferma. L'estensione dalla Luna agli altri significatori è una lettura, e ciò che sta in mezzo prima dell'aspetto esatto non si guarda.
 Lettura: Proibizione: un terzo pianeta, più leggero del significatore più pesante, perfeziona con lui prima che i due si incontrino (pp. 110-111). La Luna no, quando è cosignificatrice di chi chiede («we doe give the ☽ as a Cosignificator with the querent», p. 124): il suo incontro col significatore del quesito è la parte del querente, non un terzo che si mette in mezzo. Proibisce, come gli altri, solo quando è lei uno dei due significatori.
-Lettura: Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113).
+Lettura: Frustrazione: il significatore più pesante perfeziona prima con un pianeta ancora più pesante (pp. 112-113). Lilly parla solo di congiunzioni («would corporally joyne»): contare anche gli aspetti, come nella proibizione, è una lettura.
 Lettura: Refranazione: il più leggero applica in orbita all'istante e si ferma retrogrado prima di perfezionare (p. 111).
-Lettura: Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione è all'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa.
+Lettura: Traslazione: un pianeta più leggero di tutti e due, separato da uno dei due da quando è nel segno, la cui prima applicazione è all'altro (pp. 111 e 126). La ricezione che p. 126 aggiunge è riportata, non pretesa. P. 126 vuole anche che i due significatori siano separati da una congiunzione, un sestile o un trigono fra loro: p. 111 non lo chiede, e qui non si guarda.
 Lettura: Collezione: i due non si guardano, né in orbita né prima del cambio di segno, e perfezionano tutti e due con un pianeta più pesante di entrambi (p. 126). Anche qui la ricezione è riportata, e la sua mancanza detta.
 Lettura: Qualità della collezione (p. 446): chi raccoglie non sia «Retrograde, Combust or Cadent», né esca dal segno prima che i due arrivino a lui, «with or with no Reception». Il luogo è dei signori della prima e della decima, e qui vale per ogni casa: è una lettura. Le condizioni stanno accanto alla collezione di p. 126 e non la tolgono. Retrogrado, combusto e cadente si guardano all'istante della domanda; la Luna «joyned» a uno dei due, che lo stesso passo aggiunge, non si calcola.
 Lettura: Le case dell'Ascendente e del quesito sono rette dal signore tradizionale del segno della cuspide; la figura è eretta col Regiomontano, come le figure del libro II.
@@ -1191,12 +1191,12 @@ ASCENSIONI LUNGHE E BREVI (p. 92), NEGLI ASPETTI IN ORBITA FRA I SIGNIFICATORI
 
 CONSIDERAZIONI PRIMA DEL GIUDIZIO
 no            p. 121 La figura è radicale quando il signore dell'ora e quello dell'Ascendente sono della stessa triplicità, lo stesso pianeta, o della stessa natura. Ora di Saturno, Ascendente cancro di Luna: nessuna delle tre.
-no            p. 122 Ascendono 0, 1 o 2 gradi di un segno, soprattutto nei segni di ascensione breve. cancro a 5.69°.
-no            p. 122 Ascendono 27, 28 o 29 gradi di un segno.
+no            p. 122 Ascendono 0, 1 o 2 gradi di un segno, soprattutto nei segni di ascensione breve; salvo che chi chiede sia molto giovane, e il suo corpo e i suoi nei si accordino col segno. cancro a 5.69°.
+no            p. 122 Ascendono 27, 28 o 29 gradi di un segno; salvo che chi chiede abbia tanti anni quanti sono i gradi, o che la figura sia di un fatto accaduto a un'ora certa e non di una domanda.
 non calcolata p. 122 La Luna negli ultimi gradi di un segno, soprattutto in Gemelli, Scorpione o Capricorno. Lilly non dice da che grado: non si calcola.
 no            p. 122 La Luna in Via Combusta, gli ultimi 15° della Bilancia e i primi 15° dello Scorpione («as some say»).
-sì            p. 122 La Luna vuota di corso, secondo la definizione di p. 112.
-no            p. 122 La cuspide della settima afflitta, o il suo signore retrogrado o impedito. Signore della settima: Saturno, diretto. Si calcola solo il retrogrado: «afflitta» e «impedito» Lilly non li misura.
+sì            p. 122 La Luna vuota di corso, secondo la definizione di p. 112; salvo che i significatori siano molto forti, e meno grave se è in Toro, Cancro, Sagittario o Pesci.
+no            p. 122 La cuspide della settima afflitta, o il suo signore retrogrado o impedito, quando la domanda non è della settima. Signore della settima: Saturno, diretto. Si calcola solo il retrogrado: «afflitta» e «impedito» Lilly non li misura.
 no            p. 122 Saturno nell'Ascendente, soprattutto retrogrado.
 no            p. 123 Saturno nella settima.
 no            p. 123 Il signore dell'Ascendente combusto.

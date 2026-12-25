@@ -58,3 +58,8 @@ vecchie, in `docs/archivio/`:
   Mancavano le condizioni delle Rule 5 e 6 e i due o tre giorni di Marte. Il grado d'orbita sta anche nel libro, a p. 7,
   come soglia dell'*Astral Guide*, un calendario in vendita. Bradley era giusto; `/metodo` e `compute_return` davano alla lunare siderale
   il ritardo della solare.
+- **25 dicembre 2026, voce 93, le copie e il campione; la 0.79.0.** Riletti Lilly pp. 33, 104, 107, 110-115, 122-126, 145 e 446: le tavole delle
+  dignità, delle fortezze e della Parte di Fortuna, le orbite e le soglie del Sole coincidono col codice. Sbagliavano i testi: la
+  definizione della collezione diceva che chi raccoglie riceve i due, mentre «they both receive him» (il calcolo era
+  giusto); quattro considerazioni di p. 122 avevano perso il loro «unlesse». La frustrazione, in Lilly solo per corpo, e la
+  traslazione, che a p. 126 vuole i significatori separati, sono ora dichiarate: se cambiare il calcolo lo sceglie il proprietario.
