@@ -361,7 +361,7 @@ function moonAt(julianDay: number, context: EphemerisContext): { longitude: numb
  * Newton dalla stima: Sole e Luna non sono mai retrogradi, e la velocità non
  * si annulla. Si ferma al millisecondo; l'istante si scrive al secondo.
  */
-function converge(bodyId: 'sole' | 'luna', target: number, guess: number, context: EphemerisContext): number {
+export function converge(bodyId: 'sole' | 'luna', target: number, guess: number, context: EphemerisContext): number {
   let julianDay = guess;
   for (let step = 0; step < 50; step += 1) {
     withinEphemeris(julianDay);

@@ -75,6 +75,7 @@ import type {
   Profections,
   GrahaStates,
   GrahaArudhas,
+  ValensTransitPlace,
 } from './types.js';
 
 /**
@@ -652,7 +653,7 @@ export function formatProfectionsCompact(natal: NatalChart, profections: Profect
     ...valens.points.map(
       (point) =>
         `${point.name.padEnd(14)} ${SIGN_ABBR[point.radixSign]} → ${SIGN_ABBR[point.sign]}  ` +
-        `${point.empty ? `vuoto, al signore ${bodyName(point.receivers[0] as BodyId)}` : `a ${point.receivers.map(bodyName).join(', ')}`}` +
+        `${point.empty ? `vuoto, al signore ${bodyName(point.receivers[0] as BodyId)}${point.transiting?.length ? ` (in transito ${point.transiting.map(bodyName).join(', ')})` : ''}` : `a ${point.receivers.map(bodyName).join(', ')}`}` +
         (point.monthSign && point.daySign && point.hourSign
           ? ` | mese ${SIGN_ABBR[point.monthSign]}, giorno ${SIGN_ABBR[point.daySign]}, ora ${SIGN_ABBR[point.hourSign]}`
           : ''),
@@ -672,6 +673,41 @@ export function formatProfectionsCompact(natal: NatalChart, profections: Profect
     );
   } else {
     lines.push('Mese, giorno e ora (Valente): senza ora di nascita non si calcolano.');
+  }
+  const own = valens.ownTimes;
+  if (own) {
+    const luoghi = (places: readonly ValensTransitPlace[]): string =>
+      (['stesso segno', 'quadrato', 'opposizione'] as const)
+        .flatMap((relation) => {
+          const nomi = places
+            .filter((p) => p.relation === relation)
+            .map((p) => valens.points.find((point) => point.id === p.id)?.name ?? p.id);
+          return nomi.length > 0 ? [`${relation}: ${nomi.join(', ')}`] : [];
+        })
+        .join('; ') || 'nessun luogo';
+    lines.push(
+      '',
+      `I TEMPI DI VALENTE (V.4) — ${own.source}`,
+      'Il Sole nei segni e i luoghi degli anni che tocca (* il passaggio in corso):',
+      ...own.months.map(
+        (m) =>
+          `${m.current ? '*' : ' '} ${SIGN_ABBR[m.sign]} dal ${istanteLocale(m.start)} al ${istanteLocale(m.end)}  ${luoghi(m.places)}`,
+      ),
+      "In transito all'istante chiesto:",
+      ...own.transits.map((t) => `  ${bodyName(t.body).padEnd(9)} ${SIGN_ABBR[t.sign]}  ${luoghi(t.places)}`),
+    );
+    if (own.day && own.king) {
+      const { month, day } = own.king;
+      lines.push(
+        `Giorno: ${SIGN_ABBR[own.day.sign]}, signore ${bodyName(own.day.lord)}, ${own.day.offset} segni dall'Ascendente; ` +
+          `dal ${istanteLocale(own.day.start)} al ${istanteLocale(own.day.end)}`,
+        `Mese del «re»: ${SIGN_ABBR[month.sign]}, signore ${bodyName(month.lord)} (dal Sole in ${SIGN_ABBR[month.transitSign]} ` +
+          `alla Luna natale in ${SIGN_ABBR[month.natalSign]}, ${month.offset} segni dall'Ascendente)`,
+        `Giorno del «re»: ${SIGN_ABBR[day.sign]}, signore ${bodyName(day.lord)} (dalla Luna in ${SIGN_ABBR[day.transitSign]} ` +
+          `al Sole natale in ${SIGN_ABBR[day.natalSign]}, ${day.offset} segni dall'Ascendente)`,
+      );
+    }
+    lines.push(`Nota: ${own.note}`);
   }
 
   lines.push(...warningLines(profections.warnings, natal.warnings));

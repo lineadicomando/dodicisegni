@@ -232,7 +232,7 @@
     },
     "valens": {
       "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2). Anche dai lotti (IV.11, ed. Pingree p. 165, § 32): la Fortuna di giorno dal Sole alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal Sole alla Luna dopo che è tramontata (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di notte il contrario (II.22, Kroll p. 87); tutti e due contati dall'oroscopo",
-      "note": "Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, p. 165): qui i transiti non sono calcolati, e l'anno va al signore del segno (§ 28). Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
+      "note": "Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, p. 165): quelli dell'istante chiesto stanno accanto al signore del segno (§ 28), che non sostituiscono. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
       "currentYear": 59,
       "points": [
         {
@@ -244,6 +244,7 @@
             "mercurio"
           ],
           "empty": true,
+          "transiting": [],
           "monthSign": "vergine",
           "daySign": "toro",
           "hourSign": "pesci"
@@ -271,6 +272,10 @@
             "giove"
           ],
           "empty": true,
+          "transiting": [
+            "sole",
+            "mercurio"
+          ],
           "monthSign": "pesci",
           "daySign": "scorpione",
           "hourSign": "vergine"
@@ -298,6 +303,7 @@
             "saturno"
           ],
           "empty": true,
+          "transiting": [],
           "monthSign": "ariete",
           "daySign": "sagittario",
           "hourSign": "bilancia"
@@ -311,6 +317,7 @@
             "mercurio"
           ],
           "empty": true,
+          "transiting": [],
           "monthSign": "vergine",
           "daySign": "toro",
           "hourSign": "pesci"
@@ -324,6 +331,10 @@
             "giove"
           ],
           "empty": true,
+          "transiting": [
+            "sole",
+            "mercurio"
+          ],
           "monthSign": "pesci",
           "daySign": "scorpione",
           "hourSign": "vergine"
@@ -337,6 +348,10 @@
             "giove"
           ],
           "empty": true,
+          "transiting": [
+            "sole",
+            "mercurio"
+          ],
           "monthSign": "pesci",
           "daySign": "scorpione",
           "hourSign": "vergine"
@@ -364,6 +379,7 @@
             "mercurio"
           ],
           "empty": true,
+          "transiting": [],
           "monthSign": "vergine",
           "daySign": "toro",
           "hourSign": "pesci"
@@ -391,6 +407,10 @@
             "marte"
           ],
           "empty": true,
+          "transiting": [
+            "luna",
+            "venere"
+          ],
           "monthSign": "acquario",
           "daySign": "bilancia",
           "hourSign": "leone"
@@ -404,6 +424,7 @@
             "saturno"
           ],
           "empty": true,
+          "transiting": [],
           "monthSign": "ariete",
           "daySign": "sagittario",
           "hourSign": "bilancia"
@@ -411,7 +432,7 @@
       ],
       "subdivisions": {
         "source": "Vettio Valente, Anthologiae IV.28-29, ed. Pingree (1986), pp. 194-195, che cita la scuola di Ermeia (IV.27, p. 193): il mese di giorno dal Sole di transito al Sole natale, di notte dalla Luna di transito alla Luna natale (la Luna è di Pingree: il codice S ha «τοῦ παροδικοῦ ἡλίου»), e altrettanti segni dal segno dell'anno; il giorno: gli anni compiuti per 5, più i giorni dal compleanno e gli intercalari, tolte le dozzine, «dando un voto a ciascun segno» dal segno del mese (il «¼» e il conto dalla Luna natale Pingree li espunge); le ore «a due a due dall'ora natale», dal segno del giorno",
-        "note": "Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall'istante di nascita, sicché giorno e ore cominciano all'ora natale, e le ore sono uguali; con l'anno, il primo giorno va al segno del mese. Il segno della sizigia prenatale e l'inizio del mese dall'età della Luna (IV.28 §§ 3-4) non sono calcolati. In V.4 (pp. 203-205) Valente dà altre regole, che qui non sono calcolate: il mese del «re», dal Sole di transito alla Luna natale, e i giorni, dalla Luna di transito al Sole natale, tutti e due dall'Ascendente (§§ 1-3); per esperienza sua, i mesi in cui il Sole passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti (§ 8); e il giorno con lo stesso numero di IV.29, ma contato dall'Ascendente e non dal segno del mese (§ 12).",
+        "note": "Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall'istante di nascita, sicché giorno e ore cominciano all'ora natale, e le ore sono uguali; con l'anno, il primo giorno va al segno del mese. Il segno della sizigia prenatale e l'inizio del mese dall'età della Luna (IV.28 §§ 3-4) non sono calcolati. Le regole di Valente stesso, in V.4, stanno a parte.",
         "month": {
           "luminary": "sole",
           "transitLongitude": 254.32829278254925,
@@ -429,6 +450,485 @@
           "offset": 10,
           "start": "2026-12-06T10:30+01:00",
           "end": "2026-12-06T12:30+01:00"
+        }
+      },
+      "ownTimes": {
+        "source": "Vettio Valente, Anthologiae V.4, ed. Pingree (1986), pp. 203-205: i mesi che per esperienza sua operano, quelli in cui il Sole passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti, e allo stesso modo Marte, Venere, Mercurio e la Luna (§ 8); il giorno: gli anni compiuti per 5¼ più i giorni dal compleanno, tolte le dozzine, un segno per giorno dall'Ascendente (§§ 12 e 18-21); e, riferiti da Valente, il mese e il giorno del «re»: dal Sole di transito alla Luna natale, e dalla Luna di transito al Sole natale, e altrettanti dall'Ascendente (§§ 1-3)",
+        "note": "Tutto per segni interi. I mesi sono i passaggi del Sole nei segni entro l'anno, da un ritorno al seguente: il segno del Sole natale vi compare due volte. Il giorno ha lo stesso numero di IV.29, ma parte dall'Ascendente e non dal segno del mese; comincia all'ora natale, e il primo va all'Ascendente. Senza ora di nascita il giorno e il «re» non ci sono. Non sono calcolati il conto dalla Luna che «alcuni» preferiscono (§ 12), il mese dal signore della sizigia o dalla distanza natale della Luna dal Sole (§§ 4-7), le fasi (§ 9) e l'inclinazione della Luna (§ 14).",
+        "months": [
+          {
+            "sign": "pesci",
+            "start": "2026-03-12T16:07+01:00",
+            "end": "2026-03-20T15:46+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "discendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "ariete",
+            "start": "2026-03-20T15:46+01:00",
+            "end": "2026-04-20T03:39+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "quadrato"
+              },
+              {
+                "id": "demone",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "toro",
+            "start": "2026-04-20T03:39+02:00",
+            "end": "2026-05-21T02:37+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "medio-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fondo-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fortuna",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "sign": "gemelli",
+            "start": "2026-05-21T02:37+02:00",
+            "end": "2026-06-21T10:25+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "discendente",
+                "relation": "opposizione"
+              },
+              {
+                "id": "luna",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "mercurio",
+                "relation": "opposizione"
+              },
+              {
+                "id": "venere",
+                "relation": "opposizione"
+              },
+              {
+                "id": "giove",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "sign": "cancro",
+            "start": "2026-06-21T10:25+02:00",
+            "end": "2026-07-22T21:13+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "opposizione"
+              },
+              {
+                "id": "demone",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "sign": "leone",
+            "start": "2026-07-22T21:13+02:00",
+            "end": "2026-08-23T04:19+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "medio-cielo",
+                "relation": "opposizione"
+              },
+              {
+                "id": "fondo-cielo",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "marte",
+                "relation": "opposizione"
+              },
+              {
+                "id": "saturno",
+                "relation": "opposizione"
+              },
+              {
+                "id": "fortuna",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "vergine",
+            "start": "2026-08-23T04:19+02:00",
+            "end": "2026-09-23T02:05+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "discendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "bilancia",
+            "start": "2026-09-23T02:05+02:00",
+            "end": "2026-10-23T11:38+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "quadrato"
+              },
+              {
+                "id": "demone",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "scorpione",
+            "start": "2026-10-23T11:38+02:00",
+            "end": "2026-11-22T08:23+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "medio-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fondo-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fortuna",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "sign": "sagittario",
+            "start": "2026-11-22T08:23+01:00",
+            "end": "2026-12-21T21:50+01:00",
+            "current": true,
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "opposizione"
+              },
+              {
+                "id": "discendente",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "luna",
+                "relation": "opposizione"
+              },
+              {
+                "id": "mercurio",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "venere",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "giove",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "sign": "capricorno",
+            "start": "2026-12-21T21:50+01:00",
+            "end": "2027-01-20T08:30+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "demone",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "sign": "acquario",
+            "start": "2027-01-20T08:30+01:00",
+            "end": "2027-02-18T22:33+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "medio-cielo",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "fondo-cielo",
+                "relation": "opposizione"
+              },
+              {
+                "id": "marte",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "saturno",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "fortuna",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "pesci",
+            "start": "2027-02-18T22:33+01:00",
+            "end": "2027-03-12T21:42+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "discendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          }
+        ],
+        "transits": [
+          {
+            "body": "luna",
+            "sign": "scorpione",
+            "places": [
+              {
+                "id": "medio-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fondo-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fortuna",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "body": "mercurio",
+            "sign": "sagittario",
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "opposizione"
+              },
+              {
+                "id": "discendente",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "luna",
+                "relation": "opposizione"
+              },
+              {
+                "id": "mercurio",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "venere",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "giove",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "body": "venere",
+            "sign": "scorpione",
+            "places": [
+              {
+                "id": "medio-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fondo-cielo",
+                "relation": "quadrato"
+              },
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              },
+              {
+                "id": "fortuna",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "body": "marte",
+            "sign": "vergine",
+            "places": [
+              {
+                "id": "ascendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "discendente",
+                "relation": "quadrato"
+              },
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          }
+        ],
+        "day": {
+          "offset": 8,
+          "sign": "ariete",
+          "lord": "marte",
+          "start": "2026-12-05T14:30+01:00",
+          "end": "2026-12-06T14:30+01:00"
+        },
+        "king": {
+          "month": {
+            "transitSign": "sagittario",
+            "natalSign": "leone",
+            "offset": 8,
+            "sign": "ariete",
+            "lord": "marte"
+          },
+          "day": {
+            "transitSign": "scorpione",
+            "natalSign": "pesci",
+            "offset": 4,
+            "sign": "sagittario",
+            "lord": "giove"
+          }
         }
       }
     },
@@ -535,7 +1035,7 @@
     },
     "valens": {
       "source": "Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per segni interi, dai pianeti e dai quattro angoli (p. 175), gli anni tolte le dozzine contati col segno di partenza; l'anno a chi sta nel segno d'arrivo, o al suo signore (domicili I.2). Anche dai lotti (IV.11, ed. Pingree p. 165, § 32): la Fortuna di giorno dal Sole alla Luna, di notte dalla Luna al Sole finché la Luna è sopra la terra e dal Sole alla Luna dopo che è tramontata (III.14, Kroll p. 155); il Demone di giorno dalla Luna al Sole, di notte il contrario (II.22, Kroll p. 87); tutti e due contati dall'oroscopo",
-      "note": "Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, p. 165): qui i transiti non sono calcolati, e l'anno va al signore del segno (§ 28). Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
+      "note": "Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, p. 165): quelli dell'istante chiesto stanno accanto al signore del segno (§ 28), che non sostituiscono. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.",
       "currentYear": 59,
       "points": [
         {
@@ -546,7 +1046,8 @@
           "receivers": [
             "saturno"
           ],
-          "empty": true
+          "empty": true,
+          "transiting": []
         },
         {
           "id": "luna",
@@ -556,7 +1057,8 @@
           "receivers": [
             "mercurio"
           ],
-          "empty": true
+          "empty": true,
+          "transiting": []
         },
         {
           "id": "mercurio",
@@ -566,7 +1068,11 @@
           "receivers": [
             "giove"
           ],
-          "empty": true
+          "empty": true,
+          "transiting": [
+            "sole",
+            "mercurio"
+          ]
         },
         {
           "id": "venere",
@@ -576,7 +1082,11 @@
           "receivers": [
             "giove"
           ],
-          "empty": true
+          "empty": true,
+          "transiting": [
+            "sole",
+            "mercurio"
+          ]
         },
         {
           "id": "marte",
@@ -597,7 +1107,8 @@
           "receivers": [
             "mercurio"
           ],
-          "empty": true
+          "empty": true,
+          "transiting": []
         },
         {
           "id": "saturno",
@@ -610,7 +1121,319 @@
           ],
           "empty": false
         }
-      ]
+      ],
+      "ownTimes": {
+        "source": "Vettio Valente, Anthologiae V.4, ed. Pingree (1986), pp. 203-205: i mesi che per esperienza sua operano, quelli in cui il Sole passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti, e allo stesso modo Marte, Venere, Mercurio e la Luna (§ 8); il giorno: gli anni compiuti per 5¼ più i giorni dal compleanno, tolte le dozzine, un segno per giorno dall'Ascendente (§§ 12 e 18-21); e, riferiti da Valente, il mese e il giorno del «re»: dal Sole di transito alla Luna natale, e dalla Luna di transito al Sole natale, e altrettanti dall'Ascendente (§§ 1-3)",
+        "note": "Tutto per segni interi. I mesi sono i passaggi del Sole nei segni entro l'anno, da un ritorno al seguente: il segno del Sole natale vi compare due volte. Il giorno ha lo stesso numero di IV.29, ma parte dall'Ascendente e non dal segno del mese; comincia all'ora natale, e il primo va all'Ascendente. Senza ora di nascita il giorno e il «re» non ci sono. Non sono calcolati il conto dalla Luna che «alcuni» preferiscono (§ 12), il mese dal signore della sizigia o dalla distanza natale della Luna dal Sole (§§ 4-7), le fasi (§ 9) e l'inclinazione della Luna (§ 14).",
+        "months": [
+          {
+            "sign": "pesci",
+            "start": "2026-03-12T13:37+01:00",
+            "end": "2026-03-20T15:46+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "ariete",
+            "start": "2026-03-20T15:46+01:00",
+            "end": "2026-04-20T03:39+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "toro",
+            "start": "2026-04-20T03:39+02:00",
+            "end": "2026-05-21T02:37+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "gemelli",
+            "start": "2026-05-21T02:37+02:00",
+            "end": "2026-06-21T10:25+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "luna",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "mercurio",
+                "relation": "opposizione"
+              },
+              {
+                "id": "venere",
+                "relation": "opposizione"
+              },
+              {
+                "id": "giove",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "sign": "cancro",
+            "start": "2026-06-21T10:25+02:00",
+            "end": "2026-07-22T21:13+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "sign": "leone",
+            "start": "2026-07-22T21:13+02:00",
+            "end": "2026-08-23T04:19+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "marte",
+                "relation": "opposizione"
+              },
+              {
+                "id": "saturno",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "sign": "vergine",
+            "start": "2026-08-23T04:19+02:00",
+            "end": "2026-09-23T02:05+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "bilancia",
+            "start": "2026-09-23T02:05+02:00",
+            "end": "2026-10-23T11:38+02:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "scorpione",
+            "start": "2026-10-23T11:38+02:00",
+            "end": "2026-11-22T08:23+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "sign": "sagittario",
+            "start": "2026-11-22T08:23+01:00",
+            "end": "2026-12-21T21:50+01:00",
+            "current": true,
+            "places": [
+              {
+                "id": "luna",
+                "relation": "opposizione"
+              },
+              {
+                "id": "mercurio",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "venere",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "giove",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "sign": "capricorno",
+            "start": "2026-12-21T21:50+01:00",
+            "end": "2027-01-20T08:30+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "sole",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "sign": "acquario",
+            "start": "2027-01-20T08:30+01:00",
+            "end": "2027-02-18T22:33+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "marte",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "saturno",
+                "relation": "stesso segno"
+              }
+            ]
+          },
+          {
+            "sign": "pesci",
+            "start": "2027-02-18T22:33+01:00",
+            "end": "2027-03-12T19:12+01:00",
+            "current": false,
+            "places": [
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          }
+        ],
+        "transits": [
+          {
+            "body": "luna",
+            "sign": "scorpione",
+            "places": [
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "body": "mercurio",
+            "sign": "sagittario",
+            "places": [
+              {
+                "id": "luna",
+                "relation": "opposizione"
+              },
+              {
+                "id": "mercurio",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "venere",
+                "relation": "stesso segno"
+              },
+              {
+                "id": "giove",
+                "relation": "opposizione"
+              }
+            ]
+          },
+          {
+            "body": "venere",
+            "sign": "scorpione",
+            "places": [
+              {
+                "id": "marte",
+                "relation": "quadrato"
+              },
+              {
+                "id": "saturno",
+                "relation": "quadrato"
+              }
+            ]
+          },
+          {
+            "body": "marte",
+            "sign": "vergine",
+            "places": [
+              {
+                "id": "luna",
+                "relation": "quadrato"
+              },
+              {
+                "id": "mercurio",
+                "relation": "quadrato"
+              },
+              {
+                "id": "venere",
+                "relation": "quadrato"
+              },
+              {
+                "id": "giove",
+                "relation": "quadrato"
+              }
+            ]
+          }
+        ]
+      }
     },
     "warnings": [
       "Ora di nascita ignota: il ritorno del Sole che apre l'anno può scostarsi di dodici ore, e senza Ascendente non ci sono cuspidi, Medio Cielo, Parte di Fortuna né signore dell'anno."

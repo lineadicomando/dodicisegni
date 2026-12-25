@@ -26,23 +26,48 @@ Fonte: Vettio Valente, Anthologiae IV.11, ed. Kroll (1908), pp. 174-175: per seg
 Anno corrente: 59
 Ascendente     Leo → Gem  vuoto, al signore Mercurio | mese Ver, giorno Tor, ora Pes
 Medio Cielo    Ari → Acq  a Mercurio, Venere | mese Tor, giorno Cap, ora Sco
-Discendente    Acq → Sag  vuoto, al signore Giove | mese Pes, giorno Sco, ora Ver
+Discendente    Acq → Sag  vuoto, al signore Giove (in transito Sole, Mercurio) | mese Pes, giorno Sco, ora Ver
 Fondo Cielo    Bil → Leo  a Luna, Giove | mese Sco, giorno Can, ora Tor
 Sole           Pes → Cap  vuoto, al signore Saturno | mese Ari, giorno Sag, ora Bil
 Luna           Leo → Gem  vuoto, al signore Mercurio | mese Ver, giorno Tor, ora Pes
-Mercurio       Acq → Sag  vuoto, al signore Giove | mese Pes, giorno Sco, ora Ver
-Venere         Acq → Sag  vuoto, al signore Giove | mese Pes, giorno Sco, ora Ver
+Mercurio       Acq → Sag  vuoto, al signore Giove (in transito Sole, Mercurio) | mese Pes, giorno Sco, ora Ver
+Venere         Acq → Sag  vuoto, al signore Giove (in transito Sole, Mercurio) | mese Pes, giorno Sco, ora Ver
 Marte          Ari → Acq  a Mercurio, Venere | mese Tor, giorno Cap, ora Sco
 Giove          Leo → Gem  vuoto, al signore Mercurio | mese Ver, giorno Tor, ora Pes
 Saturno        Ari → Acq  a Mercurio, Venere | mese Tor, giorno Cap, ora Sco
-Fortuna        Cap → Sco  vuoto, al signore Marte | mese Acq, giorno Bil, ora Leo
+Fortuna        Cap → Sco  vuoto, al signore Marte (in transito Luna, Venere) | mese Acq, giorno Bil, ora Leo
 Demone         Pes → Cap  vuoto, al signore Saturno | mese Ari, giorno Sag, ora Bil
-Nota: Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, p. 165): qui i transiti non sono calcolati, e l'anno va al signore del segno (§ 28). Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.
+Nota: Valente conta anche da Eros e da Ananke (IV.11, Pingree p. 165): le loro formule (IV.25, p. 192) Pingree le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la terra se sta nel semicerchio dell'eclittica dal Discendente all'Ascendente, come il Sole per la setta. Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, p. 165): quelli dell'istante chiesto stanno accanto al signore del segno (§ 28), che non sostituiscono. Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l'anno cominci.
 Mese, giorno e ora (Valente) — Vettio Valente, Anthologiae IV.28-29, ed. Pingree (1986), pp. 194-195, che cita la scuola di Ermeia (IV.27, p. 193): il mese di giorno dal Sole di transito al Sole natale, di notte dalla Luna di transito alla Luna natale (la Luna è di Pingree: il codice S ha «τοῦ παροδικοῦ ἡλίου»), e altrettanti segni dal segno dell'anno; il giorno: gli anni compiuti per 5, più i giorni dal compleanno e gli intercalari, tolte le dozzine, «dando un voto a ciascun segno» dal segno del mese (il «¼» e il conto dalla Luna natale Pingree li espunge); le ore «a due a due dall'ora natale», dal segno del giorno
 Mese: Sole di transito a 14°20' Sag, natale in Pes: 3 segni dal segno dell'anno
 Giorno: 21452 giorni dalla nascita, 8 segni dal segno del mese; dal 2026-12-05 14:30 al 2026-12-06 14:30
 Ora: 10 segni dal segno del giorno; dal 2026-12-06 10:30 al 2026-12-06 12:30
-Nota: Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall'istante di nascita, sicché giorno e ore cominciano all'ora natale, e le ore sono uguali; con l'anno, il primo giorno va al segno del mese. Il segno della sizigia prenatale e l'inizio del mese dall'età della Luna (IV.28 §§ 3-4) non sono calcolati. In V.4 (pp. 203-205) Valente dà altre regole, che qui non sono calcolate: il mese del «re», dal Sole di transito alla Luna natale, e i giorni, dalla Luna di transito al Sole natale, tutti e due dall'Ascendente (§§ 1-3); per esperienza sua, i mesi in cui il Sole passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti (§ 8); e il giorno con lo stesso numero di IV.29, ma contato dall'Ascendente e non dal segno del mese (§ 12).
+Nota: Il conto è alla lettera: dal luminare di transito a quello natale, sicché il segno del mese arretra quando il luminare avanza, e con la Luna cambia ogni due o tre giorni. Gli anni per 5 più i giorni e gli intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall'istante di nascita, sicché giorno e ore cominciano all'ora natale, e le ore sono uguali; con l'anno, il primo giorno va al segno del mese. Il segno della sizigia prenatale e l'inizio del mese dall'età della Luna (IV.28 §§ 3-4) non sono calcolati. Le regole di Valente stesso, in V.4, stanno a parte.
+
+I TEMPI DI VALENTE (V.4) — Vettio Valente, Anthologiae V.4, ed. Pingree (1986), pp. 203-205: i mesi che per esperienza sua operano, quelli in cui il Sole passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti, e allo stesso modo Marte, Venere, Mercurio e la Luna (§ 8); il giorno: gli anni compiuti per 5¼ più i giorni dal compleanno, tolte le dozzine, un segno per giorno dall'Ascendente (§§ 12 e 18-21); e, riferiti da Valente, il mese e il giorno del «re»: dal Sole di transito alla Luna natale, e dalla Luna di transito al Sole natale, e altrettanti dall'Ascendente (§§ 1-3)
+Il Sole nei segni e i luoghi degli anni che tocca (* il passaggio in corso):
+  Pes dal 2026-03-12 16:07 al 2026-03-20 15:46  quadrato: Ascendente, Discendente, Luna, Mercurio, Venere, Giove
+  Ari dal 2026-03-20 15:46 al 2026-04-20 03:39  quadrato: Sole, Demone
+  Tor dal 2026-04-20 03:39 al 2026-05-21 02:37  quadrato: Medio Cielo, Fondo Cielo, Marte, Saturno; opposizione: Fortuna
+  Gem dal 2026-05-21 02:37 al 2026-06-21 10:25  stesso segno: Ascendente, Luna, Giove; opposizione: Discendente, Mercurio, Venere
+  Can dal 2026-06-21 10:25 al 2026-07-22 21:13  opposizione: Sole, Demone
+  Leo dal 2026-07-22 21:13 al 2026-08-23 04:19  stesso segno: Fondo Cielo; quadrato: Fortuna; opposizione: Medio Cielo, Marte, Saturno
+  Ver dal 2026-08-23 04:19 al 2026-09-23 02:05  quadrato: Ascendente, Discendente, Luna, Mercurio, Venere, Giove
+  Bil dal 2026-09-23 02:05 al 2026-10-23 11:38  quadrato: Sole, Demone
+  Sco dal 2026-10-23 11:38 al 2026-11-22 08:23  stesso segno: Fortuna; quadrato: Medio Cielo, Fondo Cielo, Marte, Saturno
+* Sag dal 2026-11-22 08:23 al 2026-12-21 21:50  stesso segno: Discendente, Mercurio, Venere; opposizione: Ascendente, Luna, Giove
+  Cap dal 2026-12-21 21:50 al 2027-01-20 08:30  stesso segno: Sole, Demone
+  Acq dal 2027-01-20 08:30 al 2027-02-18 22:33  stesso segno: Medio Cielo, Marte, Saturno; quadrato: Fortuna; opposizione: Fondo Cielo
+  Pes dal 2027-02-18 22:33 al 2027-03-12 21:42  quadrato: Ascendente, Discendente, Luna, Mercurio, Venere, Giove
+In transito all'istante chiesto:
+  Luna      Sco  stesso segno: Fortuna; quadrato: Medio Cielo, Fondo Cielo, Marte, Saturno
+  Mercurio  Sag  stesso segno: Discendente, Mercurio, Venere; opposizione: Ascendente, Luna, Giove
+  Venere    Sco  stesso segno: Fortuna; quadrato: Medio Cielo, Fondo Cielo, Marte, Saturno
+  Marte     Ver  quadrato: Ascendente, Discendente, Luna, Mercurio, Venere, Giove
+Giorno: Ari, signore Marte, 8 segni dall'Ascendente; dal 2026-12-05 14:30 al 2026-12-06 14:30
+Mese del «re»: Ari, signore Marte (dal Sole in Sag alla Luna natale in Leo, 8 segni dall'Ascendente)
+Giorno del «re»: Sag, signore Giove (dalla Luna in Sco al Sole natale in Pes, 4 segni dall'Ascendente)
+Nota: Tutto per segni interi. I mesi sono i passaggi del Sole nei segni entro l'anno, da un ritorno al seguente: il segno del Sole natale vi compare due volte. Il giorno ha lo stesso numero di IV.29, ma parte dall'Ascendente e non dal segno del mese; comincia all'ora natale, e il primo va all'Ascendente. Senza ora di nascita il giorno e il «re» non ci sono. Non sono calcolati il conto dalla Luna che «alcuni» preferiscono (§ 12), il mese dal signore della sizigia o dalla distanza natale della Luna dal Sole (§§ 4-7), le fasi (§ 9) e l'inclinazione della Luna (§ 14).
 
 AVVERTENZE
 - Tema natale: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

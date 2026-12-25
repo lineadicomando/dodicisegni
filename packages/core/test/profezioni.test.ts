@@ -366,6 +366,75 @@ describe('il mese, il giorno e l\'ora di Valente (IV.28-29, Pingree pp. 194-195)
     // Il conto di Valente comprende il segno di partenza: il settantaduesimo è undici segni più avanti.
     expect(day.offset).toBe((36 * 5.25 + 243 - 1) % 12);
     expect(sposta('vergine', day.offset)).toBe('leone');
+    // In V.4 il conto parte dall'Ascendente: con la Vergine che sorge il giorno è del Leone, signore il Sole.
+    const vergine = { ...natal, angles: { ...natal.angles!, ascendant: 160, descendant: 340 } };
+    const own = computeProfections(vergine, { date: data, time: '15:00', timezone: 'Europe/Rome' }).valens.ownTimes!;
+    expect(own.day).toMatchObject({ sign: 'leone', lord: 'sole', offset: 11 });
+  });
+
+  describe('i tempi di Valente stesso (V.4, pp. 203-205)', () => {
+    const p = computeProfections(natal, { date: '2026-12-13', time: '10:00', timezone: 'Europe/Rome' });
+    const own = p.valens.ownTimes!;
+
+    it("dividono l'anno nei passaggi del Sole, senza vuoti, e segnano quello in corso", () => {
+      expect(own.months).toHaveLength(13);
+      expect(own.months[0]).toMatchObject({ sign: 'pesci', start: p.year.start });
+      expect(own.months[12]).toMatchObject({ sign: 'pesci', end: p.year.end });
+      for (let k = 1; k < 13; k += 1) expect(own.months[k]!.start).toBe(own.months[k - 1]!.end);
+      // L'equinozio del 2026: 20 marzo, 14:46 UT.
+      expect(own.months[1]).toMatchObject({ sign: 'ariete' });
+      expect(own.months[1]!.start).toMatch(/^2026-03-20T15:4[567]/);
+      expect(own.months.filter((m) => m.current).map((m) => m.sign)).toEqual(['sagittario']);
+    });
+
+    it("contano i luoghi degli anni nel segno, nei quadrati e all'opposto, e nessun altro", () => {
+      const relazioni = new Map([[0, 'stesso segno'], [3, 'quadrato'], [6, 'opposizione'], [9, 'quadrato']]);
+      for (const passaggio of [...own.months, ...own.transits]) {
+        const attesi = p.valens.points.flatMap((punto) => {
+          const d = (ZODIAC_SIGNS.indexOf(punto.sign) - ZODIAC_SIGNS.indexOf(passaggio.sign) + 12) % 12;
+          const relation = relazioni.get(d);
+          return relation ? [{ id: punto.id, relation }] : [];
+        });
+        expect(passaggio.places).toEqual(attesi);
+      }
+      expect(own.transits.map((t) => t.body).sort()).toEqual(['luna', 'marte', 'mercurio', 'venere']);
+    });
+
+    it("danno il mese e il giorno del «re» dall'Ascendente (§§ 1-3)", () => {
+      const asc = signOf(natal.angles!.ascendant);
+      const segno = (id: BodyId) => natal.bodies.find((b) => b.id === id)!.sign;
+      const { month, day } = own.king!;
+      expect(month).toMatchObject({ transitSign: 'sagittario', natalSign: segno('luna') });
+      expect(day).toMatchObject({ transitSign: own.transits.find((t) => t.body === 'luna')!.sign, natalSign: segno('sole') });
+      for (const conto of [month, day]) {
+        expect(sposta(conto.transitSign, conto.offset)).toBe(conto.natalSign);
+        expect(conto.sign).toBe(sposta(asc, conto.offset));
+      }
+    });
+
+    it('nei segni vuoti dicono chi vi transita, accanto al signore (IV.11, § 31)', () => {
+      for (const punto of p.valens.points) {
+        if (!punto.empty) expect(punto.transiting).toBeUndefined();
+        else {
+          for (const t of own.transits) expect(punto.transiting!.includes(t.body)).toBe(t.sign === punto.sign);
+          expect(punto.receivers).toHaveLength(1);
+        }
+      }
+      // Col Sole nel segno d'arrivo di un segno vuoto, è lui che vi transita.
+      const vuoto = p.valens.points.find((x) => x.empty)!;
+      const mese = own.months.slice(1, 12).find((m) => m.sign === vuoto.sign)!;
+      const data = new Date(Date.parse(mese.start) + 10 * 864e5).toISOString().slice(0, 10);
+      const poi = computeProfections(natal, { date: data, timezone: 'Europe/Rome' });
+      expect(poi.valens.points.find((x) => x.id === vuoto.id)!.transiting).toContain('sole');
+    });
+
+    it("senza ora di nascita restano i mesi, e non i conti dall'Ascendente", () => {
+      const senza = computeNatalChart({ ...NAPOLI, time: undefined });
+      const suoi = computeProfections(senza, { date: '2026-12-13', timezone: 'Europe/Rome' }).valens.ownTimes!;
+      expect(suoi.months).toHaveLength(13);
+      expect(suoi.day).toBeUndefined();
+      expect(suoi.king).toBeUndefined();
+    });
   });
 
   it('di giorno contano dal Sole di transito al Sole natale, e avanzano dal segno dell\'anno', () => {

@@ -3010,6 +3010,11 @@ export interface ValensProfectedPoint {
   receivers: BodyId[];
   /** `true` se il segno d'arrivo è vuoto e l'anno passa al signore. */
   empty: boolean;
+  /**
+   * Se il segno è vuoto, i pianeti che vi transitano all'istante chiesto: per
+   * IV.11 § 31 ricevono loro. Stanno accanto al signore, e possono mancare tutti.
+   */
+  transiting?: BodyId[];
   /** Il segno del mese (IV.28): il segno dell'anno avanzato di `subdivisions.month.offset`. */
   monthSign?: ZodiacSign;
   /** Il segno del giorno (IV.29): quello del mese avanzato di `subdivisions.day.offset`. */
@@ -3019,7 +3024,7 @@ export interface ValensProfectedPoint {
 }
 
 /**
- * Il mese, il giorno e l'ora di Valente (IV.28-29): di quanti segni avanzano,
+ * Il mese, il giorno e l'ora di Valente (IV.28-29, dalla scuola di Ermeia): di quanti segni avanzano,
  * uguali per tutti i punti. Assenti senza ora di nascita.
  */
 export interface ValensSubdivisions {
@@ -3051,6 +3056,43 @@ export interface ValensSubdivisions {
   };
 }
 
+/** Un luogo dell'anno toccato da un pianeta: nel suo segno, in quadrato o all'opposto (V.4, § 8). */
+export interface ValensTransitPlace {
+  id: ProfectionPointId;
+  relation: 'stesso segno' | 'quadrato' | 'opposizione';
+}
+
+/** Un segno contato dall'Ascendente (V.4): di quanti segni si avanza, dove si arriva, il suo signore. */
+export interface ValensCountedSign {
+  /** I segni dall'Ascendente, in [0, 12). */
+  offset: number;
+  sign: ZodiacSign;
+  lord: BodyId;
+}
+
+/**
+ * Il mese e il giorno secondo Valente stesso (V.4), accanto a quelli che
+ * IV.28-29 cita da Ermeia (`ValensSubdivisions`). Non si fondono.
+ */
+export interface ValensOwnTimes {
+  source: string;
+  /** Come si è letto il testo, e che cosa non è calcolato. */
+  note: string;
+  /** I passaggi del Sole nei segni entro l'anno, coi luoghi degli anni che tocca (§ 8). */
+  months: Array<{ sign: ZodiacSign; start: string; end: string; current: boolean; places: ValensTransitPlace[] }>;
+  /** Marte, Venere, Mercurio e la Luna all'istante chiesto, coi luoghi che toccano (§ 8). */
+  transits: Array<{ body: BodyId; sign: ZodiacSign; places: ValensTransitPlace[] }>;
+  /** Il giorno contato dall'Ascendente (§ 12). Assente senza ora di nascita. */
+  day?: ValensCountedSign & { start: string; end: string };
+  /** Il mese e il giorno del «re», riferiti da Valente (§§ 1-3). Assenti senza ora di nascita. */
+  king?: {
+    /** Dal Sole di transito alla Luna natale. */
+    month: ValensCountedSign & { transitSign: ZodiacSign; natalSign: ZodiacSign };
+    /** Dalla Luna di transito al Sole natale. */
+    day: ValensCountedSign & { transitSign: ZodiacSign; natalSign: ZodiacSign };
+  };
+}
+
 export interface ValensProfection {
   source: string;
   /** Che cosa manca e perché: Eros e Ananke, e l'istante d'inizio dell'anno. */
@@ -3060,6 +3102,8 @@ export interface ValensProfection {
   points: ValensProfectedPoint[];
   /** Il mese, il giorno e l'ora; assenti senza ora di nascita. */
   subdivisions?: ValensSubdivisions;
+  /** Il mese e il giorno di Valente stesso (V.4); con l'istante, anche senza ora di nascita. */
+  ownTimes?: ValensOwnTimes;
 }
 
 /**

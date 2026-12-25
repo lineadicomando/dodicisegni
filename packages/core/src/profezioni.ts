@@ -7,7 +7,7 @@ import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
 import { arcForward, confrontaScarti, degreeInSign, normalize360, signOf } from './math.js';
 import { julianDayToISO } from './roots.js';
-import { solarReturnAfter } from './rivoluzioni.js';
+import { converge, solarReturnAfter } from './rivoluzioni.js';
 import { resolveTime } from './time.js';
 import type {
   BodyId,
@@ -21,8 +21,10 @@ import type {
   ProfectionPointId,
   Profections,
   ReturnChart,
+  ValensOwnTimes,
   ValensProfection,
   ValensProfectedPoint,
+  ValensTransitPlace,
   ValensSubdivisions,
   ZodiacSign,
 } from './types.js';
@@ -53,7 +55,7 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   lotti della Fortuna e del Demone (IV.11, Pingree p. 165, § 32), con le
  *   formule di Valente; il mese, il giorno e le ore sono quelli che IV.28-29
  *   cita dalla scuola di Ermeia (ed. Pingree, pp. 194-195). In V.4 (pp.
- *   203-205) Valente dice i suoi, che qui non sono calcolati.
+ *   203-205) Valente dice i suoi, che stanno accanto (`ownTimes`).
  *
  * Niente `async`: passa da `solarReturnAfter`, che chiama il modulo nativo.
  */
@@ -81,7 +83,7 @@ export const VALENS_PROFECTION_NOTE =
   'le stampa fra parentesi quadre, cioè le espunge, e i due lotti non sono profetti. La Luna è sopra la ' +
   'terra se sta nel semicerchio dell\'eclittica dal Discendente all\'Ascendente, come il Sole per la setta. ' +
   'Nei segni vuoti Valente guarda anche i pianeti che vi passano in transito, e sono loro a ricevere (IV.11, § 31, ' +
-  'p. 165): qui i transiti non sono calcolati, e l\'anno va al signore del segno (§ 28). ' +
+  'p. 165): quelli dell\'istante chiesto stanno accanto al signore del segno (§ 28), che non sostituiscono. ' +
   'Gli anni compiuti sono quelli di Lilly, dal ritorno del Sole: Valente non dice da quale istante l\'anno ' +
   'cominci.';
 export const VALENS_SUBDIVISIONS_SOURCE =
@@ -97,11 +99,20 @@ export const VALENS_SUBDIVISIONS_NOTE =
   'intercalari sono i giorni passati dalla nascita: qui si contano a giorni di 24 ore dall\'istante di ' +
   'nascita, sicché giorno e ore cominciano all\'ora natale, e le ore sono uguali; con l\'anno, il primo ' +
   'giorno va al segno del mese. Il segno della sizigia prenatale e l\'inizio del mese dall\'età della Luna ' +
-  '(IV.28 §§ 3-4) non sono calcolati. In V.4 (pp. 203-205) Valente dà altre regole, che qui non sono calcolate: ' +
-  'il mese del «re», dal Sole di transito alla Luna natale, e i giorni, dalla Luna di transito al Sole natale, tutti e ' +
-  'due dall\'Ascendente (§§ 1-3); per esperienza sua, i mesi in cui il Sole passa nei segni a cui arrivano gli anni, ' +
-  'nei loro quadrati e negli opposti (§ 8); e il giorno con lo stesso numero di IV.29, ma contato dall\'Ascendente ' +
-  'e non dal segno del mese (§ 12).';
+  '(IV.28 §§ 3-4) non sono calcolati. Le regole di Valente stesso, in V.4, stanno a parte.';
+export const VALENS_OWN_TIMES_SOURCE =
+  'Vettio Valente, Anthologiae V.4, ed. Pingree (1986), pp. 203-205: i mesi che per esperienza sua operano, quelli in ' +
+  'cui il Sole passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti, e allo stesso modo Marte, ' +
+  'Venere, Mercurio e la Luna (§ 8); il giorno: gli anni compiuti per 5¼ più i giorni dal compleanno, tolte le ' +
+  'dozzine, un segno per giorno dall\'Ascendente (§§ 12 e 18-21); e, riferiti da Valente, il mese e il giorno del «re»: ' +
+  'dal Sole di transito alla Luna natale, e dalla Luna di transito al Sole natale, e altrettanti dall\'Ascendente ' +
+  '(§§ 1-3)';
+export const VALENS_OWN_TIMES_NOTE =
+  'Tutto per segni interi. I mesi sono i passaggi del Sole nei segni entro l\'anno, da un ritorno al seguente: il segno ' +
+  'del Sole natale vi compare due volte. Il giorno ha lo stesso numero di IV.29, ma parte dall\'Ascendente e non dal ' +
+  'segno del mese; comincia all\'ora natale, e il primo va all\'Ascendente. Senza ora di nascita il giorno e il «re» non ' +
+  'ci sono. Non sono calcolati il conto dalla Luna che «alcuni» preferiscono (§ 12), il mese dal signore della sizigia ' +
+  'o dalla distanza natale della Luna dal Sole (§§ 4-7), le fasi (§ 9) e l\'inclinazione della Luna (§ 14).';
 
 /**
  * Il giorno da chiedere per le profezioni dell'anno che una rivoluzione solare
@@ -202,7 +213,7 @@ export function computeProfections(
     yearsCompleted: years,
     year: { start: julianDayToISO(start, timezone), end: julianDayToISO(end, timezone) },
     lilly: lillyProfection(natal, years, start, end, at, timezone, options.directions ?? false),
-    valens: valensProfection(natal, years, { at, timezone, context }),
+    valens: valensProfection(natal, years, { at, start, end, timezone, context }),
     warnings,
   };
 }
@@ -379,15 +390,32 @@ function lillyDirections(
   return { source: LILLY_DIRECTIONS_SOURCE, note: LILLY_DIRECTIONS_NOTE, list };
 }
 
+/** L'istante chiesto, e l'anno solare che lo contiene, in giorni giuliani. */
+interface ValensMoment {
+  at: number;
+  start: number;
+  end: number;
+  timezone: string;
+  context: EphemerisContext;
+}
+
+/** `sign` avanzato di `by` segni. */
+const shift = (sign: ZodiacSign, by: number): ZodiacSign => ZODIAC_SIGNS[(ZODIAC_SIGNS.indexOf(sign) + by) % 12] ?? sign;
+
+/** Di quanti segni si avanza da `from` a `to`, in [0, 12). */
+const signsBetween = (from: ZodiacSign, to: ZodiacSign): number =>
+  (ZODIAC_SIGNS.indexOf(to) - ZODIAC_SIGNS.indexOf(from) + 12) % 12;
+
 /**
  * Le profezioni di Valente per gli anni compiuti `years`. Con l'istante
  * (`moment`) anche il mese, il giorno e l'ora di IV.28-29, che vogliono la
- * setta e l'istante di nascita: senza ora di nascita non ci sono.
+ * setta e l'istante di nascita (senza ora di nascita non ci sono), i pianeti
+ * in transito nei segni vuoti (IV.11, § 31) e i tempi di V.4.
  */
 export function valensProfection(
   natal: NatalChart,
   years: number,
-  moment?: { at: number; timezone: string; context: EphemerisContext },
+  moment?: ValensMoment,
 ): ValensProfection {
   const step = years % 12;
   const starts: Array<{ id: ProfectionPointId; sign: ZodiacSign }> = [];
@@ -409,7 +437,12 @@ export function valensProfection(
   }
 
   const subdivisions = moment ? valensSubdivisions(natal, moment.at, moment.timezone, moment.context) : undefined;
-  const shift = (sign: ZodiacSign, by: number): ZodiacSign => ZODIAC_SIGNS[(ZODIAC_SIGNS.indexOf(sign) + by) % 12] ?? sign;
+  const transits = moment
+    ? computeBodies(moment.at, [...VALENS_PLANETS], moment.context).bodies.map((body) => ({
+        id: body.id,
+        sign: signOf(body.longitude),
+      }))
+    : undefined;
 
   const points: ValensProfectedPoint[] = starts.map(({ id, sign }) => {
     const arrival = shift(sign, step);
@@ -422,6 +455,9 @@ export function valensProfection(
       receivers: occupants.length > 0 ? occupants : [domicileLord(arrival, 'tradizionale')],
       empty: occupants.length === 0,
     };
+    if (transits && point.empty) {
+      point.transiting = transits.filter((body) => body.sign === arrival).map((body) => body.id);
+    }
     if (subdivisions) {
       point.monthSign = shift(arrival, subdivisions.month.offset);
       point.daySign = shift(point.monthSign, subdivisions.day.offset);
@@ -437,6 +473,90 @@ export function valensProfection(
     points,
   };
   if (subdivisions) result.subdivisions = subdivisions;
+  if (moment && transits) {
+    const own = valensOwnTimes(natal, points, transits, moment);
+    if (own) result.ownTimes = own;
+  }
+  return result;
+}
+
+/** I pianeti che per Valente muovono i luoghi degli anni insieme al Sole (V.4, § 8). */
+const VALENS_MONTH_PLANETS: ReadonlySet<BodyId> = new Set(['marte', 'venere', 'mercurio', 'luna']);
+
+/** I giorni di 24 ore passati dalla nascita: gli anni per 5¼ più i giorni dal compleanno, a meno di dozzine. */
+function valensDays(natal: NatalChart, at: number): number {
+  return Math.floor(at - natal.time.julianDayUT);
+}
+
+/**
+ * I tempi di Valente stesso (V.4, Pingree pp. 203-205). I mesi vogliono solo il
+ * Sole; il giorno e le regole del «re» si contano dall'Ascendente.
+ */
+function valensOwnTimes(
+  natal: NatalChart,
+  points: readonly ValensProfectedPoint[],
+  transits: ReadonlyArray<{ id: BodyId; sign: ZodiacSign }>,
+  { at, start, end, timezone, context }: ValensMoment,
+): ValensOwnTimes | undefined {
+  const sun = natal.bodies.find((b) => b.id === 'sole');
+  const moon = natal.bodies.find((b) => b.id === 'luna');
+  const sunNow = transits.find((b) => b.id === 'sole');
+  const moonNow = transits.find((b) => b.id === 'luna');
+  if (!sun || !moon || !sunNow || !moonNow) return undefined;
+
+  /** I luoghi degli anni che un pianeta in `sign` tocca: nel segno, in quadrato o all'opposto. */
+  const places = (sign: ZodiacSign): ValensTransitPlace[] =>
+    points.flatMap((point): ValensTransitPlace[] => {
+      const distance = signsBetween(sign, point.sign);
+      if (distance === 0) return [{ id: point.id, relation: 'stesso segno' }];
+      if (distance === 6) return [{ id: point.id, relation: 'opposizione' }];
+      return distance === 3 || distance === 9 ? [{ id: point.id, relation: 'quadrato' }] : [];
+    });
+
+  // Gli ingressi del Sole nell'anno: dodici, dal segno che segue quello natale.
+  const ingressi = Array.from({ length: 12 }, (_, k) => {
+    const arco = 30 * (k + 1) - degreeInSign(sun.longitude);
+    return converge('sole', normalize360(sun.longitude + arco), start + (arco / 360) * (end - start), context);
+  });
+  const confini = [start, ...ingressi, end];
+  const months = confini.slice(0, -1).map((da, k) => {
+    const a = confini[k + 1] ?? end;
+    const sign = shift(signOf(sun.longitude), k);
+    return {
+      sign,
+      start: julianDayToISO(da, timezone),
+      end: julianDayToISO(a, timezone),
+      current: at >= da && at < a,
+      places: places(sign),
+    };
+  });
+
+  const result: ValensOwnTimes = {
+    source: VALENS_OWN_TIMES_SOURCE,
+    note: VALENS_OWN_TIMES_NOTE,
+    months,
+    transits: transits
+      .filter((body) => VALENS_MONTH_PLANETS.has(body.id))
+      .map((body) => ({ body: body.id, sign: body.sign, places: places(body.sign) })),
+  };
+  if (!natal.time.timeKnown || !natal.angles) return result;
+
+  const ascendant = signOf(natal.angles.ascendant);
+  const conta = (offset: number) => {
+    const sign = shift(ascendant, offset);
+    return { offset, sign, lord: domicileLord(sign, 'tradizionale') };
+  };
+  const giorni = valensDays(natal, at);
+  const inizio = natal.time.julianDayUT + giorni;
+  result.day = {
+    ...conta(giorni % 12),
+    start: julianDayToISO(inizio, timezone),
+    end: julianDayToISO(inizio + 1, timezone),
+  };
+  result.king = {
+    month: { transitSign: sunNow.sign, natalSign: moon.sign, ...conta(signsBetween(sunNow.sign, moon.sign)) },
+    day: { transitSign: moonNow.sign, natalSign: sun.sign, ...conta(signsBetween(moonNow.sign, sun.sign)) },
+  };
   return result;
 }
 
@@ -471,10 +591,9 @@ function valensSubdivisions(
   const transit = computeBodies(at, [luminary], context).bodies[0];
   if (!radix || !transit) return undefined;
   const transitSign = signOf(transit.longitude);
-  const monthOffset = (ZODIAC_SIGNS.indexOf(radix.sign) - ZODIAC_SIGNS.indexOf(transitSign) + 12) % 12;
+  const monthOffset = signsBetween(transitSign, radix.sign);
 
-  const elapsed = at - natal.time.julianDayUT;
-  const days = Math.floor(elapsed);
+  const days = valensDays(natal, at);
   const dayStart = natal.time.julianDayUT + days;
   const hourIndex = Math.min(Math.floor((at - dayStart) * 12), 11);
   const hourStart = dayStart + hourIndex / 12;
