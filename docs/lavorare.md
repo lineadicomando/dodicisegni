@@ -244,7 +244,7 @@ Chiudere: togliere la riga dal `TODO.md`, `git rm` del suo file in
 - in `docs/sessioni.md` che cosa si è scelto e misurato;
 - in `docs/decisioni.md`, nella sezione del suo ambito, le scelte che
   restano valide;
-- nel `TODO.md`, *Dove siamo* (dopo un deploy, che la versione è pubblicata).
+- nel `TODO.md`, *Dove siamo*. Che una versione è pubblicata non si annota: lo dice il piè di pagina del sito.
 
 Quando `docs/sessioni.md` o la tavola delle versioni si allungano, il vecchio
 passa in `docs/archivio/`, e l'elenco in testa al file lo dice. Nei documenti

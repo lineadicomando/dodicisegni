@@ -14,27 +14,24 @@ afferma. Prima si guarda `trascrizioni.md` dell'opera: un passo già trascritto 
 con quello. Un errore di pagina si corregge subito; uno di dottrina si porta al proprietario. La stessa
 frase sta spesso in più posti (`core`, `lettura`, `tools.ts`, `/metodo`): si corregge dappertutto.
 
-## I due dubbi di Placido, per primi
+**Che cosa ha insegnato Placido**: le pagine erano giuste, gli sbagli stavano nella dottrina e in una
+trascrizione. Conviene quindi:
 
-*Tabulae primi mobilis*, canoni XXXIX-XL (pp. 53-54) e l'esempio di pp. 66-67; `familiarita` in `placido.ts`.
-
-- [x] La Luna mobile non si confronta mai con la Luna natale, né il Sole col Sole: il codice salta il
-      corpo uguale al significatore anche contro il natale, e la nota non lo dice. Placido lo esclude?
-      **No**: lo fa per la Luna (p. 53, canone XXXIX; p. 83) e per il Sole (pp. 99, 101). Aggiunto.
-- [x] Nelle progressioni la Luna avanza in longitudine (32°30' al mese) e tiene la latitudine della
-      lunazione, sicché i suoi paralleli usano una declinazione di un altro luogo. Che cosa fa Placido
-      nell'esempio? Se tace, almeno la nota lo dica.
-      **Non tace** (pp. 62, 67, 101, 102): i 32°30' danno il luogo della Luna, e la figura è il cielo
-      dell'istante in cui vi arriva, con tutti i pianeti e la latitudine di quel giorno. Corretto.
+- rileggere sull'immagine anche il passo già in `trascrizioni.md`: due letture erano sbagliate;
+- cercare nell'OCR gli altri luoghi dell'opera dove l'autore **usa** la regola, e non fermarsi a dove la enuncia;
+- rifare i conti degli esempi col motore compilato (`packages/core/dist`), in uno script sotto `/tmp`;
+- diffidare di una prova con tolleranze larghe: copriva un'ora letta male.
 
 ## Le opere, nell'ordine
 
-- [x] **Placido** 1657 (25 dicembre 2026, 0.64.0). Lette le citazioni di `placido.ts` e della misura del tempo
-      (pp. 53, 54, 66, 67) e le loro copie; le pagine sono giuste. Corrette tre dottrine: i due dubbi, e il
-      parallelo, che vale anche da parti opposte (p. 9, p. 33, p. 66). Nella prova l'ora di Filippo III è 14h 47m,
-      non 14h 14m 47s.
+- [x] **Placido** 1657 (0.64.0): una dozzina di citazioni lette, nessuna pagina da correggere; tre dottrine
+      corrette (`docs/decisioni.md`, *Le tecniche del tema natale*).
 - [ ] **Lilly** 1647, rivoluzioni e profezioni: `lettura/rivoluzioni.ts` (la più lunga, 126 righe con
-      pagina), `profezioni.ts`, `rivoluzioni.ts`.
+      pagina), `profezioni.ts`, `rivoluzioni.ts`. **Si riprende da qui.** Tutto in
+      `texts/occidentale/lilly-christian-astrology-1647/`: le trascrizioni ci sono già
+      (`grep -n '^## '`: capp. sulle direzioni pp. 652-708, profezioni 715-725, giudizio dell'anno 726-741,
+      rivoluzioni 734-741), le immagini in `pagine/`. È lunga: si può spezzare in effetti delle direzioni
+      (pp. 652-708), profezioni (715-733), rivoluzioni e ritorni (734-741).
 - [ ] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts`.
 - [ ] **Morin** 1661, libro XXIII: `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Serve anche alla 87.
 - [ ] **Valente**, Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.

@@ -33,7 +33,9 @@ Quando un allineamento si fa, qui si scrive fino a quale versione.
 
 **Dopo la 0.59.0**: `/api/returns` con la solare tropicale dà `profectionDate`, il giorno da chiedere a
 `/api/profections`, e `/api/composite` rifiuta `zodiac=siderale` con `ZODIACO_NON_TROPICALE` (0.60.0); lo stesso
-`/api/returns` con `zodiac=siderale` e `returnSchool=lilly` (0.61.0).
+`/api/returns` con `zodiac=siderale` e `returnSchool=lilly` (0.61.0); un parametro vuoto vale assente
+su ogni rotta (0.62.0); in `/api/placidus` le progressioni danno `figure`, l'istante della figura, e altre
+posizioni, e i paralleli portano `regions`, `stessa` od `opposte` (0.64.0).
 
 **Allineato alla 0.59.0** il 13 dicembre 2026 (voce 24 di dodicicase): la carta del pannello si
 chiede con le convenzioni della pagina del tema (case, zodiaco e ayanamsa, orbite, scuola delle
