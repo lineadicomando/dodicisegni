@@ -24,12 +24,15 @@ import type { RequestHandler } from './$types';
  *   giorno dopo la nascita per anno di vita, coi cardini del cielo di
  *   quell'istante nel luogo di nascita (pp. 66-67). Senza l'ora di nascita,
  *   senza cardini.
- * - `kind=progression`: le progressioni (canone XL), i sette alla lunazione
- *   degli anni compiuti e la Luna avanzata di 32°30' per mese.
+ * - `kind=progression`: le progressioni (canone XL): dalla lunazione degli
+ *   anni compiuti la Luna avanza di 32°30' per mese, e la figura (`figure`,
+ *   `bodies`) è il cielo dell'istante in cui vi arriva (p. 62).
  *
  * Tutte e due portano le familiarità (aspetti tolemaici e paralleli di
  * declinazione) dei luminari, e nelle secondarie dei cardini, coi sette del
- * natale e della figura mobile: l'arco dall'esatto e il giorno della vita in
+ * natale (un luminare anche col proprio luogo natale) e della figura mobile;
+ * `regions` dice se il parallelo è dalla stessa parte dell'equatore o da parti
+ * opposte. C'è l'arco dall'esatto e il giorno della vita in
  * cui si compie, senza soglia, perché Placido non dà orbite. I parametri della
  * nascita sono quelli di `/api/chart`; lo zodiaco è tropicale.
  * `format=compact` dà la tabella di testo del server MCP.

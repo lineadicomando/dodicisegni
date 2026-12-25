@@ -477,7 +477,8 @@ Direzioni
                         cardini, e le familiarità dei luminari e dei cardini
                         coi sette, archi e istanti senza soglia
   --progressioni        Le progressioni di Placido (canone XL): una lunazione
-                        per anno, la Luna avanzata di 32°30' per mese, e le
+                        per anno e 32°30' di Luna per mese, col cielo
+                        dell'istante in cui la Luna vi arriva, e le
                         familiarità dei luminari. Tutte e due con --on e --at
                         nel fuso di nascita; se omessi, adesso
 

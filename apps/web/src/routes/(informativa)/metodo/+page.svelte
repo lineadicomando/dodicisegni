@@ -527,12 +527,15 @@
   quelli di quell'istante, nel luogo di nascita; fanno un giro in un anno, ed è per questo
   che non somigliano alle secondarie dei programmi moderni, che li muovono di un grado
   l'anno. Infine le sue <strong>progressioni</strong> (canone XL): una lunazione per anno, e
-  32°30' di Luna per mese.
+  32°30' di Luna per mese; la figura è il cielo dell'istante in cui la Luna arriva a quel luogo
+  (p. 62 degli esempi).
 </p>
 
 <p>
   Placido guarda le «familiarità» dei luminari e dei cardini, per aspetto e per parallelo
-  di declinazione, e non dà orbite. Il sito dà l'arco che manca all'esatto e il giorno della
+  di declinazione, anche fra un luminare e il suo proprio luogo di nascita (pp. 53, 83, 99, 101).
+  Il parallelo è la stessa distanza dall'equatore, dalla stessa parte o da parti opposte (tesi 50,
+  p. 9). Placido non dà orbite. Il sito dà l'arco che manca all'esatto e il giorno della
   vita in cui si compie, senza soglia; nella pagina mostra quelle che cadono entro un anno.
 </p>
 

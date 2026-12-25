@@ -1267,11 +1267,14 @@ export function registerComputePlacidus(server: McpServer, context: ToolContext 
         'Placido de Titi, Tabulae primi mobilis (1657), a un giorno della vita. kind=secondary: la direzione ' +
         'secondaria (canone XXXIX), la figura di un giorno dopo la nascita per anno di vita, coi cardini del ' +
         "cielo di quell'istante nel luogo di nascita (pp. 66-67). kind=progression: le progressioni (canone XL), " +
-        'i sette alla lunazione degli anni compiuti e la Luna avanzata di 32°30\' per mese. NON sono le ' +
+        'dalla lunazione degli anni compiuti la Luna avanza di 32°30\' per mese, e la figura è il cielo ' +
+        'dell\'istante in cui vi arriva (p. 62). NON sono le ' +
         'progressioni secondarie dei programmi moderni, che progrediscono gli angoli per arco solare: qui i ' +
         'cardini sono quelli del cielo dell\'istante, e fanno un giro in un anno di vita. Entrambe danno le ' +
         'familiarità (aspetti tolemaici e paralleli di declinazione) dei luminari, e nelle secondarie dei ' +
-        'cardini, coi sette del natale e della figura mobile: l\'arco dall\'esatto e il giorno della vita in cui ' +
+        'cardini, coi sette del natale (ciascun luminare anche col proprio luogo natale) e della figura mobile; il ' +
+        'parallelo vale dalla stessa parte dell\'equatore e da parti opposte, e la risposta li distingue. Danno ' +
+        'l\'arco dall\'esatto e il giorno della vita in cui ' +
         "si compie, SENZA orbita, perché Placido non ne dà: non inventarne una. OMETTI at_date per adesso: la " +
         'data corrente la mette il server. Vuole i dati di nascita come compute_natal_chart; senza ora le ' +
         'secondarie non hanno cardini. Non dire che cosa accadrà.',

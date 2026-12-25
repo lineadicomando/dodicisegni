@@ -10,12 +10,12 @@ const at = (sign: number, degrees: number, minutes: number): number => sign * 30
 
 /**
  * Filippo III di Spagna, l'esempio III di Placido (*Tabulae primi mobilis*,
- * pp. 66-67): 14 aprile 1578 giuliano, 14h 14m 47s P.M. contate dal
- * mezzogiorno, cioè le 2h 14m 47s del 15, il 25 gregoriano; Madrid.
+ * pp. 66-67): 14 aprile 1578 giuliano, giorno 14, 14h 47m P.M. contate dal
+ * mezzogiorno («D. H. M.» sulla figura), cioè le 2h 47m del 15, il 25 gregoriano; Madrid.
  */
 const FILIPPO: BirthData = {
   date: '1578-04-25',
-  time: '02:14:47',
+  time: '02:47',
   clock: 'tempo-vero-locale',
   latitude: 40.4167,
   longitude: -3.7,
@@ -40,11 +40,11 @@ describe('la misura del tempo di Placido', () => {
 
 describe('le direzioni secondarie di Placido', () => {
   // 42 anni, 11 mesi e 7 giorni: «addo dies 42. pro tot Annis horas 22. pro mensib. 11. & minuta 28. pro 7. diebus».
-  const sec = computePlacidusSecondary(natal, { date: '1621-04-01', time: '02:14', timezone: 'Europe/Madrid' });
+  const sec = computePlacidusSecondary(natal, { date: '1621-04-01', time: '02:47', timezone: 'Europe/Madrid' });
 
   it('erigono la figura un giorno dopo la nascita per anno, vicino all\'istante di Placido', () => {
     // «fiunt Directiones secundariæ die 27. Maij 1578. cum hor. 13. m. 15. P.M.»: il 28 maggio alle 1h 15m
-    // giuliano, il 7 giugno gregoriano. L'ora della nascita e l'equazione del tempo lo spostano di mezz'ora.
+    // giuliano, il 7 giugno gregoriano. Il tempo di Placido è vero, non medio, e l'anno tropico non fa mesi di trenta giorni.
     const placido = Date.UTC(1578, 5, 7, 1, 15) + 3.7 * 4 * 60_000;
     expect(Math.abs(Date.parse(sec.chart.time.utc) - placido)).toBeLessThan(60 * 60_000);
     expect(sec.chart.time.julianDayUT - natal.time.julianDayUT).toBeCloseTo(sec.age, 9);
@@ -53,11 +53,10 @@ describe('le direzioni secondarie di Placido', () => {
   });
 
   it('hanno i cardini del cielo di quell\'istante (p. 67)', () => {
-    // Placido: Medio Cielo natale AR 253°9', secondario 3° ♑: l'AR cresce di 20°7'. Il Medio Cielo moderno
-    // della nascita non è il suo, e si confronta di quanto avanza.
-    const suo = ra(at(9, 3, 0)) - (253 + 9 / 60);
-    const nostro = normalize360(ra(sec.chart.angles!.midheaven) - ra(natal.angles!.midheaven));
-    expect(Math.abs(nostro - suo)).toBeLessThan(1);
+    // «ponitur in Horoscopo gr. 5. m. 45. ♈. & in Culmine gr. 3. ♑.»; alla nascita l'AR del Medio Cielo è 253°9'.
+    expect(Math.abs(signedDifference(sec.chart.angles!.midheaven, at(9, 3, 0)))).toBeLessThan(1);
+    expect(Math.abs(signedDifference(sec.chart.angles!.ascendant, at(0, 5, 45)))).toBeLessThan(1);
+    expect(Math.abs(signedDifference(ra(natal.angles!.midheaven), 253 + 9 / 60))).toBeLessThan(1);
     expect(sec.chart.houses).toHaveLength(12);
   });
 
@@ -75,6 +74,35 @@ describe('le direzioni secondarie di Placido', () => {
   });
 });
 
+describe('le familiarità di Placido', () => {
+  const sec = computePlacidusSecondary(natal, { date: '1621-04-01', time: '02:47', timezone: 'Europe/Madrid' });
+  const pro = computePlacidusProgression(natal, { date: '1621-04-01', time: '02:47', timezone: 'Europe/Madrid' });
+
+  it('contano il parallelo da parti opposte: «Sol in Parallelo Declinationis ♄» (p. 66)', () => {
+    // Il Sole a 15°40' ♊ è a nord, Saturno a 22°50' ♑ a sud.
+    const f = sec.familiarities.find(
+      (x) => x.significator === 'sole' && x.promittor.body === 'saturno' && x.promittor.of === 'mobile' && x.aspect === 'parallelo',
+    )!;
+    expect(f.regions).toBe('opposte');
+    expect(Math.abs(f.arc)).toBeLessThan(1.5);
+  });
+
+  it('dicono la parte solo del parallelo', () => {
+    for (const f of [...sec.familiarities, ...pro.familiarities]) {
+      expect(f.regions !== undefined).toBe(f.aspect === 'parallelo');
+    }
+  });
+
+  it('confrontano ciascun luminare col proprio luogo natale, e mai con sé stesso (pp. 53, 83, 99, 101)', () => {
+    for (const { familiarities } of [sec, pro]) {
+      for (const id of ['sole', 'luna'] as const) {
+        const proprie = familiarities.filter((f) => f.significator === id && f.promittor.body === id);
+        expect(proprie.map((f) => f.promittor.of)).toEqual(['natale', 'natale']);
+      }
+    }
+  });
+});
+
 describe('le progressioni di Placido', () => {
   it('mettono l\'anno 43 alla lunazione del 5 ottobre 1581, con la Luna a 21° ♑ (p. 67)', () => {
     // «Progressiones pro Annis 43. expletis contingunt die 5. Octob. 1581. dum ☽ haberet p. 21. ♑»: il 15 gregoriano.
@@ -82,24 +110,42 @@ describe('le progressioni di Placido', () => {
     expect(p.lunation.index).toBe(43);
     expect(Math.abs(Date.parse(p.lunation.utc) - Date.UTC(1581, 9, 15))).toBeLessThan(1.5 * 86_400_000);
     const luna = p.bodies.find((b) => b.id === 'luna')!;
-    expect(Math.abs(signedDifference(luna.longitude - p.moonAdvance, at(9, 21, 0)))).toBeLessThan(1.5);
+    expect(Math.abs(signedDifference(luna.longitude - p.moonAdvance, at(9, 21, 0)))).toBeLessThan(2);
   });
 
   it('avanzano la Luna di 32°30\' per mese: a 42 anni e 11 mesi è dove Placido la mette (p. 67)', () => {
     // «oportet autem detrahere gr. 24. itaut ☽ ponatur in gr. 27. ♐»
-    const p = computePlacidusProgression(natal, { date: '1621-04-01', time: '02:14', timezone: 'Europe/Madrid' });
+    const p = computePlacidusProgression(natal, { date: '1621-04-01', time: '02:47', timezone: 'Europe/Madrid' });
     expect(p.lunation.index).toBe(42);
     expect(p.moonAdvance).toBeCloseTo(390 * (p.age - 42), 6);
     const luna = p.bodies.find((b) => b.id === 'luna')!;
     expect(Math.abs(signedDifference(luna.longitude, at(8, 27, 0)))).toBeLessThan(2);
   });
 
+  it('sono il cielo dell\'istante in cui la Luna arriva al suo luogo, tutti i pianeti compresi (pp. 67, 62, 101)', () => {
+    // Filippo III, p. 67: ☉ 20°0' ♎ (alla lunazione era a 22°), ♄ 22°19' ♒, ♂ 28°15' ♎.
+    const p = computePlacidusProgression(natal, { date: '1621-04-01', time: '02:47', timezone: 'Europe/Madrid' });
+    const lon = (id: string): number => p.bodies.find((b) => b.id === id)!.longitude;
+    expect(Math.abs(signedDifference(lon('sole'), at(6, 20, 0)))).toBeLessThan(0.5);
+    expect(Math.abs(signedDifference(lon('saturno'), at(10, 22, 19)))).toBeLessThan(0.5);
+    expect(Math.abs(signedDifference(lon('marte'), at(6, 28, 15)))).toBeLessThan(0.5);
+    // La figura è un cielo vero: gli stessi luoghi all'istante che dichiara.
+    const cielo = computeNatalChart({
+      date: p.figure.utc.slice(0, 10),
+      time: p.figure.utc.slice(11, 16),
+      latitude: 0,
+      longitude: 0,
+      timezone: 'UTC',
+    });
+    for (const b of p.bodies) {
+      const suo = cielo.bodies.find((x) => x.id === b.id)!.longitude;
+      expect(Math.abs(signedDifference(b.longitude, suo)), b.id).toBeLessThan(0.02);
+    }
+  });
+
   it('danno le familiarità dei soli luminari', () => {
     const p = computePlacidusProgression(natal, { date: '1621-04-01', timezone: 'Europe/Madrid' });
     expect(new Set(p.familiarities.map((f) => f.significator))).toEqual(new Set(['sole', 'luna']));
-    // Nell'anno si muove solo la Luna: il Sole non ha istanti coi pianeti della figura, che stanno fermi.
-    const soleMobile = p.familiarities.filter((f) => f.significator === 'sole' && f.promittor.of === 'mobile' && f.promittor.body !== 'luna');
-    for (const f of soleMobile) expect(f.yearsToExact).toBeUndefined();
   });
 });
 

@@ -60,3 +60,12 @@ vecchie, in `docs/archivio/`:
   Luna mobile e Luna trigono Sole mobile distano 6 su 10¹² di anno. Il fascicolo canonico cambia in dodici file,
   e un confronto senza l'ordine dice che nessun valore è cambiato. L'immagine e questa macchina danno le stesse
   8474 righe, su 78 tavole di sei nascite.
+
+- **25 dicembre 2026, voce 93, Placido; la 0.64.0 (non pubblicata).** Lette sull'immagine pp. 9, 33, 53, 54, 62,
+  66, 67, 83, 93, 99, 101 e 102. Le pagine citate erano giuste, la dottrina no in tre punti, scelti dal
+  proprietario come Placido. La figura delle progressioni: quattro esempi provati con le effemeridi tornano solo
+  col cielo dell'istante in cui la Luna è al suo luogo (p. 101, latitudine della Luna 5°0' sud; 4°58' il calcolo,
+  0°54' alla lunazione). I luminari col proprio luogo natale. Il parallelo da parti opposte, che la voce non
+  sospettava: l'ha mostrato p. 66, «Sol in Parallelo Declinationis ♄». L'ora di Filippo III era letta male, 14h
+  14m 47s per giorno 14, 14h 47m, e la prova lo copriva con tolleranze larghe: con l'ora giusta i cardini secondari
+  tornano entro mezzo grado. Nella copia di Placido lo scarto fra PDF e pagina stampata passa da 20 a 30 prima di p. 83.

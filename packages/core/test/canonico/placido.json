@@ -1,7 +1,7 @@
 {
   "secondarie, Napoli 1968, al 2026-12-06": {
     "source": "Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XXXIX, p. 53, e l'esempio di pp. 66-67: un giorno dopo la nascita per un anno di vita, la frazione d'anno come frazione di giorno; i cardini del cielo di quell'istante nel luogo di nascita",
-    "note": "Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.",
+    "note": "Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione; un luminare anche col proprio luogo natale (pp. 53, 83, 99, 101). Il parallelo è la stessa distanza dall'equatore, dalla stessa parte (primario) o da parti opposte (tesi 50, p. 9; canone XXII, p. 33). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.",
     "age": 58.736083674598184,
     "chart": {
       "input": {
@@ -756,6 +756,29 @@
       {
         "significator": "sole",
         "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -2.3619848004343,
+        "yearsToExact": 2.4457476229470987,
+        "date": "2029-05-17T19:58+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 14.50263834480656,
+        "yearsToExact": -55.597831229740166,
+        "date": "1971-05-02T19:50+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
           "body": "luna",
           "of": "natale"
         },
@@ -773,7 +796,8 @@
         "aspect": "parallelo",
         "arc": -0.32554290648612394,
         "yearsToExact": 1.2480128885883777,
-        "date": "2028-03-06T07:51+01:00"
+        "date": "2028-03-06T07:51+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -789,6 +813,18 @@
       {
         "significator": "sole",
         "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 3.642862988720987,
+        "yearsToExact": -13.965409384458987,
+        "date": "2012-12-18T17:50+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
           "body": "venere",
           "of": "natale"
         },
@@ -796,6 +832,18 @@
         "arc": -6.618726106630675,
         "yearsToExact": 6.853445305513155,
         "date": "2033-10-13T17:01+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 4.040102612562263,
+        "yearsToExact": -15.488281363956546,
+        "date": "2011-06-11T13:38+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "sole",
@@ -817,7 +865,8 @@
         "aspect": "parallelo",
         "arc": 10.641251535192064,
         "yearsToExact": -40.794681137359156,
-        "date": "1986-02-19T13:28+01:00"
+        "date": "1986-02-19T13:28+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -839,7 +888,8 @@
         "aspect": "parallelo",
         "arc": 4.400240000525267,
         "yearsToExact": -16.868916889674995,
-        "date": "2010-01-23T06:14+01:00"
+        "date": "2010-01-23T06:14+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -861,7 +911,8 @@
         "aspect": "parallelo",
         "arc": 14.805636061554855,
         "yearsToExact": -56.759414075443615,
-        "date": "1970-03-04T13:37+01:00"
+        "date": "1970-03-04T13:37+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -873,6 +924,18 @@
         "arc": 28.32989979281905,
         "yearsToExact": -2.055861460758902,
         "date": "2024-11-15T14:42+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 10.629413876320934,
+        "yearsToExact": 1.6091423952572292,
+        "date": "2028-07-16T06:26+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "sole",
@@ -894,7 +957,8 @@
         "aspect": "parallelo",
         "arc": -5.689451673795038,
         "yearsToExact": -38.23444045214757,
-        "date": "1988-09-11T17:04+02:00"
+        "date": "1988-09-11T17:04+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -916,7 +980,8 @@
         "aspect": "parallelo",
         "arc": 4.389403251534395,
         "yearsToExact": 28.132199392307005,
-        "date": "2055-01-23T13:35+01:00"
+        "date": "2055-01-23T13:35+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -938,7 +1003,8 @@
         "aspect": "parallelo",
         "arc": -3.113337300933992,
         "yearsToExact": 28.977480868052826,
-        "date": "2055-11-28T07:10+01:00"
+        "date": "2055-11-28T07:10+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -960,7 +1026,8 @@
         "aspect": "parallelo",
         "arc": 3.849170956051683,
         "yearsToExact": -13.657155515705341,
-        "date": "2013-04-10T08:56+02:00"
+        "date": "2013-04-10T08:56+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -981,8 +1048,9 @@
         },
         "aspect": "parallelo",
         "arc": 12.059296146432722,
-        "yearsToExact": -54.96228407562265,
-        "date": "1971-12-20T22:55+01:00"
+        "yearsToExact": -54.96228407594303,
+        "date": "1971-12-20T22:55+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -1004,7 +1072,31 @@
         "aspect": "parallelo",
         "arc": 3.8732244684856267,
         "yearsToExact": -0.5640764874312714,
-        "date": "2026-05-14T12:25+02:00"
+        "date": "2026-05-14T12:25+02:00",
+        "regions": "stessa"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "sestile",
+        "arc": -4.8726026394153905,
+        "yearsToExact": 0.3304397119245752,
+        "date": "2027-04-06T05:34+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -10.954956782807058,
+        "yearsToExact": 1.5954235527235665,
+        "date": "2028-07-11T06:11+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1026,7 +1118,8 @@
         "aspect": "parallelo",
         "arc": -6.986550887599947,
         "yearsToExact": 1.0174853319250206,
-        "date": "2027-12-13T03:05+01:00"
+        "date": "2027-12-13T03:05+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -1048,7 +1141,8 @@
         "aspect": "parallelo",
         "arc": -6.58931126375867,
         "yearsToExact": 0.9596333965393815,
-        "date": "2027-11-21T23:58+01:00"
+        "date": "2027-11-21T23:58+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -1064,6 +1158,18 @@
       {
         "significator": "luna",
         "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 0.011837658871129975,
+        "yearsToExact": -0.001723975744180757,
+        "date": "2026-12-05T20:53+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
           "body": "giove",
           "of": "natale"
         },
@@ -1071,6 +1177,18 @@
         "arc": -10.22858137144371,
         "yearsToExact": 0.6936599866436998,
         "date": "2027-08-16T21:30+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -6.2291738757956665,
+        "yearsToExact": 0.9071848399303526,
+        "date": "2027-11-02T20:13+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1086,6 +1204,18 @@
       {
         "significator": "luna",
         "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 4.176222185233922,
+        "yearsToExact": -0.6082035162553711,
+        "date": "2026-04-28T09:36+02:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
           "body": "sole",
           "of": "mobile"
         },
@@ -1093,6 +1223,18 @@
         "arc": 28.32989979281905,
         "yearsToExact": -2.055861460752796,
         "date": "2024-11-15T14:42+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -10.629413876320934,
+        "yearsToExact": 1.6091423952572292,
+        "date": "2028-07-16T06:26+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1108,6 +1250,18 @@
       {
         "significator": "luna",
         "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -16.318865550115973,
+        "yearsToExact": 2.527378552621917,
+        "date": "2029-06-16T15:32+02:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
           "body": "venere",
           "of": "mobile"
         },
@@ -1115,6 +1269,18 @@
         "arc": -20.600899205233503,
         "yearsToExact": 1.5240415880881666,
         "date": "2028-06-15T04:28+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -6.240010624786539,
+        "yearsToExact": 0.9675018069486329,
+        "date": "2027-11-24T20:56+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1130,6 +1296,18 @@
       {
         "significator": "luna",
         "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -13.742751177254926,
+        "yearsToExact": 2.0471606638034454,
+        "date": "2028-12-23T05:02+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
           "body": "giove",
           "of": "mobile"
         },
@@ -1137,6 +1315,18 @@
         "arc": -8.32790727781699,
         "yearsToExact": 0.5668748743346863,
         "date": "2027-07-01T14:07+02:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -6.7802429202692505,
+        "yearsToExact": 0.9844298754216787,
+        "date": "2027-12-01T01:20+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1150,6 +1340,18 @@
         "date": "2027-01-16T19:41+01:00"
       },
       {
+        "significator": "luna",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 1.4298822701117881,
+        "yearsToExact": -0.20950504146590537,
+        "date": "2026-09-21T00:31+02:00",
+        "regions": "opposte"
+      },
+      {
         "significator": "ascendente",
         "promittor": {
           "body": "sole",
@@ -1159,6 +1361,18 @@
         "arc": -11.50170460904394,
         "yearsToExact": 0.03730076133050232,
         "date": "2026-12-20T02:58+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 19.868485225503484,
+        "yearsToExact": 0.80654884324248,
+        "date": "2027-09-27T03:03+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "ascendente",
@@ -1180,7 +1394,8 @@
         "aspect": "parallelo",
         "arc": 5.040303974210801,
         "yearsToExact": 0.2046080158527626,
-        "date": "2027-02-19T05:33+01:00"
+        "date": "2027-02-19T05:33+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1196,6 +1411,18 @@
       {
         "significator": "ascendente",
         "promittor": {
+          "body": "mercurio",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 9.008709869417912,
+        "yearsToExact": 0.36570299355078306,
+        "date": "2027-04-19T02:41+02:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
           "body": "venere",
           "of": "natale"
         },
@@ -1203,6 +1430,18 @@
         "arc": 14.241554084759684,
         "yearsToExact": -0.04618626785749266,
         "date": "2026-11-19T15:08+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "venere",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 9.405949493259188,
+        "yearsToExact": 0.38182868987150703,
+        "date": "2027-04-25T00:02+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "ascendente",
@@ -1223,8 +1462,9 @@
         },
         "aspect": "parallelo",
         "arc": 16.00709841588899,
-        "yearsToExact": 0.6497982389935967,
-        "date": "2027-07-31T21:01+02:00"
+        "yearsToExact": 0.6497982389936642,
+        "date": "2027-07-31T21:01+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1246,7 +1486,8 @@
         "aspect": "parallelo",
         "arc": 9.766086881222192,
         "yearsToExact": 0.3964482439227177,
-        "date": "2027-04-30T08:11+02:00"
+        "date": "2027-04-30T08:11+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1268,7 +1509,8 @@
         "aspect": "parallelo",
         "arc": 20.171482942251778,
         "yearsToExact": 0.8188488477558968,
-        "date": "2027-10-01T14:53+02:00"
+        "date": "2027-10-01T14:53+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1290,7 +1532,8 @@
         "aspect": "parallelo",
         "arc": 5.365846880696925,
         "yearsToExact": 0.21554086544810194,
-        "date": "2027-02-23T05:23+01:00"
+        "date": "2027-02-23T05:23+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1302,6 +1545,18 @@
         "arc": 7.46961960142869,
         "yearsToExact": 0.025441086454572884,
         "date": "2026-12-15T19:01+01:00"
+      },
+      {
+        "significator": "ascendente",
+        "promittor": {
+          "body": "luna",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 15.995260757017858,
+        "yearsToExact": 0.5077789672390601,
+        "date": "2027-06-10T00:06+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "ascendente",
@@ -1323,7 +1578,8 @@
         "aspect": "parallelo",
         "arc": -0.32360479309811296,
         "yearsToExact": -0.012921653758884356,
-        "date": "2026-12-01T18:44+01:00"
+        "date": "2026-12-01T18:44+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1345,7 +1601,8 @@
         "aspect": "parallelo",
         "arc": 9.75525013223132,
         "yearsToExact": 0.3894182650362358,
-        "date": "2027-04-27T18:34+02:00"
+        "date": "2027-04-27T18:34+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1367,7 +1624,8 @@
         "aspect": "parallelo",
         "arc": 2.2525095797629326,
         "yearsToExact": 0.09087331240899058,
-        "date": "2027-01-08T16:35+01:00"
+        "date": "2027-01-08T16:35+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1389,7 +1647,8 @@
         "aspect": "parallelo",
         "arc": 9.215017836748608,
         "yearsToExact": 0.3743970101881433,
-        "date": "2027-04-22T06:54+02:00"
+        "date": "2027-04-22T06:54+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "ascendente",
@@ -1410,8 +1669,9 @@
         },
         "aspect": "parallelo",
         "arc": 17.425143027129646,
-        "yearsToExact": 0.7061749715718204,
-        "date": "2027-08-21T11:12+02:00"
+        "yearsToExact": 0.7061749715717838,
+        "date": "2027-08-21T11:12+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "medio-cielo",
@@ -1433,7 +1693,8 @@
         "aspect": "parallelo",
         "arc": 1.1899440409555657,
         "yearsToExact": 0.007761674947695673,
-        "date": "2026-12-09T08:02+01:00"
+        "date": "2026-12-09T08:02+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "medio-cielo",
@@ -1445,6 +1706,18 @@
         "arc": -26.13349137419388,
         "yearsToExact": -0.06679314212458311,
         "date": "2026-11-12T02:30+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -13.638237210337119,
+        "yearsToExact": -0.08895843875246344,
+        "date": "2026-11-04T00:12+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "medio-cielo",
@@ -1465,8 +1738,9 @@
         },
         "aspect": "parallelo",
         "arc": -9.669831315130008,
-        "yearsToExact": -0.06307362773699515,
-        "date": "2026-11-13T11:07+01:00"
+        "yearsToExact": -0.06307362773699567,
+        "date": "2026-11-13T11:07+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "medio-cielo",
@@ -1487,8 +1761,9 @@
         },
         "aspect": "parallelo",
         "arc": -9.272591691288731,
-        "yearsToExact": -0.06048254384524767,
-        "date": "2026-11-14T09:49+01:00"
+        "yearsToExact": -0.06048254384524818,
+        "date": "2026-11-14T09:49+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "medio-cielo",
@@ -1504,6 +1779,18 @@
       {
         "significator": "medio-cielo",
         "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -2.671442768658931,
+        "yearsToExact": -0.017425080254237824,
+        "date": "2026-11-30T03:15+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
           "body": "giove",
           "of": "natale"
         },
@@ -1511,6 +1798,18 @@
         "arc": -20.77751264216556,
         "yearsToExact": -0.053104092944653285,
         "date": "2026-11-17T02:30+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -8.912454303325728,
+        "yearsToExact": -0.058133467547814635,
+        "date": "2026-11-15T06:25+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "medio-cielo",
@@ -1526,6 +1825,18 @@
       {
         "significator": "medio-cielo",
         "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 1.4929417577038602,
+        "yearsToExact": 0.009738045017506414,
+        "date": "2026-12-10T01:22+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
           "body": "sole",
           "of": "mobile"
         },
@@ -1533,6 +1844,18 @@
         "arc": 0.6640061935717085,
         "yearsToExact": 0.0017012959545554486,
         "date": "2026-12-07T02:55+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -13.312694303850995,
+        "yearsToExact": -0.08668751856229884,
+        "date": "2026-11-04T20:07+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "medio-cielo",
@@ -1554,7 +1877,8 @@
         "aspect": "parallelo",
         "arc": -2.683280427530061,
         "yearsToExact": -0.016752002048267503,
-        "date": "2026-11-30T09:09+01:00"
+        "date": "2026-11-30T09:09+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "medio-cielo",
@@ -1570,6 +1894,18 @@
       {
         "significator": "medio-cielo",
         "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -19.00214597764603,
+        "yearsToExact": -0.12361542072540788,
+        "date": "2026-10-22T09:25+02:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
           "body": "venere",
           "of": "mobile"
         },
@@ -1577,6 +1913,18 @@
         "arc": -10.405194808375768,
         "yearsToExact": -0.026677827438988753,
         "date": "2026-11-26T18:09+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -8.9232910523166,
+        "yearsToExact": -0.05804631478504544,
+        "date": "2026-11-15T07:11+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "medio-cielo",
@@ -1592,6 +1940,18 @@
       {
         "significator": "medio-cielo",
         "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -16.42603160478499,
+        "yearsToExact": -0.10703534400440831,
+        "date": "2026-10-28T09:45+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
           "body": "giove",
           "of": "mobile"
         },
@@ -1603,6 +1963,18 @@
       {
         "significator": "medio-cielo",
         "promittor": {
+          "body": "giove",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -9.463523347799311,
+        "yearsToExact": -0.06173639206821866,
+        "date": "2026-11-13T22:50+01:00",
+        "regions": "opposte"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
           "body": "saturno",
           "of": "mobile"
         },
@@ -1610,68 +1982,84 @@
         "arc": -29.350885060842643,
         "yearsToExact": -0.07503834077823607,
         "date": "2026-11-09T02:14+01:00"
+      },
+      {
+        "significator": "medio-cielo",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -1.2533981574182729,
+        "yearsToExact": -0.008173359352417055,
+        "date": "2026-12-03T12:21+01:00",
+        "regions": "opposte"
       }
     ],
     "warnings": []
   },
   "progressioni, Napoli 1968, al 2026-12-06": {
-    "source": "Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XL, pp. 53-54: una lunazione dopo la nascita per anno, con la Luna alla distanza natale dal Sole, e 32°30' di Luna per mese",
-    "note": "Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.",
+    "source": "Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XL, pp. 53-54: una lunazione dopo la nascita per anno, con la Luna alla distanza natale dal Sole, e 32°30' di Luna per mese; la figura è il cielo dell'istante in cui la Luna arriva a quel luogo (pp. 62, 67, 101)",
+    "note": "Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto tolemaico e per parallelo di declinazione; un luminare anche col proprio luogo natale (pp. 53, 83, 99, 101). Il parallelo è la stessa distanza dall'equatore, dalla stessa parte (primario) o da parti opposte (tesi 50, p. 9; canone XXII, p. 33). Placido non dà orbite: l'arco è la distanza dall'esatto, e gli anni all'esatto sono al moto dell'istante, senza soglia. L'anno di vita è l'anno tropico.",
     "age": 58.736083674598184,
     "lunation": {
       "index": 58,
       "utc": "1972-11-18T21:54Z",
       "local": "1972-11-18T22:54+01:00"
     },
+    "figure": {
+      "utc": "1972-12-10T21:16Z",
+      "local": "1972-12-10T22:16+01:00"
+    },
     "bodies": [
       {
         "id": "sole",
         "name": "Sole",
-        "longitude": 236.6711110750718,
-        "sign": "scorpione",
-        "signDegree": 26.671111075071792
+        "longitude": 258.93644731171315,
+        "sign": "sagittario",
+        "signDegree": 18.936447311713152
       },
       {
         "id": "luna",
         "name": "Luna",
-        "longitude": 314.58426179986577,
+        "longitude": 314.5842617975956,
         "sign": "acquario",
-        "signDegree": 14.584261799865772
+        "signDegree": 14.584261797595616
       },
       {
         "id": "mercurio",
         "name": "Mercurio",
-        "longitude": 251.6892973842352,
-        "sign": "sagittario",
-        "signDegree": 11.689297384235203
+        "longitude": 238.28338821156328,
+        "sign": "scorpione",
+        "signDegree": 28.283388211563278
       },
       {
         "id": "venere",
         "name": "Venere",
-        "longitude": 203.0697121742529,
-        "sign": "bilancia",
-        "signDegree": 23.069712174252913
+        "longitude": 230.19323365988552,
+        "sign": "scorpione",
+        "signDegree": 20.19323365988552
       },
       {
         "id": "marte",
         "name": "Marte",
-        "longitude": 211.97478419915385,
+        "longitude": 226.63109706913215,
         "sign": "scorpione",
-        "signDegree": 1.974784199153845
+        "signDegree": 16.631097069132153
       },
       {
         "id": "giove",
         "name": "Giove",
-        "longitude": 278.32459331569373,
+        "longitude": 282.9952930069625,
         "sign": "capricorno",
-        "signDegree": 8.324593315693733
+        "signDegree": 12.995293006962527
       },
       {
         "id": "saturno",
         "name": "Saturno",
-        "longitude": 78.69892446058579,
+        "longitude": 76.9493401268122,
         "sign": "gemelli",
-        "signDegree": 18.698924460585786
+        "signDegree": 16.949340126812203
       }
     ],
     "moonAdvance": 287.07263309329187,
@@ -1679,11 +2067,48 @@
       {
         "significator": "sole",
         "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "quadrato",
+        "arc": 3.1089085307225446,
+        "yearsToExact": 0.09779235339154718,
+        "date": "2027-01-11T05:14+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "sole",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 19.826338221061164,
+        "yearsToExact": -7.534028821005809,
+        "date": "2019-05-25T19:07+02:00",
+        "regions": "stessa"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
           "body": "luna",
           "of": "natale"
         },
-        "aspect": "quadrato",
-        "arc": 3.785237600835984
+        "aspect": "trigono",
+        "arc": -3.9494261625226557,
+        "yearsToExact": 0.12423127768557249,
+        "date": "2027-01-20T20:59+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 4.9981569697684805,
+        "yearsToExact": -1.899304765321981,
+        "date": "2025-01-11T19:03+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "sole",
@@ -1691,8 +2116,10 @@
           "body": "mercurio",
           "of": "natale"
         },
-        "aspect": "quadrato",
-        "arc": -2.1529111521607547
+        "aspect": "sestile",
+        "arc": 5.581752611197885,
+        "yearsToExact": 0.17557696487506264,
+        "date": "2027-02-08T15:04+01:00"
       },
       {
         "significator": "sole",
@@ -1701,7 +2128,10 @@
           "of": "natale"
         },
         "aspect": "parallelo",
-        "arc": 5.399178311401117
+        "arc": 8.966562864975591,
+        "yearsToExact": -3.4073030681139476,
+        "date": "2023-07-11T01:13+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -1709,8 +2139,10 @@
           "body": "venere",
           "of": "natale"
         },
-        "aspect": "quadrato",
-        "arc": -0.3690139264397203
+        "aspect": "sestile",
+        "arc": 7.365649836918919,
+        "yearsToExact": 0.2316903905960077,
+        "date": "2027-03-01T02:57+01:00"
       },
       {
         "significator": "sole",
@@ -1719,7 +2151,10 @@
           "of": "natale"
         },
         "aspect": "parallelo",
-        "arc": 5.796417935242394
+        "arc": 9.363802488816868,
+        "yearsToExact": -3.558254531843466,
+        "date": "2023-05-16T22:00+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -1728,7 +2163,21 @@
           "of": "natale"
         },
         "aspect": "trigono",
-        "arc": 21.853426982548143
+        "arc": -0.4119092540932172,
+        "yearsToExact": -0.01295682228777912,
+        "date": "2026-12-01T18:25+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 15.964951411446668,
+        "yearsToExact": -6.066697880298686,
+        "date": "2020-11-11T16:28+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "sole",
@@ -1736,8 +2185,22 @@
           "body": "giove",
           "of": "natale"
         },
-        "aspect": "quadrato",
-        "arc": -1.5707411311923352
+        "aspect": "trigono",
+        "arc": -9.305404894550975,
+        "yearsToExact": 0.29270640641455875,
+        "date": "2027-03-23T09:49+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 9.723939876779871,
+        "yearsToExact": -3.6951071079562223,
+        "date": "2023-03-27T22:23+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "sole",
@@ -1746,7 +2209,21 @@
           "of": "natale"
         },
         "aspect": "trigono",
-        "arc": 15.764981149569508
+        "arc": -6.500355087071853,
+        "yearsToExact": -0.2044720890188853,
+        "date": "2026-09-22T20:38+02:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 20.129335937809458,
+        "yearsToExact": -7.6491682635608464,
+        "date": "2019-04-13T17:49+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "sole",
@@ -1754,10 +2231,10 @@
           "body": "luna",
           "of": "mobile"
         },
-        "aspect": "quadrato",
-        "arc": -12.08684927520602,
-        "yearsToExact": 0.030991921217448152,
-        "date": "2026-12-17T19:40+01:00"
+        "aspect": "sestile",
+        "arc": -4.3521855141175365,
+        "yearsToExact": 0.012149846848207583,
+        "date": "2026-12-10T22:30+01:00"
       },
       {
         "significator": "sole",
@@ -1766,9 +2243,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": 7.783929182824632,
-        "yearsToExact": -0.07024957334381261,
-        "date": "2026-11-10T20:12+01:00"
+        "arc": 8.85404338152929,
+        "yearsToExact": -0.06087626637964047,
+        "date": "2026-11-14T06:22+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -1777,7 +2255,9 @@
           "of": "mobile"
         },
         "aspect": "congiunzione",
-        "arc": 15.018186309163411
+        "arc": 20.653059100149875,
+        "yearsToExact": -2.2661581546461913,
+        "date": "2024-08-30T20:17+02:00"
       },
       {
         "significator": "sole",
@@ -1786,34 +2266,44 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": -4.1801396983927255
+        "arc": 5.694379242046221,
+        "yearsToExact": 1.2558598382116604,
+        "date": "2028-03-09T04:38+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
         "promittor": {
           "body": "venere",
-          "of": "mobile"
-        },
-        "aspect": "sestile",
-        "arc": -26.39860109918112
-      },
-      {
-        "significator": "sole",
-        "promittor": {
-          "body": "venere",
-          "of": "mobile"
-        },
-        "aspect": "parallelo",
-        "arc": 12.160162901661437
-      },
-      {
-        "significator": "sole",
-        "promittor": {
-          "body": "marte",
           "of": "mobile"
         },
         "aspect": "congiunzione",
-        "arc": 24.696326875917947
+        "arc": 28.74321365182763,
+        "yearsToExact": 4.087973482763267,
+        "date": "2031-01-07T14:25+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "venere",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 6.7347185854124305,
+        "yearsToExact": 0.8028075556214426,
+        "date": "2027-09-25T18:16+02:00",
+        "regions": "stessa"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "marte",
+          "of": "mobile"
+        },
+        "aspect": "sestile",
+        "arc": -27.694649757419,
+        "yearsToExact": 2.565249104961554,
+        "date": "2029-06-30T11:30+02:00"
       },
       {
         "significator": "sole",
@@ -1822,7 +2312,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": 7.860364282399656
+        "arc": 6.62336040775654,
+        "yearsToExact": 1.8367041013219767,
+        "date": "2028-10-07T09:12+02:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -1830,8 +2323,10 @@
           "body": "giove",
           "of": "mobile"
         },
-        "aspect": "sestile",
-        "arc": -18.34651775937806
+        "aspect": "congiunzione",
+        "arc": 24.058845695249374,
+        "yearsToExact": 0.9687924963268671,
+        "date": "2027-11-25T08:15+01:00"
       },
       {
         "significator": "sole",
@@ -1840,7 +2335,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": -3.875572574755992
+        "arc": 0.033334361334830476,
+        "yearsToExact": -0.010218611287840676,
+        "date": "2026-12-02T18:26+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "sole",
@@ -1849,7 +2347,21 @@
           "of": "mobile"
         },
         "aspect": "opposizione",
-        "arc": -22.02781338551398
+        "arc": -1.9871071849009354,
+        "yearsToExact": -0.057813332557883054,
+        "date": "2026-11-15T09:13+01:00"
+      },
+      {
+        "significator": "sole",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": 1.8252859158830361,
+        "yearsToExact": -0.6449864891931267,
+        "date": "2026-04-14T23:10+02:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1858,8 +2370,8 @@
           "of": "natale"
         },
         "aspect": "sestile",
-        "arc": -22.538905957430075,
-        "yearsToExact": -0.05779206655559451,
+        "arc": -22.53890595515992,
+        "yearsToExact": -0.05779206644585498,
         "date": "2026-11-15T09:24+01:00"
       },
       {
@@ -1869,9 +2381,33 @@
           "of": "natale"
         },
         "aspect": "parallelo",
-        "arc": 8.475024484662057,
-        "yearsToExact": 0.0764866740359942,
-        "date": "2027-01-03T10:28+01:00"
+        "arc": 10.972294839531873,
+        "yearsToExact": 0.07683050347622111,
+        "date": "2027-01-03T13:29+01:00",
+        "regions": "stessa"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "opposizione",
+        "arc": -8.301611676640192,
+        "yearsToExact": 0.021286183747274593,
+        "date": "2026-12-14T06:35+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "luna",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": -3.8558864117608103,
+        "yearsToExact": -0.026999793452081717,
+        "date": "2026-11-26T15:19+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1880,8 +2416,8 @@
           "of": "natale"
         },
         "aspect": "congiunzione",
-        "arc": 9.933938123045266,
-        "yearsToExact": 0.02547163621209101,
+        "arc": 9.933938125315422,
+        "yearsToExact": 0.02547163617211018,
         "date": "2026-12-15T19:17+01:00"
       },
       {
@@ -1891,9 +2427,10 @@
           "of": "natale"
         },
         "aspect": "parallelo",
-        "arc": -2.384750871423515,
-        "yearsToExact": -0.021522257887242855,
-        "date": "2026-11-28T15:20+01:00"
+        "arc": 0.11251948344630058,
+        "yearsToExact": 0.0007878870090983111,
+        "date": "2026-12-06T18:54+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -1902,8 +2439,8 @@
           "of": "natale"
         },
         "aspect": "congiunzione",
-        "arc": 11.7178353487663,
-        "yearsToExact": 0.03004573166250592,
+        "arc": 11.717835351036456,
+        "yearsToExact": 0.030045731614300193,
         "date": "2026-12-17T11:23+01:00"
       },
       {
@@ -1913,9 +2450,10 @@
           "of": "natale"
         },
         "aspect": "parallelo",
-        "arc": -1.9875112475822387,
-        "yearsToExact": -0.017937190059071816,
-        "date": "2026-11-29T22:46+01:00"
+        "arc": 0.5097591072875769,
+        "yearsToExact": 0.0035694491842660422,
+        "date": "2026-12-07T19:17+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -1924,9 +2462,21 @@
           "of": "natale"
         },
         "aspect": "sestile",
-        "arc": 3.9402762577541353,
-        "yearsToExact": 0.01010327245544444,
+        "arc": 3.940276260024291,
+        "yearsToExact": 0.010103272443098185,
         "date": "2026-12-10T04:34+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "marte",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 7.110908029917377,
+        "yearsToExact": 0.049792194987622544,
+        "date": "2026-12-24T16:28+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1935,9 +2485,21 @@
           "of": "natale"
         },
         "aspect": "opposizione",
-        "arc": -13.657590406398356,
-        "yearsToExact": 0.03501946257934608,
+        "arc": -13.657590408668511,
+        "yearsToExact": 0.035019462522196856,
         "date": "2026-12-19T06:58+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "giove",
+          "of": "natale"
+        },
+        "aspect": "parallelo",
+        "arc": 0.8698964952505808,
+        "yearsToExact": 0.006091213067070094,
+        "date": "2026-12-08T17:24+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
@@ -1946,42 +2508,55 @@
           "of": "natale"
         },
         "aspect": "sestile",
-        "arc": -2.148169575224472,
-        "yearsToExact": -0.005508127115777334,
+        "arc": -2.148169572954316,
+        "yearsToExact": -0.005508127100052,
         "date": "2026-12-04T11:43+01:00"
       },
       {
         "significator": "luna",
         "promittor": {
-          "body": "sole",
-          "of": "mobile"
-        },
-        "aspect": "quadrato",
-        "arc": -12.08684927520602,
-        "yearsToExact": 0.030991921217448152,
-        "date": "2026-12-17T19:40+01:00"
-      },
-      {
-        "significator": "luna",
-        "promittor": {
-          "body": "sole",
-          "of": "mobile"
+          "body": "saturno",
+          "of": "natale"
         },
         "aspect": "parallelo",
-        "arc": -7.783929182824632,
-        "yearsToExact": -0.07024957334381261,
-        "date": "2026-11-10T20:12+01:00"
+        "arc": 11.275292556280169,
+        "yearsToExact": 0.07895216238808737,
+        "date": "2027-01-04T08:05+01:00",
+        "regions": "opposte"
       },
       {
         "significator": "luna",
         "promittor": {
-          "body": "mercurio",
+          "body": "sole",
           "of": "mobile"
         },
         "aspect": "sestile",
-        "arc": 2.894964415630568,
-        "yearsToExact": -0.007422985680857603,
-        "date": "2026-12-03T18:56+01:00"
+        "arc": -4.3521855141175365,
+        "yearsToExact": 0.012149846848207583,
+        "date": "2026-12-10T22:30+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "sole",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -8.85404338152929,
+        "yearsToExact": -0.06087626637964047,
+        "date": "2026-11-14T06:22+01:00",
+        "regions": "stessa"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "mercurio",
+          "of": "mobile"
+        },
+        "aspect": "quadrato",
+        "arc": -13.699126413967662,
+        "yearsToExact": 0.037294519791453,
+        "date": "2026-12-20T02:55+01:00"
       },
       {
         "significator": "luna",
@@ -1990,9 +2565,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": -11.964068881217358,
-        "yearsToExact": -0.10797512600911342,
-        "date": "2026-10-28T01:31+01:00"
+        "arc": -3.15966413948307,
+        "yearsToExact": -0.02106758497756029,
+        "date": "2026-11-28T19:20+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -2000,10 +2576,10 @@
           "body": "venere",
           "of": "mobile"
         },
-        "aspect": "trigono",
-        "arc": -8.485450374387142,
-        "yearsToExact": 0.021757565061808856,
-        "date": "2026-12-14T10:43+01:00"
+        "aspect": "quadrato",
+        "arc": -5.608971862289906,
+        "yearsToExact": 0.015971880759760783,
+        "date": "2026-12-12T08:00+01:00"
       },
       {
         "significator": "luna",
@@ -2012,9 +2588,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": 4.3762337188368035,
-        "yearsToExact": 0.03949529143705958,
-        "date": "2026-12-20T22:12+01:00"
+        "arc": -2.11932479611686,
+        "yearsToExact": -0.01377685806277364,
+        "date": "2026-12-01T11:14+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -2023,9 +2600,9 @@
           "of": "mobile"
         },
         "aspect": "quadrato",
-        "arc": 12.609477600711926,
-        "yearsToExact": -0.032331993846905986,
-        "date": "2026-11-24T16:35+01:00"
+        "arc": -2.046835271536537,
+        "yearsToExact": 0.005546901335225622,
+        "date": "2026-12-08T12:37+01:00"
       },
       {
         "significator": "luna",
@@ -2034,9 +2611,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": 0.07643509957502381,
-        "yearsToExact": 0.0006898229682619953,
-        "date": "2026-12-06T18:03+01:00"
+        "arc": -2.230682973772751,
+        "yearsToExact": -0.014966066368805724,
+        "date": "2026-12-01T00:49+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -2045,9 +2623,9 @@
           "of": "mobile"
         },
         "aspect": "sestile",
-        "arc": -23.74033151582796,
-        "yearsToExact": 0.060872644910358625,
-        "date": "2026-12-28T17:36+01:00"
+        "arc": -28.41103120936691,
+        "yearsToExact": 0.07417192383588492,
+        "date": "2027-01-02T14:11+01:00"
       },
       {
         "significator": "luna",
@@ -2056,9 +2634,10 @@
           "of": "mobile"
         },
         "aspect": "parallelo",
-        "arc": -11.659501757580625,
-        "yearsToExact": -0.10522642288148955,
-        "date": "2026-10-29T01:36+01:00"
+        "arc": -8.82070902019446,
+        "yearsToExact": -0.06203852645742601,
+        "date": "2026-11-13T20:11+01:00",
+        "regions": "stessa"
       },
       {
         "significator": "luna",
@@ -2067,9 +2646,21 @@
           "of": "mobile"
         },
         "aspect": "trigono",
-        "arc": 4.1146626607200005,
-        "yearsToExact": 0.010550417078418995,
-        "date": "2026-12-10T08:29+01:00"
+        "arc": 2.365078329216601,
+        "yearsToExact": 0.0060244467025943075,
+        "date": "2026-12-08T16:49+01:00"
+      },
+      {
+        "significator": "luna",
+        "promittor": {
+          "body": "saturno",
+          "of": "mobile"
+        },
+        "aspect": "parallelo",
+        "arc": -7.028757465646255,
+        "yearsToExact": -0.04928542331360538,
+        "date": "2026-11-18T11:58+01:00",
+        "regions": "opposte"
       }
     ],
     "warnings": []

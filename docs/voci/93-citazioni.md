@@ -18,15 +18,21 @@ frase sta spesso in più posti (`core`, `lettura`, `tools.ts`, `/metodo`): si co
 
 *Tabulae primi mobilis*, canoni XXXIX-XL (pp. 53-54) e l'esempio di pp. 66-67; `familiarita` in `placido.ts`.
 
-- [ ] La Luna mobile non si confronta mai con la Luna natale, né il Sole col Sole: il codice salta il
+- [x] La Luna mobile non si confronta mai con la Luna natale, né il Sole col Sole: il codice salta il
       corpo uguale al significatore anche contro il natale, e la nota non lo dice. Placido lo esclude?
-- [ ] Nelle progressioni la Luna avanza in longitudine (32°30' al mese) e tiene la latitudine della
+      **No**: lo fa per la Luna (p. 53, canone XXXIX; p. 83) e per il Sole (pp. 99, 101). Aggiunto.
+- [x] Nelle progressioni la Luna avanza in longitudine (32°30' al mese) e tiene la latitudine della
       lunazione, sicché i suoi paralleli usano una declinazione di un altro luogo. Che cosa fa Placido
       nell'esempio? Se tace, almeno la nota lo dica.
+      **Non tace** (pp. 62, 67, 101, 102): i 32°30' danno il luogo della Luna, e la figura è il cielo
+      dell'istante in cui vi arriva, con tutti i pianeti e la latitudine di quel giorno. Corretto.
 
 ## Le opere, nell'ordine
 
-- [ ] **Placido** 1657: il resto di `placido.ts`, e la misura del tempo (p. 66) in `direzioni.ts`.
+- [x] **Placido** 1657 (25 dicembre 2026, 0.64.0). Lette le citazioni di `placido.ts` e della misura del tempo
+      (pp. 53, 54, 66, 67) e le loro copie; le pagine sono giuste. Corrette tre dottrine: i due dubbi, e il
+      parallelo, che vale anche da parti opposte (p. 9, p. 33, p. 66). Nella prova l'ora di Filippo III è 14h 47m,
+      non 14h 14m 47s.
 - [ ] **Lilly** 1647, rivoluzioni e profezioni: `lettura/rivoluzioni.ts` (la più lunga, 126 righe con
       pagina), `profezioni.ts`, `rivoluzioni.ts`.
 - [ ] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts`.

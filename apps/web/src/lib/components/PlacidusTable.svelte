@@ -47,7 +47,7 @@
             <tr>
               <td>{formatLocalDay(f.date ?? '')}</td>
               <td>{NOMI[f.significator]}</td>
-              <td>{f.aspect}</td>
+              <td>{f.aspect}{#if f.regions === 'opposte'}{' '}<span class="tenue">parti opposte</span>{/if}</td>
               <td>{BODY_LABEL[f.promittor.body]} <span class="tenue">{f.promittor.of}</span></td>
               <td>{f.arc < 0 ? '−' : '+'}{formatDegrees(Math.abs(f.arc))}</td>
             </tr>

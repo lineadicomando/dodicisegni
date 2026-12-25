@@ -459,7 +459,7 @@ function familiaritaLines(list: readonly PlacidusFamiliarity[]): string[] {
         : `${(f.yearsToExact >= 0 ? '+' : '') + f.yearsToExact.toFixed(2)} a  ${istanteLocale(f.date ?? '').slice(0, 10)}`;
     const arco = formatArc(f.arc);
     return (
-      `${NOMI_SIGNIFICATORI[f.significator].padEnd(12)} ${f.aspect.padEnd(12)} ${bodyName(f.promittor.body).padEnd(9)} ` +
+      `${NOMI_SIGNIFICATORI[f.significator].padEnd(12)} ${(f.regions === 'opposte' ? 'parall. opp.' : f.aspect).padEnd(12)} ${bodyName(f.promittor.body).padEnd(9)} ` +
       `${f.promittor.of.padEnd(7)} ${arco.padStart(8)}  ${quando}`
     );
   });
@@ -483,13 +483,14 @@ export function formatPlacidusSecondaryCompact(natal: NatalChart, secondary: Pla
   return lines.join('\n');
 }
 
-/** Le progressioni di Placido: la lunazione dell'anno, i sette, le familiarità dei luminari. */
+/** Le progressioni di Placido: la lunazione dell'anno, la figura coi sette, le familiarità dei luminari. */
 export function formatPlacidusProgressionCompact(natal: NatalChart, progression: PlacidusProgression): string {
   const lines = [
     `PROGRESSIONI (PLACIDO) — ${progression.age.toFixed(2)} anni di vita`,
     birthLine(natal),
     `Fonte: ${progression.source}`,
     `Lunazione ${progression.lunation.index}: ${istanteLocale(progression.lunation.local)} | Luna avanzata di ${formatDegrees(progression.moonAdvance)}`,
+    `Figura: ${istanteLocale(progression.figure.local)}`,
     '',
     'CORPI',
     ...progression.bodies.map((b) => `${b.name.padEnd(11)} ${formatZodiacal(b.longitude)}`),

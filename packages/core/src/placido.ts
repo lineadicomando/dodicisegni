@@ -34,10 +34,16 @@ import type {
  * - **Le progressioni** (canone XL, pp. 53-54): una lunazione per anno, «tot
  *   … lunationes Embolismicæ post natalem, quot Anni transierunt», con la Luna
  *   alla distanza dal Sole che aveva alla nascita; per ogni mese «addendi sunt
- *   ad locum Lunæ gradus 32. m. 30.», un dodicesimo della lunazione.
+ *   ad locum Lunæ gradus 32. m. 30.», un dodicesimo della lunazione. Il
+ *   luogo così trovato dà l'istante, e la figura è il cielo di quell'istante:
+ *   «peruenio ad gr. 24. m. 30. ♈, in quo ponitur ☽ die 18. Nouemb.» (p. 62;
+ *   così le tavole di pp. 67, 101 e 102).
  *
  * Le «familiaritates» contano per i luminari e i cardini (p. 53), per aspetto
- * e per parallelo di declinazione. Placido non dà orbite: qui ci sono l'arco
+ * e per parallelo di declinazione, e un luminare le ha anche col proprio luogo
+ * natale (la Luna p. 53 e p. 83, il Sole pp. 99 e 101). Il parallelo è l'uguale
+ * distanza dall'equatore, dalla stessa parte o da parti opposte (tesi 50, p. 9;
+ * canone XXII, p. 33). Placido non dà orbite: qui ci sono l'arco
  * e l'istante della vita in cui l'aspetto si compie, nessuna soglia (scelta
  * del proprietario, voce 68).
  *
@@ -50,10 +56,13 @@ export const PLACIDUS_SECONDARY_SOURCE =
   'del cielo di quell\'istante nel luogo di nascita';
 export const PLACIDUS_PROGRESSION_SOURCE =
   'Placido de Titi, Tabulae primi mobilis (Padova 1657), canone XL, pp. 53-54: una lunazione dopo la ' +
-  'nascita per anno, con la Luna alla distanza natale dal Sole, e 32°30\' di Luna per mese';
+  'nascita per anno, con la Luna alla distanza natale dal Sole, e 32°30\' di Luna per mese; la figura è ' +
+  'il cielo dell\'istante in cui la Luna arriva a quel luogo (pp. 62, 67, 101)';
 export const PLACIDUS_FAMILIARITY_NOTE =
   'Familiarità (p. 53): dei luminari e dei cardini coi sette, del natale e della figura mobile, per aspetto ' +
-  'tolemaico e per parallelo di declinazione (stessa declinazione dalla stessa parte). Placido non dà orbite: ' +
+  'tolemaico e per parallelo di declinazione; un luminare anche col proprio luogo natale (pp. 53, 83, 99, 101). ' +
+  'Il parallelo è la stessa distanza dall\'equatore, dalla stessa parte (primario) o da parti opposte (tesi 50, ' +
+  'p. 9; canone XXII, p. 33). Placido non dà orbite: ' +
   'l\'arco è la distanza dall\'esatto, e gli anni all\'esatto sono al moto dell\'istante, senza soglia. ' +
   'L\'anno di vita è l\'anno tropico.';
 
@@ -159,7 +168,9 @@ function familiarita(
       ['mobile', ora.mobili],
     ] as const) {
       for (const [body, p] of insieme) {
-        if (body === significator) continue;
+        // Contro sé stesso nella figura mobile non c'è familiarità; contro il
+        // proprio luogo natale sì (pp. 53, 83, 99, 101).
+        if (of === 'mobile' && body === significator) continue;
         const p2 = of === 'natale' ? p : (dopo.mobili.get(body) ?? p);
 
         // La separazione cresce come la differenza con segno, col segno di
@@ -176,15 +187,24 @@ function familiarita(
 
         const ds = declinazione(s.longitude, s.latitude, eps);
         const dp = declinazione(p.longitude, p.latitude, eps);
-        if (Math.sign(ds) === Math.sign(dp)) {
-          const arcoParallelo = Math.abs(ds) - Math.abs(dp);
-          const ds2 = declinazione(s2.longitude, s2.latitude, eps);
-          const dp2 = declinazione(p2.longitude, p2.latitude, eps);
-          const velocitaParallelo = (Math.abs(ds2) - Math.abs(dp2) - arcoParallelo) / dt;
-          list.push(
-            voce(significator, body, of, 'parallelo', arcoParallelo, velocitaParallelo, unitaPerAnno, dataDellaVita),
-          );
-        }
+        const ds2 = declinazione(s2.longitude, s2.latitude, eps);
+        const dp2 = declinazione(p2.longitude, p2.latitude, eps);
+        // Il moto col segno della declinazione: il valore assoluto si ripiega
+        // sull'equatore.
+        const velocitaParallelo = (Math.sign(ds) * (ds2 - ds) - Math.sign(dp) * (dp2 - dp)) / dt;
+        list.push({
+          ...voce(
+            significator,
+            body,
+            of,
+            'parallelo',
+            Math.abs(ds) - Math.abs(dp),
+            velocitaParallelo,
+            unitaPerAnno,
+            dataDellaVita,
+          ),
+          regions: Math.sign(ds) === Math.sign(dp) ? 'stessa' : 'opposte',
+        });
       }
     }
   }
@@ -363,10 +383,30 @@ function lunazione(birthJD: number, n: number, context: EphemerisContext): numbe
   return jd;
 }
 
+/** L'istante in cui la Luna ha percorso `gradi` dalla lunazione `tn`, meno di un anno di progressione. */
+function lunaAvanzata(tn: number, gradi: number, context: EphemerisContext): number {
+  const luna = (t: number): number => {
+    const body = computeBodies(t, ['luna'], context).bodies[0];
+    if (!body) throw new ChartError('ERRORE_EFFEMERIDI', 'La Luna non è calcolabile per questo istante.');
+    return body.longitude;
+  };
+  const meta = luna(tn) + gradi;
+  // Il moto medio porta a una quindicina di gradi al più dal luogo: il giro è quello.
+  let jd = tn + gradi / 13.176_358;
+  for (let passo = 0; passo < 40; passo += 1) {
+    const qui = luna(jd);
+    const moto = signedDifference(luna(jd + 0.05), qui) * 20;
+    const correzione = signedDifference(meta, qui) / moto;
+    jd += correzione;
+    if (Math.abs(correzione) < 1e-8) break;
+  }
+  return jd;
+}
+
 /**
- * Le progressioni di Placido a un giorno della vita: i sette alla lunazione
- * degli anni compiuti, la Luna avanzata di 32°30' per mese, e le familiarità
- * dei luminari.
+ * Le progressioni di Placido a un giorno della vita: dalla lunazione degli
+ * anni compiuti la Luna avanza di 32°30' per mese, e la figura è il cielo
+ * dell'istante in cui vi arriva, con le familiarità dei luminari.
  */
 export function computePlacidusProgression(
   natal: NatalChart,
@@ -388,29 +428,19 @@ export function computePlacidusProgression(
   const avanzo = LUNA_PER_ANNO * frazione;
   const eps = obliquita(birthJD);
 
-  const corpi = (t: number, mesi: number) => {
-    const { bodies } = computeBodies(t, [...LILLY_PLANETS], context);
-    return bodies.map((b) => {
-      const longitude = b.id === 'luna' ? normalize360(b.longitude + mesi) : b.longitude;
-      return { id: b.id, name: b.name, longitude, latitude: b.latitude, sign: signOf(longitude), signDegree: degreeInSign(longitude) };
-    });
-  };
-  const bodies = corpi(tn, avanzo);
-
-  // Nell'anno la figura resta quella della lunazione, e si muove solo la
-  // Luna, 32°30' per mese: le familiarità si misurano in anni di vita.
-  const fissi = corpi(tn, 0);
+  // La figura a `y` anni di vita, tutti e sette al loro moto: gli istanti
+  // delle familiarità si misurano in anni di vita.
+  const istanteDi = (y: number): number => lunaAvanzata(tn, LUNA_PER_ANNO * (y - anni), context);
+  const tf = istanteDi(age);
+  const figura = computeBodies(tf, [...LILLY_PLANETS], context).bodies;
   const posizioni = (y: number) => {
-    const mesi = LUNA_PER_ANNO * (y - anni);
-    const lista = fissi.map((b) =>
-      b.id === 'luna' ? { ...b, longitude: normalize360(b.longitude + mesi) } : b,
-    );
+    const mobili = settePianeti(computeBodies(istanteDi(y), [...LILLY_PLANETS], context).bodies);
     const sig = new Map<PlacidusSignificator, Punto>();
     for (const id of ['sole', 'luna'] as const) {
-      const b = lista.find((x) => x.id === id);
-      if (b) sig.set(id, { longitude: b.longitude, latitude: b.latitude });
+      const punto = mobili.get(id);
+      if (punto) sig.set(id, punto);
     }
-    return { sig, mobili: settePianeti(lista) };
+    return { sig, mobili };
   };
 
   const dataDellaVita = (anniAlEsatto: number): string =>
@@ -425,9 +455,16 @@ export function computePlacidusProgression(
       utc: julianDayToISO(tn),
       local: julianDayToISO(tn, natal.input.timezone),
     },
-    bodies: bodies.map(({ id, name, longitude, sign, signDegree }) => ({ id, name, longitude, sign, signDegree })),
+    figure: { utc: julianDayToISO(tf), local: julianDayToISO(tf, natal.input.timezone) },
+    bodies: figura.map(({ id, name, longitude }) => ({
+      id,
+      name,
+      longitude,
+      sign: signOf(longitude),
+      signDegree: degreeInSign(longitude),
+    })),
     moonAdvance: avanzo,
-    familiarities: familiarita(['sole', 'luna'], posizioni, settePianeti(natal.bodies), age, 1e-4, 1, eps, dataDellaVita),
+    familiarities: familiarita(['sole', 'luna'], posizioni, settePianeti(natal.bodies), age, 1e-3, 1, eps, dataDellaVita),
     warnings,
   };
 }

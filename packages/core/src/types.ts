@@ -3171,6 +3171,11 @@ export interface PlacidusFamiliarity {
    */
   arc: number;
   /**
+   * Solo per il parallelo: le due declinazioni dalla stessa parte
+   * dell'equatore (il «primario» di Placido) o da parti opposte (tesi 50, p. 9).
+   */
+  regions?: 'stessa' | 'opposte';
+  /**
    * Gli anni di vita che mancano all'esatto (negativi se è passato), al moto
    * dell'istante; assenti se il moto relativo è fermo.
    */
@@ -3198,9 +3203,11 @@ export interface PlacidusProgression {
   age: number;
   /** La lunazione degli anni compiuti: l'istante in cui la Luna torna alla distanza natale dal Sole. */
   lunation: { index: number; utc: string; local: string };
-  /** I sette come stanno alla lunazione, la Luna avanzata di 32°30' per mese. */
+  /** L'istante della figura: quando la Luna arriva al luogo che le danno i 32°30' per mese (p. 62). */
+  figure: { utc: string; local: string };
+  /** I sette all'istante della figura. */
   bodies: Array<{ id: BodyId; name: string; longitude: number; sign: ZodiacSign; signDegree: number }>;
-  /** I gradi aggiunti alla Luna per i mesi oltre la lunazione. */
+  /** I gradi percorsi dalla Luna dalla lunazione, 32°30' per mese di vita oltre gli anni compiuti. */
   moonAdvance: number;
   familiarities: PlacidusFamiliarity[];
   warnings: string[];
