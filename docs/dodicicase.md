@@ -3,8 +3,8 @@
 dodicicase (progetto chiuso, `~/Progetti/it-dodicicase`) chiama il motore solo in rete, dal servizio `motore`, che si
 ricostruisce a ogni deploy di dodicisegni. **Allineato alla 0.88.0** il 25 dicembre 2026 (prova di contratto 40 su 40).
 
-**Prima di un deploy che muove la seconda cifra**: build, `PORT=3100 node apps/web/build/index.js`, e nel repo di
-dodicicase `MOTORE_URL=http://localhost:3100 npm run test:contratto`. Il `motore` di produzione si ricostruisce insieme
+**Prima di un deploy che muove la seconda cifra**: build, `PORT=3187 node apps/web/build/index.js` (porta libera: `docs/lavorare.md`,
+*Compilare e avviare*), e nel repo di dodicicase `MOTORE_URL=http://localhost:3187 npm run test:contratto`. Il `motore` di produzione si ricostruisce insieme
 al sito, e un campo tolto rompe subito il pannello: è successo con la 0.66.0.
 
 **Che cosa chiama**: tema, ruota e figura; l'oraria coi suoi tre disegni; i transiti attivi; il calendario del cielo; la rivoluzione solare

@@ -33,7 +33,11 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 - il server compilato si prova su una porta sua (`PORT=3187 npm start -w
   @dodicisegni/web`), così non si scontra con un server di sviluppo aperto.
 - prima di provare il server compilato va rifatto `npm run build`: `apps/web/build` non è nel repo e
-  resta com'era all'ultima build. Un server in sottofondo si spegne per porta, mai con `pkill -f`.
+  resta com'era all'ultima build.
+- **un server in sottofondo**: prima si guarda se la porta è libera (`fuser 3187/tcp`), e se è occupata ci si
+  ferma e se ne prende un'altra; poi si tiene il suo pid (`node … & S=$!`) e si spegne quello (`kill $S`). Mai `pkill -f`, e
+  `fuser -k` solo su una porta che si è aperta da sé: il 25 dicembre uno script ha trovato occupata la 3100, è andato avanti lo stesso
+  e ha chiuso il processo di qualcun altro.
 
 ## Le prove e il lint
 
@@ -43,6 +47,12 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   `npx eslint packages`; poi `lettura`, `geo`, `mcp` e `npx eslint apps`; per ultimo `web`, da solo. Tutto insieme no: su
   dodici thread scadono i tempi di `web`. Il lint insieme al typecheck o a `web` dà falsi
   `no-unnecessary-type-assertion`. `mcp` legge `core` e `lettura` compilati: dopo una modifica la build viene prima.
+- **dopo `npm version` o un cambio di ramo il typecheck viene prima del lint**, anche se si è toccato solo un testo: senza, `npx
+  eslint apps` dà dieci falsi `no-unnecessary-type-assertion`. L'uscita di una prova caduta si legge prima di rilanciarla, o il log va perso.
+- **la lettura di prova di un prompt**: con `core` e `lettura` compilati, uno script sotto `/tmp` compone il documento
+  (`letturaRivoluzioneDaIncollare` e simili, coi `format…Compact`) e un agente senza contesto lo legge, scrive la lettura e poi la critica: ogni dato
+  da quale riga viene, che cosa ha supplito a memoria, quali frasi si contraddicono. Le prove dicono che una frase c'è, non che si
+  capisce: nella voce 87 ogni lettura ha trovato un difetto vero.
 - **la premessa di una voce si verifica prima di lavorarci**, anche quando
   non è marcata *dedotto*: la 46 dava per necessaria una reimportazione del
   database che non serviva, la 43 riportava un numero che non si riproduceva,

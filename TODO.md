@@ -11,7 +11,8 @@ Al 25 dicembre 2026: **0.88.0** (tag `v0.88.0`). Quale versione è in rete lo di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
-**Da dove si riprende**: nessuna voce è aperta, e niente aspetta il proprietario. Le domande su Morin rimaste senza
+**Da dove si riprende**: nessuna voce è aperta, e niente aspetta il proprietario: il lavoro nuovo lo sceglie lui, e si apre
+come voce (`docs/lavorare.md`, *Chiudere e aprire una voce*). Le domande su Morin rimaste senza
 risposta stanno in `docs/esaminato.md`, *Le rivoluzioni di Morin*: si cercano solo se si tocca il suo prompt. dodicicase è allineato
 alla 0.88.0 (`docs/dodicicase.md`).
 

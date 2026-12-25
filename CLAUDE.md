@@ -26,7 +26,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 
 | | |
 |---|---|
-| `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP. Le tecniche del tema un modulo ciascuna: `rivoluzioni`, `profezioni`, `direzioni` (con `promittori`), `direzioni-morin` e `revolutive-morin` (con `morin-cielo`), `placido`, `sinastria`, `composito`, `davison` |
+| `packages/core` | motore di calcolo e CLI `dodicisegni`. Nessuna dipendenza da HTTP, framework o MCP. Le tecniche del tema un modulo ciascuna: `rivoluzioni`, `profezioni`, `direzioni` (con `promittori`), `direzioni-morin` e `revolutive-morin` (con `morin-cielo`), `triplicita-morin` e `stato-morin` (nelle rivoluzioni), `placido`, `sinastria`, `composito`, `davison` |
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni, SVG e PNG: la ruota (`wheel`, `svg`; le relazioni in `sinastria`, `davison`, `composito`), il quadro vedico (`quadro`), la figura di Lilly (`figura`) e la linea del corso (`corso`). Non dipende da `core` |
 | `packages/lettura` | il tema più le istruzioni per leggerlo: un documento per sistema o per tecnica (l'oraria, le rivoluzioni di Lilly e di Morin, le relazioni, i transiti). Non dipende da `core` |
@@ -62,8 +62,8 @@ npm run dist -w @dodicisegni/desktop    # AppImage in apps/desktop/release, dopo
 
 Tutti i controlli a parti parallele: `docs/lavorare.md`, *Le prove e il lint*.
 
-Un server lanciato in sottofondo si spegne per porta (`fuser -k 5173/tcp`), **mai** con
-`pkill -f`, che chiude anche la shell.
+Un server in sottofondo: prima si controlla che la porta sia libera, poi si spegne col suo pid (`kill $S`), **mai** con
+`pkill -f` né con `fuser -k` su una porta che non si è aperta da sé.
 
 `npm run geo:import -w @dodicisegni/geo` scarica **~215 MB**: solo se la ricerca delle località non
 funziona. `npm run ephe:download -w @dodicisegni/core` (~2,5 MB) è opzionale: senza, il motore usa Moshier.

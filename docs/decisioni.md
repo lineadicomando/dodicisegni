@@ -85,41 +85,22 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   dalla 0.66.0, ritorni del cap. CLXXIII come archi) solo alla solare; il confronto di Morin (libro XXIII) solo chiesto per nome,
   mai con Lilly (voce 84). Senza ora nessuna casa. Senza sistema chiesto, tema e rivoluzione in
   Regiomontano (0.55.0); il tema natale da solo resta in Placido.
-- **Direzioni primarie di Morin** (voce 87, 0.82.0; `direzioni-morin.ts`, `revolutive-morin.ts`, `morin-cielo.ts`),
-  *Astrologia Gallica* XXII e XVI, chieste per nome e mai accanto a quelle di Lilly nella stessa tavola. Per anno, da
-  un ritorno del Sole al seguente, perché vanno confrontate con la solare (p. 549). Con e senza latitudine sempre tutte
-  e due, senza sceglierne una. Dove il testo tace, scelto e scritto nella nota: cuspidi di Regiomontano qualunque
-  sistema abbia il tema; senza latitudine un aspetto sta alla longitudine che ha sul circolo del pianeta; fra due
-  pianeti una riga sola, e significatore è chi precede (chi sia il promittore lo decide il giudizio, p. 543). Le
-  revolutive (XXIII, capp. XV-XVI) solo a un istante chiesto e solo dirette, come nei suoi esempi. Le stelle fisse, che ammette
-  (p. 558), non ci sono.
-- **La solare in corso sotto la lunare di Morin** (voce 87, 0.83.0; XXIII.9, p. 634): il luogo del nativo al ritorno del
-  Sole **si chiede sempre** (scelta del proprietario, 25 dicembre 2026). Senza, la solare non si erige, né nel luogo di
-  nascita né in quello della lunare, e un avviso dice la data e che cosa manca. Le direzioni dell'anno, che dal
-  luogo non dipendono, ci sono comunque.
-- **Le triplicità di Morin** (voce 87, 0.84.0; `triplicita-morin.ts`, XV, capp. VI-IX, pp. 340-345), la sua tavola di p. 343 e
-  nessun'altra, solo nel confronto delle sue rivoluzioni: non è una scuola di `dignitySchool`. Stanno sui cinque luoghi di
-  p. 664, nella rivoluzione e nel radix (il signore della genitura si cerca allo stesso modo), col domicilio, l'esaltazione e
-  le condizioni che le regole di p. 345 guardano. Chi dei tre prevalga e chi sia il signore **non si calcola**: le regole non
-  dicono quale vinca quando si contraddicono. Peregrino, solo qui, è quello di Morin (p. 343), non quello di Lilly.
-- **Moto, orientalità e combustione di Morin** (voce 87, 0.85.0; `stato-morin.ts`, XVI, pp. 366-367 e 379; XVIII, pp. 425-426), solo
-  nel confronto delle sue rivoluzioni e nelle due figure. La combustione ha un termine per pianeta, 18° meno il suo orbe di
-  virtù, sul circolo massimo: non è quella di Lilly. Dove il testo tace o è ambiguo non si sceglie: il moto è il numero, senza
-  «veloce» né la media di Lilly, che è di un'altra scuola; della Luna, per cui Morin dice «il contrario», c'è solo se precede o
-  segue il Sole. Gli orbi misurano i contatti (0.87.0, qui sotto). Non ci
-  sono i raggi combusti (p. 380) né le fortezze in gradi del libro XVIII.
-- **Gli aspetti minori di Morin** (voce 87, 0.86.0; `minors` in `rivoluzioni.ts`, XVI, pp. 352-353, 364-365 e 367-368): semisestile e
-  quinconce dei luoghi radicali, solo entro 2°, tutti, e **a parte** dal «più vicino», che resta sui cinque maggiori: lì un minore a
-  5°, che per lui non agisce, toglierebbe il posto a un maggiore che agisce. Quintile, biquintile e sesquiquadrato li rifiuta (p. 353): la
-  stella a cinque punte dei suoi esempi è il quinconce. Il valore degli aspetti sta nel prompt, non nei dati. A p. 439 la stampa dice
-  «quintili» dove la terna di p. 364 vuole il quinconce: si segue p. 364.
-- **I contatti di Morin** (voce 87, 0.87.0; `contacts` in `rivoluzioni.ts`, XVI, pp. 366-367; XVIII, p. 434): tutti i completi, cioè con l'arco
-  negli orbi di virtù di tutti e due i pianeti; agli angoli l'orbe del pianeta; alle altre cuspidi le sole congiunzioni. Gli incompleti, che per
-  lui hanno effetto oscuro, non si elencano, e la fonte lo dice. Alle cuspidi non ci sono i minori, che la 0.86.0 vi metteva. `nearest` resta nei dati. Gli orbi sono dati per una figura: fra radix e
-  rivoluzione sono un'estensione, dichiarata nel prompt.
-- **Le case e la natura dei pianeti di Morin** (voce 87, 0.88.0; solo in `RIVOLUZIONI_MORIN`, XVII, pp. 387-389; XXI, pp. 522-523): le case sono le
-  sue, con le malattie nella dodicesima e non nella sesta (p. 389). Viaggi, studi e altri significati comuni, che lì non nomina, non si danno
-  per suoi. È testo per chi legge: il motore non dice che cosa significhi una casa.
+- **Morin** (*Astrologia Gallica*, voce 87, 0.82.0-0.88.0), sempre chiesto per nome e mai mescolato a Lilly. Il testo intero, con le
+  pagine: `docs/archivio/decisioni-morin-25-dicembre-2026.md`.
+  - *Direzioni* (`direzioni-morin.ts`, `morin-cielo.ts`): da un ritorno del Sole al seguente, con e senza latitudine sempre tutte e due,
+    cuspidi di Regiomontano qualunque sistema abbia il tema; fra due pianeti una riga sola. Le revolutive (`revolutive-morin.ts`) solo
+    a un istante chiesto e solo dirette. Niente stelle fisse.
+  - *La solare in corso* sotto la lunare: il luogo del nativo **si chiede sempre** (scelta del proprietario); senza, un avviso e nessuna figura.
+  - *Triplicità* (`triplicita-morin.ts`): la sua tavola (p. 343), sui cinque luoghi di p. 664, e il suo peregrino. Non è una
+    `dignitySchool`. Chi prevalga e chi sia il signore **non si calcola**: Morin non dà pesi.
+  - *Moto e Sole* (`stato-morin.ts`): un termine di combustione per pianeta; il moto è un numero, mai «veloce»; della Luna solo se
+    precede o segue il Sole.
+  - *Contatti* (`contacts` in `rivoluzioni.ts`): tutti i completi secondo gli orbi di virtù (p. 367); agli angoli l'orbe del
+    pianeta; alle altre cuspidi le sole congiunzioni (p. 434). Gli incompleti non si elencano, e la fonte lo dice.
+  - *Minori* (`minors`): semisestile e quinconce, solo entro 2° e a parte, per pianeti, Ascendente e Medio Cielo. Il quintile lo rifiuta
+    (p. 353): la stella a cinque punte dei suoi esempi è il quinconce.
+  - *Nel prompt soltanto*: il valore degli aspetti, le case (le malattie nella dodicesima, p. 389; viaggi e studi non sono suoi), i
+    benefici e i malefici. L'ottava si legge per le ricchezze, perché la morte non si giudica.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,
