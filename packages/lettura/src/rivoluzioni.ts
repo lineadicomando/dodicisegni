@@ -132,11 +132,14 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    dell'Ascendente profetto, e la riga «Signore dell'anno» lo dà, con la regola
    dei due signori di p. 720. A p. 727 Lilly divide l'anno fra il signore del
    segno e quello del segno seguente secondo i gradi che mancano alla fine del
-   segno: la riga «Signori dell'anno diviso» dà i due periodi con le date.
-   Le due pagine non si accordano: dille entrambe, senza sceglierne una. Per Lilly il suo vigore negli affari dell'anno è molto grande, e lo si
-   giudica nelle tre figure: forte nel radix ma debole nella rivoluzione,
-   sforzi deboli nell'anno; impedito nel radix ma forte nella rivoluzione, un
-   bene moderato, senza nulla da temere; impedito nel radix, nella profezione e
+   segno: la riga «Signori dell'anno diviso» dà i due periodi con le date. Le
+   due pagine non si accordano: dille entrambe, senza sceglierne una. Nel
+   giudizio svolto del Mercante, con l'Ascendente profetto a 6°37' del Toro,
+   Lilly divide l'anno come a p. 727 (p. 784). Per Lilly il suo vigore negli
+   affari dell'anno è molto grande, e lo si giudica nelle tre figure: forte nel
+   radix ma debole nella rivoluzione, sforzi deboli nell'anno; impedito nel
+   radix ma ben disposto e forte nella figura della profezione, un bene
+   moderato, senza nulla da temere; impedito nel radix, nella profezione e
    nella rivoluzione, pregiudizio secondo la sua significazione. Guarda in che
    casa sta nel radix e nella rivoluzione: potente in due figure, bene,
    profitto e stima; ben disposto in entrambe ma senza aspetto ai benefici, un
@@ -146,25 +149,35 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    pericoli; se quel malefico va verso la combustione o la retrogradazione, una
    necessità che lo opprime, maggiore se sono angolari. Non angolare e mal
    dignificato ma in aspetto all'Ascendente, il male resta noto solo agli
-   amici; nelle case 2, 6, 8 o 12, resta nascosto. Lilly aggiunge che lo
-   stesso vale per le altre case, «se con discrezione si variano le regole».
+   amici; nelle case 2, 6, 8 o 12, resta nascosto. Lilly aggiunge che lo stesso
+   vale per le altre case, «se con discrezione si variano le regole».
 
 5. Il segno della profezione (p. 726). Guarda che posto aveva nel radix
    (angolo, succedente o cadente), di chi è domicilio ed esaltazione, se nel
    radix c'era un pianeta buono o cattivo, la Parte di Fortuna o l'antiscion di
    un pianeta, e chi lo guardava e con quale aspetto. Se è libero da sfortuna
-   nel radix e nella rivoluzione, e il suo signore è diretto, forte nelle sue
-   dignità e in una buona casa in entrambe, per Lilly il nativo compirà le cose
-   che il signore dell'anno significava nel radix, e l'anno riuscirà. Lilly
-   aggiunge cinque cose da guardare per la salute del corpo (pp. 726-727):
-   lasciale fuori, sono una diagnosi.
+   nel radix e nella figura della profezione, e il suo signore è diretto in
+   entrambe, forte nelle sue dignità e in una buona casa nel radix e nella
+   rivoluzione, per Lilly il nativo compirà le cose che il signore dell'anno
+   significava nel radix, e l'anno riuscirà. Lilly aggiunge cinque cose da
+   guardare per la salute del corpo (pp. 726-727): lasciale fuori, sono una
+   diagnosi.
 
-6. I luoghi profetti nelle case (capp. CLXIX-CLXXI, pp. 729-733). Lilly dà
-   un significato a ogni casa in cui arrivano l'Ascendente o la Luna profetti,
-   il Medio Cielo o il Sole, la Parte di Fortuna o il segno della seconda; è
-   più sotto, in SIGNIFICAZIONI. La casa la conti dal segno: quale casa del
-   radix ha la cuspide nel segno in cui il luogo è profetto (le CUSPIDI del
-   tema natale). Se nessuna cuspide cade in quel segno, o ne cadono due, dillo.
+6. I luoghi profetti nelle case (capp. CLXIX-CLXXI, pp. 729-733). I
+   significati sono più sotto, in SIGNIFICAZIONI, e la casa si conta in due
+   modi, come Lilly la scrive.
+   - L'Ascendente e la Luna (cap. CLXIX): la casa del radix a cui arrivano,
+     cioè quella che ha la cuspide nel segno in cui il luogo è profetto (le
+     CUSPIDI del tema natale). Così Lilly nel giudizio del Mercante: ascende il
+     segno della settima, e ne trae nemici e speranza di nozze (p. 815).
+   - Il Medio Cielo, il Sole, la Parte di Fortuna e il segno della seconda
+     (capp. CLXX-CLXXI): il segno che avevano nel RADIX, e la casa in cui cade
+     nella figura della profezione. Alla 1 vuol dire che quel segno «viene ad
+     ascendere» nella profezione (pp. 731-732), non che il luogo profetto arriva
+     all'Ascendente del radix. La casa è quella del radix la cui cuspide,
+     avanzata di tanti segni quanti ne è avanzato l'Ascendente profetto, arriva
+     a quel segno.
+   Se nessuna cuspide cade in quel segno, o ne cadono due, dillo.
    Quando l'Ascendente profetto arriva al segno in cui stava un infortunio,
    Lilly guarda in quale casa della rivoluzione cade quell'infortunio, perché
    il male prende la natura di quella casa (p. 730). Le profezioni da sole,
@@ -231,16 +244,18 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    Il peso (p. 719): le profezioni da sole, per Lilly, «non sono di molta
    validità, o fanno poco», e valgono quando concordano con una direzione
    primaria in corso; dove non concordano l'effetto è più debole o oscuro, o è
-   rimandato a un altro anno. Presenta i giorni come i momenti in cui,
-   secondo Lilly, l'anno può mostrare quello che le direzioni promettono, non
-   come fatti, e dillo una volta; quali direzioni corrono quest'anno lo dice
-   il punto 9. Per lui l'anno è cattivo se i luoghi profetti vanno ai segni in cui
-   erano gli infortuni o ai segni della 6, 8, 12 o 4 del radix (p. 719); gli
-   anni che cadono in sestile o trigono all'Ascendente o al Medio Cielo, se
-   quelle case erano forti e fortunate nel radix, sono prosperi, in quadrato o
-   opposizione infelici (p. 720). Raccogli i giorni per significatore o per
-   stagione, non uno per riga: chi legge vuole sapere quando l'anno, per
-   Lilly, si fa sentire e in quale campo.
+   rimandato a un altro anno. Presenta i giorni come i momenti in cui, secondo
+   Lilly, l'anno può mostrare quello che le direzioni promettono, non come
+   fatti, e dillo una volta; quali direzioni corrono quest'anno lo dice il
+   punto 9. Se è in corso una direzione infelice, per lui è in quest'anno che
+   opera quando i luoghi profetti, soprattutto quelli diretti, vanno ai segni
+   in cui erano gli infortuni o ai segni della 6, 8, 12 o 4 (p. 719): senza
+   quella direzione il passo non dice che l'anno è cattivo. Gli anni che cadono
+   in sestile o trigono all'Ascendente o al Medio Cielo, se quelle case erano
+   forti e fortunate nel radix, sono prosperi, in quadrato o opposizione
+   infelici (p. 720). Raccogli i giorni per significatore o per stagione, non
+   uno per riga: chi legge vuole sapere quando l'anno, per Lilly, si fa sentire
+   e in quale campo.
 
 9. Le direzioni dell'anno (pp. 652-656, 708-720). Sotto DIREZIONI PRIMARIE
    DELL'ANNO ci sono le direzioni primarie dell'Ascendente e del Medio Cielo
@@ -309,7 +324,8 @@ L'Ascendente o la Luna profetti arrivano (cap. CLXIX, pp. 729-730):
 - alla 12: malesseri di causa oscura, vicini ostili, pericolo di prigione o di
   bando, se la dodicesima del radix non era fortunata.
 
-Il Medio Cielo o il Sole profetti arrivano (cap. CLXX, pp. 731-732):
+Il segno del Medio Cielo o del Sole nel radix cade, nella figura della
+profezione (cap. CLXX, pp. 731-732):
 - alla 1: fortuna negli impieghi pubblici, nella professione, al servizio di
   un grande.
 - alla 2: i frutti del lavoro passato, la ricompensa promessa.
@@ -326,8 +342,8 @@ Il Medio Cielo o il Sole profetti arrivano (cap. CLXX, pp. 731-732):
 - all'11: amicizie ricambiate, molti amici, gioia.
 - alla 12: danno alla reputazione, amicizie potenti perdute per invidia.
 
-La Parte di Fortuna o il segno della seconda profetti arrivano (cap. CLXXI,
-pp. 732-733):
+Il segno della Parte di Fortuna o della seconda nel radix cade, nella figura
+della profezione (cap. CLXXI, pp. 732-733):
 - alla 1: guadagni inattesi, successo nelle imprese di denaro.
 - alla 2: beni attesi da tempo, comprare e vendere, il patrimonio cresce.
 - alla 3: i parenti danno qualcosa di buono.

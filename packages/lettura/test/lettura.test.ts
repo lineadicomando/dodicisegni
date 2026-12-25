@@ -556,6 +556,18 @@ describe('il documento delle rivoluzioni', () => {
     }
   });
 
+  it('conta le case dei luoghi profetti come i capitoli di Lilly', () => {
+    expect(testo).toContain('Il segno del Medio Cielo o del Sole nel radix cade');
+    expect(testo).toContain('Il segno della Parte di Fortuna o della seconda nel radix cade');
+    expect(testo).toContain('p. 815');
+    expect(testo).not.toContain('Medio Cielo o il Sole profetti arrivano');
+  });
+
+  it('lega i segni cattivi di p. 719 a una direzione infelice, non all\'anno', () => {
+    expect(testo).toContain('Se è in corso una direzione infelice');
+    expect(testo).not.toContain("Per lui l'anno è cattivo se");
+  });
+
   it('manda alle sezioni della tavola invece di farle ricavare', () => {
     expect(testo).toContain('FORTUNA DI LILLY');
     expect(testo).toContain('IL RADIX NELLA RIVOLUZIONE');

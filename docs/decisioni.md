@@ -228,7 +228,9 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   Tavole sempre con la scuola di Lilly: tema, rivoluzione, con la solare le profezioni del giorno
   dopo il ritorno e, con l'ora, le direzioni dell'anno (quattro misure). Case quelle scelte, dette se
   non regiomontano. Nodi e stelle come promittori non calcolati, e niente date da loro. La lunare è
-  descrittiva. In MCP ruota e figura di Lilly allegate.
+  descrittiva. In MCP ruota e figura di Lilly allegate. Le case delle profezioni (voce 93, 0.65.0): Ascendente
+  e Luna nelle case del radix (cap. CLXIX, p. 815); Medio Cielo, Sole, ⊗ e segno della seconda alla lettera,
+  il segno radicale nella figura della profezione (capp. CLXX-CLXXI, «shall come to ascend»).
 - **Rivoluzioni con Morin, scelto per nome** (voci 84 e 80, 0.54.3), libro XXIII: il confronto delle
   due figure e niente di Lilly (né profezioni, né termini, né la sua ⊗, né la figura allegata);
   `RIVOLUZIONI_MORIN` giudica solare e lunare e vieta le date. Le direzioni di Morin e il resto

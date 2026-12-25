@@ -26,12 +26,22 @@ trascrizione. Conviene quindi:
 
 - [x] **Placido** 1657 (0.64.0): una dozzina di citazioni lette, nessuna pagina da correggere; tre dottrine
       corrette (`docs/decisioni.md`, *Le tecniche del tema natale*).
-- [ ] **Lilly** 1647, rivoluzioni e profezioni: `lettura/rivoluzioni.ts` (la più lunga, 126 righe con
-      pagina), `profezioni.ts`, `rivoluzioni.ts`. **Si riprende da qui.** Tutto in
+- [x] **Lilly**, profezioni, rivoluzioni e ritorni, pp. 715-741 (0.65.0): lette tutte; nessuna pagina
+      sbagliata, quattro passi del prompt corretti. Letti anche i giudizi del Mercante (pp. 783, 784, 815,
+      822, 824), dove Lilly usa le regole. **Resta aperta una scelta del proprietario**, chiesta il 25
+      dicembre 2026 e non ancora risposta:
+      `houseOverlay` («Il radix nella rivoluzione») mette i luoghi **natali** nelle case della rivoluzione,
+      ma p. 737 dice le case in cui i significatori del radix stanno «at the time of the Revolution», e
+      p. 783 lo conferma: «♄ Lord of the ascendant in the radix, now in the sixt» è il ♄ della rivoluzione
+      del 1644 (18°12' ♈, sulla cuspide della sesta: quinta senza i cinque gradi); quello natale cade in settima. Proposta: per ogni casa
+      del radix il suo signore e la casa in cui sta nella rivoluzione, con Giove e la ⊗ di Lilly, al posto
+      dei luoghi natali. Tocca `rivoluzioni.ts`, `types.ts`, `format.ts`, `ReturnLillyTable.svelte`, la
+      pagina `/rivoluzioni`, `tools.ts`, il punto 3 del prompt, il fascicolo canonico (seconda cifra).
+- [ ] **Lilly** 1647, effetti delle direzioni (pp. 652-708): `lettura/rivoluzioni.ts`, punti 8 e 9 e
+      SIGNIFICAZIONI DELLE DIREZIONI. **Si riprende da qui.** Tutto in
       `texts/occidentale/lilly-christian-astrology-1647/`: le trascrizioni ci sono già
       (`grep -n '^## '`: capp. sulle direzioni pp. 652-708, profezioni 715-725, giudizio dell'anno 726-741,
-      rivoluzioni 734-741), le immagini in `pagine/`. È lunga: si può spezzare in effetti delle direzioni
-      (pp. 652-708), profezioni (715-733), rivoluzioni e ritorni (734-741).
+      rivoluzioni 734-741), le immagini in `pagine/`.
 - [ ] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts`.
 - [ ] **Morin** 1661, libro XXIII: `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Serve anche alla 87.
 - [ ] **Valente**, Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.

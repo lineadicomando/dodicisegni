@@ -30,3 +30,10 @@ vecchie, in `docs/archivio/`:
   tornano entro mezzo grado. Nella copia di Placido lo scarto fra PDF e pagina stampata passa da 20 a 30 prima di p. 83.
   Nella stessa sessione i documenti: archiviati sessioni e versioni del 24 dicembre e il testo intero delle
   decisioni su Jyotisha, motore e pool.
+- **25 dicembre 2026, voce 93, Lilly, profezioni e rivoluzioni; la 0.65.0.** Rilette sull'immagine pp. 715-741, e
+  dei giudizi del Mercante pp. 783, 784, 815, 822 e 824. Le pagine citate erano giuste; nel prompt quattro
+  letture no: p. 719 (i segni cattivi fanno operare una direzione infelice, non fanno cattivo l'anno), pp. 726 e
+  727 («Progressionall» e «profectionall revolution» sono la figura della profezione), capp. CLXX-CLXXI (il
+  segno radicale che viene ad ascendere, scelto dal proprietario). A p. 784 Lilly divide l'anno con 6°37' ♉: usa p.
+  727, non p. 720; il motore dà già le due regole. I giudizi svolti hanno mostrato che la tavola di p. 737 usa i luoghi
+  natali invece di quelli della rivoluzione: la domanda al proprietario è nella voce, senza risposta.
