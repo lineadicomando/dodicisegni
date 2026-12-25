@@ -53,6 +53,12 @@ export {
   LILLY_PRIMARY_DIRECTIONS_SOURCE,
   primaryDirectionsOfYear,
 } from './direzioni.js';
+export {
+  isMorinPeregrine,
+  MORIN_PEREGRINE_SOURCE,
+  MORIN_PRINCIPAL_PLACES_SOURCE,
+  morinTriplicityLords,
+} from './triplicita-morin.js';
 export { MORIN_REVOLUTION_DIRECTIONS_NOTE, MORIN_REVOLUTION_DIRECTIONS_SOURCE } from './revolutive-morin.js';
 export { computeMorinDirections, MORIN_DIRECTIONS_NOTE, MORIN_DIRECTIONS_SOURCE } from './direzioni-morin.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
@@ -456,6 +462,8 @@ export type {
   MorinDirection,
   MorinDirectionAspect,
   MorinDirections,
+  MorinPrincipalPlace,
+  MorinPrincipalPlaces,
   MorinPromittor,
   MorinRadicalContact,
   MorinReturn,
@@ -464,6 +472,7 @@ export type {
   MorinRevolutionPlanet,
   MorinSignificator,
   MorinSignRelation,
+  MorinTriplicityLord,
   LillyProfection,
   ProfectedPoint,
   DirectedProfection,

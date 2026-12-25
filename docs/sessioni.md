@@ -32,3 +32,8 @@ vecchie, in `docs/archivio/`:
   luogo si chiede accanto al prompt, solo con la lunare e con Morin. Una lettura di prova del prompt della solare ha citato solo date
   delle tavole; ha contato due volte le righe speculari sui due capi di un asse, e il prompt ora lo vieta. Il prompt della lunare,
   con la solare dentro, nessun modello l'ha ancora letto.
+- **25 dicembre 2026, voce 87, le triplicità di Morin; la 0.84.0.** Letti sull'immagine i capp. VI-IX del libro XV (pp. 340-345).
+  La tavola di p. 343 si ricava dalla regola di p. 342, e la prova lo fa. Le otto regole di p. 345 possono contraddirsi, e il
+  motore dà le condizioni, non il vincitore. Una lettura di prova della lunare con la solare in corso ha usato bene la
+  triplicità, e ha fatto correggere due punti del prompt: gli aspetti agli assi e alla Fortuna, che le tavole non hanno, e il
+  «Dominus mensis», che è il signore di tutta la lunare e non quello del segno della Luna.

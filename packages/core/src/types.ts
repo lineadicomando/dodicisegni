@@ -2809,6 +2809,39 @@ export interface MorinAngle {
   nearest: MorinRadicalContact;
 }
 
+/** Uno dei tre signori della triplicità di un luogo, con ciò che guardano le regole di Morin (XV.9, p. 345). */
+export interface MorinTriplicityLord {
+  body: BodyId;
+  /** Di giorno, di notte, o partecipe in tutti e due i tempi. */
+  role: 'diurno' | 'notturno' | 'partecipe';
+  /** Se sta in un segno di quel trigono (regola 1). */
+  inTrigon: boolean;
+  house: number;
+  /** Sopra la Terra, nelle case 7-12 (regole 2-5 e 8). */
+  aboveEarth: boolean;
+}
+
+/** Un luogo principale di una figura, coi signori che Morin vi cerca (XXIII.17, p. 664). */
+export interface MorinPrincipalPlace {
+  id: 'sole' | 'luna' | 'ascendente' | 'medio-cielo' | 'fortuna';
+  longitude: number;
+  sign: ZodiacSign;
+  domicile: BodyId;
+  /** Assente se nel segno nessuno dei sette è esaltato. */
+  exaltation?: BodyId;
+  /** Sempre nell'ordine diurno, notturno, partecipe: non è una graduatoria. */
+  triplicity: MorinTriplicityLord[];
+}
+
+/** I cinque luoghi principali di una figura: i componenti, non il signore. */
+export interface MorinPrincipalPlaces {
+  /** Se la figura è di giorno o di notte: le regole della triplicità lo chiedono. */
+  sect: Sect;
+  places: MorinPrincipalPlace[];
+  /** I pianeti peregrini secondo Morin (XV.7, p. 343). */
+  peregrine: BodyId[];
+}
+
 /**
  * Il confronto fra la rivoluzione e il radix come lo vuole Morin, *Astrologia
  * Gallica* (1661), libro XXIII, capp. XVIII-XIX: i dati, nessun giudizio. Solo
@@ -2827,6 +2860,11 @@ export interface MorinReturn {
   radixCusps: Array<{ house: number; revolutionHouse: number }>;
   /** Le cuspidi della rivoluzione: la casa del radix e il luogo o aspetto radicale più vicino (cap. XIX, secondo). */
   revolutionCusps: Array<{ house: number; radixHouse: number; nearest: MorinRadicalContact }>;
+  /**
+   * I luoghi su cui Morin cerca il signore della rivoluzione e quello della
+   * genitura, che si trovano allo stesso modo (cap. XVII, p. 664).
+   */
+  principalPlaces?: { source: string; peregrineSource: string; revolution: MorinPrincipalPlaces; radix: MorinPrincipalPlaces };
   /** Le direzioni della rivoluzione (capp. XV-XVI), solo se la richiesta dà `directionsAt`. */
   directions?: MorinRevolutionDirections;
 }

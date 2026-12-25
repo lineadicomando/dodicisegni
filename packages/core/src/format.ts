@@ -63,6 +63,7 @@ import type {
   ReturnChart,
   MorinAngle,
   MorinDirections,
+  MorinPrincipalPlaces,
   MorinRadicalContact,
   MorinReturn,
   MorinRevolutionDirections,
@@ -342,7 +343,39 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
       ({ house, radixHouse, nearest }) =>
         `${String(house).padStart(2)}. nella casa ${String(radixHouse).padStart(2)} del radix | più vicino: ${contatto(nearest)}`,
     ),
+    ...(morin.principalPlaces
+      ? [
+          '',
+          `I LUOGHI PRINCIPALI E I LORO SIGNORI (${morin.principalPlaces.source})`,
+          ...luoghiPrincipali('Nella rivoluzione', morin.principalPlaces.revolution),
+          ...luoghiPrincipali('Nel radix', morin.principalPlaces.radix),
+          `Peregrino: ${morin.principalPlaces.peregrineSource}.`,
+        ]
+      : []),
     ...(morin.directions ? ['', ...morinRevolutionDirectionsLines(morin.directions)] : []),
+  ];
+}
+
+const LUOGO_PRINCIPALE = { sole: 'Sole', luna: 'Luna', ascendente: 'ASC', 'medio-cielo': 'MC', fortuna: 'Fortuna' } as const;
+const RUOLO_TRIPLICITA = { diurno: 'di giorno', notturno: 'di notte', partecipe: 'partecipe' } as const;
+
+/** I cinque luoghi di Morin in una figura, coi signori: nessuno è detto il più forte. */
+function luoghiPrincipali(titolo: string, figura: MorinPrincipalPlaces): string[] {
+  return [
+    `${titolo} (figura ${figura.sect}):`,
+    ...figura.places.map(
+      (luogo) =>
+        `${LUOGO_PRINCIPALE[luogo.id].padEnd(7)} ${formatZodiacal(luogo.longitude).padEnd(11)} domicilio ${bodyName(luogo.domicile)} | ` +
+        `esaltazione ${luogo.exaltation ? bodyName(luogo.exaltation) : 'nessuna'} | triplicità: ` +
+        luogo.triplicity
+          .map(
+            (s) =>
+              `${RUOLO_TRIPLICITA[s.role]} ${bodyName(s.body)} (${s.inTrigon ? 'nel trigono' : 'fuori'}, casa ${s.house}, ` +
+              `${s.aboveEarth ? 'sopra' : 'sotto'})`,
+          )
+          .join(', '),
+    ),
+    `Peregrini: ${figura.peregrine.map(bodyName).join(', ') || 'nessuno'}`,
   ];
 }
 

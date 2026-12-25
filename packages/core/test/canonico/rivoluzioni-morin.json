@@ -1217,7 +1217,329 @@
             "arc": 9.16258853824661
           }
         }
-      ]
+      ],
+      "principalPlaces": {
+        "source": "Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345",
+        "peregrineSource": "Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno",
+        "revolution": {
+          "sect": "diurna",
+          "places": [
+            {
+              "id": "sole",
+              "longitude": 352.045355842543,
+              "sign": "pesci",
+              "domicile": "giove",
+              "exaltation": "venere",
+              "triplicity": [
+                {
+                  "body": "giove",
+                  "role": "diurno",
+                  "inTrigon": true,
+                  "house": 11,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "luna",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 5,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 7,
+                  "aboveEarth": true
+                }
+              ]
+            },
+            {
+              "id": "luna",
+              "longitude": 275.4944619682306,
+              "sign": "capricorno",
+              "domicile": "saturno",
+              "exaltation": "marte",
+              "triplicity": [
+                {
+                  "body": "mercurio",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "saturno",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "venere",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                }
+              ]
+            },
+            {
+              "id": "ascendente",
+              "longitude": 149.45192165786105,
+              "sign": "leone",
+              "domicile": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 11,
+                  "aboveEarth": true
+                }
+              ]
+            },
+            {
+              "id": "medio-cielo",
+              "longitude": 53.665061312827284,
+              "sign": "toro",
+              "domicile": "venere",
+              "exaltation": "luna",
+              "triplicity": [
+                {
+                  "body": "mercurio",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "saturno",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "venere",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                }
+              ]
+            },
+            {
+              "id": "fortuna",
+              "longitude": 72.90102778354867,
+              "sign": "gemelli",
+              "domicile": "mercurio",
+              "triplicity": [
+                {
+                  "body": "saturno",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "venere",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "mercurio",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                }
+              ]
+            }
+          ],
+          "peregrine": [
+            "sole",
+            "luna",
+            "mercurio",
+            "venere",
+            "saturno"
+          ]
+        },
+        "radix": {
+          "sect": "diurna",
+          "places": [
+            {
+              "id": "sole",
+              "longitude": 352.0453558424357,
+              "sign": "pesci",
+              "domicile": "giove",
+              "exaltation": "venere",
+              "triplicity": [
+                {
+                  "body": "giove",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 1,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "luna",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 1,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 9,
+                  "aboveEarth": true
+                }
+              ]
+            },
+            {
+              "id": "luna",
+              "longitude": 142.8858734742358,
+              "sign": "leone",
+              "domicile": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 1,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "ascendente",
+              "longitude": 130.5031683427164,
+              "sign": "leone",
+              "domicile": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 1,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "medio-cielo",
+              "longitude": 29.071712816941442,
+              "sign": "ariete",
+              "domicile": "marte",
+              "exaltation": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 1,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "fortuna",
+              "longitude": 281.3436859745165,
+              "sign": "capricorno",
+              "domicile": "saturno",
+              "exaltation": "marte",
+              "triplicity": [
+                {
+                  "body": "mercurio",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "saturno",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "venere",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                }
+              ]
+            }
+          ],
+          "peregrine": [
+            "sole",
+            "luna",
+            "saturno"
+          ]
+        }
+      }
     }
   },
   "lunare dal 2026-10-20, a Roma": {
@@ -2341,7 +2663,328 @@
             "arc": -3.5399469134334822
           }
         }
-      ]
+      ],
+      "principalPlaces": {
+        "source": "Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345",
+        "peregrineSource": "Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno",
+        "revolution": {
+          "sect": "notturna",
+          "places": [
+            {
+              "id": "sole",
+              "longitude": 220.4072673160038,
+              "sign": "scorpione",
+              "domicile": "marte",
+              "triplicity": [
+                {
+                  "body": "giove",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "luna",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "luna",
+              "longitude": 142.885873475257,
+              "sign": "leone",
+              "domicile": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 5,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 2,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "ascendente",
+              "longitude": 104.01943255746109,
+              "sign": "cancro",
+              "domicile": "luna",
+              "exaltation": "giove",
+              "triplicity": [
+                {
+                  "body": "giove",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "luna",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "medio-cielo",
+              "longitude": 352.569972837919,
+              "sign": "pesci",
+              "domicile": "giove",
+              "exaltation": "venere",
+              "triplicity": [
+                {
+                  "body": "giove",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "luna",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 2,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "fortuna",
+              "longitude": 26.49803871671429,
+              "sign": "ariete",
+              "domicile": "marte",
+              "exaltation": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 5,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 2,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 2,
+                  "aboveEarth": false
+                }
+              ]
+            }
+          ],
+          "peregrine": [
+            "sole",
+            "luna",
+            "mercurio",
+            "saturno"
+          ]
+        },
+        "radix": {
+          "sect": "diurna",
+          "places": [
+            {
+              "id": "sole",
+              "longitude": 352.0453558424357,
+              "sign": "pesci",
+              "domicile": "giove",
+              "exaltation": "venere",
+              "triplicity": [
+                {
+                  "body": "giove",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 1,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "luna",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 1,
+                  "aboveEarth": false
+                },
+                {
+                  "body": "marte",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 9,
+                  "aboveEarth": true
+                }
+              ]
+            },
+            {
+              "id": "luna",
+              "longitude": 142.8858734742358,
+              "sign": "leone",
+              "domicile": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 1,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "ascendente",
+              "longitude": 130.5031683427164,
+              "sign": "leone",
+              "domicile": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 1,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "medio-cielo",
+              "longitude": 29.071712816941442,
+              "sign": "ariete",
+              "domicile": "marte",
+              "exaltation": "sole",
+              "triplicity": [
+                {
+                  "body": "sole",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 8,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "marte",
+                  "role": "notturno",
+                  "inTrigon": true,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "giove",
+                  "role": "partecipe",
+                  "inTrigon": true,
+                  "house": 1,
+                  "aboveEarth": false
+                }
+              ]
+            },
+            {
+              "id": "fortuna",
+              "longitude": 281.3436859745165,
+              "sign": "capricorno",
+              "domicile": "saturno",
+              "exaltation": "marte",
+              "triplicity": [
+                {
+                  "body": "mercurio",
+                  "role": "diurno",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "saturno",
+                  "role": "notturno",
+                  "inTrigon": false,
+                  "house": 9,
+                  "aboveEarth": true
+                },
+                {
+                  "body": "venere",
+                  "role": "partecipe",
+                  "inTrigon": false,
+                  "house": 7,
+                  "aboveEarth": true
+                }
+              ]
+            }
+          ],
+          "peregrine": [
+            "sole",
+            "luna",
+            "saturno"
+          ]
+        }
+      }
     },
     "solarInForce": {
       "year": 2026,

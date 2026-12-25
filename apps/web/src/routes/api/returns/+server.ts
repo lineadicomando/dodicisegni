@@ -46,7 +46,9 @@ import type { RequestHandler } from './$types';
  *   libro XXIII di Morin (`return.morin`: la sua Fortuna, gli angoli, i pianeti
  *   della rivoluzione nelle case del radix, i luoghi radicali nelle case della
  *   rivoluzione, le cuspidi incrociate, i luoghi o aspetti radicali più vicini,
- *   i dispositori), e niente di Lilly. Solo con l'ora di nascita.
+ *   i dispositori; `principalPlaces`: sui cinque luoghi principali delle due
+ *   figure i signori del domicilio, dell'esaltazione e della triplicità di
+ *   Morin, XV.7, e i peregrini), e niente di Lilly. Solo con l'ora di nascita.
  * - `directionsOn`, solo con `returnSchool=morin`: un giorno `YYYY-MM-DD`
  *   dentro la rivoluzione, nel fuso della figura, con `directionsTime` (`HH:mm`,
  *   facoltativa). Aggiunge `return.morin.directions`: i luoghi raggiunti dai

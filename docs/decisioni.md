@@ -97,6 +97,11 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   Sole **si chiede sempre** (scelta del proprietario, 25 dicembre 2026). Senza, la solare non si erige, né nel luogo di
   nascita né in quello della lunare, e un avviso dice la data e che cosa manca. Le direzioni dell'anno, che dal
   luogo non dipendono, ci sono comunque.
+- **Le triplicità di Morin** (voce 87, 0.84.0; `triplicita-morin.ts`, XV, capp. VI-IX, pp. 340-345), la sua tavola di p. 343 e
+  nessun'altra, solo nel confronto delle sue rivoluzioni: non è una scuola di `dignitySchool`. Stanno sui cinque luoghi di
+  p. 664, nella rivoluzione e nel radix (il signore della genitura si cerca allo stesso modo), col domicilio, l'esaltazione e
+  le condizioni che le regole di p. 345 guardano. Chi dei tre prevalga e chi sia il signore **non si calcola**: le regole non
+  dicono quale vinca quando si contraddicono. Peregrino, solo qui, è quello di Morin (p. 343), non quello di Lilly.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,

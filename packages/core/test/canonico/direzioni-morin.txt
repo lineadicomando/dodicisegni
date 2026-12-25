@@ -154,6 +154,23 @@ LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)
 11. nella casa 11 del radix | più vicino: Giove sestile +0°29'
 12. nella casa 12 del radix | più vicino: Sole trigono +9°10'
 
+I LUOGHI PRINCIPALI E I LORO SIGNORI (Morin, Astrologia Gallica (1661), XXIII.17, p. 664: il signore si cerca per domicilio, esaltazione, triplicità e aspetto su questi cinque luoghi; le triplicità XV.7, p. 343, le regole per scegliere fra i tre XV.9, p. 345)
+Nella rivoluzione (figura diurna):
+Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (nel trigono, casa 11, sopra), di notte Luna (fuori, casa 5, sotto), partecipe Marte (nel trigono, casa 7, sopra)
+Luna    5°30' Cap   domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 8, sopra), partecipe Venere (fuori, casa 8, sopra)
+ASC     29°27' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 7, sopra), di notte Marte (fuori, casa 7, sopra), partecipe Giove (fuori, casa 11, sopra)
+MC      23°40' Tor  domicilio Venere | esaltazione Luna | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 8, sopra), partecipe Venere (fuori, casa 8, sopra)
+Fortuna 12°54' Gem  domicilio Mercurio | esaltazione nessuna | triplicità: di giorno Saturno (fuori, casa 8, sopra), di notte Venere (fuori, casa 8, sopra), partecipe Mercurio (fuori, casa 7, sopra)
+Peregrini: Sole, Luna, Mercurio, Venere, Saturno
+Nel radix (figura diurna):
+Sole    22°03' Pes  domicilio Giove | esaltazione Venere | triplicità: di giorno Giove (fuori, casa 1, sotto), di notte Luna (fuori, casa 1, sotto), partecipe Marte (fuori, casa 9, sopra)
+Luna    22°53' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
+ASC     10°30' Leo  domicilio Sole | esaltazione nessuna | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
+MC      29°04' Ari  domicilio Marte | esaltazione Sole | triplicità: di giorno Sole (fuori, casa 8, sopra), di notte Marte (nel trigono, casa 9, sopra), partecipe Giove (nel trigono, casa 1, sotto)
+Fortuna 11°21' Cap  domicilio Saturno | esaltazione Marte | triplicità: di giorno Mercurio (fuori, casa 7, sopra), di notte Saturno (fuori, casa 9, sopra), partecipe Venere (fuori, casa 7, sopra)
+Peregrini: Sole, Luna, Saturno
+Peregrino: Morin, Astrologia Gallica (1661), XV.7, p. 343: senza domicilio nel trigono del segno e senza esaltazione nel segno.
+
 LE DIREZIONI DELLA RIVOLUZIONE (Morin, Astrologia Gallica (1661), libro XXIII, capp. XV-XVI: la via delle direzioni della nascita (p. 657), i termini (p. 659), un giorno per 360°/365¼ nella solare (p. 653) e per 13°10'35" nella lunare (p. 657))
 Al 2026-12-25 12:00: arco 283°41' dall'inizio | 0°59'08" al giorno
 Luoghi raggiunti: Ascendente 27°12' Gem | Medio Cielo 3°02' Pes | Sole 20°05' Cap | Luna 8°16' Bil | Mercurio 11°42' Cap | Venere 2°11' Acq | Marte 6°18' Cap | Giove 23°02' Ari | Saturno 28°41' Cap

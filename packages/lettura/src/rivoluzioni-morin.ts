@@ -7,8 +7,8 @@
  * intera**: qui non ci sono le profezioni né il signore dell'anno di Lilly,
  * che Morin non usa, né la Fortuna di Lilly, che è quella di Origano e Morin
  * rifiuta (p. 607); le dignità sono le comuni (domicilio, esaltazione, esilio,
- * caduta), le sole che il libro XXIII usa oltre alla triplicità, che qui non
- * è calcolata.
+ * caduta) e la triplicità di Morin (XV, capp. VI-IX, pp. 340-345), che non è
+ * quella di nessun altro e sta nel confronto, sui cinque luoghi di p. 664.
  *
  * Le regole vengono dai capp. VI-XX (pp. 607-671), letti sull'immagine e
  * trascritti in `texts/occidentale/morin-astrologia-gallica-1661`: la
@@ -66,8 +66,15 @@ Nelle tavole ci sono cose che non sono di Morin, e che non usi:
 - le orbite della sezione ASPETTI, che sono moderne: se ti serve un aspetto
   dentro una figura (leggi 15-16), dillo.
 Le DIGNITÀ dicono domicilio, esaltazione, esilio e caduta, quelle che Morin
-usa (pp. 616, 665, 668); i termini e le facce non li usa, e la triplicità, che
-nomina (p. 664), qui non è calcolata: non assegnarla.
+usa (pp. 616, 665, 668); i termini e le facce non li usa. La triplicità, che
+nomina (p. 664), sta nella sezione I LUOGHI PRINCIPALI E I LORO SIGNORI, ed è la
+sua: Morin rifiuta quelle di Tolomeo, degli Arabi, di Cardano e di Schoener
+(libro XV, p. 341), perciò non assegnarne altre a memoria. Governa un
+trigono solo chi vi ha un domicilio (p. 342), e sono tre per ogni trigono: uno
+di giorno, uno di notte, uno partecipe in tutti e due i tempi. La stessa sezione
+dice quali pianeti sono peregrini in ciascuna figura secondo la sua definizione
+(p. 343): senza domicilio nel trigono del segno che occupano, e non esaltati in
+quel segno.
 
 Se l'ora di nascita è nota, c'è in fondo la tavola DIREZIONI PRIMARIE (MORIN):
 le direzioni del radix che si compiono nell'anno che la solare apre, o, con la
@@ -203,7 +210,8 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    nella rivoluzione e nel radix, e come il pianeta sta con lui: se sono due
    diversi il giudizio è più oscuro, e si guarda se fra loro sono amici o nemici
    per natura, aspetto e determinazione nella rivoluzione (legge 20). Lo stato celeste uguale o contrario fra le due
-   figure: domicilio, esaltazione, esilio, caduta (DIGNITÀ), moto diretto o
+   figure: domicilio, esaltazione, esilio, caduta (DIGNITÀ), peregrino o no (I
+   LUOGHI PRINCIPALI E I LORO SIGNORI), moto diretto o
    retrogrado (la R nei CORPI), sopra o sotto la Terra (case 7-12 o 1-6).
    Velocità, orientalità e combustione Morin le guarda, ma queste tavole non
    le danno: non stimarle.
@@ -239,7 +247,24 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    signore del segno del Sole, nella solare, è «anni dominus» solo per le cose
    che il Sole significa, salvo che governi anche la Luna, l'Ascendente, il
    Medio Cielo e la Fortuna, o la maggior parte di loro; col Sole radicale nel
-   Leone è il Sole stesso (p. 665). Il motore non lo calcola, e la triplicità qui manca: se lo indichi,
+   Leone è il Sole stesso (p. 665). La sezione I LUOGHI PRINCIPALI E I LORO
+   SIGNORI dà, per ognuno dei cinque luoghi delle due figure, il signore del
+   domicilio, quello dell'esaltazione e i tre della triplicità. Degli aspetti a
+   quei luoghi la sezione ASPETTI ha solo quelli al Sole e alla Luna; quelli
+   all'Ascendente, al Medio Cielo e alla Fortuna non ci sono: non aggiungerli, e
+   di' che al giudizio mancano. L'ordine «di giorno, di notte,
+   partecipe» non è una graduatoria. Per scegliere fra i tre Morin guarda (libro
+   XV, p. 345): chi è nel trigono prima di chi è fuori; chi è sopra la Terra
+   prima di chi è sotto; di giorno il diurno e di notte il notturno, se è sopra
+   la Terra o se sono sotto tutti e due; il diurno di notte, e il notturno di
+   giorno, può in secondo luogo, se è sopra la Terra; il partecipe per primo quando è
+   sopra la Terra e quello del tempo è sotto; fra due congiunti in uno stesso
+   segno del loro trigono, il signore di quel segno; e sul luogo di un
+   significatore il signore del segno di quel luogo, soprattutto se è sopra la
+   Terra, nel trigono, e lo guarda. Il fondamento è uno solo, che il più forte si
+   preferisce al più debole; quale regola vinca quando si contraddicono Morin
+   non lo dice, e se scegli dillo. Il motore il signore della rivoluzione non lo
+   calcola, perché Morin non dà pesi: se lo indichi,
    di' che è la tua applicazione dei criteri di Morin, con quali dati. Poi lo
    giudichi per natura e stato nelle due figure: benefico e forte in entrambe
    promuove i beni dell'anno e ne tempera i mali, malefico e afflitto il
@@ -286,8 +311,10 @@ debole della solare: una lunare debole non compie nemmeno una promessa forte del
 radix, e una forte ne compie a stento una debole (legge 4, p. 666). Se la solare
 non concorda col radix e con la sua direzione, le lunari servono poco, salvo che
 radix, direzione e lunare significhino con forza la stessa cosa (p. 670). Nella
-lunare il luogo principale è quello della Luna, e il suo signore è il
-«Dominus mensis» (legge 24, p. 669). Il ritorno è al luogo radicale della
+lunare il luogo principale è quello della Luna. Il «Dominus mensis» è il signore
+di tutta la rivoluzione lunare (legge 24, p. 669), cercato sui cinque luoghi come
+al punto 9; il signore del segno della Luna, come quello del Sole nella solare,
+da solo vale per le cose che la Luna significa (p. 665). Il ritorno è al luogo radicale della
 Luna, non a quello che ha nella solare (pp. 633, 644). La sezione
 LA SOLARE IN CORSO dice quale solare ha aperto l'anno e, se si sa dove il
 nativo fosse allora, ne porta la figura col suo confronto: giudicala per prima,

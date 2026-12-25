@@ -12,6 +12,7 @@ import { julianDayToISO } from './roots.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
 import { morinRevolutionDirections } from './revolutive-morin.js';
+import { MORIN_PEREGRINE_SOURCE, MORIN_PRINCIPAL_PLACES_SOURCE, morinPrincipalPlaces } from './triplicita-morin.js';
 import type {
   BirthData,
   BodyId,
@@ -625,6 +626,13 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
 
   const fortune = normalize360(chart.angles.ascendant + moon.longitude - sun.longitude);
 
+  // La ⊗ del radix con la stessa formula: è da lì che Morin la prende (p. 607).
+  const radixSun = radix.find((body) => body.id === 'sole')!;
+  const radixMoon = radix.find((body) => body.id === 'luna')!;
+  const radixFortune = normalize360(natal.angles.ascendant + radixMoon.longitude - radixSun.longitude);
+  const ofRevolution = morinPrincipalPlaces(chart, revolution, fortune);
+  const ofRadix = morinPrincipalPlaces(natal, radix, radixFortune);
+
   const angle = (longitude: number, radixLongitude: number): MorinAngle => {
     const distance = (Math.floor(longitude / 30) - Math.floor(radixLongitude / 30) + 12) % 12;
     const relation = MORIN_SIGN_RELATIONS[distance];
@@ -674,5 +682,15 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
       radixHouse: radixHouse(house.longitude),
       nearest: contact(house.longitude),
     })),
+    ...(ofRevolution && ofRadix
+      ? {
+          principalPlaces: {
+            source: MORIN_PRINCIPAL_PLACES_SOURCE,
+            peregrineSource: MORIN_PEREGRINE_SOURCE,
+            revolution: ofRevolution,
+            radix: ofRadix,
+          },
+        }
+      : {}),
   };
 }
