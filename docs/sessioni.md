@@ -27,3 +27,6 @@ vecchie, in `docs/archivio/`:
   una solare debole. Leggi 5-8: trigono e quadrato fra gli Ascendenti non bastano senza lo stato dei signori. Legge 13:
   la casa è quella dello stesso numero nelle due figure. Legge 18: senza direzione il transito fa poco o niente. P. 608:
   il luogo radicale viene prima del pianeta mosso. Il sestile fra gli angoli Morin non lo nomina, e resta da scegliere.
+- **25 dicembre 2026, voce 93, le due scelte del proprietario.** La 0.72.0: la ⊗ entra fra i promittori delle primarie, col
+  corpo solo. Non nelle profezioni dirette, per la ragione dei Nodi: nelle tavole di pp. 723-725 (Ascendente, Medio Cielo,
+  Sole, Luna) la ⊗ a 1°44' ♍ sta oltre i 30° da tutti. Gli effetti ci sono per l'Ascendente (p. 665), non per il Medio Cielo.

@@ -3,6 +3,7 @@ import { computeNatalChart } from '../src/chart.js';
 import { computePrimaryDirections, primaryDirectionsOfYear } from '../src/direzioni.js';
 import { ChartError } from '../src/errors.js';
 import { degreeInSign, signedDifference, signOf } from '../src/math.js';
+import { lillyFortune } from '../src/promittori.js';
 import type { BirthData, BodyId, NatalChart, PrimaryDirection } from '../src/types.js';
 
 const at = (sign: number, degrees: number, minutes: number): number => sign * 30 + degrees + minutes / 60;
@@ -110,6 +111,29 @@ describe('le direzioni primarie di Lilly', () => {
     expect(Math.abs(primi(nodo.ascension) - primi(350 + 20 / 60))).toBeLessThanOrEqual(2);
     const suoi = direzioni.list.filter((d) => d.promittor.body?.startsWith('nodo'));
     expect(suoi.every((d) => d.promittor.kind === 'corpo')).toBe(true);
+  });
+
+  it('dirigono alla Parte di Fortuna dello speculum, 1°44\' ♍ (p. 509), col corpo solo', () => {
+    // Nel Mercante la ⊗ è oltre l'arco massimo dei due angoli: si prova il luogo, e che non entri.
+    const radix = mercanteDiLilly();
+    const di = (id: BodyId): number => radix.bodies.find((b) => b.id === id)!.longitude;
+    expect(primi(lillyFortune(radix.angles!.ascendant, di('luna'), di('sole')))).toBe(primi(at(5, 1, 44)));
+    expect(direzioni.list.some((d) => d.promittor.kind === 'fortuna')).toBe(false);
+  });
+
+  it('dirigono alla Parte di Fortuna senza inversione di notte (p. 144)', () => {
+    // Notte, Luna crescente: Asc + Luna − Sole sta davanti all'Ascendente, l'inversa dietro.
+    const notte = computeNatalChart({
+      date: '1968-03-05', time: '23:30', latitude: 40.85, longitude: 14.27, timezone: 'Europe/Rome',
+    });
+    expect(notte.sect).toBe('notturna');
+    const { list } = computePrimaryDirections(notte);
+    const fortune = list.filter((d) => d.promittor.kind === 'fortuna' && d.significator === 'ascendente');
+    expect(fortune).toHaveLength(1);
+    const di = (id: BodyId): number => notte.bodies.find((b) => b.id === id)!.longitude;
+    const attesa = notte.angles!.ascendant + di('luna') - di('sole');
+    expect(signedDifference(fortune[0]!.longitude, attesa)).toBeCloseTo(0, 9);
+    expect(fortune[0]!.promittor).toEqual({ kind: 'fortuna', label: 'Parte di Fortuna' });
   });
 
   it('rifanno le due direzioni dell\'Ascendente di p. 709, nelle tre misure del tempo', () => {

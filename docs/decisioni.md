@@ -92,7 +92,7 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   sotto la rivoluzione solare.
 - **Direzioni** (`direzioni.ts`, `promittori.ts`): le primarie di Lilly (Asc per oblique, MC per rette,
   p. 709; Sole e Luna no), solo dirette fino a 90°, quattro misure del tempo accanto (Tolomeo, Naibod,
-  Magini, Placido); promittori dello speculum coi corpi dei Nodi (0.70.0, il proprietario; non nelle
+  Magini, Placido); promittori dello speculum coi corpi dei Nodi (0.70.0) e la ⊗ (0.72.0, il proprietario; non nelle
   profezioni dirette) e senza latitudine, termini al grado dopo la fine del
   precedente; una cuspide si esclude se è l'angolo stesso, non per il numero (0.60.0). Oltre il circolo
   polare si dirigono i cardini della figura come sono, col Medio Cielo anche rovesciato, e un avviso lo dice
@@ -231,7 +231,7 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   Astrology pp. 652-741 con le pagine, cataloghi compresi (senza, il modello ricostruisce a memoria).
   Tavole sempre con la scuola di Lilly: tema, rivoluzione, con la solare le profezioni del giorno
   dopo il ritorno e, con l'ora, le direzioni dell'anno (quattro misure). Case quelle scelte, dette se
-  non regiomontano. ⊗ e stelle come promittori non calcolate, e niente date da loro. La lunare è
+  non regiomontano. Stelle come promittori non calcolate, e niente date da loro. La lunare è
   descrittiva. In MCP ruota e figura di Lilly allegate. Le case delle profezioni (voce 93, 0.65.0): Ascendente
   e Luna nelle case del radix (cap. CLXIX, p. 815); Medio Cielo, Sole, ⊗ e segno della seconda alla lettera,
   il segno radicale nella figura della profezione (capp. CLXX-CLXXI, «shall come to ascend»).

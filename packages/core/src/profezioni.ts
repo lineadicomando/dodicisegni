@@ -1,7 +1,7 @@
 import { NATAL_POINT_NAMES } from './constants.js';
 import { domicileLord } from './dignita.js';
 import { LILLY_PLANETS } from './dignita-lilly.js';
-import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
+import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyFortune, lillyPromittors } from './promittori.js';
 import { VALENS_PLANETS } from './dignita-valente.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
@@ -229,7 +229,7 @@ function lillyProfection(
   if (natal.angles && sun && moon) {
     // La Parte di Fortuna di Lilly è Asc + Luna − Sole di giorno e di notte
     // (p. 144); nella tavola del Mercante, p. 717, 1°44' ♍.
-    radix.push({ id: 'fortuna', longitude: normalize360(natal.angles.ascendant + moon.longitude - sun.longitude) });
+    radix.push({ id: 'fortuna', longitude: lillyFortune(natal.angles.ascendant, moon.longitude, sun.longitude) });
   }
 
   const points: ProfectedPoint[] = radix.map(({ id, longitude }) => {
@@ -320,7 +320,7 @@ export const LILLY_DIRECTIONS_SOURCE =
   "dell'anno profezionale, cioè dal ritorno del Sole (p. 716)";
 export const LILLY_DIRECTIONS_NOTE =
   `Promittori: ${LILLY_PROMITTORS_RULE}; i corpi e le cuspidi sono quelli della figura profezionale, i termini ` +
-  'stanno nello zodiaco. Non ci sono i Nodi, a cui nelle tavole di pp. 723-725 nessun luogo può arrivare, né ' +
+  'stanno nello zodiaco. Non ci sono i Nodi e la Parte di Fortuna, a cui nelle tavole di pp. 723-725 nessun luogo può arrivare, né ' +
   'le stelle fisse, che Lilly usa a p. 725 senza dire se si profettino. A p. ' +
   '723 i giorni dei termini di Giove, Marte e Saturno non tornano coi gradi che Lilly stesso stampa (13°, 20°, ' +
   '26° del Capricorno): qui valgono i gradi.';

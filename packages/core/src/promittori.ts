@@ -26,13 +26,14 @@ import type { BodyId, DirectionPromittor } from './types.js';
  * Nelle direzioni primarie ci sono anche i corpi dei Nodi, che stanno nello
  * speculum (p. 509) e a cui Lilly dirige (pp. 766 e 777): il corpo solo, perché
  * non gettano raggi (p. 511). Nelle profezioni dirette no: nelle tavole di pp.
- * 723-725 nessun luogo può arrivarci, e non dicono se Lilly li conti.
+ * 723-725 nessun luogo può arrivarci, e non dicono se Lilly li conti. Lo stesso
+ * vale per la Parte di Fortuna, nello speculum a 1°44' ♍ (p. 509): il corpo
+ * solo, con gli effetti per l'Ascendente (p. 665), e solo nelle primarie.
  *
- * Non ci sono altri promittori che Lilly ha: la Parte di Fortuna, che sta nello
- * speculum (p. 509) e di cui dà gli effetti (pp. 665, 687, 700); gli aspetti di
- * Keplero, fuori dallo speculum ma di uso frequente nelle direzioni (pp.
- * 511-514); i promittori con la latitudine e le stelle fisse, che con quelli di
- * Keplero stanno nelle tavole di pp. 765-780.
+ * Non ci sono altri promittori che Lilly ha: gli aspetti di Keplero, fuori
+ * dallo speculum ma di uso frequente nelle direzioni (pp. 511-514); i
+ * promittori con la latitudine e le stelle fisse, che con quelli di Keplero
+ * stanno nelle tavole di pp. 765-780.
  */
 export interface Promittor {
   promittor: DirectionPromittor;
@@ -49,11 +50,16 @@ export const LILLY_PROMITTORS_RULE =
   'i promittori dello speculum (pp. 509-511): i sette con gli aspetti tolemaici, i sinistri aggiunti e i ' +
   'destri tolti, l\'opposizione, antiscia e contrantiscia; l\'inizio dei termini di p. 104 al grado che segue ' +
   'la fine del termine prima, come Lilly li scrive e li calcola (pp. 510, 515, 709); le cuspidi; tutti senza ' +
-  'latitudine. Non ci sono la Parte di Fortuna, che sta nello speculum (p. 509), né gli aspetti di Keplero, i ' +
-  'promittori con latitudine e le stelle fisse, che Lilly usa nelle tavole delle direzioni (pp. 765-780)';
+  'latitudine. Non ci sono gli aspetti di Keplero, i promittori con latitudine e le stelle fisse, che Lilly usa ' +
+  'nelle tavole delle direzioni (pp. 765-780)';
 
 /** I Nodi, promittori delle sole direzioni primarie (pp. 509, 766, 777). */
 export const LILLY_NODES = ['nodo-nord', 'nodo-sud'] as const satisfies readonly BodyId[];
+
+/** La Parte di Fortuna di Lilly: Ascendente più Luna meno Sole, di giorno e di notte (p. 144). */
+export function lillyFortune(ascendant: number, moon: number, sun: number): number {
+  return normalize360(ascendant + moon - sun);
+}
 
 /**
  * Se una cuspide è l'angolo stesso che si dirige: allora non si incontra.
@@ -72,6 +78,7 @@ export function lillyPromittors(
   planets: ReadonlyArray<{ id: BodyId; name: string; longitude: number }>,
   cusps: ReadonlyArray<{ house: number; longitude: number }>,
   nodes: ReadonlyArray<{ id: BodyId; name: string; longitude: number }> = [],
+  fortune?: number,
 ): Promittor[] {
   const nome = (id: BodyId): string => planets.find((p) => p.id === id)?.name ?? id;
   const promittors: Promittor[] = [];
@@ -103,6 +110,11 @@ export function lillyPromittors(
   // I Nodi col corpo solo: non gettano raggi (p. 511).
   for (const { id: body, name, longitude } of nodes) {
     promittors.push({ promittor: { kind: 'corpo', body, label: name }, longitude });
+  }
+
+  // La Parte di Fortuna, anche lei col corpo solo (p. 509).
+  if (fortune !== undefined) {
+    promittors.push({ promittor: { kind: 'fortuna', label: 'Parte di Fortuna' }, longitude: fortune });
   }
 
   for (const [indice, sign] of ZODIAC_SIGNS.entries()) {

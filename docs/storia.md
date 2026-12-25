@@ -115,4 +115,5 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.72.0 | Le direzioni primarie di Lilly, anche quelle dell'anno di una rivoluzione, arrivano alla Parte di Fortuna (pp. 509, 665), un promittore di specie `fortuna`; le note e il prompt delle rivoluzioni lo dicono | 93 (aperta) |
 | 0.71.0 | Il prompt della rivoluzione di Morin rimette le condizioni delle leggi (1661, XXIII, pp. 607-608, 633, 645-646, 663-671): che cosa manca con una solare debole, trigono e quadrato fra gli Ascendenti che da soli non bastano, il confronto fra case dello stesso numero, il transito senza direzione che fa poco o niente; la fonte dei ritorni dice leggi 5-6, non 5-7 | 93 (aperta) |

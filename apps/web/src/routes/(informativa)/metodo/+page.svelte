@@ -503,9 +503,9 @@
   e dà solo quello che attribuisce a Tolomeo, l'Ascendente diretto per ascensioni oblique
   del luogo di nascita e il Medio Cielo per ascensioni rette (p. 709). Il sito fa questo e
   basta: Sole e Luna, che vorrebbero il circolo di posizione di Regiomontano, non si
-  dirigono. I promittori sono quelli del suo speculum (pp. 509-515), coi corpi dei Nodi e senza latitudine; mancano
-  la Parte di Fortuna, gli aspetti di Keplero e le stelle fisse, che Lilly ha
-  (pp. 509, 765-780). I termini cominciano al grado che Lilly scrive: Venere nello Scorpione a 15°, dopo il
+  dirigono. I promittori sono quelli del suo speculum (pp. 509-515), coi corpi dei Nodi e la Parte di Fortuna, e senza latitudine; mancano
+  gli aspetti di Keplero e le stelle fisse, che Lilly ha
+  (pp. 511-514, 765-780). I termini cominciano al grado che Lilly scrive: Venere nello Scorpione a 15°, dopo il
   termine di Giove che finisce a 14. Oltre il circolo polare, che Lilly non tratta, si
   dirigono i cardini della figura come sono, e un avviso dice quando il suo Medio Cielo è
   l'opposto di quello che culmina.

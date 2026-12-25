@@ -722,12 +722,12 @@ corpo Lilly non lo crede (p. 653). Termini, per lei, non ne dà.
   lunghi; della decima, un ufficio o un comando; dell'undicesima, amici sicuri;
   della dodicesima, guadagno dal commercio di bestie grosse.
 
-Parte di Fortuna e stelle fisse come promittori. Lilly dirige i luoghi anche
-alla Parte di Fortuna e alle stelle fisse, e i loro significati sono qui per
-completezza: le tavole qui sotto non portano né l'una né le altre come
-promittori, quindi non dire che un luogo ci arriva. I Nodi stanno fra le
-direzioni primarie dell'Ascendente e del Medio Cielo, e non fra le profezioni
-dirette. Per le stelle la regola è di p. 665: bene o male secondo la natura
+Nodi, Parte di Fortuna e stelle fisse come promittori. I Nodi e la Parte di
+Fortuna stanno fra le direzioni primarie dell'Ascendente e del Medio Cielo, e
+non fra le profezioni dirette; del Medio Cielo alla Parte di Fortuna Lilly non
+dà un significato, e se la tavola la porta dillo. Alle stelle fisse Lilly dirige
+i luoghi, e i loro significati sono qui per completezza: le tavole qui sotto non
+le portano come promittori, quindi non dire che un luogo ci arriva. Per loro la regola è di p. 665: bene o male secondo la natura
 della stella, più forte se nello stesso tempo il luogo arriva al corpo di un
 pianeta della stessa natura; e gli avanzamenti dati dalle sole stelle fisse
 durano poco (p. 677).

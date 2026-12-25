@@ -2963,7 +2963,8 @@ export interface LordOfYearDivision {
 
 /** Che cosa incontra un luogo profetto diretto. */
 export interface DirectionPromittor {
-  kind: 'corpo' | 'aspetto' | 'antiscion' | 'contrantiscion' | 'termine' | 'cuspide';
+  /** `fortuna`, la Parte di Fortuna, c'è solo nelle direzioni primarie. */
+  kind: 'corpo' | 'aspetto' | 'antiscion' | 'contrantiscion' | 'termine' | 'cuspide' | 'fortuna';
   /** Il pianeta, per corpi, aspetti, antiscia e termini; nelle direzioni primarie anche un Nodo, solo per `corpo`. */
   body?: BodyId;
   /** Per gli aspetti. */
