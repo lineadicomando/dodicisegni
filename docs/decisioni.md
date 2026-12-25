@@ -93,6 +93,10 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   pianeti una riga sola, e significatore è chi precede (chi sia il promittore lo decide il giudizio, p. 543). Le
   revolutive (XXIII, capp. XV-XVI) solo a un istante chiesto e solo dirette, come nei suoi esempi. Le stelle fisse, che ammette
   (p. 558), non ci sono.
+- **La solare in corso sotto la lunare di Morin** (voce 87, 0.83.0; XXIII.9, p. 634): il luogo del nativo al ritorno del
+  Sole **si chiede sempre** (scelta del proprietario, 25 dicembre 2026). Senza, la solare non si erige, né nel luogo di
+  nascita né in quello della lunare, e un avviso dice la data e che cosa manca. Le direzioni dell'anno, che dal
+  luogo non dipendono, ci sono comunque.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,
@@ -257,7 +261,7 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   due figure e niente di Lilly (né profezioni, né termini, né la sua ⊗, né la figura allegata);
   fra gli angoli solo le relazioni che le leggi 3 e 5-6 nominano, il sestile no (0.73.0, il proprietario);
   `RIVOLUZIONI_MORIN` giudica solare e lunare. Dalla 0.82.0 la solare porta le direzioni di Morin dell'anno, e il
-  documento ammette solo le date scritte nelle tavole; la lunare non le porta. Il resto dichiarato mancante è la voce 87.
+  documento ammette solo le date scritte nelle tavole; dalla 0.83.0 anche la lunare, con la solare in corso. Il resto dichiarato mancante è la voce 87.
 - **L'ora ignota** (voce 90, 0.61.0): ogni documento dice in LIMITI che cosa manca senza l'ora di nascita e
   che non si supplisce; quelli delle rivoluzioni nominano anche i punti che non si fanno e quelli che restano.
 - **Relazioni** (voce 76, 0.54.1): Tolomeo IV.5, Davison (*Synastry*, pp. 297-299) e Hand (pp.

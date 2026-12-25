@@ -83,3 +83,6 @@ vecchie, in `docs/archivio/`:
   Regiomontano; quello che costa è il circolo degli aspetti, che vuole la latitudine massima del pianeta dalle effemeridi.
   Tornano gli esempi di pp. 546-548, i raggi di Marte e, per le revolutive, Gustavo Adolfo; Venere entro 10', perché
   Morin arrotonda le tangenti. Un anno porta da 5 a 23 direzioni.
+- **25 dicembre 2026, voce 87, la solare in corso; la 0.83.0.** Il proprietario ha scelto di chiedere sempre dove il nativo fosse
+  al ritorno del Sole. La solare in corso è la stessa che si chiede da sola, e prima del primo ritorno non c'è. Nel sito il
+  luogo si chiede accanto al prompt, solo con la lunare e con Morin.

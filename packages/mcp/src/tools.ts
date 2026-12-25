@@ -872,7 +872,8 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione. Con ' +
         'school=morin, solo se chi scrive nomina Morin, al posto delle aggiunte di Lilly c\'è il confronto fra le ' +
         'due figure del libro XXIII e, con directions_date, dove sono arrivati per direzione i significatori ' +
-        'della rivoluzione e quali direzioni si compiono quel giorno (capp. XV-XVI).',
+        'della rivoluzione e quali direzioni si compiono quel giorno (capp. XV-XVI). La lunare di Morin si giudica con la solare in ' +
+        'corso: chiedi a chi scrive dove si trovava allora (solar_location_id).',
       inputSchema: {
         date: z
           .string()
@@ -961,6 +962,18 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
           .enum(['lilly', 'morin'])
           .optional()
           .describe('La scuola delle aggiunte. Default: lilly. Non sceglierla tu: morin solo se chi scrive lo nomina.'),
+        solar_location_id: z
+          .number()
+          .int()
+          .optional()
+          .describe(
+            'Solo con kind=lunare e school=morin: dove il nativo si trovava al ritorno del Sole che ha aperto ' +
+              "l'anno, da search_location. CHIEDILO sempre a chi scrive, non supporlo: senza, la risposta dice la data " +
+              'di quel ritorno e che la solare manca.',
+          ),
+        solar_latitude: z.number().min(-90).max(90).optional().describe('Alternativa a solar_location_id, con solar_longitude e solar_timezone.'),
+        solar_longitude: z.number().min(-180).max(180).optional().describe('Alternativa a solar_location_id, con solar_latitude e solar_timezone.'),
+        solar_timezone: z.string().optional().describe('Fuso IANA, con solar_latitude e solar_longitude.'),
         directions_date: z
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -1059,6 +1072,21 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
           request.from = args.from ?? currentMoment(timezone).date;
         }
         if (args.school) request.school = args.school;
+        const doveSolare = resolveObservation(
+          { location_id: args.solar_location_id, latitude: args.solar_latitude, longitude: args.solar_longitude },
+          context,
+          'la solare in corso resta fuori, e la risposta lo dice',
+          'solar_',
+        );
+        if ('error' in doveSolare) return fail(doveSolare.error);
+        if (doveSolare.place) {
+          if (args.kind !== 'lunare' || args.school !== 'morin') {
+            return fail('Il luogo della solare in corso vale con kind=lunare e school=morin.');
+          }
+          const suo = doveSolare.timezone ?? args.solar_timezone;
+          if (suo === undefined) return fail('Il luogo della solare vuole solar_timezone, oppure solar_location_id.');
+          request.solarPlace = { ...doveSolare.place, timezone: suo };
+        }
         if (args.directions_date !== undefined) {
           if (args.school !== 'morin') return fail('directions_date vale con school=morin.');
           request.directionsAt = {

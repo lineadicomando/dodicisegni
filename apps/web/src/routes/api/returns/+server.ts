@@ -10,7 +10,7 @@ import { error } from '@sveltejs/kit';
 import { placeLabel, readBirth, readChartOptions } from '#lib/server/birth.js';
 import { toHttpError } from '#lib/server/errors.js';
 import { readFormat, testo } from '#lib/server/formato.js';
-import { isHttpError, LUOGO_RITORNO, resolveOptionalPlace } from '#lib/server/place.js';
+import { isHttpError, LUOGO_RITORNO, LUOGO_SOLARE, resolveOptionalPlace } from '#lib/server/place.js';
 import type { RequestHandler } from './$types';
 
 /**
@@ -52,6 +52,13 @@ import type { RequestHandler } from './$types';
  *   facoltativa). Aggiunge `return.morin.directions`: i luoghi raggiunti dai
  *   significatori della rivoluzione e le direzioni che si compiono quel giorno
  *   (libro XXIII, capp. XV-XVI).
+ *
+ * - il luogo della solare in corso, solo con la lunare e `returnSchool=morin`:
+ *   `solarLocationId`, oppure `solarLatitude`, `solarLongitude` e
+ *   `solarTimezone`. Per Morin la lunare si giudica con la solare che ha aperto
+ *   l'anno (XXIII.9, p. 634), eretta dove il nativo si trovava allora. La
+ *   risposta porta `return.solarInForce`: anno, giorno e, col luogo, la figura;
+ *   senza, un avviso dice che manca.
  *
  * Senza l'ora di nascita l'istante è incerto di circa dodici ore: la figura
  * ha i corpi e nessuna casa, e le avvertenze lo dicono. La solare porta anche
@@ -132,6 +139,22 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
         });
       }
       request.from = from ?? currentMoment(timezone).date;
+    }
+
+    const solarPlace = resolveOptionalPlace(parameters, LUOGO_SOLARE);
+    if (solarPlace) {
+      const suo = solarPlace.timezone ?? parameters.get('solarTimezone');
+      if (!suo) {
+        throw error(400, 'Il luogo della solare vuole il suo fuso: "solarTimezone", oppure "solarLocationId".', {
+          code: 'LUOGO_INCOMPLETO',
+        });
+      }
+      if (kind !== 'lunare' || school !== 'morin') {
+        throw error(400, 'Il luogo della solare in corso vale con "kind=lunare" e "returnSchool=morin".', {
+          code: 'PARAMETRO_NON_VALIDO',
+        });
+      }
+      request.solarPlace = { latitude: solarPlace.latitude, longitude: solarPlace.longitude, timezone: suo };
     }
 
     const giorno = parameters.get('directionsOn');

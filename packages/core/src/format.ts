@@ -294,6 +294,15 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
   }
 
   if (ret.morin) lines.push('', ...morinLines(natal, ret.morin));
+  if (ret.solarInForce) {
+    const { date, source, return: solare } = ret.solarInForce;
+    lines.push(
+      '',
+      `LA SOLARE IN CORSO (${source})`,
+      `Il ritorno del Sole del ${istanteLocale(date)} apre l'anno in cui cade questa lunare.`,
+      ...(solare ? ['', formatReturnCompact({ ...natal, warnings: [] }, solare)] : ['La figura non c\'è: manca il luogo dove il nativo si trovava allora.']),
+    );
+  }
 
   lines.push(...warningLines([...ret.warnings, ...chart.warnings], natal.warnings));
   return lines.join('\n');

@@ -18,7 +18,7 @@
  * italiano con la pagina, perché un modello che non le avesse le
  * ricostruirebbe a memoria.
  *
- * **Le direzioni di Morin** (voce 87, libro XXII) ci sono con la solare: quelle
+ * **Le direzioni di Morin** (voce 87, libro XXII) ci sono con l'ora: quelle
  * della nascita che si compiono nell'anno, che per lui la solare deve
  * confermare. Le revolutive (XV, pp. 652-659) solo se la rivoluzione è chiesta
  * a un istante. Senza le une o le altre il documento vieta di dare date, e con
@@ -69,9 +69,9 @@ Le DIGNITÀ dicono domicilio, esaltazione, esilio e caduta, quelle che Morin
 usa (pp. 616, 665, 668); i termini e le facce non li usa, e la triplicità, che
 nomina (p. 664), qui non è calcolata: non assegnarla.
 
-Con la solare, se l'ora di nascita è nota, c'è in fondo la tavola DIREZIONI
-PRIMARIE (MORIN): le direzioni del radix che si compiono nell'anno che la
-solare apre (libro XXII). In ogni riga il primo termine è il significatore,
+Se l'ora di nascita è nota, c'è in fondo la tavola DIREZIONI PRIMARIE (MORIN):
+le direzioni del radix che si compiono nell'anno che la solare apre, o, con la
+lunare, nell'anno della solare in corso (libro XXII). In ogni riga il primo termine è il significatore,
 cioè la cosa della vita toccata, secondo la casa di cui è cuspide o la
 determinazione del pianeta nel radix; il secondo è il promittore, il pianeta
 che agisce, con il suo aspetto o antiscio (pp. 537-541). Fra due pianeti chi
@@ -288,10 +288,14 @@ non concorda col radix e con la sua direzione, le lunari servono poco, salvo che
 radix, direzione e lunare significhino con forza la stessa cosa (p. 670). Nella
 lunare il luogo principale è quello della Luna, e il suo signore è il
 «Dominus mensis» (legge 24, p. 669). Il ritorno è al luogo radicale della
-Luna, non a quello che ha nella solare (pp. 633, 644). La solare in corso non
-è in queste tavole, e nemmeno le direzioni del radix di quell'anno: di' che per
-Morin la lunare si legge con loro, e che vanno guardate insieme, senza
-inventarne i dati. Le quarte, le figure dei quadrati
+Luna, non a quello che ha nella solare (pp. 633, 644). La sezione
+LA SOLARE IN CORSO dice quale solare ha aperto l'anno e, se si sa dove il
+nativo fosse allora, ne porta la figura col suo confronto: giudicala per prima,
+coi punti qui sopra e con le direzioni dell'anno, e poi guarda che cosa la
+lunare ne mette in atto in questo mese. Se la sezione dice che la figura non
+c'è, chiedi a chi legge dove si trovava in quel giorno, di' che senza quella
+solare il giudizio della lunare resta a metà, e non inventarne i dati. Se la
+sezione manca, il Sole non è ancora tornato una prima volta e vale il radix. Le quarte, le figure dei quadrati
 del Sole e della Luna, Morin conclude che si possono fare, ma per lui chi si
 contenta delle due rivoluzioni trova nel giudicare meno confusione e più verità
 (cap. XI, p. 645): qui non ci sono.

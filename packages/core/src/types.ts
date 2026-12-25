@@ -2747,6 +2747,13 @@ export interface ReturnRequest {
    * vogliono le direzioni revolutive (`MorinReturn.directions`).
    */
   directionsAt?: LocalMoment;
+  /**
+   * Solo con la lunare e `school: 'morin'`: dove il nativo si trovava al
+   * ritorno del Sole che ha aperto l'anno in corso. Per Morin la lunare si
+   * giudica con quella solare (XXIII.9, p. 634), eretta là. Omesso, la solare
+   * non c'è e un avviso dice quale luogo manca: non se ne suppone uno.
+   */
+  solarPlace?: Place & { timezone: string };
 }
 
 /** La scuola che giudica un ritorno: Lilly (Christian Astrology) o Morin (Astrologia Gallica). */
@@ -2856,6 +2863,14 @@ export interface PlanetReturn {
  */
 export interface ReturnChart {
   kind: ReturnKind;
+  /**
+   * Solo con la lunare di Morin e l'ora di nascita: la solare che ha aperto
+   * l'anno in cui la lunare cade (XXIII.9, p. 634). `date` è il ritorno nel
+   * fuso di nascita, per chiedere dove il nativo fosse allora; `return` la
+   * figura, solo se la richiesta dà quel luogo. Manca prima del primo ritorno
+   * del Sole.
+   */
+  solarInForce?: { year: number; date: string; source: string; return?: ReturnChart };
   body: 'sole' | 'luna';
   /** La scuola del ritorno, con la pagina. */
   source: string;

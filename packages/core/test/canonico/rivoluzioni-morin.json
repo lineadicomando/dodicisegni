@@ -2005,7 +2005,9 @@
         }
       }
     },
-    "warnings": [],
+    "warnings": [
+      "Per Morin la lunare si giudica con la solare in corso, quella del 2026-03-12 (XXIII.9, p. 634): non c'è perché non è detto dove il nativo si trovasse allora."
+    ],
     "morin": {
       "source": "Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe",
       "partOfFortune": {
@@ -2340,6 +2342,11 @@
           }
         }
       ]
+    },
+    "solarInForce": {
+      "year": 2026,
+      "date": "2026-03-12T16:07+01:00",
+      "source": "Morin, Astrologia Gallica (1661), XXIII.9, p. 634: la lunare attua le cause del radix e della rivoluzione del Sole; la figura nel luogo dove il nativo si trova al ritorno, XXIII.4, p. 600"
     }
   }
 }

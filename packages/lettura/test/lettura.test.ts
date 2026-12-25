@@ -699,7 +699,8 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).toContain('LA RIVOLUZIONE LUNARE');
     expect(testo).toContain('(cap. IX, p. 634)');
     expect(testo).toContain('«Dominus mensis»');
-    expect(testo).toContain('La solare in corso non è in queste tavole');
+    expect(testo).toContain('LA SOLARE IN CORSO dice quale solare ha aperto l\'anno');
+    expect(testo).toContain('chiedi a chi legge dove si trovava in quel giorno');
   });
 
   it('tiene le condizioni delle leggi, rilette sull\'immagine (voce 93)', () => {
@@ -786,15 +787,17 @@ describe('i collegamenti di una rivoluzione', () => {
     );
   });
 
-  it('con la solare di Morin dicono che la rotta non dà le direzioni della nascita', () => {
-    const parametri = new URLSearchParams(`${base}&kind=solare&year=2026&returnSchool=morin`);
-    expect(bloccoCollegamenti(collegamentiRivoluzione('https://esempio.it', parametri, 'x'))).toContain(
-      'Il tema natale e la rivoluzione, senza le direzioni della nascita, in JSON',
-    );
+  it('con Morin dicono che la rotta non dà le direzioni della nascita', () => {
+    for (const quale of ['kind=solare&year=2026', 'kind=lunare&from=2026-12-01']) {
+      const parametri = new URLSearchParams(`${base}&${quale}&returnSchool=morin`);
+      expect(bloccoCollegamenti(collegamentiRivoluzione('https://esempio.it', parametri, 'x')), quale).toContain(
+        'Il tema natale e la rivoluzione, senza le direzioni della nascita, in JSON',
+      );
+    }
   });
 
   it('dicono «gli stessi dati» dove la rotta li dà tutti: con la lunare', () => {
-    for (const quale of ['kind=lunare&from=2026-12-01&returnSchool=morin', 'kind=lunare&from=2026-12-01']) {
+    for (const quale of ['kind=lunare&from=2026-12-01']) {
       const url = `https://esempio.it/api/returns?${base}&${quale}`;
       const collegamenti = collegamentiRivoluzione('https://esempio.it', new URLSearchParams(`${base}&${quale}`), 'x');
       expect(bloccoCollegamenti(collegamenti), quale).toContain(`Gli stessi dati, in JSON: ${url}`);

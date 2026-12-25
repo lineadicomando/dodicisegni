@@ -2,16 +2,13 @@
 
 **Priorità bassa. Aperta l'11 dicembre 2026**, il secondo tempo della voce 84. **Fatti i punti 1 e 2 nella 0.82.0**
 (25 dicembre 2026): le direzioni della nascita (libro XXII) e quelle della rivoluzione (XXIII, capp. XV-XVI), su CLI, web,
-MCP e prompt; le scelte in `docs/decisioni.md`, la fonte in `trascrizioni.md`, sezione *Le direzioni*. Restano gli altri,
+MCP e prompt. **Fatto il 5**, la solare in corso sotto la lunare, nella 0.83.0, col luogo chiesto sempre. Le scelte in `docs/decisioni.md`, la fonte in `trascrizioni.md`, sezione *Le direzioni*. Restano gli altri,
 coi loro numeri:
 
 3. **I governatori della triplicità di Morin**, che il signore della rivoluzione chiede (p. 664): da
    cercare nei libri sulle dignità.
 4. **Gli aspetti minori**: negli esempi Morin usa quintile e dodecile (cap. X); la sua dottrina degli
    aspetti è in un altro libro, da leggere prima di aggiungerli al «più vicino».
-5. **La solare in corso sotto la lunare**: per Morin la lunare si legge con lei (cap. IX, p. 634);
-   il prompt della lunare potrebbe portarla, con le direzioni della nascita di quell'anno. **Da chiedere al
-   proprietario**: dove si erige quella solare, se il luogo del nativo al suo ritorno non è dato.
 6. **Le significazioni delle case** secondo Morin: il libro XXIII le dà per note, e un modello che
    legge il prompt le aggiunge da sé (lo dichiara: lettura di prova dell'11 dicembre). Stanno in un
    altro libro di *Astrologia Gallica*, da cercare e riassumere con le pagine.

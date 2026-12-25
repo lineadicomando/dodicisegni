@@ -579,20 +579,25 @@ export async function fetchTavoleRivoluzione(
   quadro: URLSearchParams,
   giorno: string | null,
   scuola: ScuolaRivoluzione = 'lilly',
+  luogoSolare: Location | null = null,
 ): Promise<TavoleRivoluzione> {
-  const rivoluzione = parametriDellaLettura(quadro, scuola);
+  const rivoluzione = parametriDellaLettura(quadro, scuola, luogoSolare);
   if (scuola === 'morin') {
     // Morin: il tema, la rivoluzione col suo confronto e, con la solare e
     // l'ora, le sue direzioni dell'anno; niente profezioni né direzioni di Lilly.
     const natale = new URLSearchParams(rivoluzione);
-    for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone', 'returnSchool', 'directionsOn', 'directionsTime']) {
+    for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone', 'returnSchool', 'directionsOn', 'directionsTime', 'solarLocationId']) {
       natale.delete(nome);
     }
-    const anno = rivoluzione.get('year');
+    // La lunare si giudica con la solare in corso: l'anno lo dice la risposta.
+    const conOra = Boolean(natale.get('time'));
+    const anno =
+      rivoluzione.get('year') ??
+      (conOra ? String((await fetchReturns(rivoluzione)).return.solarInForce?.year ?? '') : null);
     const [tema, figura, direzioni] = await Promise.all([
       fetchChartCompact(natale),
       fetchReturnsCompact(rivoluzione),
-      anno && natale.get('time') ? fetchDirectionsCompact(morinDirectionParameters(natale, anno)) : undefined,
+      anno && conOra ? fetchDirectionsCompact(morinDirectionParameters(natale, anno)) : undefined,
     ]);
     return { natale: tema, rivoluzione: figura, ...(direzioni === undefined ? {} : { direzioni }) };
   }
@@ -626,13 +631,19 @@ export async function fetchDirectionsCompact(parameters: URLSearchParams): Promi
 /**
  * I parametri di una rivoluzione per il prompt: con Lilly le sue dignità; con
  * Morin il suo confronto e le sole dignità comuni, quelle che usa (XXIII.17-18).
- * Vedi `fetchTavoleRivoluzione`.
+ * `luogoSolare`: dove il nativo era alla solare in corso, solo con la lunare di
+ * Morin. Vedi `fetchTavoleRivoluzione`.
  */
-export function parametriDellaLettura(quadro: URLSearchParams, scuola: ScuolaRivoluzione = 'lilly'): URLSearchParams {
+export function parametriDellaLettura(
+  quadro: URLSearchParams,
+  scuola: ScuolaRivoluzione = 'lilly',
+  luogoSolare: Location | null = null,
+): URLSearchParams {
   const parametri = new URLSearchParams(quadro);
   if (scuola === 'morin') {
     parametri.delete('dignitySchool');
     parametri.set('returnSchool', 'morin');
+    if (luogoSolare && parametri.get('kind') === 'lunare') parametri.set('solarLocationId', String(luogoSolare.id));
   } else {
     parametri.set('dignitySchool', 'lilly');
   }

@@ -239,8 +239,8 @@ export interface TavoleRivoluzione {
   profezioni?: string;
   /**
    * Le direzioni primarie dell'anno, della scuola che giudica: con Lilly di
-   * Ascendente e Medio Cielo, con Morin quelle del libro XXII. Solo con la
-   * solare e con l'ora di nascita, che le direzioni vogliono.
+   * Ascendente e Medio Cielo, con Morin quelle del libro XXII. Con la
+   * lunare solo Morin, per la solare in corso; sempre con l'ora di nascita.
    */
   direzioni?: string;
 }

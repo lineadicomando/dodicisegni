@@ -141,6 +141,9 @@
   ]);
 
   /** Vedi la pagina dei transiti: le risposte non tornano nell'ordine in cui sono partite. */
+  /** Dove il nativo era alla solare in corso: serve al prompt della lunare di Morin. */
+  let solarLocation = $state<Location | null>(null);
+
   let ultima = 0;
   let mostrati = $state<URLSearchParams | null>(null);
 
@@ -188,6 +191,9 @@
 
       const presenza = Number(parametri.get('returnLocationId'));
       if (Number.isInteger(presenza) && presenza > 0) returnLocation = await fetchLocation(presenza);
+
+      const solare = Number(parametri.get('solarLocationId'));
+      if (Number.isInteger(solare) && solare > 0) solarLocation = await fetchLocation(solare);
 
       if (await calcola()) aperto = false;
     })();
@@ -488,10 +494,26 @@
         {#if mostrati && !figuraRitorno.ayanamsa}
           {@const p = mostrati}
           {@const giorno = giornoProfezioni}
+          <!-- Morin giudica la lunare con la solare in corso, eretta dove il
+               nativo si trovava allora: il luogo si chiede, non si suppone. -->
+          {#if ret.kind === 'lunare' && scuolaLettura === 'morin' && chart.angles}
+            <div class="luogo-solare">
+              <LocationSearch
+                selected={solarLocation}
+                onselect={(location) => (solarLocation = location)}
+                label="Per il prompt di Morin: dov'era il nativo all'ultimo ritorno del Sole, intorno al compleanno"
+                id="luogo-solare"
+              />
+              <p class="nota">
+                Morin giudica la lunare insieme alla solare in corso. Senza questo luogo il prompt non la porta,
+                e lo dice.
+              </p>
+            </div>
+          {/if}
           <StrumentiLettura
             bind:scuola={scuolaLettura}
-            rivoluzione={(scuola) => fetchTavoleRivoluzione(p, giorno, scuola)}
-            collegamenti={(origine, scuola) => collegamentiRivoluzione(origine, parametriDellaLettura(p, scuola))}
+            rivoluzione={(scuola) => fetchTavoleRivoluzione(p, giorno, scuola, solarLocation)}
+            collegamenti={(origine, scuola) => collegamentiRivoluzione(origine, parametriDellaLettura(p, scuola, solarLocation))}
           />
         {/if}
 
@@ -572,6 +594,10 @@
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     gap: 0.5rem 1.25rem;
     align-items: end;
+  }
+
+  .luogo-solare {
+    margin-bottom: 1rem;
   }
 
   .luogo-ritorno .nota {

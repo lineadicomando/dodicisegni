@@ -8,6 +8,7 @@ import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris, type EphemerisContext } from './ephemeris.js';
 import { houseOf } from './houses.js';
 import { degreeInSign, normalize360, signedDifference, signOf } from './math.js';
+import { julianDayToISO } from './roots.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
 import { morinRevolutionDirections } from './revolutive-morin.js';
@@ -57,6 +58,10 @@ import type {
 
 export const SOLAR_RETURN_SOURCE =
   'Lilly, Christian Astrology (1647), cap. CLXXII, pp. 734-736';
+/** La lunare attua le cause della radice e della solare, ovunque il nativo sia. */
+const SOLAR_IN_FORCE_SOURCE =
+  "Morin, Astrologia Gallica (1661), XXIII.9, p. 634: la lunare attua le cause del radix e della rivoluzione del Sole; " +
+  'la figura nel luogo dove il nativo si trova al ritorno, XXIII.4, p. 600';
 export const LUNAR_RETURN_SOURCE =
   'Morin, Astrologia Gallica (1661), libro XXIII, cap. 9, p. 634';
 export const SIDEREAL_RETURN_SOURCE =
@@ -167,6 +172,10 @@ export function computeReturn(
     throw new ChartError('DATA_NON_VALIDA', 'Le direzioni di una rivoluzione sono di Morin: vogliono la scuola morin.');
   }
 
+  if (request.solarPlace && (school !== 'morin' || kind !== 'lunare')) {
+    throw new ChartError('DATA_NON_VALIDA', 'Il luogo della solare in corso vale con la rivoluzione lunare di Morin.');
+  }
+
   const place = returnPlace(natal, request.place, zodiac);
   const context =
     zodiac === 'siderale'
@@ -220,6 +229,18 @@ export function computeReturn(
     const morin = morinComparison(natal, chart);
     if (morin) {
       result.morin = morin;
+      if (kind === 'lunare') {
+        const inCorso = solarInForce(natal, julianDay, request.solarPlace, options, context);
+        if (inCorso) {
+          result.solarInForce = inCorso;
+          if (!inCorso.return) {
+            warnings.push(
+              `Per Morin la lunare si giudica con la solare in corso, quella del ${inCorso.date.slice(0, 10)} (XXIII.9, p. 634): ` +
+                "non c'è perché non è detto dove il nativo si trovasse allora.",
+            );
+          }
+        }
+      }
       if (request.directionsAt) {
         const fine =
           kind === 'solare'
@@ -227,6 +248,8 @@ export function computeReturn(
             : converge('luna', radical.longitude, julianDay + SIDEREAL_MONTH, context);
         morin.directions = morinRevolutionDirections(natal, chart, kind, request.directionsAt, fine, context);
       }
+    } else if (request.solarPlace) {
+      throw new ChartError('ORA_NON_VALIDA', "La solare in corso vuole l'ora di nascita.");
     } else if (request.directionsAt) {
       throw new ChartError('ORA_NON_VALIDA', "Le direzioni della rivoluzione vogliono l'ora di nascita.");
     }
@@ -292,6 +315,33 @@ function returnPlace(natal: NatalChart, presence: ReturnRequest['place'], zodiac
     timezone: presence.timezone,
     convention: 'presenza',
     source: source('presenza'),
+  };
+}
+
+/**
+ * La solare che ha aperto l'anno in cui cade una lunare di Morin, col suo
+ * confronto se si sa dove il nativo fosse allora. Prima del primo ritorno del
+ * Sole non ce n'è una: vale il radix.
+ */
+function solarInForce(
+  natal: NatalChart,
+  moonReturn: number,
+  place: ReturnRequest['solarPlace'],
+  options: ChartOptions,
+  context: EphemerisContext,
+): ReturnChart['solarInForce'] {
+  const sun = natal.bodies.find((body) => body.id === 'sole');
+  if (!sun) return undefined;
+  let years = Math.floor((moonReturn - natal.time.julianDayUT) / TROPICAL_YEAR) + 1;
+  let start = solarReturnAfter(natal, sun.longitude, years, context);
+  while (years > 0 && start > moonReturn) start = solarReturnAfter(natal, sun.longitude, --years, context);
+  if (years === 0) return undefined;
+  const year = Number(natal.input.date.slice(0, 4)) + years;
+  return {
+    year,
+    date: julianDayToISO(start, natal.input.timezone),
+    source: SOLAR_IN_FORCE_SOURCE,
+    ...(place ? { return: computeReturn(natal, { kind: 'solare', year, place, school: 'morin' }, options) } : {}),
   };
 }
 

@@ -109,6 +109,10 @@ describe('/api/returns', () => {
     };
     expect(lunare.return.morin?.partOfFortune.source).toContain('Morin');
     const compatta = await chiama(`${NATO}&kind=solare&year=2026&returnSchool=morin&format=compact`).risposta.text();
+    const conSolare = (await chiama(
+      `${NATO}&kind=lunare&from=2026-07-01&returnSchool=morin&solarLatitude=41.9&solarLongitude=12.5&solarTimezone=Europe/Rome`,
+    ).risposta.json()) as { return: ReturnChart };
+    expect(conSolare.return.solarInForce?.return?.kind).toBe('solare');
     const giorno = await chiama(
       `${NATO}&kind=solare&year=2026&returnSchool=morin&directionsOn=2026-12-25&directionsTime=12:00&format=compact`,
     ).risposta.text();
@@ -139,6 +143,8 @@ describe('/api/returns', () => {
     ['&kind=solare&zodiac=siderale&ayanamsa=lahiri', 'AYANAMSA_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&returnSchool=morin', 'ZODIACO_NON_TROPICALE'],
     ['&kind=solare&year=2026&directionsOn=2026-12-25', 'PARAMETRO_NON_VALIDO'],
+    ['&kind=lunare&returnSchool=morin&solarLatitude=41.9&solarLongitude=12.5', 'LUOGO_INCOMPLETO'],
+    ['&kind=lunare&solarLatitude=41.9&solarLongitude=12.5&solarTimezone=Europe/Rome', 'PARAMETRO_NON_VALIDO'],
     ['&kind=solare&year=2026&returnSchool=morin&directionsTime=12:00', 'PARAMETRO_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&returnSchool=lilly', 'ZODIACO_NON_TROPICALE'],
     ['&kind=solare&zodiac=siderale&dignitySchool=lilly', 'ZODIACO_NON_TROPICALE'],

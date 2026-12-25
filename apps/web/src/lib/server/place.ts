@@ -42,6 +42,13 @@ export const LUOGO_RITORNO: PlaceFields = {
   longitude: 'returnLongitude',
 };
 
+/** Dove il nativo si trovava al ritorno del Sole che ha aperto l'anno: la lunare di Morin su `/api/returns`. */
+export const LUOGO_SOLARE: PlaceFields = {
+  locationId: 'solarLocationId',
+  latitude: 'solarLatitude',
+  longitude: 'solarLongitude',
+};
+
 /** Il luogo di nascita della seconda persona: `/api/composite`. */
 export const LUOGO_PARTNER: PlaceFields = {
   locationId: 'partnerLocationId',

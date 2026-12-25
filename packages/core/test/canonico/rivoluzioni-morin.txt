@@ -264,5 +264,10 @@ LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)
 11. nella casa  9 del radix | più vicino: Giove trigono +0°17'
 12. nella casa 11 del radix | più vicino: Saturno sestile -3°32'
 
+LA SOLARE IN CORSO (Morin, Astrologia Gallica (1661), XXIII.9, p. 634: la lunare attua le cause del radix e della rivoluzione del Sole; la figura nel luogo dove il nativo si trova al ritorno, XXIII.4, p. 600)
+Il ritorno del Sole del 2026-03-12 16:07 apre l'anno in cui cade questa lunare.
+La figura non c'è: manca il luogo dove il nativo si trovava allora.
+
 AVVERTENZE
+- Per Morin la lunare si giudica con la solare in corso, quella del 2026-03-12 (XXIII.9, p. 634): non c'è perché non è detto dove il nativo si trovasse allora.
 - File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.

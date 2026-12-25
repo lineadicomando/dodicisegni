@@ -388,6 +388,11 @@ Rivoluzioni
                         confronto col radix delle sue leggi (le case delle due
                         figure, gli angoli, i luoghi e gli aspetti radicali più
                         vicini, i dispositori, la sua Fortuna) e niente di Lilly
+  --solare-lat, --solare-lon, --solare-tz
+                        Con --rivoluzione lunare e --scuola morin: dove il nativo
+                        si trovava al ritorno del Sole che ha aperto l'anno. Dà
+                        anche quella solare, con cui Morin giudica la lunare (p.
+                        634); senza, un avviso dice la data e che manca
   --direzioni-al <istante>
                         Con --rivoluzione e --scuola morin: YYYY-MM-DD, oppure
                         YYYY-MM-DDTHH:mm, nel fuso del luogo della figura. Dove
@@ -710,6 +715,9 @@ function main(argv: string[]): number {
       'presenza-lat': { type: 'string' },
       'presenza-lon': { type: 'string' },
       'presenza-tz': { type: 'string' },
+      'solare-lat': { type: 'string' },
+      'solare-lon': { type: 'string' },
+      'solare-tz': { type: 'string' },
       scuola: { type: 'string' },
       'direzioni-al': { type: 'string' },
     },
@@ -1138,7 +1146,7 @@ function main(argv: string[]): number {
       return 2;
     }
   } else {
-    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz', 'scuola', 'direzioni-al'] as const).filter(
+    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz', 'solare-lat', 'solare-lon', 'solare-tz', 'scuola', 'direzioni-al'] as const).filter(
       (key) => values[key] && !(values.direzioni && (key === 'anno' || key === 'scuola')),
     );
     if (orfane.length > 0) {
@@ -1840,6 +1848,9 @@ function printReturn(
     'presenza-lat'?: string | undefined;
     'presenza-lon'?: string | undefined;
     'presenza-tz'?: string | undefined;
+    'solare-lat'?: string | undefined;
+    'solare-lon'?: string | undefined;
+    'solare-tz'?: string | undefined;
     scuola?: string | undefined;
     'direzioni-al'?: string | undefined;
     json?: boolean | undefined;
@@ -1895,6 +1906,21 @@ function printReturn(
     request.from = values.on ?? currentMoment(timezone).date;
   }
 
+  const solare = (['solare-lat', 'solare-lon', 'solare-tz'] as const).filter((key) => values[key]);
+  if (solare.length > 0) {
+    if (!morin || kind !== 'lunare' || solare.length < 3) {
+      process.stderr.write(
+        '--solare-lat, --solare-lon e --solare-tz vanno insieme, con --rivoluzione lunare e --scuola morin.\n',
+      );
+      return 2;
+    }
+    request.solarPlace = {
+      latitude: Number(values['solare-lat']),
+      longitude: Number(values['solare-lon']),
+      timezone: values['solare-tz'] as string,
+    };
+  }
+
   const istante = values['direzioni-al'];
   if (istante !== undefined) {
     const letto = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?$/.exec(istante);
@@ -1934,6 +1960,11 @@ function printReturn(
         parametri.set('returnLongitude', String(place.longitude));
         parametri.set('returnTimezone', place.timezone);
       }
+      if (request.solarPlace) {
+        parametri.set('solarLatitude', String(request.solarPlace.latitude));
+        parametri.set('solarLongitude', String(request.solarPlace.longitude));
+        parametri.set('solarTimezone', request.solarPlace.timezone);
+      }
       const collegamenti = collegamentiRivoluzione(values.origine, parametri, VERSION);
       if (collegamenti) opzioni.collegamenti = collegamenti;
     }
@@ -1954,10 +1985,12 @@ function printReturn(
         );
       }
     }
-    if (kind === 'solare' && morin && natal.angles && natal.houses.length === 12 && request.year !== undefined) {
+    // Con la lunare, le direzioni dell'anno della solare in corso.
+    const annoDiMorin = morin && ret.morin ? (request.year ?? ret.solarInForce?.year) : undefined;
+    if (annoDiMorin !== undefined) {
       tavole.direzioni = formatMorinDirectionsCompact(
         natal,
-        computeMorinDirections(natal, request.year, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
+        computeMorinDirections(natal, annoDiMorin, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
       );
     }
     process.stdout.write(letturaRivoluzioneDaIncollare(tavole, { ...opzioni, ...(morin ? { scuola: 'morin' as const } : {}) }));

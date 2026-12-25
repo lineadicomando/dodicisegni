@@ -205,13 +205,12 @@ export function collegamentiRivoluzione(
   const conPagina = parametri.has('locationId') && !parametri.has('partOfFortuneFormula');
   const dati = indirizzo(origine, '/api/returns', parametri);
   const morin = parametri.get('returnSchool') === 'morin';
-  // Con Morin la solare porta anche le sue direzioni, che senza l'ora non ci sono.
-  const oltre =
-    parametri.get('kind') !== 'solare'
-      ? null
-      : morin
-        ? parametri.get('time') && 'le direzioni della nascita'
-        : 'le profezioni e le direzioni';
+  // Con Morin il prompt porta anche le sue direzioni, che senza l'ora non ci sono.
+  const oltre = morin
+    ? parametri.get('time') && 'le direzioni della nascita'
+    : parametri.get('kind') === 'solare'
+      ? 'le profezioni e le direzioni'
+      : null;
   return {
     versione,
     ...(conPagina ? { pagina: indirizzo(origine, '/rivoluzioni', parametri) } : {}),

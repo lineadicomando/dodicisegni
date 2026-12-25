@@ -634,6 +634,20 @@ describe('superficie MCP', () => {
     expect(testo).toContain('- La figura di Lilly: allegata a questo messaggio');
     expect(testo).toContain('- La linea del corso: allegata a questo messaggio');
 
+    const conSolare = await client.getPrompt({
+      name: 'lettura_rivoluzione',
+      arguments: {
+        date: '1968-03-12',
+        time: '14:30',
+        location_id: String(ROMA_ID),
+        kind: 'lunare',
+        from: '2026-12-01',
+        school: 'morin',
+        solar_location_id: String(ROMA_ID),
+      },
+    });
+    const conTesto = testoDi(conSolare.messages[0]?.content);
+    expect(conTesto.indexOf('RIVOLUZIONE SOLARE —')).toBeGreaterThan(conTesto.indexOf('LA SOLARE IN CORSO ('));
     const sbagliata = await client.getPrompt({
       name: 'lettura_oraria',
       arguments: { domanda: 'Otterrò il lavoro?', casa: '13', location_id: String(ROMA_ID) },
@@ -711,7 +725,8 @@ describe('superficie MCP', () => {
       expect(testo).not.toContain('CONDIZIONI (LILLY)');
       expect(testo).not.toContain('FORTUNA DI LILLY');
       expect(testo).not.toContain("DIREZIONI PRIMARIE DELL'ANNO (LILLY)");
-      expect(testo.includes('DIREZIONI PRIMARIE (MORIN) —')).toBe(kind === 'solare');
+      expect(testo).toContain('DIREZIONI PRIMARIE (MORIN) —');
+      expect(testo.includes('La figura non c\'è: manca il luogo')).toBe(kind === 'lunare');
       expect(allegati(result)).toHaveLength(1);
     }
     const sbagliata = await client.getPrompt({
@@ -1578,6 +1593,7 @@ describe('compute_primary_directions', () => {
     expect(testo).toContain('IL CONFRONTO DI MORIN');
     expect(testo).toContain('Al 2026-12-25 12:00');
     expect((await chiama({ directions_date: '2026-12-25' })).isError).toBe(true);
+    expect((await chiama({ school: 'morin', solar_location_id: ROMA_ID })).isError).toBe(true);
     expect((await chiama({ school: 'morin', directions_time: '12:00' })).isError).toBe(true);
   });
 

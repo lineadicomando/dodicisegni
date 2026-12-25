@@ -221,6 +221,11 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   }),
   'direzioni-morin': () => ({
     'Napoli 1968, anno 2026': computeMorinDirections(computeNatalChart(NAPOLI, E), 2026, E),
+    'la solare in corso sotto la lunare, a Roma': computeReturn(
+      computeNatalChart(NAPOLI, E),
+      { kind: 'lunare', from: '2026-10-20', school: 'morin', solarPlace: { ...ROMA, timezone: 'Europe/Rome' } },
+      E,
+    ).solarInForce,
     'direzioni della solare 2026 al 25 dicembre': direzioniDellaRivoluzione().morin?.directions,
   }),
   placido: () => {

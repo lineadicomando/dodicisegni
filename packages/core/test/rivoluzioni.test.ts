@@ -217,6 +217,44 @@ describe('il Mercante di Lilly', () => {
   });
 });
 
+describe('la solare in corso sotto la lunare di Morin (voce 87, XXIII.9)', () => {
+  const natal = () => computeNatalChart(NAPOLI, { ephemerisPath: NO_EPHE_DIR });
+  const lunare = (from: string, altro = {}) =>
+    computeReturn(natal(), { kind: 'lunare', from, school: 'morin', ...altro }, { ephemerisPath: NO_EPHE_DIR });
+  const solarPlace = { latitude: 41.9, longitude: 12.5, timezone: 'Europe/Rome' };
+
+  it('è quella che precede la lunare, prima e dopo il compleanno', () => {
+    expect(lunare('2026-10-20').solarInForce).toMatchObject({ year: 2026 });
+    expect(lunare('2026-01-10').solarInForce).toMatchObject({ year: 2025 });
+    for (const from of ['2026-02-10', '2026-02-24', '2026-03-05', '2026-03-13']) {
+      const ret = lunare(from);
+      const inizio = Date.parse(ret.solarInForce!.date);
+      const luna = Date.parse(ret.chart.time.utc);
+      expect(inizio, from).toBeLessThanOrEqual(luna);
+      expect(luna - inizio, from).toBeLessThan(367 * 86_400_000);
+    }
+  });
+
+  it('senza il luogo dice la data e che manca, e non ne suppone uno', () => {
+    const ret = lunare('2026-10-20');
+    expect(ret.solarInForce?.return).toBeUndefined();
+    expect(ret.warnings.join(' ')).toContain('non è detto dove il nativo si trovasse allora');
+  });
+
+  it('col luogo dà la stessa solare che si chiede da sola', () => {
+    const ret = lunare('2026-10-20', { solarPlace });
+    const sola = computeReturn(natal(), { kind: 'solare', year: 2026, place: solarPlace, school: 'morin' }, { ephemerisPath: NO_EPHE_DIR });
+    expect(ret.solarInForce?.return).toEqual(sola);
+    expect(ret.warnings.join(' ')).not.toContain('non è detto');
+  });
+
+  it('non c\'è prima del primo ritorno del Sole, né con Lilly, né con la solare', () => {
+    expect(lunare('1968-06-01').solarInForce).toBeUndefined();
+    expect(() => lunare('2026-10-20', { school: 'lilly', solarPlace })).toThrow(ChartError);
+    expect(() => computeReturn(natal(), { kind: 'solare', year: 2026, school: 'morin', solarPlace })).toThrow(ChartError);
+  });
+});
+
 describe('la rivoluzione lunare di Morin', () => {
   const natal = computeNatalChart(NAPOLI);
 

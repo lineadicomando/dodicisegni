@@ -239,6 +239,8 @@ describe('le direzioni di Morin', () => {
     [[...SOLARE, '--direzioni-al', '2026-12-25'], 'vuole --scuola morin'],
     [[...SOLARE, '--scuola', 'morin', '--direzioni-al', 'domani'], 'non è un istante'],
     [['--direzioni', '--direzioni-al', '2026-12-25'], '--direzioni-al'],
+    [[...SOLARE, '--scuola', 'morin', '--solare-lat', '45', '--solare-lon', '9', '--solare-tz', 'Europe/Rome'], 'vanno insieme'],
+    [['--rivoluzione', 'lunare', '--scuola', 'morin', '--solare-lat', '45'], 'vanno insieme'],
   ])('%j si rifiuta', async (argomenti, atteso) => {
     const { err, codice } = await cli(...NASCITA, ...argomenti);
     expect(codice).toBe(2);

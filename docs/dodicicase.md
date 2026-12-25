@@ -45,11 +45,13 @@ frustra solo una congiunzione (0.80.0) e la Parte di Fortuna conta i Nodi entro 
 testi dei prompt, note e `source`.
 
 **Dopo la 0.81.0**: `school=morin` su `/api/directions` (`morinDirections`) e `directionsOn` su `/api/returns`
-(`return.morin.directions`); nessuna risposta che dodicicase legge cambia (0.82.0).
+(`return.morin.directions`); nessuna risposta che dodicicase legge cambia (0.82.0). Nella lunare di Morin,
+che dodicicase non chiama, `return.solarInForce` e i parametri `solar…` (0.83.0). `friendship` è nella sua sinastria dal 25
+dicembre 2026.
 
 **Allineato alla 0.81.0** il 25 dicembre 2026: la pagina, il report e la lettura della rivoluzione solare leggono
 `radixLords` e `jupiterHouse`, che dalla 0.66.0 l'avevano rotta in produzione; le altre rotte che chiama passano la prova di
-contratto senza cambi. Ancora non mostra `friendship` né usa le rotte che l'elenco qui sopra dà per mancanti, salvo
+contratto senza cambi. Non usa ancora le rotte che l'elenco qui sopra dà per mancanti, salvo
 `/api/returns` (solo la solare di Lilly), `/api/profections` (Lilly), `/api/directions`, `/api/synastry`, `/api/composite`
 e `/api/davison`, coi loro disegni, che ora chiama.
 

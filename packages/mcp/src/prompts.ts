@@ -527,6 +527,11 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
             'Dove il nativo si trova al ritorno, da search_location (Morin). Facoltativo: senza, la ' +
               'figura si erige nel luogo di nascita. Non indovinarlo.',
           ),
+        solar_location_id: facoltativo(z.string())
+          .describe(
+            'Solo con kind=lunare e school=morin: dove il nativo si trovava al ritorno del Sole che ha aperto l\'anno, ' +
+              'da search_location. Senza, la solare in corso manca e il prompt lo dice. Non indovinarlo.',
+          ),
         house_system: facoltativo(z.string())
           .describe('Sistema di case del tema e della rivoluzione. Default: regiomontano, quello di Lilly e di Morin.'),
         school: facoltativo(z.string())
@@ -534,7 +539,7 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
             'La scuola che giudica: lilly (default) oppure morin, solo se chi chiede la nomina. Con ' +
               'morin (Astrologia Gallica, 1661, libro XXIII, pp. 607-671) il prompt giudica la solare e ' +
               'la lunare con le sue leggi: il tema, la rivoluzione col confronto fra le due figure e le ' +
-              'dignità comuni, con la solare le direzioni primarie di Morin dell\'anno (libro XXII), senza ' +
+              'dignità comuni, le direzioni primarie di Morin dell\'anno (libro XXII), senza ' +
               'profezioni, direzioni né dignità di Lilly, e allega la sola ruota.',
           ),
       },
@@ -556,6 +561,7 @@ function componiRivoluzione(
     year?: string | undefined;
     from?: string | undefined;
     return_location_id?: string | undefined;
+    solar_location_id?: string | undefined;
     house_system?: string | undefined;
     school?: string | undefined;
   },
@@ -594,8 +600,9 @@ function componiRivoluzione(
   const latitude = numero(args.latitude);
   const longitude = numero(args.longitude);
   const return_location_id = numero(args.return_location_id);
-  if ([location_id, latitude, longitude, return_location_id].some((v) => v !== undefined && Number.isNaN(v))) {
-    return soloTesto('location_id, latitude, longitude e return_location_id devono essere numeri.');
+  const solar_location_id = numero(args.solar_location_id);
+  if ([location_id, latitude, longitude, return_location_id, solar_location_id].some((v) => v !== undefined && Number.isNaN(v))) {
+    return soloTesto('location_id, latitude, longitude, return_location_id e solar_location_id devono essere numeri.');
   }
 
   const place = resolvePlace(
@@ -610,6 +617,11 @@ function componiRivoluzione(
   if ('error' in place) return soloTesto(place.error);
   const dove = return_location_id === undefined ? null : resolvePlace({ location_id: return_location_id }, context);
   if (dove && 'error' in dove) return soloTesto(dove.error);
+  if (solar_location_id !== undefined && !(morin && args.kind === 'lunare')) {
+    return soloTesto('solar_location_id vale con kind=lunare e school=morin.');
+  }
+  const solare = solar_location_id === undefined ? null : resolvePlace({ location_id: solar_location_id }, context);
+  if (solare && 'error' in solare) return soloTesto(solare.error);
 
   try {
     const birth: BirthData = {
@@ -630,6 +642,7 @@ function componiRivoluzione(
 
     const request: ReturnRequest = { kind: args.kind };
     if (morin) request.school = 'morin';
+    if (solare) request.solarPlace = { latitude: solare.latitude, longitude: solare.longitude, timezone: solare.timezone };
     if (dove) request.place = { latitude: dove.latitude, longitude: dove.longitude, timezone: dove.timezone };
     const timezone = request.place?.timezone ?? place.timezone;
     if (args.kind === 'solare') {
@@ -648,18 +661,20 @@ function componiRivoluzione(
             profezioniDellaRivoluzione(chart, ret, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
           )
         : undefined;
+    // Con la lunare di Morin, l'anno della solare in corso.
+    const anno = request.year ?? ret.solarInForce?.year;
     // Le direzioni primarie dell'anno vogliono l'ora di nascita: senza, il
     // documento dice che non ci sono.
     const direzioni =
-      ret.kind === 'solare' && request.year !== undefined && chart.angles && chart.houses.length === 12
+      anno !== undefined && chart.angles && chart.houses.length === 12
         ? morin
           ? formatMorinDirectionsCompact(
               chart,
-              computeMorinDirections(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+              computeMorinDirections(chart, anno, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
             )
           : formatPrimaryDirectionsOfYearCompact(
               chart,
-              primaryDirectionsOfYear(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+              primaryDirectionsOfYear(chart, anno, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
             )
         : undefined;
 
