@@ -39,11 +39,13 @@ Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessi
       `relazioni.ts`. Corrette tre collocazioni (le orbite sono nel cap. 7, p. 97; Placido a pp. 160 e 261), due citazioni
       alterate nei commenti e nove passi del prompt; `composito.ts` era giusto. Il confronto di Tolomeo IV.7 è venuto con la voce 96.
 
+- [x] **Hand** *Transit* 1976 e **Lilly** p. 741 (0.78.0): `transiti.ts` di `lettura`, 26 pagine rilette; le pagine giuste salvo
+      una (la precessione, p. 30), una decina di passi corretti, due rovesciati (i facili; Lilly sulle altre case).
+- [x] **Bradley** 1948 (0.78.0): pp. 18-21 e 24-27, tutte giuste; sbagliata una frase nostra, il ritardo della lunare.
+
 Da fare:
 
-- [ ] **Hand** (**si riprende da qui**) *Transit* 1976: `transiti.ts` di `lettura`.
-- [ ] **Bradley** 1948: la siderale in `rivoluzioni.ts`.
-- [ ] Le copie che stanno altrove: `/metodo`, `tools.ts`, i commenti di `types.ts` e delle rotte.
+- [ ] (**si riprende da qui**) Le copie che stanno altrove: `/metodo`, `tools.ts`, i commenti di `types.ts` e delle rotte.
 - [ ] Un campione delle citazioni più vecchie (oraria, dignità): se ne cade una, si allarga.
 
 **Cifra**: la seconda se cambia un `source`, una nota o il testo di un prompt, che sono risposte; nessuna

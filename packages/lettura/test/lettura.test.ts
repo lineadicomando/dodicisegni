@@ -901,6 +901,25 @@ describe('il documento dei transiti', () => {
     // da Astrodienst.
     expect(testo).toContain("a rigore un'orbita non esiste (Rule 2, p. 24)");
     expect(testo).toContain('non la durata di un effetto');
+    // Il solo grado del libro è la soglia di un calendario in vendita (p. 7).
+    expect(testo).toContain('Un grado compare solo a p. 7');
+  });
+
+  it('tiene le condizioni di Hand sui facili e sulle eccezioni ai lenti', () => {
+    // Pp. 12-13: l'elenco dei facili vale per sestili e trigoni, salvo le
+    // cinque coppie segnate «all transits».
+    expect(testo).toContain('Per qualunque aspetto: Sole-Venere, Sole-Giove, Luna-Venere, Luna-Giove, Venere-Giove.');
+    expect(testo).toContain('Solo per sestile e trigono: Sole-Luna, Sole-Mercurio, Venere-Marte, Marte-Giove');
+    // P. 27: aspetti fra loro (Rule 5), lo stesso aspetto minore (Rule 6).
+    expect(testo).toContain('in aspetto fra loro e insieme toccano un pianeta natale (Rule 5, p. 27)');
+    expect(testo).toContain('con lo stesso aspetto minore');
+  });
+
+  it('estende Giove e Venere a tutte le cuspidi, come Lilly', () => {
+    // P. 741: «and so doe in all the rest of the houses».
+    expect(testo).toContain('per tutte le altre case, ciascuna con le sue cose');
+    expect(testo).toContain('per due o tre giorni');
+    expect(testo).not.toContain('nella sua regola non c');
   });
 
   it('non attribuisce a Hand il catalogo che non riassume', () => {
@@ -910,7 +929,7 @@ describe('il documento dei transiti', () => {
 
   it('descrive i giorni di Lilly senza farne giorni fortunati', () => {
     expect(testo).toContain('Non come un giorno fortunato o sfortunato');
-    expect(testo).toContain('Sono i soli casi che nomina: non estenderli');
+    expect(testo).toContain('Oltre questi casi non estendere');
   });
 
   it('mette le istruzioni, poi il tema, poi le tavole del periodo', () => {

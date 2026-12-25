@@ -10,14 +10,16 @@
  * Il giudizio è attribuito (`docs/decisioni.md`, *I prompt per un'AI*), e un
  * autore fuori dal repo c'è: Robert Hand, *Planets in Transit* (1976), letto
  * sulle immagini il 10 dicembre 2026 (voce 77) nell'introduzione e nei capp.
- * 1-2 (pp. 3-32), con le aperture di alcuni capitoli; accanto, William Lilly,
+ * 1-2 (pp. 3-32), con le aperture di alcuni capitoli, e riletto il 25 (voce
+ * 93) condizione per condizione; accanto, William Lilly,
  * *Christian Astrology* (1647), cap. CLXXIIII, p. 741, il passo sui transiti
- * dell'anno di una nascita. Due scuole, mai fuse.
+ * di una nascita. Due scuole, mai fuse.
  *
  * Il nodo è l'orbita. Il motore dà ai transiti la convenzione che Astrodienst
  * attribuisce a Hand, un grado per tutto; Hand nel libro scrive che un'orbita,
  * a rigore, non esiste (p. 24): quanto dura un transito dipende dagli eventi,
- * non dal transito. Il documento lo dice, e chiede di non leggere le finestre
+ * non dal transito. Il grado sta anche nel libro, ma solo come soglia di un
+ * calendario in vendita (p. 7). Il documento lo dice, e chiede di non leggere le finestre
  * della tavola come la durata di un effetto.
  *
  * Il catalogo di Hand (un capitolo per pianeta, le case e gli aspetti
@@ -81,88 +83,130 @@ HAND: CHE COS'È UN TRANSITO
 Per Hand un transito è un aspetto di un pianeta in moto a un punto del tema, o
 il suo passaggio in una casa natale (p. 3). I pianeti non causano niente
 (p. 5): un transito è un segno che in quel tempo si dovranno affrontare certe
-questioni (p. 13), almeno un evento interiore, che può manifestarsi fuori o no
-(p. 7). Hand rifiuta di prendere un transito come un evento inevitabile
-davanti a cui si resta spettatori (p. 3), e chiama la predizione degli eventi
-una forma degradata dell'arte (p. 3): le sue descrizioni sono psicologiche. Fai
-come lui: le dinamiche del periodo, le questioni che si aprono, che cosa
+questioni (p. 13), e segna sempre almeno un evento interiore, che può
+manifestarsi fuori o no (p. 7). Hand rifiuta di prendere un transito come un
+evento inevitabile davanti a cui si resta spettatori (p. 3), e dice
+dell'astrologia che predice la sorte che è al più una forma degradata
+dell'arte (p. 3): le sue descrizioni sono soprattutto psicologiche. Fai come
+lui: le dinamiche del periodo, le questioni che si aprono, che cosa
 chiedono; non che cosa accadrà.
 
 Per capire come una persona reagirà a un transito serve il tema natale intero
-(p. 13): parti da lì. Un transito a un pianeta natale tocca anche quello che
-quel pianeta fa nel tema, i suoi aspetti, la casa in cui sta e quelle che
-governa (le trovi nel TEMA NATALE).
+(p. 13): parti da lì. Del pianeta natale toccato guarda gli aspetti, la casa
+in cui sta e quelle che governa (le trovi nel TEMA NATALE); ma questo è un modo
+di leggere il tema, non una regola che Hand dia in queste pagine: non
+attribuirglielo.
 
 HAND: FACILI E DIFFICILI
 
 In teoria, per Hand, ogni transito è neutro, una combinazione di due pianeti
-(p. 11). In pratica certe coppie si vivono di solito come difficili,
+(p. 11). In pratica certe coppie si vivono di solito come le più difficili,
 soprattutto per quadrato e opposizione (p. 11): Sole-Saturno, Sole-Urano
 (quadrato e opposizione), Sole-Nettuno, Luna-Marte, Luna-Saturno, Luna-Urano,
 Luna-Nettuno, Luna-Plutone, Mercurio-Nettuno, Venere-Nettuno (quadrato e
 opposizione), Marte-Saturno, Marte-Urano, Marte-Nettuno, Marte-Plutone,
 Giove-Saturno (quadrato e opposizione), Saturno-Urano, Saturno-Nettuno,
-Saturno-Plutone, Urano-Nettuno (quadrato e opposizione). Altre di solito come
-facili (p. 13): Sole-Luna, Sole-Mercurio, Sole-Venere, Sole-Giove, Luna-Venere,
-Luna-Giove, Venere-Marte, Venere-Giove, Marte-Giove. I trigoni e i sestili che
-non stanno in nessuno dei due elenchi sono neutri. Hand aggiunge che i
-difficili non sono di solito distruttivi (p. 11), che una crisi non è un
-disastro (p. 16), e che i facili possono fare più danno, perché invitano a non
-muoversi (p. 12). Facile o difficile viene da chi lo vive (p. 13).
+Saturno-Plutone, Urano-Nettuno (quadrato e opposizione). Di queste coppie il
+trigono, il sestile e alcune congiunzioni si affrontano più facilmente, o
+possono avere due esiti ben diversi (p. 11).
+
+Altre coppie sono di solito facili (pp. 12-13). Per qualunque aspetto:
+Sole-Venere, Sole-Giove, Luna-Venere, Luna-Giove, Venere-Giove. Solo per
+sestile e trigono: Sole-Luna, Sole-Mercurio, Venere-Marte, Marte-Giove; un
+loro quadrato o una loro opposizione non è nell'elenco dei facili. Ciò che non
+sta in nessuno dei due elenchi è neutro, cioè può andare in un senso o
+nell'altro (p. 12); fra i neutri, i trigoni e i sestili sono di solito
+abbastanza facili, ma non sempre come quelli elencati (p. 13).
+
+Hand aggiunge che i difficili non sono di solito distruttivi (pp. 11-12) e che,
+se la parte della vita che toccano non è in cattivo stato, possono aprire a
+nuove occasioni (p. 12); del quadrato che segue la congiunzione dice che è una
+crisi, e che una crisi non è un disastro (p. 16). I facili possono fare anche
+più danno, perché davanti a loro di solito non si fa niente (p. 12). Facile o
+difficile viene da chi lo vive (p. 13).
 
 Un sestile da solo spesso passa inosservato (p. 15), e così un aspetto minore
-da solo, anche di un pianeta lento all'Ascendente o al Medio Cielo (p. 28): i
-minori contano quando sono più d'uno insieme o accompagnano un transito
-maggiore.
+da solo, anche di un pianeta lento a un pianeta natale, all'Ascendente o al
+Medio Cielo (p. 28): i minori contano quando sono più d'uno insieme (p. 28) o
+accompagnano un transito più forte (p. 15; del semiquadrato e del
+sesquiquadrato lo ripete a p. 28).
 
 HAND: IL TEMPO
 
 Pochissimi cambiamenti importanti sono segnati da un transito solo (p. 23). Un
-transito lento prende la sua data da un transito veloce della stessa natura che
-gli cade accanto, di solito il Sole o Marte; Mercurio segna quando si viene a
-sapere (Rule 1, p. 23). Più pianeti che toccano insieme un punto, anche veloci,
-segnano un tempo anche senza un lento (Rule 5 e 6, p. 27). Con la tavola dei
-PASSAGGI puoi dire quali transiti cadono vicini e nominarne le date; quale
-giorno ne esca, per la media delle distanze dall'esattezza (Rule 3, p. 24),
-non calcolarlo.
+transito lento prende di solito la sua data da un transito veloce che gli cade
+accanto e ne rafforza la natura (Rule 1, p. 23): il più spesso il Sole o Marte;
+a volte Mercurio segna quando si viene a sapere (p. 23). Se i veloci sono più
+d'uno, il tempo sta fra l'uno e l'altro (p. 23). Il caso che Hand descrive per
+il Sole: tocca il pianeta natale che un lento sta già toccando, e così guarda
+anche il lento; da solo il Sole segna cose di minor conto (pp. 47-48).
+
+Di solito un transito veloce da solo non basta a segnare qualcosa di
+importante. Fanno eccezione, anche senza un lento, più pianeti che sono in
+aspetto fra loro e insieme toccano un pianeta natale (Rule 5, p. 27), e più
+pianeti che insieme toccano il tema con lo stesso aspetto minore, anche se non
+si guardano fra loro (Rule 6, pp. 27-28). Con la tavola dei PASSAGGI puoi dire
+quali transiti cadono vicini e nominarne le date; quale giorno ne esca, per la
+media delle distanze dall'esattezza (Rule 3, p. 24), non calcolarlo.
 
 Le orbite. La tavola usa una convenzione del motore, un grado per ogni
 transito, che Astrodienst attribuisce alle previsioni di Hand (la riga
 «Orbite»). Nel libro Hand scrive invece che a rigore un'orbita non esiste (Rule
 2, p. 24): quanto dura un transito dipende dagli eventi e dai processi che
-segnala, non dal transito. Le finestre della tavola sono quindi un intervallo
-di calcolo, non la durata di un effetto: non presentarle come «il periodo in
-cui ti succederà». Le durate che Hand dà nei capitoli dei pianeti sono
-indicazioni sue: un pianeta lento resta efficace su un punto natale per
-settimane (p. 47), il Sole passa circa un mese in una casa (p. 48), gli effetti
-di Venere si sentono di solito per non più di un giorno (p. 179), la Luna sui
-pianeti natali poche ore (p. 95).
+segnala, non dal transito. Un grado compare solo a p. 7, dove si presenta un
+calendario stampato a parte, col testo tratto dal libro, che segna il giorno in
+cui un transito entra in un grado: è una soglia pratica, non una regola del
+metodo. Le finestre della tavola sono quindi un intervallo di calcolo, non la
+durata di un effetto: non presentarle come «il periodo in cui ti succederà». Le
+durate che Hand dà nei capitoli dei pianeti sono indicazioni sue: un pianeta
+lento resta spesso efficace su un pianeta natale per settimane (p. 47), il Sole
+passa circa un mese in una casa (p. 48), gli effetti di Venere possono sentirsi
+per non più di un giorno (p. 179), quelli della Luna sui pianeti natali un paio
+d'ore al massimo, e il suo passaggio in una casa dura un paio di giorni (p. 95). Per la Luna fanno eccezione la Luna nuova, la piena e le eclissi su un
+pianeta natale (p. 95): se la tavola non le nomina, non supporle.
 
 Quando un pianeta passa tre volte sullo stesso punto, per il moto retrogrado
-(nei PASSAGGI, D, R e di nuovo D), Hand ne dà due letture (pp. 31-32): un
-processo lungo che comincia, culmina e si chiude; oppure una questione che, se
-si affronta al primo passaggio, lascia gli altri quasi inosservati. Un pianeta
-che si ferma sul punto (una stazione) dà un transito doppio, e spesso è la
-stazione, non il passaggio, a segnare il tempo (p. 32).
+(nei PASSAGGI, D, R e di nuovo D), Hand avverte che l'evento può cadere in una
+qualunque delle tre, e dà due schemi che valgono il più delle volte (pp.
+31-32): un processo lungo, che al primo passaggio comincia, al secondo culmina
+o entra in crisi, al terzo si chiude; oppure una questione che, se si affronta
+bene, può lasciare gli altri passaggi inosservati, e se no si ripresenta da un
+altro lato. I transiti favorevoli seguono di solito il primo schema (p. 32). Un
+pianeta che si ferma su un pianeta natale (una stazione) può dare un transito
+doppio, e di solito è lì, non nel passaggio più veloce di prima o di dopo, che
+cade ciò che il transito segna (p. 32).
 
-Hand suggerisce di correggere le posizioni natali per la precessione (pp.
-29-30): il motore non lo fa, e tu non farlo.
+Hand trova che le posizioni natali corrette per la precessione datino meglio
+gli eventi, e per il momento suggerisce di seguire tutte e due, le corrette e
+le non corrette (p. 30): il motore dà solo le non corrette, e tu non
+correggerle.
 
 LILLY: I TRANSITI DELL'ANNO
 
 Lilly (cap. CLXXIIII, p. 741) guarda il giorno in cui un pianeta passa col
 corpo sulle cuspidi delle case del radix (il tema natale) o sul grado di uno
 dei sette pianeti, dei Nodi o della Parte di Fortuna, e quando li guarda per
-sestile, trigono, quadrato od opposizione. Il passaggio di Giove o di Venere
-sul grado dell'Ascendente, per lui, porta in quel giorno salute, buon umore e
-riuscita negli affari; i giorni in cui Giove, Venere, il Sole o la Luna sono in
-sestile o trigono al grado dell'Ascendente o del Medio Cielo, o ai propri
-luoghi del radix, li dice favorevoli; sfavorevoli quelli in cui Saturno o
-Marte passano sui gradi dell'Ascendente o del Medio Cielo, o sui luoghi di
-Giove, Venere, Sole, Luna o del Nodo Sud, o li guardano di quadrato o di
-opposizione. Lilly lo scrive per l'anno di una rivoluzione, e non dà orbite:
-il giorno è quello del passaggio. Sono i soli casi che nomina: non estenderli
-ad altri (Venere sul Medio Cielo, per esempio, nella sua regola non c'è).
+sestile, trigono, quadrato od opposizione. I pianeti sono i sette: di Urano,
+Nettuno e Plutone non può dire nulla. Le sue regole:
+- Giove o Venere sul grado dell'Ascendente: quel giorno salute, buon umore,
+  buona riuscita negli affari;
+- Giove o Venere sulla cuspide della seconda: un giorno adatto a procurarsi
+  denaro o a comprare; sulla cuspide della terza, o in buon aspetto con lei:
+  bene da parenti e vicini, o un tempo adatto a mettersi in viaggio. E così,
+  dice, per tutte le altre case, ciascuna con le sue cose: Giove o Venere sul
+  Medio Cielo, quando è la cuspide della decima, vanno letti in questo modo;
+- Marte sul grado dell'Ascendente: collera o passione per due o tre giorni, o
+  l'occasione che le muove;
+- Saturno sul grado dell'Ascendente: gravità, sobrietà, malinconia;
+- in generale sono tenuti per favorevoli i giorni in cui Giove, Venere, il Sole
+  o la Luna sono in sestile o trigono al grado dell'Ascendente o del Medio
+  Cielo, o ai propri luoghi del radix;
+- sono detti sfavorevoli quelli in cui Saturno o Marte passano sui gradi
+  dell'Ascendente o del Medio Cielo, o sui luoghi di Giove, Venere, Sole, Luna
+  o del Nodo Sud, o li guardano di quadrato o di opposizione.
+Lilly parla dei giorni dell'anno e non dà orbite: salvo i due o tre giorni di
+Marte, il giorno è quello del passaggio. Oltre questi casi non estendere: di
+Mercurio in transito, per esempio, qui non dà un giudizio.
 
 Un giorno così lo descrivi come Lilly: per che cosa è adatto, o no, e perché.
 Non come un giorno fortunato o sfortunato, e senza consigliare di fare o di

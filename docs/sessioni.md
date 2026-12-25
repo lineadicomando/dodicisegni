@@ -51,3 +51,10 @@ vecchie, in `docs/archivio/`:
   hanno sciolti le fonti: la Fortuna di III.10 non si inverte di notte (p. 275), quindi non è la predefinita del motore; i «circa
   17°» sono un limite per Robbins (p. 417 n. 2), Ashmand (p. 192) e Bouché-Leclercq (p. 454 n. 1), scaricato oggi. Il motore dà i
   luoghi, gli scambi e i due conti separati, perché con uno scambio fra segni opposti lo stesso luogo sta in tutti e due.
+- **25 dicembre 2026, voce 93, Hand *Planets in Transit* e Bradley; la 0.78.0.** Riletti sull'immagine Hand pp. 3-32 (con pp.
+  14, 17, 19, 20 e 25, mai lette) e le aperture dei capitoli, Lilly p. 741, Bradley pp. 18-21 e 24-27. Nel prompt dei transiti due
+  passi dicevano il contrario della pagina: l'elenco dei facili (pp. 12-13) vale per sestile e trigono, salvo le cinque
+  coppie «all transits»; Lilly estende Giove e Venere a tutte le cuspidi («and so doe in all the rest of the houses»).
+  Mancavano le condizioni delle Rule 5 e 6 e i due o tre giorni di Marte. Il grado d'orbita sta anche nel libro, a p. 7,
+  come soglia dell'*Astral Guide*, un calendario in vendita. Bradley era giusto; `/metodo` e `compute_return` davano alla lunare siderale
+  il ritardo della solare.

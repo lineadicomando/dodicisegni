@@ -448,7 +448,8 @@
     rivoluzioni sono quelle di Donald Bradley, <em>Solar and Lunar Returns</em> (1948, cap. 2):
     il Sole o la Luna tornano alla longitudine radicale contata dal punto vernale siderale,
     con Spica a 29° della Vergine (p. 18), cioè con l'ayanamsa Fagan/Bradley e nessun altro.
-    È un altro istante: più tardi della tropicale di circa un giorno ogni settant'anni di età.
+    È un altro istante, più tardi della tropicale: ogni settant'anni di età, di circa un giorno
+    la solare e di circa due ore la lunare.
     Le case partono da Campano, che Bradley preferisce senza farne un obbligo (p. 21); il
     luogo segue le stesse due convenzioni, e Bradley erige i ritorni di Freud a Londra, dove
     viveva, senza farne una regola (pp. 24, 26). Non ci sono le aggiunte di Lilly né quelle

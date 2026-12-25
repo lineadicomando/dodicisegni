@@ -250,6 +250,6 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   33-37) separati; cataloghi non riassunti e vietati a memoria; niente punteggio né consiglio; i ruoli
   li dice chi scrive; con le orbite cambiate il giudizio di Davison non c'è. Cinque tavole.
 - **Transiti** (voce 77, 0.54.2): Hand (*Planets in Transit*, pp. 3-32) e Lilly p. 741 separati;
-  catalogo di Hand non riassunto; l'orbita della tavola non è di Hand e le finestre non sono durate;
-  la precessione di pp. 29-30 non si corregge. Tema, quadro e passaggi di dodici mesi (tre sul sito
+  catalogo di Hand non riassunto; l'orbita della tavola non è una regola di Hand (il grado di p. 7 è la soglia di un
+  calendario) e le finestre non sono durate; la precessione di p. 30 non si corregge. Tema, quadro e passaggi di dodici mesi (tre sul sito
   oltre le mille righe); niente pulsante nel siderale.

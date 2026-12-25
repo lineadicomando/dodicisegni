@@ -864,7 +864,8 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         'la solare e la lunare sono di Bradley (Solar and Lunar Returns, 1948, cap. 2): il ritorno ' +
         "alla longitudine siderale col punto vernale di Fagan/Bradley, l'unico ayanamsa ammesso, " +
         'case di Campano per default (p. 21), e nessuna delle aggiunte di Lilly: è un altro ' +
-        'istante, più tardi della tropicale di circa un giorno ogni settant\'anni di età. Il ' +
+        'istante, più tardi della tropicale: ogni settant\'anni di età, di circa un giorno la solare ' +
+        'e di circa due ore la lunare. Il ' +
         'risultato è astronomico: non dire che cosa porterà l\'anno o il mese. Se chi scrive vuole un ' +
         'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione.',
       inputSchema: {
