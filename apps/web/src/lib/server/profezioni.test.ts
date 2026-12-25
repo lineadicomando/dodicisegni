@@ -23,6 +23,8 @@ describe('/api/profections', () => {
     expect(profections.lilly.houseSystem).toBe('regiomontano');
     expect(profections.lilly.cusps).toHaveLength(12);
     expect(profections.valens.currentYear).toBe(41);
+    expect(profections.valens.ownTimes?.months).toHaveLength(13);
+    expect(profections.valens.ownTimes?.day).toBeDefined();
     expect(intestazioni['cache-control']).toBe('private, max-age=86400');
   });
 

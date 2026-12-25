@@ -115,6 +115,7 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.75.0 | I tempi di Valente stesso (V.4, Pingree pp. 203-205) accanto a quelli di Ermeia: i passaggi del Sole nell'anno coi luoghi che toccano, il giorno dall'Ascendente, il mese e il giorno del «re»; nei segni vuoti, i pianeti che vi transitano | 93 (aperta) |
 | 0.74.0 | Valente riletto sulle profezioni (IV.11, IV.27-29): le note dicono che nei segni vuoti Valente guarda i pianeti in transito (§ 31), e che in V.4 dà regole sue per il mese e il giorno, diverse da quelle di Ermeia; né gli uni né le altre sono calcolati | 93 (aperta) |
 | 0.73.0 | Il confronto di Morin non dà più il sestile fra gli angoli della rivoluzione e del radix, che le leggi 5-6 (p. 666) non nominano: la riga dice «nessuna relazione nominata», e il prompt lo spiega | 93 (aperta) |
 | 0.72.0 | Le direzioni primarie di Lilly, anche quelle dell'anno di una rivoluzione, arrivano alla Parte di Fortuna (pp. 509, 665), un promittore di specie `fortuna`; le note e il prompt delle rivoluzioni lo dicono | 93 (aperta) |

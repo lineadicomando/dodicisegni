@@ -59,8 +59,9 @@ Le profezioni (capp. CLXVI-CLXVII, pp. 715-725) spostano ogni luogo del radix
 di un segno all'anno: trovi l'anno e il mese profezionale, il signore
 dell'anno, i luoghi profetti e, sotto le dirette, i giorni dell'anno in cui un
 luogo profetto incontra un promittore. La sezione VALENTE è un'altra scuola, coi
-suoi lotti e il suo mese, giorno e ora: se la usi, nominala, e non mescolarla a
-Lilly.
+suoi lotti e il suo mese, giorno e ora, che cita da Ermeia; I TEMPI DI VALENTE
+(V.4) sono i mesi e i giorni che dà in proprio o riferisce dal «re», con segni
+diversi. Se le usi, nominale, e non mescolarle fra loro né a Lilly.
 
 Le direzioni primarie (pp. 708-714), in fondo, portano l'Ascendente e il Medio
 Cielo del radix ai promittori a un grado d'equatore per anno, più o meno, a

@@ -405,8 +405,9 @@ Profezioni
                         dal grado del radix, l'anno dal ritorno del Sole, il
                         mese un tredicesimo dell'anno, il signore dell'anno
                         di p. 720 e l'anno diviso fra due signori di p. 727) e
-                        quelle per segni interi di Valente (Anthologiae IV.11),
-                        in due sezioni. Vogliono i dati di nascita; l'istante
+                        quelle per segni interi di Valente (Anthologiae IV.11,
+                        coi mesi e i giorni di IV.28-29 e di V.4), in due
+                        sezioni. Vogliono i dati di nascita; l'istante
                         con --on e --at nel fuso di nascita, se omessi adesso
   --dirette             Con --profezioni: le profezioni dirette di Lilly (pp.
                         718-725), i cinque luoghi ilegiaci diretti ai

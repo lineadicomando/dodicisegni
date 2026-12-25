@@ -36,3 +36,6 @@ vecchie, in `docs/archivio/`:
   vi transitano), e l'apparato di IV.28 portava a V.4 (pp. 203-205), mai letto: il mese e il giorno secondo Valente
   stesso. Il suo esempio (nascita dell'8 febbraio 120) prova il conto dei giorni del motore: 72 dalla Vergine, il Leone.
   A V.4 § 3 Riley traduce «for day births»: il greco dice «τὰς δὲ ἡμέρας», i giorni.
+  La 0.75.0: il proprietario ha voluto V.4 accanto a IV.28-29. Il conto è per segni interi, come il resto delle
+  profezioni; i mesi sono dati come passaggi del Sole con le date, e non come un giudizio su quali operino. Il giorno
+  rifà l'esempio di p. 205 (dalla Vergine al Leone).

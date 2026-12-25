@@ -24,14 +24,6 @@ riassunto del prompt, che perde le condizioni (Lilly e Morin). Quindi:
 - si leggono i rimandi dell'apparato («cf. V 4»): in Valente portavano alla sua dottrina, che mancava;
 - si diffida di una prova con tolleranze larghe: copriva un'ora letta male.
 
-## Una scelta aperta, del proprietario
-
-**V.4 di Valente** (Pingree pp. 203-205; `trascrizioni.md`): il motore calcola il mese e il giorno che IV.28-29 cita da
-Ermeia, e non quelli che Valente dà in proprio. Consiglio: aggiungerli accanto, non al posto. Il giorno è lo stesso numero
-contato dall'Ascendente (§ 12, con un esempio svolto, §§ 18-21, già nelle prove); i mesi sono quelli in cui il Sole
-passa nei segni d'arrivo degli anni, nei quadrati e negli opposti (§ 8); il mese e il giorno del «re», §§ 1-3. Con loro
-i transiti nei segni vuoti (IV.11 § 31). Cifra: terza, se arrivano come campi nuovi; seconda per le note che cambiano.
-
 ## Le opere, nell'ordine
 
 Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessioni.md`):
@@ -41,7 +33,7 @@ Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessi
       (0.67.0); calcolo delle direzioni, pp. 509-517 e 765-780 (0.69.0); i promittori, coi Nodi (0.70.0) e la ⊗ (0.72.0).
 - [x] **Morin** 1661, libro XXIII (0.71.0; via il sestile fra gli angoli, 0.73.0). Non rilette sull'immagine pp. 647, 652-659 e la metà bassa di 670.
 - [x] **Valente** (0.74.0): i sette luoghi citati riletti, le pagine tutte giuste; mancavano una condizione (IV.11 § 31) e un
-      capitolo intero, V.4, a cui rimanda l'apparato di Pingree.
+      capitolo intero, V.4, a cui rimanda l'apparato di Pingree: ora è calcolato (0.75.0).
 
 Da fare:
 

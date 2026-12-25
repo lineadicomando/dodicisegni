@@ -28,8 +28,11 @@ import type { RequestHandler } from './$types';
  *   in `monthSign`, `daySign`, `hourSign` di ogni punto, il mese, il giorno
  *   e l'ora di IV.28-29 (ed. Pingree, pp. 194-195): il mese dal luminare di
  *   transito a quello natale, alla lettera; il giorno dai giorni passati
- *   dalla nascita; le ore a due a due dall'ora natale. Le regole di Valente
- *   stesso, in V.4, non sono calcolate: la risposta lo dice.
+ *   dalla nascita; le ore a due a due dall'ora natale. In
+ *   `transiting`, i pianeti che transitano nel segno d'arrivo se è vuoto (IV.11
+ *   § 31). In `valens.ownTimes` le regole di Valente stesso (V.4, pp. 203-205):
+ *   i passaggi del Sole nell'anno coi luoghi che toccano, i transiti, e con
+ *   l'ora di nascita il giorno dall'Ascendente e il mese e il giorno del «re».
  *
  * I parametri della nascita sono quelli di `/api/chart`; `zodiac=siderale` è
  * un `ZODIACO_NON_TROPICALE`. L'istante: `profectionDate`, `profectionTime`,

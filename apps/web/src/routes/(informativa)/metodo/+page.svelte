@@ -476,8 +476,8 @@
   date. Nessuna delle due è scelta per l'altra. Per Valente
   (<em>Anthologiae</em> IV.11) si conta per segni interi, dai pianeti, dai quattro
   angoli (p. 175) e dai lotti della Fortuna e del Demone, con le sue formule, e l'anno
-  passa ai pianeti del segno d'arrivo o, se è vuoto, al suo signore; i pianeti in
-  transito, che nei segni vuoti Valente guarda (p. 165), non si calcolano. Eros e Ananke, che
+  passa ai pianeti del segno d'arrivo o, se è vuoto, al suo signore; accanto si
+  dicono i pianeti che nel segno vuoto transitano, che per Valente ricevono (p. 165). Eros e Ananke, che
   IV.11 nomina, restano fuori: nell'edizione di Pingree le loro formule sono espunte.
   Lilly stesso avverte che le profezioni da sole valgono poco (p. 719).
 </p>
@@ -493,10 +493,18 @@
   mese; sono i giorni passati dalla nascita, e il sito li conta a giorni di
   ventiquattr'ore dall'istante di nascita. Le ore, a due a due dall'ora natale, dal
   segno del giorno. Il segno della sizigia prenatale e l'inizio del mese dall'età della
-  Luna, che il capitolo aggiunge, non si calcolano. Nemmeno le regole di V.4 (pp. 203-205),
-  dove Valente dice la sua: contano i mesi in cui il Sole passa nei segni a cui arrivano gli
-  anni, nei loro quadrati e negli opposti, e il giorno, con lo stesso numero, si conta
-  dall'Ascendente e non dal segno del mese.
+  Luna, che il capitolo aggiunge, non si calcolano.
+</p>
+
+<p id="tempi-di-valente">
+  A parte stanno i <strong>tempi di Valente stesso</strong> (V.4, Pingree pp. 203-205), che
+  non si accordano con quelli di Ermeia. Per esperienza sua operano i mesi in cui il Sole
+  passa nei segni a cui arrivano gli anni, nei loro quadrati e negli opposti: il sito dà i
+  passaggi dell'anno con le date e i luoghi che toccano, e dove stanno Marte, Venere, Mercurio
+  e la Luna. Il giorno ha lo stesso numero, ma si conta dall'Ascendente e non dal segno del
+  mese: rifà l'esempio che Valente svolge a p. 205. Accanto, il mese e il giorno che Valente
+  riferisce dal «re»: dal Sole di transito alla Luna natale e dalla Luna di transito al Sole
+  natale, contati dall'Ascendente.
 </p>
 
 <h2 id="direzioni">Le direzioni primarie</h2>

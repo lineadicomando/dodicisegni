@@ -1579,6 +1579,8 @@ describe('compute_profections', () => {
     expect(text).toContain('Anni compiuti: 58');
     expect(text).toContain('\nLILLY\n');
     expect(text).toContain('\nVALENTE\n');
+    expect(text).toContain('\nI TEMPI DI VALENTE (V.4)');
+    expect(text).toContain('Giorno del «re»');
   });
 
   it('con directions aggiunge le dirette di Lilly', async () => {
