@@ -828,7 +828,6 @@ describe('il documento delle relazioni', () => {
   it('tiene le condizioni degli autori, e non solo le conclusioni (voce 93)', () => {
     // Tolomeo, p. 399: il testimone vale secondo come stanno i luminari fra loro.
     expect(testo).toContain('Coi luminari in disarmonia, i benefici non lasciano che si sciolga del tutto');
-    expect(testo).toContain('IV.7, pp. 413-421');
     // Davison, pp. 95-97.
     expect(testo).toContain('quando l\'aspetto è fra loro, possono portare tensione');
     expect(testo).toContain('non stia in quadrato ai due capi (p. 96)');
@@ -836,6 +835,14 @@ describe('il documento delle relazioni', () => {
     expect(testo).toContain("di non avere un'opinione ferma sul loro uso (p. 31)");
     expect(testo).toContain('(Saturno, Urano, Nettuno e Plutone)');
     expect(testo).toContain("per l'amicizia l'undicesima e la quinta (pp. 34-35)");
+  });
+
+  it("porta l'amicizia di Tolomeo con le sue condizioni, e dice che cosa manca (voce 96)", () => {
+    expect(testo).toContain("L'AMICIZIA E L'INIMICIZIA (per segno): Tetrabiblos IV.7, pp. 413-417");
+    expect(testo).toContain('quando sono almeno tre su quattro: se non lo dicono, quella regola non scatta');
+    expect(testo).toContain('non è quella scritta nel tema natale');
+    expect(testo).toContain('(pp. 417-421) non sono calcolati: non dedurli');
+    expect(testo).toContain("non dire a nessuno che l'altro gli è nemico");
   });
 
   it('dice che le orbite cambiate non sono più di Davison', () => {

@@ -3391,6 +3391,48 @@ export interface DavisonOrbs {
   source: string;
 }
 
+/** Uno dei quattro luoghi che Tolomeo confronta per l'amicizia (IV.7, p. 413). */
+export type FriendshipPlaceId = 'sole' | 'luna' | 'ascendente' | 'fortuna';
+
+/** Lo stesso luogo nei due temi, per segno (Tolomeo, IV.7). */
+export interface FriendshipPlace {
+  id: FriendshipPlaceId;
+  /** Le due longitudini: la Fortuna è quella di Tolomeo, Asc + Luna − Sole di giorno e di notte. */
+  longitudes: { primo: number; secondo: number };
+  /** Quanti segni li separano, contando il più corto: 0-6. */
+  signs: number;
+  relation: PtolemaicLuminaryPair['relation'];
+  /** Da che parte Tolomeo mette quella relazione (p. 415). */
+  tendency: 'simpatia' | 'simpatia minore' | 'antipatia minore' | 'inimicizia';
+  /** La specie che il luogo dà, da solo (pp. 415-417): i luminari contano insieme. */
+  kind: 'scelta' | 'bisogno' | 'piacere o dolore';
+}
+
+/**
+ * Il confronto di due temi per l'amicizia e l'inimicizia (Tolomeo, IV.7). I
+ * componenti, senza un verdetto: può darsi che i luoghi vadano in parti opposte.
+ */
+export interface PtolemaicFriendship {
+  source: string;
+  note: string;
+  /** Due luoghi su quattro se manca un'ora di nascita. */
+  places: FriendshipPlace[];
+  /** I luoghi scambiati: il primo dell'uno nel segno del secondo dell'altro, e viceversa. */
+  exchanges: Array<[FriendshipPlaceId, FriendshipPlaceId]>;
+  /** I luoghi negli stessi segni o scambiati, e se sono «tutti o i più» (almeno tre su quattro). */
+  sameOrExchanged: { places: FriendshipPlaceId[]; allOrMost: boolean };
+  /** I luoghi in segni disgiunti od opposti, e se sono «tutti o i più». */
+  disjunctOrOpposite: { places: FriendshipPlaceId[]; allOrMost: boolean };
+  /** La distanza fra i due Ascendenti, e se sta entro i 17° di p. 415. Assente senza le due ore. */
+  ascendants?: { distance: number; within17: boolean };
+  /** I pianeti che guardano per segno Ascendente e Fortuna; quelli dei luminari stanno in `ptolemy`. */
+  testimonies: Array<{
+    place: { side: SynastrySide; id: 'ascendente' | 'fortuna' };
+    planet: { side: SynastrySide; id: BodyId };
+    relation: PtolemaicLuminaryPair['relation'];
+  }>;
+}
+
 export interface Synastry {
   ptolemy: {
     source: string;
@@ -3398,6 +3440,7 @@ export interface Synastry {
     luminaries: PtolemaicLuminaryPair[];
     testimonies: PtolemaicTestimony[];
   };
+  friendship: PtolemaicFriendship;
   davison: {
     source: string;
     orbs: DavisonOrbs;

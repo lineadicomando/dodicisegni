@@ -1482,7 +1482,9 @@ export function registerComputeSynastry(server: McpServer, context: ToolContext 
         '(Tetrabiblos IV.5): le quattro coppie di luminari dei due temi (Sole-Sole, Luna-Luna, e in scambio ' +
         'Sole-Luna) per segno, armoniche (trigono, sestile), disarmoniche (quadrato, opposizione) o disgiunte, e i ' +
         'pianeti che guardano i luminari per segno; Tolomeo parla di marito e moglie, qui ci sono il primo e il ' +
-        'secondo tema: chi è chi lo sai tu dalla domanda, non presumerlo. DAVISON (Synastry, 1983, p. 97): gli aspetti ' +
+        'secondo tema: chi è chi lo sai tu dalla domanda, non presumerlo. TOLOMEO, L\'AMICIZIA E L\'INIMICIZIA (IV.7), per ' +
+        'qualunque rapporto: Sole, Luna, Ascendente e Parte di Fortuna dei due temi per segno, i luoghi scambiati, ' +
+        'e se «tutti o i più» vanno da una parte; se non lo dice, non dirlo tu. DAVISON (Synastry, 1983, p. 97): gli aspetti ' +
         "fra i punti dei due temi e i corpi di ciascuno nelle case dell'altro, con orbite 3° ai maggiori, +2° coi " +
         'luminari, 1°30\' ai minori; si cambiano con orb_major, orb_luminary_bonus, orb_minor, solo se chi chiede ' +
         'lo vuole, e la risposta dice se escono da Davison. Vuole le due nascite; senza ora la Luna e le case ' +

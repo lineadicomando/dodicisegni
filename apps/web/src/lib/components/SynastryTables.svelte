@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Synastry } from '@dodicisegni/core';
-  import { formatDegrees } from '#lib/format.js';
-  import { BODY_LABEL } from '@dodicisegni/ruota';
+  import { formatDegrees, formatSignDegree } from '#lib/format.js';
+  import { BODY_LABEL, signOfLongitude } from '@dodicisegni/ruota';
   import TabellaLarga from './TabellaLarga.svelte';
 
   /** La sinastria: Tolomeo e Davison in tabelle separate, ciascuna con la sua fonte. */
@@ -10,9 +10,13 @@
   }
 
   let { synastry }: Props = $props();
+  const amicizia = $derived(synastry.friendship);
+  const posto = (longitude: number): string => `${formatSignDegree(longitude % 30)} ${signOfLongitude(longitude)}`;
+  const conto = (g: { places: string[]; allOrMost: boolean }): string =>
+    `${g.places.map(nome).join(', ') || 'nessuno'}${g.allOrMost ? ' (tutti o i più)' : ''}`;
   const lato = (side: string): string => (side === 'primo' ? 'I' : 'II');
   const nome = (id: string): string =>
-    id === 'ascendente' ? 'Ascendente' : id === 'medio-cielo' ? 'Medio Cielo' : (BODY_LABEL as Record<string, string>)[id] ?? id;
+    id === 'fortuna' ? 'Parte di Fortuna' : id === 'ascendente' ? 'Ascendente' : id === 'medio-cielo' ? 'Medio Cielo' : (BODY_LABEL as Record<string, string>)[id] ?? id;
 </script>
 
 <section>
@@ -40,6 +44,46 @@
     </p>
   {/if}
   <p class="suggerimento">{synastry.ptolemy.source}. {synastry.ptolemy.note}</p>
+</section>
+
+<section>
+  <h3 class="titolo-sezione" id="titolo-amicizia">Tolomeo: l'amicizia e l'inimicizia</h3>
+  <TabellaLarga titolo="titolo-amicizia">
+    <table>
+      <thead>
+        <tr><th>Luogo</th><th>I</th><th>II</th><th>Relazione</th><th>Parte</th><th>Specie</th></tr>
+      </thead>
+      <tbody>
+        {#each amicizia.places as p (p.id)}
+          <tr>
+            <td>{nome(p.id)}</td>
+            <td>{posto(p.longitudes.primo)}</td>
+            <td>{posto(p.longitudes.secondo)}</td>
+            <td>{p.relation}</td>
+            <td>{p.tendency}</td>
+            <td>{p.kind}</td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </TabellaLarga>
+  <p class="suggerimento">
+    Luoghi scambiati: {amicizia.exchanges.map(([x, y]) => `${nome(x)} e ${nome(y)}`).join('; ') || 'nessuno'}.
+    Negli stessi segni o scambiati: {conto(amicizia.sameOrExchanged)}. Disgiunti od opposti:
+    {conto(amicizia.disjunctOrOpposite)}.
+    {#if amicizia.ascendants}
+      Fra i due Ascendenti {formatDegrees(amicizia.ascendants.distance)}, {amicizia.ascendants.within17 ? 'entro' : 'oltre'} i 17°.
+    {/if}
+  </p>
+  {#if amicizia.testimonies.length > 0}
+    <p class="suggerimento">
+      Pianeti che guardano Ascendente e Parte di Fortuna, per segno:
+      {amicizia.testimonies
+        .map((t) => `${nome(t.planet.id)} ${lato(t.planet.side)} ${t.relation} ${nome(t.place.id)} ${lato(t.place.side)}`)
+        .join('; ')}.
+    </p>
+  {/if}
+  <p class="suggerimento">{amicizia.source}. {amicizia.note}</p>
 </section>
 
 <section>

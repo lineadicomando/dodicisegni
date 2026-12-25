@@ -106,7 +106,9 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   proprio luogo natale, il Sole pure nelle secondarie (estensione nostra); il parallelo vale anche da parti
   opposte, distinto da `regions`.
 - **Relazioni** (`sinastria.ts`, `composito.ts`, `davison.ts`): scuole mai mescolate, nessun punteggio.
-  Tolomeo per segno sui luminari; Davison con le sue orbite (3°, +2° coi luminari), cambiabili e
+  Tolomeo per segno, sui luminari (IV.5) e sui quattro luoghi dell'amicizia (IV.7, `amicizia.ts`, voce 96: gli
+  omonimi fra loro, «i più» almeno tre su quattro, scambio nei due versi, 17° come limite, Fortuna sempre
+  Asc + ☽ − ☉; fuori elevazione e tempi, dichiarati); Davison con le sue orbite (3°, +2° coi luminari), cambiabili e
   dichiarate; composito di Hand (Koch di default, latitudine della residenza; il siderale
   si rifiuta, come per Davison: scelto dal proprietario il 24 dicembre 2026); tema di Davison del suo
   *Synastry* (1983, cap. 9) e nessuna variante senza autore.

@@ -12,9 +12,8 @@
  * metodo con le pagine, letto sulle immagini il 10 dicembre 2026 (voce 76) e
  * riletto condizione per condizione il 25 (voce 93):
  * - **Tolomeo**, Tetrabiblos IV.5, ed. Robbins, pp. 397-399: i luminari dei
- *   due sposi per segno. Il confronto fra due temi per l'amicizia e
- *   l'inimicizia (IV.7, pp. 413-421) il motore non lo calcola, e il documento
- *   lo dice;
+ *   due sposi per segno; e IV.7, pp. 413-417, i quattro luoghi dell'amicizia e
+ *   dell'inimicizia (voce 96), senza l'elevazione e i tempi;
  * - **Davison**, Synastry (Aurora Press, 1983): il confronto (capp. 3, 4, 6 e
  *   7, pp. 45-56 e 89-99), le case dell'altro (cap. 8, pp. 159-160), il tema di
  *   relazione (cap. 9, pp. 244-245) e come si legge coi due temi (cap. 10,
@@ -46,11 +45,14 @@ PRIMA NASCITA (I) e SECONDA NASCITA (II): i due temi natali, interi. I e II
 sono i nomi che le tavole danno alle due persone; chi siano, e che rapporto
 abbiano, lo dice chi scrive.
 
-SINASTRIA, in due sezioni che non vanno mescolate:
+SINASTRIA, in tre sezioni che non vanno mescolate:
 - TOLOMEO (per segno): Tetrabiblos IV.5, ed. Robbins (1940), pp. 397-399. Le
   quattro coppie di luminari dei due temi (Sole con Sole, Luna con Luna, e in
   scambio il Sole dell'uno con la Luna dell'altro) per segno, senza orbite, e
   i pianeti che le guardano per segno;
+- TOLOMEO, L'AMICIZIA E L'INIMICIZIA (per segno): Tetrabiblos IV.7, pp. 413-417.
+  Sole, Luna, Ascendente e Parte di Fortuna dei due temi, ciascuno col suo
+  omonimo, e i luoghi scambiati;
 - DAVISON: gli aspetti fra i punti dei due temi, con le orbite di Ronald C.
   Davison, e sotto NELLE CASE DELL'ALTRO i corpi di ciascuno nelle case
   dell'altro.
@@ -121,14 +123,36 @@ l'affetto; i malefici portano separazioni con offese e violenza. Le righe
 «Testimoni» danno chi guarda chi, per segno, e Tolomeo, come la tavola, non ne
 dà orbite.
 
-Tolomeo parla di marito e moglie, e le tavole di I e II: chi è chi lo dice
-chi scrive, e se non lo dice, o se il rapporto non è un matrimonio fra un uomo
-e una donna, la regola dello scambio fra marito e moglie non si applica;
-dillo. Per l'amicizia e l'inimicizia Tolomeo ha un altro confronto fra due
-temi (IV.7, pp. 413-421), sui luoghi del Sole, della Luna, dell'Ascendente e
-della Parte di Fortuna: qui non è calcolato, e non va applicato a memoria.
-Riferisci la sua regola come sua, una configurazione e il suo
-significato per lui, non come una previsione su queste due persone.
+Tolomeo parla di marito e moglie, e le tavole di I e II: chi è chi lo dice chi
+scrive, e se non lo dice, o se il rapporto non è un matrimonio fra un uomo e una
+donna, la regola dello scambio fra marito e moglie non si applica; dillo.
+
+Per ogni altro rapporto fra due persone, e anche accanto al matrimonio, c'è il
+suo capitolo sull'amicizia e l'inimicizia (IV.7, pp. 413-417), nella sezione che
+ne porta il nome. Guarda i luoghi di più autorità dei due temi: Sole, Luna,
+Ascendente e Parte di Fortuna. Se tutti o i più stanno negli stessi segni o si
+scambiano i luoghi, e soprattutto se gli Ascendenti stanno entro 17°, la
+simpatia è salda e senza litigi; se tutti o i più sono in segni disgiunti od
+opposti, l'inimicizia è profonda e dura (p. 415). Se non è né l'uno né l'altro,
+trigono e sestile danno simpatie minori e il quadrato antipatie minori, con
+silenzi e riavvicinamenti a tempo. Le righe «Negli stessi segni o scambiati» e
+«Disgiunti od opposti» dicono «tutti o i più» quando sono almeno tre su quattro:
+se non lo dicono, quella regola non scatta, e un luogo solo non fa una simpatia
+salda né un'inimicizia. Riferisci anche i luoghi che vanno in parti opposte.
+
+Le specie (pp. 415-417): dai soli luminari l'amicizia nasce per scelta, ed è la
+migliore e la più sicura, come l'inimicizia è la peggiore; dalle Parti di
+Fortuna, per bisogno; dagli Ascendenti, per piacere o dolore; da tutti o i più,
+le tre insieme. I pianeti che guardano i luoghi dicono a chi dei due viene più
+vantaggio, cioè al tema i cui luoghi sono guardati meglio (p. 417). La Parte di
+Fortuna di Tolomeo si conta allo stesso modo di giorno e di notte (III.10, p.
+275), e in un tema notturno non è quella scritta nel tema natale: in questa
+sezione vale la sua. L'elevazione di un tema sull'altro e i tempi delle amicizie
+e dei contrasti (pp. 417-421) non sono calcolati: non dedurli.
+
+Riferisci le regole di Tolomeo come sue, una configurazione e il suo significato
+per lui, non come una previsione su queste due persone. «Inimicizia» è la sua
+parola per una configurazione: non dire a nessuno che l'altro gli è nemico.
 
 DAVISON: LA SINASTRIA
 
@@ -278,7 +302,8 @@ LIMITI
 Ogni affermazione deve poggiare su un dato presente qui sotto. Se in testa a
 un tema c'è «ora ignota», quel tema non ha case né assi, la sua Luna ha un
 margine di quasi un segno, e le righe che li usano (le case dell'altro, i
-contatti con Ascendente e Medio Cielo) mancano: non supplirle. Le righe sotto
+contatti con Ascendente e Medio Cielo, l'Ascendente e la Parte di Fortuna
+dell'amicizia di Tolomeo) mancano: non supplirle. Le righe sotto
 AVVERTENZE dicono che cosa il calcolo non ha potuto fare per intero.
 
 Profondità senza oracolo: niente tono iniziatico, niente maiuscole solenni.

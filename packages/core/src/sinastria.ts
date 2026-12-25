@@ -1,7 +1,9 @@
+import { computeFriendship } from './amicizia.js';
 import { ASPECTS } from './constants.js';
 import { ChartError } from './errors.js';
 import { houseOf } from './houses.js';
 import { angularSeparation, confrontaScarti } from './math.js';
+import { PIANETI_DI_TOLOMEO, RELAZIONI, segniFra } from './segni-tolomeo.js';
 import type {
   BodyId,
   DavisonOrbs,
@@ -11,9 +13,7 @@ import type {
   Synastry,
   SynastryAspect,
   SynastrySide,
-  ZodiacSign,
 } from './types.js';
-import { ZODIAC_SIGNS } from './constants.js';
 
 /**
  * La sinastria in due scuole, intere e mai mescolate.
@@ -23,8 +23,8 @@ import { ZODIAC_SIGNS } from './constants.js';
  *   Luna (la nota di Robbins dal commentatore anonimo), per segno; armonici il
  *   trigono e il sestile, disarmonici il quadrato e l'opposizione, e i segni
  *   disgiunti. E i pianeti che guardano i luminari, per segno: che cosa ne
- *   segua è giudizio. L'altro confronto di Tolomeo fra due geniture, per
- *   l'amicizia e l'inimicizia (IV.7, pp. 413-421), non è calcolato.
+ *   segua è giudizio. L'altro suo confronto fra due geniture, per l'amicizia
+ *   e l'inimicizia (IV.7), sta in `amicizia.ts`.
  * - **Davison**, *Synastry* (1983), cap. 7, p. 97: gli aspetti fra i punti dei due
  *   temi entro «about two or three degrees of orb» per i cinque maggiori, «a
  *   degree or two more if the luminaries are involved», e «about a degree and
@@ -40,8 +40,7 @@ export const PTOLEMY_SYNASTRY_NOTE =
   'Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la ' +
   'Luna del marito in quell\'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione ' +
   'o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici ' +
-  'che guardano i luminari sono dati per segno, senza leggerli. Il confronto di IV.7 (pp. 413-421), per ' +
-  "l'amicizia e l'inimicizia, qui non è calcolato.";
+  'che guardano i luminari sono dati per segno, senza leggerli.';
 export const DAVISON_SYNASTRY_SOURCE =
   'Ronald C. Davison, Synastry (Aurora Press, 1983), cap. 7, p. 97: «not to allow more than about two or three degrees of orb for the ' +
   'conjunction, sextile, square, trine and opposition adding perhaps a degree or two more if the luminaries are ' +
@@ -52,21 +51,6 @@ export const DAVISON_SYNASTRY_SOURCE =
 export const DAVISON_DEFAULT_ORBS = { major: 3, luminaryBonus: 2, minor: 1.5 } as const;
 
 const MINORI_DI_DAVISON = new Set(['semisestile', 'semiquadrato', 'sesquiquadrato', 'quinconce']);
-const RELAZIONI: PtolemaicLuminaryPair['relation'][] = [
-  'stesso segno',
-  'disgiunti',
-  'sestile',
-  'quadrato',
-  'trigono',
-  'disgiunti',
-  'opposizione',
-];
-const PIANETI_DI_TOLOMEO: BodyId[] = ['saturno', 'giove', 'marte', 'venere', 'mercurio'];
-
-function segniFra(a: ZodiacSign, b: ZodiacSign): number {
-  const d = Math.abs(ZODIAC_SIGNS.indexOf(a) - ZODIAC_SIGNS.indexOf(b));
-  return Math.min(d, 12 - d);
-}
 
 function qualita(relation: PtolemaicLuminaryPair['relation']): PtolemaicLuminaryPair['quality'] {
   if (relation === 'trigono' || relation === 'sestile') return 'armonico';
@@ -189,8 +173,17 @@ export function computeSynastry(
     warnings.push("Un tema senza ora non ha case: i corpi dell'altro non vi si collocano.");
   }
 
+  const friendship = computeFriendship(a, b);
+  if (friendship.places.length < 4) {
+    warnings.push(
+      "Senza le due ore mancano l'Ascendente e la Parte di Fortuna: del confronto di Tolomeo per l'amicizia (IV.7) " +
+        'restano i luminari, due luoghi su quattro, e non si può dire se siano «tutti o i più».',
+    );
+  }
+
   return {
     ptolemy: { source: PTOLEMY_SYNASTRY_SOURCE, note: PTOLEMY_SYNASTRY_NOTE, luminaries, testimonies },
+    friendship,
     davison: {
       source: DAVISON_SYNASTRY_SOURCE,
       orbs: { ...orbs, withinDavison, source: DAVISON_SYNASTRY_SOURCE },

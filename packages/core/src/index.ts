@@ -61,6 +61,7 @@ export {
   PTOLEMY_SYNASTRY_NOTE,
   PTOLEMY_SYNASTRY_SOURCE,
 } from './sinastria.js';
+export { computeFriendship, PTOLEMY_FRIENDSHIP_NOTE, PTOLEMY_FRIENDSHIP_SOURCE } from './amicizia.js';
 export { computeComposite, geocentricLatitude, HAND_COMPOSITE_NOTE, HAND_COMPOSITE_SOURCE } from './composito.js';
 export { computeDavison, DAVISON_NOTE, DAVISON_SOURCE } from './davison.js';
 export {
@@ -466,6 +467,9 @@ export type {
   CompositeChart,
   DavisonChart,
   DavisonPoint,
+  FriendshipPlace,
+  FriendshipPlaceId,
+  PtolemaicFriendship,
   Synastry,
   SynastryAspect,
   SynastrySide,

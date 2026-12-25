@@ -9,7 +9,7 @@ pannello è la voce 23 del suo `TODO.md`.
 - nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il
   cartiglio della figura, le ascensioni a sud e oltre i 78°30';
 - le rotte `/api/returns`, `/api/profections` (con `directions=true` e i quattro angoli di Valente),
-  `/api/directions`, `/api/placidus`, `/api/composite`, `/api/synastry`, `/api/davison`,
+  `/api/directions`, `/api/placidus`, `/api/composite`, `/api/synastry` (con `friendship`, 0.77.0), `/api/davison`,
   `/api/horary/wheel`;
 - `/api/directions?year=`, le direzioni primarie dell'anno di una rivoluzione solare
   (`directionsOfYear`, 0.54.0);

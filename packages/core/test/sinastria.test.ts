@@ -112,3 +112,76 @@ describe('le orbite larghe della sinastria', () => {
     }
   });
 });
+
+describe("l'amicizia e l'inimicizia di Tolomeo (IV.7)", () => {
+  // Ascendente, Sole e Luna di ognuno: la Fortuna viene da sé, Asc + ☽ − ☉ (III.10, p. 275).
+  const conAsc = (sole: number, luna: number, ascendant: number, altri: Partial<Record<BodyId, number>> = {}): NatalChart => {
+    const t = tema({ sole, luna, ...altri });
+    return { ...t, angles: { ...t.angles!, ascendant } };
+  };
+  const di = (a: NatalChart, b: NatalChart) => computeSynastry(a, b).friendship;
+
+  it('conta la Fortuna dal Sole alla Luna di giorno e di notte, senza guardare quella del tema', () => {
+    const f = di(conAsc(100, 40, 200), conAsc(10, 50, 200));
+    // 200 + 40 − 100 = 140; 200 + 50 − 10 = 240.
+    expect(f.places.find((p) => p.id === 'fortuna')!.longitudes).toEqual({ primo: 140, secondo: 240 });
+    const notturno = computeNatalChart({ date: '1950-01-01', time: '23:00', latitude: 45, longitude: 9, timezone: 'UTC' });
+    const suo = di(notturno, notturno).places.find((p) => p.id === 'fortuna')!.longitudes.primo;
+    const diurna = computeNatalChart(
+      { date: '1950-01-01', time: '23:00', latitude: 45, longitude: 9, timezone: 'UTC' },
+      { partOfFortuneFormula: 'diurna' },
+    );
+    expect(notturno.sect).toBe('notturna');
+    expect(suo).toBeCloseTo(diurna.partOfFortune!.longitude, 9);
+    expect(suo).not.toBeCloseTo(notturno.partOfFortune!.longitude, 3);
+  });
+
+  it('negli stessi segni, con gli Ascendenti entro 17°, li dice tutti', () => {
+    const f = di(conAsc(10, 50, 200), conAsc(12, 51, 205));
+    expect(f.sameOrExchanged).toEqual({ places: ['sole', 'luna', 'ascendente', 'fortuna'], allOrMost: true });
+    expect(f.disjunctOrOpposite).toEqual({ places: [], allOrMost: false });
+    expect(f.ascendants).toEqual({ distance: 5, within17: true });
+    expect(f.exchanges).toEqual([]);
+    expect(f.places.map((p) => p.kind)).toEqual(['scelta', 'scelta', 'piacere o dolore', 'bisogno']);
+  });
+
+  it('trova lo scambio solo se vale nei due versi', () => {
+    // ☉ I ♈, ☽ I ♌; ☉ II ♌, ☽ II ♈.
+    expect(di(conAsc(10, 130, 200), conAsc(125, 15, 20)).exchanges).toEqual([['sole', 'luna']]);
+    expect(di(conAsc(10, 130, 200), conAsc(125, 45, 20)).exchanges).toEqual([]);
+  });
+
+  it('distingue le quattro parti di p. 415, e il limite dei 17° cade su 17°', () => {
+    // ☉ ♈-♉ disgiunti, ☽ ♈-♋ quadrato, Asc ♈-♌ trigono.
+    const f = di(conAsc(10, 10, 10), conAsc(40, 100, 130));
+    const parte = (id: string) => f.places.find((p) => p.id === id)!.tendency;
+    expect([parte('sole'), parte('luna'), parte('ascendente')]).toEqual(['inimicizia', 'antipatia minore', 'simpatia minore']);
+    expect(di(conAsc(0, 0, 100), conAsc(0, 0, 117)).ascendants!.within17).toBe(true);
+    expect(di(conAsc(0, 0, 100), conAsc(0, 0, 117.1)).ascendants!.within17).toBe(false);
+  });
+
+  it('tre luoghi disgiunti od opposti sono «i più», due no', () => {
+    // ☉ opposti, ☽ disgiunte, Asc opposti; Fortuna 10+10−10=10 ♈ e 190+40−190=40 ♉: disgiunte.
+    expect(di(conAsc(10, 10, 10), conAsc(190, 40, 190)).disjunctOrOpposite).toMatchObject({ allOrMost: true });
+    const due = di(conAsc(10, 10, 10), conAsc(190, 190, 10));
+    expect(due.disjunctOrOpposite).toEqual({ places: ['sole', 'luna'], allOrMost: false });
+    expect(due.sameOrExchanged).toEqual({ places: ['ascendente', 'fortuna'], allOrMost: false });
+  });
+
+  it("dà i pianeti che guardano Ascendente e Fortuna, dai due temi, e non i disgiunti", () => {
+    const f = di(conAsc(10, 10, 10, { giove: 130, marte: 40 }), conAsc(10, 10, 10, { saturno: 100 }));
+    const righe = f.testimonies.filter((t) => t.place.side === 'primo' && t.place.id === 'ascendente');
+    expect(righe).toEqual([
+      { place: { side: 'primo', id: 'ascendente' }, planet: { side: 'primo', id: 'giove' }, relation: 'trigono' },
+      { place: { side: 'primo', id: 'ascendente' }, planet: { side: 'secondo', id: 'saturno' }, relation: 'quadrato' },
+    ]);
+  });
+
+  it("senza un'ora restano i luminari, e l'avvertenza lo dice", () => {
+    const s = computeSynastry(conAsc(10, 50, 200), tema({ sole: 10, luna: 50 }, false));
+    expect(s.friendship.places.map((p) => p.id)).toEqual(['sole', 'luna']);
+    expect(s.friendship.sameOrExchanged.allOrMost).toBe(false);
+    expect(s.friendship.ascendants).toBeUndefined();
+    expect(s.warnings.join(' ')).toMatch(/due luoghi su quattro/);
+  });
+});

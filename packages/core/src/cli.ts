@@ -415,7 +415,8 @@ Profezioni
 
 Sinastria
   --sinastria           Due temi a confronto, in due scuole: Tolomeo
-                        (Tetrabiblos IV.5), i luminari per segno, e Davison
+                        (Tetrabiblos IV.5), i luminari per segno, e IV.7,
+                        Sole, Luna, Ascendente e Fortuna per l'amicizia; Davison
                         (Synastry, 1983), gli aspetti fra i due temi e i corpi
                         di ciascuno nelle case dell'altro. Vuole la seconda
                         nascita (--partner-*), come --composito

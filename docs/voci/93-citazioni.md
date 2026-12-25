@@ -37,7 +37,7 @@ Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessi
 
 - [x] **Davison** 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5 (0.76.0): `sinastria.ts`, `composito.ts`, `davison.ts`,
       `relazioni.ts`. Corrette tre collocazioni (le orbite sono nel cap. 7, p. 97; Placido a pp. 160 e 261), due citazioni
-      alterate nei commenti e nove passi del prompt; `composito.ts` era giusto. Fuori: il confronto di Tolomeo IV.7, voce 96.
+      alterate nei commenti e nove passi del prompt; `composito.ts` era giusto. Il confronto di Tolomeo IV.7 è venuto con la voce 96.
 
 Da fare:
 

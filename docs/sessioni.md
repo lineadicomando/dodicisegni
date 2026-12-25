@@ -47,3 +47,7 @@ vecchie, in `docs/archivio/`:
   ha un'opinione ferma sui segni (p. 31), e fra gli esterni mette Saturno (p. 32). «Il solo passo del Tetrabiblos sui
   legami» era falso: c'è IV.7, ora voce 96. A p. 159 Davison consiglia l'anello esterno: la bi-ruota resta nostra, ma
   l'idea è sua.
+- **25 dicembre 2026, voce 96, Tolomeo IV.7; la 0.77.0.** Il proprietario ha voluto il confronto per l'amicizia. I due dubbi li
+  hanno sciolti le fonti: la Fortuna di III.10 non si inverte di notte (p. 275), quindi non è la predefinita del motore; i «circa
+  17°» sono un limite per Robbins (p. 417 n. 2), Ashmand (p. 192) e Bouché-Leclercq (p. 454 n. 1), scaricato oggi. Il motore dà i
+  luoghi, gli scambi e i due conti separati, perché con uno scambio fra segni opposti lo stesso luogo sta in tutti e due.

@@ -100,6 +100,7 @@ porta il nome del file.
 | 91, `91-revisione-web-disegni.md` | `55252d0` |
 | 92, `92-build-desktop-schermi.md` | `986862a` |
 | 95, `95-effemeridi-fissate.md` | `5a1f43f` |
+| 96, `96-tolomeo-iv7.md` | `63bfff2` |
 | 94, `94-direzioni-oltre-il-circolo-polare.md` | `d9d84bb` |
 
 ## Le versioni
@@ -115,6 +116,7 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.77.0 | Il confronto di Tolomeo per l'amicizia e l'inimicizia (*Tetrabiblos* IV.7) nella sinastria, `friendship`: i quattro luoghi per segno, gli scambi, «tutti o i più», i 17° fra gli Ascendenti, i testimoni; tabella, tool, CLI e prompt | 96 |
 | 0.76.0 | Tolomeo, Davison e Hand riletti sulle relazioni: il prompt rimette le condizioni (i testimoni secondo come stanno i luminari, p. 399; l'opposizione e i malefici di Davison, pp. 95-97; i segni e i pianeti esterni di Hand, pp. 31-32); le orbite di Davison citate al cap. 7, p. 97, le sue case a pp. 160 e 261, l'anello esterno a p. 159; la nota di Tolomeo dice che IV.7 non è calcolato | 93 (aperta) |
 | 0.75.0 | I tempi di Valente stesso (V.4, Pingree pp. 203-205) accanto a quelli di Ermeia: i passaggi del Sole nell'anno coi luoghi che toccano, il giorno dall'Ascendente, il mese e il giorno del «re»; nei segni vuoti, i pianeti che vi transitano | 93 (aperta) |
 | 0.74.0 | Valente riletto sulle profezioni (IV.11, IV.27-29): le note dicono che nei segni vuoti Valente guarda i pianeti in transito (§ 31), e che in V.4 dà regole sue per il mese e il giorno, diverse da quelle di Ermeia; né gli uni né le altre sono calcolati | 93 (aperta) |

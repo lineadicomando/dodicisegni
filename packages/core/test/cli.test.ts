@@ -233,6 +233,7 @@ describe('la sinastria', () => {
     expect(codice).toBe(0);
     expect(out).toMatch(/^SINASTRIA/);
     expect(out).toContain('TOLOMEO (per segno)');
+    expect(out).toContain('Fra i due Ascendenti: ');
     expect(out).toContain("coi luminari +1°00'");
     expect(out).toContain('(dentro Davison)');
   });

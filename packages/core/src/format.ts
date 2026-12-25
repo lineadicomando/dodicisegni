@@ -66,6 +66,7 @@ import type {
   MorinReturn,
   CompositeChart,
   DavisonChart,
+  PtolemaicFriendship,
   Synastry,
   PlacidusFamiliarity,
   PlacidusProgression,
@@ -338,6 +339,38 @@ function anni(valore: number): string {
   return valore.toFixed(1).padStart(5);
 }
 
+/** Il confronto di Tolomeo per l'amicizia (IV.7): i luoghi, gli scambi, i due conti. */
+function friendshipLines(f: PtolemaicFriendship): string[] {
+  const lato = (side: string): string => (side === 'primo' ? 'I' : 'II');
+  const nome = (id: string): string =>
+    id === 'ascendente' ? 'Ascendente' : id === 'fortuna' ? 'Fortuna' : bodyName(id as BodyId);
+  const conto = (g: PtolemaicFriendship['sameOrExchanged']): string =>
+    `${g.places.map(nome).join(', ') || 'nessuno'}${g.allOrMost ? ' (tutti o i più)' : ''}`;
+  return [
+    "TOLOMEO, L'AMICIZIA E L'INIMICIZIA (per segno)",
+    `Fonte: ${f.source}`,
+    ...f.places.map(
+      (p) =>
+        `${nome(p.id).padEnd(10)} I ${formatZodiacal(p.longitudes.primo).padEnd(11)} II ${formatZodiacal(p.longitudes.secondo).padEnd(11)} ` +
+        `${p.relation.padEnd(13)} ${p.tendency.padEnd(16)} specie: ${p.kind}`,
+    ),
+    `Luoghi scambiati: ${f.exchanges.map(([x, y]) => `${nome(x)} e ${nome(y)}`).join('; ') || 'nessuno'}`,
+    `Negli stessi segni o scambiati: ${conto(f.sameOrExchanged)}`,
+    `Disgiunti od opposti: ${conto(f.disjunctOrOpposite)}`,
+    ...(f.ascendants
+      ? [`Fra i due Ascendenti: ${formatDegrees(f.ascendants.distance)} (${f.ascendants.within17 ? 'entro' : 'oltre'} i 17°)`]
+      : []),
+    ...(f.testimonies.length > 0
+      ? [
+          `Testimoni di Ascendente e Fortuna: ${f.testimonies
+            .map((t) => `${nome(t.planet.id)} ${lato(t.planet.side)} ${t.relation} ${nome(t.place.id)} ${lato(t.place.side)}`)
+            .join('; ')}`,
+        ]
+      : []),
+    `Nota: ${f.note}`,
+  ];
+}
+
 /** La sinastria: Tolomeo e Davison in due sezioni, mai fuse. */
 export function formatSynastryCompact(a: NatalChart, b: NatalChart, synastry: Synastry): string {
   const lato = (side: string): string => (side === 'primo' ? 'I' : 'II');
@@ -360,6 +393,8 @@ export function formatSynastryCompact(a: NatalChart, b: NatalChart, synastry: Sy
       .map((t) => `${punto(t.planet.id)} ${lato(t.planet.side)} ${t.relation} ${punto(t.luminary.id)} ${lato(t.luminary.side)}`)
       .join('; ') || 'nessuno'}`,
     `Nota: ${ptolemy.note}`,
+    '',
+    ...friendshipLines(synastry.friendship),
     '',
     'DAVISON',
     `Fonte: ${davison.source}`,

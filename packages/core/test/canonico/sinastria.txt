@@ -10,7 +10,20 @@ Luna I     – Luna II    trigono       armonico
 Sole I     – Luna II    quadrato      disarmonico  (in scambio)
 Luna I     – Sole II    disgiunti     disgiunto  (in scambio)
 Testimoni (pianeti che guardano i luminari per segno): Saturno II trigono Sole I; Marte II sestile Sole I; Venere II opposizione Sole I; Mercurio II trigono Sole I; Saturno I trigono Luna I; Giove I stesso segno Luna I; Marte I trigono Luna I; Venere I opposizione Luna I; Mercurio I opposizione Luna I; Giove II trigono Luna I; Marte II quadrato Luna I; Saturno I quadrato Sole II; Marte I quadrato Sole II; Saturno II stesso segno Sole II; Giove II quadrato Sole II; Marte II sestile Sole II; Venere II sestile Sole II; Mercurio II stesso segno Sole II; Saturno I trigono Luna II; Giove I trigono Luna II; Marte I trigono Luna II; Venere I sestile Luna II; Mercurio I sestile Luna II; Giove II trigono Luna II; Venere II quadrato Luna II
-Nota: Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la Luna del marito in quell'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici che guardano i luminari sono dati per segno, senza leggerli. Il confronto di IV.7 (pp. 413-421), per l'amicizia e l'inimicizia, qui non è calcolato.
+Nota: Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la Luna del marito in quell'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici che guardano i luminari sono dati per segno, senza leggerli.
+
+TOLOMEO, L'AMICIZIA E L'INIMICIZIA (per segno)
+Fonte: Tolomeo, Tetrabiblos IV.7, ed. Robbins (Loeb 1940), pp. 413-417: Sole, Luna, Ascendente e Parte di Fortuna dei due temi, per segno; la Parte di Fortuna di III.10, p. 275, Asc + Luna − Sole di giorno e di notte
+Sole       I 22°03' Pes  II 26°51' Can  trigono       simpatia minore  specie: scelta
+Luna       I 22°53' Leo  II 21°09' Sag  trigono       simpatia minore  specie: scelta
+Ascendente I 10°30' Leo  II 0°29' Leo   stesso segno  simpatia         specie: piacere o dolore
+Fortuna    I 11°21' Cap  II 24°47' Sag  disgiunti     inimicizia       specie: bisogno
+Luoghi scambiati: nessuno
+Negli stessi segni o scambiati: Ascendente
+Disgiunti od opposti: Fortuna
+Fra i due Ascendenti: 10°01' (entro i 17°)
+Testimoni di Ascendente e Fortuna: Saturno I trigono Ascendente I; Giove I stesso segno Ascendente I; Marte I trigono Ascendente I; Venere I opposizione Ascendente I; Mercurio I opposizione Ascendente I; Giove II trigono Ascendente I; Marte II quadrato Ascendente I; Saturno I quadrato Fortuna I; Marte I quadrato Fortuna I; Saturno II opposizione Fortuna I; Giove II quadrato Fortuna I; Marte II trigono Fortuna I; Venere II trigono Fortuna I; Mercurio II opposizione Fortuna I; Saturno I trigono Ascendente II; Giove I stesso segno Ascendente II; Marte I trigono Ascendente II; Venere I opposizione Ascendente II; Mercurio I opposizione Ascendente II; Giove II trigono Ascendente II; Marte II quadrato Ascendente II; Saturno I trigono Fortuna II; Giove I trigono Fortuna II; Marte I trigono Fortuna II; Venere I sestile Fortuna II; Mercurio I sestile Fortuna II; Giove II trigono Fortuna II; Venere II quadrato Fortuna II
+Nota: Per Tolomeo la simpatia salda vuole tutti i luoghi o i più negli stessi segni o scambiati, soprattutto con gli Ascendenti entro 17°; l'inimicizia profonda li vuole disgiunti od opposti (p. 415). La Parte di Fortuna può non essere quella dei temi natali, che di notte inverte Sole e Luna. Non sono calcolati l'elevazione di un tema sull'altro (p. 417), che Robbins dice oscura, né i tempi delle amicizie e dei contrasti (pp. 417-421).
 
 DAVISON
 Fonte: Ronald C. Davison, Synastry (Aurora Press, 1983), cap. 7, p. 97: «not to allow more than about two or three degrees of orb for the conjunction, sextile, square, trine and opposition adding perhaps a degree or two more if the luminaries are involved. All other aspects should be within about a degree and a half of exactitude»; i minori sono semisestile, semiquadrato, sesquiquadrato e quinconce

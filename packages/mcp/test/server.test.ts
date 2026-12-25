@@ -1461,6 +1461,7 @@ describe('compute_synastry', () => {
     const text = textOf(r);
     expect(r.isError).toBeFalsy();
     expect(text).toContain('TOLOMEO (per segno)');
+    expect(text).toContain("TOLOMEO, L'AMICIZIA E L'INIMICIZIA (per segno)");
     expect(text).toContain('DAVISON');
     expect(text).toContain('(dentro Davison)');
   });

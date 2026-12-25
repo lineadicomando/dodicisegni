@@ -561,11 +561,21 @@
   IV.5) guarda i luminari: Sole con Sole, Luna con Luna, e in scambio il Sole dell'uno con la Luna
   dell'altro, per segno; armonici il trigono e il sestile, disarmonici il quadrato e
   l'opposizione, e i segni disgiunti. Tolomeo parla di marito e moglie: il sito dice primo e
-  secondo, e chi è chi lo sa chi legge. L'altro suo confronto fra due temi, per l'amicizia e
-  l'inimicizia (IV.7), il sito non lo calcola. Davison (<em>Synastry</em>, 1983, p. 97) guarda gli aspetti fra
+  secondo, e chi è chi lo sa chi legge. Davison (<em>Synastry</em>, 1983, p. 97) guarda gli aspetti fra
   tutti i punti dei due temi, con orbite strette, «two or three degrees» ai maggiori e uno o due
   in più coi luminari: il sito parte da 3° e 5° e lascia cambiarle, dicendo quando si esce dal
   suo testo. Nessun punteggio di compatibilità: non ha un autore.
+</p>
+
+<p>
+  Per qualunque altro rapporto Tolomeo ha un secondo confronto, sull'amicizia e l'inimicizia (IV.7, ed.
+  Robbins, pp. 413-417): Sole, Luna, Ascendente e Parte di Fortuna dei due temi, ciascuno col suo omonimo, per
+  segno. Contano tutti o i più, che su quattro luoghi sono almeno tre: negli stessi segni o scambiati da
+  una parte, disgiunti od opposti dall'altra. Lo scambio vale nei due versi, e i circa 17° fra gli
+  Ascendenti si leggono come un limite, come fanno Robbins, Ashmand e Bouché-Leclercq. La Parte di
+  Fortuna è quella di Tolomeo (III.10, p. 275), uguale di giorno e di notte: in un tema notturno non è
+  quella della pagina del tema natale. L'elevazione di un tema sull'altro, che Robbins dice oscura, e i
+  tempi non sono calcolati.
 </p>
 
 <p>

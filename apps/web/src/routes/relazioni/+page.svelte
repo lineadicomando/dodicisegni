@@ -142,7 +142,8 @@
 <div class="cappello">
   <p>
     Due nascite a confronto, in due scuole tenute separate: Tolomeo guarda i luminari dei due
-    temi per segno (<em>Tetrabiblos</em> IV.5), Davison gli aspetti fra tutti i punti, con orbite
+    temi per segno, e per l'amicizia anche l'Ascendente e la Parte di Fortuna
+    (<em>Tetrabiblos</em> IV.5 e IV.7), Davison gli aspetti fra tutti i punti, con orbite
     strette che qui si possono cambiare (<em>Synastry</em>, 1983). Accanto, due figure della coppia:
     il composito dei punti medi di Hand (<em>Planets in Composite</em>, 1975) e il tema di relazione
     di Davison, il cielo del punto medio nel tempo e nel luogo delle due nascite.

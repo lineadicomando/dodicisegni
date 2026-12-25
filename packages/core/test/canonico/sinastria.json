@@ -2,7 +2,7 @@
   "Napoli 1968 e Roma 1975, coi minori": {
     "ptolemy": {
       "source": "Tolomeo, Tetrabiblos IV.5, ed. Robbins (Loeb 1940), pp. 397-399, con la nota 1 di Robbins dal commentatore anonimo: i luminari dei due temi, Sole con Sole, Luna con Luna e in scambio, per segno",
-      "note": "Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la Luna del marito in quell'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici che guardano i luminari sono dati per segno, senza leggerli. Il confronto di IV.7 (pp. 413-421), per l'amicizia e l'inimicizia, qui non è calcolato.",
+      "note": "Tolomeo dice durevoli i matrimoni coi luminari in trigono o sestile, meglio in scambio, e meglio ancora con la Luna del marito in quell'aspetto col Sole della moglie; divisi coi luminari in segni disgiunti, in opposizione o in quadrato. Chi è il marito lo dice chi legge: qui i temi sono il primo e il secondo. Benefici e malefici che guardano i luminari sono dati per segno, senza leggerli.",
       "luminaries": [
         {
           "from": {
@@ -338,6 +338,383 @@
           "relation": "quadrato"
         }
       ]
+    },
+    "friendship": {
+      "source": "Tolomeo, Tetrabiblos IV.7, ed. Robbins (Loeb 1940), pp. 413-417: Sole, Luna, Ascendente e Parte di Fortuna dei due temi, per segno; la Parte di Fortuna di III.10, p. 275, Asc + Luna − Sole di giorno e di notte",
+      "note": "Per Tolomeo la simpatia salda vuole tutti i luoghi o i più negli stessi segni o scambiati, soprattutto con gli Ascendenti entro 17°; l'inimicizia profonda li vuole disgiunti od opposti (p. 415). La Parte di Fortuna può non essere quella dei temi natali, che di notte inverte Sole e Luna. Non sono calcolati l'elevazione di un tema sull'altro (p. 417), che Robbins dice oscura, né i tempi delle amicizie e dei contrasti (pp. 417-421).",
+      "places": [
+        {
+          "id": "sole",
+          "longitudes": {
+            "primo": 352.0453558424357,
+            "secondo": 116.85442975487497
+          },
+          "signs": 4,
+          "relation": "trigono",
+          "tendency": "simpatia minore",
+          "kind": "scelta"
+        },
+        {
+          "id": "luna",
+          "longitudes": {
+            "primo": 142.8858734742358,
+            "secondo": 261.1429280750149
+          },
+          "signs": 4,
+          "relation": "trigono",
+          "tendency": "simpatia minore",
+          "kind": "scelta"
+        },
+        {
+          "id": "ascendente",
+          "longitudes": {
+            "primo": 130.5031683427164,
+            "secondo": 120.4887699865875
+          },
+          "signs": 0,
+          "relation": "stesso segno",
+          "tendency": "simpatia",
+          "kind": "piacere o dolore"
+        },
+        {
+          "id": "fortuna",
+          "longitudes": {
+            "primo": 281.3436859745165,
+            "secondo": 264.7772683067274
+          },
+          "signs": 1,
+          "relation": "disgiunti",
+          "tendency": "inimicizia",
+          "kind": "bisogno"
+        }
+      ],
+      "exchanges": [],
+      "sameOrExchanged": {
+        "places": [
+          "ascendente"
+        ],
+        "allOrMost": false
+      },
+      "disjunctOrOpposite": {
+        "places": [
+          "fortuna"
+        ],
+        "allOrMost": false
+      },
+      "testimonies": [
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "relation": "stesso segno"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "saturno"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "venere"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "primo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "mercurio"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "relation": "stesso segno"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "relation": "opposizione"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "ascendente"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "marte"
+          },
+          "relation": "quadrato"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "saturno"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "marte"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "venere"
+          },
+          "relation": "sestile"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "primo",
+            "id": "mercurio"
+          },
+          "relation": "sestile"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "giove"
+          },
+          "relation": "trigono"
+        },
+        {
+          "place": {
+            "side": "secondo",
+            "id": "fortuna"
+          },
+          "planet": {
+            "side": "secondo",
+            "id": "venere"
+          },
+          "relation": "quadrato"
+        }
+      ],
+      "ascendants": {
+        "distance": 10.014398356128908,
+        "within17": true
+      }
     },
     "davison": {
       "source": "Ronald C. Davison, Synastry (Aurora Press, 1983), cap. 7, p. 97: «not to allow more than about two or three degrees of orb for the conjunction, sextile, square, trine and opposition adding perhaps a degree or two more if the luminaries are involved. All other aspects should be within about a degree and a half of exactitude»; i minori sono semisestile, semiquadrato, sesquiquadrato e quinconce",
