@@ -10,6 +10,7 @@ import { houseOf } from './houses.js';
 import { degreeInSign, normalize360, signedDifference, signOf } from './math.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
+import { morinRevolutionDirections } from './revolutive-morin.js';
 import type {
   BirthData,
   BodyId,
@@ -162,6 +163,10 @@ export function computeReturn(
     );
   }
 
+  if (request.directionsAt && school !== 'morin') {
+    throw new ChartError('DATA_NON_VALIDA', 'Le direzioni di una rivoluzione sono di Morin: vogliono la scuola morin.');
+  }
+
   const place = returnPlace(natal, request.place, zodiac);
   const context =
     zodiac === 'siderale'
@@ -213,7 +218,18 @@ export function computeReturn(
 
   if (school === 'morin') {
     const morin = morinComparison(natal, chart);
-    if (morin) result.morin = morin;
+    if (morin) {
+      result.morin = morin;
+      if (request.directionsAt) {
+        const fine =
+          kind === 'solare'
+            ? converge('sole', radical.longitude, julianDay + TROPICAL_YEAR, context)
+            : converge('luna', radical.longitude, julianDay + SIDEREAL_MONTH, context);
+        morin.directions = morinRevolutionDirections(natal, chart, kind, request.directionsAt, fine, context);
+      }
+    } else if (request.directionsAt) {
+      throw new ChartError('ORA_NON_VALIDA', "Le direzioni della rivoluzione vogliono l'ora di nascita.");
+    }
   } else if (school === 'lilly' && kind === 'solare') {
     Object.assign(result, lillyAdditions(natal, chart));
   }

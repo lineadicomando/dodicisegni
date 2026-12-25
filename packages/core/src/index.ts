@@ -53,6 +53,8 @@ export {
   LILLY_PRIMARY_DIRECTIONS_SOURCE,
   primaryDirectionsOfYear,
 } from './direzioni.js';
+export { MORIN_REVOLUTION_DIRECTIONS_NOTE, MORIN_REVOLUTION_DIRECTIONS_SOURCE } from './revolutive-morin.js';
+export { computeMorinDirections, MORIN_DIRECTIONS_NOTE, MORIN_DIRECTIONS_SOURCE } from './direzioni-morin.js';
 export { LILLY_PROMITTORS_RULE } from './promittori.js';
 export {
   computeSynastry,
@@ -314,6 +316,7 @@ export {
   formatSignCourseCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatMorinDirectionsCompact,
   formatPrimaryDirectionsCompact,
   formatPrimaryDirectionsOfYearCompact,
   formatCompositeCompact,
@@ -450,9 +453,16 @@ export type {
   ReturnSchool,
   MorinAngle,
   MorinAspect,
+  MorinDirection,
+  MorinDirectionAspect,
+  MorinDirections,
+  MorinPromittor,
   MorinRadicalContact,
   MorinReturn,
+  MorinRevolutionDirection,
+  MorinRevolutionDirections,
   MorinRevolutionPlanet,
+  MorinSignificator,
   MorinSignRelation,
   LillyProfection,
   ProfectedPoint,

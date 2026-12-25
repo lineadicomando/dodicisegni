@@ -62,8 +62,10 @@ import type {
   ZodiacOptions,
   ReturnChart,
   MorinAngle,
+  MorinDirections,
   MorinRadicalContact,
   MorinReturn,
+  MorinRevolutionDirections,
   CompositeChart,
   DavisonChart,
   PtolemaicFriendship,
@@ -331,7 +333,68 @@ function morinLines(natal: NatalChart, morin: MorinReturn): string[] {
       ({ house, radixHouse, nearest }) =>
         `${String(house).padStart(2)}. nella casa ${String(radixHouse).padStart(2)} del radix | più vicino: ${contatto(nearest)}`,
     ),
+    ...(morin.directions ? ['', ...morinRevolutionDirectionsLines(morin.directions)] : []),
   ];
+}
+
+/** La latitudine di una direzione di Morin, detta sempre: le due vie danno due tempi (XXII, p. 549). */
+const LATITUDINE = { con: 'con lat.', senza: 'senza lat.', nessuna: 'lat. zero' } as const;
+
+/** Un luogo con la latitudine, se ne ha. */
+function luogoMorin(longitude: number, latitude: number): string {
+  if (Math.abs(latitude) < 1e-9) return formatZodiacal(longitude);
+  return `${formatZodiacal(longitude)}, ${formatDegrees(Math.abs(latitude))} ${latitude > 0 ? 'N' : 'S'}`;
+}
+
+/** Le direzioni della rivoluzione: dove sono i significatori, e che cosa si compie quel giorno. */
+function morinRevolutionDirectionsLines(directions: MorinRevolutionDirections): string[] {
+  return [
+    `LE DIREZIONI DELLA RIVOLUZIONE (${directions.source})`,
+    `Al ${istanteLocale(directions.at)}: arco ${formatDegrees(directions.arc)} dall'inizio | ` +
+      `${formatDegrees(directions.key, true)} al giorno`,
+    'Luoghi raggiunti: ' +
+      directions.places.map(({ significator, longitude }) => `${significator.label} ${formatZodiacal(longitude)}`).join(' | '),
+    '',
+    `Le direzioni che si compiono quel giorno (${directions.list.length}):`,
+    ...directions.list.map(
+      (d) =>
+        `${istanteLocale(d.date).slice(-5)}  ${d.significator.label} → ${d.promittor.label} ` +
+        `${d.figure === 'radix' ? 'del radix' : 'della rivoluzione'} (${luogoMorin(d.longitude, d.promittorLatitude)})  ${LATITUDINE[d.latitude]}`,
+    ),
+    `Nota: ${directions.note}`,
+    ...directions.warnings.map((avviso) => `! ${avviso}`),
+  ];
+}
+
+/** Rende le direzioni primarie di Morin di un anno: una riga per direzione, in ordine di giorno. */
+export function formatMorinDirectionsCompact(natal: NatalChart, directions: MorinDirections): string {
+  const lines = [
+    `DIREZIONI PRIMARIE (MORIN) — l'anno della rivoluzione solare ${directions.year}`,
+    birthLine(natal),
+    `Fonte: ${directions.source}`,
+    `L'anno: dal ${istanteLocale(directions.start)} al ${istanteLocale(directions.end)} (da un ritorno del Sole al seguente), ` +
+      `archi da ${formatDegrees(directions.startArc)} a ${formatDegrees(directions.endArc)}`,
+    `AR del Medio Cielo ${formatDegrees(directions.rightAscensionMC)} | obliquità ${formatDegrees(directions.obliquity)} | ` +
+      `Naibod ${formatDegrees(directions.key, true)} l'anno`,
+    'diretta: il promittore viene al circolo del significatore; conversa: il significatore viene a quello del promittore',
+    '',
+    ...directions.list.map(
+      (d) =>
+        `${istanteLocale(d.date).slice(0, 10)}  ${formatDegrees(d.arc).padStart(7)}  ${d.motion.padEnd(8)}  ${LATITUDINE[d.latitude].padEnd(10)}  ` +
+        `${d.significator.label} → ${d.promittor.label} (${luogoMorin(d.longitude, d.promittorLatitude)})`,
+    ),
+  ];
+  if (directions.list.length === 0) lines.push("Nessuna direzione si compie nell'anno.");
+  lines.push(
+    '',
+    'I circoli degli aspetti: ' +
+      directions.aspectCircles
+        .map(({ body, node, inclination }) => `${bodyName(body)} nodo ${formatZodiacal(node)}, inclinazione ${formatDegrees(inclination)}`)
+        .join(' | '),
+    `Nota: ${directions.note}`,
+  );
+  lines.push(...warningLines(directions.warnings, natal.warnings));
+  return lines.join('\n');
 }
 
 /** Anni con un decimale: il dettaglio in giorni sta nella data accanto. */

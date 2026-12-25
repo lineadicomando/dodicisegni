@@ -2742,6 +2742,11 @@ export interface ReturnRequest {
    * due sono tropicali: nella siderale, che è di Bradley, si omette.
    */
   school?: ReturnSchool;
+  /**
+   * Solo con `school: 'morin'`: l'istante, dentro la rivoluzione, di cui si
+   * vogliono le direzioni revolutive (`MorinReturn.directions`).
+   */
+  directionsAt?: LocalMoment;
 }
 
 /** La scuola che giudica un ritorno: Lilly (Christian Astrology) o Morin (Astrologia Gallica). */
@@ -2815,6 +2820,8 @@ export interface MorinReturn {
   radixCusps: Array<{ house: number; revolutionHouse: number }>;
   /** Le cuspidi della rivoluzione: la casa del radix e il luogo o aspetto radicale più vicino (cap. XIX, secondo). */
   revolutionCusps: Array<{ house: number; radixHouse: number; nearest: MorinRadicalContact }>;
+  /** Le direzioni della rivoluzione (capp. XV-XVI), solo se la richiesta dà `directionsAt`. */
+  directions?: MorinRevolutionDirections;
 }
 
 /** Il luogo della figura, con la convenzione che l'ha scelto. */
@@ -3181,6 +3188,85 @@ export interface PrimaryDirectionsOfYear {
   maginusKey: number;
   /** In ordine di significatore e d'arco. */
   list: YearDirection[];
+  warnings: string[];
+}
+
+/** Gli aspetti che Morin dirige: i suoi undici sono cinque coppie e l'opposizione (XXII, p. 537). */
+export type MorinDirectionAspect = 'semisestile' | 'sestile' | 'quadrato' | 'trigono' | 'quinconce' | 'opposizione';
+
+/** Uno dei venti significatori di Morin (XXII, p. 537). */
+export type MorinSignificator =
+  | { kind: 'cuspide'; house: number; label: string }
+  | { kind: 'pianeta'; body: BodyId; label: string }
+  | { kind: 'fortuna'; label: string };
+
+/** Uno dei promittori di Morin (XXII, pp. 537-538). */
+export type MorinPromittor =
+  | { kind: 'corpo' | 'antiscio'; body: BodyId; label: string }
+  | { kind: 'aspetto'; body: BodyId; aspect: MorinDirectionAspect; side?: 'destro' | 'sinistro'; label: string }
+  | { kind: 'fortuna'; label: string };
+
+/** Una direzione primaria di Morin. */
+export interface MorinDirection {
+  significator: MorinSignificator;
+  promittor: MorinPromittor;
+  /** Diretta se precede il significatore, conversa se precede il promittore (p. 543). */
+  motion: 'diretta' | 'conversa';
+  /** Con la latitudine dei due termini, senza, o `nessuna` quando non ce l'ha nessuno dei due (pp. 548-549). */
+  latitude: 'con' | 'senza' | 'nessuna';
+  /** Il luogo del promittore. */
+  longitude: number;
+  promittorLatitude: number;
+  /** L'arco di direzione, in gradi d'equatore. */
+  arc: number;
+  /** Gli anni dalla nascita, con la misura di Naibod. */
+  years: number;
+  /** Il giorno, nel fuso di nascita: anni giuliani di 365¼ giorni. */
+  date: string;
+}
+
+/** Una direzione di Morin nella figura di una rivoluzione (libro XXIII, capp. XV-XVI): sono tutte dirette. */
+export interface MorinRevolutionDirection extends Omit<MorinDirection, 'motion' | 'years'> {
+  /** Di quale figura è il promittore. */
+  figure: 'radix' | 'rivoluzione';
+  /** I giorni dall'inizio della rivoluzione. */
+  days: number;
+}
+
+/** Le direzioni di Morin in una rivoluzione, a un istante e nel suo giorno. */
+export interface MorinRevolutionDirections {
+  source: string;
+  note: string;
+  /** Gradi d'equatore al giorno. */
+  key: number;
+  /** L'istante chiesto, e l'arco dall'inizio della rivoluzione. */
+  at: string;
+  arc: number;
+  /** Dove ogni significatore è arrivato nell'eclittica all'istante chiesto (p. 657). */
+  places: Array<{ significator: MorinSignificator; from: number; longitude: number }>;
+  /** Le direzioni che si compiono in quel giorno, in ordine d'arco. */
+  list: MorinRevolutionDirection[];
+  warnings: string[];
+}
+
+/** Le direzioni di Morin che si compiono nell'anno di una rivoluzione solare. */
+export interface MorinDirections {
+  source: string;
+  note: string;
+  year: number;
+  /** I due ritorni del Sole che chiudono l'anno, nel fuso di nascita, e gli archi corrispondenti. */
+  start: string;
+  end: string;
+  startArc: number;
+  endArc: number;
+  /** Gradi d'equatore per anno. */
+  key: number;
+  obliquity: number;
+  rightAscensionMC: number;
+  /** Il circolo su cui ogni pianeta getta i raggi: il nodo che sale a nord e l'inclinazione (XVI, pp. 358-359). */
+  aspectCircles: Array<{ body: BodyId; node: number; inclination: number }>;
+  /** In ordine d'arco. */
+  list: MorinDirection[];
   warnings: string[];
 }
 

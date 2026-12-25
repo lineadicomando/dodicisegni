@@ -215,6 +215,37 @@ describe('le direzioni', () => {
   });
 });
 
+describe('le direzioni di Morin', () => {
+  const SOLARE = ['--rivoluzione', 'solare', '--anno', '2026'];
+
+  it('danno le direzioni di un anno, e in JSON sotto il loro nome', async () => {
+    const { out, codice } = await cli(...NASCITA, '--direzioni', '--scuola', 'morin', '--anno', '2026');
+    expect(codice).toBe(0);
+    expect(out).toContain("DIREZIONI PRIMARIE (MORIN) — l'anno della rivoluzione solare 2026");
+    const json = await cli(...NASCITA, '--direzioni', '--scuola', 'morin', '--anno', '2026', '--json');
+    expect(JSON.parse(json.out).morinDirections.year).toBe(2026);
+  });
+
+  it('danno quelle della rivoluzione a un istante', async () => {
+    const { out, codice } = await cli(...NASCITA, ...SOLARE, '--scuola', 'morin', '--direzioni-al', '2026-12-25T12:00');
+    expect(codice).toBe(0);
+    expect(out).toContain('Al 2026-12-25 12:00');
+  });
+
+  it.each([
+    [['--direzioni', '--scuola', 'morin', '--arco', '30'], '--arco vale con Lilly'],
+    [['--direzioni', '--anno', '2026'], 'vuole --scuola morin'],
+    [['--direzioni', '--scuola', 'morin', '--anno', 'presto'], 'non è un anno'],
+    [[...SOLARE, '--direzioni-al', '2026-12-25'], 'vuole --scuola morin'],
+    [[...SOLARE, '--scuola', 'morin', '--direzioni-al', 'domani'], 'non è un istante'],
+    [['--direzioni', '--direzioni-al', '2026-12-25'], '--direzioni-al'],
+  ])('%j si rifiuta', async (argomenti, atteso) => {
+    const { err, codice } = await cli(...NASCITA, ...argomenti);
+    expect(codice).toBe(2);
+    expect(err).toContain(atteso);
+  });
+});
+
 describe('la sinastria', () => {
   const PARTNER = ['--partner-date', '1975-07-20', '--partner-time', '06:15', '--partner-lat', '41.9', '--partner-lon', '12.5', '--partner-tz', 'Europe/Rome'];
 

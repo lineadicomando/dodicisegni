@@ -11,6 +11,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatMorinDirectionsCompact,
   formatPrimaryDirectionsCompact,
   formatCompositeCompact,
   formatDavisonCompact,
@@ -32,6 +33,7 @@ import { computeHoraryLilly } from '../src/oraria-lilly.js';
 import { computeReturn } from '../src/rivoluzioni.js';
 import { computeProfections } from '../src/profezioni.js';
 import { computePrimaryDirections } from '../src/direzioni.js';
+import { computeMorinDirections } from '../src/direzioni-morin.js';
 import { computeComposite } from '../src/composito.js';
 import { computeDavison } from '../src/davison.js';
 import { computeSynastry } from '../src/sinastria.js';
@@ -217,6 +219,10 @@ const FASCICOLO: Record<string, () => Record<string, unknown>> = {
   direzioni: () => ({
     'Napoli 1968, archi fino a 40°': computePrimaryDirections(computeNatalChart(NAPOLI, E), { ...E, maxArc: 40 }),
   }),
+  'direzioni-morin': () => ({
+    'Napoli 1968, anno 2026': computeMorinDirections(computeNatalChart(NAPOLI, E), 2026, E),
+    'direzioni della solare 2026 al 25 dicembre': direzioniDellaRivoluzione().morin?.directions,
+  }),
   placido: () => {
     const natale = computeNatalChart(NAPOLI, E);
     const momento = { date: '2026-12-06', time: '12:00', timezone: 'Europe/Rome' };
@@ -300,6 +306,12 @@ function rivoluzioniSiderali() {
       opzioni,
     ),
   };
+}
+
+/** La solare di Morin con le sue direzioni a un giorno. */
+function direzioniDellaRivoluzione() {
+  const directionsAt = { date: '2026-12-25', time: '12:00', timezone: 'Europe/Rome' };
+  return computeReturn(computeNatalChart(NAPOLI, E), { kind: 'solare', year: 2026, school: 'morin', directionsAt }, E);
 }
 
 /** Le stesse figure col confronto di Morin (voce 84): un file a sé, perché è venuto dopo. */
@@ -420,6 +432,15 @@ describe('il fascicolo canonico', () => {
     const natale = computeNatalChart(NAPOLI, E);
     const testo = formatPrimaryDirectionsCompact(natale, computePrimaryDirections(natale, { ...E, maxArc: 40 }));
     await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/direzioni.txt');
+  });
+
+  it('dà le risposte del fascicolo: il testo compatto delle direzioni di Morin', async () => {
+    const natale = computeNatalChart(NAPOLI, E);
+    const testo = [
+      formatMorinDirectionsCompact(natale, computeMorinDirections(natale, 2026, E)),
+      formatReturnCompact(natale, direzioniDellaRivoluzione()),
+    ].join('\n\n════════\n\n');
+    await expect(`${testo}\n`).toMatchFileSnapshot('./canonico/direzioni-morin.txt');
   });
 
   it('dà le risposte del fascicolo: il testo compatto di Placido', async () => {

@@ -64,6 +64,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatMorinDirectionsCompact,
   formatPrimaryDirectionsCompact,
   formatPrimaryDirectionsOfYearCompact,
   formatCompositeCompact,
@@ -100,6 +101,7 @@ import { computeSky } from './sky.js';
 import { computeReturn } from './rivoluzioni.js';
 import { computeProfections, profezioniDellaRivoluzione } from './profezioni.js';
 import { computePrimaryDirections, primaryDirectionsOfYear } from './direzioni.js';
+import { computeMorinDirections } from './direzioni-morin.js';
 import { computePlacidusProgression, computePlacidusSecondary } from './placido.js';
 import { computeComposite } from './composito.js';
 import { computeDavison } from './davison.js';
@@ -386,6 +388,12 @@ Rivoluzioni
                         confronto col radix delle sue leggi (le case delle due
                         figure, gli angoli, i luoghi e gli aspetti radicali più
                         vicini, i dispositori, la sua Fortuna) e niente di Lilly
+  --direzioni-al <istante>
+                        Con --rivoluzione e --scuola morin: YYYY-MM-DD, oppure
+                        YYYY-MM-DDTHH:mm, nel fuso del luogo della figura. Dove
+                        sono arrivati per direzione l'Ascendente, il Medio Cielo
+                        e i sette della rivoluzione, e quali direzioni si
+                        compiono quel giorno (libro XXIII, capp. XV-XVI)
   --lettura             Con --rivoluzione: il tema natale, la rivoluzione e, con
                         la solare, le profezioni e (con l'ora di nascita) le
                         direzioni primarie dell'anno, precedute dalle
@@ -473,6 +481,12 @@ Direzioni
                         in quella di Placido. Vogliono l'ora di nascita; Sole
                         e Luna non si dirigono
   --arco <gradi>        Con --direzioni: fin dove dirigere. Default 90
+                        Con --scuola morin, quelle di Morin (Astrologia Gallica,
+                        1661, libro XXII) che si compiono nell'anno di --anno,
+                        da un ritorno del Sole al seguente: venti significatori
+                        (le cuspidi di Regiomontano, i sette, la Fortuna),
+                        dirette e converse, con latitudine e senza, con la
+                        misura di Naibod. Senza --anno, l'anno corrente
   --secondarie          Le direzioni secondarie di Placido (Tabulae primi
                         mobilis, 1657, canone XXXIX): la figura del giorno
                         dopo la nascita che vale per l'anno di vita, coi suoi
@@ -697,6 +711,7 @@ function main(argv: string[]): number {
       'presenza-lon': { type: 'string' },
       'presenza-tz': { type: 'string' },
       scuola: { type: 'string' },
+      'direzioni-al': { type: 'string' },
     },
     allowPositionals: false,
   });
@@ -1097,6 +1112,14 @@ function main(argv: string[]): number {
       process.stderr.write('--direzioni è un elenco a sé: non si combina con altri quadri.\n');
       return 2;
     }
+    if (values.scuola === 'morin' && values.arco !== undefined) {
+      process.stderr.write('--direzioni --scuola morin si chiedono per anno, con --anno: --arco vale con Lilly.\n');
+      return 2;
+    }
+    if (values.scuola !== 'morin' && values.anno !== undefined) {
+      process.stderr.write('--anno con --direzioni vuole --scuola morin: quelle di Lilly si chiedono per arco, con --arco.\n');
+      return 2;
+    }
   } else if (values.arco !== undefined) {
     process.stderr.write('--arco vale con --direzioni.\n');
     return 2;
@@ -1115,7 +1138,9 @@ function main(argv: string[]): number {
       return 2;
     }
   } else {
-    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz', 'scuola'] as const).filter((key) => values[key]);
+    const orfane = (['anno', 'presenza-lat', 'presenza-lon', 'presenza-tz', 'scuola', 'direzioni-al'] as const).filter(
+      (key) => values[key] && !(values.direzioni && (key === 'anno' || key === 'scuola')),
+    );
     if (orfane.length > 0) {
       process.stderr.write(`${orfane.map((o) => `--${o}`).join(', ')} richiede --rivoluzione.\n`);
       return 2;
@@ -1356,6 +1381,21 @@ function main(argv: string[]): number {
           : `${formatPlacidusProgressionCompact(chart, prog)}\n`,
       );
     }
+    return 0;
+  }
+
+  if (values.direzioni && values.scuola === 'morin') {
+    const anno = values.anno ?? currentMoment(birth.timezone).date.slice(0, 4);
+    if (!/^\d{1,4}$/.test(anno)) {
+      process.stderr.write(`--anno "${anno}" non è un anno: atteso un numero, es. 2027.\n`);
+      return 2;
+    }
+    const direzioni = computeMorinDirections(chart, Number(anno), values.ephe ? { ephemerisPath: values.ephe } : {});
+    process.stdout.write(
+      values.json
+        ? `${JSON.stringify({ chart, morinDirections: direzioni }, null, 2)}\n`
+        : `${formatMorinDirectionsCompact(chart, direzioni)}\n`,
+    );
     return 0;
   }
 
@@ -1801,6 +1841,7 @@ function printReturn(
     'presenza-lon'?: string | undefined;
     'presenza-tz'?: string | undefined;
     scuola?: string | undefined;
+    'direzioni-al'?: string | undefined;
     json?: boolean | undefined;
     lettura?: boolean | undefined;
     repository?: string | undefined;
@@ -1852,6 +1893,20 @@ function printReturn(
     request.year = Number(anno);
   } else {
     request.from = values.on ?? currentMoment(timezone).date;
+  }
+
+  const istante = values['direzioni-al'];
+  if (istante !== undefined) {
+    const letto = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?$/.exec(istante);
+    if (!morin || !letto) {
+      process.stderr.write(
+        morin
+          ? `--direzioni-al "${istante}" non è un istante: atteso YYYY-MM-DD, oppure YYYY-MM-DDTHH:mm.\n`
+          : '--direzioni-al vuole --scuola morin: le direzioni di una rivoluzione sono sue.\n',
+      );
+      return 2;
+    }
+    request.directionsAt = { date: letto[1]!, ...(letto[2] ? { time: letto[2] } : {}), timezone };
   }
 
   const ret = computeReturn(natal, request, options);

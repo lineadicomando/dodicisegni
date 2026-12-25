@@ -31,11 +31,12 @@ const COMANDI = {
     'presenza-lon',
     'presenza-tz',
     'scuola',
+    'direzioni-al',
     'lettura',
     'repository',
     'origine',
   ],
-  '--direzioni': [...TEMA, 'direzioni', 'arco'],
+  '--direzioni': [...TEMA, 'direzioni', 'arco', 'scuola', 'anno'],
   '--sinastria': [
     ...TEMA,
     ...DISEGNO,

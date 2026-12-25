@@ -1,0 +1,468 @@
+{
+  "Napoli 1968, anno 2026": {
+    "source": "Morin, Astrologia Gallica (1661), libro XXII: venti significatori (p. 537) e novantadue promittori (pp. 537-538), dirette e converse (pp. 541 e 543), al circolo di posizione di Regiomontano (pp. 546-548), con latitudine e senza (pp. 548-549), la misura di Naibod (p. 566); libro XVI: gli aspetti sul circolo del pianeta (pp. 358-359) e gli antisci (p. 368)",
+    "note": "Le direzioni con latitudine sono per Morin più efficaci e più certe, ma si guardano sempre tutte e due e si confrontano con la rivoluzione del Sole (p. 549). Fra due pianeti la direzione è una, e chi dei due sia il promittore lo decide il giudizio (p. 543): qui il significatore è quello che precede. Senza latitudine, il luogo di un aspetto è la longitudine che ha sul circolo del pianeta. Le cuspidi sono di Regiomontano. Mancano le stelle fisse, che Morin ammette fuori dai novantadue (p. 558). L'obliquità è la media IAU 1980; le date contano anni giuliani di 365 giorni e un quarto dalla nascita.",
+    "year": 2026,
+    "start": "2026-03-12T16:07+01:00",
+    "end": "2027-03-12T21:42+01:00",
+    "startArc": 57.166424983338146,
+    "endArc": 58.15202654399914,
+    "key": 0.985648148148148,
+    "obliquity": 23.44342704322074,
+    "rightAscensionMC": 27.023631992674623,
+    "aspectCircles": [
+      {
+        "body": "luna",
+        "node": 18.916739046050864,
+        "inclination": 5.225155011788537
+      },
+      {
+        "body": "mercurio",
+        "node": 127.57538970399105,
+        "inclination": 2.416554134716835
+      },
+      {
+        "body": "venere",
+        "node": 109.08812890409013,
+        "inclination": 1.523722852715881
+      },
+      {
+        "body": "marte",
+        "node": 27.81241922679775,
+        "inclination": 1.6345994022829349
+      },
+      {
+        "body": "giove",
+        "node": 95.99914931455264,
+        "inclination": 1.5794480739707686
+      },
+      {
+        "body": "saturno",
+        "node": 138.97006741684189,
+        "inclination": 2.7851345903890556
+      }
+    ],
+    "list": [
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "venere",
+          "label": "Venere"
+        },
+        "promittor": {
+          "kind": "corpo",
+          "body": "saturno",
+          "label": "Saturno"
+        },
+        "motion": "diretta",
+        "latitude": "senza",
+        "longitude": 12.436092224641307,
+        "promittorLatitude": 0,
+        "arc": 57.40601563556061,
+        "years": 58.241894679573,
+        "date": "2026-06-09T11:57+02:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 1,
+          "label": "Ascendente"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "quinconce",
+          "side": "destro",
+          "label": "quinconce destro di Venere"
+        },
+        "motion": "diretta",
+        "latitude": "con",
+        "longitude": 176.30462355836855,
+        "promittorLatitude": 1.404883541458465,
+        "arc": 57.7545196457594,
+        "years": 58.5954731962613,
+        "date": "2026-10-16T15:25+02:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 7,
+          "label": "cuspide della casa 7"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "semisestile",
+          "side": "sinistro",
+          "label": "semisestile sinistro di Venere"
+        },
+        "motion": "diretta",
+        "latitude": "con",
+        "longitude": 356.3046235583685,
+        "promittorLatitude": -1.4048835414584648,
+        "arc": 57.754519645759274,
+        "years": 58.595473196261175,
+        "date": "2026-10-16T15:25+02:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 6,
+          "label": "cuspide della casa 6"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "marte",
+          "aspect": "quinconce",
+          "side": "destro",
+          "label": "quinconce destro di Marte"
+        },
+        "motion": "conversa",
+        "latitude": "senza",
+        "longitude": 228.5131106550817,
+        "promittorLatitude": 0,
+        "arc": 57.86168373985757,
+        "years": 58.704197688159866,
+        "date": "2026-11-25T07:30+01:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 12,
+          "label": "cuspide della casa 12"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "marte",
+          "aspect": "semisestile",
+          "side": "sinistro",
+          "label": "semisestile sinistro di Marte"
+        },
+        "motion": "conversa",
+        "latitude": "senza",
+        "longitude": 48.513110655081704,
+        "promittorLatitude": 0,
+        "arc": 57.861683739857575,
+        "years": 58.70419768815987,
+        "date": "2026-11-25T07:30+01:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 1,
+          "label": "Ascendente"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "luna",
+          "aspect": "sestile",
+          "side": "destro",
+          "label": "sestile destro di Luna"
+        },
+        "motion": "conversa",
+        "latitude": "con",
+        "longitude": 82.6809145999126,
+        "promittorLatitude": 4.689408140299825,
+        "arc": 57.91484772735866,
+        "years": 58.75813578726854,
+        "date": "2026-12-15T00:19+01:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 7,
+          "label": "cuspide della casa 7"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "luna",
+          "aspect": "trigono",
+          "side": "sinistro",
+          "label": "trigono sinistro di Luna"
+        },
+        "motion": "conversa",
+        "latitude": "con",
+        "longitude": 262.6809145999126,
+        "promittorLatitude": -4.689408140299826,
+        "arc": 57.91484772735873,
+        "years": 58.758135787268614,
+        "date": "2026-12-15T00:19+01:00"
+      }
+    ],
+    "warnings": []
+  },
+  "direzioni della solare 2026 al 25 dicembre": {
+    "source": "Morin, Astrologia Gallica (1661), libro XXIII, capp. XV-XVI: la via delle direzioni della nascita (p. 657), i termini (p. 659), un giorno per 360°/365¼ nella solare (p. 653) e per 13°10'35\" nella lunare (p. 657)",
+    "note": "Per Morin sono potenza, come le direzioni della nascita: il giorno si anticipa o si ritarda secondo il transito congruo più vicino (p. 658), e valgono solo se la rivoluzione concorda con la direzione della nascita (p. 660). Negli esempi lascia le latitudini, ma dice che era meglio non farlo (p. 660): qui ci sono tutti e due i modi. Solo dirette, come nei suoi esempi. Il luogo raggiunto è il punto dell'eclittica che sta sul circolo del significatore, preso con la sua latitudine.",
+    "key": 0.9856262833675564,
+    "at": "2026-12-25T12:00+01:00",
+    "arc": 283.6913468835596,
+    "places": [
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 1,
+          "label": "Ascendente"
+        },
+        "from": 149.45192165786105,
+        "longitude": 87.20767010747004
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 10,
+          "label": "Medio Cielo"
+        },
+        "from": 53.665061312827284,
+        "longitude": 333.0313460054448
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "sole",
+          "label": "Sole"
+        },
+        "from": 352.045355842543,
+        "longitude": 290.0813987198653
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "luna",
+          "label": "Luna"
+        },
+        "from": 275.4944619682306,
+        "longitude": 188.25991274435515
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "mercurio",
+          "label": "Mercurio"
+        },
+        "from": 341.93289569331756,
+        "longitude": 281.70083625974644
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "venere",
+          "label": "Venere"
+        },
+        "from": 7.6835883371295575,
+        "longitude": 302.18728801609177
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "marte",
+          "label": "Marte"
+        },
+        "from": 337.90575671360585,
+        "longitude": 276.3017684085303
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "giove",
+          "label": "Giove"
+        },
+        "from": 105.09096727250952,
+        "longitude": 23.039457440908212
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "saturno",
+          "label": "Saturno"
+        },
+        "from": 3.136425685730292,
+        "longitude": 298.68318704667064
+      }
+    ],
+    "list": [
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "mercurio",
+          "label": "Mercurio"
+        },
+        "promittor": {
+          "kind": "fortuna",
+          "label": "Parte di Fortuna"
+        },
+        "latitude": "con",
+        "longitude": 281.3436859745165,
+        "promittorLatitude": 0,
+        "arc": 283.2729751777395,
+        "figure": "radix",
+        "days": 287.40403939908157,
+        "date": "2026-12-25T01:49+01:00"
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "giove",
+          "label": "Giove"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "luna",
+          "aspect": "trigono",
+          "side": "destro",
+          "label": "trigono destro di Luna"
+        },
+        "latitude": "senza",
+        "longitude": 22.75941441033541,
+        "promittorLatitude": 0,
+        "arc": 283.3160151833625,
+        "figure": "radix",
+        "days": 287.4477070714532,
+        "date": "2026-12-25T02:52+01:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 1,
+          "label": "Ascendente"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "trigono",
+          "side": "sinistro",
+          "label": "trigono sinistro di Venere"
+        },
+        "latitude": "con",
+        "longitude": 86.31908939665394,
+        "promittorLatitude": -0.5898254653508107,
+        "arc": 283.4135234393359,
+        "figure": "radix",
+        "days": 287.54663732282626,
+        "date": "2026-12-25T05:14+01:00"
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "luna",
+          "label": "Luna"
+        },
+        "promittor": {
+          "kind": "antiscio",
+          "body": "sole",
+          "label": "antiscio di Sole"
+        },
+        "latitude": "con",
+        "longitude": 187.95464415745698,
+        "promittorLatitude": 0,
+        "arc": 283.46441064905304,
+        "figure": "rivoluzione",
+        "days": 287.5982666376851,
+        "date": "2026-12-25T06:28+01:00"
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "luna",
+          "label": "Luna"
+        },
+        "promittor": {
+          "kind": "antiscio",
+          "body": "sole",
+          "label": "antiscio di Sole"
+        },
+        "latitude": "con",
+        "longitude": 187.9546441575643,
+        "promittorLatitude": 0,
+        "arc": 283.4644106491328,
+        "figure": "radix",
+        "days": 287.59826663776596,
+        "date": "2026-12-25T06:28+01:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 10,
+          "label": "Medio Cielo"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "saturno",
+          "aspect": "semisestile",
+          "side": "destro",
+          "label": "semisestile destro di Saturno"
+        },
+        "latitude": "senza",
+        "longitude": 333.14827802311925,
+        "promittorLatitude": 0,
+        "arc": 283.8022251423795,
+        "figure": "rivoluzione",
+        "days": 287.94100759237256,
+        "date": "2026-12-25T14:42+01:00"
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "luna",
+          "label": "Luna"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "marte",
+          "aspect": "quinconce",
+          "side": "destro",
+          "label": "quinconce destro di Marte"
+        },
+        "latitude": "con",
+        "longitude": 187.90967202186624,
+        "promittorLatitude": 0.8883140186125325,
+        "arc": 284.14776214066217,
+        "figure": "rivoluzione",
+        "days": 288.2915836718802,
+        "date": "2026-12-25T23:07+01:00"
+      },
+      {
+        "significator": {
+          "kind": "cuspide",
+          "house": 10,
+          "label": "Medio Cielo"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "saturno",
+          "aspect": "semisestile",
+          "side": "destro",
+          "label": "semisestile destro di Saturno"
+        },
+        "latitude": "con",
+        "longitude": 333.14827802311925,
+        "promittorLatitude": -0.9404755595660225,
+        "arc": 284.14807131039225,
+        "figure": "rivoluzione",
+        "days": 288.2918973503355,
+        "date": "2026-12-25T23:07+01:00"
+      },
+      {
+        "significator": {
+          "kind": "pianeta",
+          "body": "luna",
+          "label": "Luna"
+        },
+        "promittor": {
+          "kind": "aspetto",
+          "body": "venere",
+          "aspect": "opposizione",
+          "label": "opposizione di Venere"
+        },
+        "latitude": "con",
+        "longitude": 187.6835883371295,
+        "promittorLatitude": 1.1131501960112167,
+        "arc": 284.16109731111317,
+        "figure": "rivoluzione",
+        "days": 288.3051133135669,
+        "date": "2026-12-25T23:26+01:00"
+      }
+    ],
+    "warnings": []
+  }
+}
