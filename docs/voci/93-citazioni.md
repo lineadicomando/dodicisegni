@@ -14,44 +14,45 @@ afferma. Prima si guarda `trascrizioni.md` dell'opera: un passo già trascritto 
 con quello. Un errore di pagina si corregge subito; uno di dottrina si porta al proprietario. La stessa
 frase sta spesso in più posti (`core`, `lettura`, `tools.ts`, `/metodo`): si corregge dappertutto.
 
-**Che cosa ha insegnato Placido**: le pagine erano giuste, gli sbagli stavano nella dottrina e in una
-trascrizione. Conviene quindi:
+**Che cosa hanno insegnato le prime tre**: le pagine sono quasi sempre giuste; sbagliano la dottrina (Placido) e il
+riassunto del prompt, che perde le condizioni (Lilly e Morin). Quindi:
 
-- rileggere sull'immagine anche il passo già in `trascrizioni.md`: due letture erano sbagliate;
-- cercare nell'OCR gli altri luoghi dell'opera dove l'autore **usa** la regola, e non fermarsi a dove la enuncia;
-- rifare i conti degli esempi col motore compilato (`packages/core/dist`), in uno script sotto `/tmp`;
-- diffidare di una prova con tolleranze larghe: copriva un'ora letta male;
-- confrontare il riassunto del prompt con la pagina, condizione per condizione («se», «a meno che», a quale
-  aspetto): è lì che le direzioni di Lilly avevano perso qualcosa.
+- il riassunto del prompt si confronta con la pagina condizione per condizione («se», «a meno che», a quale aspetto);
+- si rilegge sull'immagine anche il passo già trascritto: in Placido due letture erano sbagliate;
+- si cercano nell'OCR gli altri luoghi dove l'autore **usa** la regola, e si rifanno i suoi esempi col motore
+  compilato (`packages/core/dist`), in uno script sotto `/tmp`;
+- si diffida di una prova con tolleranze larghe: copriva un'ora letta male.
+
+## Due scelte aperte, del proprietario
+
+Chieste il 25 dicembre 2026, senza risposta: si ripropongono all'inizio della sessione.
+
+1. **La ⊗ di Lilly come promittore delle primarie** (consiglio: aggiungerla). Sta nello speculum (p. 509) e ha i suoi
+   effetti nel testo: pp. 665 (Ascendente), 687 (Sole), 700 (Luna). Si fa come i Nodi (`LILLY_NODES` in `promittori.ts`,
+   commit `ca8a7e4`, che mostra tutte le superfici); vanno riscritti `LILLY_PROMITTORS_RULE` e il prompt, che oggi dicono
+   che manca. Da stabilire se entra anche nelle profezioni dirette: i Nodi no.
+2. **Il sestile fra gli angoli in Morin** (consiglio: toglierlo). `MORIN_SIGN_RELATIONS` (`rivoluzioni.ts`) lo dà, le leggi
+   5-6 nominano solo opposizione, trigono e quadrato. Con lui cambiano `MorinSignRelation` (`types.ts`) e l'avvertenza
+   del punto 2 in `rivoluzioni-morin.ts` di `lettura`.
 
 ## Le opere, nell'ordine
 
-- [x] **Placido** 1657 (0.64.0): una dozzina di citazioni lette, nessuna pagina da correggere; tre dottrine
-      corrette (`docs/decisioni.md`, *Le tecniche del tema natale*).
-- [x] **Lilly**, profezioni, rivoluzioni e ritorni, pp. 715-741 (0.65.0): lette tutte; nessuna pagina
-      sbagliata, quattro passi del prompt corretti. Letti anche i giudizi del Mercante (pp. 783, 784, 815,
-      822, 824), dove Lilly usa le regole. Nella 0.66.0 la
-      tavola di p. 737: i signori delle case del radix dove stanno nella rivoluzione, non i luoghi natali.
-- [x] **Lilly** 1647, effetti delle direzioni (pp. 652-708), punti 8 e 9 e SIGNIFICAZIONI DELLE DIREZIONI di
-      `lettura/rivoluzioni.ts` (0.67.0): lette tutte le pagine; una pagina da correggere (Saturno, pp. 653-654) e
-      una ventina di riassunti, quasi tutti condizioni di Lilly perse. Le trascrizioni erano giuste: lo
-      sbaglio stava fra la trascrizione e il prompt.
-- [x] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts` (0.69.0): nessuna pagina da correggere, una ragione
-      sì (i Nodi). Le tavole del Mercante a pp. 517 e 765-770 tornano entro 2'. Resta la scelta qui sotto.
-- [x] I promittori che Lilly ha e il motore no, scelti dal proprietario (0.70.0): entrano i corpi dei Nodi, nelle
-      sole direzioni primarie; fuori gli aspetti di Keplero, la latitudine e le stelle fisse.
-- [ ] **Da confermare, il proprietario**: la ⊗ come promittore. Alla scelta era stata data per senza effetti nel testo,
-      ed è falso: pp. 665 (Ascendente), 687 (Sole), 700 (Luna), oltre allo speculum di p. 509.
-- [x] **Morin** 1661, libro XXIII (0.71.0): `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Lette sull'immagine pp.
-      558-559, 600, 602, 607-609, 616, 633, 634, 636, 644-646, 651 e 663-671 (di 670 la metà superiore); pp. 647 e
-      652-659 solo nella trascrizione. Due rimandi da correggere (leggi 5-6 e non 5-7; il mese a p. 633 e non 636) e
-      una dozzina di riassunti con condizioni perse.
-- [ ] **Da scegliere, il proprietario**: il sestile fra gli angoli in `MORIN_SIGN_RELATIONS`. Le leggi 5-6 nominano
-      opposizione, trigono e quadrato, non il sestile. Oggi il motore lo dà e il prompt avverte.
-- [ ] **Valente** (**si riprende da qui**), Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.
+Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessioni.md`):
+
+- [x] **Placido** 1657 (0.64.0).
+- [x] **Lilly** 1647: profezioni e rivoluzioni, pp. 715-741 (0.65.0, 0.66.0); effetti delle direzioni, pp. 652-708
+      (0.67.0); calcolo delle direzioni, pp. 509-517 e 765-780 (0.69.0); i promittori, coi Nodi (0.70.0).
+- [x] **Morin** 1661, libro XXIII (0.71.0). Non rilette sull'immagine pp. 647, 652-659 e la metà bassa di 670.
+
+Da fare:
+
+- [ ] **Valente** (**si riprende da qui**): le citazioni di `profezioni.ts`, ripetute in `/metodo` e nella rotta
+      `/api/profections`. Kroll: II.22 p. 87, III.14 p. 155, IV.11 pp. 174-175. Pingree: IV.11 p. 165, IV.25 p. 192, IV.27
+      p. 193, IV.28-29 pp. 194-195. Sono in `trascrizioni.md` delle due edizioni (`texts/occidentale/valente-anthologiae-*`),
+      ma IV.27 non ha un titolo suo. Il greco si legge sull'immagine; le foto di Pingree vanno ingrandite (`docs/fonti.md`).
 - [ ] **Davison** 1977 e 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5: `sinastria.ts`, `composito.ts`,
-      `davison.ts`, `lettura/relazioni.ts`.
-- [ ] **Hand** *Transit* 1976: `lettura/transiti.ts`.
+      `davison.ts`, `relazioni.ts` di `lettura`.
+- [ ] **Hand** *Transit* 1976: `transiti.ts` di `lettura`.
 - [ ] **Bradley** 1948: la siderale in `rivoluzioni.ts`.
 - [ ] Le copie che stanno altrove: `/metodo`, `tools.ts`, i commenti di `types.ts` e delle rotte.
 - [ ] Un campione delle citazioni più vecchie (oraria, dignità): se ne cade una, si allarga.

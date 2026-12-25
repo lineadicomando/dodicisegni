@@ -12,7 +12,8 @@ Che cosa chiede il testo, già letto sull'immagine e trascritto in
    agli aspetti, col circolo di posizione di Regiomontano e la latitudine, chiave di Naibod (cap. XII,
    p. 646; cap. XV, p. 654). Il motore oggi dirige solo Ascendente e Medio Cielo, alla Lilly
    (`direzioni.ts`): manca il polo dei pianeti significatori. Il metodo per esteso è nel libro XXII
-   (sez. III), da leggere prima del codice.
+   (sez. III), da leggere prima del codice. Promittori: la ⊗ sì, anche significatore, e gli antisci; i Nodi no, per
+   Morin non hanno virtù (XXII, pp. 558-559, sull'immagine). Lilly invece li dirige: le liste non si condividono.
 2. **Le direzioni revolutive** (cap. XV, pp. 652-659): l'arco nella figura della rivoluzione, contato
    dal suo inizio; nella solare un giorno per 59'8" d'equatore (p. 653, tavola: 1° = 1 g 0 h 21'),
    nella lunare un giorno per 13°10'35" (p. 657, tavola; la riga dei 360° è incerta, vedi la

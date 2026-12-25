@@ -32,36 +32,27 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   che importano il pacchetto vedono quello vecchio.
 - il server compilato si prova su una porta sua (`PORT=3187 npm start -w
   @dodicisegni/web`), così non si scontra con un server di sviluppo aperto.
-- per spegnere il server di sviluppo lanciato in sottofondo si usa la porta
-  (`fuser -k 5173/tcp`, o `kill $(lsof -ti tcp:5173)`), **mai** `pkill -f`
-  con qualcosa del comando: il comando che lo lancia contiene la stessa
-  stringa e chiude anche la shell (è successo più volte). E prima di
-  provare il server compilato (`npm start -w @dodicisegni/web`) va rifatto
-  `npm run build`: `apps/web/build` non è nel repo e resta com'era all'ultima
-  build, che può essere di settimane prima.
+- prima di provare il server compilato va rifatto `npm run build`: `apps/web/build` non è nel repo e
+  resta com'era all'ultima build. Un server in sottofondo si spegne per porta, mai con `pkill -f`.
 
 ## Le prove e il lint
 
-- Il lint non gira insieme al controllo dei tipi o alle prove di `web`: `svelte-kit` rigenera i tipi mentre eslint li
-  legge, ed escono falsi `no-unnecessary-type-assertion`. Il resto si può lanciare in parallelo, dopo la build.
-- per fare prima di `npm test` (un minuto e mezzo): `npm test -w @dodicisegni/core -- --maxWorkers=4` e lo
-  stesso per `ruota` in parallelo, partiti a qualche secondo l'uno dall'altro (due `vitest` insieme si
-  pestano `node_modules/.vitest-cache`), e `mcp` con due per terzo: ottanta secondi in tutto. Poi `web`
-  da solo, dieci secondi. Tutti insieme no: su dodici
-  thread scadono i tempi di `web` (24 dicembre 2026).
+- **Tutti i controlli, a parti parallele** (un paio di minuti): prima `npm run typecheck`, da solo, che ricompila i
+  pacchetti e rigenera i tipi di `svelte-kit`; poi `core` (`npx vitest run --maxWorkers=4` nel pacchetto), dopo qualche
+  secondo `ruota` (`--maxWorkers=3`: due `vitest` partiti insieme si pestano `node_modules/.vitest-cache`), e intanto
+  `npx eslint packages`; poi `lettura`, `geo`, `mcp` e `npx eslint apps`; per ultimo `web`, da solo. Tutto insieme no: su
+  dodici thread scadono i tempi di `web`. Il lint insieme al typecheck o a `web` dà falsi
+  `no-unnecessary-type-assertion`. `mcp` legge `core` e `lettura` compilati: dopo una modifica la build viene prima.
 - **la premessa di una voce si verifica prima di lavorarci**, anche quando
   non è marcata *dedotto*: la 46 dava per necessaria una reimportazione del
   database che non serviva, la 43 riportava un numero che non si riproduceva,
   e la riga dedotta della 47 era invece un difetto vero che ha mosso il
   fascicolo canonico.
-- **il lint si guarda intero, e prima di ogni commit**: `npm run lint | tail
-  -1` è una riga vuota anche quando ci sono errori. I più frequenti: un
-  controllo che i tipi danno per inutile (`no-unnecessary-condition`) su un valore che a runtime può
-  arrivare sbagliato, e lì si allarga il tipo della variabile invece di
-  togliere il controllo; le asserzioni di tipo superflue nelle prove, che
-  `npx eslint --fix` toglie da sé. Ma non il `GET(event as never)` delle prove delle rotte:
-  il lint lo dà per superfluo solo coi tipi di `.svelte-kit` vecchi, e senza svelte-check
-  cade. Prima `npm run typecheck`, che li rigenera, poi il lint (12 dicembre 2026).
+- **il lint si guarda intero, e prima di ogni commit**: `npm run lint | tail -1` è una riga vuota anche quando ci sono
+  errori. I più frequenti: `no-unnecessary-condition` su un valore che a runtime può arrivare sbagliato (si allarga il
+  tipo della variabile, non si toglie il controllo) e le asserzioni superflue nelle prove, che `npx eslint --fix` toglie.
+  Ma non il `GET(event as never)` delle prove delle rotte: il lint lo dà per superfluo solo coi tipi di `.svelte-kit`
+  vecchi, e senza svelte-check cade.
 - il fascicolo canonico (`packages/core/test/canonico.test.ts`) cade quando
   una risposta del motore cambia, ed è il suo mestiere: se il cambiamento è
   voluto si guarda il diff, si riscrivono i file con `npx vitest run

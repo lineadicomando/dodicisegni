@@ -36,7 +36,10 @@ Quando un allineamento si fa, qui si scrive fino a quale versione.
 `/api/returns` con `zodiac=siderale` e `returnSchool=lilly` (0.61.0); un parametro vuoto vale assente
 su ogni rotta (0.62.0); in `/api/placidus` le progressioni danno `figure`, l'istante della figura, e altre
 posizioni, e i paralleli portano `regions`, `stessa` od `opposte` (0.64.0); in
-`/api/returns` `houseOverlay` ha `radixLords`, `jupiterHouse` e `fortuneHouse` al posto di `radixBodies` (0.66.0).
+`/api/returns` `houseOverlay` ha `radixLords`, `jupiterHouse` e `fortuneHouse` al posto di `radixBodies` (0.66.0);
+oltre il circolo polare un avviso dice se il Medio Cielo è rovesciato, in tema, cielo, transiti e direzioni (0.68.0); fra i
+promittori di `/api/directions` ci sono i corpi dei Nodi (0.70.0). La 0.65.0, 0.67.0, 0.69.0 e 0.71.0 cambiano solo i
+testi dei prompt, note e `source`.
 
 **Allineato alla 0.59.0** il 13 dicembre 2026 (voce 24 di dodicicase): la carta del pannello si
 chiede con le convenzioni della pagina del tema (case, zodiaco e ayanamsa, orbite, scuola delle

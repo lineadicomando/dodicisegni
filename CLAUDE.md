@@ -20,7 +20,7 @@ serve, per sezione (`grep -n '^## '`) o cercando per parola, mai intero:
 | `docs/storia.md` | in quale commit si rilegge una voce chiusa; che cosa ha portato ogni versione |
 | `docs/sessioni.md` | il racconto delle ultime sessioni |
 | `docs/dodicicase.md` | che cosa la piattaforma dodicicase non conosce ancora del motore |
-| `docs/archivio/` | ciò che i file qui sopra hanno messo da parte (ciascuno dice dove); `revisione-del-codice.md`; `vedica.md` |
+| `docs/archivio/` | ciò che i file qui sopra hanno messo da parte: ciascuno dice dove |
 
 ## Mappa
 
@@ -42,24 +42,25 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 
 ## La vedica è congelata
 
-Dalla 0.32.0 il progetto è occidentale, e prima di tutto Lilly. Il Jyotisha resta, compilato e
-provato, dietro `DODICISEGNI_VEDICA=1`, spento di fabbrica (`packages/core/src/congelata.ts`,
-`apps/web/src/lib/congelata.ts`). Si tocca solo se non compila o non passa le prove: niente funzioni
-nuove, revisioni o domande di dottrina; `congelata.test.ts` (in `core`, `mcp` e `web`) cade se da
-spento ne spunta il nome. Per riaccenderla si riprende prima la revisione (`docs/decisioni.md`, *Il
-Jyotisha*). Lo zodiaco siderale di tema, cielo e transiti è un'altra cosa, e resta.
+Il progetto è occidentale, e prima di tutto Lilly. Il Jyotisha resta, compilato e provato, dietro
+`DODICISEGNI_VEDICA=1`, spento di fabbrica (`congelata.ts` in `core` e in `web`). Si tocca solo se non
+compila o non passa le prove: niente funzioni nuove, revisioni o domande di dottrina; da spento il suo
+nome non deve spuntare (`congelata.test.ts`). Per riaccenderla: `docs/decisioni.md`, *Il Jyotisha*. Lo
+zodiaco siderale di tema, cielo e transiti è un'altra cosa, e resta.
 
 ## Comandi
 
 ```sh
 npm test                                   # tutti i workspace (vitest)
 npm run typecheck                          # ricompila ruota, lettura, core e geo, poi controlla tutto, prove comprese
-npm run lint                               # si guarda intero: vedi docs/lavorare.md
+npm run lint                               # dopo il typecheck, e si guarda intero
 npm run build
 npm run dev -w @dodicisegni/web         # http://localhost:5173
 npm start -w @dodicisegni/web           # http://localhost:3000, dopo build
 npm run dist -w @dodicisegni/desktop    # AppImage in apps/desktop/release, dopo build
 ```
+
+Tutti i controlli a parti parallele: `docs/lavorare.md`, *Le prove e il lint*.
 
 Un server lanciato in sottofondo si spegne per porta (`fuser -k 5173/tcp`), **mai** con
 `pkill -f`, che chiude anche la shell.
@@ -82,8 +83,8 @@ Le ragioni, per intero, in `docs/vincoli.md`.
 - **Niente `async`/`await` nella catena di calcolo** (`chart`, `sky`, `transits`, `passages`,
   `election`, `sky-events`, `panchanga` e ogni modulo che passi da `zodiacContext`, che restituisce una
   copia): l'ayanamsa è stato globale del modulo nativo, e un `await` dà temi sbagliati di ventiquattro
-  gradi sotto carico. Le rotte lente girano nel pool di worker (`lib/server/pool.ts`), che regge perché
-  lo stato è per thread (`pool.test.ts`): se cadesse, il pool va smontato.
+  gradi sotto carico. Le rotte lente girano nel pool di worker (`lib/server/pool.ts`): se `pool.test.ts`
+  cade, il pool va smontato.
 - **Il fallimento è parziale**: un corpo non calcolabile è un avviso, l'ora ignota una carta senza
   case. Gli errori di dominio sono `ChartError` con un `code` mappabile su HTTP.
 - **Le tabelle Svelte prendono i dati, non il tema** (`NatalChart`).
