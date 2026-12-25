@@ -88,7 +88,7 @@ a sceglierlo è chi usa il client, non il modello. Il prompt
 `lettura_oraria` fa lo stesso per una domanda, col tema orario di Lilly, e
 `lettura_rivoluzione` per la rivoluzione di un anno o di un mese, col tema natale, le
 profezioni e le direzioni primarie dell'anno, da giudicare con Lilly (o, chiesto per nome, con
-Morin, *Astrologia Gallica* libro XXIII, la solare e la lunare). Questi tre allegano i disegni degli stessi dati in
+Morin, *Astrologia Gallica* libri XXII-XXIII, la solare e la lunare, con le sue direzioni). Questi tre allegano i disegni degli stessi dati in
 PNG: la ruota e, con l'ora, la figura di Lilly del tema e della rivoluzione; la ruota, la
 figura e la linea del corso della domanda. `lettura_relazione` porta due nascite: i due temi,
 la sinastria di Tolomeo e di Davison, il composito di Hand e il tema di Davison, da leggere
