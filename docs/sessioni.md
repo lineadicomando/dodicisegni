@@ -36,3 +36,6 @@ Da qui in giù le sessioni nuove.
   l'ultima riga della tela, cancellata a metà, accumulava i fiocchi fino a farli opachi: si cancella un punto oltre il bordo. Senza foglio di stile
   (provato togliendolo) i fiocchi nascono neri: il colore si rilegge a ogni fotogramma. Visto e lasciato: le stelle più luminose del cielo
   stellato, sullo scuro, portano l'accento a circa 3,7:1 sotto il velo (calcolato), mentre il commento di `+layout.svelte` dice che regge sempre.
+- **26 dicembre 2026, il testo sopra le stelle nel tema scuro; la 0.89.2, fuori dalle voci.** Il difetto lasciato dalla 0.89.1: tenue a 4,13:1 e accento a 3,68:1
+  sopra una stella a piena luce. Schiariti i due colori, come sul chiaro si erano scuriti, invece di infittire il velo (al 93% il cielo sotto il testo quasi
+  sparisce) o di abbassare le stelle (si spegnerebbe anche nei margini). `lib/contrasto.test.ts` ricalcola i due aspetti dai file.

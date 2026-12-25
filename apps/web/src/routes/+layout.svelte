@@ -164,8 +164,8 @@
    * restano scoperti, ed è là che l'effetto si guarda: è la ragione per cui il
    * velo può permettersi di essere fitto.
    *
-   * Sul fondo scuro il cielo è più buio della pagina, quindi il testo chiaro
-   * sopra ci guadagna e il velo serve solo a non far scintillare le stelle
+   * Sul fondo scuro il cielo è più buio della pagina, e dove non ci sono stelle
+   * il testo chiaro ci guadagna; il velo serve a non far scintillare le stelle
    * dietro una tabella. Sul fondo chiaro il cielo è inchiostro su carta e va
    * nella stessa direzione del testo: la stella ha proprio il colore di
    * `--testo-tenue`, e là il velo è l'unica cosa che tiene le due cose
@@ -180,20 +180,15 @@
    * `position: fixed` sopra i 90rem — smetterebbe di stare fermo mentre la
    * pagina gli scorre sotto, che è tutto quello che il sigillo fa.
    *
-   * Il contrasto del testo regge in tutti e due gli aspetti, ed è per
-   * costruzione e non per fortuna: le due tavolozze in `lib/cielo.ts` partono
-   * dal fondo della pagina e vanno *verso lo scuro* in tutti e due i casi —
-   * notte sul fondo scuro, carta più calda su quello chiaro — e quel che
-   * traspare può solo scurire un fondo su cui il testo è già misurato. Il caso
-   * peggiore è sul fondo chiaro, esattamente sopra la stella più scura che il
-   * cielo metta sotto il guscio (una stella della polvere a piena luce, sul
-   * colore più carico della sfumatura). Con `--testo-tenue` e `--accento` di
-   * tutta la pagina, al velo dell'80%, scenderebbero a 3,99:1 e 4,10:1; da qui
-   * i due valori più scuri, solo nel chiaro e solo a cielo acceso, che sul
-   * fondo pieno stanno a 5,80:1 e 5,93:1 e sopra quella stella a 4,56:1 e
-   * 4,66:1, sopra il minimo di 4,5. Il velo e quei due colori si muovono
-   * insieme: abbassarlo ancora, o tornare ai colori della pagina, porta il
-   * testo sotto.
+   * Il contrasto del testo si misura nel punto peggiore, esattamente sopra la
+   * stella più luminosa: a piena luce la stella va contro il testo in tutti e
+   * due gli aspetti, perché ha quasi il colore di chi scrive — inchiostro sulla
+   * carta, luce sul nero. Coi `--testo-tenue` e `--accento` di tutta la pagina
+   * il testo là sopra scenderebbe a 3,99:1 e 4,10:1 sul chiaro, a 4,13:1 e
+   * 3,68:1 sullo scuro. Da qui i valori qui sotto, solo a cielo o neve accesi:
+   * più scuri sul chiaro (4,56:1 e 4,66:1), più chiari sullo scuro (4,56:1 e
+   * 4,59:1), sopra il minimo di 4,5. Il velo e quei colori si muovono insieme, e
+   * `lib/contrasto.test.ts` li rifà a ogni prova.
    */
   .guscio.velato {
     background: light-dark(
@@ -204,10 +199,9 @@
        pagina e lascia una riga netta in mezzo allo schermo: non sembra un
        foglio posato sulla notte, ma un riquadro rimasto aperto. */
     min-height: 100dvh;
-    /* Il contrasto che il velo dell'80% toglie sul chiaro: vedi sopra. Sullo
-       scuro restano i valori di `app.css`. */
-    --testo-tenue: light-dark(#666158, #9d968a);
-    --accento: light-dark(#a63e26, #d9704f);
+    /* Il contrasto che le stelle tolgono attraverso il velo: vedi sopra. */
+    --testo-tenue: light-dark(#666158, #a59e93);
+    --accento: light-dark(#a63e26, #e0896e);
   }
 
   /* Su carta il velo non vela niente, e tingerebbe il foglio. */

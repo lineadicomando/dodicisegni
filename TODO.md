@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 26 dicembre 2026: **0.89.1** (tag `v0.89.1`). Quale versione è in rete lo dice il piè di pagina di
+Al 26 dicembre 2026: **0.89.2** (tag `v0.89.2`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
