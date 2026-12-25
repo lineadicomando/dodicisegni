@@ -7,7 +7,7 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 25 dicembre 2026: **0.69.0** (tag `v0.69.0`). Quale versione è in rete lo dice il piè di pagina di
+Al 25 dicembre 2026: **0.70.0** (tag `v0.70.0`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`).
 
 In corso la **revisione della 0.59.0**, sotto: chiuse le voci 88-92, 94 e 95, aperta la **93**. Che cosa ha
@@ -17,8 +17,8 @@ portato ogni versione e dove si rilegge una voce chiusa: `docs/storia.md`.
 (`texts/INDICE.md`); per i prompt prima `docs/decisioni.md`, *I prompt per un'AI*. L'ordine:
 
 1. la revisione, voce **93**, un'opera per sessione: fatti Placido e, di Lilly, profezioni,
-   rivoluzioni, effetti e calcolo delle direzioni; il proprietario deve scegliere **quali promittori
-   aggiungere** (nel file della voce), poi si riprende da **Morin**, libro XXIII;
+   rivoluzioni, effetti e calcolo delle direzioni; resta da confermare la ⊗ come promittore
+   (nel file della voce); si riprende da **Morin**, libro XXIII;
 2. l'allineamento di dodicicase, in una sessione sua: che cosa non conosce, in `docs/dodicicase.md`;
 3. l'**87**, il secondo tempo di Morin.
 
@@ -39,5 +39,5 @@ casi; default uguali fra le superfici; `cache-control`, service worker e `robots
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 93. Le citazioni sulle fonti | `93-citazioni.md` | media | grande | seconda | in corso: da scegliere i promittori di Lilly; poi Morin XXIII |
+| 93. Le citazioni sulle fonti | `93-citazioni.md` | media | grande | seconda | in corso: segue Morin XXIII; da confermare la ⊗ promittore |
 | 87. Le direzioni di Morin, e il resto del suo giudizio delle rivoluzioni | `87-direzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXII sez. III (il circolo di posizione); prova su Gustavo Adolfo, pp. 660-661 |

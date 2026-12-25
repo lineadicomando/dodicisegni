@@ -543,8 +543,9 @@ describe('il documento delle rivoluzioni', () => {
     expect(disteso).toContain("sotto l'opposizione erano avventati e brevi (p. 674)");
     expect(disteso).toContain('nella figura profezionale ascenda il segno della settima');
     expect(disteso).toContain('se il più forte è il significatore');
-    // Nodi e stelle fisse ci sono, ma le tavole non li portano.
-    expect(testo).toContain('quindi non dire che un luogo ci arriva');
+    // Parte di Fortuna e stelle fisse ci sono, ma le tavole non le portano; i Nodi solo nelle primarie.
+    expect(disteso).toContain('quindi non dire che un luogo ci arriva');
+    expect(disteso).toContain("I Nodi stanno fra le direzioni primarie dell'Ascendente e del Medio Cielo");
   });
 
   it('lascia fuori dalle significazioni delle direzioni le morti e le malattie', () => {

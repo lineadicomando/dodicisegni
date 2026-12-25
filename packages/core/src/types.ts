@@ -2964,7 +2964,7 @@ export interface LordOfYearDivision {
 /** Che cosa incontra un luogo profetto diretto. */
 export interface DirectionPromittor {
   kind: 'corpo' | 'aspetto' | 'antiscion' | 'contrantiscion' | 'termine' | 'cuspide';
-  /** Il pianeta, per corpi, aspetti, antiscia e termini. */
+  /** Il pianeta, per corpi, aspetti, antiscia e termini; nelle direzioni primarie anche un Nodo, solo per `corpo`. */
   body?: BodyId;
   /** Per gli aspetti. */
   aspect?: 'sestile' | 'quadrato' | 'trigono' | 'opposizione';

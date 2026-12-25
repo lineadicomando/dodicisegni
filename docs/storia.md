@@ -115,6 +115,7 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.70.0 | Le direzioni primarie di Lilly, anche quelle dell'anno di una rivoluzione, arrivano ai corpi dei Nodi (pp. 509, 766, 777); il prompt delle rivoluzioni lo dice, e dice che la Parte di Fortuna come promittore non c'è | 93 (aperta) |
 | 0.69.0 | Lilly riletto sulle direzioni (pp. 509-517, 765-780): la nota delle direzioni primarie e delle profezioni dirette dice quali promittori di Lilly mancano (i corpi dei Nodi e della Parte di Fortuna, gli aspetti di Keplero, la latitudine, le stelle fisse) e non più che i Nodi mancano perché non gettano raggi | 93 (aperta) |
 | 0.68.0 | Oltre il circolo polare le direzioni primarie seguono i cardini della figura: dove Regiomontano, Campano e il topocentrico rovesciano il Medio Cielo, l'ascensione obliqua dell'Ascendente non è più sbagliata di 180°; un avviso nelle direzioni e in ogni figura rovesciata (tema, cielo, transiti) | 94 |
 | 0.67.0 | Lilly riletto sugli effetti delle direzioni (pp. 652-708): nel prompt delle rivoluzioni tornano le condizioni che il riassunto aveva perso (chi dei due è più forte, p. 654; Venere e il matrimonio, pp. 674 e 685; le opposizioni del Sole a Venere e a Mercurio, pp. 684 e 686; le Chele, p. 690) e la sesta della ⊗ è bene ai servi (p. 707) | 93 (aperta) |

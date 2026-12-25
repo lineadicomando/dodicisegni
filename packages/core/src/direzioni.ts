@@ -4,10 +4,11 @@ import { computeBodies, initEphemeris } from './ephemeris.js';
 import { medioCieloRovesciato } from './houses.js';
 import { confrontaScarti, normalize360 } from './math.js';
 import { placidusYears } from './placido.js';
-import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
+import { cuspideDellAngolo, LILLY_NODES, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
 import { julianDayToISO } from './roots.js';
 import { LAST_RETURN_YEAR, solarReturnAfter } from './rivoluzioni.js';
 import type {
+  BodyId,
   DirectionMeasure,
   NatalChart,
   PrimaryDirection,
@@ -42,7 +43,8 @@ export const LILLY_PRIMARY_DIRECTIONS_SOURCE =
   'e Naibod (pp. 712-714); e, chiesta dal proprietario accanto a quelle di Lilly, la misura di Placido (Tabulae ' +
   'primi mobilis, 1657, p. 66: l\'arco aggiunto all\'ascensione retta del Sole, i giorni del Sole per anni)';
 export const LILLY_PRIMARY_DIRECTIONS_NOTE =
-  `Promittori: ${LILLY_PROMITTORS_RULE}. Solo le direzioni dirette, coi promittori che seguono l'angolo. ` +
+  `Promittori: ${LILLY_PROMITTORS_RULE}. Ci sono i corpi dei Nodi, medi, a cui Lilly dirige (pp. 766 e 777) e ` +
+  'che non gettano raggi (p. 511). Solo le direzioni dirette, coi promittori che seguono l\'angolo. ' +
   'Sole, Luna e Parte di Fortuna non sono diretti: vogliono il circolo di posizione (p. 516), che Lilly non ' +
   'insegna (pp. 651-652), pur dandone le tavole (pp. 771-780). L\'obliquità è la media IAU 1980 della nascita. Le date contano anni giuliani di 365 giorni e ' +
   'un quarto dalla nascita.';
@@ -110,13 +112,15 @@ export function computePrimaryDirections(
   };
   const maginusKey = normalize360(retta(sole(jd + 1)) - retta(sole(jd)));
 
-  const planets = LILLY_PLANETS.flatMap((id) => {
-    const body = natal.bodies.find((b) => b.id === id);
-    return body ? [{ id: id, name: body.name, longitude: body.longitude }] : [];
-  });
+  const corpi = (ids: readonly BodyId[]): Array<{ id: BodyId; name: string; longitude: number }> =>
+    ids.flatMap((id) => {
+      const body = natal.bodies.find((b) => b.id === id);
+      return body ? [{ id, name: body.name, longitude: body.longitude }] : [];
+    });
   const promittors = lillyPromittors(
-    planets,
+    corpi(LILLY_PLANETS),
     natal.houses.map((house) => ({ house: house.number, longitude: house.longitude })),
+    corpi(LILLY_NODES),
   );
 
   const list: PrimaryDirection[] = [];

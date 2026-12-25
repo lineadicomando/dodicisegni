@@ -25,6 +25,8 @@ function mercanteDiLilly(): NatalChart {
     venere: at(6, 6, 54),
     mercurio: at(6, 3, 34),
     luna: at(2, 1, 44),
+    'nodo-nord': at(11, 5, 50),
+    'nodo-sud': at(5, 5, 50),
     saturno: at(1, 9, 2),
     giove: at(8, 21, 55),
     marte: at(4, 0, 54),
@@ -99,6 +101,15 @@ describe('le direzioni primarie di Lilly', () => {
       const d = trova(significatore, etichetta);
       expect(Math.abs(primi(d.ascension) - primi(ascensione)), etichetta).toBeLessThanOrEqual(2);
     }
+  });
+
+  it('dirigono al corpo del Nodo, che non getta raggi (pp. 511, 766)', () => {
+    // «Ad ☊ 5 50»: Lilly stampa 350 2 e ne ricava l'arco, 37 52. È uno sbaglio per 350 20: a 3°55'
+    // dà 349 30 e a 6°37' 350 40, che tornano, e fra i due 5°50' sta a 350 20.
+    const nodo = trova('ascendente', 'Nodo Nord');
+    expect(Math.abs(primi(nodo.ascension) - primi(350 + 20 / 60))).toBeLessThanOrEqual(2);
+    const suoi = direzioni.list.filter((d) => d.promittor.body?.startsWith('nodo'));
+    expect(suoi.every((d) => d.promittor.kind === 'corpo')).toBe(true);
   });
 
   it('rifanno le due direzioni dell\'Ascendente di p. 709, nelle tre misure del tempo', () => {

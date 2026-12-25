@@ -58,3 +58,6 @@ vecchie, in `docs/archivio/`:
   dopo la fine, come vuole la regola di p. 510, per gli altri luoghi spesso un grado prima; il motore
   tiene la regola. Le tavole di Sole, Luna e ⊗ (pp. 771-780) stampano il circolo di posizione e la discesa obliqua:
   servono da prova se un giorno si dirigono anche quelli.
+  Poi la 0.70.0: il proprietario ha scelto di aggiungere i corpi dei Nodi alle primarie. A p. 766 l'ascensione del ☊ è
+  stampata 350.2 per 350.20 (le righe accanto tornano), e l'arco 37.52 ne viene. Nelle profezioni dirette i Nodi restano
+  fuori: nelle tavole di pp. 723-725 nessun luogo può arrivarci.

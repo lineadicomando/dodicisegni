@@ -320,7 +320,8 @@ export const LILLY_DIRECTIONS_SOURCE =
   "dell'anno profezionale, cioè dal ritorno del Sole (p. 716)";
 export const LILLY_DIRECTIONS_NOTE =
   `Promittori: ${LILLY_PROMITTORS_RULE}; i corpi e le cuspidi sono quelli della figura profezionale, i termini ` +
-  'stanno nello zodiaco. Non ci sono le stelle fisse, che Lilly usa a p. 725 senza dire se si profettino. A p. ' +
+  'stanno nello zodiaco. Non ci sono i Nodi, a cui nelle tavole di pp. 723-725 nessun luogo può arrivare, né ' +
+  'le stelle fisse, che Lilly usa a p. 725 senza dire se si profettino. A p. ' +
   '723 i giorni dei termini di Giove, Marte e Saturno non tornano coi gradi che Lilly stesso stampa (13°, 20°, ' +
   '26° del Capricorno): qui valgono i gradi.';
 

@@ -1180,7 +1180,7 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
         'Calcola le direzioni primarie come le insegna Lilly (Christian Astrology 1647): l\'Ascendente ' +
         'per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per ascensioni rette (p. 709, da ' +
         'Tolomeo), ai promittori dello speculum (pp. 509-515: i sette con gli aspetti tolemaici destri e ' +
-        'sinistri, antiscia e contrantiscia, l\'inizio dei termini, le cuspidi; senza latitudine, e senza i Nodi, la ' +
+        'sinistri, antiscia e contrantiscia, l\'inizio dei termini, le cuspidi, i corpi dei Nodi; senza latitudine, e senza la ' +
         'Parte di Fortuna, gli aspetti di Keplero e le stelle fisse, che Lilly ha). Ogni ' +
         "direzione ha l'arco in gradi d'equatore e gli anni dalla nascita nelle TRE misure che Lilly riferisce e " +
         'che divergono: Tolomeo (1° l\'anno), Naibod (59\'8", quella che Lilly preferisce) e Magini (il moto ' +

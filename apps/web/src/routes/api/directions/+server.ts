@@ -19,7 +19,7 @@ import type { RequestHandler } from './$types';
  * per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per
  * ascensioni rette (p. 709, da Tolomeo), ai promittori dello speculum (pp.
  * 509-515: i sette con gli aspetti tolemaici destri e sinistri, antiscia e
- * contrantiscia, l'inizio dei termini, le cuspidi; senza latitudine). Ogni
+ * contrantiscia, l'inizio dei termini, le cuspidi, i corpi dei Nodi; senza latitudine). Ogni
  * direzione porta l'arco e gli anni nelle tre misure che Lilly riferisce:
  * Tolomeo, Naibod e Magini (pp. 709-714). Sole e Luna non si dirigono: Lilly
  * non ne insegna il metodo (pp. 651-652).
