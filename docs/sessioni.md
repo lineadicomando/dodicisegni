@@ -39,3 +39,10 @@ vecchie, in `docs/archivio/`:
   natali invece di quelli della rivoluzione: il proprietario ha
   scelto di sostituirla (0.66.0). La prova è il ♄ del Mercante nel 1644, a 18°12' ♈: sesta solo coi cinque gradi di
   p. 33, che valgono perciò per la tavola e per la ⊗ di Lilly; il ♄ natale darebbe la settima.
+- **25 dicembre 2026, voce 93, Lilly, effetti delle direzioni; la 0.67.0.** Rilette sull'immagine tutte le pp.
+  652-708. Le trascrizioni del 10 dicembre sono giuste; gli sbagli stavano nel riassunto del prompt, e nessuno
+  chiedeva una scelta di dottrina. Perse delle condizioni: i debiti del ☋ solo nella seconda (p. 665), i matrimoni
+  brevi solo sotto l'opposizione a ♀ (p. 674), la regola del matrimonio nei termini di ♀ (p. 685), l'opposizione
+  del ☉ a ♀ e a ☿ possibile a chi vive ottanta o cent'anni (pp. 684 e 686), le Pleiadi in un tema sfortunato
+  (p. 679). Detto a metà: le Chele, contrarie all'onore prima che buone (p. 690). Rovesciato: la ⊗ alla sesta, «good
+  to his Servants» (p. 707). Fra le tre misure del tempo Lilly non vede gran differenza (p. 708), e il prompt ora lo dice.

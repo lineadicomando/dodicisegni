@@ -20,7 +20,9 @@ trascrizione. Conviene quindi:
 - rileggere sull'immagine anche il passo già in `trascrizioni.md`: due letture erano sbagliate;
 - cercare nell'OCR gli altri luoghi dell'opera dove l'autore **usa** la regola, e non fermarsi a dove la enuncia;
 - rifare i conti degli esempi col motore compilato (`packages/core/dist`), in uno script sotto `/tmp`;
-- diffidare di una prova con tolleranze larghe: copriva un'ora letta male.
+- diffidare di una prova con tolleranze larghe: copriva un'ora letta male;
+- confrontare il riassunto del prompt con la pagina, condizione per condizione («se», «a meno che», a quale
+  aspetto): è lì che le direzioni di Lilly avevano perso qualcosa.
 
 ## Le opere, nell'ordine
 
@@ -30,12 +32,13 @@ trascrizione. Conviene quindi:
       sbagliata, quattro passi del prompt corretti. Letti anche i giudizi del Mercante (pp. 783, 784, 815,
       822, 824), dove Lilly usa le regole. Nella 0.66.0 la
       tavola di p. 737: i signori delle case del radix dove stanno nella rivoluzione, non i luoghi natali.
-- [ ] **Lilly** 1647, effetti delle direzioni (pp. 652-708): `lettura/rivoluzioni.ts`, punti 8 e 9 e
-      SIGNIFICAZIONI DELLE DIREZIONI. **Si riprende da qui.** Tutto in
+- [x] **Lilly** 1647, effetti delle direzioni (pp. 652-708), punti 8 e 9 e SIGNIFICAZIONI DELLE DIREZIONI di
+      `lettura/rivoluzioni.ts` (0.67.0): lette tutte le pagine; una pagina da correggere (Saturno, pp. 653-654) e
+      una ventina di riassunti, quasi tutti condizioni di Lilly perse. Le trascrizioni erano giuste: lo
+      sbaglio stava fra la trascrizione e il prompt.
+- [ ] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts`. **Si riprende da qui.** Tutto in
       `texts/occidentale/lilly-christian-astrology-1647/`: le trascrizioni ci sono già
-      (`grep -n '^## '`: capp. sulle direzioni pp. 652-708, profezioni 715-725, giudizio dell'anno 726-741,
-      rivoluzioni 734-741), le immagini in `pagine/`.
-- [ ] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts`.
+      (`grep -n '^## '`: «Le direzioni primarie: pp. 510-511, 515, 651-652, 708-714»), le immagini in `pagine/`.
 - [ ] **Morin** 1661, libro XXIII: `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Serve anche alla 87.
 - [ ] **Valente**, Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.
 - [ ] **Davison** 1977 e 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5: `sinastria.ts`, `composito.ts`,

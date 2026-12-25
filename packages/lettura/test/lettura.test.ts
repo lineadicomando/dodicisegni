@@ -533,8 +533,16 @@ describe('il documento delle rivoluzioni', () => {
     expect(testo).toContain('«solo un\'ombra», e niente di fatto');
     expect(testo).toContain('vale quella con cui concordano la figura profezionale o la rivoluzione');
     expect(testo).toContain('«quoad capax» (p. 694)');
-    // L'opposizione del Sole a Venere e a Mercurio Lilly la dice impossibile.
+    // L'opposizione del Sole a Venere e a Mercurio vuole ottanta o cent'anni di vita (pp. 684 e 686).
     expect(testo).toContain("l'opposizione del Sole a Venere per Lilly non può darsi");
+    const disteso = testo.replace(/\s+/g, ' ');
+    expect(disteso).toContain("se non si vivono ottant'anni, e si intende il quadrato (p. 684)");
+    expect(disteso).toContain("quasi cent'anni (p. 686)");
+    // Le condizioni che Lilly mette, rilette sull'immagine (voce 93).
+    expect(disteso).toContain('debiti se cade nella seconda (p. 665)');
+    expect(disteso).toContain("sotto l'opposizione erano avventati e brevi (p. 674)");
+    expect(disteso).toContain('nella figura profezionale ascenda il segno della settima');
+    expect(disteso).toContain('se il più forte è il significatore');
     // Nodi e stelle fisse ci sono, ma le tavole non li portano.
     expect(testo).toContain('quindi non dire che un luogo ci arriva');
   });
