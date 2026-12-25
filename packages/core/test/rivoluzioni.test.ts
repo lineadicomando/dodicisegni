@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { computeNatalChart } from '../src/chart.js';
+import { lillyHouse } from '../src/condizioni-lilly.js';
+import { domicileLord } from '../src/dignita.js';
 import { ChartError } from '../src/errors.js';
 import { resetEphemerisCache } from '../src/ephemeris.js';
 import { signedDifference } from '../src/math.js';
@@ -115,13 +117,30 @@ describe('la rivoluzione solare', () => {
     expect(fortuna.longitude).not.toBeCloseTo(solare.chart.partOfFortune!.longitude, 1);
   });
 
-  it('mette i luoghi radicali nelle case della rivoluzione e i sette sui luoghi dei sette', () => {
+  it('trova Saturno, signore dell\'Ascendente del Mercante, nella sesta del 1644 (p. 783)', () => {
+    // «The position of ♄ Lord of the ascendant in the radix, now in the sixt»:
+    // il ♄ natale, a 9° ♉, cadrebbe nella settima.
+    const mercante = computeNatalChart(MERCANTE, { houseSystem: 'regiomontano' });
+    const ritorno = computeReturn(mercante, { kind: 'solare', year: 1644 });
+
+    expect(ritorno.houseOverlay!.radixLords[0]).toEqual({ house: 1, sign: 'capricorno', lord: 'saturno', returnHouse: 6 });
+    expect(lillyHouse(longitudeOf(mercante, 'saturno'), ritorno.chart.houses)).toBe(7);
+  });
+
+  it('mette i signori del radix nelle case della rivoluzione e i sette sui luoghi dei sette', () => {
     const solare = computeReturn(natal, { kind: 'solare', year: 2026 });
     const overlay = solare.houseOverlay!;
     const returns = solare.planetReturns!;
 
     expect(overlay.source).toContain('p. 737');
-    expect(overlay.radixBodies.map((b) => b.id)).toEqual(natal.bodies.map((b) => b.id));
+    expect(overlay.radixLords.map((l) => l.house)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    for (const { house, sign, lord, returnHouse } of overlay.radixLords) {
+      expect(sign).toBe(natal.houses[house - 1]!.sign);
+      expect(lord).toBe(domicileLord(sign, 'tradizionale'));
+      expect(returnHouse).toBe(lillyHouse(longitudeOf(solare.chart, lord), solare.chart.houses));
+    }
+    expect(overlay.jupiterHouse).toBe(lillyHouse(longitudeOf(solare.chart, 'giove'), solare.chart.houses));
+    expect(overlay.fortuneHouse).toBe(solare.lillyPartOfFortune!.house);
     expect(overlay.ascendantInRadix).toBeGreaterThanOrEqual(1);
     expect(returns.source).toContain('CLXXIII');
     expect(returns.planets.map((p) => p.body)).toEqual([

@@ -364,9 +364,9 @@ Rivoluzioni
                         XXIII.9): la figura dell'istante in cui il Sole o la
                         Luna tornano alla longitudine natale, tropicale, al
                         secondo. Vuole i dati di nascita; con l'ora ha case e
-                        assi, e la solare la Parte di Fortuna di Lilly, il
-                        radix nelle case della rivoluzione e i pianeti sui
-                        luoghi radicali. Anche con --svg, --png e --json.
+                        assi, e la solare la Parte di Fortuna di Lilly, i
+                        signori del radix nelle case della rivoluzione e i
+                        pianeti sui luoghi radicali. Anche con --svg, --png e --json.
                         Con --zodiaco siderale, solare e lunare sono di Bradley
                         (Solar and Lunar Returns, 1948, cap. 2): il ritorno alla
                         longitudine siderale, solo con --ayanamsa fagan-bradley

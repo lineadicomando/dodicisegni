@@ -28,15 +28,8 @@ trascrizione. Conviene quindi:
       corrette (`docs/decisioni.md`, *Le tecniche del tema natale*).
 - [x] **Lilly**, profezioni, rivoluzioni e ritorni, pp. 715-741 (0.65.0): lette tutte; nessuna pagina
       sbagliata, quattro passi del prompt corretti. Letti anche i giudizi del Mercante (pp. 783, 784, 815,
-      822, 824), dove Lilly usa le regole. **Resta aperta una scelta del proprietario**, chiesta il 25
-      dicembre 2026 e non ancora risposta:
-      `houseOverlay` («Il radix nella rivoluzione») mette i luoghi **natali** nelle case della rivoluzione,
-      ma p. 737 dice le case in cui i significatori del radix stanno «at the time of the Revolution», e
-      p. 783 lo conferma: «♄ Lord of the ascendant in the radix, now in the sixt» è il ♄ della rivoluzione
-      del 1644 (18°12' ♈, sulla cuspide della sesta: quinta senza i cinque gradi); quello natale cade in settima. Proposta: per ogni casa
-      del radix il suo signore e la casa in cui sta nella rivoluzione, con Giove e la ⊗ di Lilly, al posto
-      dei luoghi natali. Tocca `rivoluzioni.ts`, `types.ts`, `format.ts`, `ReturnLillyTable.svelte`, la
-      pagina `/rivoluzioni`, `tools.ts`, il punto 3 del prompt, il fascicolo canonico (seconda cifra).
+      822, 824), dove Lilly usa le regole. Nella 0.66.0 la
+      tavola di p. 737: i signori delle case del radix dove stanno nella rivoluzione, non i luoghi natali.
 - [ ] **Lilly** 1647, effetti delle direzioni (pp. 652-708): `lettura/rivoluzioni.ts`, punti 8 e 9 e
       SIGNIFICAZIONI DELLE DIREZIONI. **Si riprende da qui.** Tutto in
       `texts/occidentale/lilly-christian-astrology-1647/`: le trascrizioni ci sono già

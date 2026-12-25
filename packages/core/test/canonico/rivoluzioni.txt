@@ -92,22 +92,24 @@ Mutue — Sole e Venere (esaltazione / esaltazione); Venere e Marte (esaltazione
 Semplici — Sole riceve Venere (esaltazione); Sole riceve Saturno (esaltazione); Luna riceve Giove (domicilio); Venere riceve Sole (esaltazione); Venere riceve Mercurio (esaltazione); Venere riceve Marte (esaltazione); Marte riceve Luna (esaltazione); Marte riceve Venere (domicilio); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Giove riceve Mercurio (domicilio); Giove riceve Marte (domicilio); Saturno riceve Luna (domicilio)
 
 FORTUNA DI LILLY
-0°18' Acq  casa 5  (Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale)
+0°18' Acq  casa 6  (Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale)
 
-IL RADIX NELLA RIVOLUZIONE (Lilly, Christian Astrology (1647), p. 737)
+IL RADIX NELLA RIVOLUZIONE (Lilly, Christian Astrology (1647), p. 737, e il giudizio svolto di p. 783: i significatori del radix nelle case in cui stanno nella rivoluzione, coi cinque gradi di p. 33)
 Ascendente della rivoluzione nella casa 1 del radix
-Sole        radicale nella casa 7 della rivoluzione
-Luna        radicale nella casa 12 della rivoluzione
-Mercurio    radicale nella casa 6 della rivoluzione
-Venere      radicale nella casa 6 della rivoluzione
-Marte       radicale nella casa 8 della rivoluzione
-Giove       radicale nella casa 12 della rivoluzione
-Saturno     radicale nella casa 8 della rivoluzione
-Urano       radicale nella casa 2 della rivoluzione
-Nettuno     radicale nella casa 4 della rivoluzione
-Plutone     radicale nella casa 1 della rivoluzione
-Nodo Nord   radicale nella casa 8 della rivoluzione
-Nodo Sud    radicale nella casa 2 della rivoluzione
+Signore della  1 del radix: Sole     nella casa 8 della rivoluzione
+Signore della  2 del radix: Mercurio nella casa 7 della rivoluzione
+Signore della  3 del radix: Mercurio nella casa 7 della rivoluzione
+Signore della  4 del radix: Venere   nella casa 8 della rivoluzione
+Signore della  5 del radix: Giove    nella casa 11 della rivoluzione
+Signore della  6 del radix: Saturno  nella casa 8 della rivoluzione
+Signore della  7 del radix: Saturno  nella casa 8 della rivoluzione
+Signore della  8 del radix: Giove    nella casa 11 della rivoluzione
+Signore della  9 del radix: Giove    nella casa 11 della rivoluzione
+Signore della 10 del radix: Marte    nella casa 7 della rivoluzione
+Signore della 11 del radix: Mercurio nella casa 7 della rivoluzione
+Signore della 12 del radix: Luna     nella casa 5 della rivoluzione
+Giove nella casa 11 della rivoluzione
+Parte di Fortuna di Lilly nella casa 6 della rivoluzione
 
 I PIANETI SUI LUOGHI RADICALI (Lilly, Christian Astrology (1647), cap. CLXXIII, pp. 738-740 (nessuna orbita data); arco = rivoluzione − radix)
 Sole        dal suo luogo   +0°00'

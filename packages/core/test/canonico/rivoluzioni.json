@@ -887,62 +887,88 @@
       "longitude": 300.29243928966116,
       "sign": "acquario",
       "signDegree": 0.29243928966116073,
-      "house": 5,
+      "house": 6,
       "source": "Lilly, Christian Astrology (1647), p. 736: Ascendente della rivoluzione + Luna radicale − Sole radicale"
     },
     "houseOverlay": {
       "ascendantInRadix": 1,
-      "radixBodies": [
+      "radixLords": [
         {
-          "id": "sole",
-          "house": 7
+          "house": 1,
+          "sign": "leone",
+          "lord": "sole",
+          "returnHouse": 8
         },
         {
-          "id": "luna",
-          "house": 12
+          "house": 2,
+          "sign": "vergine",
+          "lord": "mercurio",
+          "returnHouse": 7
         },
         {
-          "id": "mercurio",
-          "house": 6
+          "house": 3,
+          "sign": "vergine",
+          "lord": "mercurio",
+          "returnHouse": 7
         },
         {
-          "id": "venere",
-          "house": 6
+          "house": 4,
+          "sign": "bilancia",
+          "lord": "venere",
+          "returnHouse": 8
         },
         {
-          "id": "marte",
-          "house": 8
+          "house": 5,
+          "sign": "sagittario",
+          "lord": "giove",
+          "returnHouse": 11
         },
         {
-          "id": "giove",
-          "house": 12
+          "house": 6,
+          "sign": "capricorno",
+          "lord": "saturno",
+          "returnHouse": 8
         },
         {
-          "id": "saturno",
-          "house": 8
+          "house": 7,
+          "sign": "acquario",
+          "lord": "saturno",
+          "returnHouse": 8
         },
         {
-          "id": "urano",
-          "house": 2
+          "house": 8,
+          "sign": "pesci",
+          "lord": "giove",
+          "returnHouse": 11
         },
         {
-          "id": "nettuno",
-          "house": 4
+          "house": 9,
+          "sign": "pesci",
+          "lord": "giove",
+          "returnHouse": 11
         },
         {
-          "id": "plutone",
-          "house": 1
+          "house": 10,
+          "sign": "ariete",
+          "lord": "marte",
+          "returnHouse": 7
         },
         {
-          "id": "nodo-nord",
-          "house": 8
+          "house": 11,
+          "sign": "gemelli",
+          "lord": "mercurio",
+          "returnHouse": 7
         },
         {
-          "id": "nodo-sud",
-          "house": 2
+          "house": 12,
+          "sign": "cancro",
+          "lord": "luna",
+          "returnHouse": 5
         }
       ],
-      "source": "Lilly, Christian Astrology (1647), p. 737"
+      "jupiterHouse": 11,
+      "fortuneHouse": 6,
+      "source": "Lilly, Christian Astrology (1647), p. 737, e il giudizio svolto di p. 783: i significatori del radix nelle case in cui stanno nella rivoluzione, coi cinque gradi di p. 33"
     },
     "planetReturns": {
       "source": "Lilly, Christian Astrology (1647), cap. CLXXIII, pp. 738-740 (nessuna orbita data)",

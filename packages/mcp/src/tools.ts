@@ -854,8 +854,9 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         'ritorno (Morin, XXIII.4): la risposta dice quale. Non riempire il luogo del ritorno col ' +
         'luogo di nascita, e non indovinarlo: indicalo solo se chi chiede dice dove sarà. La ' +
         'solare porta anche la Parte di Fortuna di Lilly (Ascendente della rivoluzione + Luna ' +
-        'radicale − Sole radicale, p. 736), i corpi radicali nelle case della rivoluzione e ' +
-        "l'Ascendente della rivoluzione nelle case del radix (p. 737), e per ciascuno dei sette " +
+        'radicale − Sole radicale, p. 736), i signori delle case del radix, Giove e quella Parte nelle case ' +
+        'in cui stanno nella rivoluzione, coi cinque gradi di p. 33, e ' +
+        "l'Ascendente della rivoluzione nelle case del radix (pp. 737 e 783), e per ciascuno dei sette " +
         "l'arco dal proprio luogo radicale e dal luogo radicale più vicino (cap. CLXXIII): Lilly " +
         'non dà orbite, e quando un pianeta sia «sul» luogo non lo dice il server. Senza ora di ' +
         "nascita l'istante è incerto di circa dodici ore e la figura non ha case: dillo, non " +

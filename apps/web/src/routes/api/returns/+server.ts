@@ -50,7 +50,7 @@ import type { RequestHandler } from './$types';
  *
  * Senza l'ora di nascita l'istante è incerto di circa dodici ore: la figura
  * ha i corpi e nessuna casa, e le avvertenze lo dicono. La solare porta anche
- * la Parte di Fortuna di Lilly, il radix nelle case della rivoluzione e gli
+ * la Parte di Fortuna di Lilly, i signori del radix nelle case della rivoluzione e gli
  * archi dei sette dai luoghi radicali; la lunare no, perché è di Morin.
  *
  * Risponde con il tema natale **e** la rivoluzione; la solare tropicale porta

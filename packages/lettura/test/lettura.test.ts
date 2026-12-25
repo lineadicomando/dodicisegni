@@ -563,6 +563,12 @@ describe('il documento delle rivoluzioni', () => {
     expect(testo).not.toContain('Medio Cielo o il Sole profetti arrivano');
   });
 
+  it('legge i significatori del radix dove stanno nella rivoluzione (pp. 737 e 783)', () => {
+    expect(testo).toContain('Le righe «Signore della N del radix»');
+    expect(testo).toContain('p. 783');
+    expect(testo).not.toContain('radicale nella casa N della rivoluzione');
+  });
+
   it('lega i segni cattivi di p. 719 a una direzione infelice, non all\'anno', () => {
     expect(testo).toContain('Se è in corso una direzione infelice');
     expect(testo).not.toContain("Per lui l'anno è cattivo se");

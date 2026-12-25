@@ -6,7 +6,7 @@
 
   /**
    * Ciò che Lilly aggiunge alla figura di una rivoluzione solare: la sua Parte
-   * di Fortuna (p. 736), il radix nelle case della rivoluzione (p. 737) e gli
+   * di Fortuna (p. 736), i signori del radix nelle case della rivoluzione (p. 737) e gli
    * archi dei sette dai luoghi radicali (cap. CLXXIII).
    *
    * Prende i campi, non la rivoluzione: ognuno può mancare (senza ora non ci
@@ -53,34 +53,67 @@
     <table>
       <thead>
         <tr>
-          <th>Corpo radicale</th>
+          <th>Nel radix</th>
+          <th>Pianeta</th>
           <th class="numerico">Casa della rivoluzione</th>
         </tr>
       </thead>
       <tbody>
-        {#each overlay.radixBodies as body (body.id)}
+        {#each overlay.radixLords as riga (riga.house)}
           <tr
-            onmouseenter={() => evidenza.sorvola(body.id)}
+            onmouseenter={() => evidenza.sorvola(riga.lord)}
             onmouseleave={() => evidenza.sorvola(null)}
-            class:evidenziato={evidenza.attivo === body.id}
+            class:evidenziato={evidenza.attivo === riga.lord}
           >
+            <td>Signore della {riga.house}</td>
             <td>
               <button
                 type="button"
                 class="scelta"
-                aria-pressed={evidenza.fissato === body.id}
-                onclick={() => evidenza.commuta(body.id)}
+                aria-pressed={evidenza.fissato === riga.lord}
+                onclick={() => evidenza.commuta(riga.lord)}
               >
-                <span class="glifo-piccolo">{BODY_GLYPH[body.id]}</span>
-                {BODY_LABEL[body.id]}
+                <span class="glifo-piccolo">{BODY_GLYPH[riga.lord]}</span>
+                {BODY_LABEL[riga.lord]}
               </button>
             </td>
-            <td class="numerico">{body.house}</td>
+            <td class="numerico">{riga.returnHouse}</td>
           </tr>
         {/each}
+        {#if overlay.jupiterHouse !== undefined}
+          <tr
+            onmouseenter={() => evidenza.sorvola('giove')}
+            onmouseleave={() => evidenza.sorvola(null)}
+            class:evidenziato={evidenza.attivo === 'giove'}
+          >
+            <td>Per sua natura</td>
+            <td>
+              <button
+                type="button"
+                class="scelta"
+                aria-pressed={evidenza.fissato === 'giove'}
+                onclick={() => evidenza.commuta('giove')}
+              >
+                <span class="glifo-piccolo">{BODY_GLYPH['giove']}</span>
+                {BODY_LABEL['giove']}
+              </button>
+            </td>
+            <td class="numerico">{overlay.jupiterHouse}</td>
+          </tr>
+        {/if}
+        {#if overlay.fortuneHouse !== undefined}
+          <tr>
+            <td colspan="2">Parte di Fortuna di Lilly</td>
+            <td class="numerico">{overlay.fortuneHouse}</td>
+          </tr>
+        {/if}
       </tbody>
     </table>
-    <p class="suggerimento">I luoghi della nascita letti nelle case della rivoluzione (p. 737).</p>
+    <p class="suggerimento">
+      I significatori del radix operano nell'anno secondo la casa in cui stanno nella rivoluzione
+      (Lilly, pp. 737 e 783). Entro cinque gradi dalla cuspide seguente un pianeta conta già per
+      quella (p. 33): la casa può quindi non essere quella della tavola dei corpi.
+    </p>
   </section>
 {/if}
 

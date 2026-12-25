@@ -36,4 +36,6 @@ vecchie, in `docs/archivio/`:
   727 («Progressionall» e «profectionall revolution» sono la figura della profezione), capp. CLXX-CLXXI (il
   segno radicale che viene ad ascendere, scelto dal proprietario). A p. 784 Lilly divide l'anno con 6°37' ♉: usa p.
   727, non p. 720; il motore dà già le due regole. I giudizi svolti hanno mostrato che la tavola di p. 737 usa i luoghi
-  natali invece di quelli della rivoluzione: la domanda al proprietario è nella voce, senza risposta.
+  natali invece di quelli della rivoluzione: il proprietario ha
+  scelto di sostituirla (0.66.0). La prova è il ♄ del Mercante nel 1644, a 18°12' ♈: sesta solo coi cinque gradi di
+  p. 33, che valgono perciò per la tavola e per la ⊗ di Lilly; il ♄ natale darebbe la settima.

@@ -120,13 +120,16 @@ non dicono non attribuirlo a Lilly: se aggiungi qualcosa di tuo, dillo.
    dell'anno arriva al corpo del pianeta che lo significa: quel momento il
    motore non lo calcola, e tu non dargli una data.
 
-3. Il radix nelle case della rivoluzione (p. 737). Per Lilly i significatori
-   del radix operano ogni anno secondo le case della rivoluzione in cui si
-   trovano: nella casa in cui stanno il signore della seconda, la Parte di
+3. Il radix nella rivoluzione (p. 737). Per Lilly i significatori del radix
+   operano ogni anno secondo le case in cui stanno al momento della
+   rivoluzione: nella casa in cui trovi il signore della seconda, la Parte di
    Fortuna o Giove, il nativo accresce i beni per le cose di quella casa, «e
-   così negli altri». Le righe «radicale nella casa N della rivoluzione» sono
-   questo; il signore di una casa lo trovi nella sezione DIGNITÀ del tema
-   natale.
+   così negli altri». Le righe «Signore della N del radix» danno per ogni casa
+   del radix il suo signore e la casa della rivoluzione in cui sta; sotto, Giove
+   e la Parte di Fortuna di Lilly. Così Lilly nel giudizio del Mercante: guarda
+   in quale casa della rivoluzione sta Saturno, signore dell'Ascendente radicale
+   (p. 783). La casa ha la regola dei cinque gradi (p. 33), e può non essere
+   quella della tavola dei CORPI: qui vale questa.
 
 4. Il signore dell'anno (pp. 720, 727-728). È il signore del segno
    dell'Ascendente profetto, e la riga «Signore dell'anno» lo dà, con la regola

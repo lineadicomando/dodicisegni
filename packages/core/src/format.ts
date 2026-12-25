@@ -264,12 +264,17 @@ export function formatReturnCompact(natal: NatalChart, ret: ReturnChart): string
     );
   }
   if (ret.houseOverlay) {
-    const { ascendantInRadix, radixBodies, source } = ret.houseOverlay;
+    const { ascendantInRadix, radixLords, jupiterHouse, fortuneHouse, source } = ret.houseOverlay;
     lines.push(
       '',
       `IL RADIX NELLA RIVOLUZIONE (${source})`,
       `Ascendente della rivoluzione nella casa ${ascendantInRadix} del radix`,
-      ...radixBodies.map(({ id, house }) => `${nameOf(natal, id).padEnd(11)} radicale nella casa ${house} della rivoluzione`),
+      ...radixLords.map(
+        ({ house, lord, returnHouse }) =>
+          `Signore della ${String(house).padStart(2)} del radix: ${bodyName(lord).padEnd(8)} nella casa ${returnHouse} della rivoluzione`,
+      ),
+      ...(jupiterHouse !== undefined ? [`Giove nella casa ${jupiterHouse} della rivoluzione`] : []),
+      ...(fortuneHouse !== undefined ? [`Parte di Fortuna di Lilly nella casa ${fortuneHouse} della rivoluzione`] : []),
     );
   }
   if (ret.planetReturns) {

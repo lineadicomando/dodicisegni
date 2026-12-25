@@ -2843,7 +2843,7 @@ export interface PlanetReturn {
  * `chart` è un tema come quello natale, eretto all'istante del ritorno (in
  * `chart.time`, al secondo) nel luogo di `place`: ha i suoi corpi, le sue
  * case e la sua Parte di Fortuna. Accanto, ciò che il ritorno ha in più: la
- * Parte di Fortuna di Lilly, i luoghi radicali nelle case della rivoluzione e
+ * Parte di Fortuna di Lilly, i signori del radix nelle case della rivoluzione e
  * i ritorni dei pianeti. Nessun giudizio.
  */
 export interface ReturnChart {
@@ -2867,13 +2867,18 @@ export interface ReturnChart {
    */
   lillyPartOfFortune?: ChartPoint & { source: string };
   /**
-   * I luoghi radicali nelle case della rivoluzione, e l'Ascendente della
-   * rivoluzione nelle case del radix (Lilly, p. 737). Solo per la solare, e
-   * solo con l'ora di nascita, che dà le case a tutte e due le figure.
+   * L'Ascendente della rivoluzione nelle case del radix, e i significatori del
+   * radix nelle case in cui stanno nella rivoluzione (Lilly, pp. 737 e 783):
+   * per ogni casa del radix il signore del segno sulla cuspide, e in più Giove
+   * e la Parte di Fortuna di Lilly. Le case della rivoluzione hanno la regola
+   * dei cinque gradi (p. 33). Solo per la solare, e solo con l'ora di nascita,
+   * che dà le case a tutte e due le figure.
    */
   houseOverlay?: {
     ascendantInRadix: number;
-    radixBodies: Array<{ id: BodyId; house: number }>;
+    radixLords: Array<{ house: number; sign: ZodiacSign; lord: BodyId; returnHouse: number }>;
+    jupiterHouse?: number;
+    fortuneHouse?: number;
     source: string;
   };
   /**

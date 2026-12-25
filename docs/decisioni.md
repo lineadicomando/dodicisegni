@@ -74,8 +74,9 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
 
 - **Rivoluzioni** (`rivoluzioni.ts`). Tropicali: solare di Lilly per anno, lunare di Morin dalla
   mezzanotte di un giorno. Luogo: di nascita se non se ne dà un altro, o dove il nativo si trova
-  (Morin), sempre dichiarato. Le aggiunte di Lilly (⊗ p. 736, case incrociate p. 737, ritorni del
-  cap. CLXXIII come archi) solo alla solare; il confronto di Morin (libro XXIII) solo chiesto per nome,
+  (Morin), sempre dichiarato. Le aggiunte di Lilly (⊗ p. 736, i signori delle case
+  del radix con Giove e la ⊗ nelle case in cui stanno nella rivoluzione, pp. 737 e 783, coi cinque gradi di p. 33
+  dalla 0.66.0, ritorni del cap. CLXXIII come archi) solo alla solare; il confronto di Morin (libro XXIII) solo chiesto per nome,
   mai con Lilly (voce 84). Senza ora nessuna casa. Senza sistema chiesto, tema e rivoluzione in
   Regiomontano (0.55.0); il tema natale da solo resta in Placido.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco

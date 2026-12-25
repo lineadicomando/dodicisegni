@@ -114,5 +114,6 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.66.0 | Il radix nella rivoluzione come lo legge Lilly (pp. 737 e 783): `houseOverlay.radixLords` dà per ogni casa del radix il signore e la casa in cui sta nella rivoluzione, con `jupiterHouse` e `fortuneHouse`, al posto di `radixBodies`, i luoghi natali; quelle case, e quella della ⊗ di Lilly, coi cinque gradi (p. 33) | 93 (aperta) |
 | 0.65.0 | Lilly riletto su profezioni e rivoluzioni (pp. 715-741): nel prompt i capp. CLXX-CLXXI contano la casa della figura della profezione in cui cade il segno radicale; i segni della 6, 8, 12 e 4 (p. 719) valgono con una direzione infelice in corso; la figura della profezione distinta dalla rivoluzione (pp. 726-728); la divisione dell'anno applicata a p. 784 | 93 (aperta) |
 | 0.64.0 | Placido riletto sulle sue pagine. La figura delle progressioni è il cielo dell'istante in cui la Luna arriva al suo luogo (`figure`), non la lunazione con la sola Luna spostata: cambiano le posizioni e le familiarità. Sole e Luna si confrontano anche col proprio luogo natale; il parallelo di declinazione vale anche da parti opposte dell'equatore, e `regions` dice quale | 93 (aperta) |

@@ -1,6 +1,7 @@
 import { DateTime, IANAZone } from 'luxon';
 import { findAyanamsa, zodiacContext } from './ayanamsa.js';
 import { computeChartAt } from './chart.js';
+import { lillyHouse } from './condizioni-lilly.js';
 import { LILLY_PLANETS } from './dignita-lilly.js';
 import { domicileLord } from './dignita.js';
 import { ChartError } from './errors.js';
@@ -88,7 +89,9 @@ export const MORIN_RETURN_SOURCE =
 export const MORIN_RETURN_FORTUNE_SOURCE =
   'Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, ' +
   'pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna';
-export const LILLY_RETURN_OVERLAY_SOURCE = 'Lilly, Christian Astrology (1647), p. 737';
+export const LILLY_RETURN_OVERLAY_SOURCE =
+  'Lilly, Christian Astrology (1647), p. 737, e il giudizio svolto di p. 783: i significatori del radix nelle case ' +
+  'in cui stanno nella rivoluzione, coi cinque gradi di p. 33';
 export const LILLY_PLANET_RETURNS_SOURCE =
   'Lilly, Christian Astrology (1647), cap. CLXXIII, pp. 738-740 (nessuna orbita data)';
 
@@ -418,7 +421,14 @@ export function lillyReturnFortune(revolutionAscendant: number, radixMoon: numbe
   return normalize360(revolutionAscendant + radixMoon - radixSun);
 }
 
-/** Ciò che Lilly aggiunge alla figura solare: la sua ⊗, le case incrociate, i ritorni dei pianeti. */
+/**
+ * Ciò che Lilly aggiunge alla figura solare: la sua ⊗, i significatori del
+ * radix nelle case della rivoluzione, i ritorni dei pianeti.
+ *
+ * I significatori si guardano dove stanno «at the time of the Revolution» (p.
+ * 737), non al loro luogo natale: a p. 783 «♄ Lord of the ascendant in the
+ * radix, now in the sixt» è il ♄ della rivoluzione del 1644.
+ */
 function lillyAdditions(
   natal: NatalChart,
   chart: NatalChart,
@@ -430,7 +440,7 @@ function lillyAdditions(
   const moon = radix('luna');
   if (chart.angles && sun && moon) {
     const longitude = lillyReturnFortune(chart.angles.ascendant, moon.longitude, sun.longitude);
-    const house = houseOf(longitude, chart.houses);
+    const house = lillyHouse(longitude, chart.houses);
     additions.lillyPartOfFortune = {
       longitude,
       sign: signOf(longitude),
@@ -443,12 +453,21 @@ function lillyAdditions(
   if (chart.angles && natal.houses.length === 12 && chart.houses.length === 12) {
     const ascendantInRadix = houseOf(chart.angles.ascendant, natal.houses);
     if (ascendantInRadix !== undefined) {
+      const houseInReturn = (id: BodyId) => {
+        const body = chart.bodies.find((candidate) => candidate.id === id);
+        return body && lillyHouse(body.longitude, chart.houses);
+      };
+      const jupiterHouse = houseInReturn('giove');
+      const fortuneHouse = additions.lillyPartOfFortune?.house;
       additions.houseOverlay = {
         ascendantInRadix,
-        radixBodies: natal.bodies.flatMap((body) => {
-          const house = houseOf(body.longitude, chart.houses);
-          return house === undefined ? [] : [{ id: body.id, house }];
+        radixLords: natal.houses.flatMap(({ number: house, sign }) => {
+          const lord = domicileLord(sign, 'tradizionale');
+          const returnHouse = houseInReturn(lord);
+          return returnHouse === undefined ? [] : [{ house, sign, lord, returnHouse }];
         }),
+        ...(jupiterHouse !== undefined ? { jupiterHouse } : {}),
+        ...(fortuneHouse !== undefined ? { fortuneHouse } : {}),
         source: LILLY_RETURN_OVERLAY_SOURCE,
       };
     }
