@@ -51,3 +51,10 @@ vecchie, in `docs/archivio/`:
   ventiquattro (due o tre a 67-68°, otto a 78°, in due date). L'Ascendente della figura sorge sempre a est: la sua
   ascensione obliqua sbagliata di 180° era un errore, e la scelta riguardava il solo Medio Cielo. Il proprietario
   ha scelto i cardini della figura, come per Placido nella 0.60.0. I fascicoli canonici non cambiano.
+- **25 dicembre 2026, voce 93, Lilly, calcolo delle direzioni; la 0.69.0.** Lette sull'immagine pp. 509-511, 515-517,
+  651, 709-714 e le tavole del Mercante, pp. 765-780. Ventisette direzioni di Ascendente e Medio Cielo rifatte
+  col motore: tutte entro 2'. Sbagliata una ragione: i Nodi non mancano perché non gettano raggi (p. 511), dato che
+  Lilly dirige al loro corpo (pp. 766 e 777). I termini nelle tavole non sono coerenti: per l'Ascendente al grado
+  dopo la fine, come vuole la regola di p. 510, per gli altri luoghi spesso un grado prima; il motore
+  tiene la regola. Le tavole di Sole, Luna e ⊗ (pp. 771-780) stampano il circolo di posizione e la discesa obliqua:
+  servono da prova se un giorno si dirigono anche quelli.

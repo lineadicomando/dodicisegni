@@ -36,10 +36,14 @@ trascrizione. Conviene quindi:
       `lettura/rivoluzioni.ts` (0.67.0): lette tutte le pagine; una pagina da correggere (Saturno, pp. 653-654) e
       una ventina di riassunti, quasi tutti condizioni di Lilly perse. Le trascrizioni erano giuste: lo
       sbaglio stava fra la trascrizione e il prompt.
-- [ ] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts`. **Si riprende da qui.** Tutto in
-      `texts/occidentale/lilly-christian-astrology-1647/`: le trascrizioni ci sono già
-      (`grep -n '^## '`: «Le direzioni primarie: pp. 510-511, 515, 651-652, 708-714»), le immagini in `pagine/`.
-- [ ] **Morin** 1661, libro XXIII: `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Serve anche alla 87.
+- [x] **Lilly**, direzioni: `direzioni.ts`, `promittori.ts` (0.69.0): nessuna pagina da correggere, una ragione
+      sì (i Nodi). Le tavole del Mercante a pp. 517 e 765-770 tornano entro 2'. Resta la scelta qui sotto.
+- [ ] **Da scegliere, il proprietario**: i promittori che Lilly ha e il motore no. I corpi di ☊ e ☋ (speculum di p.
+      509; promittori a pp. 766 e 777; effetti a pp. 664-665) e della ⊗ (solo nello speculum); gli aspetti di
+      Keplero (pp. 511-514 e in tutte le tavole); i promittori con latitudine; le stelle fisse. `lillyPromittors`
+      serve anche alle profezioni dirette, che si decidono a parte (pp. 723-725). Se entrano i Nodi cambia
+      anche il punto su Nodi e stelle di `lettura/rivoluzioni.ts`.
+- [ ] **Morin** 1661, libro XXIII (**si riprende da qui**): `rivoluzioni.ts`, `lettura/rivoluzioni-morin.ts`. Serve anche alla 87.
 - [ ] **Valente**, Kroll e Pingree (IV.11, IV.25-29, III.14, II.22): `profezioni.ts`. Il greco sull'immagine.
 - [ ] **Davison** 1977 e 1983, **Hand** *Composite* 1975, **Tolomeo** IV.5: `sinastria.ts`, `composito.ts`,
       `davison.ts`, `lettura/relazioni.ts`.

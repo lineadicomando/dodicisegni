@@ -8,8 +8,7 @@ import type { BodyId, DirectionPromittor } from './types.js';
  * 509-511), comuni alle direzioni primarie e alle profezioni dirette.
  *
  * - I sette, coi loro aspetti tolemaici: i sinistri si aggiungono, i destri si
- *   tolgono (p. 511, l'esempio di Saturno); l'opposizione è una. Nodi e Parte
- *   di Fortuna non gettano raggi (p. 511), e non ci sono.
+ *   tolgono (p. 511, l'esempio di Saturno); l'opposizione è una.
  * - Antiscia e contrantiscia dei sette (p. 515, «Contrantiscion of ♂»).
  * - L'inizio dei termini della tavola di p. 104. Lilly lo conta al grado
  *   ordinale («the Termes of ♀ begin in the seventh degree of ♈», p. 510) e
@@ -18,12 +17,17 @@ import type { BodyId, DirectionPromittor } from './types.js';
  *   Mercurio a 22°0' (229°35'), Marte nel Capricorno a 20°0' (p. 709,
  *   ascensione obliqua 324°5'). Il primo termine di un segno comincia a 0°0'
  *   («begin with no minutes of ♈», p. 510). Non è la regola delle dignità,
- *   dove il grado appartiene al termine fino alla sua fine.
+ *   dove il grado appartiene al termine fino alla sua fine. Nelle tavole del
+ *   Mercante Lilly la segue per l'Ascendente (pp. 517, 765-768), e per gli
+ *   altri luoghi scrive spesso il grado prima (pp. 769-780): vale la regola.
  * - Le cuspidi, se ci sono.
  *
  * I promittori sono zodiacali, senza latitudine, come nello speculum.
- * Gli aspetti di Keplero, che Lilly nomina a p. 511 senza metterli nello
- * speculum, non ci sono.
+ * Non ci sono altri promittori che Lilly ha: i corpi dei Nodi e della Parte di
+ * Fortuna, che non gettano raggi (p. 511) ma nello speculum stanno (p. 509), e
+ * il Nodo è promittore a pp. 766 e 777; gli aspetti di Keplero, fuori dallo
+ * speculum ma di uso frequente nelle direzioni (pp. 511-514); i promittori con
+ * la latitudine e le stelle fisse. Le tavole di pp. 765-780 li hanno.
  */
 export interface Promittor {
   promittor: DirectionPromittor;
@@ -40,7 +44,9 @@ export const LILLY_PROMITTORS_RULE =
   'i promittori dello speculum (pp. 509-511): i sette con gli aspetti tolemaici, i sinistri aggiunti e i ' +
   'destri tolti, l\'opposizione, antiscia e contrantiscia; l\'inizio dei termini di p. 104 al grado che segue ' +
   'la fine del termine prima, come Lilly li scrive e li calcola (pp. 510, 515, 709); le cuspidi; tutti senza ' +
-  'latitudine. Né Nodi né Parte di Fortuna, che non gettano raggi (p. 511), né gli aspetti di Keplero';
+  'latitudine. Non ci sono i corpi dei Nodi e della Parte di Fortuna, che stanno nello speculum (p. 509), né gli ' +
+  'aspetti di Keplero, i promittori con latitudine e le stelle fisse, che Lilly usa nelle tavole delle direzioni ' +
+  '(pp. 765-780)';
 
 /**
  * Se una cuspide è l'angolo stesso che si dirige: allora non si incontra.

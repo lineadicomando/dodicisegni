@@ -23,8 +23,9 @@ import type {
  * p. 708-709): l'Ascendente si dirige per ascensioni oblique del luogo di
  * nascita, il Medio Cielo per ascensioni rette; l'arco è l'ascensione del
  * promittore meno quella dell'angolo (pp. 515, 709). Sole, Luna e Parte di
- * Fortuna vogliono il circolo di posizione di Regiomontano, che Lilly non
- * insegna e per cui manda ad Argoli e agli altri autori (pp. 651-652): non ci sono.
+ * Fortuna vogliono il circolo di posizione (p. 516), che Lilly non insegna e per
+ * cui manda ad Argoli e agli altri autori (pp. 651-652): non ci sono. Ne dà però
+ * le tavole per il Mercante (pp. 771-780), che farebbero da prova.
  *
  * Il tempo ha tre misure, che Lilly riferisce tutte e che qui stanno accanto:
  * Tolomeo, un grado per anno (p. 709); Magini, il moto del Sole in ascensione
@@ -42,8 +43,8 @@ export const LILLY_PRIMARY_DIRECTIONS_SOURCE =
   'primi mobilis, 1657, p. 66: l\'arco aggiunto all\'ascensione retta del Sole, i giorni del Sole per anni)';
 export const LILLY_PRIMARY_DIRECTIONS_NOTE =
   `Promittori: ${LILLY_PROMITTORS_RULE}. Solo le direzioni dirette, coi promittori che seguono l'angolo. ` +
-  'Sole, Luna e Parte di Fortuna non sono diretti: vogliono il circolo di posizione, che Lilly non insegna ' +
-  '(pp. 651-652). L\'obliquità è la media IAU 1980 della nascita. Le date contano anni giuliani di 365 giorni e ' +
+  'Sole, Luna e Parte di Fortuna non sono diretti: vogliono il circolo di posizione (p. 516), che Lilly non ' +
+  'insegna (pp. 651-652), pur dandone le tavole (pp. 771-780). L\'obliquità è la media IAU 1980 della nascita. Le date contano anni giuliani di 365 giorni e ' +
   'un quarto dalla nascita.';
 
 /** Naibod: 59'8" d'equatore per anno (la tavola di p. 713). */

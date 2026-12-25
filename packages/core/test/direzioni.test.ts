@@ -73,6 +73,34 @@ describe('le direzioni primarie di Lilly', () => {
     }
   });
 
+  it('rifanno le tavole del Mercante: l\'Ascendente (pp. 517, 767) e il Medio Cielo (pp. 769-770)', () => {
+    const tavola: Array<[PrimaryDirection['significator'], string, number]> = [
+      ['ascendente', 'antiscion di Giove', 313 + 34 / 60],
+      ['ascendente', 'trigono destro di Saturno', 314 + 29 / 60],
+      ['ascendente', 'termine di Giove in capricorno', 318 + 10 / 60],
+      ['ascendente', 'termine di Marte in capricorno', 324 + 5 / 60],
+      ['ascendente', 'termine di Saturno in capricorno', 328 + 38 / 60],
+      ['ascendente', 'contrantiscion di Luna', 330 + 14 / 60],
+      ['ascendente', 'termine di Saturno in acquario', 331 + 26 / 60],
+      ['ascendente', 'opposizione di Marte', 332 + 2 / 60],
+      ['ascendente', 'sestile destro di Saturno', 351 + 41 / 60],
+      ['ascendente', 'quadrato sinistro di Giove', 356 + 52 / 60],
+      ['ascendente', 'antiscion di Sole', 357 + 26 / 60],
+      ['ascendente', 'trigono destro di Marte', 20 / 60],
+      ['ascendente', 'opposizione di Sole', 2 + 34 / 60],
+      ['medio-cielo', 'opposizione di Luna', 239 + 37 / 60],
+      ['medio-cielo', 'sestile sinistro di Mercurio', 241 + 32 / 60],
+      ['medio-cielo', 'sestile sinistro di Sole', 244 + 44 / 60],
+      ['medio-cielo', 'Giove', 261 + 13 / 60],
+      ['medio-cielo', 'quadrato sinistro di Mercurio', 273 + 55 / 60],
+      ['medio-cielo', 'antiscion di Giove', 278 + 48 / 60],
+    ];
+    for (const [significatore, etichetta, ascensione] of tavola) {
+      const d = trova(significatore, etichetta);
+      expect(Math.abs(primi(d.ascension) - primi(ascensione)), etichetta).toBeLessThanOrEqual(2);
+    }
+  });
+
   it('rifanno le due direzioni dell\'Ascendente di p. 709, nelle tre misure del tempo', () => {
     const termine = trova('ascendente', 'termine di Marte in capricorno');
     const opposizione = trova('ascendente', 'opposizione di Marte');
