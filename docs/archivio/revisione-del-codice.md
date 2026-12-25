@@ -78,3 +78,13 @@ chiavi, l'aggiornamento fra due build, fuori rete), le pagine a 360 punti chiare
 a cinque larghezze, la console pulita. Il tocco sui pianeti in Chrome e WebKit. Il desktop dall'AppImage
 montata: avvio, seconda istanza, chiusura, Rivoluzioni e Relazioni, gli appunti (il prompt porta solo
 l'indirizzo del sorgente), il salvataggio di SVG e PNG. Non provato: Windows.
+
+## La revisione della 0.59.0, il resto (chiusa il 25 dicembre 2026, voci 88-96)
+
+**A posto**: nessun `async` nel motore; gli import di `core`, `ruota/png` e `lettura`; 64 coppie di nascite disegnate
+senza `NaN`; CLI e MCP uguali su nove casi; i default uguali fra le superfici; `cache-control`, service worker e
+`robots.txt` sulle rotte nuove. Fuori dalla revisione: i lettori di schermo e la vedica.
+
+**Le citazioni** (voce 93), rilette sull'immagine opera per opera: Placido, Lilly, Morin XXIII, Valente, Davison, Hand,
+Tolomeo, Bradley e Bonatti. Non rilette: Morin pp. 647, 652-659 e la metà bassa di p. 670, confrontate solo con la
+trascrizione; delle citazioni anteriori al 5 dicembre, solo il campione (oraria di Lilly e dignità).

@@ -13,16 +13,11 @@ dove si rilegge una voce chiusa: `docs/storia.md`.
 
 **Da dove si riprende**, nell'ordine:
 
-1. la **93**, ultimo passo della revisione della 0.59.0 (24 dicembre 2026), le opere sono finite. Seguono
-   **il campione allargato** delle citazioni più vecchie (oraria e dignità);
-2. l'allineamento di dodicicase, in una sessione sua: `docs/dodicicase.md`;
-3. l'**87**, il secondo tempo di Morin.
+1. l'allineamento di dodicicase, in una sessione sua: `docs/dodicicase.md`;
+2. l'**87**, il secondo tempo di Morin.
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
-`docs/decisioni.md`, *I prompt per un'AI*. Chiusa la 93, in `docs/archivio/revisione-del-codice.md` si scrive che cosa la
-revisione ha trovato a posto: nessun `async` nel motore; gli import di `core`, `ruota/png` e `lettura`; 64 coppie di nascite
-disegnate senza `NaN`; CLI e MCP uguali su nove casi; default uguali fra le superfici; `cache-control`, service worker e
-`robots.txt` sulle rotte nuove. Fuori dalla revisione: i lettori di schermo e la vedica.
+`docs/decisioni.md`, *I prompt per un'AI*.
 
 ## Le voci
 
@@ -30,5 +25,4 @@ disegnate senza `NaN`; CLI e MCP uguali su nove casi; default uguali fra le supe
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 93. Le citazioni sulle fonti | `93-citazioni.md` | media | grande | seconda | in corso: segue il campione allargato |
 | 87. Le direzioni di Morin, e il resto del suo giudizio delle rivoluzioni | `87-direzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXII sez. III (il circolo di posizione); prova su Gustavo Adolfo, pp. 660-661 |
