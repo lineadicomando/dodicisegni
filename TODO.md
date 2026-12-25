@@ -2,7 +2,7 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in `docs/voci/`, e **si
 legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il prossimo
-è il **97**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
+è il **98**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
 `npm test`, `npm run typecheck` e `npm run lint` verdi.
 
 ## Dove siamo
@@ -11,7 +11,7 @@ Al 25 dicembre 2026: **0.88.0** (tag `v0.88.0`). Quale versione è in rete lo di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
-**Da dove si riprende**: nessuna voce è aperta, e niente aspetta il proprietario: il lavoro nuovo lo sceglie lui, e si apre
+**Da dove si riprende**: dalla voce 97. Il lavoro nuovo lo sceglie il proprietario, e si apre
 come voce (`docs/lavorare.md`, *Chiudere e aprire una voce*). Le domande su Morin rimaste senza
 risposta stanno in `docs/esaminato.md`, *Le rivoluzioni di Morin*: si cercano solo se si tocca il suo prompt. dodicicase è allineato
 alla 0.88.0 (`docs/dodicicase.md`).
@@ -25,4 +25,4 @@ Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.m
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| nessuna aperta | | | | | |
+| 97 | `97-aspetti-ai-luoghi-di-morin.md` | media | piccola | seconda | in corso |
