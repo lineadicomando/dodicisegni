@@ -2782,8 +2782,8 @@ export interface MorinRevolutionPlanet {
   nearest: MorinRadicalContact;
 }
 
-/** La relazione per segno fra due angoli, come la nominano le leggi 5-7 (p. 666). */
-export type MorinSignRelation = 'stesso segno' | 'opposizione' | 'trigono' | 'quadrato' | 'sestile';
+/** La relazione per segno fra due angoli, come la nominano le leggi 3 e 5-6 (p. 666): il sestile no. */
+export type MorinSignRelation = 'stesso segno' | 'opposizione' | 'trigono' | 'quadrato';
 
 /** Un angolo della rivoluzione rispetto allo stesso angolo del radix. */
 export interface MorinAngle {

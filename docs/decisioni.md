@@ -237,6 +237,7 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
   il segno radicale nella figura della profezione (capp. CLXX-CLXXI, «shall come to ascend»).
 - **Rivoluzioni con Morin, scelto per nome** (voci 84 e 80, 0.54.3), libro XXIII: il confronto delle
   due figure e niente di Lilly (né profezioni, né termini, né la sua ⊗, né la figura allegata);
+  fra gli angoli solo le relazioni che le leggi 3 e 5-6 nominano, il sestile no (0.73.0, il proprietario);
   `RIVOLUZIONI_MORIN` giudica solare e lunare e vieta le date. Le direzioni di Morin e il resto
   dichiarato mancante sono la voce 87.
 - **L'ora ignota** (voce 90, 0.61.0): ogni documento dice in LIMITI che cosa manca senza l'ora di nascita e

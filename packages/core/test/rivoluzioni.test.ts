@@ -475,6 +475,20 @@ describe('il confronto di Morin (libro XXIII, voce 84)', () => {
     expect(morin.ascendant.relation).toBe('quadrato');
   });
 
+  it('non dà una relazione agli angoli in sestile, che le leggi 5-6 non nominano (p. 666)', () => {
+    const nominate = new Map([[0, 'stesso segno'], [3, 'quadrato'], [4, 'trigono'], [6, 'opposizione'], [8, 'trigono'], [9, 'quadrato']]);
+    const distanze = new Set<number>();
+    for (let year = 1990; year < 2010; year += 1) {
+      const m = computeReturn(natal, { kind: 'solare', year, school: 'morin' }).morin!;
+      for (const angolo of [m.ascendant, m.midheaven]) {
+        const distanza = (Math.floor(angolo.longitude / 30) - Math.floor(angolo.radixLongitude / 30) + 12) % 12;
+        distanze.add(distanza);
+        expect(angolo.relation).toBe(nominate.get(distanza));
+      }
+    }
+    expect(distanze.has(2) || distanze.has(10)).toBe(true);
+  });
+
   it('porta le cuspidi di ciascuna figura nelle case dell\'altra', () => {
     expect(morin.radixCusps).toHaveLength(12);
     expect(morin.revolutionCusps).toHaveLength(12);

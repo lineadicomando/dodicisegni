@@ -23,14 +23,6 @@ riassunto del prompt, che perde le condizioni (Lilly e Morin). Quindi:
   compilato (`packages/core/dist`), in uno script sotto `/tmp`;
 - si diffida di una prova con tolleranze larghe: copriva un'ora letta male.
 
-## Una scelta da applicare
-
-Il proprietario ha scelto il 25 dicembre 2026: la ⊗ fra i promittori (fatta, 0.72.0), e via il sestile di Morin.
-
-- **Il sestile fra gli angoli in Morin** si toglie. `MORIN_SIGN_RELATIONS` (`rivoluzioni.ts`) lo dà, le leggi
-   5-6 nominano solo opposizione, trigono e quadrato. Con lui cambiano `MorinSignRelation` (`types.ts`) e l'avvertenza
-   del punto 2 in `rivoluzioni-morin.ts` di `lettura`.
-
 ## Le opere, nell'ordine
 
 Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessioni.md`):
@@ -38,7 +30,7 @@ Fatte (il racconto in `docs/archivio/sessioni-25-dicembre-2026.md` e `docs/sessi
 - [x] **Placido** 1657 (0.64.0).
 - [x] **Lilly** 1647: profezioni e rivoluzioni, pp. 715-741 (0.65.0, 0.66.0); effetti delle direzioni, pp. 652-708
       (0.67.0); calcolo delle direzioni, pp. 509-517 e 765-780 (0.69.0); i promittori, coi Nodi (0.70.0) e la ⊗ (0.72.0).
-- [x] **Morin** 1661, libro XXIII (0.71.0). Non rilette sull'immagine pp. 647, 652-659 e la metà bassa di 670.
+- [x] **Morin** 1661, libro XXIII (0.71.0; via il sestile fra gli angoli, 0.73.0). Non rilette sull'immagine pp. 647, 652-659 e la metà bassa di 670.
 
 Da fare:
 

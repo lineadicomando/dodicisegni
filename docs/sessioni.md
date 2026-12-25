@@ -30,3 +30,4 @@ vecchie, in `docs/archivio/`:
 - **25 dicembre 2026, voce 93, le due scelte del proprietario.** La 0.72.0: la ⊗ entra fra i promittori delle primarie, col
   corpo solo. Non nelle profezioni dirette, per la ragione dei Nodi: nelle tavole di pp. 723-725 (Ascendente, Medio Cielo,
   Sole, Luna) la ⊗ a 1°44' ♍ sta oltre i 30° da tutti. Gli effetti ci sono per l'Ascendente (p. 665), non per il Medio Cielo.
+  La 0.73.0: via il sestile dalle relazioni fra gli angoli di Morin; resta fra gli aspetti ai luoghi radicali (p. 645).

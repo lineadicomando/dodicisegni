@@ -119,8 +119,9 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    bene per le cose della prima casa, in quadrato male; ma non basta questo per
    giudicare: si guarda anche lo stato, nella rivoluzione, dei pianeti nei due
    Ascendenti e soprattutto dei due signori dell'Ascendente (legge 6). Il
-   sestile fra gli angoli queste leggi non lo nominano: se la riga lo dà, non
-   attribuirne il senso a Morin. Lo stesso vale per il Medio Cielo. Se nella
+   sestile fra gli angoli queste leggi non lo nominano, e la riga dice allora
+   «nessuna relazione nominata»: non dargli un senso di Morin. Lo stesso vale
+   per il Medio Cielo. Se nella
    rivoluzione sorge il segno, e più ancora il luogo esatto, di un pianeta del
    radix, quel pianeta tocca le cose della prima casa secondo la sua natura, il
    suo stato e la sua determinazione nelle due figure (legge 7): lo dice il «più vicino» dell'ASC e delle cuspidi. LE CUSPIDI DEL

@@ -506,17 +506,15 @@ const MORIN_ASPECTS: ReadonlyArray<readonly [MorinAspect, number]> = [
 /**
  * La relazione per segno fra i due angoli, dalla distanza in segni. Le leggi 5-6
  * e il cap. XIX nominano l'opposizione, il trigono e il quadrato, la legge 3 lo
- * stesso grado; il sestile no, e il documento di lettura lo dice.
+ * stesso grado; il sestile no, e qui non c'è (0.73.0).
  */
 const MORIN_SIGN_RELATIONS: Readonly<Record<number, MorinSignRelation>> = {
   0: 'stesso segno',
-  2: 'sestile',
   3: 'quadrato',
   4: 'trigono',
   6: 'opposizione',
   8: 'trigono',
   9: 'quadrato',
-  10: 'sestile',
 };
 
 /** Il luogo o aspetto radicale dei sette più vicino a `longitude`. */
