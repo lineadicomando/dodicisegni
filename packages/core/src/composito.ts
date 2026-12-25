@@ -100,7 +100,7 @@ function caseDalMedioCielo(midheaven: number, latitude: number, eps: number, sys
         'sulle case di Porfirio.',
     );
   }
-  // Regiomontano e Campano si rovesciano interi quando l'Ascendente sarebbe a ovest: la decima è l'opposto.
+  // Regiomontano, Campano e il topocentrico si rovesciano interi quando l'Ascendente sarebbe a ovest: la decima è l'opposto.
   const decima = result.data.houses[9];
   if (Math.abs(Math.abs(signedDifference(decima, midheaven)) - 180) < 1e-3) {
     avvisi.push(

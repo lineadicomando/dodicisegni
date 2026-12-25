@@ -100,6 +100,7 @@ porta il nome del file.
 | 91, `91-revisione-web-disegni.md` | `55252d0` |
 | 92, `92-build-desktop-schermi.md` | `986862a` |
 | 95, `95-effemeridi-fissate.md` | `5a1f43f` |
+| 94, `94-direzioni-oltre-il-circolo-polare.md` | `d9d84bb` |
 
 ## Le versioni
 
@@ -114,6 +115,7 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
+| 0.68.0 | Oltre il circolo polare le direzioni primarie seguono i cardini della figura: dove Regiomontano, Campano e il topocentrico rovesciano il Medio Cielo, l'ascensione obliqua dell'Ascendente non è più sbagliata di 180°; un avviso nelle direzioni e in ogni figura rovesciata (tema, cielo, transiti) | 94 |
 | 0.67.0 | Lilly riletto sugli effetti delle direzioni (pp. 652-708): nel prompt delle rivoluzioni tornano le condizioni che il riassunto aveva perso (chi dei due è più forte, p. 654; Venere e il matrimonio, pp. 674 e 685; le opposizioni del Sole a Venere e a Mercurio, pp. 684 e 686; le Chele, p. 690) e la sesta della ⊗ è bene ai servi (p. 707) | 93 (aperta) |
 | 0.66.0 | Il radix nella rivoluzione come lo legge Lilly (pp. 737 e 783): `houseOverlay.radixLords` dà per ogni casa del radix il signore e la casa in cui sta nella rivoluzione, con `jupiterHouse` e `fortuneHouse`, al posto di `radixBodies`, i luoghi natali; quelle case, e quella della ⊗ di Lilly, coi cinque gradi (p. 33) | 93 (aperta) |
 | 0.65.0 | Lilly riletto su profezioni e rivoluzioni (pp. 715-741): nel prompt i capp. CLXX-CLXXI contano la casa della figura della profezione in cui cade il segno radicale; i segni della 6, 8, 12 e 4 (p. 719) valgono con una direzione infelice in corso; la figura della profezione distinta dalla rivoluzione (pp. 726-728); la divisione dell'anno applicata a p. 784 | 93 (aperta) |

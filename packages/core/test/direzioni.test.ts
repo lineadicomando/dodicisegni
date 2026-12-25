@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { computeNatalChart } from '../src/chart.js';
 import { computePrimaryDirections, primaryDirectionsOfYear } from '../src/direzioni.js';
 import { ChartError } from '../src/errors.js';
-import { degreeInSign, signOf } from '../src/math.js';
+import { degreeInSign, signedDifference, signOf } from '../src/math.js';
 import type { BirthData, BodyId, NatalChart, PrimaryDirection } from '../src/types.js';
 
 const at = (sign: number, degrees: number, minutes: number): number => sign * 30 + degrees + minutes / 60;
@@ -206,5 +206,33 @@ describe('le cuspidi come promittori', () => {
       ).includes(10);
     });
     expect(conDecima).toContain(true);
+  });
+});
+
+describe('le direzioni oltre il circolo polare (voce 94)', () => {
+  const RAD = Math.PI / 180;
+
+  it.each([69.65, -69.65])('dirigono i cardini della figura, a %f° ogni ora', (latitude) => {
+    let rovesciate = 0;
+    for (let ora = 0; ora < 24; ora += 1) {
+      const tema = computeNatalChart(
+        { date: '1970-06-10', time: `${String(ora).padStart(2, '0')}:00`, timezone: 'Europe/Oslo', latitude, longitude: 18.95 },
+        { houseSystem: 'regiomontano' },
+      );
+      const d = computePrimaryDirections(tema);
+      const eps = d.obliquity * RAD;
+      const retta = (lon: number): number => Math.atan2(Math.sin(lon * RAD) * Math.cos(eps), Math.cos(lon * RAD)) / RAD;
+      const { ascendant, midheaven } = tema.angles!;
+      const declinazione = Math.asin(Math.sin(eps) * Math.sin(ascendant * RAD));
+      const obliqua = retta(ascendant) - Math.asin(Math.tan(latitude * RAD) * Math.tan(declinazione)) / RAD;
+
+      expect(Math.abs(signedDifference(d.rightAscensionMC, retta(midheaven))), `MC ${ora}`).toBeLessThan(0.01);
+      expect(Math.abs(signedDifference(d.obliqueAscensionAscendant, obliqua)), `Asc ${ora}`).toBeLessThan(0.1);
+
+      const avviso = d.warnings.some((w) => w.includes("l'opposto di quello che culmina"));
+      expect(avviso).toBe(tema.warnings.some((w) => w.includes('rovescia le case')));
+      if (avviso) rovesciate += 1;
+    }
+    expect(rovesciate).toBe(4);
   });
 });

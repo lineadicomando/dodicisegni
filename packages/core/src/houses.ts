@@ -1,7 +1,7 @@
 import sweph from 'sweph';
 import { HOUSE_SYSTEM_CODES } from './constants.js';
 import { ChartError, withoutPaths } from './errors.js';
-import { arcForward, degreeInSign, normalize360, signOf } from './math.js';
+import { arcForward, degreeInSign, normalize360, signedDifference, signOf } from './math.js';
 import type { EphemerisContext } from './ephemeris.js';
 import type { Angles, House, HouseSystem } from './types.js';
 
@@ -9,6 +9,19 @@ export interface HouseResult {
   houses: House[];
   angles: Angles;
   warnings: string[];
+}
+
+/**
+ * Se il Medio Cielo della figura è l'opposto di quello che culmina.
+ *
+ * Oltre il circolo polare il punto che culmina può stare sotto l'orizzonte:
+ * con Regiomontano, Campano e il topocentrico Swiss Ephemeris gira allora di
+ * 180° il Medio Cielo e le case, e non lo segnala. L'Ascendente resta quello che
+ * sorge a est. `meridiano` è il tempo siderale locale in gradi: dista pochi gradi dalla
+ * longitudine del Medio Cielo, e l'ayanamsa non basta a confonderli.
+ */
+export function medioCieloRovesciato(midheaven: number, meridiano: number): boolean {
+  return Math.abs(signedDifference(midheaven, meridiano)) > 90;
 }
 
 /**
@@ -83,6 +96,14 @@ export function computeHouses(
   const points = result.data.points;
   const ascendant = normalize360(requirePoint(points, 0, 'Ascendente'));
   const midheaven = normalize360(requirePoint(points, 1, 'Medio Cielo'));
+
+  const meridiano = points[2];
+  if (typeof meridiano === 'number' && medioCieloRovesciato(midheaven, meridiano)) {
+    warnings.push(
+      'Domificazione: a questa latitudine, oltre il circolo polare, il punto che culmina è sotto l\'orizzonte, e ' +
+        'Swiss Ephemeris rovescia le case: il Medio Cielo della figura è l\'opposto di quello che culmina.',
+    );
+  }
 
   const angles: Angles = {
     ascendant,

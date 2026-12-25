@@ -93,7 +93,9 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
 - **Direzioni** (`direzioni.ts`, `promittori.ts`): le primarie di Lilly (Asc per oblique, MC per rette,
   p. 709; Sole e Luna no), solo dirette fino a 90°, quattro misure del tempo accanto (Tolomeo, Naibod,
   Magini, Placido); promittori dello speculum senza latitudine, termini al grado dopo la fine del
-  precedente; una cuspide si esclude se è l'angolo stesso, non per il numero (0.60.0).
+  precedente; una cuspide si esclude se è l'angolo stesso, non per il numero (0.60.0). Oltre il circolo
+  polare si dirigono i cardini della figura come sono, col Medio Cielo anche rovesciato, e un avviso lo dice
+  (voce 94, 0.68.0, il proprietario): non il meridiano vero, che nella figura è la quarta, né un rifiuto.
 - **Secondarie e progressioni** di Placido (`placido.ts`): i cardini del cielo dell'istante, non l'arco
   solare, e oltre il circolo polare quelli della figura, anche rovesciati (0.60.0); familiarità come archi
   senza soglia. Dalla 0.64.0 (voce 93), come negli esempi di Placido: la figura delle progressioni è il cielo

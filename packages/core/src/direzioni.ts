@@ -1,6 +1,7 @@
 import { LILLY_PLANETS } from './dignita-lilly.js';
 import { ChartError } from './errors.js';
 import { computeBodies, initEphemeris } from './ephemeris.js';
+import { medioCieloRovesciato } from './houses.js';
 import { confrontaScarti, normalize360 } from './math.js';
 import { placidusYears } from './placido.js';
 import { cuspideDellAngolo, LILLY_PROMITTORS_RULE, lillyPromittors } from './promittori.js';
@@ -86,9 +87,18 @@ export function computePrimaryDirections(
   };
 
   // L'ascensione retta del Medio Cielo dalla sua longitudine, e quella obliqua
-  // dell'Ascendente a novanta gradi da lei: le due ascensioni degli angoli.
+  // dell'Ascendente a novanta gradi dal meridiano: le due ascensioni degli angoli.
+  // Oltre il circolo polare si dirigono i cardini della figura come sono: il
+  // Medio Cielo può essere l'opposto di quello che culmina, l'Ascendente no.
   const ramc = retta(natal.angles.midheaven);
-  const oaAsc = normalize360(ramc + 90);
+  const rovesciato = medioCieloRovesciato(ramc, natal.siderealTime.hours * 15);
+  const oaAsc = normalize360(ramc + (rovesciato ? 270 : 90));
+  if (rovesciato) {
+    warnings.push(
+      "Oltre il circolo polare il Medio Cielo di questa figura è l'opposto di quello che culmina: si dirige quello " +
+        "della figura, e l'Ascendente per la sua ascensione obliqua. Lilly non tratta queste latitudini.",
+    );
+  }
 
   // Magini: l'ascensione retta del Sole un giorno dopo meno quella della nascita.
   const context = initEphemeris(options.ephemerisPath);

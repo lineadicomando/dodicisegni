@@ -42,6 +42,8 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Le prove e il lint
 
+- Il lint non gira insieme al controllo dei tipi o alle prove di `web`: `svelte-kit` rigenera i tipi mentre eslint li
+  legge, ed escono falsi `no-unnecessary-type-assertion`. Il resto si può lanciare in parallelo, dopo la build.
 - per fare prima di `npm test` (un minuto e mezzo): `npm test -w @dodicisegni/core -- --maxWorkers=4` e lo
   stesso per `ruota` in parallelo, partiti a qualche secondo l'uno dall'altro (due `vitest` insieme si
   pestano `node_modules/.vitest-cache`), e `mcp` con due per terzo: ottanta secondi in tutto. Poi `web`

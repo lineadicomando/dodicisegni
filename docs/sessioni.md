@@ -46,3 +46,8 @@ vecchie, in `docs/archivio/`:
   del ☉ a ♀ e a ☿ possibile a chi vive ottanta o cent'anni (pp. 684 e 686), le Pleiadi in un tema sfortunato
   (p. 679). Detto a metà: le Chele, contrarie all'onore prima che buone (p. 690). Rovesciato: la ⊗ alla sesta, «good
   to his Servants» (p. 707). Fra le tre misure del tempo Lilly non vede gran differenza (p. 708), e il prompt ora lo dice.
+- **25 dicembre 2026, voce 94; la 0.68.0.** Misurate le ventiquattro ore del 10 giugno 1970 a Tromsø nei nove
+  sistemi: a rovesciarsi sono Regiomontano, Campano e il topocentrico, che la voce non nominava, quattro ore su
+  ventiquattro (due o tre a 67-68°, otto a 78°, in due date). L'Ascendente della figura sorge sempre a est: la sua
+  ascensione obliqua sbagliata di 180° era un errore, e la scelta riguardava il solo Medio Cielo. Il proprietario
+  ha scelto i cardini della figura, come per Placido nella 0.60.0. I fascicoli canonici non cambiano.

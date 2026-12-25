@@ -7,10 +7,10 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 25 dicembre 2026: **0.67.0** (tag `v0.67.0`). Quale versione è in rete lo dice il piè di pagina di
+Al 25 dicembre 2026: **0.68.0** (tag `v0.68.0`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`).
 
-In corso la **revisione della 0.59.0**, sotto: chiuse le voci 88-92 e 95, aperta la **93**. Che cosa ha
+In corso la **revisione della 0.59.0**, sotto: chiuse le voci 88-92, 94 e 95, aperta la **93**. Che cosa ha
 portato ogni versione e dove si rilegge una voce chiusa: `docs/storia.md`.
 
 **Da dove si riprende**: ogni voce comincia leggendo sulle immagini le pagine che indica
@@ -20,7 +20,7 @@ portato ogni versione e dove si rilegge una voce chiusa: `docs/storia.md`.
    rivoluzioni ed effetti delle direzioni; si riprende da **`direzioni.ts` e `promittori.ts`** (pp. 510-515,
    651-652, 708-714);
 2. l'allineamento di dodicicase, in una sessione sua: che cosa non conosce, in `docs/dodicicase.md`;
-3. la **94**, che aspetta una scelta del proprietario, e l'**87**, il secondo tempo di Morin.
+3. l'**87**, il secondo tempo di Morin.
 
 ## La revisione della 0.59.0: il piano
 
@@ -41,4 +41,3 @@ casi; default uguali fra le superfici; `cache-control`, service worker e `robots
 |---|---|---|---|---|---|
 | 93. Le citazioni sulle fonti | `93-citazioni.md` | media | grande | seconda | in corso: segue Lilly, `direzioni.ts` e `promittori.ts` |
 | 87. Le direzioni di Morin, e il resto del suo giudizio delle rivoluzioni | `87-direzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXII sez. III (il circolo di posizione); prova su Gustavo Adolfo, pp. 660-661 |
-| 94. Le direzioni primarie oltre il circolo polare | `94-direzioni-oltre-il-circolo-polare.md` | bassa | piccola | seconda | da scegliere col proprietario |

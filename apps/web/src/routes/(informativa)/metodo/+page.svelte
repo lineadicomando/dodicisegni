@@ -505,7 +505,9 @@
   basta: Sole e Luna, che vorrebbero il circolo di posizione di Regiomontano, non si
   dirigono. I promittori sono quelli del suo speculum (pp. 509-515), senza latitudine, e i
   termini cominciano al grado che Lilly scrive: Venere nello Scorpione a 15°, dopo il
-  termine di Giove che finisce a 14.
+  termine di Giove che finisce a 14. Oltre il circolo polare, che Lilly non tratta, si
+  dirigono i cardini della figura come sono, e un avviso dice quando il suo Medio Cielo è
+  l'opposto di quello che culmina.
 </p>
 
 <p>

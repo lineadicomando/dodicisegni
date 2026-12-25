@@ -186,6 +186,23 @@ describe('le case oltre il circolo polare', () => {
     expect(computeHouses(istante, 60, 33.08, 'placidus', context).warnings).toEqual([]);
   });
 
+  it.each([
+    ['regiomontano', 4],
+    ['campano', 4],
+    ['topocentrico', 4],
+    ['equale', 0],
+    ['porfirio', 0],
+  ] as const)('%s dice quando la figura è rovesciata: %i ore su 24 a Tromsø', (sistema, attese) => {
+    for (const latitudine of [69.65, -69.65]) {
+      let rovesciate = 0;
+      for (let ora = 0; ora < 24; ora += 1) {
+        const { warnings } = computeHouses(toJulianDay(1970, 6, 10, ora), latitudine, 18.95, sistema, context);
+        if (warnings.some((avviso) => avviso.includes('rovescia le case'))) rovesciate += 1;
+      }
+      expect(rovesciate, String(latitudine)).toBe(attese);
+    }
+  });
+
   it('dà un tema intero a Murmansk', () => {
     const tema = computeNatalChart({
       date: '1980-06-21',
