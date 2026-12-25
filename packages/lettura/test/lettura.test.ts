@@ -705,7 +705,8 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     // Dalla lettura di prova: che cosa non si supplisce.
     expect(testo).toContain('non c\'è che effetto Morin gli dia, e non attribuirgliene uno');
     expect(testo).toContain('tu non chiamarla orientale né occidentale');
-    expect(testo).toContain('l\'orbe può esserci, e la tavola non lo dice');
+    expect(testo).toContain('La tavola elenca solo i completi');
+    expect(testo).not.toContain('la tavola non lo dice');
   });
 
   it('dà il valore degli aspetti e dei due minori, e vieta il quintile (voce 87, XVI.4 e 10)', () => {

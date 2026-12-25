@@ -12,7 +12,12 @@ import { julianDayToISO } from './roots.js';
 import { validatePlace } from './place.js';
 import { resolveTime } from './time.js';
 import { morinRevolutionDirections } from './revolutive-morin.js';
-import { MORIN_CELESTIAL_STATE_NOTE, MORIN_CELESTIAL_STATE_SOURCE, morinCelestialStates } from './stato-morin.js';
+import {
+  MORIN_CELESTIAL_STATE_NOTE,
+  MORIN_CELESTIAL_STATE_SOURCE,
+  MORIN_ORBS_OF_VIRTUE,
+  morinCelestialStates,
+} from './stato-morin.js';
 import { MORIN_PEREGRINE_SOURCE, MORIN_PRINCIPAL_PLACES_SOURCE, morinPrincipalPlaces } from './triplicita-morin.js';
 import type {
   BirthData,
@@ -95,7 +100,13 @@ export const LILLY_RETURN_FORTUNE_SOURCE =
 export const MORIN_RETURN_SOURCE =
   'Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; ' +
   'cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi ' +
-  'e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe';
+  'e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668)';
+export const MORIN_CONTACTS_SOURCE =
+  "Morin, Astrologia Gallica (1661): fra due pianeti i contatti completi, con l'arco negli orbi di virtù di tutti e due " +
+  "(XVI, sez. I, cap. XIV, p. 367; gli orbi, pp. 366-367); all'Ascendente e al Medio Cielo quelli nell'orbe del pianeta (p. " +
+  "367); alle altre cuspidi le sole congiunzioni nell'orbe del pianeta (XVIII, p. 434). Gli incompleti, nell'orbe di uno " +
+  'solo, per Morin hanno un effetto oscuro e non sono elencati. Archi in longitudine: Morin li misura sul circolo massimo, e ' +
+  'alle cuspidi sul loro circolo di posizione';
 export const MORIN_MINORS_SOURCE =
   'Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei ' +
   'luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e ' +
@@ -591,6 +602,30 @@ const MORIN_SIGN_RELATIONS: Readonly<Record<number, MorinSignRelation>> = {
   9: 'quadrato',
 };
 
+type Radicale = { id: BodyId; longitude: number };
+
+/** Gli archi di `longitude` da ogni luogo e aspetto dei radicali, dal più stretto. */
+function radicalArcs<A extends string>(
+  longitude: number,
+  radix: readonly Radicale[],
+  aspects: ReadonlyArray<readonly [A, number]>,
+): Array<{ body: BodyId; aspect: A; arc: number }> {
+  return radix
+    .flatMap((body) =>
+      aspects.flatMap(([aspect, angle]) =>
+        (angle === 0 || angle === 180 ? [angle] : [angle, -angle]).map((side) => ({
+          body: body.id,
+          aspect,
+          arc: signedDifference(longitude, normalize360(body.longitude + side)),
+        })),
+      ),
+    )
+    .sort((a, b) => confrontaScarti(Math.abs(a.arc), Math.abs(b.arc)));
+}
+
+/** L'orbe di virtù di uno dei sette (XVI, cap. XIII, pp. 366-367). */
+const orbeDi = (id: BodyId): number => (MORIN_ORBS_OF_VIRTUE as Partial<Record<BodyId, number>>)[id] ?? 0;
+
 /** Il luogo o aspetto radicale dei sette più vicino a `longitude`. */
 function nearestRadicalContact(
   longitude: number,
@@ -626,18 +661,7 @@ function minorRadicalContacts(
   longitude: number,
   radix: ReadonlyArray<{ id: BodyId; longitude: number }>,
 ): MorinMinorContact[] {
-  return radix
-    .flatMap((body) =>
-      MORIN_MINOR_ASPECTS.flatMap(([aspect, angle]) =>
-        [angle, -angle].map((side) => ({
-          body: body.id,
-          aspect,
-          arc: signedDifference(longitude, normalize360(body.longitude + side)),
-        })),
-      ),
-    )
-    .filter(({ arc }) => Math.abs(arc) <= MORIN_MINOR_ORB)
-    .sort((a, b) => confrontaScarti(Math.abs(a.arc), Math.abs(b.arc)));
+  return radicalArcs(longitude, radix, MORIN_MINOR_ASPECTS).filter(({ arc }) => Math.abs(arc) <= MORIN_MINOR_ORB);
 }
 
 /**
@@ -659,6 +683,9 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
   const revolutionHouse = (longitude: number): number => houseOf(longitude, chart.houses)!;
   const contact = (longitude: number): MorinRadicalContact => nearestRadicalContact(longitude, radix)!;
 
+  // Fra due pianeti l'aspetto è completo se ciascuno è nell'orbe dell'altro; un angolo un orbe non ce l'ha.
+  const contacts = (longitude: number, own = Infinity): MorinRadicalContact[] =>
+    radicalArcs(longitude, radix, MORIN_ASPECTS).filter(({ body, arc }) => Math.abs(arc) <= Math.min(own, orbeDi(body)));
   const minors = (longitude: number): MorinMinorContact[] => minorRadicalContacts(longitude, radix);
 
   const sun = revolution.find((body) => body.id === 'sole');
@@ -683,6 +710,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
       ...(relation ? { relation } : {}),
       radixHouse: radixHouse(longitude),
       nearest: contact(longitude),
+      contacts: contacts(longitude),
       minors: minors(longitude),
     };
   };
@@ -712,6 +740,7 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
         radixDispositor: domicileLord(signOf(own.longitude), 'tradizionale'),
         ownArc: signedDifference(body.longitude, own.longitude),
         nearest: contact(body.longitude),
+        contacts: contacts(body.longitude, orbeDi(body.id)),
         minors: minors(body.longitude),
       };
     }),
@@ -724,8 +753,9 @@ function morinComparison(natal: NatalChart, chart: NatalChart): MorinReturn | un
       house: index + 1,
       radixHouse: radixHouse(house.longitude),
       nearest: contact(house.longitude),
-      minors: minors(house.longitude),
+      contacts: contacts(house.longitude).filter(({ aspect }) => aspect === 'congiunzione'),
     })),
+    contactsSource: MORIN_CONTACTS_SOURCE,
     minorsSource: MORIN_MINORS_SOURCE,
     ...(ofRevolution && ofRadix
       ? {

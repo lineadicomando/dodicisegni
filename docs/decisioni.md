@@ -106,13 +106,17 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   nel confronto delle sue rivoluzioni e nelle due figure. La combustione ha un termine per pianeta, 18° meno il suo orbe di
   virtù, sul circolo massimo: non è quella di Lilly. Dove il testo tace o è ambiguo non si sceglie: il moto è il numero, senza
   «veloce» né la media di Lilly, che è di un'altra scuola; della Luna, per cui Morin dice «il contrario», c'è solo se precede o
-  segue il Sole. Gli orbi sono nel prompt come misura dei contatti; nelle tavole «più vicino» resta un arco senza verdetto. Non ci
+  segue il Sole. Gli orbi misurano i contatti (0.87.0, qui sotto). Non ci
   sono i raggi combusti (p. 380) né le fortezze in gradi del libro XVIII.
 - **Gli aspetti minori di Morin** (voce 87, 0.86.0; `minors` in `rivoluzioni.ts`, XVI, pp. 352-353, 364-365 e 367-368): semisestile e
   quinconce dei luoghi radicali, solo entro 2°, tutti, e **a parte** dal «più vicino», che resta sui cinque maggiori: lì un minore a
   5°, che per lui non agisce, toglierebbe il posto a un maggiore che agisce. Quintile, biquintile e sesquiquadrato li rifiuta (p. 353): la
   stella a cinque punte dei suoi esempi è il quinconce. Il valore degli aspetti sta nel prompt, non nei dati. A p. 439 la stampa dice
   «quintili» dove la terna di p. 364 vuole il quinconce: si segue p. 364.
+- **I contatti di Morin** (voce 87, 0.87.0; `contacts` in `rivoluzioni.ts`, XVI, pp. 366-367; XVIII, p. 434): tutti i completi, cioè con l'arco
+  negli orbi di virtù di tutti e due i pianeti; agli angoli l'orbe del pianeta; alle altre cuspidi le sole congiunzioni. Gli incompleti, che per
+  lui hanno effetto oscuro, non si elencano, e la fonte lo dice. Alle cuspidi non ci sono i minori, che la 0.86.0 vi metteva. `nearest` resta nei dati. Gli orbi sono dati per una figura: fra radix e
+  rivoluzione sono un'estensione, dichiarata nel prompt.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,

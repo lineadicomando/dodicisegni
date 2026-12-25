@@ -502,6 +502,42 @@ describe('il confronto di Morin (libro XXIII, voce 84)', () => {
     }
   });
 
+  it('elenca tutti i contatti completi, non solo il più vicino (XVI, p. 367)', () => {
+    const orbi = { sole: 18, luna: 12, mercurio: 8, venere: 13, marte: 6.5, giove: 8, saturno: 7 } as Record<string, number>;
+    const attesi = (lon: number, proprio: number) =>
+      morin.planets
+        .flatMap(({ id }) =>
+          [0, 60, 90, 120, 180, 240, 270, 300].map((a) => ({ id, a, arc: Math.abs(signedDifference(lon, longitudeOf(natal, id) + a)) })),
+        )
+        .filter(({ id, arc }) => arc <= Math.min(proprio, orbi[id]!));
+    for (const p of morin.planets) {
+      expect(p.contacts).toHaveLength(attesi(longitudeOf(chart, p.id), orbi[p.id]!).length);
+      // Dal più stretto, e se il più vicino è completo è il primo.
+      const archi = p.contacts.map(({ arc }) => Math.abs(arc));
+      expect(archi).toEqual([...archi].sort((a, b) => a - b));
+      if (p.contacts.length > 0) expect(Math.abs(p.contacts[0]!.arc)).toBeGreaterThanOrEqual(Math.abs(p.nearest.arc));
+    }
+    for (const angolo of [morin.ascendant, morin.midheaven]) {
+      expect(angolo.contacts).toHaveLength(attesi(angolo.longitude, Infinity).length);
+    }
+    for (const c of morin.revolutionCusps) {
+      const lon = chart.houses[c.house - 1]!.longitude;
+      expect(c.contacts).toHaveLength(attesi(lon, Infinity).filter(({ a }) => a === 0).length);
+    }
+  });
+
+  it('non tace la congiunzione che sta dietro un aspetto più stretto', () => {
+    // La lettura di prova della 0.86.0: il sestile di Venere a 0°26' nascondeva Marte a 0°38'.
+    const tema = computeNatalChart(
+      { date: '1977-03-12', time: '14:20', timezone: 'Europe/Rome', latitude: 40.85, longitude: 14.27 },
+      { houseSystem: 'regiomontano' },
+    );
+    const mercurio = computeReturn(tema, { kind: 'solare', year: 2027, school: 'morin' }).morin!.planets[2]!;
+    expect(mercurio.nearest).toMatchObject({ body: 'venere', aspect: 'sestile' });
+    const marte = mercurio.contacts.find(({ body, aspect }) => body === 'marte' && aspect === 'congiunzione');
+    expect(marte!.arc * 60).toBeCloseTo(38, -0.5);
+  });
+
   it('elenca a parte tutti i minori radicali entro 2°, e solo quelli (XVI, pp. 352-353 e 367-368)', () => {
     let trovati = 0;
     for (let year = 2000; year < 2010; year += 1) {
@@ -509,7 +545,6 @@ describe('il confronto di Morin (libro XXIII, voce 84)', () => {
       const m = ritorno.morin!;
       const punti = [
         ...m.planets.map((p) => ({ lon: longitudeOf(ritorno.chart, p.id), minors: p.minors })),
-        ...m.revolutionCusps.map((c) => ({ lon: ritorno.chart.houses[c.house - 1]!.longitude, minors: c.minors })),
         { lon: m.ascendant.longitude, minors: m.ascendant.minors },
         { lon: m.midheaven.longitude, minors: m.midheaven.minors },
       ];

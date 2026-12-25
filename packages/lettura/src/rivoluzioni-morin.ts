@@ -55,21 +55,26 @@ una volta.
 Sotto la rivoluzione, se l'ora di nascita è nota, trovi IL CONFRONTO DI MORIN:
 la sua Parte di Fortuna, gli angoli della rivoluzione sul radix, i pianeti
 della rivoluzione nelle case del radix, i luoghi radicali nelle case della
-rivoluzione, le cuspidi di ciascuna figura nelle case dell'altra. «Più vicino»
-è il luogo o l'aspetto radicale (congiunzione, sestile, quadrato, trigono,
-opposizione) dei sette pianeti del radix più vicino a quel punto, con l'arco.
-Quando sia un contatto lo misuri con gli orbi di virtù di Morin (libro XVI, pp.
+rivoluzione, le cuspidi di ciascuna figura nelle case dell'altra. «Contatti»
+sono i luoghi e gli aspetti radicali (congiunzione, sestile, quadrato, trigono,
+opposizione) dei sette pianeti del radix che toccano quel punto, dal più stretto, con l'arco.
+La misura sono gli orbi di virtù di Morin (libro XVI, pp.
 366-367): Sole 18°, Venere 13°, Luna 12°, Giove e Mercurio 8°, Saturno 7°, Marte
 6°30'. Fra due pianeti l'aspetto c'è, «platico», se l'arco è minore della somma
 dei due orbi: completo se è minore di tutti e due, incompleto e di effetto oscuro se
 lo è solo del maggiore; oltre il maggiore, benché sotto la somma, Morin non dice
-quale dei due sia, e non appoggiarvi niente. All'Ascendente e al Medio Cielo
+quale dei due sia, e non appoggiarvi niente. La tavola elenca solo i completi, e dove
+scrive «nessun contatto» il «più vicino» che segue non è completo. All'Ascendente e al Medio Cielo
 vale l'orbe del solo pianeta, e così per la congiunzione a ogni altra cuspide
-(libro XVIII, p. 434). Il «più vicino» è uno solo: un altro contatto entro
-l'orbe può esserci, e la tavola non lo dice. «Minori» sono il semisestile (30°) e il
+(libro XVIII, p. 434): alle cuspidi la tavola elenca perciò le sole «congiunzioni», e il
+«più vicino» vi è solo il luogo o aspetto maggiore con l'arco minore, che non è di per sé un contatto. Delle cuspidi 1 e 10, se sono
+l'Ascendente e il Medio Cielo, vale la riga ASC o MC. «Minori» sono il semisestile (30°) e il
 quinconce (150°) dei pianeti del radix, che Morin aggiunge a quelli di Tolomeo (libro XVI,
 pp. 352-353): per lui, a differenza degli altri, non agiscono per orbe ma solo entro 2° (pp.
-367-368), e la tavola li elenca tutti entro quel limite. Il Sole nella solare e la
+367-368), e la tavola li elenca tutti entro quel limite, per i pianeti, l'ASC e il MC. Lo stesso
+pianeta all'ASC e alla cuspide 7, o al MC e alla 4, è un contatto solo visto dai due
+capi dell'asse. Se uno stesso pianeta tocca un punto con due aspetti, come il Sole, che ha
+l'orbe largo, quale prevalga Morin qui non lo dice: il più stretto è il più forte. Il Sole nella solare e la
 Luna nella lunare stanno al loro luogo radicale: i loro contatti sono aspetti del
 radix, uguali a ogni ritorno, e non una novità del periodo. Un contatto è
 «partile», e molto più forte, solo se l'arco non supera la somma dei
@@ -187,12 +192,12 @@ aggiungi qualcosa di tuo, dillo. Non mescolare Lilly né altri autori.
    bene per le cose della prima casa, in quadrato male; ma non basta questo per
    giudicare: si guarda anche lo stato, nella rivoluzione, dei pianeti nei due
    Ascendenti e soprattutto dei due signori dell'Ascendente (legge 6). Il
-   sestile fra gli angoli queste leggi non lo nominano, e la riga dice allora
+   sestile fra gli angoli, i segni contigui e il quinconce queste leggi non li nominano, e la riga dice allora
    «nessuna relazione nominata»: non dargli un senso di Morin. Lo stesso vale
    per il Medio Cielo. Se nella
    rivoluzione sorge il segno, e più ancora il luogo esatto, di un pianeta del
    radix, quel pianeta tocca le cose della prima casa secondo la sua natura, il
-   suo stato e la sua determinazione nelle due figure (legge 7): lo dice il «più vicino» dell'ASC e delle cuspidi. LE CUSPIDI DEL
+   suo stato e la sua determinazione nelle due figure (legge 7): lo dicono i «contatti» dell'ASC e le «congiunzioni» delle cuspidi. LE CUSPIDI DEL
    RADIX NELLE CASE DELLA RIVOLUZIONE dicono in quale casa della rivoluzione
    sono passate le cose di ogni casa del radix: ogni segno porta l'effetto della
    sua casa radicale nella casa della rivoluzione che occupa, soprattutto se le

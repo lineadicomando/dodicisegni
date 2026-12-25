@@ -91,20 +91,21 @@ Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazio
 Mutue — Sole e Venere (esaltazione / esaltazione); Venere e Marte (esaltazione / domicilio)
 Semplici — Sole riceve Venere (esaltazione); Sole riceve Saturno (esaltazione); Luna riceve Giove (domicilio); Venere riceve Sole (esaltazione); Venere riceve Mercurio (esaltazione); Venere riceve Marte (esaltazione); Marte riceve Luna (esaltazione); Marte riceve Venere (domicilio); Marte riceve Saturno (domicilio); Giove riceve Sole (domicilio); Giove riceve Mercurio (domicilio); Giove riceve Marte (domicilio); Saturno riceve Luna (domicilio)
 
-IL CONFRONTO DI MORIN (Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe; arco = punto della rivoluzione − luogo dell'aspetto radicale)
+IL CONFRONTO DI MORIN (Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); arco = punto della rivoluzione − luogo dell'aspetto radicale)
 Fortuna di Morin 12°54' Gem  casa 10 della rivoluzione, casa 11 del radix  (Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna)
-«Minori»: Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e sesquiquadrato li rifiuta (p. 353). Dove la riga non li nomina, non ce ne sono.
-ASC 29°27' Leo  nella casa 1 del radix | ASC del radix 10°30' Leo: stesso segno | più vicino: Giove congiunzione +1°13'
-MC  23°40' Tor  nella casa 10 del radix | MC  del radix 29°04' Ari: nessuna relazione nominata | più vicino: Luna quadrato +0°47'
+«Contatti»: Morin, Astrologia Gallica (1661): fra due pianeti i contatti completi, con l'arco negli orbi di virtù di tutti e due (XVI, sez. I, cap. XIV, p. 367; gli orbi, pp. 366-367); all'Ascendente e al Medio Cielo quelli nell'orbe del pianeta (p. 367); alle altre cuspidi le sole congiunzioni nell'orbe del pianeta (XVIII, p. 434). Gli incompleti, nell'orbe di uno solo, per Morin hanno un effetto oscuro e non sono elencati. Archi in longitudine: Morin li misura sul circolo massimo, e alle cuspidi sul loro circolo di posizione.
+«Minori»: Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e sesquiquadrato li rifiuta (p. 353). Alle cuspidi non si cercano; altrove, dove la riga non li nomina, non ce ne sono.
+ASC 29°27' Leo  nella casa 1 del radix | ASC del radix 10°30' Leo: stesso segno | contatti: Giove congiunzione +1°13', Venere opposizione +3°09', Mercurio opposizione +4°56', Luna congiunzione +6°34'
+MC  23°40' Tor  nella casa 10 del radix | MC  del radix 29°04' Ari: nessuna relazione nominata | contatti: Luna quadrato +0°47', Mercurio quadrato -0°51', Sole sestile +1°37', Venere quadrato -2°38', Giove quadrato -4°35'
 
 I PIANETI DELLA RIVOLUZIONE NELLE CASE DEL RADIX (legge 10, p. 667: prima la casa del radix, poi quella della rivoluzione)
-Sole      Pes casa  7 | casa  8 del radix | nel radix Pes casa  8 | dispositore Giove, nel radix Giove | dal suo luogo +0°00' | più vicino: Sole congiunzione +0°00' | minori: Luna quinconce -0°50'
-Luna      Cap casa  5 | casa  5 del radix | nel radix Leo casa  1 | dispositore Saturno, nel radix Sole | dal suo luogo +132°37' | più vicino: Saturno quadrato -6°56'
-Mercurio  Pes casa  7 | casa  8 del radix | nel radix Acq casa  7 | dispositore Giove, nel radix Saturno | dal suo luogo +17°25' | più vicino: Sole congiunzione -10°07' | minori: Saturno semisestile -0°30'
-Venere    Ari casa  8 | casa  9 del radix | nel radix Acq casa  7 | dispositore Marte, nel radix Saturno | dal suo luogo +41°23' | più vicino: Saturno congiunzione -4°45'
-Marte     Pes casa  7 | casa  8 del radix | nel radix Ari casa  9 | dispositore Giove, nel radix Marte | dal suo luogo -40°37' | più vicino: Giove opposizione +9°40'
-Giove     Can casa 11 | casa 12 del radix | nel radix Leo casa  1 | dispositore Luna, nel radix Sole | dal suo luogo -43°09' | più vicino: Saturno quadrato +2°39'
-Saturno   Ari casa  8 | casa  9 del radix | nel radix Ari casa  9 | dispositore Marte, nel radix Marte | dal suo luogo -9°18' | più vicino: Saturno congiunzione -9°18'
+Sole      Pes casa  7 | casa  8 del radix | nel radix Pes casa  8 | dispositore Giove, nel radix Giove | dal suo luogo +0°00' | contatti: Sole congiunzione +0°00' | minori: Luna quinconce -0°50'
+Luna      Cap casa  5 | casa  5 del radix | nel radix Leo casa  1 | dispositore Saturno, nel radix Sole | dal suo luogo +132°37' | contatti: Saturno quadrato -6°56', Giove trigono +7°15', Venere sestile +9°12'
+Mercurio  Pes casa  7 | casa  8 del radix | nel radix Acq casa  7 | dispositore Giove, nel radix Saturno | dal suo luogo +17°25' | nessun contatto, il più vicino: Sole congiunzione -10°07' | minori: Saturno semisestile -0°30'
+Venere    Ari casa  8 | casa  9 del radix | nel radix Acq casa  7 | dispositore Marte, nel radix Saturno | dal suo luogo +41°23' | contatti: Saturno congiunzione -4°45'
+Marte     Pes casa  7 | casa  8 del radix | nel radix Ari casa  9 | dispositore Giove, nel radix Marte | dal suo luogo -40°37' | nessun contatto, il più vicino: Giove opposizione +9°40'
+Giove     Can casa 11 | casa 12 del radix | nel radix Leo casa  1 | dispositore Luna, nel radix Sole | dal suo luogo -43°09' | contatti: Saturno quadrato +2°39', Marte quadrato -3°26', Sole trigono -6°57'
+Saturno   Ari casa  8 | casa  9 del radix | nel radix Ari casa  9 | dispositore Marte, nel radix Marte | dal suo luogo -9°18' | nessun contatto, il più vicino: Saturno congiunzione -9°18'
 
 I LUOGHI RADICALI NELLE CASE DELLA RIVOLUZIONE (cap. XIX, quinto, p. 669)
 Sole      radicale nella casa 7 della rivoluzione
@@ -119,15 +120,15 @@ LE CUSPIDI DEL RADIX NELLE CASE DELLA RIVOLUZIONE (cap. XIX, primo; legge 8)
 1→12  2→1  3→2  4→3  5→4  6→5  7→6  8→7  9→8  10→9  11→10  12→11
 
 LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)
- 1. nella casa  1 del radix | più vicino: Giove congiunzione +1°13'
- 2. nella casa  2 del radix | più vicino: Sole opposizione +0°21' | minori: Luna semisestile -0°29'
- 3. nella casa  3 del radix | più vicino: Marte opposizione +2°00' | minori: Sole quinconce -1°32'
+ 1. nella casa  1 del radix | più vicino: Giove congiunzione +1°13' | congiunzioni: Giove congiunzione +1°13', Luna congiunzione +6°34'
+ 2. nella casa  2 del radix | più vicino: Sole opposizione +0°21'
+ 3. nella casa  3 del radix | più vicino: Marte opposizione +2°00'
  4. nella casa  4 del radix | più vicino: Luna quadrato +0°47'
  5. nella casa  5 del radix | più vicino: Giove trigono +0°29'
  6. nella casa  6 del radix | più vicino: Sole sestile +9°10'
- 7. nella casa  7 del radix | più vicino: Giove opposizione +1°13'
- 8. nella casa  8 del radix | più vicino: Sole congiunzione +0°21' | minori: Luna quinconce -0°29'
- 9. nella casa  9 del radix | più vicino: Marte congiunzione +2°00' | minori: Sole semisestile -1°32'
+ 7. nella casa  7 del radix | più vicino: Giove opposizione +1°13' | congiunzioni: Venere congiunzione +3°09', Mercurio congiunzione +4°56'
+ 8. nella casa  8 del radix | più vicino: Sole congiunzione +0°21' | congiunzioni: Sole congiunzione +0°21'
+ 9. nella casa  9 del radix | più vicino: Marte congiunzione +2°00' | congiunzioni: Marte congiunzione +2°00'
 10. nella casa 10 del radix | più vicino: Luna quadrato +0°47'
 11. nella casa 11 del radix | più vicino: Giove sestile +0°29'
 12. nella casa 12 del radix | più vicino: Sole trigono +9°10'
@@ -261,20 +262,21 @@ Ricezioni: Lilly, p. 112 (mutua) e p. 176 (semplice), per domicilio ed esaltazio
 Mutue — Sole e Marte (domicilio / domicilio)
 Semplici — Sole riceve Luna (domicilio); Sole riceve Marte (domicilio); Sole riceve Giove (domicilio); Sole riceve Saturno (esaltazione); Marte riceve Sole (domicilio); Marte riceve Mercurio (domicilio); Marte riceve Saturno (domicilio); Saturno riceve Venere (esaltazione)
 
-IL CONFRONTO DI MORIN (Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); archi senza orbe; arco = punto della rivoluzione − luogo dell'aspetto radicale)
+IL CONFRONTO DI MORIN (Morin, Astrologia Gallica (1661), libro XXIII: le case del radix e della rivoluzione (legge 10, p. 667; cap. XIX, pp. 669-670), gli angoli opposti, in trigono o in quadrato (leggi 5-6, p. 666), i ritorni ai luoghi e agli aspetti radicali (leggi 13-14, pp. 667-668), i dispositori (legge 20, p. 668); arco = punto della rivoluzione − luogo dell'aspetto radicale)
 Fortuna di Morin 26°30' Ari  casa 10 della rivoluzione, casa 9 del radix  (Morin, Astrologia Gallica (1661), XXIII.5, p. 607 (come nella natività, contro Origano) e XXII.3.6, pp. 558-559: Ascendente + Luna − Sole della rivoluzione, senza inversione notturna)
-«Minori»: Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e sesquiquadrato li rifiuta (p. 353). Dove la riga non li nomina, non ce ne sono.
-ASC 14°01' Can  nella casa 12 del radix | ASC del radix 10°30' Leo: nessuna relazione nominata | più vicino: Saturno quadrato +1°35'
-MC  22°34' Pes  nella casa 8 del radix | MC  del radix 29°04' Ari: nessuna relazione nominata | più vicino: Sole congiunzione +0°31' | minori: Luna quinconce -0°19', Mercurio semisestile -1°57'
+«Contatti»: Morin, Astrologia Gallica (1661): fra due pianeti i contatti completi, con l'arco negli orbi di virtù di tutti e due (XVI, sez. I, cap. XIV, p. 367; gli orbi, pp. 366-367); all'Ascendente e al Medio Cielo quelli nell'orbe del pianeta (p. 367); alle altre cuspidi le sole congiunzioni nell'orbe del pianeta (XVIII, p. 434). Gli incompleti, nell'orbe di uno solo, per Morin hanno un effetto oscuro e non sono elencati. Archi in longitudine: Morin li misura sul circolo massimo, e alle cuspidi sul loro circolo di posizione.
+«Minori»: Morin, Astrologia Gallica (1661), libro XVI, sez. I: il semisestile (30°, «dodectilis») e il quinconce (150°) dei luoghi radicali (cap. IV, pp. 352-353), efficaci solo entro 2° (cap. XIV, p. 368); quintile, biquintile e sesquiquadrato li rifiuta (p. 353). Alle cuspidi non si cercano; altrove, dove la riga non li nomina, non ce ne sono.
+ASC 14°01' Can  nella casa 12 del radix | ASC del radix 10°30' Leo: nessuna relazione nominata | contatti: Saturno quadrato +1°35', Marte quadrato -4°30', Sole trigono -8°02'
+MC  22°34' Pes  nella casa 8 del radix | MC  del radix 29°04' Ari: nessuna relazione nominata | contatti: Sole congiunzione +0°31' | minori: Luna quinconce -0°19', Mercurio semisestile -1°57'
 
 I PIANETI DELLA RIVOLUZIONE NELLE CASE DEL RADIX (legge 10, p. 667: prima la casa del radix, poi quella della rivoluzione)
-Sole      Sco casa  5 | casa  4 del radix | nel radix Pes casa  8 | dispositore Marte, nel radix Giove | dal suo luogo -131°38' | più vicino: Sole trigono -11°38'
-Luna      Leo casa  2 | casa  1 del radix | nel radix Leo casa  1 | dispositore Sole, nel radix Sole | dal suo luogo +0°00' | più vicino: Luna congiunzione +0°00' | minori: Sole quinconce +0°50'
-Mercurio  Sco casa  5 | casa  4 del radix | nel radix Acq casa  7 | dispositore Marte, nel radix Saturno | dal suo luogo -100°02' | più vicino: Sole trigono -7°34'
-Venere    Bil casa  4 | casa  3 del radix | nel radix Acq casa  7 | dispositore Venere, nel radix Saturno | dal suo luogo -120°55' | più vicino: Mercurio trigono +0°52'
-Marte     Leo casa  2 | casa  1 del radix | nel radix Ari casa  9 | dispositore Sole, nel radix Marte | dal suo luogo +121°01' | più vicino: Marte trigono +1°01'
-Giove     Leo casa  2 | casa  1 del radix | nel radix Leo casa  1 | dispositore Sole, nel radix Sole | dal suo luogo -3°42' | più vicino: Mercurio opposizione +0°01'
-Saturno   Ari casa 10 | casa  9 del radix | nel radix Ari casa  9 | dispositore Marte, nel radix Marte | dal suo luogo -3°16' | più vicino: Saturno congiunzione -3°16'
+Sole      Sco casa  5 | casa  4 del radix | nel radix Pes casa  8 | dispositore Marte, nel radix Giove | dal suo luogo -131°38' | contatti: Sole trigono -11°38'
+Luna      Leo casa  2 | casa  1 del radix | nel radix Leo casa  1 | dispositore Sole, nel radix Sole | dal suo luogo +0°00' | contatti: Luna congiunzione +0°00', Mercurio opposizione -1°38', Venere opposizione -3°25', Marte trigono +4°22', Giove congiunzione -5°21' | minori: Sole quinconce +0°50'
+Mercurio  Sco casa  5 | casa  4 del radix | nel radix Acq casa  7 | dispositore Marte, nel radix Saturno | dal suo luogo -100°02' | contatti: Sole trigono -7°34'
+Venere    Bil casa  4 | casa  3 del radix | nel radix Acq casa  7 | dispositore Venere, nel radix Saturno | dal suo luogo -120°55' | contatti: Mercurio trigono +0°52', Venere trigono -0°55', Luna sestile +2°30', Giove sestile -2°51'
+Marte     Leo casa  2 | casa  1 del radix | nel radix Ari casa  9 | dispositore Sole, nel radix Marte | dal suo luogo +121°01' | contatti: Marte trigono +1°01', Luna congiunzione -3°21', Mercurio opposizione -4°59'
+Giove     Leo casa  2 | casa  1 del radix | nel radix Leo casa  1 | dispositore Sole, nel radix Sole | dal suo luogo -3°42' | contatti: Mercurio opposizione +0°01', Luna congiunzione +1°39', Venere opposizione -1°46', Giove congiunzione -3°42', Marte trigono +6°01'
+Saturno   Ari casa 10 | casa  9 del radix | nel radix Ari casa  9 | dispositore Marte, nel radix Marte | dal suo luogo -3°16' | contatti: Saturno congiunzione -3°16'
 
 I LUOGHI RADICALI NELLE CASE DELLA RIVOLUZIONE (cap. XIX, quinto, p. 669)
 Sole      radicale nella casa 9 della rivoluzione
@@ -291,14 +293,14 @@ LE CUSPIDI DEL RADIX NELLE CASE DELLA RIVOLUZIONE (cap. XIX, primo; legge 8)
 LE CUSPIDI DELLA RIVOLUZIONE SUL RADIX (cap. XIX, secondo, p. 669)
  1. nella casa 12 del radix | più vicino: Saturno quadrato +1°35'
  2. nella casa 12 del radix | più vicino: Saturno trigono -9°15'
- 3. nella casa  1 del radix | più vicino: Mercurio opposizione +0°26'
- 4. nella casa  2 del radix | più vicino: Sole opposizione +0°31' | minori: Luna semisestile -0°19', Mercurio quinconce -1°57'
+ 3. nella casa  1 del radix | più vicino: Mercurio opposizione +0°26' | congiunzioni: Luna congiunzione +2°04', Giove congiunzione -3°18'
+ 4. nella casa  2 del radix | più vicino: Sole opposizione +0°31'
  5. nella casa  3 del radix | più vicino: Giove sestile +0°17'
  6. nella casa  5 del radix | più vicino: Saturno trigono -3°32'
  7. nella casa  6 del radix | più vicino: Saturno quadrato +1°35'
  8. nella casa  6 del radix | più vicino: Saturno sestile -9°15'
- 9. nella casa  7 del radix | più vicino: Mercurio congiunzione +0°26'
-10. nella casa  8 del radix | più vicino: Sole congiunzione +0°31' | minori: Luna quinconce -0°19', Mercurio semisestile -1°57'
+ 9. nella casa  7 del radix | più vicino: Mercurio congiunzione +0°26' | congiunzioni: Mercurio congiunzione +0°26', Venere congiunzione -1°21'
+10. nella casa  8 del radix | più vicino: Sole congiunzione +0°31' | congiunzioni: Sole congiunzione +0°31'
 11. nella casa  9 del radix | più vicino: Giove trigono +0°17'
 12. nella casa 11 del radix | più vicino: Saturno sestile -3°32'
 

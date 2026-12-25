@@ -2803,6 +2803,8 @@ export interface MorinRevolutionPlanet {
   ownArc: number;
   /** Il luogo o aspetto radicale più vicino, il suo compreso (legge 13 e 14). */
   nearest: MorinRadicalContact;
+  /** Tutti i luoghi e aspetti radicali completi: l'arco sta negli orbi di virtù di tutti e due i pianeti (XVI, p. 367), dal più stretto; vuoto se non ce n'è. */
+  contacts: MorinRadicalContact[];
   /** I minori radicali entro 2°, dal più stretto; vuoto se non ce n'è. */
   minors: MorinMinorContact[];
 }
@@ -2819,6 +2821,8 @@ export interface MorinAngle {
   /** La casa del radix in cui cade l'angolo della rivoluzione. */
   radixHouse: number;
   nearest: MorinRadicalContact;
+  /** Tutti i luoghi e aspetti radicali nell'orbe di virtù del loro pianeta (XVI, p. 367), dal più stretto; vuoto se non ce n'è. */
+  contacts: MorinRadicalContact[];
   /** I minori radicali entro 2°, dal più stretto; vuoto se non ce n'è. */
   minors: MorinMinorContact[];
 }
@@ -2895,7 +2899,15 @@ export interface MorinReturn {
   /** Le cuspidi del radix nelle case della rivoluzione (cap. XIX, primo; legge 8). */
   radixCusps: Array<{ house: number; revolutionHouse: number }>;
   /** Le cuspidi della rivoluzione: la casa del radix e il luogo o aspetto radicale più vicino (cap. XIX, secondo). */
-  revolutionCusps: Array<{ house: number; radixHouse: number; nearest: MorinRadicalContact; minors: MorinMinorContact[] }>;
+  revolutionCusps: Array<{
+    house: number;
+    radixHouse: number;
+    nearest: MorinRadicalContact;
+    /** Le sole congiunzioni nell'orbe di virtù del pianeta (XVIII, p. 434). */
+    contacts: MorinRadicalContact[];
+  }>;
+  /** La misura dei `contacts`, e che cosa non elencano. */
+  contactsSource: string;
   /** Da dove vengono i `minors`, e perché stanno a parte dal più vicino. */
   minorsSource: string;
   /**

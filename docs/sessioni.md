@@ -46,3 +46,7 @@ vecchie, in `docs/archivio/`:
   439). La stella a cinque punte, che le trascrizioni scioglievano con «quintile», è il quinconce: il quintile lo rifiuta. I due minori
   agiscono solo entro 2°, perciò stanno in un elenco a parte. Una lettura di prova della solare li ha usati bene, ha fatto dire al prompt chi
   getta l'aspetto, e ha trovato che il «più vicino», essendo uno solo, tace una congiunzione a 0°38': è il punto 8 della voce.
+- **25 dicembre 2026, voce 87, tutti i contatti di Morin; la 0.87.0.** Il «più vicino» taceva contatti forti; ora ci sono tutti quelli che Morin
+  dice completi (p. 367, riletta sull'immagine), e gli incompleti no. Una seconda lettura di prova ha usato la congiunzione che la prima non
+  vedeva, e ha trovato l'intestazione che diceva ancora «archi senza orbe» e i minori alle cuspidi, dove Morin ammette la sola congiunzione
+  (p. 434): tolti.
