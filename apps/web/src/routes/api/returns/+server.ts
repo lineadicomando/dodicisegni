@@ -47,6 +47,11 @@ import type { RequestHandler } from './$types';
  *   della rivoluzione nelle case del radix, i luoghi radicali nelle case della
  *   rivoluzione, le cuspidi incrociate, i luoghi o aspetti radicali più vicini,
  *   i dispositori), e niente di Lilly. Solo con l'ora di nascita.
+ * - `directionsOn`, solo con `returnSchool=morin`: un giorno `YYYY-MM-DD`
+ *   dentro la rivoluzione, nel fuso della figura, con `directionsTime` (`HH:mm`,
+ *   facoltativa). Aggiunge `return.morin.directions`: i luoghi raggiunti dai
+ *   significatori della rivoluzione e le direzioni che si compiono quel giorno
+ *   (libro XXIII, capp. XV-XVI).
  *
  * Senza l'ora di nascita l'istante è incerto di circa dodici ore: la figura
  * ha i corpi e nessuna casa, e le avvertenze lo dicono. La solare porta anche
@@ -127,6 +132,19 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
         });
       }
       request.from = from ?? currentMoment(timezone).date;
+    }
+
+    const giorno = parameters.get('directionsOn');
+    const ora = parameters.get('directionsTime');
+    if (giorno !== null) {
+      if (school !== 'morin') {
+        throw error(400, '"directionsOn" vale con "returnSchool=morin": le direzioni di una rivoluzione sono di Morin.', {
+          code: 'PARAMETRO_NON_VALIDO',
+        });
+      }
+      request.directionsAt = { date: giorno, ...(ora !== null ? { time: ora } : {}), timezone };
+    } else if (ora !== null) {
+      throw error(400, '"directionsTime" va con "directionsOn".', { code: 'PARAMETRO_NON_VALIDO' });
     }
 
     const ret = computeReturn(chart, request, options);

@@ -24,6 +24,7 @@ import type {
   PlanetaryHour,
   ReturnChart,
   Profections,
+  MorinDirections,
   PrimaryDirections,
   CompositeChart,
   DavisonChart,
@@ -581,14 +582,19 @@ export async function fetchTavoleRivoluzione(
 ): Promise<TavoleRivoluzione> {
   const rivoluzione = parametriDellaLettura(quadro, scuola);
   if (scuola === 'morin') {
-    // Morin: il tema e la rivoluzione col suo confronto, e niente profezioni
-    // né direzioni di Lilly.
+    // Morin: il tema, la rivoluzione col suo confronto e, con la solare e
+    // l'ora, le sue direzioni dell'anno; niente profezioni né direzioni di Lilly.
     const natale = new URLSearchParams(rivoluzione);
-    for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone', 'returnSchool']) {
+    for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone', 'returnSchool', 'directionsOn', 'directionsTime']) {
       natale.delete(nome);
     }
-    const [tema, figura] = await Promise.all([fetchChartCompact(natale), fetchReturnsCompact(rivoluzione)]);
-    return { natale: tema, rivoluzione: figura };
+    const anno = rivoluzione.get('year');
+    const [tema, figura, direzioni] = await Promise.all([
+      fetchChartCompact(natale),
+      fetchReturnsCompact(rivoluzione),
+      anno && natale.get('time') ? fetchDirectionsCompact(morinDirectionParameters(natale, anno)) : undefined,
+    ]);
+    return { natale: tema, rivoluzione: figura, ...(direzioni === undefined ? {} : { direzioni }) };
   }
   const natale = new URLSearchParams(rivoluzione);
   for (const nome of ['kind', 'year', 'from', 'returnLocationId', 'returnLatitude', 'returnLongitude', 'returnTimezone']) {
@@ -673,6 +679,30 @@ export function directionParameters(tema: URLSearchParams, maxArc: number): URLS
 
 export async function fetchDirections(parameters: URLSearchParams, signal?: AbortSignal): Promise<DirectionsResponse> {
   return request<DirectionsResponse>(`/api/directions?${parameters}`, 'Calcolo delle direzioni non riuscito', signal);
+}
+
+export interface MorinDirectionsResponse extends ChartResponse {
+  morinDirections: MorinDirections;
+}
+
+/**
+ * I parametri delle direzioni di Morin di un anno: il tema di una rivoluzione a
+ * schermo, senza ciò che è della rivoluzione, e l'anno.
+ */
+export function morinDirectionParameters(quadro: URLSearchParams, year: string): URLSearchParams {
+  const parameters = new URLSearchParams(quadro);
+  for (const nome of ['kind', 'from', 'returnLocationId', 'returnSchool', 'dignitySchool']) parameters.delete(nome);
+  parameters.set('year', year);
+  parameters.set('school', 'morin');
+  return parameters;
+}
+
+export async function fetchMorinDirections(parameters: URLSearchParams, signal?: AbortSignal): Promise<MorinDirectionsResponse> {
+  return request<MorinDirectionsResponse>(
+    `/api/directions?${parameters}`,
+    'Calcolo delle direzioni di Morin non riuscito',
+    signal,
+  );
 }
 
 export interface PlacidusSecondaryResponse extends ChartResponse {

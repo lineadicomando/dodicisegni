@@ -238,7 +238,8 @@ export interface TavoleRivoluzione {
    */
   profezioni?: string;
   /**
-   * Le direzioni primarie dell'anno, di Ascendente e Medio Cielo. Solo con la
+   * Le direzioni primarie dell'anno, della scuola che giudica: con Lilly di
+   * Ascendente e Medio Cielo, con Morin quelle del libro XXII. Solo con la
    * solare e con l'ora di nascita, che le direzioni vogliono.
    */
   direzioni?: string;
@@ -259,7 +260,7 @@ export function letturaRivoluzioneDaIncollare(
     /**
      * La scuola che giudica: Lilly, il default, oppure Morin (Astrologia
      * Gallica, libro XXIII), che vuole la rivoluzione calcolata col suo
-     * confronto e niente profezioni né direzioni di Lilly.
+     * confronto, le sue direzioni, e niente profezioni né direzioni di Lilly.
      */
     scuola?: ScuolaRivoluzione;
   } = {},
@@ -271,10 +272,10 @@ export function letturaRivoluzioneDaIncollare(
   const profezioni = tavole.profezioni ? `\n\n${tavole.profezioni}` : '';
   const direzioni = tavole.direzioni ? `\n\n${tavole.direzioni}` : '';
   if (opzioni.scuola === 'morin') {
-    if (tavole.profezioni !== undefined || tavole.direzioni !== undefined) {
+    if (tavole.profezioni !== undefined || (tavole.direzioni !== undefined && !tavole.direzioni.includes('(MORIN)'))) {
       throw new Error('Morin non usa le profezioni né le direzioni di Lilly: il prompt di Morin non le porta.');
     }
-    return `${RIVOLUZIONI_MORIN}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}\n`;
+    return `${RIVOLUZIONI_MORIN}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${direzioni}\n`;
   }
   return `${RIVOLUZIONI}${provenienza}${collegamenti}\n\n${tavole.natale}\n\n${tavole.rivoluzione}${profezioni}${direzioni}\n`;
 }

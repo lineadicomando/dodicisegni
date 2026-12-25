@@ -7,11 +7,11 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 25 dicembre 2026: **0.81.0** (tag `v0.81.0`). Quale versione è in rete lo dice il piè di pagina di
+Al 25 dicembre 2026: **0.82.0** (tag `v0.82.0`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
-**Da dove si riprende**: l'**87**, il secondo tempo di Morin. L'allineamento di dodicicase alla 0.81.0 è fatto
+**Da dove si riprende**: l'**87**, dai punti 3-7: le direzioni (1 e 2) sono fatte. L'allineamento di dodicicase alla 0.81.0 è fatto
 (`docs/dodicicase.md`).
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
@@ -23,4 +23,4 @@ Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.m
 
 | Voce | File in `docs/voci/` | Priorità | Taglia | Cifra | Stato |
 |---|---|---|---|---|---|
-| 87. Le direzioni di Morin, e il resto del suo giudizio delle rivoluzioni | `87-direzioni-di-morin.md` | bassa | grande | terza | da leggere Morin, libro XXII sez. III (il circolo di posizione); prova su Gustavo Adolfo, pp. 660-661 |
+| 87. Il resto del giudizio delle rivoluzioni di Morin | `87-direzioni-di-morin.md` | bassa | media | seconda o terza | direzioni fatte (0.82.0); restano triplicità, aspetti minori, case, stato celeste, da cercare negli altri libri; il punto 5 aspetta una scelta del proprietario |

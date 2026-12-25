@@ -251,10 +251,11 @@
     {#if scuola === 'morin'}
       <p>
         Copia un <strong>prompt già pronto</strong> (il tema natale e questa rivoluzione,
-        col confronto fra le due figure che vogliono le leggi di Morin, più le istruzioni
+        col confronto fra le due figure che vogliono le leggi di Morin e, con la solare e
+        l'ora di nascita, le sue direzioni primarie dell'anno, più le istruzioni
         per giudicarla col suo metodo, Astrologia Gallica, libro XXIII) da incollare in
         ChatGPT, Claude o un altro assistente. Vale per la solare e per la lunare; le
-        direzioni di Morin non sono calcolate, e le istruzioni chiedono di non dare date.
+        istruzioni chiedono di citare solo le date che le tavole portano.
         Questa pagina non parla con nessuna AI: il prompt finisce negli appunti, e dove
         vada poi lo decidi tu.
       </p>

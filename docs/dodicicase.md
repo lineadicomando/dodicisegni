@@ -44,6 +44,9 @@ giorno di V.4, e `transiting` nei punti di segno vuoto (0.75.0). Nell'oraria
 frustra solo una congiunzione (0.80.0) e la Parte di Fortuna conta i Nodi entro 5° (0.81.0). La 0.65.0, 0.67.0, 0.69.0 e 0.71.0 cambiano solo i
 testi dei prompt, note e `source`.
 
+**Dopo la 0.81.0**: `school=morin` su `/api/directions` (`morinDirections`) e `directionsOn` su `/api/returns`
+(`return.morin.directions`); nessuna risposta che dodicicase legge cambia (0.82.0).
+
 **Allineato alla 0.81.0** il 25 dicembre 2026: la pagina, il report e la lettura della rivoluzione solare leggono
 `radixLords` e `jupiterHouse`, che dalla 0.66.0 l'avevano rotta in produzione; le altre rotte che chiama passano la prova di
 contratto senza cambi. Ancora non mostra `friendship` né usa le rotte che l'elenco qui sopra dà per mancanti, salvo

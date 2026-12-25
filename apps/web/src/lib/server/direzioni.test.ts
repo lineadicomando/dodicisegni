@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import type { PrimaryDirections, PrimaryDirectionsOfYear } from '@dodicisegni/core';
+import type { MorinDirections, PrimaryDirections, PrimaryDirectionsOfYear } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
 import { GET } from '../../routes/api/directions/+server';
 
@@ -47,7 +47,17 @@ describe('/api/directions', () => {
     expect(compatta).toContain("DIREZIONI PRIMARIE DELL'ANNO (LILLY) — rivoluzione solare 2026");
   });
 
+  it("con school=morin dà le direzioni di Morin dell'anno (voce 87)", async () => {
+    const { morinDirections } = (await chiama(`${NATO}&school=morin&year=2026`).json()) as { morinDirections: MorinDirections };
+    expect(morinDirections.year).toBe(2026);
+    expect(morinDirections.list.length).toBeGreaterThan(0);
+    const compatta = await chiama(`${NATO}&school=morin&year=2026&format=compact`).text();
+    expect(compatta).toContain("DIREZIONI PRIMARIE (MORIN) — l'anno della rivoluzione solare 2026");
+  });
+
   it.each([
+    ['&school=bonatti', 'PARAMETRO_NON_VALIDO'],
+    ['&school=morin&maxArc=30', 'PARAMETRO_NON_VALIDO'],
     ['&year=2026&maxArc=30', 'PARAMETRO_NON_VALIDO'],
     ['&year=duemila', 'DATA_NON_VALIDA'],
     ['&year=1985', 'DATA_NON_VALIDA'],

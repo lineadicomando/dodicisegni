@@ -109,6 +109,10 @@ describe('/api/returns', () => {
     };
     expect(lunare.return.morin?.partOfFortune.source).toContain('Morin');
     const compatta = await chiama(`${NATO}&kind=solare&year=2026&returnSchool=morin&format=compact`).risposta.text();
+    const giorno = await chiama(
+      `${NATO}&kind=solare&year=2026&returnSchool=morin&directionsOn=2026-12-25&directionsTime=12:00&format=compact`,
+    ).risposta.text();
+    expect(giorno).toContain('Al 2026-12-25 12:00');
     expect(compatta).toContain('IL CONFRONTO DI MORIN');
     expect(compatta).not.toContain('FORTUNA DI LILLY');
   });
@@ -134,6 +138,8 @@ describe('/api/returns', () => {
     ['&kind=solare&returnLatitude=45&returnLongitude=9&returnTimezone=Europe/Milano', 'FUSO_ORARIO_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&ayanamsa=lahiri', 'AYANAMSA_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&returnSchool=morin', 'ZODIACO_NON_TROPICALE'],
+    ['&kind=solare&year=2026&directionsOn=2026-12-25', 'PARAMETRO_NON_VALIDO'],
+    ['&kind=solare&year=2026&returnSchool=morin&directionsTime=12:00', 'PARAMETRO_NON_VALIDO'],
     ['&kind=solare&zodiac=siderale&returnSchool=lilly', 'ZODIACO_NON_TROPICALE'],
     ['&kind=solare&zodiac=siderale&dignitySchool=lilly', 'ZODIACO_NON_TROPICALE'],
   ])('rifiuta %s con %s', (query, code) => {

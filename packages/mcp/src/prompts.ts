@@ -31,12 +31,14 @@ import {
   currentMoment,
   formatHoraryCompact,
   formatProfectionsCompact,
+  formatMorinDirectionsCompact,
   formatPrimaryDirectionsOfYearCompact,
   formatReturnCompact,
   HOUSE_SYSTEM_CODES,
   profezioniDellaRivoluzione,
   primaryDirectionsOfYear,
   computeJyotisha,
+  computeMorinDirections,
   computeNatalChart,
   formatChartCompact,
   formatCompositeCompact,
@@ -532,8 +534,8 @@ export function registerLetturaRivoluzione(server: McpServer, context: ToolConte
             'La scuola che giudica: lilly (default) oppure morin, solo se chi chiede la nomina. Con ' +
               'morin (Astrologia Gallica, 1661, libro XXIII, pp. 607-671) il prompt giudica la solare e ' +
               'la lunare con le sue leggi: il tema, la rivoluzione col confronto fra le due figure e le ' +
-              'dignità comuni, senza profezioni, direzioni né dignità di Lilly, e allega la sola ruota. ' +
-              'Le direzioni di Morin non sono calcolate: le istruzioni vietano le date.',
+              'dignità comuni, con la solare le direzioni primarie di Morin dell\'anno (libro XXII), senza ' +
+              'profezioni, direzioni né dignità di Lilly, e allega la sola ruota.',
           ),
       },
     },
@@ -649,11 +651,16 @@ function componiRivoluzione(
     // Le direzioni primarie dell'anno vogliono l'ora di nascita: senza, il
     // documento dice che non ci sono.
     const direzioni =
-      ret.kind === 'solare' && !morin && request.year !== undefined && chart.angles && chart.houses.length === 12
-        ? formatPrimaryDirectionsOfYearCompact(
-            chart,
-            primaryDirectionsOfYear(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
-          )
+      ret.kind === 'solare' && request.year !== undefined && chart.angles && chart.houses.length === 12
+        ? morin
+          ? formatMorinDirectionsCompact(
+              chart,
+              computeMorinDirections(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+            )
+          : formatPrimaryDirectionsOfYearCompact(
+              chart,
+              primaryDirectionsOfYear(chart, request.year, context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),
+            )
         : undefined;
 
     // La ruota della rivoluzione e, con le case, la sua figura di Lilly, come

@@ -78,3 +78,8 @@ vecchie, in `docs/archivio/`:
   pagine di Valente in Kroll: le tavole coincidono cella per cella. In Bonatti non era trascritta la frase in fondo a p. 167,
   per cui chi riceve dà la disposizione «a quocunque aspectu quam a coniunctione»: l'opposizione resta fuori dal calcolo,
   perché non la nominano né il cap. 4 né gli esempi di p. 168, e la nota della fonte ora riporta anche p. 167.
+- **25 dicembre 2026, voce 87, le direzioni di Morin; la 0.82.0.** Letti sull'immagine XXII (pp. 537-568) e XVI (pp. 356-368),
+  con tre pagine che mancano alla copia Google prese da un'altra. Il metodo è uno solo, il circolo di posizione di
+  Regiomontano; quello che costa è il circolo degli aspetti, che vuole la latitudine massima del pianeta dalle effemeridi.
+  Tornano gli esempi di pp. 546-548, i raggi di Marte e, per le revolutive, Gustavo Adolfo; Venere entro 10', perché
+  Morin arrotonda le tangenti. Un anno porta da 5 a 23 direzioni.

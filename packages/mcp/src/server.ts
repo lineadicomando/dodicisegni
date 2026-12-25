@@ -62,7 +62,7 @@ export function createServer(context: ToolContext = {}): McpServer {
         "istante esatto dentro, c'è find_active_transits. Per la rivoluzione solare di un anno " +
         "o la lunare di un mese c'è compute_return (il prompt lettura_rivoluzione la porta con le istruzioni per " +
         "giudicarla), per le profezioni dell'anno compute_profections, per le " +
-        'direzioni primarie di Lilly compute_primary_directions, per le secondarie e le progressioni di Placido ' +
+        'direzioni primarie di Lilly (o di Morin, se nominato) compute_primary_directions, per le secondarie e le progressioni di Placido ' +
         'compute_placidus, per due temi a confronto compute_synastry, per il loro composito compute_composite e per il tema di relazione di Davison compute_davison: ' +
         'vogliono la nascita come compute_natal_chart. ' +
         'Senza una nascita non esistono transiti ma solo il cielo: ' +

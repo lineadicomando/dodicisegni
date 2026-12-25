@@ -204,13 +204,18 @@ export function collegamentiRivoluzione(
 
   const conPagina = parametri.has('locationId') && !parametri.has('partOfFortuneFormula');
   const dati = indirizzo(origine, '/api/returns', parametri);
-  const conProfezioni = parametri.get('kind') === 'solare' && parametri.get('returnSchool') !== 'morin';
+  const morin = parametri.get('returnSchool') === 'morin';
+  // Con Morin la solare porta anche le sue direzioni, che senza l'ora non ci sono.
+  const oltre =
+    parametri.get('kind') !== 'solare'
+      ? null
+      : morin
+        ? parametri.get('time') && 'le direzioni della nascita'
+        : 'le profezioni e le direzioni';
   return {
     versione,
     ...(conPagina ? { pagina: indirizzo(origine, '/rivoluzioni', parametri) } : {}),
-    dati: conProfezioni
-      ? { nome: 'Il tema natale e la rivoluzione, senza le profezioni e le direzioni', url: dati }
-      : dati,
+    dati: oltre ? { nome: `Il tema natale e la rivoluzione, senza ${oltre}`, url: dati } : dati,
   };
 }
 

@@ -681,9 +681,13 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(testo).toContain('Morin rifiuta quella che si fa con la Luna e il Sole del radix (p. 607)');
   });
 
-  it('dice che le direzioni di Morin mancano, e vieta le date', () => {
-    expect(testo).toContain('Le direzioni di Morin non sono in queste tavole');
-    expect(testo).toContain('non dare date, mesi o giorni');
+  it('spiega le sue direzioni, e ammette solo le date delle tavole (voce 87)', () => {
+    expect(testo).toContain('DIREZIONI PRIMARIE (MORIN)');
+    expect(testo).toContain('LE DIREZIONI DELLA RIVOLUZIONE');
+    expect(testo).toContain('Se una delle due tavole manca, dillo e non supplirla');
+    expect(testo).toContain('Le sole date che puoi dare sono quelle scritte nelle tavole');
+    expect(testo).toContain('la sua data dice l\'anno, non il giorno');
+    expect(testo).toContain('non sono due conferme');
   });
 
   it('non calcola il signore della rivoluzione, e lo dice', () => {
@@ -728,6 +732,18 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
     expect(() =>
       letturaRivoluzioneDaIncollare({ natale: 'T', rivoluzione: 'R', profezioni: 'P' }, { scuola: 'morin' }),
     ).toThrow(/profezioni/);
+    expect(() =>
+      letturaRivoluzioneDaIncollare(
+        { natale: 'T', rivoluzione: 'R', direzioni: "DIREZIONI PRIMARIE DELL'ANNO (LILLY)" },
+        { scuola: 'morin' },
+      ),
+    ).toThrow(/direzioni di Lilly/);
+    expect(
+      letturaRivoluzioneDaIncollare(
+        { natale: 'T', rivoluzione: 'R', direzioni: 'DIREZIONI PRIMARIE (MORIN) — 2026' },
+        { scuola: 'morin' },
+      ).endsWith('\n\nR\n\nDIREZIONI PRIMARIE (MORIN) — 2026\n'),
+    ).toBe(true);
   });
 
   it('lascia il prompt di Lilly identico quando la scuola non è detta', () => {
@@ -740,7 +756,7 @@ describe('il documento delle rivoluzioni di Morin (voci 84 e 80)', () => {
 describe("le rivoluzioni senza l'ora di nascita", () => {
   it.each([
     ['Lilly', undefined, ['IL RADIX NELLA RIVOLUZIONE', "il signore dell'anno", 'le direzioni primarie']],
-    ['Morin', 'morin' as const, ['CONFRONTO DI MORIN manca', 'i punti 2, 5, 7, 9 e 10']],
+    ['Morin', 'morin' as const, ['CONFRONTO DI MORIN e le direzioni mancano', 'i punti 2, 5, 7, 9 e 10']],
   ])('%s: il documento dice che cosa manca, e di non supplirlo', (_nome, scuola, manca) => {
     const testo = letturaRivoluzioneDaIncollare({ natale: 'N', rivoluzione: 'R' }, scuola ? { scuola } : {});
     const limiti = testo.slice(testo.indexOf('\nLIMITI\n')).replace(/\s+/g, ' ');
@@ -770,8 +786,15 @@ describe('i collegamenti di una rivoluzione', () => {
     );
   });
 
-  it('dicono «gli stessi dati» dove la rotta li dà tutti: con Morin e con la lunare', () => {
-    for (const quale of ['kind=solare&year=2026&returnSchool=morin', 'kind=lunare&from=2026-12-01']) {
+  it('con la solare di Morin dicono che la rotta non dà le direzioni della nascita', () => {
+    const parametri = new URLSearchParams(`${base}&kind=solare&year=2026&returnSchool=morin`);
+    expect(bloccoCollegamenti(collegamentiRivoluzione('https://esempio.it', parametri, 'x'))).toContain(
+      'Il tema natale e la rivoluzione, senza le direzioni della nascita, in JSON',
+    );
+  });
+
+  it('dicono «gli stessi dati» dove la rotta li dà tutti: con la lunare', () => {
+    for (const quale of ['kind=lunare&from=2026-12-01&returnSchool=morin', 'kind=lunare&from=2026-12-01']) {
       const url = `https://esempio.it/api/returns?${base}&${quale}`;
       const collegamenti = collegamentiRivoluzione('https://esempio.it', new URLSearchParams(`${base}&${quale}`), 'x');
       expect(bloccoCollegamenti(collegamenti), quale).toContain(`Gli stessi dati, in JSON: ${url}`);

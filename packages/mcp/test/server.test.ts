@@ -711,6 +711,7 @@ describe('superficie MCP', () => {
       expect(testo).not.toContain('CONDIZIONI (LILLY)');
       expect(testo).not.toContain('FORTUNA DI LILLY');
       expect(testo).not.toContain("DIREZIONI PRIMARIE DELL'ANNO (LILLY)");
+      expect(testo.includes('DIREZIONI PRIMARIE (MORIN) —')).toBe(kind === 'solare');
       expect(allegati(result)).toHaveLength(1);
     }
     const sbagliata = await client.getPrompt({
@@ -1558,6 +1559,26 @@ describe('compute_primary_directions', () => {
   it('senza ora non si chiama', async () => {
     const result = await client.callTool({ name: 'compute_primary_directions', arguments: { date: '1968-03-12', location_id: ROMA_ID } });
     expect(result.isError).toBe(true);
+  });
+
+  it('con school=morin dà quelle di Morin di un anno, e non mescola i parametri', async () => {
+    const chiama = (altri: Record<string, unknown>) =>
+      client.callTool({ name: 'compute_primary_directions', arguments: { ...NASCITA, ...altri } });
+    const morin = await chiama({ school: 'morin', year: 2026 });
+    expect(morin.isError).toBeFalsy();
+    expect(textOf(morin)).toContain("DIREZIONI PRIMARIE (MORIN) — l'anno della rivoluzione solare 2026");
+    expect((await chiama({ school: 'morin', max_arc: 30 })).isError).toBe(true);
+    expect((await chiama({ year: 2026 })).isError).toBe(true);
+  });
+
+  it('la rivoluzione di Morin dà le sue direzioni a un giorno', async () => {
+    const chiama = (altri: Record<string, unknown>) =>
+      client.callTool({ name: 'compute_return', arguments: { ...NASCITA, kind: 'solare', year: 2026, ...altri } });
+    const testo = textOf(await chiama({ school: 'morin', directions_date: '2026-12-25', directions_time: '12:00' }));
+    expect(testo).toContain('IL CONFRONTO DI MORIN');
+    expect(testo).toContain('Al 2026-12-25 12:00');
+    expect((await chiama({ directions_date: '2026-12-25' })).isError).toBe(true);
+    expect((await chiama({ school: 'morin', directions_time: '12:00' })).isError).toBe(true);
   });
 
   it('la descrizione dice le tre misure e di non predire', async () => {

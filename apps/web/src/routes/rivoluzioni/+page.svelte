@@ -1,6 +1,7 @@
 <script lang="ts">
   import type {
     HouseSystem,
+    MorinDirections,
     NatalChart,
     NatalOrbConvention,
     Profections,
@@ -15,9 +16,11 @@
   import { page } from '$app/state';
   import {
     fetchLocation,
+    fetchMorinDirections,
     fetchProfections,
     fetchReturns,
     fetchTavoleRivoluzione,
+    morinDirectionParameters,
     parametriDellaLettura,
     profectionParameters,
     RequestError,
@@ -55,6 +58,7 @@
   import Meta from '#lib/components/Meta.svelte';
   import ModuloPieghevole from '#lib/components/ModuloPieghevole.svelte';
   import ReturnLillyTable from '#lib/components/ReturnLillyTable.svelte';
+  import MorinDirectionsTable from '#lib/components/MorinDirectionsTable.svelte';
   import ProfectionsTable from '#lib/components/ProfectionsTable.svelte';
   import DirectionsTable from '#lib/components/DirectionsTable.svelte';
   import Risultato from '#lib/components/Risultato.svelte';
@@ -260,6 +264,35 @@
     profezioni = null;
     profezioniError = null;
     loadingProfezioni = false;
+    corsaDirezioni.ferma();
+    direzioni = null;
+    direzioniError = null;
+    loadingDirezioni = false;
+  }
+
+  /** Le direzioni di Morin dell'anno di questa solare: un'altra scuola, un'altra richiesta. */
+  let direzioni = $state<MorinDirections | null>(null);
+  let loadingDirezioni = $state(false);
+  let direzioniError = $state<string | null>(null);
+  const corsaDirezioni = new Corsa();
+
+  async function caricaDirezioni(): Promise<void> {
+    const anno = mostrati?.get('year');
+    if (!mostrati || !anno) return;
+    const segnale = corsaDirezioni.parti();
+    loadingDirezioni = true;
+    direzioniError = null;
+    try {
+      const body = await fetchMorinDirections(morinDirectionParameters(mostrati, anno), segnale);
+      if (segnale.aborted) return;
+      direzioni = body.morinDirections;
+    } catch (cause) {
+      if (segnale.aborted) return;
+      direzioniError =
+        cause instanceof RequestError ? cause.message : 'Calcolo delle direzioni di Morin non riuscito.';
+    } finally {
+      if (!segnale.aborted) loadingDirezioni = false;
+    }
   }
 
   /**
@@ -515,6 +548,20 @@
           <p class="errore" role="alert">{profezioniError}</p>
         {/if}
       </section>
+      {#if chart.angles}
+        <section class="profezioni">
+          {#if direzioni}
+            <MorinDirectionsTable directions={direzioni} />
+          {:else}
+            <button type="button" class="secondario" onclick={caricaDirezioni} disabled={loadingDirezioni}>
+              {loadingDirezioni ? 'Calcolo…' : "Le direzioni primarie di Morin che si compiono nell'anno"}
+            </button>
+          {/if}
+          {#if direzioniError}
+            <p class="errore" role="alert">{direzioniError}</p>
+          {/if}
+        </section>
+      {/if}
     {/if}
   </Risultato>
 {/if}

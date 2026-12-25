@@ -532,6 +532,19 @@
   lo dice Lilly stesso, ed è per questo che la sua rettificazione viene prima (p. 652).
 </p>
 
+<p>
+  Sotto la rivoluzione solare, a richiesta, ci sono quelle di Morin (<em>Astrologia
+  Gallica</em>, 1661, libro XXII), che sono un'altra scuola e non si mescolano: venti
+  significatori, cioè le dodici cuspidi di Regiomontano, i sette pianeti e la Parte di
+  Fortuna (p. 537), ciascuno al suo circolo di posizione (pp. 546-548), dirette e converse
+  (p. 543). Gli aspetti di un pianeta non stanno sull'eclittica ma sul circolo che il pianeta
+  percorre (libro XVI, pp. 358-359), e perciò ogni direzione si dà con la latitudine e senza:
+  Morin guarda sempre tutte e due, e si fida di più della prima (p. 549). La misura è quella
+  di Naibod. Si danno solo quelle che si compiono fra un ritorno del Sole e il seguente,
+  perché per lui una direzione conta se la rivoluzione di quell'anno concorda. Mancano le
+  stelle fisse, che ammette (p. 558).
+</p>
+
 <h2 id="placido">Placido: la misura del tempo, le secondarie, le progressioni</h2>
 
 <p>

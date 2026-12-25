@@ -13,6 +13,7 @@ import {
   MAX_READABLE_ROWS,
   VARGAS,
   HORA_CONVENTIONS,
+  computeMorinDirections,
   computeNatalChart,
   computeHoraryLilly,
   computeReturn,
@@ -38,6 +39,7 @@ import {
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
+  formatMorinDirectionsCompact,
   formatPrimaryDirectionsCompact,
   formatPlacidusProgressionCompact,
   formatPlacidusSecondaryCompact,
@@ -867,7 +869,10 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
         'istante, più tardi della tropicale: ogni settant\'anni di età, di circa un giorno la solare ' +
         'e di circa due ore la lunare. Il ' +
         'risultato è astronomico: non dire che cosa porterà l\'anno o il mese. Se chi scrive vuole un ' +
-        'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione.',
+        'giudizio della rivoluzione e non i suoi numeri, c\'è il prompt lettura_rivoluzione. Con ' +
+        'school=morin, solo se chi scrive nomina Morin, al posto delle aggiunte di Lilly c\'è il confronto fra le ' +
+        'due figure del libro XXIII e, con directions_date, dove sono arrivati per direzione i significatori ' +
+        'della rivoluzione e quali direzioni si compiono quel giorno (capp. XV-XVI).',
       inputSchema: {
         date: z
           .string()
@@ -952,6 +957,23 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
               'regiomontano, quello di Lilly e di Morin; con zodiac=siderale campano, quello di ' +
               'Bradley. Non cambiarlo se chi scrive non lo chiede.',
           ),
+        school: z
+          .enum(['lilly', 'morin'])
+          .optional()
+          .describe('La scuola delle aggiunte. Default: lilly. Non sceglierla tu: morin solo se chi scrive lo nomina.'),
+        directions_date: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe(
+            'Solo con school=morin: il giorno, dentro la rivoluzione, di cui si vogliono le direzioni, YYYY-MM-DD ' +
+              'nel fuso del luogo della figura.',
+          ),
+        directions_time: z
+          .string()
+          .regex(/^\d{2}:\d{2}$/)
+          .optional()
+          .describe("Con directions_date: l'ora HH:mm dei luoghi raggiunti. Facoltativa."),
         minor_aspects: z.boolean().optional().describe(MINOR_ASPECTS_TEXT),
         ...ORB_CONVENTION_SCHEMA,
         dignity_school: z
@@ -1035,6 +1057,17 @@ export function registerComputeReturn(server: McpServer, context: ToolContext = 
           request.year = args.year ?? Number(currentMoment(timezone).date.slice(0, 4));
         } else {
           request.from = args.from ?? currentMoment(timezone).date;
+        }
+        if (args.school) request.school = args.school;
+        if (args.directions_date !== undefined) {
+          if (args.school !== 'morin') return fail('directions_date vale con school=morin.');
+          request.directionsAt = {
+            date: args.directions_date,
+            ...(args.directions_time ? { time: args.directions_time } : {}),
+            timezone,
+          };
+        } else if (args.directions_time !== undefined) {
+          return fail('directions_time va con directions_date.');
         }
 
         const ret = computeReturn(chart, request, options);
@@ -1178,7 +1211,7 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
   server.registerTool(
     'compute_primary_directions',
     {
-      title: 'Calcola le direzioni primarie di Lilly',
+      title: 'Calcola le direzioni primarie di Lilly o di Morin',
       description:
         'Calcola le direzioni primarie come le insegna Lilly (Christian Astrology 1647): l\'Ascendente ' +
         'per ascensioni oblique sotto la latitudine di nascita, il Medio Cielo per ascensioni rette (p. 709, da ' +
@@ -1192,7 +1225,12 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
         'Luna non si dirigono, perché Lilly non ne insegna il metodo. Vuole i dati di nascita CON l\'ora: ' +
         "senza, è un errore, e non va inventata. Un errore di pochi minuti sull'ora sposta le direzioni di " +
         'anni (Lilly, p. 652): dillo. Lilly usa le direzioni per il tempo di ciò che il tema promette, non per ' +
-        'predire un evento: non dire che cosa accadrà.',
+        'predire un evento: non dire che cosa accadrà. Con school=morin, solo se chi scrive nomina Morin, ' +
+        'quelle di Astrologia Gallica (1661, libro XXII) che si compiono in un anno, da un ritorno del Sole ' +
+        'al seguente (year): venti significatori (le cuspidi, i sette pianeti, la Parte di Fortuna), dirette e ' +
+        'converse, con latitudine e senza, con la sola misura di Naibod. Le due scuole non si mescolano, e per ' +
+        'Morin una direzione conta solo se la rivoluzione solare di quell\'anno concorda: compute_return con ' +
+        'school=morin.',
       inputSchema: {
         date: z
           .string()
@@ -1219,7 +1257,18 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
           .min(1)
           .max(180)
           .optional()
-          .describe("Fin dove dirigere, in gradi d'equatore (circa un anno per grado). Default 90."),
+          .describe("Fin dove dirigere, in gradi d'equatore (circa un anno per grado). Default 90. Non con school=morin."),
+        school: z
+          .enum(['lilly', 'morin'])
+          .optional()
+          .describe('La scuola. Default: lilly. Non sceglierla tu: morin solo se chi scrive lo nomina.'),
+        year: z
+          .number()
+          .int()
+          .optional()
+          .describe(
+            "Solo con school=morin: l'anno della rivoluzione solare che apre il periodo. OMETTILO per l'anno corrente.",
+          ),
         house_system: z
           .enum(HOUSE_SYSTEMS)
           .optional()
@@ -1248,6 +1297,22 @@ export function registerComputePrimaryDirections(server: McpServer, context: Too
         if (args.house_system) options.houseSystem = args.house_system;
         if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
         const chart = computeNatalChart(birth, options);
+        if (args.school === 'morin') {
+          if (args.max_arc !== undefined) {
+            return fail('max_arc vale con Lilly: le direzioni di Morin si chiedono per anno, con year.');
+          }
+          const anno = args.year ?? Number(currentMoment(place.timezone).date.slice(0, 4));
+          const morin = computeMorinDirections(
+            chart,
+            anno,
+            context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {},
+          );
+          if (args.format === 'json') return ok(JSON.stringify({ chart, morinDirections: morin }, null, 2));
+          return ok((place.label ? `Luogo di nascita: ${place.label}\n` : '') + formatMorinDirectionsCompact(chart, morin));
+        }
+        if (args.year !== undefined) {
+          return fail('year vale con school=morin: le direzioni di Lilly si chiedono per arco, con max_arc.');
+        }
         const directions = computePrimaryDirections(chart, {
           ...(args.max_arc !== undefined ? { maxArc: args.max_arc } : {}),
           ...(context.ephemerisPath ? { ephemerisPath: context.ephemerisPath } : {}),

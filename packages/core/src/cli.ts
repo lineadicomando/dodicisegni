@@ -1925,6 +1925,10 @@ function printReturn(
       if (morin) parametri.set('returnSchool', 'morin');
       if (request.year !== undefined) parametri.set('year', String(request.year));
       if (request.from !== undefined) parametri.set('from', request.from);
+      if (request.directionsAt) {
+        parametri.set('directionsOn', request.directionsAt.date);
+        if (request.directionsAt.time) parametri.set('directionsTime', request.directionsAt.time);
+      }
       if (place) {
         parametri.set('returnLatitude', String(place.latitude));
         parametri.set('returnLongitude', String(place.longitude));
@@ -1949,6 +1953,12 @@ function printReturn(
           primaryDirectionsOfYear(natal, request.year, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
         );
       }
+    }
+    if (kind === 'solare' && morin && natal.angles && natal.houses.length === 12 && request.year !== undefined) {
+      tavole.direzioni = formatMorinDirectionsCompact(
+        natal,
+        computeMorinDirections(natal, request.year, options.ephemerisPath ? { ephemerisPath: options.ephemerisPath } : {}),
+      );
     }
     process.stdout.write(letturaRivoluzioneDaIncollare(tavole, { ...opzioni, ...(morin ? { scuola: 'morin' as const } : {}) }));
     return 0;

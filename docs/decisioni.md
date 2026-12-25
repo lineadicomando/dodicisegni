@@ -85,6 +85,14 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   dalla 0.66.0, ritorni del cap. CLXXIII come archi) solo alla solare; il confronto di Morin (libro XXIII) solo chiesto per nome,
   mai con Lilly (voce 84). Senza ora nessuna casa. Senza sistema chiesto, tema e rivoluzione in
   Regiomontano (0.55.0); il tema natale da solo resta in Placido.
+- **Direzioni primarie di Morin** (voce 87, 0.82.0; `direzioni-morin.ts`, `revolutive-morin.ts`, `morin-cielo.ts`),
+  *Astrologia Gallica* XXII e XVI, chieste per nome e mai accanto a quelle di Lilly nella stessa tavola. Per anno, da
+  un ritorno del Sole al seguente, perché vanno confrontate con la solare (p. 549). Con e senza latitudine sempre tutte
+  e due, senza sceglierne una. Dove il testo tace, scelto e scritto nella nota: cuspidi di Regiomontano qualunque
+  sistema abbia il tema; senza latitudine un aspetto sta alla longitudine che ha sul circolo del pianeta; fra due
+  pianeti una riga sola, e significatore è chi precede (chi sia il promittore lo decide il giudizio, p. 543). Le
+  revolutive (XXIII, capp. XV-XVI) solo a un istante chiesto e solo dirette, come nei suoi esempi. Le stelle fisse, che ammette
+  (p. 558), non ci sono.
 - **Rivoluzione siderale** (voce 73, 0.57.1): di Bradley (1948, cap. 2), si chiede con lo zodiaco
   siderale. Solo Fagan/Bradley (`AYANAMSA_NON_VALIDO` per gli altri); Campano senza sistema chiesto
   (p. 21); il luogo come le tropicali; niente aggiunte di Lilly o Morin, `returnSchool`,
@@ -248,8 +256,8 @@ I documenti di `packages/lettura` e ciò che il prompt porta: si legge prima di 
 - **Rivoluzioni con Morin, scelto per nome** (voci 84 e 80, 0.54.3), libro XXIII: il confronto delle
   due figure e niente di Lilly (né profezioni, né termini, né la sua ⊗, né la figura allegata);
   fra gli angoli solo le relazioni che le leggi 3 e 5-6 nominano, il sestile no (0.73.0, il proprietario);
-  `RIVOLUZIONI_MORIN` giudica solare e lunare e vieta le date. Le direzioni di Morin e il resto
-  dichiarato mancante sono la voce 87.
+  `RIVOLUZIONI_MORIN` giudica solare e lunare. Dalla 0.82.0 la solare porta le direzioni di Morin dell'anno, e il
+  documento ammette solo le date scritte nelle tavole; la lunare non le porta. Il resto dichiarato mancante è la voce 87.
 - **L'ora ignota** (voce 90, 0.61.0): ogni documento dice in LIMITI che cosa manca senza l'ora di nascita e
   che non si supplisce; quelli delle rivoluzioni nominano anche i punti che non si fanno e quelli che restano.
 - **Relazioni** (voce 76, 0.54.1): Tolomeo IV.5, Davison (*Synastry*, pp. 297-299) e Hand (pp.

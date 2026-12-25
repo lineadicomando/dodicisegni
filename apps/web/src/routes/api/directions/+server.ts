@@ -1,6 +1,9 @@
 import {
+  computeMorinDirections,
   computeNatalChart,
   computePrimaryDirections,
+  currentMoment,
+  formatMorinDirectionsCompact,
   formatPrimaryDirectionsCompact,
   formatPrimaryDirectionsOfYearCompact,
   primaryDirectionsOfYear,
@@ -36,6 +39,13 @@ import type { RequestHandler } from './$types';
  * `inForce`); la risposta porta `directionsOfYear` invece di `directions`, e
  * `maxArc` non si accompagna.
  *
+ * `school=morin`: al posto di Lilly, le direzioni di Morin (*Astrologia
+ * Gallica*, 1661, libro XXII) che si compiono nell'anno aperto dalla
+ * rivoluzione solare di `year` (omesso, l'anno corrente): venti significatori
+ * (le cuspidi di Regiomontano, i sette, la Fortuna), dirette e converse, con
+ * latitudine e senza, con la misura di Naibod. La risposta porta
+ * `morinDirections`; `maxArc` non si accompagna.
+ *
  * Risponde col tema **e** le direzioni; `format=compact` dà la tabella di
  * testo del server MCP. La risposta è una funzione dei parametri, e si
  * conserva.
@@ -48,14 +58,30 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     const chart = computeNatalChart(birth, readChartOptions(parameters));
 
     const anno = parameters.get('year');
-    if (anno !== null) {
+    const school = parameters.get('school');
+    if (school !== null && school !== 'lilly' && school !== 'morin') {
+      throw error(400, `Scuola "${school}" non valida: attese "lilly" oppure "morin".`, { code: 'PARAMETRO_NON_VALIDO' });
+    }
+    if (school === 'morin' || anno !== null) {
       if (parameters.get('maxArc') !== null) {
         throw error(400, '"maxArc" non vale con "year": l\'anno decide da sé fin dove dirigere.', {
           code: 'PARAMETRO_NON_VALIDO',
         });
       }
-      if (!/^\d{1,4}$/.test(anno)) {
+      if (anno !== null && !/^\d{1,4}$/.test(anno)) {
         throw error(400, `Anno "${anno}" non valido: atteso un numero, es. 2027.`, { code: 'DATA_NON_VALIDA' });
+      }
+      if (school === 'morin') {
+        const year = Number(anno ?? currentMoment(birth.timezone).date.slice(0, 4));
+        const morinDirections = computeMorinDirections(chart, year);
+        setHeaders({ 'cache-control': anno === null ? 'no-store' : 'private, max-age=86400' });
+        if (formato === 'compact') {
+          return testo(
+            formatMorinDirectionsCompact(chart, morinDirections),
+            place.label && `Luogo di nascita: ${place.label}`,
+          );
+        }
+        return Response.json({ chart, morinDirections, place: placeLabel(place) });
       }
       const directionsOfYear = primaryDirectionsOfYear(chart, Number(anno));
       setHeaders({ 'cache-control': 'private, max-age=86400' });
