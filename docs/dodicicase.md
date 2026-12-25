@@ -44,6 +44,15 @@ giorno di V.4, e `transiting` nei punti di segno vuoto (0.75.0). Nell'oraria
 frustra solo una congiunzione (0.80.0) e la Parte di Fortuna conta i Nodi entro 5° (0.81.0). La 0.65.0, 0.67.0, 0.69.0 e 0.71.0 cambiano solo i
 testi dei prompt, note e `source`.
 
+**Allineato alla 0.81.0** il 25 dicembre 2026: la pagina, il report e la lettura della rivoluzione solare leggono
+`radixLords` e `jupiterHouse`, che dalla 0.66.0 l'avevano rotta in produzione; le altre rotte che chiama passano la prova di
+contratto senza cambi. Ancora non mostra `friendship` né usa le rotte che l'elenco qui sopra dà per mancanti, salvo
+`/api/returns` (solo la solare di Lilly), `/api/profections` (Lilly), `/api/directions`, `/api/synastry`, `/api/composite`
+e `/api/davison`, coi loro disegni, che ora chiama.
+
+**Prima di un deploy che muove la seconda cifra** si accende la build nuova sulla 3100 e si lancia `npm run test:contratto` nel
+repo di dodicicase: il `motore` di produzione si ricostruisce insieme al sito, e un campo tolto rompe subito il pannello.
+
 **Allineato alla 0.59.0** il 13 dicembre 2026 (voce 24 di dodicicase): la carta del pannello si
 chiede con le convenzioni della pagina del tema (case, zodiaco e ayanamsa, orbite, scuola delle
 dignità, aspetti minori, antiscia, figura di Lilly) e la nascita porta `clock` e le coordinate

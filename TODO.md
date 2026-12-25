@@ -11,10 +11,8 @@ Al 25 dicembre 2026: **0.81.0** (tag `v0.81.0`). Quale versione è in rete lo di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
-**Da dove si riprende**, nell'ordine:
-
-1. l'allineamento di dodicicase, in una sessione sua: `docs/dodicicase.md`;
-2. l'**87**, il secondo tempo di Morin.
+**Da dove si riprende**: l'**87**, il secondo tempo di Morin. L'allineamento di dodicicase alla 0.81.0 è fatto
+(`docs/dodicicase.md`).
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
 `docs/decisioni.md`, *I prompt per un'AI*.
