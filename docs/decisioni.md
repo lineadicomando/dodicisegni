@@ -231,6 +231,11 @@ Le ragioni e le alternative scartate: `docs/archivio/decisioni-sito-fino-al-13-d
   contrasto.
 - **La neve cade dal 21 dicembre al 6 gennaio, e comincia accesa** (0.89.1): `lib/stagione.ts`, sul fuso di Roma per tutti, date nel codice e
   non nell'ambiente. Neve e cielo stellato non stanno insieme; niente si salva nel browser, quindi un ricaricamento la riaccende.
+- **Le figure restano cambiando sezione, in memoria e basta** (voce 98): `lib/riposte.svelte.ts`, uno scomparto per sezione, mai
+  `sessionStorage` né l'indirizzo, perché ci sono dati di nascita. Se altrove la nascita è cambiata la figura si rifà per quella
+  nuova con le stesse convenzioni; il Cielo mai toccato torna ad adesso, quello scelto resta; la domanda dell'oraria resta. Un
+  indirizzo coi parametri vince, salvo che sia quello da cui si era usciti. «Nuova» riparte dai predefiniti e lascia la nascita, che è
+  di tutte le sezioni. Una sezione aperta per la prima volta non calcola da sé, anche con la nascita già scritta.
 - **`ruota` e `lettura` restano AGPL** (voce 34). Per riaprire la doppia licenza si ricontrolla
   che l'autore sia uno solo (`git shortlog -sne HEAD -- packages/ruota packages/lettura`).
 

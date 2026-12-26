@@ -20,6 +20,8 @@
      * mentre si digita nel campo della data, una richiesta per tasto.
      */
     onstep?: () => void;
+    /** Che cosa fare, prima di `onstep`, quando l'istante torna a essere adesso. */
+    onadesso?: () => void;
     /**
      * La forma da striscia: tutto su una riga sola, senza etichette né note.
      *
@@ -36,6 +38,7 @@
     what = '',
     id = 'momento',
     onstep,
+    onadesso,
     compact = false,
   }: Props = $props();
 
@@ -73,6 +76,7 @@
   function adesso(): void {
     // Nello stesso fuso: accanto a un luogo scelto il fuso è il suo.
     value = nowMoment(new Date(), value.timezone);
+    onadesso?.();
     // Anche questo è un salto a un altro istante: due controlli accanto di cui
     // uno ricalcola e l'altro no sarebbero due gesti diversi senza dirlo.
     onstep?.();

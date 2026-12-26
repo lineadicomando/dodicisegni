@@ -10,6 +10,7 @@
   import NeveToggle from '#lib/components/NeveToggle.svelte';
   import { isActive, SECTIONS } from '#lib/navigation.js';
   import { CONTACT_EMAIL, REPOSITORY_URL } from '#lib/project.js';
+  import { giro } from '#lib/riposte.svelte.js';
   import { stagioneDellaNeve } from '#lib/stagione.js';
   import { ALPHA, VERSION } from '#lib/version.js';
   import { onMount } from 'svelte';
@@ -89,7 +90,10 @@
   </header>
 
   <main>
-    {@render children()}
+    <!-- Rimontata da «Nuova»: vedi `lib/riposte.svelte.ts`. -->
+    {#key giro.numero}
+      {@render children()}
+    {/key}
   </main>
 
   <footer>

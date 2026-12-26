@@ -13,7 +13,6 @@
   import type { ScuolaRivoluzione } from '@dodicisegni/lettura';
   import { figuraNatale } from '@dodicisegni/ruota';
   import { onMount } from 'svelte';
-  import { page } from '$app/state';
   import {
     fetchLocation,
     fetchMorinDirections,
@@ -25,6 +24,7 @@
     profectionParameters,
     RequestError,
     returnParameters,
+    stessaNascita,
     type ReturnInput,
   } from '#lib/api.js';
   import { Corsa } from '#lib/corsa.js';
@@ -38,6 +38,7 @@
   } from '#lib/house-systems.js';
   import { siderale, zodiacOrDefault } from '#lib/zodiacs.js';
   import { nowMoment, shiftDate } from '#lib/moment.js';
+  import { scomparto, ricomincia } from '#lib/riposte.svelte.js';
   import { orbConventionOrDefault } from '#lib/orbite.js';
   import { orologioLetto } from '#lib/orologi.js';
   import { dignitySchoolOrNone, type DignitySchoolChoice } from '#lib/scuole-dignita.js';
@@ -167,14 +168,61 @@
     );
   }
 
+  /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    kind, year, from, returnLocation, houseSystem, minorAspects, dignitySchool, orbConvention,
+    scuolaLettura, zodiac, chart, ret, giornoProfezioni, placeLabel, returnPlaceLabel, aperto,
+    quale, solarLocation, mostrati, profezioni, direzioni,
+    query,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      kind, year, from, returnLocation, houseSystem, minorAspects, dignitySchool, orbConvention,
+      scuolaLettura, zodiac, chart, ret, giornoProfezioni, placeLabel, returnPlaceLabel, aperto,
+      quale, solarLocation, mostrati, profezioni, direzioni,
+    } = riposto);
+  }
+
+  const memoria = scomparto('rivoluzioni', raccogli);
+  /** Falso dopo l'uscita: una risposta in ritardo non tocca più niente. */
+  let viva = true;
+  /** La query con cui la pagina è arrivata: dice se, tornando, l'indirizzo è lo stesso. */
+  let query = '';
+
   onMount(() => {
+    query = location.search;
     void (async () => {
-      const parametri = page.url.searchParams;
+      const parametri = new URLSearchParams(location.search);
+      const riposto = memoria.riposto();
+      const stessa = riposto?.mostrati ? stessaNascita(birth, riposto.mostrati) : false;
+      // Un indirizzo coi parametri vince su ciò che si era riposto, salvo che
+      // sia lo stesso da cui si era usciti, con la stessa nascita.
+      if (
+        riposto &&
+        (!parametri.get('date') || (riposto.ret && riposto.query === location.search && stessa))
+      ) {
+        riprendi(riposto);
+        zodiacPrima = zodiac;
+        // Altrove la nascita è cambiata: la figura si rifà per quella nuova,
+        // con le stesse convenzioni, o sotto il modulo di una persona
+        // resterebbe la carta di un'altra.
+        if (chart && !stessa && !(await calcola())) {
+          chart = null;
+          ret = null;
+          aperto = true;
+        }
+        return;
+      }
       if (!parametri.get('date')) return;
 
       const id = Number(parametri.get('locationId'));
       const luogo = Number.isInteger(id) && id > 0 ? await fetchLocation(id) : null;
-      if (!luogo) return;
+      if (!luogo || !viva) return;
 
       birthStore.value = birthFromParameters(parametri, luogo);
       zodiac = zodiacOrDefault(parametri.get('zodiac'));
@@ -197,6 +245,14 @@
 
       if (await calcola()) aperto = false;
     })();
+
+    return () => {
+      memoria.riponi();
+      viva = false;
+      ultima += 1;
+      corsaProfezioni.ferma();
+      corsaDirezioni.ferma();
+    };
   });
 
   async function submit(event: SubmitEvent): Promise<void> {
@@ -205,7 +261,7 @@
   }
 
   async function calcola(): Promise<boolean> {
-    if (!canSubmit) return false;
+    if (!viva || !canSubmit) return false;
 
     const numero = ++ultima;
     loading = true;
@@ -386,6 +442,7 @@
   etichetta="Nascita e opzioni"
   chiudibile={chart !== null && ret !== null}
   onsubmit={submit}
+  onnuova={() => void ricomincia('rivoluzioni')}
 >
   {#snippet striscia()}
     {@render scelta(!aperto)}
@@ -630,6 +687,12 @@
     gap: 0.3rem;
     align-items: center;
     font-weight: normal;
+  }
+
+  /* Fuori dal 100% dei campi: in WebKit i due cerchietti diventavano larghi zero. */
+  .tipo input {
+    flex: none;
+    width: auto;
   }
 
   .campo input[type='number'] {

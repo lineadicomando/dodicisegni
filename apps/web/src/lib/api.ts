@@ -178,6 +178,21 @@ export function chartParameters(
   return parameters;
 }
 
+/**
+ * `true` se dei parametri già composti parlano di questa nascita.
+ *
+ * Una figura che si ritrova tornando in una sezione può essere di una nascita
+ * che nel frattempo, altrove, è stata cambiata. Si guardano i soli parametri
+ * della nascita: le convenzioni possono essere diverse, e non importa.
+ */
+export function stessaNascita(birth: BirthInput, parameters: URLSearchParams): boolean {
+  if (!birth.location) return false;
+  const nascita = chartParameters(birth, { houseSystem: 'placidus', minorAspects: false });
+  return ['date', 'time', 'clock', 'locationId', 'latitude', 'longitude'].every(
+    (nome) => nascita.get(nome) === parameters.get(nome),
+  );
+}
+
 export async function fetchChart(parameters: URLSearchParams): Promise<ChartResponse> {
   return request<ChartResponse>(`/api/chart?${parameters}`, 'Calcolo non riuscito');
 }

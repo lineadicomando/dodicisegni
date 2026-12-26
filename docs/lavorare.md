@@ -143,6 +143,12 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   la richiede se l'intestazione della versione non è la sua (`chiedi` in `lib/api.ts`); chi chiama `fetch` da sé no.
 - il server MCP del browser può riavviarsi fra una chiamata e l'altra, e gli
   id delle pagine cambiano: si riapre la pagina e si rimette l'emulazione.
+- una variabile `$state` nuova in una delle sette sezioni va in `raccogli` e in `riprendi`, o la figura torna con
+  un'opzione sbagliata nel modulo: `riposte.test.ts` cade e dice quale. Una che non è `$state` la prova non la vede.
+- la query di una pagina si legge da `window.location.search`: dopo un `goto` con `shallow` (oraria, cielo, elezione)
+  `page.url` resta quello di prima. Un `goto` lanciato mentre si monta la pagina interrompe la navigazione: `rimettiQuery` aspetta.
+- per ritardare le risposte con `page.route` di Playwright il contesto vuole `serviceWorkers: 'block'`: in WebKit
+  il service worker le chiede da sé, e il ritardo non c'è.
 - un SVG dentro la pagina non dipinge il fondo (`fondo: false`): a finestre dispari il
   rettangolo opaco lasciava al bordo una colonna semitrasparente, che sullo schermo del
   proprietario (Wayland) era una riga. Non si vede più; le schermate DevTools la nascondono,

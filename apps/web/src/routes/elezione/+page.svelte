@@ -10,13 +10,13 @@
   import type { Location } from '@dodicisegni/geo';
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/state';
   import {
     electionParameters,
     fetchElection,
     fetchLocation,
     fetchTransits,
     RequestError,
+    stessaNascita,
     transitParameters,
     type ElectionResponse,
   } from '#lib/api.js';
@@ -41,6 +41,7 @@
   import { formatDegrees } from '#lib/format.js';
   import { BODY_LABEL, SIGN_LABEL } from '@dodicisegni/ruota';
   import { nowMoment, shiftDate, type MomentInput } from '#lib/moment.js';
+  import { rimettiQuery, ricomincia, scomparto } from '#lib/riposte.svelte.js';
 
   /** I sette dell'ordine caldeo: sono gli unici che reggano un'ora. */
   const REGGITORI: readonly BodyId[] = [
@@ -92,6 +93,8 @@
   let scelta = $state<PlanetaryHour | null>(null);
   let chart = $state<NatalChart | null>(null);
   let transits = $state<TransitChart | null>(null);
+  /** I parametri del confronto a schermo: dicono di quale nascita è. */
+  let confrontati: URLSearchParams | null = null;
   let loadingConfronto = $state(false);
   let confrontoError = $state<string | null>(null);
   const evidenza = new Evidenza();
@@ -158,21 +161,74 @@
   function nellIndirizzo(chiesti: URLSearchParams): void {
     const parametri = new URLSearchParams(chiesti);
     parametri.delete('to');
-    void goto(`?${parametri}`, { shallow: true, replace: true });
+    query = `?${parametri}`;
+    void goto(query, { shallow: true, replace: true });
   }
+
+  /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    location, from, ruler, skipMoonVoid, election, houseSystem, minorAspects, scelta, chart,
+    transits, aperto,
+    confrontati,
+    query,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      location, from, ruler, skipMoonVoid, election, houseSystem, minorAspects, scelta, chart,
+      transits, aperto,
+    } = riposto);
+  }
+
+  const memoria = scomparto('elezione', raccogli);
+  /** Falso dopo l'uscita: una risposta in ritardo non tocca più niente. */
+  let viva = true;
+  /** La query scritta nell'indirizzo per la figura a schermo. */
+  let query = '';
 
   onMount(() => {
     void (async () => {
-      await dallIndirizzo(page.url.searchParams);
+      const parametri = new URLSearchParams(window.location.search);
+      const riposto = memoria.riposto();
+      // Un indirizzo coi parametri vince su ciò che si era riposto, salvo che
+      // sia lo stesso da cui si era usciti.
+      if (
+        riposto &&
+        (!parametri.get('locationId') || (riposto.election && riposto.query === window.location.search))
+      ) {
+        riprendi(riposto);
+        confrontati = riposto.confrontati;
+        if (!election) return;
+        query = riposto.query;
+        await rimettiQuery(query, () => viva);
+        // Il confronto è con una nascita, che altrove può essere cambiata.
+        if (viva && scelta && !(chart && confrontati && stessaNascita(birth, confrontati))) {
+          if (conNascita) await scegli(scelta, false);
+          else dimentica();
+        }
+        return;
+      }
+      await dallIndirizzo(parametri);
       if (location) await load();
     })();
+
+    return () => {
+      memoria.riponi();
+      viva = false;
+      ultima += 1;
+      corsa.ferma();
+    };
   });
 
   /** Un calcolo alla volta: vedi `lib/corsa.ts`. */
   const corsa = new Corsa();
 
   async function load(): Promise<boolean> {
-    if (!location) return false;
+    if (!viva || !location) return false;
 
     // Due passi di ‹ › ravvicinati non tornano in ordine: senza, la prima
     // risposta poteva coprire la seconda, sotto la data della seconda.
@@ -221,7 +277,7 @@
    * Non serve nessun calcolo nuovo: un'ora planetaria è un istante, e i
    * transiti sono già il confronto fra una nascita e un istante qualsiasi.
    */
-  async function scegli(ora: PlanetaryHour): Promise<void> {
+  async function scegli(ora: PlanetaryHour, inVista = true): Promise<void> {
     if (!election || !conNascita) return;
 
     scelta = ora;
@@ -230,16 +286,17 @@
     confrontoError = null;
 
     try {
-      const body = await fetchTransits(
-        transitParameters(
-          birth,
-          { houseSystem, minorAspects },
-          istante(ora, election.range.timezone),
-        ),
+      const parametri = transitParameters(
+        birth,
+        { houseSystem, minorAspects },
+        istante(ora, election.range.timezone),
       );
+      const body = await fetchTransits(parametri);
       if (richiesta !== ultima) return;
       chart = body.chart;
       transits = body.transits;
+      confrontati = parametri;
+      if (!inVista) return;
       await tick();
       confronto?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } catch (cause) {
@@ -330,6 +387,7 @@
   etichetta="Luogo"
   chiudibile={election !== null}
   onsubmit={submit}
+  onnuova={() => void ricomincia('elezione')}
 >
   {#snippet striscia()}
     <div class="dove-quando" class:aperta={aperto}>
@@ -444,7 +502,7 @@
       hours={election.hours}
       voids={election.voids}
       filters={election.filters}
-      onselect={conNascita ? scegli : undefined}
+      onselect={conNascita ? (ora) => void scegli(ora) : undefined}
       selected={scelta?.start ?? null}
     />
 

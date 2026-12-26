@@ -4,7 +4,6 @@
   import type { Location } from '@dodicisegni/geo';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/state';
   import {
     fetchLocation,
     fetchSky,
@@ -37,10 +36,14 @@
   import { dignitySchoolOrNone, type DignitySchoolChoice } from '#lib/scuole-dignita.js';
   import DignityTable from '#lib/components/DignityTable.svelte';
   import LillyConditionsTable from '#lib/components/LillyConditionsTable.svelte';
-  import { isCompleteMoment, nowMoment } from '#lib/moment.js';
+  import { isCompleteMoment, nowMoment, stessoIstante, type MomentInput } from '#lib/moment.js';
+  import { rimettiQuery, ricomincia, scomparto } from '#lib/riposte.svelte.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
 
-  let moment = $state(nowMoment());
+  const inizio = nowMoment();
+  let moment = $state(inizio);
+  /** L'adesso messo dalla pagina; `null` se l'istante l'ha scelto chi guarda. */
+  let proposto: MomentInput | null = { ...inizio };
   let location = $state<Location | null>(null);
   let houseSystem = $state<HouseSystem>('placidus');
   let minorAspects = $state(false);
@@ -106,6 +109,7 @@
   async function dallIndirizzo(parametri: Pick<URLSearchParams, 'get'>): Promise<void> {
     const date = parametri.get('date');
     if (!date) return;
+    proposto = null;
 
     moment = {
       date,
@@ -133,16 +137,87 @@
    * tasto Indietro.
    */
   function nellIndirizzo(parametri: URLSearchParams): void {
-    void goto(`?${parametri}`, { shallow: true, replace: true });
+    query = `?${parametri}`;
+    void goto(query, { shallow: true, replace: true });
+  }
+
+  /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    moment, location, houseSystem, minorAspects, zodiac, ayanamsa, orbConvention, dignitySchool,
+    sky, placeLabel, antiscia, aperto, calendar,
+    scelto: !proposto || !stessoIstante(moment, proposto),
+    query,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      moment, location, houseSystem, minorAspects, zodiac, ayanamsa, orbConvention, dignitySchool,
+      sky, placeLabel, antiscia, aperto, calendar,
+    } = riposto);
+  }
+
+  const memoria = scomparto('cielo', raccogli);
+  /** Falso dopo l'uscita: una risposta in ritardo non tocca più niente. */
+  let viva = true;
+  /** La query scritta nell'indirizzo per la figura a schermo. */
+  let query = '';
+
+  /**
+   * Riprende il cielo lasciato. Dal menù, un istante mai toccato torna a
+   * essere adesso; un istante scelto, o scritto nell'indirizzo, resta.
+   */
+  async function daRiposto(riposto: ReturnType<typeof raccogli>, conIndirizzo: boolean): Promise<void> {
+    riprendi(riposto);
+    if (sky && (riposto.scelto || conIndirizzo)) {
+      proposto = riposto.scelto ? null : { ...moment };
+      query = riposto.query;
+      await rimettiQuery(query, () => viva);
+      return;
+    }
+    if (riposto.scelto) proposto = null;
+    else {
+      moment = nowMoment(new Date(), moment.timezone);
+      proposto = { ...moment };
+    }
+    // Il calendario parte dal giorno e non dall'ora: se il giorno e lo zodiaco
+    // sono gli stessi, è ancora quello.
+    const { calendar: calendario, sky: prima } = riposto;
+    if (!(await load()) || !sky || !prima) return;
+    const stesso =
+      sky.input.date === prima.input.date &&
+      sky.input.timezone === prima.input.timezone &&
+      sky.zodiac === prima.zodiac &&
+      sky.ayanamsa?.id === prima.ayanamsa?.id;
+    if (stesso) calendar = calendario;
   }
 
   // Il cielo di adesso non ha bisogno di essere chiesto: è la risposta che la
   // pagina può dare prima ancora della domanda, ed è il senso della sezione.
   onMount(() => {
     void (async () => {
-      await dallIndirizzo(page.url.searchParams);
+      const parametri = new URLSearchParams(window.location.search);
+      const conIndirizzo = parametri.get('date') !== null;
+      const riposto = memoria.riposto();
+      // Un indirizzo coi parametri vince su ciò che si era riposto, salvo che
+      // sia lo stesso da cui si era usciti.
+      if (riposto && (!conIndirizzo || (riposto.sky && riposto.query === window.location.search))) {
+        await daRiposto(riposto, conIndirizzo);
+        return;
+      }
+      await dallIndirizzo(parametri);
       await load();
     })();
+
+    return () => {
+      memoria.riponi();
+      viva = false;
+      ultima += 1;
+      corsaCalendario.ferma();
+    };
   });
 
   /**
@@ -156,7 +231,7 @@
 
   /** `true` se il cielo a schermo è quello che questa chiamata ha chiesto. */
   async function load(): Promise<boolean> {
-    if (!canSubmit) return false;
+    if (!viva || !canSubmit) return false;
 
     const richiesta = ++ultima;
     loading = true;
@@ -280,9 +355,16 @@
   etichetta="Luogo e opzioni"
   chiudibile={sky !== null}
   onsubmit={submit}
+  onnuova={() => void ricomincia('cielo')}
 >
   {#snippet striscia()}
-    <MomentFields bind:value={moment} id="cielo" onstep={load} compact={!aperto} />
+    <MomentFields
+      bind:value={moment}
+      id="cielo"
+      onstep={load}
+      onadesso={() => (proposto = { ...moment })}
+      compact={!aperto}
+    />
   {/snippet}
 
   {#snippet dettagli()}

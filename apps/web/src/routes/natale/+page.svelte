@@ -12,7 +12,6 @@
   } from '@dodicisegni/core';
   import { figuraNatale } from '@dodicisegni/ruota';
   import { onMount } from 'svelte';
-  import { page } from '$app/state';
   import {
     chartParameters,
     directionParameters,
@@ -24,11 +23,13 @@
     placidusParameters,
     fetchLocation,
     RequestError,
+    stessaNascita,
   } from '#lib/api.js';
   import { Corsa } from '#lib/corsa.js';
   import PrimaryDirectionsTable from '#lib/components/PrimaryDirectionsTable.svelte';
   import PlacidusTable from '#lib/components/PlacidusTable.svelte';
   import { nowMoment } from '#lib/moment.js';
+  import { scomparto, ricomincia } from '#lib/riposte.svelte.js';
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
   import { houseSystemOrDefault } from '#lib/house-systems.js';
@@ -132,7 +133,7 @@
 
   /** `true` se il tema a schermo è quello che questa chiamata ha chiesto. */
   async function calcola(): Promise<boolean> {
-    if (!canSubmit) return false;
+    if (!viva || !canSubmit) return false;
 
     const richiesta = ++ultima;
     loading = true;
@@ -259,6 +260,30 @@
   }
 
   /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    houseSystem, minorAspects, zodiac, ayanamsa, dignitySchool, orbConvention, chart, placeLabel,
+    quale, antiscia, aperto, mostrati, direzioni, placido,
+    query,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      houseSystem, minorAspects, zodiac, ayanamsa, dignitySchool, orbConvention, chart, placeLabel,
+      quale, antiscia, aperto, mostrati, direzioni, placido,
+    } = riposto);
+  }
+
+  const memoria = scomparto('natale', raccogli);
+  /** Falso dopo l'uscita: una risposta in ritardo non tocca più niente. */
+  let viva = true;
+  /** La query con cui la pagina è arrivata: dice se, tornando, l'indirizzo è lo stesso. */
+  let query = '';
+
+  /**
    * Questa pagina **legge** il proprio indirizzo ma non lo scrive mai.
    *
    * Dentro c'è una data di nascita, che finisce nella cronologia di chi apre il
@@ -268,13 +293,32 @@
    * riceve, però, deve trovarci un tema — e per questo la lettura c'è.
    */
   onMount(() => {
+    query = location.search;
     void (async () => {
-      const parametri = page.url.searchParams;
+      const parametri = new URLSearchParams(location.search);
+      const riposto = memoria.riposto();
+      const stessa = riposto?.mostrati ? stessaNascita(birth, riposto.mostrati) : false;
+      // Un indirizzo coi parametri vince su ciò che si era riposto, salvo che
+      // sia lo stesso da cui si era usciti, con la stessa nascita.
+      if (
+        riposto &&
+        (!parametri.get('date') || (riposto.chart && riposto.query === location.search && stessa))
+      ) {
+        riprendi(riposto);
+        // Altrove la nascita è cambiata: la figura si rifà per quella nuova,
+        // con le stesse convenzioni, o sotto il modulo di una persona
+        // resterebbe la carta di un'altra.
+        if (chart && !stessa && !(await calcola())) {
+          chart = null;
+          aperto = true;
+        }
+        return;
+      }
       if (!parametri.get('date')) return;
 
       const id = Number(parametri.get('locationId'));
       const luogo = Number.isInteger(id) && id > 0 ? await fetchLocation(id) : null;
-      if (!luogo) return;
+      if (!luogo || !viva) return;
 
       birthStore.value = birthFromParameters(parametri, luogo);
       houseSystem = houseSystemOrDefault(parametri.get('houseSystem'));
@@ -286,6 +330,14 @@
 
       if (await calcola()) aperto = false;
     })();
+
+    return () => {
+      memoria.riponi();
+      viva = false;
+      ultima += 1;
+      corsaDirezioni.ferma();
+      corsaPlacido.ferma();
+    };
   });
 </script>
 
@@ -346,6 +398,7 @@
   etichetta="Nascita"
   chiudibile={chart !== null}
   onsubmit={submit}
+  onnuova={() => void ricomincia('natale')}
   striscia={aperto ? undefined : opzioni}
 >
   {#snippet dettagli()}

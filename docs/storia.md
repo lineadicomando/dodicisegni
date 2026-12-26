@@ -105,6 +105,7 @@ porta il nome del file.
 | 93, `93-citazioni.md` | `49cbb33` |
 | 87, `87-direzioni-di-morin.md` | `01249e2` |
 | 97, `97-aspetti-ai-luoghi-di-morin.md` | `4a6bc9f` |
+| 98, `98-figure-che-restano.md` | `2d93981` |
 
 ## Le versioni
 
@@ -124,3 +125,4 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 | 0.89.0 | Il confronto di Morin dà gli aspetti dei sette ai cinque luoghi principali delle due figure, coi suoi orbi (XXIII.17, p. 664; XVI, p. 367); il suo prompt dà la natura benefica dei luminari e di Mercurio (XIII, pp. 294-295), le amicizie (XV, p. 348) e la qualità dell'antiscio (XVI, p. 369) | 97 |
 | 0.89.1 | Dal 21 dicembre al 6 gennaio nevica dietro la pagina, al posto del cielo stellato; un fiocco nella testata la spegne. Nessuna risposta cambia | — |
 | 0.89.2 | Col cielo stellato o la neve accesi, sullo scuro `--testo-tenue` e `--accento` sono un po' più chiari, e il testo resta sopra 4,5:1 anche sulla stella più luminosa. Nessuna risposta cambia | — |
+| 0.89.3 | Cambiando sezione e tornando, la figura calcolata e le sue scelte ci sono ancora, in memoria e basta; «Nuova» riparte dai predefiniti. In WebKit tornano visibili i cerchietti «solare» e «lunare» delle rivoluzioni. Nessuna risposta cambia | 98 |

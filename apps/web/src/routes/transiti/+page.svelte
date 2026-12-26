@@ -11,7 +11,6 @@
   } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
   import { onMount } from 'svelte';
-  import { page } from '$app/state';
   import {
     fetchLocation,
     fetchPassages,
@@ -19,6 +18,7 @@
     fetchTransits,
     passageParameters,
     RequestError,
+    stessaNascita,
     transitParameters,
   } from '#lib/api.js';
   import { birthFromParameters, isComplete, missingBirthFields } from '#lib/birth.js';
@@ -47,11 +47,15 @@
   import { collegamentiTransiti } from '#lib/collegamenti.js';
   import type { ParametriTransiti } from '@dodicisegni/lettura';
   import { orologioLetto } from '#lib/orologi.js';
-  import { isCompleteMoment, nowMoment } from '#lib/moment.js';
+  import { isCompleteMoment, nowMoment, stessoIstante, type MomentInput } from '#lib/moment.js';
+  import { scomparto, ricomincia } from '#lib/riposte.svelte.js';
 
   // La stessa nascita del tema e dell'elezione: si scrive una volta sola.
   const birth = $derived(birthStore.value);
-  let transit = $state(nowMoment());
+  const inizio = nowMoment();
+  let transit = $state(inizio);
+  /** L'istante messo dalla pagina e non da chi guarda; `null` se è stato scelto. */
+  let proposto: MomentInput | null = { ...inizio };
   /**
    * Il luogo da cui si guarda il transito, che può non esserci.
    *
@@ -153,18 +157,69 @@
   }
 
   /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    transit, transitLocation, houseSystem, minorAspects, zodiac, ayanamsa, chart, transits,
+    placeLabel, transitPlaceLabel, aperto, passages, passagesWarnings, passagesOrbite, mostrati,
+    scelto: !proposto || !stessoIstante(transit, proposto),
+    query,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      transit, transitLocation, houseSystem, minorAspects, zodiac, ayanamsa, chart, transits,
+      placeLabel, transitPlaceLabel, aperto, passages, passagesWarnings, passagesOrbite, mostrati,
+    } = riposto);
+  }
+
+  const memoria = scomparto('transiti', raccogli);
+  /** Falso dopo l'uscita: una risposta in ritardo non tocca più niente. */
+  let viva = true;
+  /** La query con cui la pagina è arrivata: dice se, tornando, l'indirizzo è lo stesso. */
+  let query = '';
+
+  /**
    * Anche questa pagina **legge** il proprio indirizzo ma non lo scrive mai:
    * dentro c'è una data di nascita. Vale la stessa ragione del tema, e il
    * collegamento si compone dal pulsante «copia link».
    */
   onMount(() => {
+    query = location.search;
     void (async () => {
-      const parametri = page.url.searchParams;
+      const parametri = new URLSearchParams(location.search);
+      const riposto = memoria.riposto();
+      const stessa = riposto?.mostrati ? stessaNascita(birth, riposto.mostrati) : false;
+      // Un indirizzo coi parametri vince su ciò che si era riposto, salvo che
+      // sia lo stesso da cui si era usciti, con la stessa nascita.
+      if (
+        riposto &&
+        (!parametri.get('date') || (riposto.chart && riposto.query === location.search && stessa))
+      ) {
+        riprendi(riposto);
+        // Senza una figura, l'istante proposto e mai toccato è quello di adesso.
+        if (chart || riposto.scelto) proposto = null;
+        else {
+          transit = nowMoment(new Date(), transit.timezone);
+          proposto = { ...transit };
+        }
+        // Altrove la nascita è cambiata: la figura si rifà per quella nuova,
+        // con le stesse convenzioni, o sotto il modulo di una persona
+        // resterebbe la carta di un'altra.
+        if (chart && !stessa && !(await calcola())) {
+          chart = null;
+          transits = null;
+          aperto = true;
+        }
+        return;
+      }
       if (!parametri.get('date')) return;
 
       const id = Number(parametri.get('locationId'));
       const luogo = Number.isInteger(id) && id > 0 ? await fetchLocation(id) : null;
-      if (!luogo) return;
+      if (!luogo || !viva) return;
 
       birthStore.value = birthFromParameters(parametri, luogo);
       houseSystem = houseSystemOrDefault(parametri.get('houseSystem'));
@@ -179,6 +234,7 @@
 
       const transitDate = parametri.get('transitDate');
       if (transitDate) {
+        proposto = null;
         transit = {
           date: transitDate,
           time: parametri.get('transitTime') ?? '',
@@ -188,6 +244,13 @@
 
       if (await calcola()) aperto = false;
     })();
+
+    return () => {
+      memoria.riponi();
+      viva = false;
+      ultima += 1;
+      corsaPassaggi.ferma();
+    };
   });
 
   async function submit(event: SubmitEvent): Promise<void> {
@@ -206,7 +269,7 @@
    * chiesto — e non quello di una richiesta più recente che l'ha scavalcata.
    */
   async function calcola(): Promise<boolean> {
-    if (!canSubmit) return false;
+    if (!viva || !canSubmit) return false;
 
     const richiesta = ++ultima;
     loading = true;
@@ -317,6 +380,7 @@
   etichetta="Nascita e opzioni"
   chiudibile={chart !== null && transits !== null}
   onsubmit={submit}
+  onnuova={() => void ricomincia('transiti')}
 >
   {#snippet striscia()}
     <MomentFields
@@ -324,6 +388,7 @@
       what="del transito"
       id="transito"
       onstep={calcola}
+      onadesso={() => (proposto = { ...transit })}
       compact={!aperto}
     />
   {/snippet}

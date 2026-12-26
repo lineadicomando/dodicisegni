@@ -1,8 +1,10 @@
 <script lang="ts">
   import type { CompositeChart, DavisonChart, NatalChart, Synastry } from '@dodicisegni/core';
   import type { Location } from '@dodicisegni/geo';
+  import { onMount } from 'svelte';
   import { biRuotaSinastria, ruotaComposito, ruotaDavison, type LatoSinastria } from '@dodicisegni/ruota';
   import {
+    chartParameters,
     fetchComposite,
     fetchDavison,
     fetchSynastry,
@@ -10,10 +12,12 @@
     parametriDellaRelazione,
     relationParameters,
     RequestError,
+    stessaNascita,
     type DavisonOrbsInput,
   } from '#lib/api.js';
   import { emptyBirthInput, isComplete, missingBirthFields, type BirthInput } from '#lib/birth.js';
   import { birthStore } from '#lib/birth-store.svelte.js';
+  import { scomparto, ricomincia } from '#lib/riposte.svelte.js';
   import { avvertenzeColTema } from '#lib/avvertenze.js';
   import { collegamentiRelazione } from '#lib/collegamenti.js';
   import BirthForm from '#lib/components/BirthForm.svelte';
@@ -81,6 +85,48 @@
     ...missingBirthFields(primo).map((campo) => `${campo} (prima nascita)`),
     ...missingBirthFields(secondo).map((campo) => `${campo} (seconda nascita)`),
   ]);
+
+  /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    secondo, residenza, minorAspects, orbs, synastry, temi, dentro, composite, davison, calcolati,
+    etichette, avvertenze, aperto,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      secondo, residenza, minorAspects, orbs, synastry, temi, dentro, composite, davison,
+      calcolati, etichette, avvertenze, aperto,
+    } = riposto);
+  }
+
+  const memoria = scomparto('relazioni', raccogli);
+
+  onMount(() => {
+    void (async () => {
+      const riposto = memoria.riposto();
+      if (!riposto) return;
+      riprendi(riposto);
+      // Altrove la prima nascita è cambiata: le figure si rifanno per quella
+      // nuova, con le stesse scelte.
+      if (!synastry || !calcolati) return;
+      const prima = chartParameters(calcolati.primo, { houseSystem: 'placidus', minorAspects: false });
+      if (!stessaNascita(primo, prima) && !(await calcola())) {
+        synastry = null;
+        composite = null;
+        davison = null;
+        aperto = true;
+      }
+    })();
+
+    return () => {
+      memoria.riponi();
+      ultima += 1;
+    };
+  });
 
   async function submit(event: SubmitEvent): Promise<void> {
     event.preventDefault();
@@ -154,7 +200,13 @@
   </p>
 </div>
 
-<ModuloPieghevole bind:aperto etichetta="Due nascite e opzioni" chiudibile={synastry !== null} onsubmit={submit}>
+<ModuloPieghevole
+  bind:aperto
+  etichetta="Due nascite e opzioni"
+  chiudibile={synastry !== null}
+  onsubmit={submit}
+  onnuova={() => void ricomincia('relazioni')}
+>
   {#snippet dettagli()}
     <section class="fascia" aria-labelledby="titolo-primo">
       <h2 class="titolo-fascia" id="titolo-primo">Prima nascita (I)</h2>

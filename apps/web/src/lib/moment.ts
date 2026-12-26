@@ -30,6 +30,11 @@ export function nowMoment(instant: Date = new Date(), timezone?: string): Moment
   return { date, time, timezone: zone };
 }
 
+/** `true` se i due moduli dicono lo stesso istante, sullo stesso orologio. */
+export function stessoIstante(uno: MomentInput, altro: MomentInput): boolean {
+  return uno.date === altro.date && uno.time === altro.time && uno.timezone === altro.timezone;
+}
+
 /**
  * `true` quando il modulo basta a calcolare.
  *

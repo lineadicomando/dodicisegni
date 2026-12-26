@@ -3,7 +3,6 @@
   import type { Location } from '@dodicisegni/geo';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/state';
   import {
     fetchHorary,
     fetchHoraryCompact,
@@ -41,14 +40,18 @@
   import { ETICHETTA_RUOTA_ORARIA, figuraOraria, ruotaOraria } from '@dodicisegni/ruota';
   import { CASE_LILLY } from '#lib/case-lilly.js';
   import { Evidenza } from '#lib/evidenza.svelte.js';
-  import { nowMoment } from '#lib/moment.js';
+  import { nowMoment, stessoIstante, type MomentInput } from '#lib/moment.js';
+  import { rimettiQuery, ricomincia, scomparto } from '#lib/riposte.svelte.js';
 
   /**
    * L'istante della domanda: adesso, come nell'oraria si fa. Una domanda
    * posta ieri si giudica sull'istante di ieri, e il modulo lo lascia
    * scrivere.
    */
-  let moment = $state(nowMoment());
+  const inizio = nowMoment();
+  let moment = $state(inizio);
+  /** L'istante messo dalla pagina e non da chi chiede; `null` se è stato scelto. */
+  let proposto: MomentInput | null = { ...inizio };
   let location = $state<Location | null>(null);
   /** La casa del quesito. Nessuna all'inizio: la sceglie chi chiede, e un default sceglierebbe al suo posto. */
   let house = $state<number | null>(null);
@@ -107,6 +110,7 @@
   async function dallIndirizzo(p: Pick<URLSearchParams, 'get'>): Promise<boolean> {
     const date = p.get('date');
     if (!date) return false;
+    proposto = null;
     moment = { date, time: p.get('time') ?? '', timezone: p.get('timezone') || nowMoment().timezone };
     const casa = Number(p.get('house'));
     house = Number.isInteger(casa) && casa >= 1 && casa <= 12 ? casa : null;
@@ -118,18 +122,72 @@
     return true;
   }
 
+  /**
+   * Che cosa resta di questa pagina quando si va in un'altra sezione: ogni
+   * variabile di stato, meno i caricamenti in corso, gli errori e i nodi del
+   * disegno. Vedi `lib/riposte.svelte.ts`.
+   */
+  const raccogli = () => ({
+    moment, location, house, derivata, derivedFrom, domanda, horary, mostrati, placeLabel, quale,
+    antiscia, aperto,
+    scelto: !proposto || !stessoIstante(moment, proposto),
+    query,
+  });
+
+  function riprendi(riposto: ReturnType<typeof raccogli>): void {
+    ({
+      moment, location, house, derivata, derivedFrom, domanda, horary, mostrati, placeLabel, quale,
+      antiscia, aperto,
+    } = riposto);
+  }
+
+  const memoria = scomparto('oraria', raccogli);
+  /** Falso dopo l'uscita: una risposta in ritardo non tocca più niente. */
+  let viva = true;
+  /** La query scritta nell'indirizzo per la figura a schermo. */
+  let query = '';
+
   onMount(() => {
+    query = window.location.search;
     void (async () => {
-      if ((await dallIndirizzo(page.url.searchParams)) && mancanti.length === 0) {
+      const parametri = new URLSearchParams(window.location.search);
+      const riposto = memoria.riposto();
+      // Un indirizzo coi parametri vince su ciò che si era riposto, salvo che
+      // sia lo stesso da cui si era usciti.
+      if (
+        riposto &&
+        (!parametri.get('date') || (riposto.horary && riposto.query === window.location.search))
+      ) {
+        riprendi(riposto);
+        // Senza una figura, l'istante proposto e mai toccato è quello di
+        // adesso: una domanda si pone quando la si pone.
+        if (horary || riposto.scelto) proposto = null;
+        else {
+          moment = nowMoment(new Date(), moment.timezone);
+          proposto = { ...moment };
+        }
+        if (horary) {
+          query = riposto.query;
+          await rimettiQuery(query, () => viva);
+        }
+        return;
+      }
+      if ((await dallIndirizzo(parametri)) && mancanti.length === 0) {
         if (await load()) aperto = false;
       }
     })();
+
+    return () => {
+      memoria.riponi();
+      viva = false;
+      ultima += 1;
+    };
   });
 
   let ultima = 0;
 
   async function load(): Promise<boolean> {
-    if (!parametri || mancanti.length > 0) return false;
+    if (!viva || !parametri || mancanti.length > 0) return false;
     const richiesta = ++ultima;
     // Fermati adesso: durante la richiesta il modulo può cambiare.
     const chiesti = parametri;
@@ -141,7 +199,8 @@
       horary = body.horary;
       mostrati = chiesti;
       placeLabel = body.place?.label ?? null;
-      void goto(`?${chiesti}`, { shallow: true, replace: true });
+      query = `?${chiesti}`;
+      void goto(query, { shallow: true, replace: true });
       return true;
     } catch (cause) {
       if (richiesta !== ultima) return false;
@@ -199,9 +258,16 @@
   etichetta="Domanda, luogo e casa"
   chiudibile={horary !== null}
   onsubmit={submit}
+  onnuova={() => void ricomincia('oraria')}
 >
   {#snippet striscia()}
-    <MomentFields bind:value={moment} id="oraria" what="Quando è posta la domanda" compact={!aperto} />
+    <MomentFields
+      bind:value={moment}
+      id="oraria"
+      what="Quando è posta la domanda"
+      onadesso={() => (proposto = { ...moment })}
+      compact={!aperto}
+    />
   {/snippet}
 
   {#snippet dettagli()}
@@ -215,7 +281,7 @@
           placeholder="Per esempio: otterrò il lavoro per cui ho fatto il colloquio?"
         ></textarea>
         <p class="suggerimento">
-          Resta in questa pagina: serve solo al prompt per un'AI, e non va al server.
+          Resta nella memoria di questa scheda: serve solo al prompt per un'AI, e non va al server.
         </p>
       </div>
 

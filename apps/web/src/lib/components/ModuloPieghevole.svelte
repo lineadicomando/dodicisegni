@@ -31,6 +31,13 @@
     chiudibile?: boolean;
     onsubmit: (event: SubmitEvent) => void;
     /**
+     * Ripartire da capo. La figura resta anche cambiando sezione, e tornare
+     * dal menù non svuota più la pagina: serve un gesto che lo dica.
+     *
+     * Il pulsante c'è solo a modulo chiuso, cioè quando c'è una figura.
+     */
+    onnuova?: () => void;
+    /**
      * La riga che resta visibile anche a modulo chiuso: l'istante da sfogliare,
      * le opzioni lungo cui il risultato si rilegge.
      *
@@ -48,6 +55,7 @@
     etichetta,
     chiudibile = false,
     onsubmit,
+    onnuova,
     striscia,
     dettagli,
   }: Props = $props();
@@ -92,9 +100,16 @@
       {@render striscia?.()}
 
       {#if !aperto}
-        <button type="button" class="commuta" aria-expanded="false" onclick={commuta}>
-          {etichetta}
-        </button>
+        <div class="comandi">
+          <button type="button" class="commuta" aria-expanded="false" onclick={commuta}>
+            {etichetta}
+          </button>
+          {#if onnuova}
+            <button type="button" class="commuta" title="Ricomincia con le opzioni predefinite" onclick={onnuova}>
+              Nuova
+            </button>
+          {/if}
+        </div>
       {/if}
     </div>
   {/if}
@@ -137,8 +152,28 @@
     align-items: center;
   }
 
+  /* Su un telefono i pulsanti vanno sotto: accanto coprivano i controlli. */
+  @media (max-width: 40rem) {
+    .modulo.chiuso .testa {
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+    }
+
+    .comandi {
+      margin-left: auto;
+    }
+  }
+
   .testa + .dettagli {
     margin-top: 1.5rem;
+  }
+
+  .comandi {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
 
   .commuta {

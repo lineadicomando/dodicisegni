@@ -39,3 +39,10 @@ Da qui in giù le sessioni nuove.
 - **26 dicembre 2026, il testo sopra le stelle nel tema scuro; la 0.89.2, fuori dalle voci.** Il difetto lasciato dalla 0.89.1: tenue a 4,13:1 e accento a 3,68:1
   sopra una stella a piena luce. Schiariti i due colori, come sul chiaro si erano scuriti, invece di infittire il velo (al 93% il cielo sotto il testo quasi
   sparisce) o di abbassare le stelle (si spegnerebbe anche nei margini). `lib/contrasto.test.ts` ricalcola i due aspetti dai file.
+- **26 dicembre 2026, voce 98, le figure che restano cambiando pagina; la 0.89.3.** Il proprietario ha preso le quattro proposte. Ogni sezione ripone il suo
+  stato quando si smonta e lo riprende quando si rimonta; «Nuova» rimonta la pagina con un `{#key}`, così i predefiniti non si scrivono due volte. Il rischio
+  indicato dalla voce, un campo dimenticato, lo guarda una prova che legge le sette pagine come testo. Provato su Chromium, Firefox e WebKit nella VM (testo, campi,
+  disegni e indirizzo uguali prima e dopo, dal menù e con Indietro, senza richieste) e in Electron col server compilato, non nel pacchetto. Corretti strada facendo:
+  una risposta del Cielo arrivata dopo l'uscita scriveva la sua query sulla pagina in cui si era andati; a 360 punti i pulsanti della striscia
+  coprivano i controlli; in WebKit i cerchietti «solare» e «lunare» erano larghi zero, anche sul sito in rete. La voce non prevedeva una cifra; il proprietario ha
+  scelto la terza, come per la neve e il contrasto. La parte su dodicicase della voce non è stata aperta altrove: si rilegge nel suo file.

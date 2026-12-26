@@ -9,7 +9,7 @@
    * a ogni ricostruzione, e un'informativa che si dice aggiornata senza
    * esserlo dice il falso proprio sul punto in cui deve essere credibile.
    */
-  const AGGIORNAMENTO = '24 dicembre 2026';
+  const AGGIORNAMENTO = '26 dicembre 2026';
 
   /**
    * Giorni di conservazione del log degli errori del server.
@@ -254,17 +254,20 @@
   I primi tre non richiedono il tuo consenso: sono strettamente necessari a far
   funzionare la navigazione e non permettono di riconoscerti. Nemmeno il quarto
   permette di riconoscerti: serve a sapere quando il sito non risponde. Non c'è
-  nessun banner. Le opzioni che scegli nel modulo, sistema di
-  case e aspetti minori, non vengono memorizzate affatto: vivono nella pagina
-  aperta e spariscono quando la chiudi.
+  nessun banner.
 </p>
 
 <p>
-  Lo stesso vale per i dati di nascita, con una precisazione che ti riguarda:
-  passando dal tema ai transiti o all'elezione <strong>li ritrovi già
-  scritti</strong>, per non doverli ridigitare a ogni sezione. Restano nella
-  memoria della pagina aperta, non in un archivio e non sul disco: ricaricando
-  il sito i campi tornano vuoti.
+  I dati di nascita, le opzioni del modulo, le figure calcolate e la domanda
+  dell'Astrologia oraria <strong>il sito non li scrive sul dispositivo</strong>.
+  Passando da una sezione all'altra li ritrovi, per non doverli ridigitare né
+  ricalcolare: la nascita è la stessa in tutte le sezioni, e di ogni sezione
+  resta l'ultima figura. Stanno nella memoria della scheda aperta, non in un
+  archivio e non sul disco, e chiunque usi quella scheda dopo di te li vede.
+  Spariscono ricaricando il sito o chiudendo la scheda. Il pulsante
+  <em>Nuova</em> toglie la figura di quella sezione e lascia la nascita. Su
+  Astrologia oraria, Cielo ed Elezione, ricaricando, la figura si ricalcola
+  dall'indirizzo.
 </p>
 
 <h2>Nessuna profilazione, nessun marketing</h2>
