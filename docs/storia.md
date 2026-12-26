@@ -126,3 +126,4 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 | 0.89.1 | Dal 21 dicembre al 6 gennaio nevica dietro la pagina, al posto del cielo stellato; un fiocco nella testata la spegne. Nessuna risposta cambia | — |
 | 0.89.2 | Col cielo stellato o la neve accesi, sullo scuro `--testo-tenue` e `--accento` sono un po' più chiari, e il testo resta sopra 4,5:1 anche sulla stella più luminosa. Nessuna risposta cambia | — |
 | 0.89.3 | Cambiando sezione e tornando, la figura calcolata e le sue scelte ci sono ancora, in memoria e basta; «Nuova» riparte dai predefiniti. In WebKit tornano visibili i cerchietti «solare» e «lunare» delle rivoluzioni. Nessuna risposta cambia | 98 |
+| 0.89.4 | Sotto i 45rem le voci del menù stanno in fila da sinistra a distanza fissa e vanno a capo da sole, invece di distribuirsi da un margine all'altro; l'area da toccare è alta 39 punti. Nessuna risposta cambia | — |

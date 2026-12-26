@@ -46,3 +46,8 @@ Da qui in giù le sessioni nuove.
   una risposta del Cielo arrivata dopo l'uscita scriveva la sua query sulla pagina in cui si era andati; a 360 punti i pulsanti della striscia
   coprivano i controlli; in WebKit i cerchietti «solare» e «lunare» erano larghi zero, anche sul sito in rete. La voce non prevedeva una cifra; il proprietario ha
   scelto la terza, come per la neve e il contrasto. La parte su dodicicase della voce non è stata aperta altrove: si rilegge nel suo file.
+- **26 dicembre 2026, il menù in fila sotto i 45rem; la 0.89.4.** Il proprietario lo vedeva sparpagliato su una finestra di 670 punti: la griglia da tre e
+  quattro voci si distribuiva da un margine all'altro. Provate sulla pagina e scartate: centrato (le righe cominciano in punti diversi), quattro colonne
+  allineate (non entrano a 390), una riga che scorre (nasconde sezioni). Il pulsante che piega l'elenco, come in shipan, no: là ogni pagina ha il titolo
+  visibile, qui gli `h1` delle sezioni sono nascosti e la voce sottolineata dice dove si è; risparmierebbe una riga. Appena sotto i 606 punti «Cielo» resta sola
+  sulla seconda riga, e si è lasciata. Visto e non toccato: a 320 punti la pagina dei transiti sborda di 13, per il campo della località.

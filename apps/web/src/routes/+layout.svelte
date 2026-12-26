@@ -341,20 +341,21 @@
     list-style: none;
   }
 
-  /* Su un telefono le sette voci non stanno in una riga. Qui i pulsanti salgono
-     nell'angolo, accanto al marchio dove lo spazio c'è, e le voci si dispongono in
-     due righe: tre sopra (l'ingresso, il tema, i transiti) e quattro sotto. Uno
-     scorrimento orizzontale le terrebbe in una riga, ma ne nasconderebbe una fuori
-     dallo schermo, e una sezione che non si vede è una sezione che non c'è.
+  /* Sotto la soglia i pulsanti salgono nell'angolo, accanto al marchio dove lo
+     spazio c'è, e le voci hanno la riga tutta per loro. Restano in fila da
+     sinistra, alla stessa distanza che hanno su uno schermo largo, e vanno a capo
+     da sole: distribuite da un margine all'altro, su una finestra di 670 punti
+     avevano fra loro più vuoto che parole, e non si leggevano come un gruppo.
 
-     Le righe le fa la griglia, non lo spazio: la quarta voce va sotto a ogni
-     larghezza. A 360 punti le parole chiedono 263 punti su 301 (misurato il 6
-     dicembre 2026, con «Relazioni»). Con la vedica accesa l'ottava voce va su una
-     terza riga.
+     Le sette voci chiedono 566 punti: stanno in una riga da 606 di finestra in su,
+     e a 360 e 390 si dividono in tre sopra e quattro sotto (misurato il 26 dicembre
+     2026). Uno scorrimento orizzontale le terrebbe sempre in una riga, ma ne
+     nasconderebbe qualcuna fuori dallo schermo, e una sezione che non si vede è una
+     sezione che non c'è.
 
      La soglia è la larghezza a cui voci e pulsanti smettono di stare in una riga:
-     con sette voci stanno in riga da 710 punti di finestra in su; 45rem, 720 punti,
-     ne lascia qualcuno di margine. Una voce che si allunga va rimisurata qui. */
+     con sette voci ci stanno da 710 punti di finestra in su; 45rem, 720 punti, ne
+     lascia qualcuno di margine. Una voce che si allunga va rimisurata qui. */
   @media (max-width: 45rem) {
     header {
       position: relative;
@@ -366,40 +367,17 @@
       right: 0;
     }
 
+    /* Lo stacco dal marchio lo fa già l'aria sopra le voci. */
+    .barra {
+      margin-top: 0.1rem;
+    }
+
     nav {
       flex: 1 1 100%;
     }
 
-    /* Dodici colonne: le tre voci di sopra ne prendono quattro, le quattro di
-       sotto tre, e le colonne si misurano sulle parole, che non vanno a capo. */
     nav ul {
-      display: grid;
-      grid-template-columns: repeat(12, auto);
-      justify-content: space-between;
-      gap: 0.4rem 0;
-    }
-
-    nav li {
-      justify-self: start;
-      padding-right: 0.6rem;
-      white-space: nowrap;
-    }
-
-    nav li:nth-child(-n + 3) {
-      grid-column: span 4;
-    }
-
-    nav li:nth-child(n + 4) {
-      grid-column: span 3;
-    }
-
-    /* La sottolineatura scende sul filo della testata solo dall'ultima riga.
-       Dalla prima, col margine negativo, cadeva sulla voce di sotto e la
-       tagliava a metà: qui sta subito sotto la parola, dentro lo spazio fra le
-       due righe. */
-    nav li:nth-child(-n + 3) a {
-      padding-bottom: 0.2rem;
-      margin-bottom: 0;
+      row-gap: 0;
     }
   }
 
@@ -433,6 +411,17 @@
        riga non sobbalza di un pixel passando da una sezione all'altra. */
     border-bottom: 2px solid transparent;
     margin-bottom: -0.65rem;
+  }
+
+  /* Qui e non nel blocco di sopra, perché deve venire dopo la regola che
+     scavalca. La sottolineatura sta subito sotto la parola invece che sul filo
+     della testata, che con due righe toccherebbe solo l'ultima; l'aria che fa
+     posto al dito, una quarantina di punti in tutto, sta quindi sopra. */
+  @media (max-width: 45rem) {
+    nav a {
+      padding-block: 0.8rem 0.2rem;
+      margin-bottom: 0;
+    }
   }
 
   nav a:hover {

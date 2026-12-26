@@ -153,7 +153,7 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   rettangolo opaco lasciava al bordo una colonna semitrasparente, che sullo schermo del
   proprietario (Wayland) era una riga. Non si vede più; le schermate DevTools la nascondono,
   si vede nel canale alfa di una schermata vera o nella VM (`cmdln-vm-test`).
-- il menù dell'interfaccia va su due righe, tre voci sopra e quattro sotto, sotto i 45rem
+- il menù dell'interfaccia sotto i 45rem ha la riga per sé, e le voci vanno a capo da sole: una riga da 606 punti di finestra, due sui telefoni
   (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sette
   voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
   a 360, 560, 700, 710 e 730 punti, guardando che nessuna voce vada a capo dentro di sé
