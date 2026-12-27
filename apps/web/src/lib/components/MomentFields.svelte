@@ -158,10 +158,12 @@
 
   /* Ogni campo prende la sua larghezza, non metà della riga: con la crescita
      libera giorno e ora finivano ai due capi del modulo, a mezzo schermo l'uno
-     dall'altro. La misura la danno gli input, che ne hanno una propria. */
+     dall'altro. La misura la danno gli input, che ne hanno una propria; il tetto
+     serve alle etichette lunghe, che a 320 punti uscivano dal riquadro. */
   .campo {
     flex: 0 0 auto;
     min-width: 0;
+    max-width: 100%;
   }
 
   .fuso {

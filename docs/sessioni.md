@@ -50,4 +50,9 @@ Da qui in giù le sessioni nuove.
   quattro voci si distribuiva da un margine all'altro. Provate sulla pagina e scartate: centrato (le righe cominciano in punti diversi), quattro colonne
   allineate (non entrano a 390), una riga che scorre (nasconde sezioni). Il pulsante che piega l'elenco, come in shipan, no: là ogni pagina ha il titolo
   visibile, qui gli `h1` delle sezioni sono nascosti e la voce sottolineata dice dove si è; risparmierebbe una riga. Appena sotto i 606 punti «Cielo» resta sola
-  sulla seconda riga, e si è lasciata. Visto e non toccato: a 320 punti la pagina dei transiti sborda di 13, per il campo della località.
+  sulla seconda riga, e si è lasciata. Visto e non toccato: a 320 punti la pagina dei transiti sborda di 13 (corretto nella 0.89.5).
+- **27 dicembre 2026, i moduli stretti a 320 punti; la 0.89.5.** Lo sbordo dei transiti non veniva dal campo della località ma dalla griglia che lo contiene,
+  `minmax(18rem, 1fr)`: 288 punti di minimo in un riquadro che ne ha 230. Lo stesso nelle rivoluzioni, dove anche «solare / lunare» non andava a capo; nell'oraria
+  le etichette di giorno e ora uscivano dal riquadro. Fino a 378 punti di finestra il campo invadeva già il margine, senza che la pagina scorresse. 320 punti sono
+  anche una finestra da 1280 ingrandita al 400% (WCAG 1.4.10). Guardate le sette sezioni col modulo aperto, senza risultati; la tabella di Cielo supera il
+  margine di 15 punti e non fa scorrere la pagina: lasciata.

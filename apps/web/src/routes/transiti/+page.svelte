@@ -550,7 +550,9 @@
      non di tutto il modulo, e la nota usa lo spazio accanto. */
   .luogo-transito {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    /* Mai più larga del riquadro: 18rem fissi, a 320 punti, facevano scorrere la
+       pagina di lato. */
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     gap: 0.5rem 1.25rem;
     align-items: end;
   }
