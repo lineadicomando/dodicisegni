@@ -117,11 +117,10 @@ cambia muove la seconda cifra.
 Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.md`, `versioni-0.42-0.44.md`,
 `versioni-0.45-0.47.md`, `versioni-0.48-0.51.md`, `versioni-0.52-0.54.md`, `versioni-0.54.3-0.57.md`,
 `versioni-0.58-0.59.md`, `versioni-0.60-0.63.md`, `versioni-0.64-0.70.md`, `versioni-0.71-0.81.md`,
-`versioni-0.82-0.88.md`. Qui resta l'ultima.
+`versioni-0.82-0.88.md`. Qui restano le 0.89.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
-| 0.88.0 | Il prompt delle rivoluzioni di Morin dà le significazioni delle dodici case (XVII, pp. 387-389), coi significati per accidente della casa opposta, e la natura dei benefici e dei malefici coi loro aspetti (XXI, pp. 522-523) | 87 |
 | 0.89.0 | Il confronto di Morin dà gli aspetti dei sette ai cinque luoghi principali delle due figure, coi suoi orbi (XXIII.17, p. 664; XVI, p. 367); il suo prompt dà la natura benefica dei luminari e di Mercurio (XIII, pp. 294-295), le amicizie (XV, p. 348) e la qualità dell'antiscio (XVI, p. 369) | 97 |
 | 0.89.1 | Dal 21 dicembre al 6 gennaio nevica dietro la pagina, al posto del cielo stellato; un fiocco nella testata la spegne. Nessuna risposta cambia | — |
 | 0.89.2 | Col cielo stellato o la neve accesi, sullo scuro `--testo-tenue` e `--accento` sono un po' più chiari, e il testo resta sopra 4,5:1 anche sulla stella più luminosa. Nessuna risposta cambia | — |

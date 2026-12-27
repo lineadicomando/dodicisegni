@@ -162,34 +162,12 @@ Book of Tables* di Michelsen) ci sono, ma in prestito, non scaricabili.
 
 ## Le dipendenze e l'interfaccia
 
-**`sprintf-js` sotto `electron-builder`.** Fino a ottobre 2026 `npm audit`
-lo dava moderato in tutte le versioni, con `roarr`, `global-agent`,
-`@electron/get` e la catena di `app-builder-lib`, senza un rimedio vero; il
-30 ottobre 2026 non lo segnala più, anche se la catena è ancora installata.
-Girava solo quando si costruisce l'AppImage, e nell'AppImage non entra.
-
-**`deepmerge` sotto SvelteKit.** Resta dalla voce 29, chiusa il 30 ottobre
-2026, quando gli avvisi di `npm audit` erano nove: `electron` è passato alla
-43.8.4 (fissata esatta in `apps/desktop/package.json`, e l'AppImage
-ricostruita parte), `zod` alla 4 (l'SDK MCP 1.32.1 accetta `^3.25 || ^4.0`;
-lo schema di `tools/list` ha perso `additionalProperties: false`, che zod 3
-dichiarava senza applicarlo, e gli interi hanno preso i limiti dei numeri
-sicuri; per il resto è identico), e `npm audit fix` ha aggiornato
-`body-parser`, `@hono/node-server`, `fast-uri`, SvelteKit (3.1.1) e
-adapter-node (6.0.1) dentro i manifesti. Restano quattro avvisi bassi su
-`deepmerge`, sotto `@sveltejs/vite-plugin-svelte`, `kit` e `adapter-node`:
-il «fix» che `npm audit` propone è una versione 0.0.x di SvelteKit, cioè un
-ritorno indietro di anni. Non si segue; si aspetta un aggiornamento di
-`vite-plugin-svelte`, e `npm audit` dice quando.
-
-**Gli avvisi sotto `electron-builder`.** Dalla voce 88, chiusa il 24 dicembre 2026: dopo
-`npm audit fix` ne restano otto, tutti sotto `electron-builder` 26.18.1 (la più recente della 26) salvo
-`semver`, che serve anche al lint: sette moderati (`minimatch`, `semver` e la catena di
-`app-builder-lib`) e uno alto, `tar`, corretto solo dopo la 8.0.1, mentre `app-builder-lib` e
-`node-gyp` chiedono la 7. `npm audit fix` dice di poterlo correggere e non cambia niente; con
-`--force` propone `electron-builder` 25.1.0, un ritorno indietro. Non si segue, e la 8 di `tar` non si
-impone con un `overrides`: girano solo costruendo l'AppImage o col lint, su archivi e modelli nostri, e
-`npm audit --omit=dev` dà zero. Si riguarda quando esce la 27 di `electron-builder`.
+**Gli avvisi di `npm audit`.** Al 27 dicembre 2026 sono otto, tutti di sviluppo (`npm audit --omit=dev` dà zero), sotto
+`electron-builder` 26.18.1 salvo `semver`, che serve anche al lint: sette moderati (`minimatch`, `semver` e la catena di
+`app-builder-lib`) e uno alto, `tar`, corretto solo dopo la 8.0.1 mentre `app-builder-lib` e `node-gyp` chiedono la 7. `npm audit fix`
+non cambia niente; con `--force` propone la 25.1.0, un ritorno indietro. La 8 di `tar` non si impone con un `overrides`: girano solo
+costruendo l'AppImage o col lint, su archivi nostri. Si riguarda quando esce la 27 di `electron-builder`. `sprintf-js` e
+`deepmerge`, segnalati fino all'autunno (voce 29), non lo sono più.
 
 **L'avviso di Chrome sui campi di modulo senza `id` né `name`.** Compare in
 console come *issue*, «A form field element should have an id or name
@@ -246,6 +224,10 @@ testa, e su `/natale` è alto 267 punti su 760 (155-206 altrove); il dialogo di 
 titolo l'indirizzo `blob:`, ma il nome del file è quello giusto; ASC e DSC toccano il bordo della ruota; il
 font di ripiego fa i glifi dei pianeti più piccoli in Chrome che in Firefox e WebKit; dopo un aggiornamento
 le sezioni vanno riaperte una volta per averle fuori rete.
+
+**Visto il 26 e il 27 dicembre 2026, lasciato com'è**: appena sotto i 606 punti di finestra «Cielo» resta sola sulla seconda riga del
+menù; a 320 la tabella di Cielo supera il margine di 15 punti senza far scorrere la pagina. A 320 si sono guardati i moduli aperti
+delle sette sezioni in Firefox, non i risultati calcolati.
 
 **Mai provati**: il desktop su Windows (non c'è una macchina); i rapporti NEL in un browser vero; la certificazione di Cloudflare sul sito del
 Data Privacy Framework. Non guastati per misurare le prove: `mcp`, `lettura`, `cli.ts`, i

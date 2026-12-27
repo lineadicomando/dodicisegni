@@ -7,99 +7,60 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
 
 ## Compilare e avviare
 
-- se il typecheck di `apps/web` cade su `config.kit.paths.origin`,
-  `node_modules` è indietro rispetto al lockfile e serve un `npm install`. Se
-  `node_modules` è vuoto (è successo il 9 dicembre), `npm ci` e poi la build di
-  `ruota`, `lettura`, `core` e `geo`, che `mcp` e `web` leggono compilati.
-- `npx vitest run` si lancia dentro il pacchetto (`packages/mcp`…): dalla radice
-  non trova le dipendenze del workspace e cade prima di cominciare.
-- `apps/web` e `packages/mcp` vedono `core` e `lettura` compilati, non i
-  sorgenti: dopo un export nuovo di `core` serve `npm run build -w
-  @dodicisegni/core`, dopo una modifica a un documento di lettura `npm run
-  build -w @dodicisegni/lettura`, e il server di sviluppo di Vite va
-  riavviato, o risponde 500 dicendo che l'export non c'è.
-- l'immagine Docker non si costruisce da questa cartella: le icone generate
-  in `apps/web/static/` erano collegamenti fuori dal repo e `build-icons.mjs`
-  cadeva con `ENOENT`. Dal 20 dicembre 2026 sono file veri, ma la build da qui
-  non è stata riprovata. Si costruisce da un'esportazione
-  pulita (`git archive HEAD | tar -x -C <cartella vuota>`), come fa il
-  server dal suo clone.
-- TypeScript 6 non include più da sé i tipi di `node_modules/@types`: un pacchetto senza `types`
-  non vede `URL` né `URLSearchParams`. `lettura` li prende da `lib: ["ES2023", "DOM"]`, che non è
-  una dipendenza da Node (9 dicembre 2026).
-- `ruota` si compila prima di `core` (la CLI disegna): dopo una modifica al
-  disegno `npm run build -w @dodicisegni/ruota`, o `core`, `mcp` e le prove
-  che importano il pacchetto vedono quello vecchio.
-- il server compilato si prova su una porta sua (`PORT=3187 npm start -w
-  @dodicisegni/web`), così non si scontra con un server di sviluppo aperto.
-- prima di provare il server compilato va rifatto `npm run build`: `apps/web/build` non è nel repo e
-  resta com'era all'ultima build.
-- **un server in sottofondo**: prima si guarda se la porta è libera (`fuser 3187/tcp`), e se è occupata ci si
-  ferma e se ne prende un'altra; poi si tiene il suo pid (`node … & S=$!`) e si spegne quello (`kill $S`). Mai `pkill -f`, e
-  `fuser -k` solo su una porta che si è aperta da sé: il 25 dicembre uno script ha trovato occupata la 3100, è andato avanti lo stesso
-  e ha chiuso il processo di qualcun altro.
+- **Chi legge chi, compilato**: `core` legge `ruota` e `lettura` (la CLI disegna e scrive i prompt); `web` e `mcp` leggono `core`, `lettura`, `ruota` e `geo`. Dopo una
+  modifica `npm run build -w @dodicisegni/<pacchetto>`, o si vede quello vecchio; il server di Vite va riavviato, o risponde
+  500 dicendo che l'export non c'è. `npm run typecheck` li ricompila tutti.
+- `npx vitest run` si lancia dentro il pacchetto: dalla radice cade prima di cominciare.
+- se il typecheck di `apps/web` cade su `config.kit.paths.origin`, `node_modules` è indietro rispetto al lockfile: `npm install`. Se è
+  vuoto, `npm ci` e poi la build di `ruota`, `lettura`, `core` e `geo`.
+- l'immagine Docker si costruisce da un'esportazione pulita (`git archive HEAD | tar -x -C <cartella vuota>`), come fa il server
+  dal suo clone. Da questa cartella cadeva sulle icone di `apps/web/static/`, che erano collegamenti; dal 20 dicembre 2026 sono file
+  veri, ma non è stato riprovato.
+- TypeScript 6 non include da sé i tipi di `node_modules/@types`: un pacchetto senza `types` non vede `URL` né `URLSearchParams`.
+  `lettura` li prende da `lib: ["ES2023", "DOM"]`, che non è una dipendenza da Node.
+- il server compilato si prova dopo un `npm run build` nuovo (`apps/web/build` resta com'era all'ultima) e su una porta sua
+  (`PORT=3187 npm start -w @dodicisegni/web`).
+- **un server in sottofondo**: se la porta è occupata (`fuser 3187/tcp`) se ne prende un'altra; poi si tiene il suo pid (`node … & S=$!`) e si
+  spegne quello. Mai `pkill -f`, e `fuser -k` solo su una porta aperta da sé: il 25 dicembre uno script ha chiuso così il
+  processo di qualcun altro.
 
 ## Le prove e il lint
 
-- **Tutti i controlli, a parti parallele** (un paio di minuti): prima `npm run typecheck`, da solo, che ricompila i
-  pacchetti e rigenera i tipi di `svelte-kit`; poi `core` (`npx vitest run --maxWorkers=4` nel pacchetto), dopo qualche
-  secondo `ruota` (`--maxWorkers=3`: due `vitest` partiti insieme si pestano `node_modules/.vitest-cache`), e intanto
-  `npx eslint packages`; poi `lettura`, `geo`, `mcp` e `npx eslint apps`; per ultimo `web`, da solo. Tutto insieme no: su
-  dodici thread scadono i tempi di `web`. Il lint insieme al typecheck o a `web` dà falsi
-  `no-unnecessary-type-assertion`. `mcp` legge `core` e `lettura` compilati: dopo una modifica la build viene prima.
-- **dopo `npm version` o un cambio di ramo il typecheck viene prima del lint**, anche se si è toccato solo un testo: senza, `npx
-  eslint apps` dà dieci falsi `no-unnecessary-type-assertion`. L'uscita di una prova caduta si legge prima di rilanciarla, o il log va perso.
+- **Tutti i controlli, a parti parallele** (un paio di minuti): prima `npm run typecheck`, da solo; poi `core` (`npx vitest run
+  --maxWorkers=4` nel pacchetto), dopo qualche secondo `ruota` (`--maxWorkers=3`: due `vitest` partiti insieme si pestano
+  `node_modules/.vitest-cache`), e intanto `npx eslint packages`; poi `lettura`, `geo`, `mcp`, sfalsati di due secondi, e `npx eslint apps`; per
+  ultimo `web`, da solo. Tutto insieme no: su dodici thread scadono i tempi di `web`.
+- **il typecheck viene prima del lint**, anche dopo `npm version` o un cambio di ramo: senza, o col lint insieme al typecheck o a `web`,
+  escono falsi `no-unnecessary-type-assertion`.
+- **il lint si guarda intero, e prima di ogni commit**: l'ultima riga è vuota anche quando ci sono errori. I più frequenti:
+  `no-unnecessary-condition` su un valore che a runtime può arrivare sbagliato (si allarga il tipo della variabile, non si toglie il
+  controllo) e le asserzioni superflue nelle prove, che `npx eslint --fix` toglie; ma non il `GET(event as never)` delle prove delle rotte,
+  che serve a svelte-check.
+- l'uscita di una prova caduta si legge prima di rilanciarla, o il log va perso.
 - **la lettura di prova di un prompt**: con `core` e `lettura` compilati, uno script sotto `/tmp` compone il documento
-  (`letturaRivoluzioneDaIncollare` e simili, coi `format…Compact`) e un agente senza contesto lo legge, scrive la lettura e poi la critica: ogni dato
-  da quale riga viene, che cosa ha supplito a memoria, quali frasi si contraddicono. Le prove dicono che una frase c'è, non che si
-  capisce: nella voce 87 ogni lettura ha trovato un difetto vero.
-- **la premessa di una voce si verifica prima di lavorarci**, anche quando
-  non è marcata *dedotto*: la 46 dava per necessaria una reimportazione del
-  database che non serviva, la 43 riportava un numero che non si riproduceva,
-  e la riga dedotta della 47 era invece un difetto vero che ha mosso il
-  fascicolo canonico.
-- **il lint si guarda intero, e prima di ogni commit**: `npm run lint | tail -1` è una riga vuota anche quando ci sono
-  errori. I più frequenti: `no-unnecessary-condition` su un valore che a runtime può arrivare sbagliato (si allarga il
-  tipo della variabile, non si toglie il controllo) e le asserzioni superflue nelle prove, che `npx eslint --fix` toglie.
-  Ma non il `GET(event as never)` delle prove delle rotte: il lint lo dà per superfluo solo coi tipi di `.svelte-kit`
-  vecchi, e senza svelte-check cade.
-- il fascicolo canonico (`packages/core/test/canonico.test.ts`) cade quando
-  una risposta del motore cambia, ed è il suo mestiere: se il cambiamento è
-  voluto si guarda il diff, si riscrivono i file con `npx vitest run
-  test/canonico.test.ts -u` dentro `packages/core`, e la versione muove la
-  seconda cifra (`CLAUDE.md`, *La versione*), anche quando a cambiare è solo
-  il testo di un'avvertenza o di una fonte. È calcolato con Moshier e senza
-  stelle fisse, apposta. Dal 30 novembre copre anche le ricerche su un arco
+  (`letturaRivoluzioneDaIncollare` e simili, coi `format…Compact`) e un agente senza contesto lo legge, scrive la lettura e poi la critica: ogni
+  dato da quale riga viene, che cosa ha supplito a memoria, quali frasi si contraddicono. Le prove dicono che una frase c'è, non
+  che si capisce: nella voce 87 ogni lettura ha trovato un difetto vero.
+- **la premessa di una voce si verifica prima di lavorarci**, anche quando non è marcata *dedotto*: due su tre, fra la 43 e la 47, erano
+  sbagliate, e la riga dedotta della 47 era un difetto vero.
+- **il fascicolo canonico** (`packages/core/test/canonico.test.ts`) cade quando una risposta del motore cambia: se è voluto si guarda il
+  diff, si riscrive con `npx vitest run test/canonico.test.ts -u` dentro `packages/core`, e si muove la seconda cifra, anche per il solo testo
+  di un'avvertenza o di una fonte. È calcolato con Moshier e senza stelle fisse, apposta; copre anche le ricerche su un arco
   (`ricerche.json`) e il testo compatto (`compatto.txt`).
-- i test che leggono le stelle fisse vogliono `packages/core/ephe/sefstars.txt`,
-  che `npm run ephe:download -w @dodicisegni/core` scarica (133 KB); senza,
-  vengono saltati e non falliscono. Lo stesso comando si rilancia prima di impacchettare il desktop, che
-  porta con sé le effemeridi di questa macchina: se l'impronta è giusta non scarica niente.
-- **le prove lente e la macchina carica** (un `pdftoppm`, una build, altri agenti): `core`,
-  `ruota` e `mcp` hanno un `vitest.config.js` con 20 secondi di default (voce 71), perché
-  un'oraria costa un paio di secondi e quattro volte tanto sotto carico; le più lunghe hanno
-  il tetto loro. `apps/web` resta ai 5 secondi, e in `rotte-compatte.test.ts` il worker del
-  pool interrotto a metà di una `calc_ut` muore con `FATAL ERROR … napi_throw` e SIGABRT:
-  non è un guasto del pool, si rilancia la suite a macchina libera e passa. Un fallimento
-  per tempo si riconosce dai millisecondi poco sopra il tetto; sulla CI si rilancia
-  (`gh run rerun <id> --failed`) e, se è un tetto, la prova prende il suo.
-- una pagina nuova sotto `apps/web/src/routes` non la vede `congelata.test.ts` finché resta la
-  cache dei moduli di vitest (`node_modules/.vitest-cache`, nella radice): l'`import.meta.glob`
-  delle pagine vi resta com'era, e la prova dice che manca una pagina della sitemap. Si sposta
-  la cartella e si rilancia (6 dicembre 2026, `/rivoluzioni`).
-- `vitest` non mostra i `console.log` delle prove che passano: per guardare
-  un valore lo si scrive in un file sotto `/tmp`.
-- le prove passano dal controllo dei tipi (`tsconfig.test.json` in `core`, `mcp`,
-  `geo` e `lettura`, come già in `ruota`): un caso costruito a mano senza un campo
-  obbligatorio non compila.
-- che cosa una prova afferma si misura guastando il codice: un operatore scambiato,
-  un numero più uno, un `warnings.push` tolto, poi `vitest related` sul file. Un
-  guasto che passa è una prova che manca, o codice equivalente. Si fa su una copia
-  (`node_modules` a collegamenti), e con la macchina libera: su sei processi un
-  guasto di `core` costa una quindicina di secondi. Ciò che ne è uscito sta nei due
-  `guasti.test.ts`.
-- una prova che avvolge l'`expect` in un `try/catch` passa sempre: nel `try`
-  va solo la chiamata, e l'asserzione dopo. Una prova nuova si guarda cadere
+- le prove sulle stelle fisse vogliono `packages/core/ephe/sefstars.txt` (`npm run ephe:download -w @dodicisegni/core`, 133 KB); senza,
+  si saltano. Lo stesso comando si rilancia prima di impacchettare il desktop, che porta con sé le effemeridi di questa macchina.
+- **le prove lente e la macchina carica**: `core`, `ruota` e `mcp` hanno 20 secondi di default in `vitest.config.js` (voce 71), le più
+  lunghe un tetto loro, `apps/web` i 5 secondi normali. In `rotte-compatte.test.ts` il worker interrotto a metà di una `calc_ut` muore
+  con `FATAL ERROR … napi_throw` e SIGABRT: non è un guasto del pool, a macchina libera passa. Un fallimento per tempo si
+  riconosce dai millisecondi poco sopra il tetto; sulla CI si rilancia (`gh run rerun <id> --failed`) e, se è un tetto, la prova prende il suo.
+- una pagina nuova sotto `apps/web/src/routes` non la vede `congelata.test.ts` finché resta `node_modules/.vitest-cache` nella radice, e la
+  prova dice che manca una pagina della sitemap: si sposta la cartella e si rilancia.
+- `vitest` non mostra i `console.log` delle prove che passano: un valore si scrive in un file sotto `/tmp`.
+- le prove passano dal controllo dei tipi (`tsconfig.test.json`): un caso costruito a mano senza un campo obbligatorio non compila.
+- che cosa una prova afferma si misura guastando il codice (un operatore scambiato, un `warnings.push` tolto), poi `vitest related` sul
+  file, su una copia (`node_modules` a collegamenti) e con la macchina libera. Un guasto che passa è una prova che manca, o codice
+  equivalente: i due `guasti.test.ts` vengono da lì.
+- una prova che avvolge l'`expect` in un `try/catch` passa sempre: nel `try` va solo la chiamata. Una prova nuova si guarda cadere
   almeno una volta senza la correzione.
 
 ## Il motore e la CLI
@@ -153,17 +114,19 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   rettangolo opaco lasciava al bordo una colonna semitrasparente, che sullo schermo del
   proprietario (Wayland) era una riga. Non si vede più; le schermate DevTools la nascondono,
   si vede nel canale alfa di una schermata vera o nella VM (`cmdln-vm-test`).
-- il menù dell'interfaccia sotto i 45rem ha la riga per sé, e le voci vanno a capo da sole: una riga da 606 punti di finestra, due sui telefoni
-  (`routes/+layout.svelte`): la soglia è misurata sulla larghezza delle sette
-  voci più i pulsanti, e una voce rinominata o aggiunta la sposta. Si prova
-  a 360, 560, 700, 710 e 730 punti, guardando che nessuna voce vada a capo dentro di sé
-  e che i pulsanti non scendano sotto il menù. Nei giorni della neve i pulsanti sono tre: si prova anche a 320 e 721.
-- una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`;
-  la griglia che la contiene vuole `minmax(0, 1fr)`, perché `1fr` si allarga con lei, e un
-  testo `.nascosto` in una cella vuole un antenato `position: relative`, o allarga la pagina.
-- la larghezza di più pagine a 360 punti si misura in una volta con degli `iframe` sulla
-  stessa origine (`documentElement.scrollWidth`): le intestazioni del sito lo permettono. I
-  calendari e le ricerche lunghe compaiono solo dopo il loro pulsante: si preme e si rimisura.
+- **il menù** (`routes/+layout.svelte`): sotto i 45rem ha la riga per sé, e va a capo da solo: una riga da 606 punti di finestra, due sui
+  telefoni. La soglia è misurata sulle sette voci più i pulsanti, e una voce rinominata o aggiunta la sposta: si prova a 320, 360, 560,
+  600, 612, 700, 719, 722 e 769 punti, che nessuna voce vada a capo dentro di sé e i pulsanti non scendano né finiscano sul
+  marchio. Dal 21 dicembre al 6 gennaio i pulsanti sono tre invece di due.
+- **le griglie**: `repeat(auto-fit, minmax(18rem, 1fr))` non scende sotto i 18rem e sborda in un riquadro più stretto: per i minimi oltre i
+  14rem si scrive `minmax(min(18rem, 100%), 1fr)`. Il modulo a 320 punti ne offre 230. Una griglia che contiene una tabella vuole
+  `minmax(0, 1fr)`, perché `1fr` si allarga con lei.
+- una tabella dei risultati nuova, se a 360 punti supera i 320, si avvolge in `TabellaLarga`; un testo `.nascosto` in una cella vuole un
+  antenato `position: relative`, o allarga la pagina.
+- **la larghezza di più pagine si misura in una volta** con degli `iframe` larghi 320 e 360 sulla stessa origine: le intestazioni del
+  sito lo permettono. `documentElement.scrollWidth` dice se la pagina scorre; se un campo esce dal riquadro senza farla scorrere
+  lo dicono i `getBoundingClientRect().right` contro il bordo interno del `form`. I calendari e le ricerche lunghe
+  compaiono solo dopo il loro pulsante: si preme e si rimisura.
 
 ## Il desktop e il server
 
