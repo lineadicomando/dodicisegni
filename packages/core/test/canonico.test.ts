@@ -3,10 +3,12 @@ import { findActiveTransits } from '../src/attivi.js';
 import { computeNatalChart } from '../src/chart.js';
 import { findSignCourse } from '../src/corso.js';
 import { findElectionHours } from '../src/election.js';
+import { findElectionMoments } from '../src/elezione-ramesey.js';
 import {
   formatActiveTransitsCompact,
   formatChartCompact,
   formatElectionCompact,
+  formatElectionMomentsCompact,
   formatHoraryCompact,
   formatPassagesCompact,
   formatReturnCompact,
@@ -277,6 +279,18 @@ function ricerche() {
     stazioni: findStations(ARCO, E),
     elezione: findElectionHours({ ...ARCO, from: '2026-10-24', to: '2026-10-25' }, ROMA, E),
     'elezione, filtrata': findElectionHours(ARCO, ROMA, { ...E, rulers: ['giove'], skipMoonVoid: true }),
+    'elezione di Ramesey, viaggio breve': findElectionMoments(
+      { ...NAPOLI },
+      { ...ARCO, from: '2026-10-25', to: '2026-10-25' },
+      ROMA,
+      { ...E, matter: 'viaggio-breve', fromTime: '00:00', toTime: '06:00' },
+    ),
+    'elezione di Ramesey, matrimonio': findElectionMoments(
+      { ...NAPOLI },
+      { ...ARCO, from: '2026-10-20', to: '2026-10-20' },
+      ROMA,
+      { ...E, matter: 'matrimonio', fromTime: '08:00', toTime: '14:00', minMinutes: 20 },
+    ),
     'corso della Luna': corso('luna'),
     'corso del Sole': corso('sole'),
   };
@@ -369,6 +383,7 @@ function compatto(): string {
     formatSkyEventsCompact(r.ingressi.ingresses, r.stazioni.stations, ARCO, r.ingressi.warnings),
     formatElectionCompact(r.elezione),
     formatElectionCompact(r['elezione, filtrata']),
+    formatElectionMomentsCompact(r['elezione di Ramesey, matrimonio']),
     formatSignCourseCompact(r['corso della Luna']),
     formatHoraryCompact(
       computeHoraryLilly({ date: '2026-01-21', time: '15:00', timezone: 'Europe/Rome' }, ROMA, {

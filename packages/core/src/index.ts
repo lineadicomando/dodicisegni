@@ -14,6 +14,14 @@ export { findActiveTransits } from './attivi.js';
 export { findSkyPassages } from './sky-passages.js';
 export { findSignIngresses, findStations } from './sky-events.js';
 export { findElectionHours, MAX_ELECTION_DAYS, planetaryHourAt } from './election.js';
+export {
+  ELECTION_MATTERS,
+  ELECTION_STEP_MINUTES,
+  findElectionMoments,
+  MAX_ELECTION_MOMENTS_DAYS,
+  RAMESEY_READINGS,
+  RAMESEY_SOURCE,
+} from './elezione-ramesey.js';
 export { MAX_RANGE_DAYS } from './roots.js';
 export { findSignCourse, MAX_COURSE_DAYS } from './corso.js';
 export {
@@ -325,6 +333,7 @@ export {
   formatDashaCompact,
   formatDrishtiCompact,
   formatElectionCompact,
+  formatElectionMomentsCompact,
   formatJyotishaCompact,
   formatNakshatraCompact,
   formatPanchangaCompact,
@@ -405,8 +414,14 @@ export type {
   DrishtiChart,
   DrishtiOptions,
   DrishtiTarget,
+  ElectionMatterId,
+  ElectionMoment,
+  ElectionMoments,
+  ElectionMomentsOptions,
   ElectionOptions,
+  ElectionPlanetState,
   ElectionResult,
+  ElectionRule,
   Element,
   EphemerisMode,
   House,

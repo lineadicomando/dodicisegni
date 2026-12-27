@@ -2504,6 +2504,2905 @@
       "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
     ]
   },
+  "elezione di Ramesey, viaggio breve": {
+    "school": "ramesey",
+    "source": "Ramesey, Astrologie Restored (1653), libro III: regole generali a pp. 122-126, i segni e i dieci impedimenti della Luna a pp. 126-128, le faccende ciascuna nel suo capitolo; orbi e definizioni dal libro II, pp. 49-64, 92, 110-111.",
+    "readings": [
+      "Fortificare un significatore («fortify», p. 123) vuol dire qui che non ha nessuno degli impedimenti di p. 125: esilio o caduta, retrogrado, combusto o sotto i raggi, in quadrato o opposizione col Sole, in congiunzione, quadrato o opposizione con Saturno o Marte. Le dignità e gli aspetti di Giove e Venere si riportano, non si pretendono: Ramesey non dà una soglia.",
+      "Gli infortuni sono Saturno e Marte, le fortune Giove e Venere. Ramesey avverte che per una persona può essere il contrario (pp. 123 e 127), secondo le case che reggono nel suo tema: qui non si calcola.",
+      "Gli aspetti valgono entro la somma dei mezzi orbi (p. 92), con gli orbi del libro II: Saturno e Giove 9°, Marte, Venere e Mercurio 7°, il Sole 15°, la Luna 12° (pp. 51-64). Al grado che sorge vale il solo mezzo orbe del pianeta.",
+      "La Luna combusta entro 12° dal Sole e in un nodo entro 12° sono le misure di p. 127; per gli altri pianeti valgono 8°30' e 17° (p. 111).",
+      "«In the latter degrees of a sign» (p. 127) non ha una misura: qui è l'ultimo termine del segno, che nella tavola è sempre di Saturno o di Marte.",
+      "Il quinto e il settimo impedimento della Luna tengono insieme cose diverse (p. 127): il settimo è diviso in due, la casa cadente e la Via Combusta, e portano lo stesso numero.",
+      "La Luna che non guarda la sua casa (p. 127) è quella fuori da Toro, Vergine, Scorpione, Pesci e dal Cancro stesso.",
+      "La Luna vuota di corso è quella del motore: nessun aspetto maggiore coi sei pianeti classici prima di cambiare segno.",
+      "Le dignità essenziali sono quelle della tavola di Lilly (p. 104): Ramesey stampa la stessa (p. 65), ma i suoi termini del Leone e dei Gemelli nella trascrizione non si leggono.",
+      "La Parte di Fortuna è sempre Ascendente più Luna meno Sole, come in Lilly (p. 144); le case sono del Regiomontano.",
+      "I segni di ascensione retta e obliqua sono quelli dell'elenco di pp. 127-128, che vale a nord dell'equatore.",
+      "Le rivoluzioni del mondo e i luoghi della congiunzione o opposizione dei luminari prima dell'elezione (pp. 124 e 191) non si calcolano."
+    ],
+    "matter": {
+      "id": "viaggio-breve",
+      "title": "Partire per un viaggio di un giorno o due",
+      "source": "sezione IV, cap. I, p. 140",
+      "house": 3
+    },
+    "natal": {
+      "sign": "vergine",
+      "lord": "mercurio"
+    },
+    "range": {
+      "from": "2026-10-25",
+      "to": "2026-10-25",
+      "timezone": "Europe/Rome"
+    },
+    "place": {
+      "latitude": 41.9028,
+      "longitude": 12.4964
+    },
+    "hours": {
+      "from": "00:00",
+      "to": "06:00"
+    },
+    "stepMinutes": 10,
+    "rules": [
+      {
+        "id": "signore-casa-forte",
+        "scope": "faccenda",
+        "page": "123",
+        "text": "il signore della casa della faccenda è senza impedimenti"
+      },
+      {
+        "id": "casa-senza-infortuni",
+        "scope": "faccenda",
+        "page": "123",
+        "text": "nella casa della faccenda non ci sono Saturno né Marte"
+      },
+      {
+        "id": "dispositore-luna-forte",
+        "scope": "faccenda",
+        "page": "140",
+        "text": "il signore del segno in cui sta la Luna è senza impedimenti"
+      },
+      {
+        "id": "signore-ora-forte",
+        "scope": "faccenda",
+        "page": "140",
+        "text": "il pianeta che regge l'ora planetaria è senza impedimenti"
+      },
+      {
+        "id": "luna-non-combusta",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna è a dodici gradi o più dal Sole",
+        "number": 1
+      },
+      {
+        "id": "luna-non-in-caduta",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è nel terzo grado dello Scorpione, la sua caduta",
+        "number": 2
+      },
+      {
+        "id": "luna-non-opposta-al-sole",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è in opposizione col Sole",
+        "number": 3
+      },
+      {
+        "id": "luna-libera-dagli-infortuni",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è in congiunzione, quadrato o opposizione con Saturno o Marte",
+        "number": 4
+      },
+      {
+        "id": "luna-lontana-dai-nodi",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna è a dodici gradi o più dai Nodi",
+        "number": 5
+      },
+      {
+        "id": "luna-non-in-fine-di-segno",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è negli ultimi gradi di un segno che ospita Saturno o Marte",
+        "number": 6
+      },
+      {
+        "id": "luna-non-cadente",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è in una casa cadente (3, 6, 9, 12)",
+        "number": 7
+      },
+      {
+        "id": "luna-fuori-dalla-via-combusta",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è nella Via Combusta, da 15° Bilancia a 15° Scorpione",
+        "number": 7
+      },
+      {
+        "id": "luna-guarda-la-sua-casa",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna è in Cancro o lo guarda con un sestile o un trigono",
+        "number": 8
+      },
+      {
+        "id": "luna-veloce",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è più lenta del suo moto medio",
+        "number": 9
+      },
+      {
+        "id": "luna-non-vuota",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è vuota di corso",
+        "number": 10
+      },
+      {
+        "id": "signore-ascendente-forte",
+        "scope": "generale",
+        "page": "123",
+        "text": "il signore dell'Ascendente è senza impedimenti"
+      },
+      {
+        "id": "signore-quarta-forte",
+        "scope": "generale",
+        "page": "123",
+        "text": "il signore della quarta casa, la conclusione, è senza impedimenti"
+      },
+      {
+        "id": "signore-fortuna-forte",
+        "scope": "generale",
+        "page": "124",
+        "text": "il signore della Parte di Fortuna è senza impedimenti"
+      },
+      {
+        "id": "infortuni-fuori-dagli-angoli",
+        "scope": "generale",
+        "page": "124",
+        "text": "Saturno e Marte non sono nelle case angolari (1, 4, 7, 10)"
+      },
+      {
+        "id": "fortuna-in-un-angolo",
+        "scope": "generale",
+        "page": "124",
+        "text": "Giove o Venere è in una casa angolare"
+      },
+      {
+        "id": "luna-fuori-dalla-prima",
+        "scope": "generale",
+        "page": "124",
+        "text": "la Luna non è nella prima casa"
+      },
+      {
+        "id": "sole-fuori-dalla-prima",
+        "scope": "generale",
+        "page": "125",
+        "text": "il Sole non è nella prima casa, se non in Leone o in Ariete"
+      },
+      {
+        "id": "nodo-sud-lontano",
+        "scope": "generale",
+        "page": "124",
+        "text": "il Nodo Sud non è nella prima casa né in quella della faccenda"
+      },
+      {
+        "id": "segno-del-tempo",
+        "scope": "generale",
+        "page": "124",
+        "text": "di giorno sorge un segno diurno, di notte uno notturno"
+      },
+      {
+        "id": "luminari-amici",
+        "scope": "generale",
+        "page": "125",
+        "text": "il Sole e la Luna si guardano con un sestile o un trigono"
+      },
+      {
+        "id": "ascensione-retta",
+        "scope": "generale",
+        "page": "127-128",
+        "text": "l'Ascendente e la Luna sono fra Cancro e Sagittario, segni di ascensione retta"
+      },
+      {
+        "id": "signore-natale-forte",
+        "scope": "natale",
+        "page": "123",
+        "text": "il pianeta che regge la casa della faccenda nel tema di nascita è senza impedimenti"
+      },
+      {
+        "id": "segno-natale-libero",
+        "scope": "natale",
+        "page": "123",
+        "text": "nel segno della casa della faccenda nel tema di nascita non passano Saturno né Marte"
+      }
+    ],
+    "notComputed": [
+      "il pianeta della cosa per cui si viaggia"
+    ],
+    "moments": [
+      {
+        "start": "2026-10-24T22:00Z",
+        "end": "2026-10-24T22:10Z",
+        "local": {
+          "start": "2026-10-25T00:00+02:00",
+          "end": "2026-10-25T00:10+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-quarta-forte",
+          "signore-fortuna-forte",
+          "infortuni-fuori-dagli-angoli",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-24T22:10Z",
+        "end": "2026-10-24T22:50Z",
+        "local": {
+          "start": "2026-10-25T00:10+02:00",
+          "end": "2026-10-25T00:50+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-quarta-forte",
+          "signore-fortuna-forte",
+          "infortuni-fuori-dagli-angoli",
+          "nodo-sud-lontano",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-24T22:50Z",
+        "end": "2026-10-24T23:00Z",
+        "local": {
+          "start": "2026-10-25T00:50+02:00",
+          "end": "2026-10-25T01:00+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-fortuna-forte",
+          "infortuni-fuori-dagli-angoli",
+          "nodo-sud-lontano",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 1,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-24T23:00Z",
+        "end": "2026-10-24T23:10Z",
+        "local": {
+          "start": "2026-10-25T01:00+02:00",
+          "end": "2026-10-25T01:10+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-fortuna-forte",
+          "infortuni-fuori-dagli-angoli",
+          "nodo-sud-lontano",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 1,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-24T23:10Z",
+        "end": "2026-10-24T23:50Z",
+        "local": {
+          "start": "2026-10-25T01:10+02:00",
+          "end": "2026-10-25T01:50+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-fortuna-forte",
+          "nodo-sud-lontano",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-24T23:50Z",
+        "end": "2026-10-25T00:00Z",
+        "local": {
+          "start": "2026-10-25T01:50+02:00",
+          "end": "2026-10-25T02:00+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-fortuna-forte",
+          "fortuna-in-un-angolo",
+          "nodo-sud-lontano",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T00:00Z",
+        "end": "2026-10-25T00:10Z",
+        "local": {
+          "start": "2026-10-25T02:00+02:00",
+          "end": "2026-10-25T02:10+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 9
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-fortuna-forte",
+          "fortuna-in-un-angolo",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T00:10Z",
+        "end": "2026-10-25T00:20Z",
+        "local": {
+          "start": "2026-10-25T02:10+02:00",
+          "end": "2026-10-25T02:20+02:00"
+        },
+        "ascendant": "leone",
+        "moon": {
+          "sign": "ariete",
+          "house": 8
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-fortuna-forte",
+          "fortuna-in-un-angolo",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "sole",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              },
+              {
+                "by": "venere",
+                "aspect": "congiunzione"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T00:20Z",
+        "end": "2026-10-25T01:10Z",
+        "local": {
+          "start": "2026-10-25T02:20+02:00",
+          "end": "2026-10-25T02:10+01:00"
+        },
+        "ascendant": "vergine",
+        "moon": {
+          "sign": "ariete",
+          "house": 8
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-fortuna-forte",
+          "fortuna-in-un-angolo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T01:10Z",
+        "end": "2026-10-25T01:40Z",
+        "local": {
+          "start": "2026-10-25T02:10+01:00",
+          "end": "2026-10-25T02:40+01:00"
+        },
+        "ascendant": "vergine",
+        "moon": {
+          "sign": "ariete",
+          "house": 8
+        },
+        "unmet": [
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-fortuna-forte",
+          "fortuna-in-un-angolo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "marte",
+            "sign": "leone",
+            "house": 11,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "giove",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [
+              "triplicita",
+              "termine"
+            ],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "venere",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T01:40Z",
+        "end": "2026-10-25T03:00Z",
+        "local": {
+          "start": "2026-10-25T02:40+01:00",
+          "end": "2026-10-25T04:00+01:00"
+        },
+        "ascendant": "vergine",
+        "moon": {
+          "sign": "ariete",
+          "house": 8
+        },
+        "unmet": [
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "infortuni-fuori-dagli-angoli",
+          "fortuna-in-un-angolo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "marte",
+            "sign": "leone",
+            "house": 11,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "giove",
+            "sign": "leone",
+            "house": 12,
+            "dignities": [
+              "triplicita",
+              "termine"
+            ],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "venere",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T03:00Z",
+        "end": "2026-10-25T03:20Z",
+        "local": {
+          "start": "2026-10-25T04:00+01:00",
+          "end": "2026-10-25T04:20+01:00"
+        },
+        "ascendant": "bilancia",
+        "moon": {
+          "sign": "ariete",
+          "house": 7
+        },
+        "unmet": [
+          "signore-ora-forte",
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-quarta-forte",
+          "infortuni-fuori-dagli-angoli",
+          "fortuna-in-un-angolo",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "marte",
+            "sign": "leone",
+            "house": 11,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 7,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T03:20Z",
+        "end": "2026-10-25T03:30Z",
+        "local": {
+          "start": "2026-10-25T04:20+01:00",
+          "end": "2026-10-25T04:30+01:00"
+        },
+        "ascendant": "bilancia",
+        "moon": {
+          "sign": "ariete",
+          "house": 7
+        },
+        "unmet": [
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-quarta-forte",
+          "infortuni-fuori-dagli-angoli",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 1,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "marte",
+            "sign": "leone",
+            "house": 11,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 7,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T03:30Z",
+        "end": "2026-10-25T03:40Z",
+        "local": {
+          "start": "2026-10-25T04:30+01:00",
+          "end": "2026-10-25T04:40+01:00"
+        },
+        "ascendant": "bilancia",
+        "moon": {
+          "sign": "ariete",
+          "house": 7
+        },
+        "unmet": [
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-quarta-forte",
+          "infortuni-fuori-dagli-angoli",
+          "sole-fuori-dalla-prima",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 1,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "giove",
+            "sign": "leone",
+            "house": 11,
+            "dignities": [
+              "triplicita",
+              "termine"
+            ],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "venere",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 7,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T03:40Z",
+        "end": "2026-10-25T04:30Z",
+        "local": {
+          "start": "2026-10-25T04:40+01:00",
+          "end": "2026-10-25T05:30+01:00"
+        },
+        "ascendant": "bilancia",
+        "moon": {
+          "sign": "ariete",
+          "house": 7
+        },
+        "unmet": [
+          "luna-non-opposta-al-sole",
+          "luna-libera-dagli-infortuni",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-quarta-forte",
+          "infortuni-fuori-dagli-angoli",
+          "sole-fuori-dalla-prima",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 1,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "giove",
+            "sign": "leone",
+            "house": 11,
+            "dignities": [
+              "triplicita",
+              "termine"
+            ],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "venere",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 7,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-25T04:30Z",
+        "end": "2026-10-25T05:00Z",
+        "local": {
+          "start": "2026-10-25T05:30+01:00",
+          "end": "2026-10-25T06:00+01:00"
+        },
+        "ascendant": "bilancia",
+        "moon": {
+          "sign": "ariete",
+          "house": 6
+        },
+        "unmet": [
+          "luna-non-opposta-al-sole",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "signore-ascendente-forte",
+          "signore-quarta-forte",
+          "infortuni-fuori-dagli-angoli",
+          "sole-fuori-dalla-prima",
+          "segno-del-tempo",
+          "luminari-amici",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 1,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": [
+              {
+                "by": "giove",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "faccenda",
+            "id": "giove",
+            "sign": "leone",
+            "house": 10,
+            "dignities": [
+              "triplicita",
+              "termine"
+            ],
+            "impediments": [],
+            "helps": [
+              {
+                "by": "venere",
+                "aspect": "sestile"
+              }
+            ]
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 6,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "quadrato"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.",
+      "Nascita: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
+  "elezione di Ramesey, matrimonio": {
+    "school": "ramesey",
+    "source": "Ramesey, Astrologie Restored (1653), libro III: regole generali a pp. 122-126, i segni e i dieci impedimenti della Luna a pp. 126-128, le faccende ciascuna nel suo capitolo; orbi e definizioni dal libro II, pp. 49-64, 92, 110-111.",
+    "readings": [
+      "Fortificare un significatore («fortify», p. 123) vuol dire qui che non ha nessuno degli impedimenti di p. 125: esilio o caduta, retrogrado, combusto o sotto i raggi, in quadrato o opposizione col Sole, in congiunzione, quadrato o opposizione con Saturno o Marte. Le dignità e gli aspetti di Giove e Venere si riportano, non si pretendono: Ramesey non dà una soglia.",
+      "Gli infortuni sono Saturno e Marte, le fortune Giove e Venere. Ramesey avverte che per una persona può essere il contrario (pp. 123 e 127), secondo le case che reggono nel suo tema: qui non si calcola.",
+      "Gli aspetti valgono entro la somma dei mezzi orbi (p. 92), con gli orbi del libro II: Saturno e Giove 9°, Marte, Venere e Mercurio 7°, il Sole 15°, la Luna 12° (pp. 51-64). Al grado che sorge vale il solo mezzo orbe del pianeta.",
+      "La Luna combusta entro 12° dal Sole e in un nodo entro 12° sono le misure di p. 127; per gli altri pianeti valgono 8°30' e 17° (p. 111).",
+      "«In the latter degrees of a sign» (p. 127) non ha una misura: qui è l'ultimo termine del segno, che nella tavola è sempre di Saturno o di Marte.",
+      "Il quinto e il settimo impedimento della Luna tengono insieme cose diverse (p. 127): il settimo è diviso in due, la casa cadente e la Via Combusta, e portano lo stesso numero.",
+      "La Luna che non guarda la sua casa (p. 127) è quella fuori da Toro, Vergine, Scorpione, Pesci e dal Cancro stesso.",
+      "La Luna vuota di corso è quella del motore: nessun aspetto maggiore coi sei pianeti classici prima di cambiare segno.",
+      "Le dignità essenziali sono quelle della tavola di Lilly (p. 104): Ramesey stampa la stessa (p. 65), ma i suoi termini del Leone e dei Gemelli nella trascrizione non si leggono.",
+      "La Parte di Fortuna è sempre Ascendente più Luna meno Sole, come in Lilly (p. 144); le case sono del Regiomontano.",
+      "I segni di ascensione retta e obliqua sono quelli dell'elenco di pp. 127-128, che vale a nord dell'equatore.",
+      "Le rivoluzioni del mondo e i luoghi della congiunzione o opposizione dei luminari prima dell'elezione (pp. 124 e 191) non si calcolano."
+    ],
+    "matter": {
+      "id": "matrimonio",
+      "title": "Sposarsi",
+      "source": "sezione VIII, cap. I, pp. 175-177",
+      "house": 7,
+      "planet": "venere"
+    },
+    "natal": {
+      "sign": "acquario",
+      "lord": "saturno"
+    },
+    "range": {
+      "from": "2026-10-20",
+      "to": "2026-10-20",
+      "timezone": "Europe/Rome"
+    },
+    "place": {
+      "latitude": 41.9028,
+      "longitude": 12.4964
+    },
+    "hours": {
+      "from": "08:00",
+      "to": "14:00"
+    },
+    "minMinutes": 20,
+    "stepMinutes": 10,
+    "rules": [
+      {
+        "id": "signore-casa-forte",
+        "scope": "faccenda",
+        "page": "123",
+        "text": "il signore della casa della faccenda è senza impedimenti"
+      },
+      {
+        "id": "casa-senza-infortuni",
+        "scope": "faccenda",
+        "page": "123",
+        "text": "nella casa della faccenda non ci sono Saturno né Marte"
+      },
+      {
+        "id": "pianeta-forte",
+        "scope": "faccenda",
+        "page": "123",
+        "text": "il pianeta che significa la faccenda per natura è senza impedimenti"
+      },
+      {
+        "id": "venere-non-cadente",
+        "scope": "faccenda",
+        "page": "176",
+        "text": "Venere non è in una casa cadente (3, 6, 9, 12)"
+      },
+      {
+        "id": "giove-e-venere-amici",
+        "scope": "faccenda",
+        "page": "176",
+        "text": "Giove e Venere si guardano con un sestile o un trigono"
+      },
+      {
+        "id": "luna-crescente",
+        "scope": "faccenda",
+        "page": "177",
+        "text": "la Luna cresce di luce"
+      },
+      {
+        "id": "luna-in-segno-adatto",
+        "scope": "faccenda",
+        "page": "176",
+        "text": "la Luna è nei tratti dei segni che Ramesey dà per buoni"
+      },
+      {
+        "id": "luna-e-venere-non-cardinali",
+        "scope": "faccenda",
+        "page": "177",
+        "text": "la Luna e Venere non sono tutte e due in segni cardinali"
+      },
+      {
+        "id": "ascendente-con-le-fortune",
+        "scope": "faccenda",
+        "page": "177",
+        "text": "Giove o Venere è nella prima casa o guarda l'Ascendente con un sestile o un trigono"
+      },
+      {
+        "id": "luna-non-combusta",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna è a dodici gradi o più dal Sole",
+        "number": 1
+      },
+      {
+        "id": "luna-non-in-caduta",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è nel terzo grado dello Scorpione, la sua caduta",
+        "number": 2
+      },
+      {
+        "id": "luna-non-opposta-al-sole",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è in opposizione col Sole",
+        "number": 3
+      },
+      {
+        "id": "luna-libera-dagli-infortuni",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è in congiunzione, quadrato o opposizione con Saturno o Marte",
+        "number": 4
+      },
+      {
+        "id": "luna-lontana-dai-nodi",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna è a dodici gradi o più dai Nodi",
+        "number": 5
+      },
+      {
+        "id": "luna-non-in-fine-di-segno",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è negli ultimi gradi di un segno che ospita Saturno o Marte",
+        "number": 6
+      },
+      {
+        "id": "luna-non-cadente",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è in una casa cadente (3, 6, 9, 12)",
+        "number": 7
+      },
+      {
+        "id": "luna-fuori-dalla-via-combusta",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è nella Via Combusta, da 15° Bilancia a 15° Scorpione",
+        "number": 7
+      },
+      {
+        "id": "luna-guarda-la-sua-casa",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna è in Cancro o lo guarda con un sestile o un trigono",
+        "number": 8
+      },
+      {
+        "id": "luna-veloce",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è più lenta del suo moto medio",
+        "number": 9
+      },
+      {
+        "id": "luna-non-vuota",
+        "scope": "luna",
+        "page": "127",
+        "text": "la Luna non è vuota di corso",
+        "number": 10
+      },
+      {
+        "id": "signore-ascendente-forte",
+        "scope": "generale",
+        "page": "123",
+        "text": "il signore dell'Ascendente è senza impedimenti"
+      },
+      {
+        "id": "signore-quarta-forte",
+        "scope": "generale",
+        "page": "123",
+        "text": "il signore della quarta casa, la conclusione, è senza impedimenti"
+      },
+      {
+        "id": "signore-fortuna-forte",
+        "scope": "generale",
+        "page": "124",
+        "text": "il signore della Parte di Fortuna è senza impedimenti"
+      },
+      {
+        "id": "infortuni-fuori-dagli-angoli",
+        "scope": "generale",
+        "page": "124",
+        "text": "Saturno e Marte non sono nelle case angolari (1, 4, 7, 10)"
+      },
+      {
+        "id": "fortuna-in-un-angolo",
+        "scope": "generale",
+        "page": "124",
+        "text": "Giove o Venere è in una casa angolare"
+      },
+      {
+        "id": "luna-fuori-dalla-prima",
+        "scope": "generale",
+        "page": "124",
+        "text": "la Luna non è nella prima casa"
+      },
+      {
+        "id": "sole-fuori-dalla-prima",
+        "scope": "generale",
+        "page": "125",
+        "text": "il Sole non è nella prima casa, se non in Leone o in Ariete"
+      },
+      {
+        "id": "nodo-sud-lontano",
+        "scope": "generale",
+        "page": "124",
+        "text": "il Nodo Sud non è nella prima casa né in quella della faccenda"
+      },
+      {
+        "id": "segno-del-tempo",
+        "scope": "generale",
+        "page": "124",
+        "text": "di giorno sorge un segno diurno, di notte uno notturno"
+      },
+      {
+        "id": "luminari-amici",
+        "scope": "generale",
+        "page": "125",
+        "text": "il Sole e la Luna si guardano con un sestile o un trigono"
+      },
+      {
+        "id": "ascensione-retta",
+        "scope": "generale",
+        "page": "127-128",
+        "text": "l'Ascendente e la Luna sono fra Cancro e Sagittario, segni di ascensione retta"
+      },
+      {
+        "id": "signore-natale-forte",
+        "scope": "natale",
+        "page": "123",
+        "text": "il pianeta che regge la casa della faccenda nel tema di nascita è senza impedimenti"
+      },
+      {
+        "id": "segno-natale-libero",
+        "scope": "natale",
+        "page": "123",
+        "text": "nel segno della casa della faccenda nel tema di nascita non passano Saturno né Marte"
+      }
+    ],
+    "notComputed": [
+      "il confronto coi temi di nascita dei due (p. 177)"
+    ],
+    "moments": [
+      {
+        "start": "2026-10-20T06:20Z",
+        "end": "2026-10-20T06:50Z",
+        "local": {
+          "start": "2026-10-20T08:20+02:00",
+          "end": "2026-10-20T08:50+02:00"
+        },
+        "ascendant": "scorpione",
+        "moon": {
+          "sign": "acquario",
+          "house": 3
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "pianeta-forte",
+          "venere-non-cadente",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "ascendente-con-le-fortune",
+          "luna-libera-dagli-infortuni",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "signore-quarta-forte",
+          "signore-fortuna-forte",
+          "segno-del-tempo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "marte",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 5,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 5,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T07:00Z",
+        "end": "2026-10-20T07:20Z",
+        "local": {
+          "start": "2026-10-20T09:00+02:00",
+          "end": "2026-10-20T09:20+02:00"
+        },
+        "ascendant": "scorpione",
+        "moon": {
+          "sign": "acquario",
+          "house": 3
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "pianeta-forte",
+          "venere-non-cadente",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "ascendente-con-le-fortune",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "signore-quarta-forte",
+          "fortuna-in-un-angolo",
+          "segno-del-tempo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "marte",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 5,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 5,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T07:20Z",
+        "end": "2026-10-20T08:00Z",
+        "local": {
+          "start": "2026-10-20T09:20+02:00",
+          "end": "2026-10-20T10:00+02:00"
+        },
+        "ascendant": "scorpione",
+        "moon": {
+          "sign": "acquario",
+          "house": 3
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "pianeta-forte",
+          "venere-non-cadente",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "ascendente-con-le-fortune",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "fortuna-in-un-angolo",
+          "segno-del-tempo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "marte",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "giove",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 5,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T08:00Z",
+        "end": "2026-10-20T08:20Z",
+        "local": {
+          "start": "2026-10-20T10:00+02:00",
+          "end": "2026-10-20T10:20+02:00"
+        },
+        "ascendant": "scorpione",
+        "moon": {
+          "sign": "acquario",
+          "house": 3
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "pianeta-forte",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "ascendente-con-le-fortune",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "infortuni-fuori-dagli-angoli",
+          "fortuna-in-un-angolo",
+          "segno-del-tempo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "marte",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 11,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "giove",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 11,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T08:20Z",
+        "end": "2026-10-20T09:00Z",
+        "local": {
+          "start": "2026-10-20T10:20+02:00",
+          "end": "2026-10-20T11:00+02:00"
+        },
+        "ascendant": "sagittario",
+        "moon": {
+          "sign": "acquario",
+          "house": 3
+        },
+        "unmet": [
+          "pianeta-forte",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "ascendente-con-le-fortune",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-non-cadente",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "infortuni-fuori-dagli-angoli",
+          "fortuna-in-un-angolo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "giove",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "giove",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 11,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T09:00Z",
+        "end": "2026-10-20T09:40Z",
+        "local": {
+          "start": "2026-10-20T11:00+02:00",
+          "end": "2026-10-20T11:40+02:00"
+        },
+        "ascendant": "sagittario",
+        "moon": {
+          "sign": "acquario",
+          "house": 2
+        },
+        "unmet": [
+          "pianeta-forte",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "ascendente-con-le-fortune",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "infortuni-fuori-dagli-angoli",
+          "fortuna-in-un-angolo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "giove",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 12,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "giove",
+            "sign": "leone",
+            "house": 9,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 4,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 11,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T09:50Z",
+        "end": "2026-10-20T10:30Z",
+        "local": {
+          "start": "2026-10-20T11:50+02:00",
+          "end": "2026-10-20T12:30+02:00"
+        },
+        "ascendant": "sagittario",
+        "moon": {
+          "sign": "acquario",
+          "house": 2
+        },
+        "unmet": [
+          "pianeta-forte",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "giove",
+            "sign": "leone",
+            "house": 8,
+            "dignities": [
+              "termine"
+            ],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "mercurio",
+            "sign": "scorpione",
+            "house": 11,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 8,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 10,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      },
+      {
+        "start": "2026-10-20T10:50Z",
+        "end": "2026-10-20T11:10Z",
+        "local": {
+          "start": "2026-10-20T12:50+02:00",
+          "end": "2026-10-20T13:10+02:00"
+        },
+        "ascendant": "capricorno",
+        "moon": {
+          "sign": "acquario",
+          "house": 2
+        },
+        "unmet": [
+          "signore-casa-forte",
+          "pianeta-forte",
+          "giove-e-venere-amici",
+          "luna-in-segno-adatto",
+          "luna-libera-dagli-infortuni",
+          "luna-lontana-dai-nodi",
+          "luna-guarda-la-sua-casa",
+          "luna-veloce",
+          "signore-ascendente-forte",
+          "segno-del-tempo",
+          "ascensione-retta",
+          "signore-natale-forte"
+        ],
+        "undetermined": [],
+        "significators": [
+          {
+            "role": "ascendente",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "faccenda",
+            "id": "luna",
+            "sign": "acquario",
+            "house": 2,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "afflitto",
+                "by": "marte",
+                "aspect": "opposizione"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "conclusione",
+            "id": "marte",
+            "sign": "leone",
+            "house": 8,
+            "dignities": [],
+            "impediments": [],
+            "helps": []
+          },
+          {
+            "role": "natale",
+            "id": "saturno",
+            "sign": "ariete",
+            "house": 3,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "caduta"
+              },
+              {
+                "kind": "retrogrado"
+              }
+            ],
+            "helps": []
+          },
+          {
+            "role": "pianeta",
+            "id": "venere",
+            "sign": "scorpione",
+            "house": 10,
+            "dignities": [],
+            "impediments": [
+              {
+                "kind": "esilio"
+              },
+              {
+                "kind": "retrogrado"
+              },
+              {
+                "kind": "combusto"
+              }
+            ],
+            "helps": []
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.",
+      "Nascita: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena."
+    ]
+  },
   "corso della Luna": {
     "body": "luna",
     "name": "Luna",

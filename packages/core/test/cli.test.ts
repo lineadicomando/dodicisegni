@@ -52,6 +52,9 @@ describe('ogni comando rifiuta ciò che non legge', () => {
     [[...NASCITA, '--rivoluzione', 'solare', '--lettura', '--dignita', 'tolomeo'], '--dignita', 'Lilly'],
     [[...NASCITA, '--profezioni', '--lettura'], '--lettura', '--profezioni'],
     [['--elezione', ...LUOGO, '--on', '2000-01-01'], '--on', '--from e --to'],
+    [[...NASCITA, '--faccenda', 'studio', '--reggitori', 'giove'], '--reggitori', '--faccenda'],
+    [[...NASCITA, '--faccenda', 'studio'], '--presenza-lat', 'il luogo dove si comincia'],
+    [[...NASCITA, '--dalle', '08:00'], '--dalle', 'richiede --faccenda'],
     [['--elezione', '--sky', ...LUOGO], '--sky', '--elezione'],
     [[...NASCITA, ...ARCO], '--from, --to', '--passages oppure --attivi'],
     [[...NASCITA, '--senza-vuoti'], '--senza-vuoti', 'tema natale'],
@@ -93,6 +96,7 @@ describe('ogni comando rifiuta ciò che non legge', () => {
       [...FIGURA, '--derivata', '3', '--linea', ...svg('e.svg')],
       [...FIGURA, '--ruota', ...svg('i.svg')],
       ['--elezione', ...ARCO, ...LUOGO, '--reggitori', 'giove,venere', '--senza-vuoti'],
+      [...NASCITA, '--faccenda', 'mestiere', ...ARCO, '--presenza-lat', '45', '--presenza-lon', '-7', '--presenza-tz', 'UTC', '--dalle', '10:00', '--alle', '12:00', '--durata', '20', '--pianeta', 'venere'],
       [...NASCITA, '--rivoluzione', 'solare', '--anno', '2027', '--houses', 'regiomontano', '--dignita', 'lilly', ...svg('h.svg')],
       [...NASCITA, '--rivoluzione', 'lunare', '--on', '2027-01-01', '--presenza-lat', '-33.9', '--presenza-lon', '-74', '--presenza-tz', 'America/Santiago', '--json'],
     ]) {

@@ -57,6 +57,7 @@ import {
   formatDashaCompact,
   formatDrishtiCompact,
   formatElectionCompact,
+  formatElectionMomentsCompact,
   formatJyotishaCompact,
   formatNakshatraCompact,
   formatPanchangaCompact,
@@ -81,6 +82,7 @@ import {
   formatVargaCompact,
 } from './format.js';
 import { findElectionHours } from './election.js';
+import { ELECTION_MATTERS, findElectionMoments, MAX_ELECTION_MOMENTS_DAYS } from './elezione-ramesey.js';
 import { OPZIONI_VEDICHE, vedicaAccesa } from './congelata.js';
 import { computePanchanga } from './panchanga.js';
 import { computeVimshottari } from './dasha.js';
@@ -120,6 +122,7 @@ import type {
   ReturnSchool,
   ChartOptions,
   DignitySchool,
+  ElectionMomentsOptions,
   ElectionOptions,
   NatalOrbConvention,
   HouseSystem,
@@ -513,7 +516,32 @@ ${VEDICA ? USAGE_PANCHANGA : ''}Elezione
   --tz <IANA>           Fuso in cui leggere le date e scrivere le ore
   --reggitori <lista>   Solo le ore rette da questi, es. giove,venere
   --senza-vuoti         Scarta le ore che un vuoto di corso attraversa
+
+Elezione di Ramesey
+  --faccenda <nome>     Per una faccenda, quali regole di Ramesey (Astrologie
+                        Restored, 1653, libro III) ogni momento non osserva,
+                        con la pagina. In ordine di tempo: il motore non
+                        sceglie. Vuole la nascita, con l'ora. Le faccende:
+${aCapo(ELECTION_MATTERS.map((m) => m.id))}
+  --presenza-lat, --presenza-lon, --presenza-tz
+                        Il luogo dove si comincia, obbligatorio
+  --from --to           L'arco, al massimo ${MAX_ELECTION_MOMENTS_DAYS} giorni. Se omessi, oggi
+  --dalle --alle        Le ore del giorno da guardare, es. 08:00 e 20:00
+  --durata <minuti>     Lascia fuori i tratti più corti
+  --casa <2-12>         Con riconciliazione: la casa dell'altra persona
+  --pianeta <nome>      Con mestiere: il pianeta che lo significa
 `.trimStart();
+
+/** Un elenco di nomi su più righe, sotto la colonna delle spiegazioni. */
+function aCapo(nomi: readonly string[]): string {
+  const righe: string[] = [];
+  for (const nome of nomi) {
+    const ultima = righe[righe.length - 1];
+    if (ultima !== undefined && ultima.length + nome.length + 2 <= 52) righe[righe.length - 1] = `${ultima}, ${nome}`;
+    else righe.push(nome);
+  }
+  return righe.map((riga) => `${' '.repeat(24)}${riga}`).join(',\n');
+}
 
 /**
  * Lo zodiaco richiesto, o `null` se non è valido — nel qual caso il messaggio
@@ -684,6 +712,12 @@ function main(argv: string[]): number {
       elezione: { type: 'boolean', default: false },
       reggitori: { type: 'string' },
       'senza-vuoti': { type: 'boolean', default: false },
+      faccenda: { type: 'string' },
+      dalle: { type: 'string' },
+      alle: { type: 'string' },
+      durata: { type: 'string' },
+      casa: { type: 'string' },
+      pianeta: { type: 'string' },
       from: { type: 'string' },
       to: { type: 'string' },
       moon: { type: 'boolean', default: false },
@@ -1022,6 +1056,13 @@ function main(argv: string[]): number {
   // L'elezione, come il cielo, non riguarda nessuna nascita: si risponde prima
   // di chiedere una data di nascita che non servirebbe.
   if (values.elezione) return rifiuta('--elezione') ? 2 : printElection(values);
+
+  if (values.faccenda !== undefined) return rifiuta('--faccenda') ? 2 : printElectionMoments(values);
+  const senzaFaccenda = (['dalle', 'alle', 'durata', 'casa', 'pianeta'] as const).filter((key) => values[key]);
+  if (senzaFaccenda.length > 0) {
+    process.stderr.write(`${senzaFaccenda.map((o) => `--${o}`).join(', ')} richiede --faccenda.\n`);
+    return 2;
+  }
 
   // Il panchanga nemmeno: è la qualità di un istante in un luogo.
   if (values.panchanga) return printPanchanga(values);
@@ -2318,6 +2359,66 @@ function printElection(values: {
       ? `${JSON.stringify(election, null, 2)}\n`
       : `${formatElectionCompact(election)}\n`,
   );
+  return 0;
+}
+
+/** Le regole di Ramesey momento per momento: una nascita, un luogo, una faccenda. */
+function printElectionMoments(values: {
+  faccenda?: string | undefined;
+  date?: string | undefined;
+  time?: string | undefined;
+  lat?: string | undefined;
+  lon?: string | undefined;
+  tz?: string | undefined;
+  orologio?: string | undefined;
+  'presenza-lat'?: string | undefined;
+  'presenza-lon'?: string | undefined;
+  'presenza-tz'?: string | undefined;
+  from?: string | undefined;
+  to?: string | undefined;
+  dalle?: string | undefined;
+  alle?: string | undefined;
+  durata?: string | undefined;
+  casa?: string | undefined;
+  pianeta?: string | undefined;
+  ephe?: string | undefined;
+  json: boolean;
+}): number {
+  const mancanti = (['date', 'time', 'lat', 'lon', 'tz', 'presenza-lat', 'presenza-lon', 'presenza-tz'] as const).filter(
+    (key) => !values[key],
+  );
+  if (mancanti.length > 0) {
+    process.stderr.write(
+      `--faccenda vuole la nascita con l'ora e il luogo dove si comincia: mancano ${mancanti.map((m) => `--${m}`).join(', ')}.\n`,
+    );
+    return 2;
+  }
+  const birth: BirthData = {
+    date: values.date as string,
+    time: values.time,
+    latitude: Number(values.lat),
+    longitude: Number(values.lon),
+    timezone: values.tz as string,
+  };
+  if (values.orologio) birth.clock = values.orologio as LocalClock;
+
+  const timezone = values['presenza-tz'] as string;
+  const from = values.from ?? currentMoment(timezone).date;
+  const options: ElectionMomentsOptions = { matter: values.faccenda as ElectionMomentsOptions['matter'] };
+  if (values.dalle) options.fromTime = values.dalle;
+  if (values.alle) options.toTime = values.alle;
+  if (values.durata) options.minMinutes = Number(values.durata);
+  if (values.casa) options.house = Number(values.casa);
+  if (values.pianeta) options.planet = values.pianeta as BodyId;
+  if (values.ephe) options.ephemerisPath = values.ephe;
+
+  const election = findElectionMoments(
+    birth,
+    { from, to: values.to ?? from, timezone },
+    { latitude: Number(values['presenza-lat']), longitude: Number(values['presenza-lon']) },
+    options,
+  );
+  process.stdout.write(values.json ? `${JSON.stringify(election, null, 2)}\n` : `${formatElectionMomentsCompact(election)}\n`);
   return 0;
 }
 

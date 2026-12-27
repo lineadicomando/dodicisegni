@@ -1107,6 +1107,82 @@ AVVERTENZE
 
 ════════
 
+ELEZIONE DI RAMESEY — Sposarsi, dal 2026-10-20 al 2026-10-20 (Europe/Rome)
+Fonte: Ramesey, Astrologie Restored (1653), libro III: regole generali a pp. 122-126, i segni e i dieci impedimenti della Luna a pp. 126-128, le faccende ciascuna nel suo capitolo; orbi e definizioni dal libro II, pp. 49-64, 92, 110-111.
+Capitolo: sezione VIII, cap. I, pp. 175-177 | Casa della faccenda: 7 | Pianeta: Venere
+Nel tema di nascita la casa 7 comincia in acquario, signore Saturno
+Luogo: 41.9028N 12.4964E | Zodiaco: tropicale | Case: regiomontano
+Solo dalle 08:00 alle 14:00
+Solo i tratti di almeno 20 minuti
+
+LE REGOLE
+signore-casa-forte [faccenda, p. 123]: il signore della casa della faccenda è senza impedimenti
+casa-senza-infortuni [faccenda, p. 123]: nella casa della faccenda non ci sono Saturno né Marte
+pianeta-forte [faccenda, p. 123]: il pianeta che significa la faccenda per natura è senza impedimenti
+venere-non-cadente [faccenda, p. 176]: Venere non è in una casa cadente (3, 6, 9, 12)
+giove-e-venere-amici [faccenda, p. 176]: Giove e Venere si guardano con un sestile o un trigono
+luna-crescente [faccenda, p. 177]: la Luna cresce di luce
+luna-in-segno-adatto [faccenda, p. 176]: la Luna è nei tratti dei segni che Ramesey dà per buoni
+luna-e-venere-non-cardinali [faccenda, p. 177]: la Luna e Venere non sono tutte e due in segni cardinali
+ascendente-con-le-fortune [faccenda, p. 177]: Giove o Venere è nella prima casa o guarda l'Ascendente con un sestile o un trigono
+luna-non-combusta [luna, impedimento 1, p. 127]: la Luna è a dodici gradi o più dal Sole
+luna-non-in-caduta [luna, impedimento 2, p. 127]: la Luna non è nel terzo grado dello Scorpione, la sua caduta
+luna-non-opposta-al-sole [luna, impedimento 3, p. 127]: la Luna non è in opposizione col Sole
+luna-libera-dagli-infortuni [luna, impedimento 4, p. 127]: la Luna non è in congiunzione, quadrato o opposizione con Saturno o Marte
+luna-lontana-dai-nodi [luna, impedimento 5, p. 127]: la Luna è a dodici gradi o più dai Nodi
+luna-non-in-fine-di-segno [luna, impedimento 6, p. 127]: la Luna non è negli ultimi gradi di un segno che ospita Saturno o Marte
+luna-non-cadente [luna, impedimento 7, p. 127]: la Luna non è in una casa cadente (3, 6, 9, 12)
+luna-fuori-dalla-via-combusta [luna, impedimento 7, p. 127]: la Luna non è nella Via Combusta, da 15° Bilancia a 15° Scorpione
+luna-guarda-la-sua-casa [luna, impedimento 8, p. 127]: la Luna è in Cancro o lo guarda con un sestile o un trigono
+luna-veloce [luna, impedimento 9, p. 127]: la Luna non è più lenta del suo moto medio
+luna-non-vuota [luna, impedimento 10, p. 127]: la Luna non è vuota di corso
+signore-ascendente-forte [generale, p. 123]: il signore dell'Ascendente è senza impedimenti
+signore-quarta-forte [generale, p. 123]: il signore della quarta casa, la conclusione, è senza impedimenti
+signore-fortuna-forte [generale, p. 124]: il signore della Parte di Fortuna è senza impedimenti
+infortuni-fuori-dagli-angoli [generale, p. 124]: Saturno e Marte non sono nelle case angolari (1, 4, 7, 10)
+fortuna-in-un-angolo [generale, p. 124]: Giove o Venere è in una casa angolare
+luna-fuori-dalla-prima [generale, p. 124]: la Luna non è nella prima casa
+sole-fuori-dalla-prima [generale, p. 125]: il Sole non è nella prima casa, se non in Leone o in Ariete
+nodo-sud-lontano [generale, p. 124]: il Nodo Sud non è nella prima casa né in quella della faccenda
+segno-del-tempo [generale, p. 124]: di giorno sorge un segno diurno, di notte uno notturno
+luminari-amici [generale, p. 125]: il Sole e la Luna si guardano con un sestile o un trigono
+ascensione-retta [generale, p. 127-128]: l'Ascendente e la Luna sono fra Cancro e Sagittario, segni di ascensione retta
+signore-natale-forte [natale, p. 123]: il pianeta che regge la casa della faccenda nel tema di nascita è senza impedimenti
+segno-natale-libero [natale, p. 123]: nel segno della casa della faccenda nel tema di nascita non passano Saturno né Marte
+Non calcolato: il confronto coi temi di nascita dei due (p. 177)
+
+I MOMENTI, in ordine di tempo e non di merito
+Ora locale | Ascendente | Luna | regole non osservate | signori
+— 2026-10-20
+08:20-08:50 | scorpione | acquario, casa 3 | signore-casa-forte, pianeta-forte, venere-non-cadente, giove-e-venere-amici, luna-in-segno-adatto, ascendente-con-le-fortune, luna-libera-dagli-infortuni, luna-non-cadente, luna-guarda-la-sua-casa, luna-veloce, signore-quarta-forte, signore-fortuna-forte, segno-del-tempo, ascensione-retta, signore-natale-forte | Asc Marte; casa Venere (esilio, retrogrado, combusto); 4ª Saturno (caduta, retrogrado); nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+09:00-09:20 | scorpione | acquario, casa 3 | signore-casa-forte, pianeta-forte, venere-non-cadente, giove-e-venere-amici, luna-in-segno-adatto, ascendente-con-le-fortune, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-non-cadente, luna-guarda-la-sua-casa, luna-veloce, signore-quarta-forte, fortuna-in-un-angolo, segno-del-tempo, ascensione-retta, signore-natale-forte | Asc Marte; casa Venere (esilio, retrogrado, combusto); 4ª Saturno (caduta, retrogrado); nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+09:20-10:00 | scorpione | acquario, casa 3 | signore-casa-forte, pianeta-forte, venere-non-cadente, giove-e-venere-amici, luna-in-segno-adatto, ascendente-con-le-fortune, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-non-cadente, luna-guarda-la-sua-casa, luna-veloce, fortuna-in-un-angolo, segno-del-tempo, ascensione-retta, signore-natale-forte | Asc Marte; casa Venere (esilio, retrogrado, combusto); 4ª Giove; nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+10:00-10:20 | scorpione | acquario, casa 3 | signore-casa-forte, pianeta-forte, giove-e-venere-amici, luna-in-segno-adatto, ascendente-con-le-fortune, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-non-cadente, luna-guarda-la-sua-casa, luna-veloce, infortuni-fuori-dagli-angoli, fortuna-in-un-angolo, segno-del-tempo, ascensione-retta, signore-natale-forte | Asc Marte; casa Venere (esilio, retrogrado, combusto); 4ª Giove; nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+10:20-11:00 | sagittario | acquario, casa 3 | pianeta-forte, giove-e-venere-amici, luna-in-segno-adatto, ascendente-con-le-fortune, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-non-cadente, luna-guarda-la-sua-casa, luna-veloce, infortuni-fuori-dagli-angoli, fortuna-in-un-angolo, ascensione-retta, signore-natale-forte | Asc Giove; casa Mercurio; 4ª Giove; nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+11:00-11:40 | sagittario | acquario, casa 2 | pianeta-forte, giove-e-venere-amici, luna-in-segno-adatto, ascendente-con-le-fortune, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-guarda-la-sua-casa, luna-veloce, infortuni-fuori-dagli-angoli, fortuna-in-un-angolo, ascensione-retta, signore-natale-forte | Asc Giove; casa Mercurio; 4ª Giove; nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+11:50-12:30 | sagittario | acquario, casa 2 | pianeta-forte, giove-e-venere-amici, luna-in-segno-adatto, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-guarda-la-sua-casa, luna-veloce, ascensione-retta, signore-natale-forte | Asc Giove; casa Mercurio; 4ª Marte; nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+12:50-13:10 | capricorno | acquario, casa 2 | signore-casa-forte, pianeta-forte, giove-e-venere-amici, luna-in-segno-adatto, luna-libera-dagli-infortuni, luna-lontana-dai-nodi, luna-guarda-la-sua-casa, luna-veloce, signore-ascendente-forte, segno-del-tempo, ascensione-retta, signore-natale-forte | Asc Saturno (caduta, retrogrado); casa Luna (opposizione Marte); 4ª Marte; nascita Saturno (caduta, retrogrado); pianeta Venere (esilio, retrogrado, combusto)
+
+LE LETTURE
+- Fortificare un significatore («fortify», p. 123) vuol dire qui che non ha nessuno degli impedimenti di p. 125: esilio o caduta, retrogrado, combusto o sotto i raggi, in quadrato o opposizione col Sole, in congiunzione, quadrato o opposizione con Saturno o Marte. Le dignità e gli aspetti di Giove e Venere si riportano, non si pretendono: Ramesey non dà una soglia.
+- Gli infortuni sono Saturno e Marte, le fortune Giove e Venere. Ramesey avverte che per una persona può essere il contrario (pp. 123 e 127), secondo le case che reggono nel suo tema: qui non si calcola.
+- Gli aspetti valgono entro la somma dei mezzi orbi (p. 92), con gli orbi del libro II: Saturno e Giove 9°, Marte, Venere e Mercurio 7°, il Sole 15°, la Luna 12° (pp. 51-64). Al grado che sorge vale il solo mezzo orbe del pianeta.
+- La Luna combusta entro 12° dal Sole e in un nodo entro 12° sono le misure di p. 127; per gli altri pianeti valgono 8°30' e 17° (p. 111).
+- «In the latter degrees of a sign» (p. 127) non ha una misura: qui è l'ultimo termine del segno, che nella tavola è sempre di Saturno o di Marte.
+- Il quinto e il settimo impedimento della Luna tengono insieme cose diverse (p. 127): il settimo è diviso in due, la casa cadente e la Via Combusta, e portano lo stesso numero.
+- La Luna che non guarda la sua casa (p. 127) è quella fuori da Toro, Vergine, Scorpione, Pesci e dal Cancro stesso.
+- La Luna vuota di corso è quella del motore: nessun aspetto maggiore coi sei pianeti classici prima di cambiare segno.
+- Le dignità essenziali sono quelle della tavola di Lilly (p. 104): Ramesey stampa la stessa (p. 65), ma i suoi termini del Leone e dei Gemelli nella trascrizione non si leggono.
+- La Parte di Fortuna è sempre Ascendente più Luna meno Sole, come in Lilly (p. 144); le case sono del Regiomontano.
+- I segni di ascensione retta e obliqua sono quelli dell'elenco di pp. 127-128, che vale a nord dell'equatore.
+- Le rivoluzioni del mondo e i luoghi della congiunzione o opposizione dei luminari prima dell'elezione (pp. 124 e 191) non si calcolano.
+
+AVVERTENZE
+- File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+- Nascita: File di effemeridi non trovati in /fascicolo-canonico-senza-effemeridi: uso le effemeridi Moshier (nessun file richiesto, precisione leggermente inferiore, Chirone non disponibile). Esegui `npm run ephe:download -w @dodicisegni/core` per la precisione piena.
+
+════════
+
 CORSO — Luna dal 2026-10-20 12:00 (ora locale, UTC+02:00) fino all'uscita dal segno
 Zodiaco: tropicale
 Luna a 16°16' Acq, nel segno dal 2026-10-19 01:40 UTC

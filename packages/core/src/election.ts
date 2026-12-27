@@ -475,3 +475,33 @@ function widen(range: PassageRange, days: number): PassageRange {
 function isoToJulianDay(iso: string): number {
   return DateTime.fromISO(iso, { zone: 'utc' }).toMillis() / 86_400_000 + 2440587.5;
 }
+
+/**
+ * I vuoti di corso di un arco, coi giorni giuliani: per chi li guarda istante
+ * per istante (`elezione-ramesey.ts`). Fuori dal motore non esce.
+ */
+export function vuotiDiCorso(
+  range: PassageRange,
+  start: number,
+  end: number,
+  options: ElectionOptions,
+  warnings: string[],
+): readonly VoidPeriod[] {
+  return findVoidsOfCourse(range, start, end, options, warnings);
+}
+
+/** I reggitori delle ore planetarie di un arco, coi giorni giuliani. Come `vuotiDiCorso`. */
+export function orePlanetarie(
+  range: PassageRange,
+  place: Place,
+  start: number,
+  end: number,
+  context: EphemerisContext,
+  warnings: string[],
+): readonly { ruler: BodyId; start: number; end: number }[] {
+  return buildPlanetaryHours(range, place, start, end, [], {}, context, warnings).map((hour) => ({
+    ruler: hour.ruler,
+    start: isoToJulianDay(hour.start),
+    end: isoToJulianDay(hour.end),
+  }));
+}

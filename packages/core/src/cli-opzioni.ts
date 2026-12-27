@@ -84,6 +84,20 @@ const COMANDI = {
   '--sky --corso': [...ISTANTE, 'sky', 'corso'],
   '--oraria': [...ISTANTE, ...DISEGNO, 'oraria', 'derivata', 'lat', 'lon', 'figura', 'linea', 'ruota'],
   '--elezione': ['elezione', 'from', 'to', 'tz', 'lat', 'lon', 'reggitori', 'senza-vuoti'],
+  '--faccenda': [
+    ...NASCITA,
+    'faccenda',
+    'from',
+    'to',
+    'presenza-lat',
+    'presenza-lon',
+    'presenza-tz',
+    'dalle',
+    'alle',
+    'casa',
+    'pianeta',
+    'durata',
+  ],
 } as const satisfies Record<string, readonly string[]>;
 
 export type Comando = keyof typeof COMANDI;

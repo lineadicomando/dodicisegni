@@ -16,6 +16,7 @@ export type ChartErrorCode =
   | 'RISPOSTA_TROPPO_LUNGA'
   | 'ORBITE_NON_VALIDE'
   | 'CASA_NON_VALIDA'
+  | 'FACCENDA_NON_VALIDA'
   | 'ERRORE_EFFEMERIDI';
 
 /**

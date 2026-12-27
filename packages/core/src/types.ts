@@ -3662,3 +3662,110 @@ export interface Synastry {
   };
   warnings: string[];
 }
+
+/** Le faccende per cui si guardano le regole di Ramesey. Vedi `elezione-ramesey.ts`. */
+export type ElectionMatterId =
+  | 'trasloco-casa-propria'
+  | 'trasloco-in-affitto'
+  | 'viaggio-breve'
+  | 'viaggio-lungo'
+  | 'riconciliazione'
+  | 'comprare-casa'
+  | 'prendere-in-affitto'
+  | 'comprare'
+  | 'vendere'
+  | 'accordo'
+  | 'matrimonio'
+  | 'studio'
+  | 'mestiere'
+  | 'favore'
+  | 'progetto'
+  | 'richiesta'
+  | 'lettera';
+
+export interface ElectionMomentsOptions {
+  matter: ElectionMatterId;
+  /**
+   * Solo per `riconciliazione`: la casa che significa l'altra persona (3 i
+   * fratelli, 4 il padre, 5 i figli, 7 il coniuge…). Default: 3.
+   */
+  house?: number;
+  /** Solo per `mestiere`: il pianeta che lo significa. Default: Mercurio. */
+  planet?: BodyId;
+  /** Le ore del giorno da guardare, `HH:mm` locali; la seconda è esclusa. */
+  fromTime?: string;
+  toTime?: string;
+  /** Lascia fuori i tratti più corti, in minuti. */
+  minMinutes?: number;
+  ephemerisPath?: string;
+}
+
+/** Una regola di Ramesey: che cosa chiede, e la pagina. */
+export interface ElectionRule {
+  id: string;
+  /**
+   * `faccenda`: la sua casa, il suo pianeta, il suo capitolo. `luna`: i dieci
+   * impedimenti. `generale`: l'Ascendente, gli angoli e il resto di pp.
+   * 123-127. `natale`: la casa della faccenda nel tema di nascita.
+   */
+  scope: 'faccenda' | 'luna' | 'generale' | 'natale';
+  page: string;
+  /** Il numero nell'elenco degli impedimenti della Luna, p. 127. */
+  number?: number;
+  text: string;
+}
+
+/** Un pianeta che conta per la faccenda, all'inizio del momento. */
+export interface ElectionPlanetState {
+  /** Chi è: il signore dell'Ascendente, della faccenda, della quarta casa, della casa natale, o il pianeta della faccenda. */
+  role: 'ascendente' | 'faccenda' | 'conclusione' | 'natale' | 'pianeta';
+  id: BodyId;
+  sign: ZodiacSign;
+  house: number;
+  dignities: LillyDignity[];
+  /** Vuoto: il pianeta è «fortificato» nel senso detto in `readings`. */
+  impediments: {
+    kind: 'esilio' | 'caduta' | 'retrogrado' | 'combusto' | 'sotto-i-raggi' | 'afflitto';
+    by?: BodyId;
+    aspect?: AspectId;
+  }[];
+  /** Congiunzioni, sestili e trigoni con Giove e Venere. */
+  helps: { by: BodyId; aspect: AspectId }[];
+}
+
+/** Un tratto di tempo in cui l'Ascendente e l'esito delle regole non cambiano. */
+export interface ElectionMoment {
+  /** In UTC, ISO 8601. */
+  start: string;
+  end: string;
+  local: { start: string; end: string };
+  ascendant: ZodiacSign;
+  moon: { sign: ZodiacSign; house: number };
+  /** Le regole che il momento non osserva; le altre le osserva. */
+  unmet: string[];
+  /** Le regole che qui non si pongono, per esempio due signori che sono lo stesso pianeta. */
+  undetermined: string[];
+  significators: ElectionPlanetState[];
+}
+
+/** I momenti di un arco secondo Ramesey, in ordine di tempo e non di merito. */
+export interface ElectionMoments {
+  school: 'ramesey';
+  source: string;
+  readings: string[];
+  matter: { id: ElectionMatterId; title: string; source: string; house: number; planet?: BodyId };
+  /** Il segno e il signore della casa della faccenda nel tema di nascita. */
+  natal: { sign: ZodiacSign; lord: BodyId };
+  range: PassageRange;
+  place: Place;
+  /** Le ore del giorno guardate, se non tutte. */
+  hours?: { from: string; to: string };
+  /** I tratti più corti di così non ci sono, se lo si è chiesto. */
+  minMinutes?: number;
+  stepMinutes: number;
+  rules: ElectionRule[];
+  /** Ciò che il capitolo chiede e il motore non calcola. */
+  notComputed: string[];
+  moments: ElectionMoment[];
+  warnings: string[];
+}

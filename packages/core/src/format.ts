@@ -15,6 +15,8 @@ import type {
   DashaPeriod,
   DistributionGroup,
   DrishtiChart,
+  ElectionMoments,
+  ElectionPlanetState,
   ElectionResult,
   ChartFormatOptions,
   Dignity,
@@ -1388,6 +1390,63 @@ export function formatElectionCompact(election: ElectionResult): string {
 
   lines.push(...warningLines(election.warnings));
 
+  return lines.join('\n');
+}
+
+/**
+ * I momenti di Ramesey: le regole una volta sola, con la pagina, e per ogni
+ * momento quelle che non osserva. In ordine di tempo: il motore non sceglie.
+ */
+export function formatElectionMomentsCompact(election: ElectionMoments): string {
+  const { matter, range, natal, hours } = election;
+  const ruoli: Readonly<Record<ElectionPlanetState['role'], string>> = {
+    ascendente: 'Asc',
+    faccenda: 'casa',
+    conclusione: '4ª',
+    natale: 'nascita',
+    pianeta: 'pianeta',
+  };
+  const lines = [
+    `ELEZIONE DI RAMESEY — ${matter.title}, dal ${range.from} al ${range.to} (${range.timezone})`,
+    `Fonte: ${election.source}`,
+    `Capitolo: ${matter.source} | Casa della faccenda: ${matter.house}${matter.planet ? ` | Pianeta: ${bodyName(matter.planet)}` : ''}`,
+    `Nel tema di nascita la casa ${matter.house} comincia in ${natal.sign}, signore ${bodyName(natal.lord)}`,
+    `Luogo: ${formatPlace(election.place)} | Zodiaco: tropicale | Case: regiomontano`,
+  ];
+  if (hours) lines.push(`Solo dalle ${hours.from} alle ${hours.to}`);
+  if (election.minMinutes) lines.push(`Solo i tratti di almeno ${election.minMinutes} minuti`);
+
+  lines.push('', 'LE REGOLE');
+  for (const rule of election.rules) {
+    lines.push(`${rule.id} [${rule.scope}${rule.number ? `, impedimento ${rule.number}` : ''}, p. ${rule.page}]: ${rule.text}`);
+  }
+  if (election.notComputed.length > 0) lines.push(`Non calcolato: ${election.notComputed.join('; ')}`);
+
+  lines.push('', 'I MOMENTI, in ordine di tempo e non di merito');
+  if (election.moments.length === 0) lines.push("(nessuno in quest'arco)");
+  else lines.push('Ora locale | Ascendente | Luna | regole non osservate | signori');
+  let day = '';
+  for (const moment of election.moments) {
+    const current = moment.local.start.slice(0, 10);
+    if (current !== day) {
+      day = current;
+      lines.push(`— ${day}`);
+    }
+    const signori = moment.significators
+      .map((s) => {
+        const mali = s.impediments.map((x) => (x.by ? `${x.aspect ?? ''} ${bodyName(x.by)}`.trim() : x.kind));
+        return `${ruoli[s.role]} ${bodyName(s.id)}${mali.length > 0 ? ` (${mali.join(', ')})` : ''}`;
+      })
+      .join('; ');
+    lines.push(
+      `${moment.local.start.slice(11, 16)}-${moment.local.end.slice(11, 16)} | ${moment.ascendant} | ` +
+        `${moment.moon.sign}, casa ${moment.moon.house} | ${moment.unmet.join(', ') || 'nessuna'} | ${signori}`,
+    );
+  }
+
+  lines.push('', 'LE LETTURE', ...election.readings.map((r) => `- ${r}`));
+  lines.push(...warningLines(election.warnings));
+  assertReadable(election.moments.length, range, 'oppure meno ore del giorno o i soli tratti più lunghi');
   return lines.join('\n');
 }
 
