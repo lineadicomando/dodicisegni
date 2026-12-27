@@ -49,6 +49,13 @@ export const LUOGO_SOLARE: PlaceFields = {
   longitude: 'solarLongitude',
 };
 
+/** Dove si comincia la faccenda scelta: `/api/election/moments`. */
+export const LUOGO_ELEZIONE: PlaceFields = {
+  locationId: 'electionLocationId',
+  latitude: 'electionLatitude',
+  longitude: 'electionLongitude',
+};
+
 /** Il luogo di nascita della seconda persona: `/api/composite`. */
 export const LUOGO_PARTNER: PlaceFields = {
   locationId: 'partnerLocationId',

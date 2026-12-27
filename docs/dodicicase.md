@@ -2,7 +2,8 @@
 
 dodicicase (progetto chiuso, `~/Progetti/it-dodicicase`) chiama il motore solo in rete, dal servizio `motore`, che si
 ricostruisce a ogni deploy di dodicisegni. **Allineato alla 0.89.0** il 25 dicembre 2026 (prova di contratto 40 su 40);
-dalla 0.89.1 alla 0.89.5 nessuna risposta è cambiata.
+dalla 0.89.1 alla 0.89.7 nessuna risposta è cambiata. **La 0.89.7 aggiunge `/api/election/moments`** (Ramesey), fatta per la sua
+conversazione: va in rete prima che dodicicase la usi.
 
 **Prima di un deploy che muove la seconda cifra**: build, `PORT=3187 node apps/web/build/index.js` (porta libera: `docs/lavorare.md`,
 *Compilare e avviare*), e nel repo di dodicicase `MOTORE_URL=http://localhost:3187 npm run test:contratto`. Il `motore` di produzione si ricostruisce insieme

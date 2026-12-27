@@ -8,6 +8,8 @@
  */
 
 import type {
+  ElectionMatterId,
+  ElectionMoments,
   AyanamsaId,
   DignitySchool,
   BodyId,
@@ -448,6 +450,43 @@ export async function fetchElection(
     'Calcolo dell\'elezione non riuscito',
     signal,
   );
+}
+
+export interface ElectionMomentsResponse {
+  election: ElectionMoments;
+}
+
+/** Quanto deve durare un tratto per stare nella tabella: più corto non ci si comincia niente. */
+export const DURATA_MINIMA_TRATTO = 20;
+
+/** I momenti di Ramesey: la nascita vuole l'ora, e il luogo è quello dell'elezione. */
+export function electionMomentsParameters(
+  birth: BirthInput,
+  location: Location,
+  from: string,
+  days: number,
+  matter: ElectionMatterId,
+): URLSearchParams {
+  const parameters = new URLSearchParams({
+    electionLocationId: String(location.id),
+    from,
+    to: shiftDate(from, 'day', days),
+    matter,
+    minMinutes: String(DURATA_MINIMA_TRATTO),
+  });
+  const nascita = chartParameters(birth, { houseSystem: 'regiomontano', minorAspects: false });
+  for (const nome of ['date', 'time', 'clock', 'locationId', 'latitude', 'longitude']) {
+    const valore = nascita.get(nome);
+    if (valore !== null) parameters.set(nome, valore);
+  }
+  return parameters;
+}
+
+export async function fetchElectionMoments(
+  parameters: URLSearchParams,
+  signal?: AbortSignal,
+): Promise<ElectionMomentsResponse> {
+  return request<ElectionMomentsResponse>(`/api/election/moments?${parameters}`, 'Calcolo dei momenti non riuscito', signal);
 }
 
 export interface HoraryResponse {

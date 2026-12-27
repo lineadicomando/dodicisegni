@@ -20,6 +20,7 @@ import {
   AYANAMSAS as AYANAMSA_DEFINITIONS,
   DEFAULT_NATAL_ORB_CONVENTION,
   DIGNITY_SCHOOL_NAMES,
+  ELECTION_MATTERS,
   HORA_CONVENTIONS,
   HOUSE_SYSTEM_CODES,
   LOCAL_CLOCKS,
@@ -28,6 +29,7 @@ import {
   VARGAS,
 } from '@dodicisegni/core';
 import { describe, expect, it } from 'vitest';
+import { FACCENDE } from './faccende';
 import { HOUSE_SYSTEMS } from './house-systems';
 import { OROLOGI } from './orologi';
 import { DEFAULT_ORB_CONVENTION, ORB_CONVENTIONS } from './orbite';
@@ -42,6 +44,13 @@ describe('gli elenchi del client combaciano con il motore', () => {
       [...HORE],
       'lib/vedica-opzioni.ts è rimasto indietro rispetto a HORA_CONVENTIONS in packages/core/src/hora.ts',
     ).toEqual(HORA_CONVENTIONS.map((convenzione) => convenzione.id));
+  });
+
+  it('le faccende di faccende.ts sono quelle di ELECTION_MATTERS', () => {
+    expect(
+      FACCENDE,
+      'lib/faccende.ts è rimasto indietro rispetto a ELECTION_MATTERS in packages/core/src/elezione-ramesey.ts',
+    ).toEqual(ELECTION_MATTERS.map(({ id, title }) => ({ value: id, label: title })));
   });
 
   it('gli orologi di orologi.ts sono quelli di LOCAL_CLOCKS', () => {

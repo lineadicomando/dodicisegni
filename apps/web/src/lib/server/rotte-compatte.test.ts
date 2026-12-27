@@ -12,12 +12,14 @@ import {
   computeTransits,
   findActiveTransits,
   findElectionHours,
+  findElectionMoments,
   findSignIngresses,
   findSkyPassages,
   findStations,
   findTransitPassages,
   formatActiveTransitsCompact,
   formatElectionCompact,
+  formatElectionMomentsCompact,
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
@@ -36,6 +38,7 @@ import type { RequestEvent } from '@sveltejs/kit';
 import { afterAll, describe, expect, it } from 'vitest';
 import { GET as chart } from '../../routes/api/chart/+server';
 import { GET as election } from '../../routes/api/election/+server';
+import { GET as moments } from '../../routes/api/election/moments/+server';
 import { GET as horary } from '../../routes/api/horary/+server';
 import { GET as jyotish } from '../../routes/api/jyotish/+server';
 import { GET as returns } from '../../routes/api/returns/+server';
@@ -73,6 +76,10 @@ const NATO = 'date=1985-09-20&time=08:40&timezone=Europe/Rome&latitude=45.0703&l
 const ARCO = { from: '2026-07-01', to: '2026-08-01', timezone: 'Europe/Rome' };
 const QUANDO = 'from=2026-07-01&to=2026-08-01';
 const LUOGO = { latitude: 45.0703, longitude: 7.6869 };
+const MOMENTI =
+  'date=1968-03-12&time=14:30&latitude=40.8518&longitude=14.2681&timezone=Europe/Rome' +
+  '&electionLatitude=45.0703&electionLongitude=7.6869&electionTimezone=Europe/Rome' +
+  '&matter=studio&from=2027-01-05&to=2027-01-05&fromTime=08:00&toTime=12:00';
 
 /**
  * Il testo di ogni rotta è quello che il motore rende per gli stessi input,
@@ -223,6 +230,20 @@ describe('format=compact sulle rotte di calcolo', () => {
       'from=2029-08-24&to=2029-08-25&timezone=Europe/Rome&latitude=45.0703&longitude=7.6869',
       () => formatElectionCompact(findElectionHours({ from: '2029-08-24', to: '2029-08-25', timezone: 'Europe/Rome' }, LUOGO, {})),
     ],
+    [
+      '/api/election/moments',
+      moments,
+      MOMENTI,
+      () =>
+        formatElectionMomentsCompact(
+          findElectionMoments(
+            { date: '1968-03-12', time: '14:30', latitude: 40.8518, longitude: 14.2681, timezone: 'Europe/Rome' },
+            { from: '2027-01-05', to: '2027-01-05', timezone: 'Europe/Rome' },
+            LUOGO,
+            { matter: 'studio', fromTime: '08:00', toTime: '12:00' },
+          ),
+        ),
+    ],
   ];
 
   it.each(attese)('%s rende il testo del motore, in text/plain', async (_nome, rotta, query, atteso) => {
@@ -259,6 +280,7 @@ describe('un formato sconosciuto', () => {
     ['/api/transits/passages', passages, `${NATO}&${QUANDO}`],
     ['/api/sky', sky, 'date=2026-07-15&time=12:00'],
     ['/api/sky/calendar', calendar, QUANDO],
+    ['/api/election/moments', moments, MOMENTI],
     ['/api/election', election, 'from=2029-08-24&timezone=Europe/Rome&latitude=45.0703&longitude=7.6869'],
   ];
 
@@ -285,6 +307,29 @@ describe("l'arco dell'elezione", () => {
 
     const giusti = await chiama(election, `${LUOGO_Q}&from=2026-01-10&to=2026-02-09&rulers=giove`);
     expect(giusti.status).toBe(200);
+  });
+});
+
+describe('i momenti di Ramesey', () => {
+  const rifiuto = (query: string) =>
+    Promise.resolve()
+      .then(() => chiama(moments, query))
+      .catch((sollevato: unknown) => sollevato);
+
+  it('vogliono il luogo, la faccenda e l’ora di nascita, e dicono quale manca', async () => {
+    expect(await rifiuto(MOMENTI.replace(/&election\w+=[^&]+/g, ''))).toMatchObject({ status: 400, body: { code: 'LUOGO_MANCANTE' } });
+    expect(await rifiuto(MOMENTI.replace('&matter=studio', ''))).toMatchObject({ status: 400, body: { code: 'FACCENDA_NON_VALIDA' } });
+    expect(await rifiuto(MOMENTI.replace('studio', 'gioco'))).toMatchObject({ status: 400, body: { code: 'FACCENDA_NON_VALIDA' } });
+    expect(await rifiuto(MOMENTI.replace('&time=14:30', ''))).toMatchObject({ status: 400, body: { code: 'ORA_NON_VALIDA' } });
+    expect(await rifiuto(MOMENTI.replace('to=2027-01-05', 'to=2027-05-05'))).toMatchObject({ body: { code: 'INTERVALLO_TROPPO_LUNGO' } });
+    expect(await rifiuto(`${MOMENTI}&minMinutes=dieci`)).toMatchObject({ status: 400, body: { code: 'INTERVALLO_NON_VALIDO' } });
+  });
+
+  it('danno il risultato del motore', async () => {
+    const risposta = await chiama(moments, MOMENTI);
+    const { election: esito } = (await risposta.json()) as { election: { matter: { id: string }; moments: unknown[] } };
+    expect(esito.matter.id).toBe('studio');
+    expect(esito.moments.length).toBeGreaterThan(0);
   });
 });
 

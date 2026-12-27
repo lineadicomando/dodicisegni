@@ -1,8 +1,8 @@
 /**
  * Il calcolo lungo, fuori dal filo che serve le richieste.
  *
- * Quattro ricerche costano secondi e non millesimi: i passaggi dei transiti,
- * i transiti attivi in un arco, il calendario del cielo, l'elezione. Misurato
+ * Cinque ricerche costano secondi e non millesimi: i passaggi dei transiti,
+ * i transiti attivi in un arco, il calendario del cielo, l'elezione, i momenti di Ramesey. Misurato
  * su questa macchina, i passaggi su tre anni con la Luna sono circa 1,9
  * secondi, e i transiti attivi lo stesso. Node è a un filo solo, e quei
  * secondi sono **sincroni per costruzione**: il vincolo che vieta `await`
@@ -29,6 +29,9 @@
 import { ChartError } from '@dodicisegni/core';
 import type {
   ActiveTransit,
+  BirthData,
+  ElectionMoments,
+  ElectionMomentsOptions,
   ElectionOptions,
   ElectionResult,
   NatalChart,
@@ -52,7 +55,7 @@ import { Worker } from 'node:worker_threads';
  * I lavori che il pool sa fare, con la firma di ciò che sta dall'altra parte.
  *
  * L'elenco è chiuso apposta: non è un modo generico di eseguire codice altrove
- * ma quattro domande note, e la firma le lega a quelle del motore, così che un
+ * ma cinque domande note, e la firma le lega a quelle del motore, così che un
  * argomento cambiato di là non passi inosservato di qua.
  *
  * `calendario` ne accorpa tre perché la rotta le chiede sempre insieme, sullo
@@ -71,6 +74,7 @@ interface Lavori {
     options: PassageOptions,
   ) => { transits: ActiveTransit[]; warnings: string[]; orbConvention: OrbConventionInfo };
   elezione: (range: PassageRange, place: Place, options: ElectionOptions) => ElectionResult;
+  momenti: (birth: BirthData, range: PassageRange, place: Place, options: ElectionMomentsOptions) => ElectionMoments;
   calendario: (
     range: PassageRange,
     perPassaggi: SkyPassageOptions,
@@ -108,6 +112,7 @@ const LAVORI = {
   passaggi: (natal, range, options) => core.findTransitPassages(natal, range, options),
   attivi: (natal, range, options) => core.findActiveTransits(natal, range, options),
   elezione: (range, place, options) => core.findElectionHours(range, place, options),
+  momenti: (birth, range, place, options) => core.findElectionMoments(birth, range, place, options),
   calendario: (range, perPassaggi, perEventi) => ({
     incontri: core.findSkyPassages(range, perPassaggi),
     ingressi: core.findSignIngresses(range, perEventi),

@@ -148,6 +148,12 @@ nominata. Il testo intero, con le pagine: `docs/archivio/decisioni-tecniche-fino
   corpi**, una serie di cuspidi), tre tool `draw_*`, i tre disegni nel prompt. Fuori i luminari di
   Tolomeo e le case dell'altro come disegno a sé.
 
+**Le elezioni: Ramesey** (27 dicembre 2026, voce 99). La fonte è *Astrologie Restored* (1653), libro III: è l'autore
+inglese che dà le regole faccenda per faccenda, con la stessa dottrina di Lilly. La nascita vuole l'ora, come lui pretende
+(p. 122). Il motore dice quali regole un momento non osserva e **non sceglie**: niente voti né classifica, che in Ramesey non
+ci sono. Chi sceglie (dodicicase, un agente, chi legge) dichiara la sua regola. Fuori dall'elenco cure, cause, fine di un
+rapporto, concepimento, prestiti e gioco.
+
 ## Il Jyotisha
 
 Questa e le due sezioni seguenti in forma breve; ragioni e misure in

@@ -30,6 +30,7 @@ import {
   registerDrawSynastryWheel,
   registerDrawJyotishaChart,
   registerFindElectionHours,
+  registerFindElectionMoments,
   registerFindSkyEvents,
   registerFindSignCourse,
   registerFindTransitPassages,
@@ -70,7 +71,7 @@ export function createServer(context: ToolContext = {}): McpServer {
         'find_sky_events per gli incontri, gli ingressi e le stazioni di un periodo. ' +
         'Per scegliere QUANDO cominciare qualcosa in un luogo (ore planetarie, Ascendente ' +
         "che sorge, Luna vuota di corso) c'è find_election_hours, che vuole il luogo e " +
-        'nessuna nascita. ' +
+        'nessuna nascita; per una faccenda precisa e una nascita con l\'ora, find_election_moments, con le regole di Ramesey. ' +
         'Per GIUDICARE una domanda con l\'astrologia oraria («otterrò il lavoro?») c\'è ' +
         "compute_horary, col metodo di Lilly: vuole il luogo di chi chiede e la casa del quesito, " +
         "che scegli tu dalla domanda; il prompt lettura_oraria porta le istruzioni per leggerlo. " +
@@ -118,6 +119,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerFindSkyEvents(server, context);
   registerFindSignCourse(server, context);
   registerFindElectionHours(server, context);
+  registerFindElectionMoments(server, context);
   registerLetturaDelTema(server, context);
   registerLetturaOraria(server, context);
   registerLetturaRivoluzione(server, context);

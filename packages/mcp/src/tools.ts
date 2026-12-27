@@ -8,7 +8,10 @@ import {
   DEFAULT_NATAL_ORB_CONVENTION,
   DEFAULT_TRANSIT_ORB_CONVENTION,
   assertReadable,
+  ELECTION_MATTERS,
+  LILLY_PLANETS,
   MAX_ELECTION_DAYS,
+  MAX_ELECTION_MOMENTS_DAYS,
   MAX_RANGE_DAYS,
   MAX_READABLE_ROWS,
   VARGAS,
@@ -28,6 +31,7 @@ import {
   computeTransits,
   currentMoment,
   findElectionHours,
+  findElectionMoments,
   findSignCourse,
   findSignIngresses,
   findSkyPassages,
@@ -36,6 +40,7 @@ import {
   findActiveTransits,
   formatChartCompact,
   formatElectionCompact,
+  formatElectionMomentsCompact,
   formatPassagesCompact,
   formatReturnCompact,
   formatProfectionsCompact,
@@ -56,6 +61,7 @@ import {
   formatTransitsCompact,
   LOCAL_CLOCKS,
   type BirthData,
+  type ElectionMomentsOptions,
   computeJyotisha,
   computeVarga,
   formatJyotishaCompact,
@@ -2303,6 +2309,109 @@ export function registerFindElectionHours(server: McpServer, context: ToolContex
 
         const intestazione = place.label ? `Luogo: ${place.label}\n` : '';
         return ok(`${intestazione}${formatElectionCompact(election)}`);
+      } catch (error) {
+        return fail(describeError(error));
+      }
+    },
+  );
+}
+
+export function registerFindElectionMoments(server: McpServer, context: ToolContext = {}): void {
+  server.registerTool(
+    'find_election_moments',
+    {
+      title: "Guarda le regole di Ramesey per il momento di una faccenda",
+      description:
+        'Le elezioni di WILLIAM RAMESEY (Astrologie Restored, 1653, libro III): per una faccenda (un trasloco, un ' +
+        'viaggio, un matrimonio, un accordo…) e una nascita, quali delle sue regole ogni momento di un arco NON ' +
+        'osserva, ciascuna con la pagina: la casa e il pianeta della faccenda, i dieci impedimenti della Luna, ' +
+        "l'Ascendente e gli angoli, la casa della faccenda nel tema di nascita. USALO quando chi scrive chiede quando " +
+        'cominciare qualcosa e ha una nascita CON L\'ORA, che Ramesey pretende (p. 122): non inventarla. Per le ore ' +
+        'planetarie di un luogo, senza una nascita, il tool è find_election_hours. ' +
+        'I momenti sono in ordine di TEMPO e non di merito: il server non sceglie e non dà voti. Se ne proponi uno, di\' ' +
+        'le regole che osserva e quelle che gli mancano; quasi nessun momento le osserva tutte, e Ramesey chiede di ' +
+        'osservarne quante si può (p. 125). Non promettere un esito, e una scadenza vera viene prima del cielo. ' +
+        'Non c\'è una faccenda per le cure, le cause, i prestiti o il gioco: non ripiegare su un\'altra. ' +
+        'Il luogo dove si comincia (election_…) è OBBLIGATORIO e può non essere quello di nascita: chiedilo. ' +
+        'Un arco lungo dà centinaia di righe: restringi con from_time, to_time e min_minutes.',
+      inputSchema: {
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('Data di nascita locale, YYYY-MM-DD.'),
+        time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).describe('Ora di nascita locale, HH:mm. Obbligatoria.'),
+        clock: orologio(),
+        location_id: z.number().int().optional().describe('Luogo di nascita, da search_location.'),
+        latitude: z.number().min(-90).max(90).optional().describe('Latitudine di nascita, se non usi location_id.'),
+        longitude: z.number().min(-180).max(180).optional().describe('Longitudine di nascita.'),
+        timezone: z.string().optional().describe('Fuso IANA della nascita, se non usi location_id.'),
+        matter: z
+          .enum(ELECTION_MATTERS.map((m) => m.id) as [string, ...string[]])
+          .describe(`La faccenda: ${ELECTION_MATTERS.map((m) => `${m.id} (${m.title.toLowerCase()})`).join('; ')}.`),
+        election_location_id: z.number().int().optional().describe('Dove si comincia, da search_location.'),
+        election_latitude: z.number().min(-90).max(90).optional().describe('Alternativa a election_location_id.'),
+        election_longitude: z.number().min(-180).max(180).optional().describe('Alternativa a election_location_id.'),
+        election_timezone: z.string().optional().describe('Fuso IANA di dove si comincia, se non usi election_location_id.'),
+        from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Primo giorno dell'arco. OMETTILO per partire da oggi."),
+        to: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional()
+          .describe(`Ultimo giorno. Default: lo stesso di from. Massimo ${MAX_ELECTION_MOMENTS_DAYS} giorni.`),
+        from_time: z.string().regex(/^\d{2}:\d{2}$/).optional().describe('Le ore del giorno da guardare: da, es. 08:00.'),
+        to_time: z.string().regex(/^\d{2}:\d{2}$/).optional().describe('Le ore del giorno da guardare: fino a, es. 20:00.'),
+        min_minutes: z.number().min(0).max(1440).optional().describe('Lascia fuori i tratti più corti, in minuti.'),
+        house: z
+          .number()
+          .int()
+          .min(2)
+          .max(12)
+          .optional()
+          .describe("Solo con riconciliazione: la casa dell'altra persona (3 fratelli, 4 il padre, 5 figli, 7 il coniuge, 10 la madre, 11 amici)."),
+        planet: z.enum(LILLY_PLANETS).optional().describe('Solo con mestiere: il pianeta che lo significa. Default: mercurio.'),
+        format: z.enum(['compact', 'json']).optional().describe('compact (default) oppure json.'),
+      },
+    },
+    async (args) => {
+      try {
+        const nascita = resolvePlace(args, context);
+        if ('error' in nascita) return fail(`Nascita: ${nascita.error}`);
+        const luogo = resolvePlace(
+          {
+            location_id: args.election_location_id,
+            latitude: args.election_latitude,
+            longitude: args.election_longitude,
+            timezone: args.election_timezone,
+          },
+          context,
+        );
+        if ('error' in luogo) return fail(`Il luogo dove si comincia (election_…): ${luogo.error}`);
+
+        const birth: BirthData = {
+          date: args.date,
+          time: args.time,
+          latitude: nascita.latitude,
+          longitude: nascita.longitude,
+          timezone: nascita.timezone,
+        };
+        if (args.clock !== undefined) birth.clock = args.clock;
+
+        const from = args.from ?? currentMoment(luogo.timezone).date;
+        const options: ElectionMomentsOptions = { matter: args.matter as ElectionMomentsOptions['matter'] };
+        if (context.ephemerisPath) options.ephemerisPath = context.ephemerisPath;
+        if (args.from_time !== undefined) options.fromTime = args.from_time;
+        if (args.to_time !== undefined) options.toTime = args.to_time;
+        if (args.min_minutes !== undefined) options.minMinutes = args.min_minutes;
+        if (args.house !== undefined) options.house = args.house;
+        if (args.planet !== undefined) options.planet = args.planet;
+
+        const election = findElectionMoments(
+          birth,
+          { from, to: args.to ?? from, timezone: luogo.timezone },
+          { latitude: luogo.latitude, longitude: luogo.longitude },
+          options,
+        );
+        if (args.format === 'json') return ok(JSON.stringify(election));
+        const intestazione =
+          (nascita.label ? `Luogo di nascita: ${nascita.label}\n` : '') + (luogo.label ? `Luogo dove si comincia: ${luogo.label}\n` : '');
+        return ok(intestazione + formatElectionMomentsCompact(election));
       } catch (error) {
         return fail(describeError(error));
       }

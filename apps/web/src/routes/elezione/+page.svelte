@@ -29,6 +29,7 @@
   import ChartWheel from '#lib/components/ChartWheel.svelte';
   import CampiMancanti from '#lib/components/CampiMancanti.svelte';
   import ElectionTable from '#lib/components/ElectionTable.svelte';
+  import MomentiRamesey from '#lib/components/MomentiRamesey.svelte';
   import LocationSearch from '#lib/components/LocationSearch.svelte';
   import DistributionTable from '#lib/components/DistributionTable.svelte';
   import LegendaElementi from '#lib/components/LegendaElementi.svelte';
@@ -378,7 +379,9 @@
   <p>
     Le ore non durano sessanta minuti, e il giorno comincia all'alba:
     <a href="/metodo#elezione">come si contano le ore planetarie</a>. Quale
-    ora sia propizia il sito non lo dice: consegna il calendario.
+    ora sia propizia il sito non lo dice: consegna il calendario. Con una
+    nascita completa dell'ora, anche <a href="/metodo#ramesey">le regole di Ramesey</a>
+    per una faccenda.
   </p>
 </div>
 
@@ -513,6 +516,11 @@
         Con una nascita nel modulo, ogni ora si può aprire sul tema di nascita.
       {/if}
     </p>
+
+    <!-- Ramesey non elegge per chi non conosce l'ora di nascita (p. 122). -->
+    {#if conNascita && location && !birth.timeUnknown && birth.time}
+      <MomentiRamesey {birth} {location} from={election.range.from} giorni={GIORNI} />
+    {/if}
   </Risultato>
 {/if}
 

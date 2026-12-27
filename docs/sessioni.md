@@ -31,3 +31,9 @@ Da qui in giù le sessioni nuove.
   in dieci minuti, partenza dal punto opposto al Sole. Circa 800 stelle, caricate alla prima accensione. Un
   fotogramma costa circa 2 ms a 1720 × 950. La prova del contrasto comprende la Via Lattea e ogni pianeta: sul chiaro
   Marte la faceva cadere a 4,47:1, e si è schiarito.
+- **27 dicembre 2026, le elezioni di Ramesey; voce 99, la 0.89.7.** Chiesta da dodicicase per la sua conversazione. Fonte: *Astrologie
+  Restored* (1653), libro III, letto su una trascrizione e non su una scansione. `findElectionMoments` prende una nascita con l'ora, un luogo,
+  un periodo e una faccenda fra diciassette, e dice regola per regola che cosa ogni tratto non osserva: nessun voto e nessuna classifica, la
+  scelta è di chi legge. Ciò che il capitolo chiede e non si calcola è elencato in `notComputed`, le interpretazioni in `readings`. La rotta
+  risponde in 0,33 s per 30 giorni (666 KB) e in 0,56 s per 91 (1,96 MB). In `/elezione` la tabella non si leggeva a 360 px ed è
+  diventata un elenco di voci apribili.

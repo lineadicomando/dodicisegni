@@ -194,7 +194,8 @@ regole di elezione che il motore non calcola. Il cielo non ha né una persona
 né una domanda, e ne uscirebbe un oroscopo del giorno. La CLI rifiuta già
 `--lettura` con `--sky`, `--events` ed `--elezione`. Si riapre se il motore
 calcola le regole di elezione di un autore (Lilly, Bonatti): allora c'è un
-giudizio da attribuire.
+giudizio da attribuire. **Dal 27 dicembre 2026 le calcola** (Ramesey, voce 99,
+0.89.7): per l'elezione si può riaprire, ma il prompt non è stato chiesto.
 
 **Gli agenti e le immagini del prompt.** Provato il 9 dicembre 2026 (voce 78) su Claude.ai, col
 prompt dell'oraria: l'assistente non scarica i PNG («non posso raggiungere il sito»), non li

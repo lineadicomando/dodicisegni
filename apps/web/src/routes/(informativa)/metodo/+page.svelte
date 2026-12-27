@@ -683,6 +683,49 @@
   sarebbe un giudizio travestito da numero.
 </p>
 
+<h3 id="ramesey">Le regole di Ramesey per una faccenda</h3>
+
+<p>
+  Con una nascita di cui si conosce l'ora, la stessa pagina guarda le elezioni
+  di William Ramesey, <cite>Astrologie Restored</cite> (1653), libro III: per
+  un trasloco, un viaggio, un accordo e altre quattordici faccende, quali delle
+  sue regole ogni tratto del giorno non osserva, con la pagina. Senza l'ora di
+  nascita Ramesey non elegge (p. 122), e il calcolo non parte.
+</p>
+
+<ul>
+  <li>
+    <strong>La faccenda</strong>: il signore della sua casa, il pianeta che la
+    significa per natura (p. 123) e ciò che chiede il suo capitolo.
+  </li>
+  <li>
+    <strong>La Luna</strong>: i dieci modi in cui è impedita (p. 127).
+  </li>
+  <li>
+    <strong>Il momento in generale</strong>: il signore dell'Ascendente e
+    quello della quarta casa, Saturno e Marte fuori dagli angoli, Giove o
+    Venere in un angolo (pp. 123-128).
+  </li>
+  <li>
+    <strong>La nascita</strong>: il pianeta e il segno della casa della faccenda
+    nel tema di nascita (p. 123).
+  </li>
+</ul>
+
+<p>
+  Un pianeta «fortificato» è qui un pianeta senza gli impedimenti di p. 125:
+  esilio o caduta, moto retrogrado, combustione, i raggi del Sole, gli aspetti
+  ostili di Sole, Saturno e Marte. Le case sono del Regiomontano, gli orbi quelli
+  del libro II. Si guarda ogni dieci minuti. La rivoluzione dell'anno del mondo,
+  che Ramesey vorrebbe accanto a ogni elezione, non si calcola.
+</p>
+
+<p>
+  I tratti restano in ordine di tempo. Ramesey sa che un momento che le
+  osservi tutte quasi non esiste, e chiede di osservarne «as many of them as you
+  can» (p. 125); quali pesino di più per una certa faccenda lo decide chi legge.
+</p>
+
 <h2 id="dignita">Le dignità e le quattro scuole</h2>
 
 <p>

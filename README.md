@@ -31,7 +31,7 @@ Monorepo npm workspaces, Node ≥ 22.17, ESM, TypeScript.
 | `packages/geo` | ricerca località su dataset GeoNames locale (SQLite) |
 | `packages/ruota` | i disegni: la ruota (anche bi-ruota dei transiti e della sinastria, ruota di Davison e del composito), il quadro vedico, la figura di Lilly e la linea del corso, SVG e PNG |
 | `packages/lettura` | il tema più le istruzioni per leggerlo, in un testo solo: un documento per sistema astrologico o per tecnica |
-| `packages/mcp` | server MCP: ventitré tool, cinque prompt di lettura e due risorse, trasporto stdio |
+| `packages/mcp` | server MCP: ventiquattro tool, cinque prompt di lettura e due risorse, trasporto stdio |
 | `apps/web` | SvelteKit: interfaccia e API REST, tutti gli endpoint in GET |
 | `apps/desktop` | Electron: la web app in una finestra |
 
@@ -81,7 +81,7 @@ invece di far finta. Nessuna notifica, né la richiesta di poterne mandare. Il
 service worker si registra solo sulla build, e non dentro Electron: il perché è
 in `apps/web/src/routes/+layout.svelte`.
 
-**Server MCP.** Ventitré tool su stdio: non è un servizio da avviare, è un processo
+**Server MCP.** Ventiquattro tool su stdio: non è un servizio da avviare, è un processo
 che il client lancia. Accanto ai tool c'è il prompt `lettura_del_tema`, che
 consegna il tema insieme alle istruzioni per interpretarlo. È un prompt perché
 a sceglierlo è chi usa il client, non il modello. Il prompt

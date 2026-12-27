@@ -117,7 +117,7 @@ describe('superficie MCP', () => {
     expect(version).not.toBe('0.0.0');
   });
 
-  it('espone i venticinque tool con descrizione e schema', async () => {
+  it('espone i ventisei tool con descrizione e schema', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((tool) => tool.name);
 
@@ -130,6 +130,7 @@ describe('superficie MCP', () => {
     expect(names).toContain('find_active_transits');
     expect(names).toContain('find_sky_events');
     expect(names).toContain('find_election_hours');
+    expect(names).toContain('find_election_moments');
     expect(names).toContain('compute_jyotisha_chart');
     expect(names).toContain('draw_jyotisha_chart');
     expect(names).toContain('compute_horary');
@@ -146,7 +147,7 @@ describe('superficie MCP', () => {
     expect(names).toContain('draw_synastry_wheel');
     expect(names).toContain('draw_davison_wheel');
     expect(names).toContain('draw_composite_wheel');
-    expect(names).toHaveLength(25);
+    expect(names).toHaveLength(26);
 
     const quadroTool = tools.find((tool) => tool.name === 'draw_jyotisha_chart');
     // Deve dire che si chiama dopo i dati e non al posto loro, come la ruota.
@@ -2148,6 +2149,51 @@ describe('find_active_transits', () => {
   });
 });
 
+describe('find_election_moments', () => {
+  const RICHIESTA = {
+    date: '1968-03-12',
+    time: '14:30',
+    latitude: 40.8518,
+    longitude: 14.2681,
+    timezone: 'Europe/Rome',
+    matter: 'matrimonio',
+    election_latitude: 41.9028,
+    election_longitude: 12.4964,
+    election_timezone: 'Europe/Rome',
+    from: '2027-01-07',
+    from_time: '08:00',
+    to_time: '20:00',
+  };
+
+  it('dice le regole con la pagina e i momenti in ordine di tempo', async () => {
+    const testo = textOf(await client.callTool({ name: 'find_election_moments', arguments: RICHIESTA }));
+    expect(testo).toContain('ELEZIONE DI RAMESEY — Sposarsi');
+    expect(testo).toContain('in ordine di tempo e non di merito');
+    // Il 7 gennaio 2027 è novilunio: la Luna è combusta tutto il giorno.
+    const righe = testo.split('\n').filter((riga) => /^\d\d:\d\d-\d\d:\d\d \|/.test(riga));
+    expect(righe.length).toBeGreaterThan(0);
+    for (const riga of righe) expect(riga).toContain('luna-non-combusta');
+  });
+
+  it('non ripiega sul luogo di nascita, e vuole l’ora', async () => {
+    const { election_latitude: _a, ...senzaLuogo } = RICHIESTA;
+    const luogo = await client.callTool({ name: 'find_election_moments', arguments: senzaLuogo });
+    expect(luogo.isError).toBe(true);
+    expect(textOf(luogo)).toMatch(/dove si comincia/);
+    const { time: _b, ...senzaOra } = RICHIESTA;
+    const ora = await client.callTool({ name: 'find_election_moments', arguments: senzaOra });
+    expect(ora.isError).toBe(true);
+  });
+
+  it('la descrizione dice che non è una classifica e quale tool non è', async () => {
+    const { tools } = await client.listTools();
+    const testo = tools.find((tool) => tool.name === 'find_election_moments')?.description ?? '';
+    expect(testo).toMatch(/non di merito/);
+    expect(testo).toMatch(/find_election_hours/);
+    expect(testo).toMatch(/Non promettere un esito/);
+  });
+});
+
 describe('find_election_hours', () => {
   it('elenca le ore planetarie di un luogo e i vuoti di corso', async () => {
     const result = await client.callTool({
@@ -2445,7 +2491,7 @@ describe('le descrizioni dicono ciò che il codice fa', () => {
         return properties.time?.description?.startsWith('Ora di nascita');
       });
 
-      expect(conNascita.length).toBe(11);
+      expect(conNascita.length).toBe(12);
       for (const tool of conNascita) {
         const clock = (tool.inputSchema.properties as Record<string, { enum?: string[] }>).clock;
         expect(clock?.enum, tool.name).toEqual([...LOCAL_CLOCKS]);

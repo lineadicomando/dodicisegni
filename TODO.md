@@ -2,12 +2,12 @@
 
 L'indice del lavoro aperto: una riga per voce, la voce intera in `docs/voci/`, e **si
 legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il prossimo
-è il **99**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
+è il **100**. Come si chiude e si apre una voce: `docs/lavorare.md`. Prima di cominciare:
 `npm test`, `npm run typecheck` e `npm run lint` verdi.
 
 ## Dove siamo
 
-Al 27 dicembre 2026: **0.89.6** (tag `v0.89.6`). Quale versione è in rete lo dice il piè di pagina di
+Al 27 dicembre 2026: **0.89.7** (tag `v0.89.7`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
