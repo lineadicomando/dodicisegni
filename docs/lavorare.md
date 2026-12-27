@@ -19,9 +19,9 @@ una voce del `TODO.md`. Come si leggono le fonti sta in `docs/fonti.md`.
   build -w @dodicisegni/lettura`, e il server di sviluppo di Vite va
   riavviato, o risponde 500 dicendo che l'export non c'è.
 - l'immagine Docker non si costruisce da questa cartella: le icone generate
-  in `apps/web/static/` sono collegamenti verso `~/Progetti-dati`
-  (`progetti-dati`), che nel contesto di build non portano da nessuna parte,
-  e `build-icons.mjs` cade con `ENOENT`. Si costruisce da un'esportazione
+  in `apps/web/static/` erano collegamenti fuori dal repo e `build-icons.mjs`
+  cadeva con `ENOENT`. Dal 20 dicembre 2026 sono file veri, ma la build da qui
+  non è stata riprovata. Si costruisce da un'esportazione
   pulita (`git archive HEAD | tar -x -C <cartella vuota>`), come fa il
   server dal suo clone.
 - TypeScript 6 non include più da sé i tipi di `node_modules/@types`: un pacchetto senza `types`
