@@ -1,49 +1,177 @@
 import { describe, expect, it } from 'vitest';
 import {
-  COSTELLAZIONI,
+  aJ2000,
+  aspettoDi,
   avvolgi,
-  disponiFigure,
+  galattiche,
   luce,
+  mercatore,
+  mezzanotte,
+  proietta,
   quanteStelle,
+  rumore,
+  scalaDi,
+  scarto,
   seminaStelle,
   sorteggio,
   tinta,
+  viaLattea,
+  type Vista,
 } from './cielo';
+import { CATALOGO, FIGURE, NEBULOSE } from './stelle';
 
-describe('COSTELLAZIONI', () => {
-  it('unisce stelle che esistono', () => {
-    // Un indice fuori posto non romperebbe niente: disegnerebbe una linea che
-    // parte da `undefined`, cioè da nessuna parte, e la figura perderebbe un
-    // pezzo senza che nessuno se ne accorga finché non la guarda.
-    for (const { nome, stelle, segmenti } of COSTELLAZIONI) {
-      for (const [da, a] of segmenti) {
-        expect(stelle[da], `${nome}: segmento da ${da}`).toBeDefined();
-        expect(stelle[a], `${nome}: segmento a ${a}`).toBeDefined();
-        expect(da, `${nome}: segmento su sé stesso`).not.toBe(a);
+const stella = (indice: number) => ({
+  lon: CATALOGO[indice * 3]!,
+  lat: CATALOGO[indice * 3 + 1]!,
+  mag: CATALOGO[indice * 3 + 2]!,
+});
+
+describe('il catalogo', () => {
+  it('ha le stelle dove stanno', () => {
+    // Longitudini eclittiche J2000 note: se la conversione dalle equatoriali
+    // si guastasse, il cielo resterebbe bello e sarebbe falso.
+    const note = [
+      ['Aldebaran', 69.79, -5.47],
+      ['Regolo', 149.83, 0.46],
+      ['Spica', 203.84, -2.05],
+      ['Antares', 249.76, -4.57],
+      ['Sirio', 104.08, -39.61],
+    ] as const;
+    for (const [nome, lon, lat] of note) {
+      let vicina = Infinity;
+      for (let i = 0; i < CATALOGO.length / 3; i += 1) {
+        const s = stella(i);
+        if (s.mag < 1.7) vicina = Math.min(vicina, Math.hypot(s.lon - lon, s.lat - lat));
+      }
+      expect(vicina, nome).toBeLessThan(0.05);
+    }
+  });
+
+  it('non ha doppioni né punti fittizi', () => {
+    expect(CATALOGO.length % 3).toBe(0);
+    const posti = new Set<string>();
+    for (let i = 0; i < CATALOGO.length / 3; i += 1) {
+      const s = stella(i);
+      posti.add(`${s.lon} ${s.lat}`);
+      expect(s.mag, `stella ${i}`).not.toBe(0);
+    }
+    expect(posti.size).toBe(CATALOGO.length / 3);
+  });
+});
+
+describe('le figure', () => {
+  it('sono le dodici dello zodiaco, in ordine lungo l’eclittica', () => {
+    expect(FIGURE.map(({ nome }) => nome)).toEqual([
+      'Ariete', 'Toro', 'Gemelli', 'Cancro', 'Leone', 'Vergine',
+      'Bilancia', 'Scorpione', 'Sagittario', 'Capricorno', 'Acquario', 'Pesci',
+    ]);
+    const centri = FIGURE.map(({ linee }) => {
+      const prima = stella(linee[0]![0]!).lon;
+      const scarti = linee.flat().map((i) => scarto(stella(i).lon, prima));
+      return prima + (Math.min(...scarti) + Math.max(...scarti)) / 2;
+    });
+    for (let i = 0; i < 12; i += 1) {
+      const passo = scarto(centri[(i + 1) % 12]!, centri[i]!);
+      expect(passo, FIGURE[i]!.nome).toBeGreaterThan(5);
+      expect(passo, FIGURE[i]!.nome).toBeLessThan(55);
+    }
+  });
+
+  it('uniscono stelle che esistono, e vicine', () => {
+    // Una sigla sbagliata nella tavola tirerebbe una linea attraverso il cielo.
+    for (const { nome, linee } of FIGURE) {
+      for (const linea of linee) {
+        for (let i = 1; i < linea.length; i += 1) {
+          const [uno, altro] = [stella(linea[i - 1]!), stella(linea[i]!)];
+          const lunga = Math.hypot(scarto(uno.lon, altro.lon), uno.lat - altro.lat);
+          expect(lunga, `${nome}: ${linea[i - 1]}-${linea[i]}`).toBeGreaterThan(0);
+          expect(lunga, `${nome}: ${linea[i - 1]}-${linea[i]}`).toBeLessThan(20);
+        }
+      }
+    }
+  });
+});
+
+describe('proietta', () => {
+  const vista: Vista = { larghezza: 1440, altezza: 900, centro: 90, scala: scalaDi(1440, 900) };
+
+  it('mette l’est a sinistra e il nord in alto', () => {
+    const mezzo = proietta(vista, 0, 0);
+    expect(mezzo.x).toBe(720);
+    expect(proietta(vista, 10, 0).x).toBeLessThan(mezzo.x);
+    expect(proietta(vista, 0, 10).y).toBeLessThan(mezzo.y);
+  });
+
+  it('abbassa l’eclittica verso i bordi', () => {
+    expect(proietta(vista, 50, 0).y).toBeGreaterThan(proietta(vista, 0, 0).y);
+  });
+
+  it('non mostra mai più di mezzo giro e poco', () => {
+    for (const [l, a] of [[390, 844], [1440, 900], [3440, 900], [5120, 700]] as const) {
+      expect(l / scalaDi(l, a)).toBeLessThanOrEqual(190.001);
+    }
+  });
+
+  it('prende la strada corta attraverso lo zero', () => {
+    expect(scarto(2, 358)).toBeCloseTo(4);
+    expect(scarto(358, 2)).toBeCloseTo(-4);
+    expect(mercatore(0)).toBeCloseTo(0);
+    expect(mercatore(-40)).toBeCloseTo(-mercatore(40));
+  });
+});
+
+describe('le date', () => {
+  it('parte dal punto opposto al Sole', () => {
+    // Equinozio e solstizio del 2026: il Sole a 0 e a 270 gradi.
+    expect(Math.abs(scarto(mezzanotte(new Date('2026-03-20T14:46:00Z')), 180))).toBeLessThan(0.5);
+    expect(Math.abs(scarto(mezzanotte(new Date('2026-12-21T20:50:00Z')), 90))).toBeLessThan(0.5);
+  });
+
+  it('toglie la precessione', () => {
+    expect(aJ2000(100, new Date('2072-01-01T12:00:00Z'))).toBeCloseTo(98.994, 2);
+    expect(aJ2000(0.1, new Date('2026-12-27T00:00:00Z'))).toBeGreaterThan(359);
+  });
+});
+
+describe('la Via Lattea', () => {
+  const senzaNubi = () => 0.5;
+
+  it('passa dove passa', () => {
+    // Il Sagittario e i Gemelli ci stanno dentro, il polo galattico (nella
+    // Chioma, sopra la Vergine) è il punto più lontano.
+    expect(galattiche(266.84, -5.54).b).toBeCloseTo(0, 0);
+    expect(galattiche(180.02, 29.81).b).toBeCloseTo(90, 0);
+    // Deneb: l 84,3 b 2,0.
+    const deneb = galattiche(335.33, 59.91);
+    expect(deneb.l).toBeCloseTo(84.3, 0);
+    expect(deneb.b).toBeCloseTo(2, 0);
+    expect(viaLattea(270, -8, senzaNubi)).toBeGreaterThan(viaLattea(90, 0, senzaNubi));
+    expect(viaLattea(90, 0, senzaNubi)).toBeGreaterThan(viaLattea(180, 0, senzaNubi) + 0.1);
+  });
+
+  it('si richiude dopo un giro', () => {
+    const nubi = rumore(sorteggio(4));
+    expect(nubi(359.999, 3)).toBeCloseTo(nubi(0, 3), 2);
+    for (let l = 0; l < 360; l += 7) {
+      for (let b = -90; b <= 90; b += 9) {
+        expect(nubi(l, b)).toBeGreaterThanOrEqual(0);
+        expect(nubi(l, b)).toBeLessThanOrEqual(1);
       }
     }
   });
 
-  it('sta nel riquadro unitario', () => {
-    for (const { nome, stelle } of COSTELLAZIONI) {
-      for (const { x, y } of stelle) {
-        expect(x, `${nome}`).toBeGreaterThanOrEqual(0);
-        expect(x, `${nome}`).toBeLessThanOrEqual(1);
-        expect(y, `${nome}`).toBeGreaterThanOrEqual(0);
-        expect(y, `${nome}`).toBeLessThanOrEqual(1);
-      }
-    }
+  it('ha le nebulose del Sagittario dentro', () => {
+    const laguna = NEBULOSE.find(({ nome }) => nome === 'Nebulosa Laguna')!;
+    expect(Math.abs(galattiche(laguna.lon, laguna.lat).b)).toBeLessThan(3);
   });
+});
 
-  it('tiene tutte le stelle attaccate alla figura', () => {
-    // Una stella disegnata e mai collegata sembra un errore di disegno, non
-    // una stella in più.
-    for (const { nome, stelle, segmenti } of COSTELLAZIONI) {
-      const collegate = new Set(segmenti.flat());
-      for (let i = 0; i < stelle.length; i += 1) {
-        expect(collegate.has(i), `${nome}: la stella ${i} non tocca nessuna linea`).toBe(true);
-      }
-    }
+describe('aspettoDi', () => {
+  it('fa più grande e più chiara una stella più luminosa', () => {
+    expect(aspettoDi(-1.4).raggio).toBeGreaterThan(aspettoDi(2).raggio);
+    expect(aspettoDi(2).luce).toBeGreaterThan(aspettoDi(5).luce);
+    expect(aspettoDi(-1.4).luce).toBeLessThanOrEqual(1);
+    expect(aspettoDi(9).raggio).toBeGreaterThan(0);
   });
 });
 
@@ -76,55 +204,6 @@ describe('quanteStelle', () => {
   });
 });
 
-describe('disponiFigure', () => {
-  function riquadri(figure: ReturnType<typeof disponiFigure>) {
-    return figure.map((f) => ({ x: f.x, y: f.y, lato: f.lato }));
-  }
-
-  it('non sovrappone due figure', () => {
-    // Con qualunque seme: la garanzia deve venire dalla griglia, non dalla
-    // fortuna del sorteggio.
-    for (let seme = 0; seme < 40; seme += 1) {
-      const figure = riquadri(disponiFigure(1440, 900, sorteggio(seme)));
-      for (let i = 0; i < figure.length; i += 1) {
-        for (let j = i + 1; j < figure.length; j += 1) {
-          const a = figure[i]!;
-          const b = figure[j]!;
-          const staccate =
-            a.x + a.lato <= b.x ||
-            b.x + b.lato <= a.x ||
-            a.y + a.lato <= b.y ||
-            b.y + b.lato <= a.y;
-          expect(staccate, `seme ${seme}: ${i} e ${j} si accavallano`).toBe(true);
-        }
-      }
-    }
-  });
-
-  it('non sborda dallo schermo', () => {
-    for (let seme = 0; seme < 40; seme += 1) {
-      for (const [larghezza, altezza] of [
-        [1440, 900],
-        [390, 844],
-        [1024, 500],
-      ] as const) {
-        for (const f of disponiFigure(larghezza, altezza, sorteggio(seme))) {
-          expect(f.x).toBeGreaterThanOrEqual(0);
-          expect(f.y).toBeGreaterThanOrEqual(0);
-          expect(f.x + f.lato).toBeLessThanOrEqual(larghezza + 0.001);
-          expect(f.y + f.lato).toBeLessThanOrEqual(altezza + 0.001);
-        }
-      }
-    }
-  });
-
-  it('su uno schermo piccolo ne posa meno, non le ammucchia', () => {
-    const strette = disponiFigure(300, 240, sorteggio(1));
-    expect(strette.length).toBe(1);
-    expect(disponiFigure(1440, 900, sorteggio(1)).length).toBe(COSTELLAZIONI.length);
-  });
-});
-
 describe('avvolgi', () => {
   it('riporta dentro chi esce da un lato', () => {
     expect(avvolgi(0.25, 0, 1)).toBeCloseTo(0.25);
@@ -135,8 +214,6 @@ describe('avvolgi', () => {
   });
 
   it('vale anche per un intervallo che comincia in negativo', () => {
-    // È il caso delle costellazioni: il riquadro deve poter uscire tutto dal
-    // bordo sinistro prima di rientrare da destra.
     expect(avvolgi(-260, -200, 1400)).toBeCloseTo(1140);
     expect(avvolgi(-200, -200, 1400)).toBeCloseTo(-200);
   });
@@ -155,9 +232,9 @@ describe('luce', () => {
   });
 
   it('scintilla', () => {
-    const stella = seminaStelle(1, sorteggio(5))[0]!;
+    const una = seminaStelle(1, sorteggio(5))[0]!;
     const valori = new Set<string>();
-    for (let t = 0; t < 12; t += 0.5) valori.add(luce(stella, t).toFixed(3));
+    for (let t = 0; t < 12; t += 0.5) valori.add(luce(una, t).toFixed(3));
     expect(valori.size).toBeGreaterThan(5);
   });
 });

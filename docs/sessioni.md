@@ -26,4 +26,8 @@ vecchie, in `docs/archivio/`:
 
 Da qui in giù le sessioni nuove.
 
-- (nessuna, dopo la 0.89.5)
+- **27 dicembre 2026, il cielo stellato vero; la 0.89.6, fuori dalle voci.** Chiesto dal proprietario: le dodici costellazioni che
+  scorrono lungo l'eclittica su stelle e corpi celesti. Proiezione di Mercatore sulle coordinate eclittiche J2000, est a sinistra, un giro
+  in dieci minuti, partenza dal punto opposto al Sole. Circa 800 stelle, caricate alla prima accensione. Un
+  fotogramma costa circa 2 ms a 1720 × 950. La prova del contrasto comprende la Via Lattea e ogni pianeta: sul chiaro
+  Marte la faceva cadere a 4,47:1, e si è schiarito.

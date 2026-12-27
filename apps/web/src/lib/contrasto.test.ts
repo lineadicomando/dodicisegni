@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { TAVOLOZZE, type Colore } from './cielo';
+import { ASTRI, TAVOLOZZE, type Colore } from './cielo';
 
 /**
  * Il testo sopra il velo del guscio, col cielo o la neve dietro: il minimo è
@@ -57,7 +57,9 @@ describe.each([
 ] as const)('il testo sopra il velo, aspetto %s', (aspetto, i) => {
   const sfondo = esadecimale(coppia(APP, 'sfondo')[i]!);
   const velo = Number(VELI[i]) / 100;
-  const { cieloAlto, cieloBasso, stella, figura, intensita } = TAVOLOZZE[aspetto];
+  const { cieloAlto, cieloBasso, stella, figura, nebbia, via, intensita } = TAVOLOZZE[aspetto];
+  // Una stella può cadere sulla Via Lattea, dov'è più chiara.
+  const lattea = sopra(nebbia, cieloAlto, via * intensita);
   const [r, g, b, opacita] = FIOCCHI[i]!.split(/[ /]+/).map(Number) as [number, number, number, number];
 
   const dietro: [string, Colore][] = [
@@ -65,6 +67,13 @@ describe.each([
     ['stella in basso', sopra(stella, cieloBasso, intensita)],
     ['figura in alto', sopra(figura, cieloAlto, 0.85 * intensita)],
     ['figura in basso', sopra(figura, cieloBasso, 0.85 * intensita)],
+    ['Via Lattea', lattea],
+    ['stella sulla Via Lattea', sopra(stella, lattea, intensita)],
+    ['nebulosa sulla Via Lattea', sopra(nebbia, lattea, 0.6 * intensita)],
+    ...Object.entries(ASTRI).map(([id, astro]): [string, Colore] => [
+      id,
+      sopra(astro[aspetto], lattea, 0.95 * intensita),
+    ]),
     ['fiocco', sopra([r, g, b], sfondo, opacita)],
   ];
 

@@ -1,14 +1,17 @@
 /**
  * Il cielo che compare dietro la pagina quando si preme il pulsante della
- * stella, nella testata.
+ * stella, nella testata: la fascia dell'eclittica come si vede guardando a sud,
+ * con l'est a sinistra, che scorre da est a ovest come in una notte.
  *
- * **Non è astronomia, ed è deliberato.** Le costellazioni qui dentro hanno la
- * forma giusta e nient'altro: nessuna coordinata vera, nessuna stagione,
- * nessun moto che corrisponda a qualcosa. È lo stesso confine che tiene
- * `core` lontano dall'interpretazione, guardato dall'altra parte — là si
- * calcola e non si racconta, qui si disegna e non si calcola. Un ornamento che
- * fingesse di essere un dato sarebbe la cosa peggiore che questo file possa
- * diventare.
+ * **Quel che ha un nome sta al suo posto.** Stelle, figure, nebulose e Via
+ * Lattea hanno le coordinate vere (`stelle.ts`, dal catalogo della Swiss
+ * Ephemeris), e il Sole, la Luna e i pianeti vengono dal motore. È inventato
+ * solo ciò che un nome non ce l'ha: la polvere delle stelle minute, le nubi
+ * dentro la Via Lattea, lo scintillio e la fretta con cui tutto gira.
+ *
+ * Le figure sono le dodici **costellazioni**, non i dodici segni: larghezze
+ * diverse, e per la precessione quasi un segno più in là. Un pianeta che il
+ * tema dà in Capricorno qui può stare nel Sagittario, ed è giusto.
  *
  * Quel che sta qui è puro — numeri e geometria — perché è la parte che si può
  * sbagliare e quindi si può provare. Il `<canvas>` che la dipinge, il tempo che
@@ -16,156 +19,160 @@
  * `CieloStellato.svelte`.
  */
 
-/** Un punto qualunque, in pixel o in frazioni a seconda di chi lo tiene. */
+/** Un punto sullo schermo, in pixel. */
 export interface Punto {
   x: number;
   y: number;
 }
 
-/**
- * Una figura del cielo: le sue stelle in un riquadro unitario e le linee che
- * le uniscono.
- *
- * Le coordinate vanno da 0 a 1 sul lato lungo e stanno dentro il riquadro sul
- * corto: la proporzione della figura è quella che le danno i suoi punti, e chi
- * la disegna la scala con un fattore solo per non deformarla.
- */
-export interface Costellazione {
-  nome: string;
-  stelle: readonly Punto[];
-  /** Coppie di indici dentro `stelle`. */
-  segmenti: readonly (readonly [number, number])[];
+const RAD = Math.PI / 180;
+
+/** Da dove si guarda: le misure dello schermo e la longitudine che sta in mezzo. */
+export interface Vista {
+  larghezza: number;
+  altezza: number;
+  /** Longitudine eclittica J2000 al centro, in gradi. */
+  centro: number;
+  /** Pixel per grado. */
+  scala: number;
 }
 
 /**
- * Le sei che si riconoscono a colpo d'occhio.
- *
- * Il criterio non è la brillantezza né la stagione: è che la sagoma si legga
- * anche piccola e storta in un angolo dello schermo. Un carro, una W, una
- * croce, una cintura di tre stelle in fila, un uncino, una coppa — chi le
- * conosce le nomina, chi non le conosce vede comunque delle forme e non del
- * rumore.
+ * Quanti pixel vale un grado: in altezza ci sta una fascia di un'ottantina di
+ * gradi, che porta dentro Orione e il Grande Carro, e in larghezza mai più di
+ * 190, perché oltre il mezzo giro una stella comparirebbe da tutti e due i lati.
  */
-export const COSTELLAZIONI: readonly Costellazione[] = [
-  {
-    nome: 'Orsa Maggiore',
-    stelle: [
-      { x: 0.0, y: 0.3 },
-      { x: 0.15, y: 0.22 },
-      { x: 0.3, y: 0.19 },
-      { x: 0.46, y: 0.26 },
-      { x: 0.53, y: 0.5 },
-      { x: 0.79, y: 0.54 },
-      { x: 0.84, y: 0.28 },
-    ],
-    segmenti: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-      [4, 5],
-      [5, 6],
-      [6, 3],
-    ],
-  },
-  {
-    nome: 'Cassiopea',
-    stelle: [
-      { x: 0.0, y: 0.18 },
-      { x: 0.23, y: 0.54 },
-      { x: 0.5, y: 0.16 },
-      { x: 0.76, y: 0.56 },
-      { x: 1.0, y: 0.12 },
-    ],
-    segmenti: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-    ],
-  },
-  {
-    nome: 'Orione',
-    stelle: [
-      { x: 0.2, y: 0.06 },
-      { x: 0.72, y: 0.1 },
-      { x: 0.34, y: 0.46 },
-      { x: 0.46, y: 0.49 },
-      { x: 0.58, y: 0.52 },
-      { x: 0.26, y: 0.9 },
-      { x: 0.78, y: 0.94 },
-    ],
-    segmenti: [
-      [0, 1],
-      [0, 2],
-      [1, 4],
-      [2, 3],
-      [3, 4],
-      [2, 5],
-      [4, 6],
-    ],
-  },
-  {
-    nome: 'Cigno',
-    stelle: [
-      { x: 0.52, y: 0.0 },
-      { x: 0.5, y: 0.4 },
-      { x: 0.46, y: 1.0 },
-      { x: 0.0, y: 0.48 },
-      { x: 1.0, y: 0.34 },
-    ],
-    segmenti: [
-      [0, 1],
-      [1, 2],
-      [3, 1],
-      [1, 4],
-    ],
-  },
-  {
-    nome: 'Scorpione',
-    stelle: [
-      { x: 0.04, y: 0.04 },
-      { x: 0.19, y: 0.11 },
-      { x: 0.33, y: 0.16 },
-      { x: 0.43, y: 0.33 },
-      { x: 0.5, y: 0.53 },
-      { x: 0.55, y: 0.72 },
-      { x: 0.69, y: 0.84 },
-      { x: 0.85, y: 0.79 },
-      { x: 0.92, y: 0.62 },
-    ],
-    segmenti: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-      [4, 5],
-      [5, 6],
-      [6, 7],
-      [7, 8],
-    ],
-  },
-  {
-    nome: 'Corona Boreale',
-    stelle: [
-      { x: 0.0, y: 0.1 },
-      { x: 0.13, y: 0.42 },
-      { x: 0.32, y: 0.6 },
-      { x: 0.55, y: 0.62 },
-      { x: 0.76, y: 0.48 },
-      { x: 0.93, y: 0.2 },
-    ],
-    segmenti: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-      [4, 5],
-    ],
-  },
+export function scalaDi(larghezza: number, altezza: number): number {
+  return Math.max(altezza / 82, larghezza / 190);
+}
+
+/**
+ * La latitudine stirata secondo Mercatore, in gradi: così lontano
+ * dall'eclittica le figure crescono ma non si deformano.
+ */
+export function mercatore(latitudine: number): number {
+  return Math.asinh(Math.tan(latitudine * RAD)) / RAD;
+}
+
+/**
+ * Di quanto l'eclittica si abbassa verso i bordi: è un arco, come a sud. Su uno
+ * schermo stretto si misura sulla larghezza, se no diventa una gobba ripida.
+ */
+export function arco(x: number, { larghezza, altezza }: Vista): number {
+  const dalCentro = (2 * x) / larghezza - 1;
+  return Math.min(altezza, larghezza * 0.55) * (0.09 * dalCentro * dalCentro - 0.03);
+}
+
+/** La distanza in longitudine dal centro della vista, fra -180 e 180. */
+export function scarto(longitudine: number, centro: number): number {
+  return avvolgi(longitudine - centro, -180, 360);
+}
+
+/** Dove cade un punto, dati lo scarto dal centro e la latitudine già stirata. */
+export function proietta(vista: Vista, gradi: number, stirata: number): Punto {
+  const x = vista.larghezza / 2 - gradi * vista.scala;
+  return { x, y: vista.altezza / 2 + arco(x, vista) - stirata * vista.scala };
+}
+
+/** Quanti gradi passano in un secondo: un giro intero in dieci minuti. */
+export const DERIVA = 0.6;
+
+const J2000 = Date.UTC(2000, 0, 1, 12);
+const GIORNO = 86_400_000;
+
+/**
+ * La longitudine che sta a sud a mezzanotte, cioè quella opposta al Sole: è da
+ * lì che il cielo comincia, e chi lo tiene fermo vede quello della stagione.
+ * Il Sole è quello medio con l'equazione del centro: qui un grado basta.
+ */
+export function mezzanotte(istante: Date): number {
+  const giorni = (istante.getTime() - J2000) / GIORNO;
+  const anomalia = (357.53 + 0.9856003 * giorni) * RAD;
+  return avvolgi(280.46 + 0.9856474 * giorni + 1.915 * Math.sin(anomalia) + 180, 0, 360);
+}
+
+/** Riporta all'equinozio J2000 delle stelle una longitudine della data. */
+export function aJ2000(longitudine: number, istante: Date): number {
+  const anni = (istante.getTime() - J2000) / GIORNO / 365.25;
+  return avvolgi(longitudine - (anni * 50.29) / 3600, 0, 360);
+}
+
+type Versore = readonly [number, number, number];
+
+function versore(lon: number, lat: number): Versore {
+  const raggio = Math.cos(lat * RAD);
+  return [raggio * Math.cos(lon * RAD), raggio * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+}
+
+const scalare = (a: Versore, b: Versore): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/** Il polo nord e il centro della Galassia, in coordinate eclittiche J2000. */
+const POLO = versore(180.02, 29.81);
+const NUCLEO = versore(266.84, -5.54);
+const LATO: Versore = [
+  POLO[1] * NUCLEO[2] - POLO[2] * NUCLEO[1],
+  POLO[2] * NUCLEO[0] - POLO[0] * NUCLEO[2],
+  POLO[0] * NUCLEO[1] - POLO[1] * NUCLEO[0],
 ];
 
-/** Una stella del fondo: posizione in frazioni del riquadro, non in pixel. */
+/** Longitudine (da -180 a 180) e latitudine galattiche, in gradi. */
+export function galattiche(lon: number, lat: number): { l: number; b: number } {
+  const v = versore(lon, lat);
+  return {
+    l: Math.atan2(scalare(v, LATO), scalare(v, NUCLEO)) / RAD,
+    b: Math.asin(Math.min(1, Math.max(-1, scalare(v, POLO)))) / RAD,
+  };
+}
+
+/**
+ * Quanto è chiara la Via Lattea in un punto, da 0 a 1.
+ *
+ * Il piano e il rigonfiamento verso il Sagittario sono veri, e la fenditura
+ * scura che la divide da lì al Cigno sta dove sta; le nubi le dà `nubi`, un
+ * rumore qualunque fra 0 e 1.
+ */
+export function viaLattea(lon: number, lat: number, nubi: (l: number, b: number) => number): number {
+  const { l, b } = galattiche(lon, lat);
+  const verso = Math.exp(-((l / 65) ** 2));
+  const spessore = 6.5 + 5 * verso;
+  const fascia = Math.exp(-((b / spessore) ** 2)) * (0.42 + 0.58 * verso);
+  const fenditura = 0.6 * Math.exp(-(((b - 1.5) / 2.6) ** 2)) * Math.exp(-(((l - 25) / 38) ** 2));
+  const nube = 0.1 + 1.6 * nubi(l, b) ** 1.4;
+  return Math.min(1, Math.max(0, fascia * (1 - fenditura) * nube));
+}
+
+/** Un rumore morbido fra 0 e 1, che si richiude dopo un giro di longitudine. */
+export function rumore(caso: () => number): (l: number, b: number) => number {
+  const strato = (passo: number): ((l: number, b: number) => number) => {
+    const colonne = 360 / passo;
+    const righe = Math.ceil(180 / passo) + 2;
+    const griglia = Array.from({ length: colonne * righe }, caso);
+    const nodo = (i: number, j: number): number => griglia[(i % colonne) + j * colonne] ?? 0;
+    const liscia = (t: number): number => t * t * (3 - 2 * t);
+    return (l, b) => {
+      const x = avvolgi(l, 0, 360) / passo;
+      const y = (b + 90) / passo;
+      const [i, j] = [Math.floor(x), Math.floor(y)];
+      const [u, v] = [liscia(x - i), liscia(y - j)];
+      const sopra = nodo(i, j) * (1 - u) + nodo(i + 1, j) * u;
+      const sotto = nodo(i, j + 1) * (1 - u) + nodo(i + 1, j + 1) * u;
+      return sopra * (1 - v) + sotto * v;
+    };
+  };
+  const [largo, medio, fine] = [strato(12), strato(5), strato(2)];
+  return (l, b) => 0.45 * largo(l, b) + 0.35 * medio(l, b) + 0.2 * fine(l, b);
+}
+
+/** Il raggio in pixel di una stella di questa magnitudine, e la sua luce. */
+export function aspettoDi(magnitudine: number): { raggio: number; luce: number } {
+  const forza = Math.min(1, Math.max(0, (5.4 - magnitudine) / 5.4));
+  return { raggio: 0.7 + 2.5 * forza ** 1.6, luce: 0.5 + 0.48 * forza };
+}
+
+/**
+ * Una stella della polvere, posizione in frazioni dello schermo: sta sotto la
+ * magnitudine del catalogo, e la sua posizione non è di nessuna stella vera.
+ */
 export interface Stella {
   x: number;
   y: number;
@@ -179,21 +186,11 @@ export interface Stella {
   ritmo: number;
 }
 
-/** Una costellazione posata sullo schermo: angolo alto-sinistro e scala, in pixel. */
-export interface Figura {
-  costellazione: Costellazione;
-  x: number;
-  y: number;
-  /** Il lato del riquadro unitario, in pixel. */
-  lato: number;
-}
-
 /**
  * Sorteggio riproducibile.
  *
  * `Math.random` andrebbe bene per un fondale, ma non per un test: qui il seme
- * si può fissare, e allora «le figure non si sovrappongono» diventa una cosa
- * che si verifica invece che una cosa che si spera. È mulberry32, trenta righe
+ * si può fissare, e la disposizione si verifica invece di sperarla. È mulberry32, trenta righe
  * di aritmetica a 32 bit — non serve altro per spargere dei puntini.
  */
 export function sorteggio(seme: number): () => number {
@@ -233,8 +230,8 @@ export function seminaStelle(quante: number, caso: () => number): Stella[] {
       // Poche grosse e molte minute: elevando al cubo un numero fra 0 e 1 la
       // maggioranza finisce vicino al minimo, ed è quello che fa un cielo —
       // qualche stella che si vede e una polvere che si intuisce.
-      raggio: 0.35 + caso() ** 3 * 1.35,
-      luce: fra(caso, 0.22, 0.92),
+      raggio: 0.35 + caso() ** 3 * 0.5,
+      luce: fra(caso, 0.12, 0.5),
       fase: caso() * Math.PI * 2,
       ritmo: fra(caso, 0.35, 1.1),
     });
@@ -242,88 +239,16 @@ export function seminaStelle(quante: number, caso: () => number): Stella[] {
   return stelle;
 }
 
-/**
- * Posa le costellazioni sullo schermo senza farle accavallare.
- *
- * Lo schermo si divide in celle e ogni figura ne prende una, sorteggiata: è il
- * modo più semplice di garantire che due sagome non si sovrappongano, e la
- * garanzia vale per costruzione invece che per tentativi. Dentro la cella la
- * figura si sposta e si ridimensiona quel tanto che basta perché la griglia non
- * si veda; il margine che le si lascia intorno è ciò che tiene lo scarto dentro
- * la cella.
- *
- * Le figure sono più delle celle solo se lo schermo è minuscolo: in quel caso
- * ne entrano quante ce ne stanno, e le altre restano fuori per questa volta.
- */
-export function disponiFigure(
-  larghezza: number,
-  altezza: number,
-  caso: () => number,
-  costellazioni: readonly Costellazione[] = COSTELLAZIONI,
-): Figura[] {
-  const colonne = Math.max(1, Math.min(3, Math.floor(larghezza / 320)));
-  const righe = Math.max(1, Math.min(3, Math.floor(altezza / 260)));
-  const celle: number[] = [];
-  for (let i = 0; i < colonne * righe; i += 1) celle.push(i);
-
-  // Fisher-Yates: le costellazioni non devono cadere sempre nello stesso
-  // angolo, e togliere una cella dal mazzo è ciò che impedisce a due figure di
-  // finire nella stessa.
-  for (let i = celle.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(caso() * (i + 1));
-    [celle[i], celle[j]] = [celle[j]!, celle[i]!];
-  }
-
-  const larghezzaCella = larghezza / colonne;
-  const altezzaCella = altezza / righe;
-  const figure: Figura[] = [];
-
-  for (const [indice, costellazione] of costellazioni.entries()) {
-    const cella = celle[indice];
-    if (cella === undefined) break;
-
-    // Il lato non supera mai i tre quarti della cella più stretta: il resto è
-    // il margine che permette alla figura di spostarsi restando a casa sua.
-    const massimo = Math.min(larghezzaCella, altezzaCella) * 0.72;
-    const lato = massimo * fra(caso, 0.72, 1);
-    const colonna = cella % colonne;
-    const riga = Math.floor(cella / colonne);
-
-    figure.push({
-      costellazione,
-      x: colonna * larghezzaCella + caso() * (larghezzaCella - lato),
-      y: riga * altezzaCella + caso() * (altezzaCella - lato),
-      lato,
-    });
-  }
-
-  return figure;
-}
-
-/**
- * Quanto cielo scorre in un secondo, in frazioni della larghezza.
- *
- * Un giro in poco più di tre minuti. È la misura di tutto l'effetto: più
- * veloce e diventa uno screensaver che chiede attenzione mentre si legge una
- * tabella di aspetti, più lento e sembra un'immagine ferma.
- */
-export const DERIVA = 0.0052;
-
 /** Riporta dentro `[minimo, minimo + ampiezza)` quel che ne è uscito da un lato. */
 export function avvolgi(valore: number, minimo: number, ampiezza: number): number {
   return (((valore - minimo) % ampiezza) + ampiezza) % ampiezza + minimo;
-}
-
-/** Di quanto è arrivata la deriva, in frazioni di larghezza, dopo `secondi`. */
-export function deriva(secondi: number): number {
-  return secondi * DERIVA;
 }
 
 /** Quanto una stella scintilla intorno alla propria luce. */
 export const SCINTILLIO = 0.3;
 
 /** La luce di una stella in questo istante, fra 0 e 1. */
-export function luce(stella: Stella, secondi: number): number {
+export function luce(stella: Pick<Stella, 'luce' | 'fase' | 'ritmo'>, secondi: number): number {
   const onda = Math.sin(secondi * stella.ritmo + stella.fase);
   return Math.min(1, Math.max(0, stella.luce + onda * SCINTILLIO * stella.luce));
 }
@@ -349,6 +274,10 @@ export interface Tavolozza {
    * trasparenza le due figure non si somigliano affatto.
    */
   trama: number;
+  /** La Via Lattea e gli aloni delle nebulose. */
+  nebbia: Colore;
+  /** L'opacità della Via Lattea dov'è più chiara. */
+  via: number;
   /**
    * Quanto tutto l'insieme è forte, da 0 a 1.
    *
@@ -375,12 +304,14 @@ export interface Tavolozza {
  */
 export const TAVOLOZZE: Record<'light' | 'dark', Tavolozza> = {
   dark: {
-    cieloAlto: [8, 8, 12],
+    cieloAlto: [7, 9, 22],
     cieloBasso: [26, 25, 23],
     stella: [235, 231, 222],
     figura: [250, 178, 25],
     linea: [250, 178, 25],
-    trama: 0.3,
+    trama: 0.34,
+    nebbia: [172, 186, 224],
+    via: 0.42,
     intensita: 1,
   },
   light: {
@@ -390,8 +321,29 @@ export const TAVOLOZZE: Record<'light' | 'dark', Tavolozza> = {
     figura: [154, 102, 8],
     linea: [154, 102, 8],
     trama: 0.5,
+    nebbia: [134, 116, 84],
+    via: 0.34,
     intensita: 0.9,
   },
+};
+
+/**
+ * I corpi del motore che si disegnano: il raggio in pixel e il colore nei due
+ * aspetti. Le grandezze ordinano, non misurano. Sullo scuro nessuno è più
+ * chiaro di `stella`, sul chiaro nessuno più scuro: è ciò che tiene leggibile
+ * il testo che ci passa sopra (`contrasto.test.ts`).
+ */
+export const ASTRI: Readonly<Record<string, { raggio: number; dark: Colore; light: Colore }>> = {
+  sole: { raggio: 11, dark: [250, 178, 25], light: [176, 116, 10] },
+  luna: { raggio: 8, dark: [228, 225, 216], light: [111, 106, 96] },
+  mercurio: { raggio: 2.6, dark: [190, 184, 172], light: [120, 112, 98] },
+  venere: { raggio: 4, dark: [240, 224, 178], light: [150, 116, 44] },
+  marte: { raggio: 3.2, dark: [226, 112, 74], light: [184, 90, 58] },
+  giove: { raggio: 4.6, dark: [226, 196, 150], light: [146, 104, 58] },
+  saturno: { raggio: 3.8, dark: [218, 194, 128], light: [140, 112, 48] },
+  urano: { raggio: 2.6, dark: [150, 208, 210], light: [70, 124, 130] },
+  nettuno: { raggio: 2.4, dark: [122, 158, 226], light: [76, 104, 164] },
+  plutone: { raggio: 1.8, dark: [178, 156, 144], light: [124, 104, 96] },
 };
 
 /** Un colore e la sua trasparenza, pronti per il `canvas`. */

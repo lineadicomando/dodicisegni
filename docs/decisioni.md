@@ -234,6 +234,10 @@ Le ragioni e le alternative scartate: `docs/archivio/decisioni-sito-fino-al-13-d
   nascosti, e la voce sottolineata dice dove si è. Il pulsante si riapre con nove o dieci sezioni, e porta il nome di quella aperta.
 - **La neve cade dal 21 dicembre al 6 gennaio, e comincia accesa** (0.89.1): `lib/stagione.ts`, sul fuso di Roma per tutti, date nel codice e
   non nell'ambiente. Neve e cielo stellato non stanno insieme; niente si salva nel browser, quindi un ricaricamento la riaccende.
+- **Il cielo stellato è vero in tutto ciò che ha un nome** (0.89.6): stelle, dodici figure e nebulose dal catalogo della Swiss Ephemeris
+  (`lib/stelle.ts`, scritto da `apps/web/scripts/build-stelle.mjs` e versionato), i pianeti da `/api/sky` senza parametri. Inventate solo la
+  polvere, le nubi e la velocità. Sono le costellazioni e non i segni: un pianeta può stare in quella prima del suo segno, e non si
+  corregge. Ofiuco c'è con le sue stelle ma senza figura né nome. Prima, fino alla 0.89.5, era un ornamento senza astronomia.
 - **Le figure restano cambiando sezione, in memoria e basta** (voce 98): `lib/riposte.svelte.ts`, uno scomparto per sezione, mai
   `sessionStorage` né l'indirizzo, perché ci sono dati di nascita. Se altrove la nascita è cambiata la figura si rifà per quella
   nuova con le stesse convenzioni; il Cielo mai toccato torna ad adesso, quello scelto resta; la domanda dell'oraria resta. Un
