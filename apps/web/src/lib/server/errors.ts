@@ -19,7 +19,9 @@ export function toHttpError(cause: unknown): never {
   }
 
   if (cause instanceof GeoError) {
-    if (cause.code === 'QUERY_VUOTA') throw error(400, cause.message, { code: cause.code });
+    if (cause.code === 'QUERY_VUOTA' || cause.code === 'COORDINATE_NON_VALIDE') {
+      throw error(400, cause.message, { code: cause.code });
+    }
     // Un database assente o rotto è un problema di installazione, non della
     // richiesta. Il messaggio di `geo` dice dove lo cercava, e serve a chi
     // amministra, non a chi chiede: va nel registro, e fuori un testo fisso.

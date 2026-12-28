@@ -129,3 +129,4 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 | 0.89.5 | A 320 punti i moduli dei transiti e delle rivoluzioni non fanno più scorrere la pagina di lato, e quello dell'oraria resta nel suo riquadro. Nessuna risposta cambia | — |
 | 0.89.6 | Il cielo stellato è quello vero: la fascia dell'eclittica con le dodici costellazioni, le stelle del catalogo, la Via Lattea, le nebulose, e il Sole, la Luna con la sua fase e i pianeti dove sono adesso. Nessuna risposta cambia | — |
 | 0.89.7 | Per una faccenda e una nascita con l'ora, le regole delle elezioni di Ramesey (1653) che ogni momento di un arco non osserva, con la pagina: `--faccenda`, `/api/election/moments`, il tool `find_election_moments` e una tabella in `/elezione`. Nessuna risposta cambia | 99 |
+| 0.89.8 | Le località intorno a un punto, dalla più vicina, entro cinquanta chilometri: `/api/locations?latitude=…&longitude=…` |

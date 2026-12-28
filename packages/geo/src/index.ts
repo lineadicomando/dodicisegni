@@ -7,7 +7,7 @@
  * quindi una ricerca restituisce già tutto ciò che serve al calcolo.
  */
 
-export { searchLocations, getLocation, databaseInfo } from './search.js';
+export { searchLocations, nearbyLocations, getLocation, databaseInfo } from './search.js';
 export {
   closeDatabase,
   defaultDatabasePath,

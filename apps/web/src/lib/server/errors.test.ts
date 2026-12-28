@@ -36,6 +36,7 @@ describe('toHttpError', () => {
 
   it('tratta una query vuota come 400', () => {
     expect(capture(new GeoError('QUERY_VUOTA', 'vuota')).status).toBe(400);
+    expect(capture(new GeoError('COORDINATE_NON_VALIDE', 'fuori')).status).toBe(400);
   });
 
   it('traduce gli errori sconosciuti in 500 con un testo fisso', () => {

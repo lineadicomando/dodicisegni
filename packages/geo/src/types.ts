@@ -43,7 +43,11 @@ export interface SearchOptions {
   databasePath?: string;
 }
 
-export type GeoErrorCode = 'DATABASE_ASSENTE' | 'QUERY_VUOTA' | 'DATABASE_CORROTTO';
+export type GeoErrorCode =
+  | 'DATABASE_ASSENTE'
+  | 'QUERY_VUOTA'
+  | 'DATABASE_CORROTTO'
+  | 'COORDINATE_NON_VALIDE';
 
 export class GeoError extends Error {
   readonly code: GeoErrorCode;

@@ -107,6 +107,66 @@ export function getLocation(id: number, options: SearchOptions = {}): Location |
   return row ? toLocation(row) : undefined;
 }
 
+/** Oltre questa distanza una località non è più «vicina»: in mare aperto non se ne propone nessuna. */
+const RAGGIO_KM = 50;
+const KM_PER_GRADO = 111.2;
+
+/**
+ * Le località intorno a un punto, dalla più vicina, entro cinquanta chilometri.
+ *
+ * Come `searchLocations` non sceglie: nelle città grandi il dataset ha anche i
+ * quartieri, e il più vicino può non essere il luogo che la persona nominerebbe.
+ */
+export function nearbyLocations(
+  latitude: number,
+  longitude: number,
+  options: Pick<SearchOptions, 'limit' | 'lang' | 'databasePath'> = {},
+): Location[] {
+  if (!(Math.abs(latitude) <= 90) || !(Math.abs(longitude) <= 180)) {
+    throw new GeoError('COORDINATE_NON_VALIDE', 'La latitudine va da -90 a 90, la longitudine da -180 a 180.');
+  }
+  const limit = Math.min(Math.max(options.limit ?? DEFAULT_LIMIT, 1), MAX_LIMIT);
+  const database = openDatabase(options.databasePath);
+
+  // Prima un riquadro, che SQLite confronta da sé; poi la distanza vera. In
+  // longitudine si allarga coi paralleli, e passa per l'antimeridiano.
+  const altezza = RAGGIO_KM / KM_PER_GRADO;
+  const coseno = Math.cos((Math.min(Math.abs(latitude) + altezza, 90) * Math.PI) / 180);
+  const larghezza = Math.min(180, altezza / Math.max(coseno, 1e-6));
+  const rows = database
+    .prepare(
+      `SELECT l.id, ${nameColumns(options.lang ?? DEFAULT_LANG)},
+              l.country_code, l.latitude, l.longitude, l.timezone, l.population, 1 AS exact
+       FROM locations l
+       WHERE l.latitude BETWEEN ? AND ?
+         AND (ABS(l.longitude - ?) <= ? OR ABS(l.longitude - ?) >= ?)`,
+    )
+    .all(
+      latitude - altezza,
+      latitude + altezza,
+      longitude,
+      larghezza,
+      longitude,
+      360 - larghezza,
+    ) as unknown as LocationRow[];
+
+  return rows
+    .map((row) => ({ row, km: distanzaKm(latitude, longitude, row.latitude, row.longitude) }))
+    .filter(({ km }) => km <= RAGGIO_KM)
+    .sort((a, b) => a.km - b.km || b.row.population - a.row.population)
+    .slice(0, limit)
+    .map(({ row }) => toLocation(row));
+}
+
+/** Distanza sul cerchio massimo (formula dell'emisenoverso). */
+function distanzaKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const rad = Math.PI / 180;
+  const h =
+    Math.sin(((lat2 - lat1) * rad) / 2) ** 2 +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+  return ((2 * 180) / Math.PI) * KM_PER_GRADO * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
 /** Metadati dell'importazione: versione del dataset, data, numero di località. */
 export function databaseInfo(options: SearchOptions = {}): Record<string, string> {
   const database = openDatabase(options.databasePath);

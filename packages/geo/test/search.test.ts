@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadSchema, normalizeName, openDatabase } from '../src/database.js';
-import { databaseInfo, getLocation, searchLocations } from '../src/search.js';
+import { databaseInfo, getLocation, nearbyLocations, searchLocations } from '../src/search.js';
 import { GeoError } from '../src/types.js';
 
 /**
@@ -327,6 +327,46 @@ describe('getLocation', () => {
 
   it('restituisce undefined per un identificatore sconosciuto', () => {
     expect(getLocation(1, { databasePath })).toBeUndefined();
+  });
+});
+
+describe('nearbyLocations', () => {
+  const nomi = (latitude: number, longitude: number, limit?: number) =>
+    nearbyLocations(latitude, longitude, { databasePath, ...(limit ? { limit } : {}) }).map((l) => l.name);
+
+  it('trova la località intorno a un punto, col suo fuso', () => {
+    const [vicina] = nearbyLocations(41.9, 12.48, { databasePath });
+    expect(vicina).toMatchObject({ id: 3169070, name: 'Roma', timezone: 'Europe/Rome' });
+  });
+
+  it('le mette dalla più vicina, e rispetta il limite', () => {
+    const database = new DatabaseSync(databasePath);
+    const inserisci = database.prepare(
+      `INSERT INTO locations (id, name_en, country_code, country_en, latitude, longitude, timezone)
+       VALUES (?, ?, 'FJ', 'Fiji', ?, ?, 'Pacific/Fiji')`,
+    );
+    // Le due sponde dell'antimeridiano: una ventina di chilometri, non un giro del mondo.
+    inserisci.run(901, 'Ovest', -16.8, 179.9);
+    inserisci.run(902, 'Est', -16.8, -179.9);
+    try {
+      expect(nomi(-16.8, 179.95)).toEqual(['Ovest', 'Est']);
+      expect(nomi(-16.8, -179.95)).toEqual(['Est', 'Ovest']);
+      expect(nomi(-16.8, -179.95, 1)).toEqual(['Est']);
+    } finally {
+      database.exec('DELETE FROM locations WHERE id IN (901, 902)');
+      database.close();
+    }
+  });
+
+  it('in mare aperto e ai poli non ne propone nessuna', () => {
+    expect(nomi(40.2, 11.5)).toEqual([]);
+    expect(nomi(90, 0)).toEqual([]);
+  });
+
+  it('rifiuta le coordinate che non esistono', () => {
+    for (const [lat, lon] of [[91, 0], [0, 181], [Number.NaN, 0]] as const) {
+      expect(() => nomi(lat, lon)).toThrow(GeoError);
+    }
   });
 });
 
