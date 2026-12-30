@@ -10,16 +10,15 @@ conversazione: va in rete prima che dodicicase la usi. **La 0.89.8 aggiunge le l
 *Compilare e avviare*), e nel repo di dodicicase `MOTORE_URL=http://localhost:3187 npm run test:contratto`. Il `motore` di produzione si ricostruisce insieme
 al sito, e un campo tolto rompe subito il pannello: è successo con la 0.66.0.
 
-**Che cosa chiama**: tema, ruota e figura; l'oraria coi suoi tre disegni; i transiti attivi; il calendario del cielo; la rivoluzione solare
-di Lilly; le profezioni di Lilly con le dirette; le direzioni primarie di Lilly, dell'anno e della vita; sinastria (con
+**Che cosa chiama**: tema, ruota e figura; l'oraria coi suoi tre disegni; i transiti attivi e la bi-ruota di un giorno; il cielo di un istante
+e il calendario del cielo; la rivoluzione solare di Lilly e la lunare (senza `returnSchool=morin`); i momenti di Ramesey; le profezioni di Lilly con le dirette; le direzioni primarie di Lilly, dell'anno e della vita; sinastria (con
 `friendship`), composito e tema di Davison, con le ruote. La mappa, rotta per rotta: la skill `motore-dodicisegni` di quel repo.
 
 **Che cosa il motore dà e là non si usa**:
 
-- `/api/placidus`, `/api/election`, `/api/sky`, `/api/sky/course`, `/api/transits`, i passaggi e la bi-ruota dei transiti;
-- le rivoluzioni lunari, quelle di Morin (`returnSchool=morin`, `directionsOn`, `solar…`) e la siderale di Bradley;
+- `/api/placidus`, `/api/election`, `/api/sky/course`, `/api/transits` e i passaggi dei transiti;
+- le rivoluzioni di Morin (`returnSchool=morin`, `directionsOn`, `solar…`) e la siderale di Bradley;
 - `school=morin` su `/api/directions`; Valente su `/api/profections`;
-- nell'oraria `rays`, `ascensions`, `ascension`, `beyondSign`, la `quality` della collezione, il cartiglio della figura;
 - gli `aspects` dei luoghi principali di Morin (0.89.0), un campo in più che non lo riguarda finché non usa quelle rivoluzioni;
 - i prompt per un'AI di `lettura` e quelli MCP: dodicicase ha i suoi.
 
