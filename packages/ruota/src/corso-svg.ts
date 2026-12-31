@@ -49,12 +49,13 @@ export function corsoSvg(linea: LineaCorso, opzioni: OpzioniCorso = {}): string 
   const x = (i: number): number => PRIMA_LINEA + i * PASSO_LINEA;
 
   const note = [
-    'Disegno nostro, non di Lilly. Le righe sono in ordine di tempo, ma la loro distanza non è una durata.',
+    'Le righe sono in ordine di tempo, ma la loro distanza non è una durata.',
     'Degli incontri con la Luna ci sono quelli del segno in cui sta, e quelli che compongono un modo.',
     ...(corpi.some((c) => c.fine === undefined)
       ? ['La linea che finisce tratteggiata prosegue oltre la finestra calcolata.']
       : []),
     ...fuoriAParole(corpi).map((r) => `${r}.`),
+    'Elaborazione grafica di dodicisegni.',
   ].flatMap((nota) => aCapo(nota, NOTA_CARATTERI));
   const altezza = piede + 22 + note.length * NOTA + 6;
 

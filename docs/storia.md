@@ -117,7 +117,7 @@ cambia muove la seconda cifra.
 Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.md`, `versioni-0.42-0.44.md`,
 `versioni-0.45-0.47.md`, `versioni-0.48-0.51.md`, `versioni-0.52-0.54.md`, `versioni-0.54.3-0.57.md`,
 `versioni-0.58-0.59.md`, `versioni-0.60-0.63.md`, `versioni-0.64-0.70.md`, `versioni-0.71-0.81.md`,
-`versioni-0.82-0.88.md`. Qui restano le 0.89.
+`versioni-0.82-0.88.md`. Qui restano le 0.89 e la 0.90.
 
 | Versione | Che cosa | Voce |
 |---|---|---|
@@ -130,3 +130,4 @@ Le più vecchie in `docs/archivio/`, un file per arco: `versioni-fino-alla-0.41.
 | 0.89.6 | Il cielo stellato è quello vero: la fascia dell'eclittica con le dodici costellazioni, le stelle del catalogo, la Via Lattea, le nebulose, e il Sole, la Luna con la sua fase e i pianeti dove sono adesso. Nessuna risposta cambia | — |
 | 0.89.7 | Per una faccenda e una nascita con l'ora, le regole delle elezioni di Ramesey (1653) che ogni momento di un arco non osserva, con la pagina: `--faccenda`, `/api/election/moments`, il tool `find_election_moments` e una tabella in `/elezione`. Nessuna risposta cambia | 99 |
 | 0.89.8 | Le località intorno a un punto, dalla più vicina, entro cinquanta chilometri: `/api/locations?latitude=…&longitude=…` |
+| 0.90.0 | Sotto la linea del corso la nota non dice più «Disegno nostro, non di Lilly»: si chiude con «Elaborazione grafica di dodicisegni.». Cambia il testo dell'SVG e del PNG, nessun calcolo | — |

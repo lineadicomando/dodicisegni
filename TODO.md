@@ -7,14 +7,14 @@ legge solo quella su cui si lavora**. I numeri sono stabili e non si riusano: il
 
 ## Dove siamo
 
-Al 28 dicembre 2026: **0.89.8** (tag `v0.89.8`). Quale versione è in rete lo dice il piè di pagina di
+Al 31 dicembre 2026: **0.90.0** (tag `v0.90.0`). Quale versione è in rete lo dice il piè di pagina di
 https://dodicisegni.it; il deploy lo chiede il proprietario (`CLAUDE.local.md`). Che cosa ha portato ogni versione e
 dove si rilegge una voce chiusa: `docs/storia.md`.
 
 **Da dove si riprende**: nessuna voce è aperta, e niente aspetta il proprietario: il lavoro nuovo lo sceglie lui, e si apre
 come voce (`docs/lavorare.md`, *Chiudere e aprire una voce*). Le domande su Morin rimaste senza
 risposta stanno in `docs/esaminato.md`, *Le rivoluzioni di Morin*: si cercano solo se si tocca il suo prompt. dodicicase è allineato
-alla 0.89.0, e da allora le risposte non sono cambiate (`docs/dodicicase.md`).
+alla 0.89.0, e da allora i calcoli non sono cambiati (`docs/dodicicase.md`).
 
 Ogni voce comincia leggendo sulle immagini le pagine che indica (`texts/INDICE.md`); per i prompt prima
 `docs/decisioni.md`, *I prompt per un'AI*.

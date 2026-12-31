@@ -1,7 +1,7 @@
 <!--
   La linea del corso dei significatori e della Luna: il disegno di
   `@dodicisegni/ruota` coi colori della pagina, e sotto le stesse righe a
-  parole per chi non lo vede. È nostra, non di Lilly, e il disegno lo scrive.
+  parole per chi non lo vede. È nostra, non di Lilly, e il disegno porta la firma.
 -->
 <script lang="ts">
   import { corsoAParole, corsoSvg, lineaCorso, type OrariaCorso } from '@dodicisegni/ruota';
