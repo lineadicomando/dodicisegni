@@ -247,7 +247,7 @@ const ORB_CONVENTION_SCHEMA = {
     .optional()
     .describe(
       'Convenzione delle orbite, cioè quanto largo può essere un aspetto. greene (default): la ' +
-        'tavola predefinita di Astrodienst, di Liz Greene, 10° ai maggiori e 6° al sestile, con ' +
+        'tavola di Liz Greene, 10° ai maggiori e 6° al sestile, con ' +
         'quintile e biquintile fra i minori. leo: Alan Leo (1928), 8° ai maggiori, 10-12° con i ' +
         'luminari solo per congiunzione e opposizione, niente quintili. lilly: Christian Astrology ' +
         "(1647), l'orbita è del pianeta e la coppia vale la metà dell'uno più la metà dell'altro " +

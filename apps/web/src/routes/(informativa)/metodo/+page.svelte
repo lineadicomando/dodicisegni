@@ -262,9 +262,8 @@
 </table>
 
 <p>
-  <strong>Greene</strong> è la predefinita del tema e del cielo: è la tavola che
-  Astrodienst usa sul suo sito e che dichiara di Liz Greene, e quindi quella che
-  più persone si sono viste davanti. È uguale per tutti i pianeti, Chirone
+  <strong>Greene</strong> è la predefinita del tema e del cielo: è la tavola di
+  Liz Greene, uguale per tutti i pianeti, Chirone
   compreso. I nodi, Lilith, gli assi e la Parte di Fortuna sono punti senza
   orbita propria: con un pianeta vale metà della sua, fra loro nessun aspetto.
   <strong>Leo</strong> è quella di <em>How to Judge a Nativity</em> (1928, p.

@@ -30,7 +30,7 @@ CUSPIDI
 10. 19°01' Pes  11. 24°29' Ari  12. 4°52' Gem  
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Urano       sestile         Nettuno       0°01'  applicativo
 Sole        trigono         Plutone       0°36'  applicativo
 Luna        opposizione     Nodo Nord     0°55'  separativo

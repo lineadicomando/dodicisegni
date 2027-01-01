@@ -229,8 +229,8 @@ Opzioni
                         con --rivoluzione e --zodiaco siderale, campano
   --minor               Includi anche gli aspetti minori
   --orbite <scuola>     Le orbite degli aspetti del tema e del cielo: greene
-                        (default, la predefinita di Astrodienst), leo (How to
-                        Judge a Nativity, 1928) oppure lilly (Christian
+                        (default, Liz Greene), leo (How to Judge a
+                        Nativity, 1928) oppure lilly (Christian
                         Astrology, 1647: metà dell'orbita di ciascun pianeta,
                         i sette e i cinque aspetti tolemaici). Transiti e passaggi
                         usano sempre quelle di Robert Hand, 1°

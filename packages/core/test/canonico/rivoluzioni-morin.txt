@@ -31,7 +31,7 @@ CUSPIDI
 10. 23°40' Tor  11. 28°44' Gem  12. 1°12' Leo  
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Marte       congiunzione    Nodo Nord     0°32'  applicativo
 Marte       opposizione     Nodo Sud      0°32'  applicativo
 Saturno     congiunzione    Nettuno       1°40'  separativo
@@ -208,7 +208,7 @@ CUSPIDI
 10. 22°34' Pes  11. 28°32' Ari  12. 8°54' Gem  
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      trigono         Nodo Nord     0°35'  separativo
 Venere      sestile         Nodo Sud      0°35'  separativo
 Venere      sestile         Giove         0°51'  applicativo

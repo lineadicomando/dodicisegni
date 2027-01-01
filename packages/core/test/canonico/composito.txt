@@ -27,7 +27,7 @@ CUSPIDI
 10. 21°55' Ari  11. 7°34' Gem   12. 9°15' Can  
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Saturno     opposizione     Nettuno       0°07'
 Venere      opposizione     Saturno       1°12'
 Venere      congiunzione    Nettuno       1°19'

@@ -28,7 +28,7 @@ CUSPIDI
 10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°10'  applicativo
 Sole        opposizione     Plutone       0°31'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -109,7 +109,7 @@ Nodo Nord   20°13' Ari  R
 Nodo Sud    20°13' Bil  R
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°18'  applicativo
 Sole        opposizione     Plutone       0°25'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -201,7 +201,7 @@ CUSPIDI
 10. 8°59' Ari   11. 15°15' Tor  12. 19°51' Gem 
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°10'  applicativo
 Sole        opposizione     Plutone       0°31'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -268,7 +268,7 @@ CUSPIDI
 10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°10'  applicativo
 Sole        opposizione     Plutone       0°31'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -408,7 +408,7 @@ CUSPIDI
 10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°10'  applicativo
 Sole        opposizione     Plutone       0°31'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -516,7 +516,7 @@ CUSPIDI
 10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°10'  applicativo
 Sole        opposizione     Plutone       0°31'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -624,7 +624,7 @@ CUSPIDI
 10. 29°04' Ari  11. 5°29' Gem   12. 10°29' Can 
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Venere      quadrato        Nettuno       0°10'  applicativo
 Sole        opposizione     Plutone       0°31'  separativo
 Urano       sestile         Nettuno       0°56'  applicativo
@@ -721,7 +721,7 @@ Nodo Nord   26°09' Acq  R
 Nodo Sud    26°09' Leo  R
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Mercurio    quadrato        Marte         0°23'  applicativo
 Venere      trigono         Nodo Nord     0°53'  applicativo
 Venere      sestile         Nodo Sud      0°53'  applicativo

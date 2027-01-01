@@ -144,7 +144,7 @@ const TUTTI: readonly AspectId[] = Object.keys(GREENE) as AspectId[];
 export const NATAL_ORB_CONVENTIONS: readonly OrbConventionDefinition<NatalOrbConvention>[] = [
   {
     id: 'greene',
-    name: 'Liz Greene (predefinita di Astrodienst)',
+    name: 'Liz Greene',
     source:
       'astro.com, «A Brief Introduction to Astrology: Aspects», tavola delle orbite 2.AT/2.GW/2.GR; ' +
       'FAQ fq_fh_setup_e.htm per i punti senza orbita. Copia del 27 ottobre 2026.',

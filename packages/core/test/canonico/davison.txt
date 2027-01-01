@@ -35,7 +35,7 @@ CUSPIDI
 10. 21°55' Bil  11. 17°30' Sco  12. 8°19' Sag  
 
 ASPETTI
-Orbite: Liz Greene (predefinita di Astrodienst)
+Orbite: Liz Greene
 Mercurio    congiunzione    Venere        0°14'  applicativo
 Mercurio    congiunzione    Giove         0°46'  separativo
 Marte       quadrato        Saturno       0°55'  separativo
